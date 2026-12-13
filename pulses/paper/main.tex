@@ -1,0 +1,1734 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.96in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15566B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\color{ink}Delayed pulses in a confined star}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\dz}{\dd z}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\sg}{\sigma}
+\newcommand{\om}{\omega}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\br}[1]{\langle #1\rangle}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\small\color{ink}\textsc{Forward problem X \quad / \quad 12 December 2026}}\\[9pt]
+{\LARGE\bfseries Delayed force pulses in a single confined star}\\[5pt]
+{\large Failure of inverse-square relaxation for fixed classical data}
+\end{center}
+
+\begin{abstract}
+We construct a small classical perturbation of a compact isotropic
+polytrope for which the gravitational force converges to the field
+of a nearby equilibrium and yet violates both the inverse-square
+and the $t^{-5/2}$ rates. The same datum violates every
+pointwise power above $1$ and every dyadic root mean square power
+above $3/2$. The lower bounds allow arbitrary changes of frame.
+The positive phase region stays connected, its spatial projection
+is one ball, and every occupied trajectory stays in a common compact set
+for positive time. We use a sequence of light populations with
+increasing focusing times. A time integral estimate for the radial
+force controls the backward evolution up to each delay. At each
+finite step we connect two previously separate populations by
+crossing orbits and prove continuity of a nonlinear terminal
+problem. A separate work estimate confines even the new orbits.
+The construction uses the freedom to change the occupied velocities
+near the stellar surface. A second result gives pointwise rate obstructions for data
+with H\"older continuous first derivatives, including a
+$C^2$ case. The same force examples can have persistent oscillations of
+a velocity moment, ruling out weak convergence of the
+particle distribution even after rotations. Qualitative
+force convergence in general remains open.
+\end{abstract}
+
+\section{Question and result}
+Consider
+\[
+ \partial_t f+v\cdot\nabla_x f+F_f\cdot\nabla_v f=0,\quad
+ U_f=-|\cdot|^{-1}*\rho_f,\qquad F_f=-\nabla U_f,\qquad
+ \rho_f=\int f\dd v .
+\]
+The source is entirely the distribution $f$. Write $z=(x,v)$,
+$\cH(f)=\frac12\int |v|^2 f\dz-\frac1{8\pi}\int |F_f|^2\dd x$.
+Fix an isotropic Lane--Emden star $f_*=a(E_0-|v|^2/2-U_*)_+^k$,
+$U_*=U_{f_*}$, $1<k<7/2$, with mass and radius one by units.
+For $B\in L^2(\R^3;\R^3)$ put
+\[
+ d_B(t)=\inf_{Q\in SO(3),\,y\in\R^3}
+    \| F_f(t,x)-Q B(Q^{-1}(x-y))\|_{L^2_x}.
+\]
+In particular $B$ can be the field of any equilibrium selected
+after seeing the entire evolution.
+
+\begin{theorem}\label{main}
+For every $\eps>0$ there is a nonnegative $C^1_c$ datum with
+$\|f(0)-f_*\|_{C^1}<\eps$, the stellar mass and energy, and zero
+center, momentum and angular momentum. Its classical evolution
+has the following properties.
+\begin{enumerate}
+\item For all $t\ge0$, $\{f(t)>0\}$ is connected, its spatial
+projection is a ball about zero of radius at most $1+\eps$,
+and speeds are bounded by a constant depending only on the
+star. The force is spherical. One may take the distribution to
+be spherical or to have no axis of rotational symmetry.
+\item For a smooth compact spherical equilibrium $g_\infty$
+within $\eps$ of $f_*$ in $C^1$,
+\[
+ \lim_{t\to\infty}\|F_f(t)-F_{g_\infty}\|_{C^1_x\cap L^2_x}=0,\qquad
+ \sup_{t\ge0}\|F_f(t)-F_*\|_{C^1_x\cap L^2_x}<\eps .
+\]
+Here $F_*=F_{f_*}$, and an intersection bears the sum norm.
+Moreover,
+\[
+  \int_0^\infty\|F_f(t)-F_{g_\infty}\|_{C^1_x}\dd t
+            +\sup_{t\ge0}\|f(t)-f_*\|_\infty<\eps .
+\]
+\item For this one datum and every $B$,
+\begin{align}
+ \limsup_{t\to\infty} t^p d_B(t)&=\infty
+                         &&(p>1),\label{pt}\\
+ \limsup_{T\to\infty} T^p
+       \left(T^{-1}\int_T^{2T}d_B(t)^2\dd t\right)^{1/2}
+                         &=\infty &&(p>3/2).\label{rms}
+\end{align}
+More precisely the same divergences hold with weights
+$t(\log t)^{2+\delta}$ and $T^{3/2}(\log T)^{2+\delta}$
+respectively for every $\delta>0$.
+The scalar observable $\|F_f(t)\|_2^2$ itself violates
+these rates of approach to its limit.
+\end{enumerate}
+\end{theorem}
+
+This disproves the two indicated rates on any full relative
+$C^1$ neighborhood in this bounded class, even with constants
+and onset times depending arbitrarily on the datum. A time-varying
+reference whose field norm approaches a constant at the proposed
+rate cannot restore that rate for the tracking error. The result
+allows no inference against modulation by an arbitrarily slowly
+changing shape. It leaves optimal exponents and qualitative field relaxation
+in general open. There is no hypothesis of a
+common stellar energy cutoff. The light populations occupy bound
+orbits near circular speeds outside the original star. Thus the
+smallness measures the distribution. Its material boundary need not
+be a small deformation of the original one.
+
+\paragraph{Method.}
+Theorem~\ref{holder} treats stronger initial norms and
+Theorem~\ref{kin} treats the phase-space limit.
+A finite construction has rapid forward scattering in the sense
+of a field approaching a stationary field and a distribution
+tracking a freely transported profile. We give the needed
+terminal argument below, including stability under adding
+crossing orbits. Related final-state problems include
+\cite{CM,HV}. For phase mixing and nonlinear resonances in other
+settings see \cite{MV,BMM,CL}. Stability of spherical self-gravitating
+systems is treated in \cite{LMR}. We use no prior project
+estimates, spectral exclusions or numerical hypotheses.
+
+The large parameter in the proof is the delay $D=1/(m\log^{2+\alpha}(1/m))$
+of a new pulse with size proportional to $m$. Each finite
+step permits $0<\alpha<1$. We choose $m$ after the preceding
+steps, the new radial interval and $\alpha$ are fixed. An
+isolated light layer is initially treated outside the current
+star by the shell theorem. After proving its signal and its
+confinement we change the terminal equilibrium by an arbitrarily
+small positive population between the two regions. The next
+layer is exterior to the entire resulting system. This order
+avoids estimates for the interaction of an infinite list of
+pulses through an infinite time interval.
+
+\section{Finite equilibria and orbital estimates}\label{geometry}
+Use $r=|x|$, $w=x\cdot v/r$, $\ell=|x\times v|^2$.
+A stationary law is written $g(z)=G(E,\ell)$ with
+$E=|v|^2/2+U(r)$. We fix the additive constant by prescribing
+$U(0)$ throughout a finite construction. Thus $U$ differs from
+the Newton potential by a constant. With $M(r)$ the enclosed
+mass,
+\[
+ U'=M/r^2,\quad M'=4\pi r^2\int G(E,\ell)\dd v,\quad M(0)=0,
+ \qquad \dot r=w,\quad \dot w=\ell/r^3-U'(r).
+\]
+Phase integration of a spherical function uses
+$4\pi^2\dd r\dd w\dd\ell$. Write $\Phi_t$ for the stationary
+flow and $S(t)h=h\circ\Phi_{-t}$.
+
+We use smooth nonnegative laws nonincreasing in $E$, with
+positive central density, compact phase support and an upper
+energy cutoff strictly below $U(\infty)$. Each is a finite
+sum of an isotropic core law and additions of the form
+\begin{equation}\label{law}
+       b\,\chi(\ell)\,P(H(\ell)-E),\qquad b>0 ,
+\end{equation}
+where $P$ is bounded, increasing on the positive axis and
+zero on the negative axis, for instance $P(u)=\exp(-u^{-N})$
+for $u>0$ and zero otherwise. Angular cutoffs $\chi$ are smooth,
+compact, nonnegative, positive on an interval. The cutoffs
+$H$ are needed only on neighborhoods of their supports.
+
+\paragraph{Regularity convention.}
+Take $N=999$ and Gevrey order $\sg=1+1/N$, so $\gamma=1/\sg=.999$.
+In each finite step the above functions, including the core
+law, have derivatives bounded on compact sets by
+$C^{n+1}(n!)^\sg$ at order $n$. Such switches follow by Cauchy
+estimates on disks of radius $c_N u$ for $P$ and optimization
+of $u^{-n}e^{-u^{-N}/2}$. Products, composition, regular
+implicit functions and finite-time ordinary differential equations
+preserve this class \cite[Theorem 1]{RS}, with weight sequence
+$(n!)^{\sg-1}$ in that convention. Uniformity for the one-parameter
+families below follows by including the coefficient of a new
+term as an additional variable. Integration in a fixed bounded
+velocity or parameter domain preserves the derivative estimates.
+Only smoothness of fixed finite orders is needed at the center.
+
+The radial equations are solved from the center. On a short
+interval the twice integrated equation is a contraction, since
+for density input $\rho$ its potential increment is
+$4\pi r^2\int_0^1 (v-v^2)\rho(rv)\dd v$.
+The solution is smooth in $s=r^2$ at zero, as follows also by
+bootstrapping
+$U_s=2\pi\int_0^1 v^2\rho(\sqrt s\,v)\dd v$.
+The angular dependence of the velocity integral uses $\ell=s|v_\perp|^2$.
+Standard dependence holds farther out. Away from zero the solution
+is Gevrey on compact positive radial intervals by the radial
+equations. All additions used below have positive lower angular
+cutoffs. Thus at each finite step they vanish near the
+center, where the smooth core solution is unchanged.
+Beyond a common large radius the potential lies above all
+active cutoffs by a strict margin, which persists under small
+changes. All finite-order compact estimates and phase support
+bounds used below are uniform under these changes.
+
+\paragraph{Choice of the first star.}
+Smooth the cutoff power in energy by convolution with a compact
+nonnegative Gevrey mollifier of this order, preserving monotonicity.
+The resulting isotropic stationary law, with the original central
+potential prescribed, is as close as desired to $f_*$ in $C^1$.
+Indeed the energy functions converge in $C^1$ on bounded intervals,
+the integrated radial equations give $C^1$ convergence of the
+potentials on a fixed ball, and outside a slightly enlarged unit
+ball the energy cutoffs are exceeded. Mass, energy and radius
+converge as well, using $U_*'(1)>0$. If needed, a change of units
+prescribes mass and radius one at this stage. We give the
+mass and energy adjustment for the final solution below.
+
+\begin{lemma}\label{flow}
+On a compact negative energy sublevel $E\le U(\infty)-\eta$,
+$\eta>0$, one has
+\[
+     \|\partial_z^a\Phi_t\|\le C_\eta(1+|t|)^a,\qquad a=1,2 .
+\]
+The radial period is smooth in $E,\ell$ through the circular
+and zero angular momentum limits. On any compact set of eccentric
+orbits with positive pericenter and positive angular momentum
+the radial angle $\theta$ from pericenter, taken modulo $2\pi$,
+and frequency $\om=2\pi/\mathcal T$ are Gevrey in regular charts.
+\end{lemma}
+\begin{proof}
+Write $s=r^2$, $d=x\cdot v$ and
+$D(s)=2s(E-U(\sqrt s))-\ell$. Then $\dot s=2d$ and $d^2=D(s)$.
+Directly $-D''/2=\pi\rho_g+U_s/2>0$, with a uniform lower bound
+on the compact radial interval. For turning roots $a\le b$ set
+$D(s)=(s-a)(b-s)Q(s)$ where $Q=-D[a,b,s]$ is a divided
+difference, smooth in the nodes and uniformly positive, even
+using repeated nodes. With $s_\phi=(a+b-(b-a)\cos\phi)/2$,
+\[
+ \mathcal T=\int_0^\pi Q(s_\phi)^{-1/2}\dd\phi,\qquad
+ \Delta=\pi+\sqrt\ell\,J,\quad
+ J=\int_0^\pi\frac{Q(s_\phi)^{-1/2}-Q(0)^{-1/2}}{s_\phi}\dd\phi .
+\]
+The angle formula follows by integrating $\sqrt\ell/s$ in
+time and using $abQ(0)=\ell$. The quotient extends smoothly
+at zero. Both displayed integrals defining $\mathcal T,J$
+are symmetric in the roots. At a double root use
+$\zeta=(s-s_c)\sqrt{-\int_0^1(1-u)D''(s_c+u(s-s_c))\dd u}$
+where $D'(s_c)=0$. The two roots are the smooth inverse
+evaluated at $\pm\sqrt{D(s_c)}$. Smooth even dependence on
+the square root gives smooth dependence on its square by
+Taylor expansion to every finite order. Extend across $s=0$
+locally for this argument. Thus the formulas are smooth in
+the invariants also at the central orbit.
+
+For one period the flow is simultaneous multiplication of
+$x,v$ by $-1$ followed by rotation with matrix
+$\exp(J[x\times v]_\times)$, where the bracket denotes cross
+product. This extends by continuity. At a given point choose
+an integer $n$ so $t-n\mathcal T$ is bounded. On a neighborhood
+use that same integer, apply the bounded-time flow for the
+remainder and then the $n$-th power of this rotation with the
+sign. Derivatives of order $a$ of the matrix exponential cost
+at most $C(1+|n|)^a$ by the integral derivative formula and
+orthogonality. This proves the estimates. On regular eccentric
+orbits the transverse pericenter section $w=0$ gives the
+Gevrey angle and period by flow and implicit functions.
+\end{proof}
+
+\paragraph{Packets.}
+A packet has form
+\begin{equation}\label{packet}
+   q(z)=A(E,\ell)\cos(\theta+\om D)
+\end{equation}
+with $A$ Gevrey and compactly supported on regular eccentric
+actions with $\ell>0$, in the positive part of the stationary
+law. Here $D$ is fixed at each finite step. In $S(t)q$ the
+argument is $\theta-\om(t-D)$, so the pulse focuses at $D$. We
+require throughout the occupied tori of this packet
+\begin{equation}\label{freq}
+    \left|\left.\partial_\ell\om\right|_{r,w}\right|\ge c>0 .
+\end{equation}
+The derivative includes the energy dependence. This is an open
+condition on the packet. For a Kepler field of mass $M$ with
+$E$ measured from infinity, $\om=(-2E)^{3/2}/M$ and the
+derivative is $-3\sqrt{-2E}/(2Mr^2)$. The construction uses
+only small smooth perturbations of this formula on the given
+orbits. A finite sum of packets, still called $q$, has zero
+radial orbit average. Require $|q|\le g/2$.
+For $Q(t)=S(t)q$,
+\begin{equation}\label{free}
+    \|\rho_{Q(t)}\|_\infty+\|F_{Q(t)}\|_{C^1\cap L^2}
+          \le C e^{-c|t|^\gamma}.
+\end{equation}
+Indeed at fixed $r,w$, use $\om$ in place of $\ell$ on
+finitely many Gevrey charts and integrate by parts $n$ times,
+at cost $C^{n+1}(n!)^\sg |t|^{-n}$. Optimize $n$ and integrate
+over bounded $w$. Use a Gevrey partition subordinate to the
+charts, obtained by normalizing a finite collection of bumps.
+Radial Poisson integration bounds the force and its first
+derivatives by the density on a common spatial ball, with the
+exterior controlled by total mass. The constants can depend on
+all previously fixed delays. For a single undelayed packet
+with amplitude $m$ times a uniformly bounded Gevrey family,
+the right side carries an extra factor $m$.
+
+
+\section{The finite terminal problem}
+Here and below a field norm $X$ is the radial vector field
+$L^2(\R^3)$ norm divided by $\sqrt{4\pi}$. Write $\cP h=F_h$.
+We use signed radial components in transport formulas.
+
+\begin{proposition}\label{terminal}
+For the finite equilibrium and packet sums above there is a
+spherical classical solution for $t\ge0$ of the form
+\[
+ f(t)=g+Q(t)+h(t),\qquad B(t)=F_f(t)-F_g,\qquad
+ \|h(t)\|_\infty+\|B(t)\|_{C^1\cap X}\le C e^{-c t^\gamma}.
+\]
+It has common compact support in phase space and
+$\|\nabla_z f(t)\|_\infty\le C(1+t)$. It is unique with
+these bounds, allowing different positive constants and
+any fixed polynomial in the derivative bound. For finite
+times its positivity set is a diffeomorphic image of
+$\{g>0\}$. Its mass and energy are those of $g$.
+
+Under the small equilibrium changes of Section~\ref{geometry}
+with the packets continued in the same action charts and
+fixed delays, the solution varies continuously in $C^1$
+on compact time intervals. The constants of the decay estimate
+are locally uniform. In particular $B$ varies continuously
+in $L^1_t C^1_x$ and uniformly in $C^1_x\cap X$. A compact
+part of the terminal support can be followed by its own
+labels, continuously at finite times. At late times the
+images of those labels are uniformly $o(1)$ from their
+stationary trajectories.
+\end{proposition}
+
+\subsection{Bounded linear response}
+Set $p=-G_E\ge0$, $D_0=v\cdot\nabla_x+F_g\cdot\nabla_v$.
+On spherical functions use $L^2(p\dz)$, with $P_0$ the
+projection onto orbit constants. This is time averaging
+by periodicity of the radial motion and invariance of
+$p\dz$. For some $q_0<1$,
+\begin{equation}\label{coer}
+  \int p|(1-P_0)V(r)|^2\dz\le q_0\|\nabla V\|_X^2 .
+\end{equation}
+In fact $\int p w^2\dd v=\rho_g$ by velocity integration
+by parts in $w$, and on the stellar ball
+$4\pi\rho_g+U'/r\ge q_0^{-1}4\pi\rho_g$, since $U'/r$
+has a strictly positive lower bound and $\rho_g$ is bounded.
+This holds uniformly for small changes even with vacuum
+gaps. To prove \eqref{coer}, take a smooth potential and
+a smooth invariant cutoff $0\le\beta\le1$ to compact regular
+actions. Solve $D_0 u=\beta(1-P_0)V$ by integrating from
+pericenter. The integral is odd in $w$ and zero at both
+turns by reversibility and the mean condition. It is smooth
+by the transverse sections and $u/(x\cdot v)$ is smooth.
+For $A=x\cdot v$, $-D_0^2 A=(4\pi\rho_g+U'/r)A$.
+Expansion and an integration by parts give
+\[
+ \int p |D_0 u|^2\dz
+ =\int p A^2 |D_0(u/A)|^2\dz+
+        \int p(4\pi\rho_g+U'/r)u^2\dz .
+\]
+Thus $\int p\beta|(1-P_0)V|^2=-\int p u w V'$ is at most
+$\sqrt{q_0}\|D_0u\|_{L^2(p)}\|\nabla V\|_X$ by
+Cauchy--Schwarz in velocity and space. Use $\beta^2\le\beta$,
+exhaust regular actions and approximate in $\dot H^1$.
+Radial and circular exceptions have phase volume zero.
+
+Define $C u=\cP(pu)$ and $J B=w B(r)$. These maps between
+$L^2(p)$ and $X$ are bounded, by velocity integration and
+Sobolev duality for $C$, and the velocity identity for $J$.
+The range of $J$ has zero orbit mean, first for smooth fields
+by integrating a radial derivative over a period, then by density.
+On the zero-mean subspace $\|Cu\|_X^2\le q_0\|u\|_{L^2(p)}^2$
+by potential duality and \eqref{coer}.
+The group generated by $-D_0+JC$ is uniformly bounded on this
+subspace. Indeed it exists by bounded perturbation of transport,
+preserves the subspace, and conserves
+$\|u\|_{L^2(p)}^2-\|Cu\|_X^2$.
+For clarity, the spatial continuity equation for $pu$ has flux
+$\int vpu\dd v$ since $pJC u$ is odd. Hence the derivative of
+$\|Cu\|_X^2/2$ equals $\int p u w(Cu)(r)\dz$, the same as
+for $\|u\|_{L^2(p)}^2/2$. One may first use transport domain
+data and then pass by density, since the current is bounded
+in spatial $L^2$.
+
+Write $*_{+}$ for convolution from $t$ to the terminal time
+with argument $s-t$. Put
+\[
+ L_0(u)=-C S(-u)J,\qquad
+ L_1(u)=-C\exp(u(D_0-JC))J\quad (u\ge0).
+\]
+Then $(I-L_0*_{+})^{-1}=\mathcal R=I+L_1*_{+}$ by the
+two Duhamel identities, with both kernels uniformly bounded.
+We use the identities first on finite intervals. On infinite
+intervals they are applied to inputs integrable with every
+polynomial moment, for which the same integrals converge
+absolutely for almost every $t$.
+
+\subsection{Cancellation on two radial observations}
+Define
+\[
+ K_u(B,b)=\cP S(-u)[B(r)\partial_w b].
+\]
+Integration by parts in velocity against a potential test
+and Lemma~\ref{flow} give, on a common compact energy sublevel,
+\begin{equation}\label{rough}
+ \|K_u(B,b)\|_X\le C(1+u)
+  \min(\|B\|_X\|b\|_\infty,\ \|B\|_\infty\|b\|_2).
+\end{equation}
+Indeed up to a sign the pairing with a test field $Z$ is
+\[
+ \int b(z) B(r)\, Z(Y)\,\partial_wY\dz ,
+ \qquad Y=|\pi_x\Phi_{-u}z|.
+\]
+Use Cauchy--Schwarz, volume invariance and bounded velocity
+volume. At the origin the Cartesian form gives the same
+bound. With $b=Q(s)$ a gain is essential.
+
+\begin{lemma}\label{pair}
+For unit intervals $I_i=[i,i+1)$, $j\ge i\ge0$, the map
+\[
+ B\longmapsto\int_{I_j,\ s\ge t} K_{s-t}(B(s),Q(s))\dd s
+ \quad(t\in I_i)
+\]
+has $L^2_t X$ operator norm at most
+$C(1+j)^{-1/20}(1+j-i)^4$. Further time restrictions are
+allowed.
+\end{lemma}
+\begin{proof}
+Consider a single packet. Use coordinates $r,w,\ell$ and
+write $Q(s)$ as a sum of two smooth compact amplitudes
+times $e^{\pm is\om}$. Write $L=1+j-i$ and
+\[
+ D=\partial_w-\frac{\om_w}{\om_\ell}\partial_\ell
+\]
+at fixed $r$. Then $D\om=0$. For fixed input point,
+$J_0(u)=D Y$ is periodic in $u$ since the derivative of the
+period in this direction vanishes. It solves
+\[
+ J_0''=(-3\ell/Y^4-U''(Y))J_0+(D\ell)/Y^3,\quad
+                J_0(0)=0,\quad J_0'(0)=-1 .
+\]
+The maximum of $|J_0|,|J_0'|,|J_0''|$ is bounded below
+uniformly. Simultaneous vanishing would imply $D\ell=0$
+and contradict uniqueness for the homogeneous equation.
+Use compactness over a period and the packet support.
+The first three derivatives are uniformly bounded. Thus
+in any delay interval of length at most two the set
+$|J_0|\le 2d$ has length at most $C\sqrt d$ for $0<d<1$.
+Indeed subdivide into a bounded number of intervals on
+which one of the lower bounds holds, and apply the mean
+value or second divided difference estimate.
+
+Remove $|J_0|\le d$ with a smooth transition to $2d$.
+The removed time pairing costs $C L d^{1/4}$ times the two
+$L^2_t X$ norms, using the preceding length in the squared
+input integral and dropping the restriction for the output.
+On the rest use
+\[
+          W=\partial_\ell-\frac{Y_\ell}{J_0}D ,
+          \qquad W Y=W r=0,\qquad W\om=\om_\ell .
+\]
+Integrate by parts against the exponential with
+$W/(\pm is\om_\ell)$ for $j\ge1$. No derivative hits either
+observed field. The first and second derivatives of $Y$ cost
+$CL,CL^2$ respectively on these tori. The vector costs $CL/d$,
+its derivative costs $CL^3/d^2$, and the transition derivative
+costs $CL^2/d$. Including $\partial_wY$ the differentiated
+amplitude is bounded by $CL^4/(j d^2)$. Cauchy--Schwarz gives
+the corresponding pairing bound. These calculations start with
+smooth fields and extend by density. Choose $d=(1+j)^{-1/5}$,
+using \eqref{rough} at $j=0$.
+\end{proof}
+
+
+\subsection{Proof of Proposition~\ref{terminal}}
+Use the classical Cauchy theorem \cite{Pf,BBC} in either direction.
+Finite-time continuous dependence in $C^1$ for the spherical
+solutions used here follows directly on a slightly enlarged
+support. Supremum differences satisfy a Gronwall inequality
+by transport against the fixed comparison solution and radial
+Poisson integration. The field differences then tend to zero
+in $C^1$, and the characteristic equations and their first
+variations give $C^1$ convergence. A first-exit argument on
+the enlarged compact set justifies the support bound for
+initial supports in a common compact set, following all those
+labels in the comparison flow.
+
+At terminal time $S_1$ prescribe $g+Q(S_1)$, which is nonnegative.
+On the preceding interval set $f=g+Q+h$. The exact equations are
+\begin{align}
+ (\partial_t+D_0+B\partial_w)h&=-B\partial_w(g+Q),\qquad h(S_1)=0,
+                      \label{tr}\\
+ B&=\cP Q+ L_0*_{+}B+
+             \int_t^{S_1}K_{s-t}(B(s),Q(s)+h(s))\dd s . \label{adv}
+\end{align}
+Here $\partial_w g=-pw$. Take the weighted norm
+$\|B\|_a=\|e^{a(1+t)^\gamma}B\|_{L^2_t X}$ on a late interval
+$[t_0,S_1]$, with $4a$ smaller than the exponent in \eqref{free}.
+After $\mathcal R$, the $Q$ integral has operator norm $o(1)$
+as $t_0\to\infty$, uniformly in $S_1$. Indeed the weighted
+block matrix is bounded by
+\[
+ C(1+j)^{-1/20}(1+j-i)^5
+  e^{-a((1+j)^\gamma-(1+i)^\gamma)}\qquad(j\ge i).
+\]
+The sum in $i$ is at most $C_a(1+j)^{-1/20+6(1-\gamma)}$
+by concavity. Row sums for $j\le 2i+2$ obey the analogous
+bound in $i$, with the remainder exponentially summable.
+Apply Schur's test. For the $h$ term, under the bootstrap
+$\|h(s)\|_\infty\le e^{-a(1+s)^\gamma/4}$, use
+\eqref{rough} and the integrable majorant
+$C(1+s-t)^2 e^{-a(1+s)^\gamma/4}$ on $s\ge t$ after weighting
+and inversion. Both operator norms tend to zero.
+
+Bootstrap as well support inside a slightly enlarged compact
+energy sublevel with a strict initial margin. We obtain
+$\|B\|_a\le 2\|\mathcal R\cP Q\|_a\le \delta(t_0)$ where
+$\delta(t_0)\to0$ uniformly. Equation \eqref{tr}, bounded
+source velocities and Lemma~\ref{flow} give
+\[
+ \|h(t)\|_2\le C\int_t^{S_1}(1+s)\|B(s)\|_X\dd s
+     \le C\delta(t_0)e^{-a(1+t)^\gamma/2}.
+\]
+Spatial Newton integration split at an optimized radius
+bounds $\|\cP h\|_\infty\le C\|h\|_\infty^{1/3}\|h\|_2^{2/3}$
+by bounded velocity volume. Hence
+$\|B(t)\|_\infty\le C e^{-4a(1+t)^\gamma}
++C\delta(t_0)^{2/3} e^{-5a(1+t)^\gamma/12}$.
+Integrating \eqref{tr} in supremum norm now improves the
+bootstrap. Integrating $\dot E=v\cdot B$ improves the support
+bound. Radial Poisson integration and \eqref{free} then give
+$\|B(t)\|_{C^1}\le C e^{-a(1+t)^\gamma/4}$.
+All estimates therefore hold on $[t_0,S_1]$ with $t_0$
+fixed sufficiently large.
+
+For a true characteristic $Z(s)$ use $Y(s)=\Phi_{-s}Z(s)$.
+Its equation is
+\[
+ \dot Y(s)=D\Phi_{-s}(\Phi_s Y(s))
+            (0,B(s,\pi_x\Phi_s Y(s))).
+\]
+Cut this vector field off smoothly in the stationary energy
+outside the enlarged support, with transition still below
+escape energy. The preceding work bound and strict margins
+make this immaterial for occupied labels. The $C^1$ norm
+is bounded by $C(1+s)^4\|B(s)\|_{C^1}$ by Lemma~\ref{flow}.
+Thus the maps from $t$ to $S_1$ and their inverses are
+$C^1$ close to the identity with stretched exponential tail
+error, uniformly in the endpoint. Composing the terminal
+function $g+q$ with this map at $\Phi_{-t}z$ gives $f(t,z)$,
+also across the vacuum boundary by transport of the support.
+This proves the derivative bound.
+
+Let $S_1\to\infty$. Local uniform compactness follows from
+these bounds and the equation, and fields converge locally
+in time in $C^1_x$ along the subsequence by radial integration.
+On any bounded time interval the interaction maps and their
+derivatives converge by their ordinary differential equations.
+For fixed starting time one can truncate at any late time
+with a uniformly small $C^1$ error for the forward interaction
+maps, by composition on the left with a near-identity map.
+Their uniformly bounded inverses converge as well, using the
+limiting diffeomorphism or its inverse derivative formula.
+This proves $C^1$ convergence of the distributions on compact
+time intervals, extending to zero by finite-time theory.
+For each closed terminal support label $z$ the state at late
+time $t$ is $\Phi_t$ applied to the inverse interaction map
+at $z$. Its difference from $\Phi_t z$ tends to zero uniformly
+by Lemma~\ref{flow}. The diffeomorphism assertion follows.
+Mass and energy agree with those of $g$ by the terminal
+condition, since $\int Q=\int E Q=0$ and the quadratic
+field correction tends to zero by \eqref{free}.
+
+For uniqueness let $\Delta$ denote differences of two solutions
+in the claimed class. Both supports are on a common sublevel
+strictly below escape at late times. Otherwise compactness
+would give a limiting occupied state of energy at least
+$U(\infty)$, by taking a sequence of late times. On every
+fixed forward interval the translated trajectory converges
+to the stationary trajectory from that state, by uniform field
+convergence. This trajectory must stay bounded by the common
+support bound, which is impossible. Indeed the effective
+potential has a single minimum for $\ell>0$, then increases
+to $U(\infty)$ from below. For $\ell=0$ the same escape
+conclusion follows by following the line through the origin.
+First pass to \eqref{adv} with infinite
+endpoint at each fixed $t$ by the rapid bounds. The transported
+terminal error tends to zero in $X$ by the phase $L^2$ bound
+on common supports. In the true flow of the first solution,
+the difference has source $-\Delta B\,\partial_w f_2$.
+The terminal difference tends to zero in phase $L^2$, so
+\[
+ \|\Delta h(s)\|_2\le C\int_s^\infty(1+u)^l
+                           \|\Delta B(u)\|_X\dd u
+ \le C (1+s)^{l+1} e^{-a(1+s)^\gamma}\|\Delta B\|_a
+\]
+for some $l$ and a smaller $a>0$. The last estimate follows
+by splitting at $2s+2$ and using Cauchy--Schwarz. Now apply
+$\mathcal R$ and the weighted estimates on a late interval.
+The terms containing $\Delta B$ are absorbed as before.
+For the term with $B_2,\Delta h$, the second bound of
+\eqref{rough} after inversion costs at most
+\[
+ C\|\Delta B\|_a
+ \left\|\int_t^\infty (1+s)^{l+3}\|B_2(s)\|_\infty\dd s
+                              \right\|_{L^2(t\ge t_0)} .
+\]
+This tends to zero relative to $\|\Delta B\|_a$. Thus the
+solutions coincide first on a tail, then everywhere.
+
+All compactness and tail estimates apply along a converging
+family of the specified finite inputs with uniform constants.
+The limit is identified by uniqueness, including its interaction
+maps. On late tails the field bounds are uniform in $C^1\cap X$,
+also integrable. This proves the asserted continuity and
+Proposition~\ref{terminal}. In particular a compact terminal
+subset lying strictly inside a radial bound under all stationary
+orbits remains within that bound at late times for nearby
+problems if the margin is uniform. At finite times the actual
+image must be checked separately.
+
+
+\section{An isolated pulse at large delay}\label{isolated}
+Fix one finite stationary star of the previous section with
+outer radius strictly below $a$, and a vacant annulus $a<r<b$.
+Write $M$ for its mass. Choose a smaller open interval about
+$r_c\in(a,b)$ and add to the law
+\[
+       g_{\rm sh}=m\,\chi(\ell)P(H_0-E).
+\]
+Choose $\chi$ positive on a short interval about $Mr_c$ and
+zero outside its closure. At $m=0$ choose $H_0$ slightly
+above the circular minimum for these momenta, so all these
+orbits, including the closure, stay in the smaller interval.
+This is possible since the effective potential has derivative
+$(rM(r)-\ell)/r^3$, of one sign on either side of its minimum.
+For small $m$ the margins persist. The old stationary field
+is unchanged inside $a$ by the radial equations. We use $m$
+as an amplitude, so the actual mass of this layer is between
+two fixed positive multiples of $m$. Add the undelayed packet
+$q=m A(E,\ell)\cos\theta$ on an interior eccentric action
+patch of the layer, with $A\ge0$ nonzero, chosen small so
+$|q|\le g_{\rm sh}/4$. Condition \eqref{freq} holds by
+closeness to Kepler motion on the patch.
+Use $g$ for the combined equilibrium and $B$ for deviation
+from its field.
+
+\begin{proposition}\label{delay}
+Let $0<\alpha<1$, $D=1/(m\log^{2+\alpha}(1/m))$. For small enough $m$
+the terminal solution for this undelayed packet extends over
+$[-D,\infty)$ with the old star stationary and the entire layer
+strictly in $a<r<b$, with uniform margins. Writing $f_{\rm sh}$
+for the layer,
+\begin{align}
+ \|f_{\rm sh}(-D)\|_{C^1}&\le C m(1+D),\label{smallinitial}\\
+ \sup_{t\ge-D}\|B(t)\|_{C^1\cap X}+
+            \int_{-D}^\infty\|B(t)\|_\infty\dd t&\le C m .
+                                                        \label{work}
+\end{align}
+For some fixed $\eta,c_1>0$ independent of $m$,
+\begin{equation}\label{pulse}
+   \|F_f(t)\|_2^2-\|F_g\|_2^2\ge c_1 m
+                                  \qquad(0\le t\le\eta).
+\end{equation}
+Constants may depend on the old star, chosen annulus and packet.
+\end{proposition}
+
+\subsection{The forward half and the signal}
+Apply Proposition~\ref{terminal}, uniformly down to $m=0$.
+For clarity on separation, in its finite terminal construction
+on a common late tail, both populations are confined to their
+respective radial regions by the interaction map estimates,
+uniformly in the endpoint. For the old star the outer mass
+has zero force inside by spherical symmetry. Its evolution
+is therefore exactly stationary by Cauchy uniqueness. These
+properties pass to the limit. From the common late starting
+time back to zero they persist for small $m$ by finite-time
+dependence, including dependence of the trajectories on the
+whole compact packet and layer region at $m=0$.
+One can equivalently use the interaction label description
+on any fixed interval starting at the late time, followed
+by the finite backward flow.
+
+Thus $h$ from \eqref{tr} vanishes off the exterior layer
+region. There the source in that equation costs at most
+$Cm(1+t)\|B(t)\|_\infty$ since it involves only $g_{\rm sh}$
+and $Q$. Integrate from infinity using the uniform tail bound
+on $B$ to get $\|h(t)\|_\infty\le Cm e^{-c t^\gamma}$.
+Now \eqref{free} and Poisson integration give the same bound
+for $\|B(t)\|_{C^1\cap X}$, and reintegration gives
+$\|h(t)\|_\infty\le C m^2 e^{-c' t^\gamma}$.
+At $t=0$ the interaction formula also gives
+$\|f_{\rm sh}(0)\|_{C^1}\le C m$ using the uniformly bounded
+map derivatives and the layer terminal norm.
+
+At zero,
+\[
+  \|F_f(0)\|_2^2-\|F_g\|_2^2
+             =-8\pi\int U q\dz+O(m^2).
+\]
+The stationary potential here may be shifted by a constant.
+On each eccentric orbit $U(r(\theta))$ is strictly increasing
+for $0<\theta<\pi$, even in $\theta$, so its integral against
+$\cos\theta$ is strictly negative by integration by parts.
+Phase integration at fixed actions uses uniform angle, since
+$\dd r\dd w=\dd E\dd r/|w|$ on each branch. At $m=0$ the
+coefficient divided by $m$ has a strictly positive limiting
+value. By continuity the sign and a fixed fraction of the
+size persist over a short common interval, proving \eqref{pulse}.
+
+\subsection{Time integration at the moving observation}
+Use forward notation for the reversed problem, with time
+$t\ge0$ meaning physical time $-t$ and velocities reversed.
+In these variables $Q(s)=S(s)q$ because $q$ was even in
+radial velocity at focus. The following bound is for the
+unperturbed combined equilibrium flow. It holds with constants
+uniform for small $m$ on the fixed action patch.
+
+\begin{lemma}\label{echo}
+For any bounded radial field $b(s,r)$ and $t\ge0$,
+\[
+ \left\|\int_0^t\cP S(t-s)
+              [b(s,r)\partial_w Q(s)]\dd s\right\|_\infty
+ \le C m(1+t)\log^2(2+t)\sup_{0\le s\le t}\|b(s)\|_\infty .
+\]
+\end{lemma}
+\begin{proof}
+Normalize the last supremum to one. At radius $R$ the enclosed
+mass integral, up to constants, is a sum of terms
+\begin{equation}\label{ind}
+ m\int_0^t\int b(s,r)\,(A_0+s A_1)(r,w,\ell)
+ e^{\pm is\om}\,{\bf1}_{r(\theta+(t-s)\om;E,\ell)<R}
+                         \dd r\dd w\dd\ell\dd s ,
+\end{equation}
+with uniformly smooth compact amplitudes. The factor $R^{-2}$
+is harmless since the indicator is zero at small radii.
+The Fourier coefficients $c_n(E,\ell;R)$ of the indicator
+as a function of the angle have modulus at most one. At fixed
+$r,w$ their variation in $\ell$ is bounded independently of
+$n,R$, locally on the given regular charts, where
+$E=w^2/2+\ell/(2r^2)+U(r)$. We give details because turning
+points move.
+
+For a partial interval of allowed angles its endpoints are
+$\pm\theta_R$, with $0<\theta_R<\pi$, and the coefficients
+are $\theta_R/\pi$ and $\sin(n\theta_R)/(\pi n)$.
+Continue $\theta_R$ by zero or $\pi$ for the empty or full
+interval. Away from turns it has bounded derivatives. At
+either turn its distance to the endpoint angle equals a
+smooth bounded factor with bounded derivatives times
+\[
+      \sqrt{(E-U(R)-\ell/(2R^2))_+}.
+\]
+Indeed $r(\theta)$ is even about a turn with uniformly
+nonzero second derivative there, and the radial energy
+difference has a simple zero in radius. The expression under
+the positive part is affine in $\ell$ at fixed $r,w,R$.
+Its positive square root has uniformly bounded variation
+there, even when the slope tends to zero. Finitely many
+localized charts in $r,w,\ell,R$ suffice, taking $R$ in
+the compact range of the patch or using a constant indicator.
+This proves the claim.
+
+Replace the indicator by its Fej\'er mean of degree
+$N_1=\lceil(2+t)^4\rceil$. Its angular $L^1$ error is at
+most $C N_1^{-1/2}$ uniformly on each orbit by bounded
+variation and the first absolute moment of the Fej\'er
+kernel. The phase integral of this error is bounded by the
+same order, since at fixed actions the shift is an angle
+translation. Thus its total cost is at most
+$C m(1+t)^2 N_1^{-1/2}$.
+For each retained mode the factor $e^{in\theta}$ costs $O(|n|)$
+in differentiating the amplitude, offset by
+$|c_n|\le C/(1+|n|)$. The variation bound just proved and
+\eqref{freq} permit one integration by parts in $\ell$ at
+fixed $r,w$, with no derivative on $b$. Including the trivial
+bound, the cost at each $s$ is at most
+\[
+       C m(1+s)(1+|\pm s+n(t-s)|)^{-1}.
+\]
+For $n=\pm1$ with zero slope in $s$ the denominator is $1+t$.
+For the other modes the time integral of the reciprocal is
+at most $C\log(2+(|n|+1)t)/(1+|n|)$ by the affine change of
+variable. Summing gives the lemma.
+\end{proof}
+
+
+
+\subsection{Removing the stationary part of the second-order error}
+We now prove the long backward estimate. The point of the
+correction below is that a field of order $m^2$ sustained
+throughout the delay cannot be put into an estimate costing
+two powers of time on a sheared distribution. We include its
+stationary part in the reference dynamics.
+
+We work in reversed time on an enlarged compact exterior
+orbit region, separated from the old star and from the
+two edges of the annulus. Use nested enlargements with
+positive margins. All angular momenta here are strictly
+positive, but circular motions must be included.
+Write $g_s=g_{\rm sh}$ and let $h_0$ denote the shell error
+at focus after velocity reversal. We use the following
+regularity facts.
+
+\begin{enumerate}
+\item $\|h_0\|_{C^l}\le C_l m^2$ for each fixed $l$.
+Indeed on the forward half, $h$ itself has the rapid
+$O(m^2)$ bound proved above. If its derivatives through order
+$l-1$ have this bound with possibly smaller exponent, radial
+Poisson integration gives order $l$ bounds
+$C_l m e^{-c_l t^\gamma}$ for $B$ on the annulus, by
+\eqref{free} with spatial derivatives. For the latter, integrate
+in the same compact charts, allowing fixed polynomial time
+losses before decreasing the exponent. True trajectories from
+time $t$ to $s\ge t$ on the region of interest have derivatives
+through order $l$ bounded by a polynomial in $1+s$.
+In fact in the interaction variables of Proposition~\ref{terminal}
+all derivatives of the vector field through order $l$ have
+integrable bounds, using the same rotation formula as in
+Lemma~\ref{flow} differentiated any fixed finite number of times.
+Flows in interaction variables have bounded derivatives by
+successive variation equations. Integrate \eqref{tr} along
+these paths from infinity, with source $B\partial_w(g_s+Q)$
+of order $m^2$ with rapid decay in $C^l$. Differentiation
+under the integral proves the induction. The field vanishes
+outside the layer region, and the estimates may be localized
+using a larger stationary action cutoff. The occupied and
+source orbits have strict margins there by the work bound.
+\item On this region stationary radial flows have smooth
+normalized angle actions $\Psi_\phi=\Phi_{\phi/\om}$ in
+$(r,w,\ell)$, periodic with period $2\pi$. This is a smooth
+map in the state and $\phi$ even at a circular state, by
+the period formula and finite-time evolution. Write $P$ for
+averaging a function over this action. For $S(t)$ as above
+and each fixed $k_1,l$ we have, for some finite $L$,
+\begin{equation}\label{mix}
+ \|\cP (S(t)-P)u\|_{C^l}\le C(1+t)^{-k_1}\|u\|_{C^L},
+                  \qquad t\ge0 .
+\end{equation}
+Here $u$ is spherical and supported on the indicated region.
+Indeed the Fourier series of $u(\Psi_\phi z)$ has smooth
+coefficients with arbitrarily many powers of mode decay
+at the cost of finite derivatives, uniformly including
+circular points. The zero coefficient gives $P$. For
+the other coefficients integrate in $\ell$ using
+\eqref{freq}, after taking the needed spatial derivatives.
+This proves the density estimate and hence \eqref{mix}.
+Condition \eqref{freq} holds on the entire layer region by
+the Kepler formula and smooth convergence, including at
+circular points by the period formula.
+\item These bounds hold uniformly for a change of the radial
+potential of order $O(m^2)$ in every required finite norm
+on the region. The new period, normalized flow for bounded
+angles, and averaging operator differ by $O(m^2)$ with
+finite derivative losses on the input. To see uniform
+dependence interpolate the potentials linearly on $[0,1]$
+and differentiate the root and period constructions in
+Lemma~\ref{flow}. At double roots the smooth even extension
+commutes with the parameter derivative by the same Taylor
+argument, using finitely many additional derivatives.
+Every parameter derivative has a factor from the potential
+difference. Ordinary variation of a bounded-time flow
+gives the assertion for $\Psi$. For arbitrary $t$, writing
+$S(t)u=u(\Psi_{-\om t}z)$ gives for fixed $l$
+\begin{equation}\label{diff}
+ \|(\widetilde S(t)-S(t))u\|_{C^l}
+      \le C m^2(1+t)^{l+1}\|u\|_{C^{l+1}},
+\end{equation}
+where the tilde denotes the changed potential.
+\end{enumerate}
+
+With $D_0$ the original stationary transport, define
+\begin{align*}
+ R(t)&=-F_{Q(t)}\partial_w(g_s+Q(t)),\\
+ H_2&=h_0+\int_0^\infty S(-s)R(s)\dd s,\qquad H_c=P H_2,\\
+ C_2(t)&=-\int_t^\infty S(t-s)R(s)\dd s .
+\end{align*}
+All three functions $H_2,H_c,C_2$ are $O(m^2)$ in each fixed
+finite norm by the preceding estimates, with rapid decay for
+$C_2(t)$. Also $(\partial_t+D_0)C_2=R$. Take the changed
+potential to be $\widetilde U=U+U_{H_c}$, with the tilde used
+for all its stationary objects. It is enough to work on the
+given enlarged orbit region. Even if $H_c$ is signed, the
+circular minima there remain strictly nondegenerate, and all
+the estimates apply. Our approximate layer is
+\[
+      f_a(t)=\widetilde S(t)(g_s+q+H_2)+C_2(t).
+\]
+It agrees exactly with the reversed data at zero. Its field
+relative to the changed reference is
+\begin{align*}
+  F_{f_a}-F_{g_s}-F_{H_c}&=b_*+b_0(t),\\
+  b_*&=\cP\big(\widetilde P(g_s+q+H_2)-g_s-H_c\big),\\
+  b_0(t)&=\cP\big((\widetilde S(t)-\widetilde P)(g_s+q+H_2)
+                                      +C_2(t)\big).
+\end{align*}
+In particular, with constants independent of the delay,
+\begin{equation}\label{approx}
+ \|b_*\|_{C^1}\le C m^3,\qquad
+ \|b_0(t)-F_{Q(t)}\|_{C^1}\le C m^2(1+t)^{-12}.
+\end{equation}
+The first assertion follows from the difference of projections.
+For the second, the $H_2$ and $C_2$ terms follow directly.
+On $g_s+q$ the difference of the two mixing expressions is
+bounded both by $C m^3(1+t)^2$ by \eqref{diff} and by
+$C m(1+t)^{-26}$ by \eqref{mix}. Take their geometric mean.
+
+Write $b=F_{f_{\rm sh}}-F_{f_a}$ and $u=f_{\rm sh}-f_a$ in
+reversed time. Until a first exit of the true layer, the old
+star stays stationary as before. Then $u(0)=0$ and
+\begin{equation}\label{err}
+ (\partial_t+\widetilde D_0+(b_*+b_0+b)\partial_w)u
+       =-(b_*+b)\partial_w f_a-\mathcal E ,
+\quad
+ \mathcal E=R+F_{H_c}\partial_w C_2+b_0\partial_w f_a .
+\end{equation}
+We have
+\begin{equation}\label{source}
+ \|\partial_w f_a(t)\|_\infty\le C m(1+t),\qquad
+ \|\mathcal E(t)\|_\infty\le C m^3(1+t)^{-8}.
+\end{equation}
+Indeed the difference $f_a-g_s-Q$ costs at most
+$C m^2(1+t)^2$ in $C^1$ by \eqref{diff}. Pair this with
+the rapid $O(m)$ field of $Q$, and apply \eqref{approx}
+to the other term after canceling $R$.
+
+\subsection{Closing the long interval}
+Bootstrap $\|b(t)\|_\infty\le K m^3$ on $[0,D]$, as well as
+confinement of the layer in the enlarged orbit region.
+Write $U_1(t)=\|u(t)\|_\infty$. Integrating \eqref{err}
+along true trajectories gives
+\begin{equation}\label{u1}
+           U_1(t)\le C m^3+C_K m^4(1+t)^2.
+\end{equation}
+Now use stationary Duhamel for $\widetilde D_0$ to estimate
+$b$ itself. All sources are on a compact annular invariant
+region for this flow, with room in the choice of enlargements.
+The $\mathcal E$ term costs $C_0 m^3$ by direct integration.
+For the term $(b_*+b)\partial_w f_a$, decompose
+\[
+ f_a=\widetilde g_s+\widetilde S(t)\widetilde q + f_r,\qquad
+              \|f_r\|_{C^1}\le C m^2(1+t).
+\]
+Here $\widetilde g_s,\widetilde q$ are the same layer law
+and packet formulas in the changed potential. They differ
+at time zero from $g_s,q$ by $O(m^3)$ in $C^1$ by the regular
+charts on the packet and smoothness of the law. Transport of
+the differences and of $H_2$, together with $C_2$, gives the
+display. Apply Lemma~\ref{echo} in the changed potential to
+the packet and the direct bound to the other two terms.
+The total cost is
+\[
+       C_K m^3\big[m(1+D)\log^2(2+D)+m^2(1+D)^2\big].
+\]
+Finally the integral involving $(b_*+b_0+b)\partial_w u$
+is bounded by
+\[
+   C\int_0^t (1+t-s)
+       \big[C_K m^3+C m(1+s)^{-12}\big]U_1(s)\dd s .
+\]
+To see this, integrate by parts in $w$ against the indicator
+of the observed ball. The radial delta function times
+$\partial_w|\pi_x\widetilde\Phi_{t-s}z|$ has integral bounded
+by $C(1+t-s)$ on the given compact region. Use the normalized
+radial flow derivative bound and change variables to the
+observed phase point, with bounded speeds and volume
+preservation. One can first smooth the indicator.
+The last integral is at most
+\[
+       C_K\left[m^4(1+D)+m^6(1+D)^2+m^7(1+D)^4\right]
+\]
+by \eqref{u1}. In particular the decaying part of the field
+is paired with $U_1(s)$ at its own time, before any supremum
+in time is taken.
+
+For fixed $K$ all these costs except $C_0 m^3$ are $o(m^3)$
+by $m(1+D)\log^2(2+D)\to0$. Choose $K>2C_0+1$, then $m$
+small enough. This improves the field bootstrap. The time
+integral of $\|F_{H_c}+b_*+b_0+b\|_\infty$ is $O(m+m^2 D)=O(m)$.
+This is the actual deviation from the original stationary
+force, so conservation of $\ell$ and the energy work bound
+preclude first exit through the fixed orbital margins. The
+augmented reference was used only in this estimate of the
+flow. The actual equation has the original Newton interaction.
+By \eqref{approx}, \eqref{u1} and radial Poisson integration,
+the field $B'=b_*+b_0+b$ relative to the changed potential
+obeys
+\begin{equation}\label{derB}
+ \|B'(t)\|_{C^1}\le C(m(1+t)^{-12}+m^3+m^4(1+t)^2),
+ \qquad \int_0^D(1+t)\|B'(t)\|_{C^1}\dd t=o(1).
+\end{equation}
+Indeed $m^4(1+D)^4=o(1)$. Together with the fixed $O(m^2)$
+change of reference this proves \eqref{work}, also in $X$
+by compact support of the actual field deviation.
+
+\paragraph{Derivative of the long flow.}
+We need linear growth, including at circular trajectories.
+In the radial space $(r,w,\ell)$ let $\Psi_\theta$ be the
+periodic action of the changed stationary radial flow for duration
+$\theta/\om$, suppressing tildes on this action and frequency. Its first two derivatives are uniformly bounded
+for all angles on this compact invariant neighborhood by
+periodicity and Lemma~\ref{flow}, including circular points.
+For a true radial state $Z$ put
+\[
+     \dot\varphi=\om(Z),\qquad y=\Psi_{-\varphi}Z,\qquad
+     \dot y=D\Psi_{-\varphi}(Z)(0,B'(t,r),0).
+\]
+The last identity follows by cancellation of the stationary
+flow. In variables $y,\varphi$ we have $\dot\varphi=\om(y)$
+and the derivatives of the $y$ equation in both variables
+cost at most $C\|B'(t)\|_{C^1}$. 
+Differentiate these equations backwards, with $\varphi(t)=0$ and
+an arbitrary unit terminal variation including $\ell$.
+They imply
+\[
+ |\delta y(s)|\le 1+C\int_s^t\|B'(u)\|_{C^1}
+        \left(|\delta y(u)|+\int_u^t|\delta y(v)|\dd v\right)\dd u.
+\]
+Integrate this inequality in $s$ over $[0,t]$. The last
+two contributions cost at most
+\[
+ C\left(\sup_{u\le t}u\|B'(u)\|_{C^1}
+        +\int_0^t u\|B'(u)\|_{C^1}\dd u\right)
+          \int_0^t|\delta y(v)|\dd v .
+\]
+The coefficient is $o(1)$ by \eqref{derB}. Consequently
+$\int_0^t|\delta y|\le 2t$, $|\delta\varphi(0)|\le Ct$,
+and $|\delta y(0)|\le 1+Ct$ by the same inequality and
+the bounded field norm. Reconstructing $Z(0)$ costs at most
+$C(1+t)$. Since the data at focus have $C^1$ norm $O(m)$
+on this layer and $r$ stays away from zero, we get
+\eqref{smallinitial} in physical coordinates. This completes
+Proposition~\ref{delay}.
+
+
+\section{Connecting successive populations}\label{connect}
+We detail the geometry because smallness of the force from
+a new population by itself says nothing about the largest
+radius of its particles.
+
+Normalize the first smooth core to mass and radius one.
+Choose $1<a_1<a_2<\cdots\uparrow R_+<1+\eps/4$, with
+$R_+<1.1$, and set $I_j=(a_j,a_{j+1})$. At step $j$ the
+new layer of Section~\ref{isolated} is placed near the
+midpoint $c_j$ of $I_j$. Its stationary angular momentum
+interval contains $M_{\rm old}c_j$, and all its stationary
+radii lie in the middle third of $I_j$. We take all masses
+sufficiently small that the total stationary mass stays
+below two and the depth $U(\infty)-U(0)$ stays within a
+fixed bound. These strict controls are possible by summable
+changes of the finite equilibria. The first core can be
+chosen with a bound depending only on the prescribed star.
+
+Suppose the current finite solution and its terminal equilibrium
+are strictly inside $a_j$ with a uniform margin at all positive
+times. By the shell theorem one can add the isolated layer
+of Proposition~\ref{delay}, shifting its focus to $D_j$,
+with no effect on the current solution. Indeed the total
+mass inside the layer is exactly the equilibrium interior
+mass, and the layer exerts zero force inside. Here one uses
+only the exterior portion of Proposition~\ref{delay}, replacing
+its stationary interior by the current solution. Thus the
+sum is an exact solution. It is also the terminal solution
+of Proposition~\ref{terminal} for the new equilibrium, with
+the old packets and a new packet of delay $D_j$. On the old
+tori the stationary force and the centrally normalized
+potential are unchanged. In the exterior the new equilibrium
+is the one used in Proposition~\ref{delay}. Uniqueness applies
+because both errors have rapid tails with finite constants
+for the now fixed $D_j$. All packet inequalities hold with
+slack on their supports.
+
+\paragraph{The first connection.}
+For $j=1$, first take the zero layer mass limit for geometry.
+Pick $b_0$ between the middle third of $I_1$ and $a_2$.
+Use in \eqref{law} a cutoff positive on $(\ell_0,L)$ with $c_1<L<b_0$ and
+$\ell_0>0$ so small that this interval contains angular
+momenta of strictly occupied core orbits, and
+\[
+           H(\ell)=U_{\rm core}(b_0)+\ell/(2b_0^2).
+\]
+Take the layer patch narrow enough to overlap this region
+strictly at its circular minimum. For $\ell_0\le\ell\le L$ all
+effective minima occur strictly inside $b_0$, and their
+values are uniformly below $H(\ell)$. The outer turning
+radius at cutoff is $b_0$. All cutoffs are below the
+potential at infinity with strict margin. These properties
+with an outer bound strictly below $a_2$ persist for the
+small added layer and then for a sufficiently small positive
+coefficient of the connecting law. Its positive phase region
+meets the core and layer. At $a_2$ the effective potential
+is above the cutoff by a uniform positive margin.
+The integral in time of the supremum of the field change
+from stationarity can be made arbitrarily small by first
+taking the layer small in \eqref{work}, then the connecting
+coefficient small by Proposition~\ref{terminal}. Thus all
+connecting labels stay strictly inside $a_2$ by the energy
+work argument given below.
+
+\paragraph{Later connections.}
+For $j\ge2$, denote the equilibrium potential after adding
+the isolated layer and before connecting by $U^0$, and its
+enclosed mass by $M^0(r)$. For $\ell>0$ let $s(\ell)$ be
+the circular radius in this potential, that is,
+$s M^0(s)=\ell$. On the region used here this is a regular
+Gevrey inverse. Put $W_\ell^0(r)=U^0(r)+\ell/(2r^2)$.
+For the connecting law take
+\[
+               H(\ell)= W_\ell^0(s(\ell))+h_j .
+\]
+Choose the angular cutoff positive on the interval mapping
+under $s$ to an open interval containing $c_{j-1},c_j$,
+with endpoints a quarter of the corresponding width in
+from $a_{j-1},a_{j+1}$. If necessary include the actual
+circular radii of the centers of the two action patches.
+They can be kept inside these margins by choosing all layer
+and connecting masses small at the steps where they are
+introduced. Concretely, the previous layer law is positive
+around its former circular action, and the location of the
+minimum for this action changes continuously under its own
+mass and its connection. The new exterior layer leaves
+this previous minimum unchanged.
+
+For these circles take a fixed small $h_j>0$ below one
+quarter of the increase of $W_\ell^0$ to either endpoint
+$a_{j-1},a_{j+1}$ and below one quarter of the energy
+distance to escape. The required lower bounds can be fixed
+in advance from the radii. In fact on $[a_{j-1},a_{j+1}]$
+the derivative of $r M^0(r)$ is at least $1/2$ (the original
+core retains at least this much mass inside $a_1$ by the
+summable stationary changes). Integrating the derivative
+of $W_\ell^0$ gives a lower bound
+$|r-s|^2/(4 R_+^3)$ for the increase. Also
+$U^0(\infty)-W_\ell^0(s)\ge M^0(s)/(2s)$.
+The new law is fixed before sending its coefficient to zero.
+For a sufficiently small coefficient the new potential has
+the same strict margins, with losses at most $h_j/2$ in
+potential comparisons.
+
+Each such law has connected positivity set. At fixed $\ell>0$
+its radial section in $(r,w)$ consists of the interval
+between turning radii with an open interval of velocities
+about zero. The circular minimum provides a continuous
+section and angular orientations are connected. This includes
+the first connection. Both old and new laws intersect the connector
+strictly at interior actions near their respective circles,
+which persists under the small change of potential. The
+old laws themselves retain their strict intersections, and
+their energy cutoffs above the effective minima on their
+closed angular ranges. For the core this follows directly
+from its isotropic form and prescribed central potential.
+Consequently the full positive set of the terminal equilibrium
+is connected. Its origin has positive density in phase space.
+The same holds for $g+q$ by the strict packet inequalities,
+which are retained by continuity with the same packet
+amplitudes and delays on their compact charts.
+
+\paragraph{Confinement of the new labels.}
+Write $B^{(i)}$ for the actual field minus its own terminal
+equilibrium field after step $i$, including the connection.
+At the end of step $i$ we may require
+\begin{equation}\label{outside}
+  \int_0^\infty\sup_{r\ge a_i}|B^{(i)}(t,r)|\dd t<\tau_i
+\end{equation}
+with any prescribed positive $\tau_i$, by first choosing
+$m_i$ small. Before connection the old difference is zero
+there, by mass equality and confinement. The new contribution
+is $O_i(m_i)$ by \eqref{work}. The connection changes the
+deviation by arbitrarily little in $L^1_t C^1_x$.
+In particular $\tau_{j-1}$ may be chosen in advance so small
+that $2 V\tau_{j-1}< h_j$, where $V$ exceeds the speed of
+any particle of energy below the stationary escape energy
+by a common margin of safety in speed. For instance choose
+$V^2>2\sup(U(\infty)-U(0))+2$ over the stationary family.
+The numbers $h_j$ above need only the fixed radii and core
+mass lower bound.
+
+After adding layer $j$ and its connection, the corresponding
+work integral on $r\ge a_{j-1}$ is less than $2\tau_{j-1}$
+by \eqref{outside}, \eqref{work} and terminal continuity.
+Follow a connecting label backwards from late times. Its
+energy in the new stationary potential tends to its terminal
+energy, at most $H(\ell)$. While between the two bounding
+radii and below escape, its energy changes by at most
+$2V\tau_{j-1}$. This is strictly less than the margins to
+escape and to the effective potential at either radius,
+so first exit is impossible. The margins also give a strict
+uniform spatial buffer by compactness. The same reasoning
+at the first connection uses the whole space and only the
+outer radius. This treats every new label, regardless of
+its phase density.
+
+\paragraph{Confinement of the old labels.}
+For all the preexisting laws, including the isolated new
+layer, the closures of their positive sets in the perturbed
+stationary potential lie arbitrarily close to the corresponding
+old closures for small connecting coefficient. Indeed the
+cutoff inequalities and compact supports pass to the limit,
+and the closed inequalities describe those closures by the
+strict minimum margins and the choice of angular cutoffs.
+Their stationary trajectories stay strictly inside $a_{j+1}$
+uniformly by invariance. For late times use the uniform
+label estimate of Proposition~\ref{terminal}. For the remaining
+compact interval, that proposition gives continuity of the
+maps from terminal labels, and at zero connecting coefficient
+the actual solution has a strict uniform buffer at $a_{j+1}$.
+This proves confinement for all positive times. The same
+argument preserves a common speed bound, allowing a summable
+increase of the bound for old labels at the finite steps and
+taking a larger fixed initial allowance for the uniformly
+bounded new layer and connector speeds. In particular the
+new isolated layer speed bound can be chosen independent of
+its width, by the bounded stationary depths and the work
+estimate in its proof. Positivity at the origin persists
+because spherical characteristics fix $(0,0)$.
+
+We have therefore obtained another finite connected solution
+with the strict radial bound required to repeat the construction.
+At no step is the new coefficient required to be bounded
+below independently of the previous delays.
+
+
+\section{One datum and infinitely many pulses}
+We finish the proof of Theorem~\ref{main}. Let $f_j,g_j$ be the
+finite solution and its stationary comparison after connection
+$j$. Start with the smooth stationary core for both. All
+finite solutions have the mass of their comparisons. Put
+\[
+     L_j(t)=\|F_{f_j}(t)\|_2^2-\|F_{g_j}\|_2^2 .
+\]
+Choose $\alpha_j\downarrow0$ in $(0,1)$. At the isolated step the new $L$ is
+exactly the sum of the old $L$ and the isolated contribution
+in \eqref{pulse}. In fact the old deviation vanishes above
+$a_j$ and the layer deviation vanishes below it. Each sees
+the same stationary field on its own region as in its separate
+calculation. The old signal is $O_j(e^{-c_j t^\gamma})$ as
+$t\to\infty$. Thus there are $b_j>0$, $0<\eta_j\le1$ fixed
+before choosing $m_j$ such that for sufficiently small $m_j$,
+after a sufficiently small positive connection,
+\begin{equation}\label{keep}
+       L_j(t)\ge 2b_j m_j,\qquad D_j\le t\le D_j+\eta_j,
+       \qquad D_j=1/(m_j\log^{2+\alpha_j}(1/m_j)).
+\end{equation}
+Take $D_j>4(1+D_{j-1})$, with $D_0=0$ here, and require
+\begin{equation}\label{delaychoose}
+              b_j\sqrt{\eta_j}\ m_j D_j (\log D_j)^{2+2\alpha_j}>j .
+\end{equation}
+This is possible since $\log D_j\sim\log(1/m_j)$ at each fixed step. No uniform lower
+bound in $j$ on the orbital test coefficients is used.
+
+\paragraph{Control of subsequent changes.}
+At each step the sum of the following changes can be made
+arbitrarily small.
+\[
+ \|f_j(0)-f_{j-1}(0)\|_{C^1}
+  +\|g_j-g_{j-1}\|_{C^1}
+  +\sup_{t\ge0}\|F_{f_j}(t)-F_{f_{j-1}}(t)\|_{C^1\cap X}.
+\]
+Indeed before connecting use \eqref{smallinitial}, \eqref{work}
+and the smooth stationary addition. When connecting use
+Proposition~\ref{terminal} with this step's delay already
+fixed, including finite-time continuity of the initial data.
+We may include the $C^j$ change of the stationary law in phase
+space and the $L^1_t C^1_x$ change of the deviation from its
+own stationary field. Indeed the equilibrium varies smoothly
+to any fixed finite order. For the isolated deviation the
+forward half is integrably $O_j(m_j)$ and the reversed
+half contributes at most
+$C_j(m_j+m_j^2 D_j+m_j^4(1+D_j)^3)$ by \eqref{derB}
+and the $O_j(m_j^2)$ reference change. This tends to zero.
+The connection uses the integrable continuity in
+Proposition~\ref{terminal}.
+We may also make $\sup_t|L_j-L_{j-1}|$ arbitrarily small by
+the common bounds. Choose summable changes with as small
+a sum as desired, and at each step $n>j$ impose
+$\sup_t|L_n-L_{n-1}|<2^{j-n}b_j m_j$ for all earlier $j$.
+Only finitely many restrictions occur at any step.
+
+To protect connectedness, after each step $j$ choose a compact
+connected set $K_j$ in $\{f_j(0)>0\}$ containing the origin
+and $\{f_j(0)\ge 1/j\}$. Such a set is obtained by a finite
+cover of the superlevel by closed balls inside the open
+positive region and paths in that region to the origin.
+Make the sum of all future uniform changes at time zero less
+than half the minimum of $f_j(0)$ on $K_j$, using the same
+geometric allocation. The initial limit $f^0$ is nonnegative
+and $C^1_c$ by the common supports. Its positive set equals
+$\bigcup_j K_j$. Each $K_j$ stays positive, and every point
+of positivity belongs to the stated superlevel for all large
+$j$. Thus it is connected. At every finite time its image
+under the flow is connected and open. Its spatial projection
+is open, connected and rotation invariant, and contains zero
+since the origin in phase is fixed. It is one ball.
+
+The classical solution from $f^0$ is the limit on compact
+time intervals by finite-time continuity. Its closed support
+at all positive times lies in the common compact set by the
+same convergence. The uniform field limit on the half line
+is therefore its own field. The limit $g_\infty$ of
+the equilibria is smooth by the diagonal sums and stationary by passage to the equation, and
+$F_{g_j}\to F_{g_\infty}$ in $C^1\cap X$ by common support.
+Using a fixed large $j$ and then letting $t\to\infty$ shows that
+$F_f(t)\to F_{g_\infty}$ in the same norm. All requested
+smallness bounds up to final normalization follow by taking
+the core sufficiently close and the sums sufficiently small.
+Indeed the integrated deviation is bounded by its summable
+increments, starting from zero. For uniform smallness in
+distribution values compare $g_\infty$ along true trajectories.
+Its time derivative there is
+$(F_f-F_{g_\infty})\cdot\nabla_v g_\infty$, so the same
+integral bounds the change in its value uniformly. Use
+transport of $f$ and the initial and stationary closeness.
+
+The limit of the scalar signals is at least $b_jm_j$ over
+the interval in \eqref{keep}. If $\|B\|_2\ne\|F_{g_\infty}\|_2$,
+$d_B$ has positive lower limit. Otherwise at every time
+\[
+  d_B(t)\ge
+ \frac{\big|\|F_f(t)\|_2^2-\|F_{g_\infty}\|_2^2\big|}
+      {\|F_f(t)\|_2+\|F_{g_\infty}\|_2}.
+\]
+The denominator is uniformly bounded. Take $t=D_j$ or
+integrate over $[D_j,2D_j]$ and use \eqref{delaychoose}.
+For every $\delta>0$ eventually $2\alpha_j<\delta$. Thus
+the powers in \eqref{pt} and \eqref{rms} can even be
+replaced respectively by $t(\log t)^{2+\delta}$ and
+$T^{3/2}(\log T)^{2+\delta}$. This proves both divergences with
+the indicated order of quantifiers.
+
+\paragraph{Constraints and symmetry.}
+Scale length by $\lambda$ and velocity by $\mu$, both positive,
+so at corresponding arguments
+\[
+  (t,x,v)\mapsto(\lambda t/\mu,\lambda x,\mu v),\qquad
+  f_{\rm new}=\lambda^{-2}\mu^{-1}f .
+\]
+Mass scales by $\lambda\mu^2$ and total energy by
+$\lambda\mu^4$, as follows by substitution. The limiting
+solution has negative energy and mass close to the reference
+values. Choose $\lambda,\mu$ close to one to match both
+exactly. Apply the same scaling to its comparison equilibrium.
+Field norms and time intervals transform by fixed factors
+in the rate conclusions. All earlier smallness and radius
+requirements can have strict slack before this adjustment,
+using continuity of the scaling at the reference star and
+the freedom to make the initial changes arbitrarily small.
+Spherical symmetry gives the vector constraints.
+
+For the optional example without a rotation axis, add at time zero
+a small smooth signed term $L_1L_2L_3\,b(r,w,\ell)$ where
+$\mathbf L=x\times v$ and $b$ is a nonzero rotation invariant
+bump supported strictly in an interior positive region away
+from $r=0,\ell=0$. Advect by the existing radial flow. The
+vector $\mathbf L$ is invariant and the remaining scalar
+factor stays spherical. Tangential velocity reversal shows
+zero density and zero kinetic energy contribution pointwise
+in space. The two vector momenta of this addition vanish by
+invariance under half turns about the coordinate axes. With
+sufficiently small coefficient the initial positive region
+is unchanged, and hence so is its transported image. The
+field remains exactly the same. The zero set of $L_1L_2L_3$
+on a sphere of positive angular momentum is the union of
+three coordinate great circles, with no continuous rotation
+symmetry. All directions occur at a scalar parameter where
+the bump is nonzero, excluding any axis. Equivariance and
+reversibility of the given radial flow preserve this conclusion.
+
+\section{Stronger initial norms}
+We record what the same construction yields for smoother data.
+Constants in the next proof may depend on the chosen exponent.
+There is no uniform bound in time claimed for the high derivatives
+of the distribution.
+
+\begin{theorem}\label{holder}
+Let $0<\beta<\min(1,k-1)$, or let $\beta=1$ if $k>2$.
+There are examples as in Theorem~\ref{main}, with the following
+changes. The smallness of the initial change and of the
+limiting equilibrium change holds in $C^{1,\beta}$, interpreted
+here as $C^2$ when $\beta=1$. Write
+\[
+                    p_0=\max(8/5,1+\beta).
+\]
+The claimed divergences are \eqref{pt} for all $p>p_0$ and
+\eqref{rms} for all $p>p_0+1/2$, without a logarithmic
+endpoint assertion. In particular the pointwise inverse-square
+bound still fails for every allowed $\beta<1$, and the
+pointwise $t^{-5/2}$ bound fails also for the $C^2$
+examples.
+\end{theorem}
+\begin{proof}
+For finite terminal problems the initial data in
+Proposition~\ref{terminal} vary continuously even in $C^2$.
+Here are details. For smooth radial densities on a fixed ball
+the field satisfies $\|F\|_{C^2}\le C\|\rho\|_{C^1}$.
+Indeed $F=-x A(r)$, $A(r)=4\pi\int_0^1 s^2\rho(sr)\dd s$,
+and $r A'=4\pi\rho-3A$. Thus $|A'|+r|A''|\le C\|\rho'\|_\infty$
+and the Cartesian second derivative extends continuously by
+$\rho'(0)=0$. The same argument works for $C^1$ radial density.
+In the finite terminal approximations the $C^1$ bound on the
+true field difference is rapid. Differentiating \eqref{tr}
+along true characteristics gives rapid $C^1$ bounds on $h$
+with polynomial losses absorbed in a smaller exponent.
+Indeed the first derivative of the true flow between times
+$t,s$ on the relevant sets costs a polynomial in $1+t+s$
+by interaction variables, while the differentiated source
+uses at most first derivatives of $B$ and polynomially
+bounded second derivatives of $g+Q$. For the density of
+$Q$ use differentiated \eqref{free}. Thus $B$ has a rapid
+$C^2$ bound. Second derivatives of the interaction vector
+field now have an integrable bound by the rotation formula
+through order three. The same truncation argument as before
+gives $C^2$ convergence of the maps, since fields converge
+on compact intervals in $C^2$ by $C^1$ convergence of
+the distributions. Finite-time continuation in $C^2$ follows
+from the same radial bound and the second variation equations.
+All constants here can depend on the fixed delays.
+
+We need a different estimate uniform in the new delay. In
+Proposition~\ref{delay} one can equally take $D=m^{-\lambda}$
+with $0<\lambda<1$, since $m(1+D)\log^2(2+D)\to0$.
+For $0<\lambda<5/8$ we claim
+\begin{equation}\label{second}
+                \|f_{\rm sh}(-D)\|_{C^2}\le C m(1+D)^2 .
+\end{equation}
+Use again reversed time and the changed potential of Section~4.
+Put $P_i(t)=\|B'(t)\|_{C^i}$ for $i=1,2$, with $B'$
+the field deviation in \eqref{derB}. We only need the
+norms on the annulus. The inverse flow from $t$ to $s$
+has derivative bounded by $C(1+t-s)$ by the same calculation
+starting at $s$ in place of zero, since
+$\int_s^t(1+u-s)P_1(u)\dd u=o(1)$ and
+$\sup_{s\le u\le t}(u-s)P_1(u)=o(1)$.
+
+Put $a_0=g_s+q+h_0$ in reversed variables. The free expression
+$\widetilde S(t)a_0$ has derivatives through order two
+bounded by $C m(1+t)^2$, and its field minus the changed
+stationary layer field $F_{g_s}+F_{H_c}$ has $C^2$ norm at
+most $C(m^2+m(1+t)^{-12})$. Indeed $P h_0$ may differ
+from $H_c$ by order $m^2$. Use \eqref{mix}
+and the difference of projections. The difference of the
+true layer from $\widetilde S(t)a_0$ has zero initial value
+and true-transport source $-B'\partial_w\widetilde S(t)a_0$.
+The preceding first variation bound gives for its $C^1$ norm
+\[
+ C m\int_0^t(1+t-s)(1+s)^2 P_1(s)\dd s
+ \le C\big[m^2(1+t)+m^4(1+t)^4+m^5(1+t)^6\big].
+\]
+Thus radial Poisson integration yields
+\[
+ \int_0^D(1+t)P_2(t)\dd t
+   \le C\big[m+m^2(1+D)^3+m^4(1+D)^6+m^5(1+D)^8\big]\le C
+\]
+by $\lambda<5/8$.
+
+For clarity, in the inverse normalized equations with
+$\varphi(t)=0$ write $y_i,\varphi_i$ for variations of order
+$i$ in a unit terminal direction. We already have
+$\sup(|y_1|+|\varphi_1|)\le C(1+t)$ and
+$\int_0^t|y_1|\le 2t$. Thus $\int_0^t|y_1|^2\le C(1+t)^2$.
+Setting $Y=|y_2|$, $Z=|\varphi_2|$ gives
+\begin{align*}
+ Z(s)&\le C\int_s^t Y(u)\dd u+C(1+t)^2,\\
+ Y(s)&\le C\int_s^t
+  \big[P_1(u)(Y(u)+Z(u))+(1+t)^2P_2(u)\big]\dd u .
+\end{align*}
+The normalized actions through three derivatives are bounded,
+so these inequalities follow by ordinary differentiation.
+Insert the first into the second and integrate in $s$.
+The coefficient on $\int_0^t Y$ is the same $o(1)$ as
+for the first variation, and the remaining cost is
+$C(1+t)^2\int_0^t(1+u)P_2(u)\dd u$. This bounds $\int_0^t Y$,
+then $Z(0)$ and $Y(0)$, by $C(1+t)^2$. Reconstruction and
+the $O(m)$ initial layer norm through order two at focus
+prove \eqref{second}.
+
+Interpolation with \eqref{smallinitial} gives
+$C m(1+D)^{1+\beta}$ in the desired norm. Choose exponents
+$\lambda_j$ increasing to $1/p_0$ from below and
+$p_j>1/\lambda_j$ tending to $p_0$. In each step the
+initial cost tends to zero and the pulse condition can be
+taken as $b_j\sqrt{\eta_j}\,m_j D_j^{p_j}>j$. Perform the
+same summable construction in the stronger initial and
+stationary norms. Smoothing the original cutoff, and scaling
+back at the end, converge in the desired norm by slightly
+higher H\"older regularity for $\beta<1$, or by continuity
+of the second derivatives for $k>2$ at $\beta=1$.
+The interval calculation yields the stated powers.
+\end{proof}
+
+\section{Qualitative kinetic nonrelaxation for the same examples}
+The force comparison and the phase-space comparison give
+different answers. The following optional construction retains
+the moving force and all the conclusions of Theorem~\ref{main}.
+
+\begin{theorem}\label{kin}
+The nonaxisymmetric solution in Theorem~\ref{main} can be
+chosen so that its distribution has no weak $L^2(\R^6)$
+limit, even allowing any time-dependent simultaneous rotations
+of positions and velocities. Adding arbitrary shifts of
+both variables still permits no nonzero weak limit. In
+particular it cannot approach a stationary distribution of
+the given mass weakly in such frames. The force continues
+to approach a smooth stationary field.
+\end{theorem}
+
+We include the equilibrium construction to ensure compatibility
+of the exact inner frequency, the sign of $G_E$, and the
+regularity needed for the finite terminal problems.
+
+\begin{lemma}\label{core}
+The smooth core in Section~\ref{geometry} may be chosen with
+$U(r)=U(0)+\omega_c^2 r^2/2$ in a smaller ball, $\omega_c>0$,
+retaining the other conditions and arbitrarily small $C^1$
+error. Its positive phase set is still an energy sublevel.
+\end{lemma}
+\begin{proof}
+Start with the smoothed core potential $U_0$ and decreasing
+energy law $G_0$ of Section~\ref{geometry}. Write $u=r^2$,
+using $u$ as argument for radial potentials in this proof.
+The scalar spatial density law
+$\mathcal D(v)=\int G_0(v+|w|^2/2)\dd^3 w$ is analytic near
+$U_0(0)$ because it is a convolution of the density power with the
+small compact mollifier, away from its cutoff. The potential
+is analytic near $u=0$ by contraction of the integrated
+radial equation on a sufficiently small complex disk.
+Choose a Gevrey cutoff $\chi$ equal to one on $[0,1/4]$
+and zero on $[1,\infty)$ and put
+\[
+ U(u)=U_0(u)+\chi(u/d^2)
+       \left(U_0(0)+U_0'(0)u-U_0(u)\right).
+\]
+Here $d>0$ is small and the prime is in $u$. The prescribed
+density $\rho=\Delta U/(4\pi)$ remains positive in the
+core, is unchanged outside this patch and has the same
+total mass. Put $D(u)=\rho(u)-\mathcal D(U(u))$.
+It vanishes outside the patch, and $D(d^2 y)=O(d^2)$
+in each fixed $C^j$ norm for bounded $y$, by the double
+zero of the potential correction and the radial Laplacian
+$4u\partial_u^2+6\partial_u$. All involved functions are
+Gevrey of the required order at fixed $d$ on the patch.
+
+For a cutoff energy $b$ in a fixed compact interval strictly
+between $U(0)$ and the core cutoff, set $Y=b-U(u)$ and
+$s=2uY$. The density of $(b-E)_+^{n-3/2}h(\ell)$ for
+$Y>0$ is $Y^n P_n(s)$ where
+\begin{align*}
+ P_n(s)&=\kappa_n s^{-n}\int_0^s (s-l)^{n-1}h(l)\dd l,\qquad
+ \kappa_n=2\pi\sqrt2\int_{-1}^1(1-t^2)^{n-3/2}\dd t,\\
+ h(l)&=\frac{1}{\kappa_n(n-1)!}
+                \left(\frac{\dd}{\dd l}\right)^n(l^n P_n(l)).
+\end{align*}
+Integrate first in radial velocity and then in $\ell$ for
+the direct formula. The inverse follows by differentiation,
+with the first $n$ initial data for $l^nP_n$ zero.
+
+For small $s\ge0$ the equation for $s$ has two simple
+branches $u_\pm(s)$, near zero and the zero of $Y$,
+respectively. The first derivative of $2uY$ is strictly
+positive at zero and strictly negative at the other endpoint.
+In between, compactness gives a positive lower bound away
+from the endpoints. All assertions are uniform in $b$.
+With $Y_\pm=Y(u_\pm(s))$ and a fixed integer $n=8$, prescribe
+\[
+ P_{n+1}(s)=\frac{D(u_-(s))}{Y_-^n(Y_--Y_+)},\qquad
+             P_n(s)=-Y_+ P_{n+1}(s).
+\]
+The denominator is bounded away from zero on a sufficiently
+small fixed interval. Extend by zero where the numerator
+already vanishes in a collar. The two energy terms then
+give exactly $D$ on the inner branch and zero on the outer
+one, and vanish elsewhere. The inverse functions
+$h_j(b,l)$ for $j=n,n+1$ are supported in $l\le C d^2$.
+In variables $b,l/d^2$ their derivatives to each fixed
+order are $O(d^2)$. Indeed the rescaled inner inverse solves
+$s/d^2=2y(b-U(d^2 y))$ with derivative bounded below, the
+outer inverse has uniformly bounded ordinary derivatives,
+and the powers of $l$ cancel the inverse derivative scaling.
+The functions are jointly Gevrey at fixed $d$ by the implicit
+function theorem and differentiation.
+
+Now average this exact inverse over $b$ with a nonnegative
+Gevrey probability bump $\zeta$ inside the chosen interval.
+Add to $G_0(E)$ the function
+\[
+        \sum_{j=n,n+1}\int (b-E)_+^{j-3/2}
+                       h_j(b,\ell)\zeta(b)\dd b.
+\]
+This retains exactly $D$ in density. Changing variable to
+$b-E$ moves all energy derivatives to the smooth factors,
+giving joint Gevrey regularity on bounded sets. The correction
+and its energy derivative are $O(d^2)$ there. On their
+physical supports the original law is uniformly positive
+and its energy derivative uniformly negative. Thus the new
+law is positive on exactly the desired sublevel and has the
+required derivative sign on the accessible energies.
+One can cut off the correction at energies strictly below
+the central potential, still where the original derivative
+is negative. Its $\ell$ derivative is bounded and
+$|\nabla_z\ell|\le C d$ on the physical support, so the
+$C^1$ change tends to zero. The new potential satisfies
+the radial equation for this law by construction. This
+law replaces the core term only. The later additions
+\eqref{law} vanish near the center as before. Scaling to
+unit mass and radius preserves harmonicity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{kin}]
+Use Lemma~\ref{core}. Fix the geometry of the first connection,
+including $\ell_0>0$, before choosing the masses. All later
+stationary additions vanish on a fixed smaller central spatial
+ball for accessible velocities. This follows from their
+common positive lower angular momentum cutoff and the uniform
+escape speed bound. The central initial condition for the
+radial equation thus preserves the harmonic potential there
+throughout, also at the limit. Fix a closed smaller ball
+$B$ in that region. By the summable construction
+\[
+             \int_0^\infty\|F_f(t)-F_{g_\infty}\|_\infty\dd t
+                                   \le \delta
+\]
+can be made arbitrarily small after $B$ has been fixed.
+We work before the final change of units.
+
+Select a compact subset of the positive core on which the
+harmonic trajectories stay strictly inside $B$ with uniform
+margin. Let it contain an open set of nonzero angular momenta
+and nonzero $x\cdot v$. Take it invariant under rotations and
+velocity reversal. By summable perturbation bounds its initial
+phase density stays uniformly positive. Add the signed term
+\[
+  \eta\, L_1L_2L_3\, A\,\psi,\qquad A=x\cdot v,\qquad
+    \psi=\psi(|x|^2,|v|^2,\ell)\ge0
+\]
+at time zero, with a fixed smooth nonzero bump inside that
+set and $\eta>0$ small. This is an instance of the zero-density
+addition above. Put $e=F_f-F_{g_\infty}$. On its trajectories
+the harmonic variation formula uses bounded sine and cosine
+kernels applied to $e(t,X(t))$. Thus they stay within
+$C\delta$ of the harmonic trajectories up to first exit,
+which excludes exit for small $\delta$. Uniformly on the bump,
+\[
+ A(t)=A(0)\cos(2\omega_c t)
+       +\frac{|v(0)|^2-\omega_c^2|x(0)|^2}{2\omega_c}
+                              \sin(2\omega_c t)+O(\delta).
+\]
+Consider the tensor $\mathcal M(t)=\int \mathbf L^{\otimes3} A f(t)\dz$.
+Its Euclidean norm is unchanged by simultaneous rotations,
+and the spherical part contributes zero. Integrating over
+initial labels of the addition and using conservation of
+$\mathbf L$ and velocity reversal of the weight gives
+\[
+ \mathcal M(t)=\eta\cos(2\omega_c t)
+        \int \mathbf L^{\otimes3} L_1L_2L_3 A^2\psi\dz
+                              +O(\eta\delta).
+\]
+The $123$ component of the constant tensor is strictly
+positive. Choose $\delta$ so the ranges of norms at
+cosine zero and cosine one are disjoint. All tests may be
+cut off on the common phase ball, so this excludes weak
+$L^2$ convergence after any rotations.
+
+With arbitrary shifts in position and velocity an unbounded
+subsequence of shift magnitudes tending to infinity gives a
+weakly zero subsequence by common compact support and bounded
+norms. For a nonzero weak limit the shifts must therefore be
+bounded. They then converge by testing the first moments on
+the enlarged common compact set, since the original first
+moments vanish. Undo the convergent shifts using strong
+translation continuity of each $L^2$ test to recover a
+contradiction. Constant rescaling preserves the conclusion.
+\end{proof}
+
+\paragraph{Remaining question.}
+The argument produces force convergence with late deviations
+that exceed prescribed powers. It does not produce a positive
+lower bound independent of time along an unbounded sequence.
+Whether every small uniformly confined single star converges
+in force, with arbitrary datum-dependent speed, is a separate
+problem. Perturbations supported strictly inside the original
+phase region and smoother perturbations could have different rates.
+
+\begin{thebibliography}{10}
+\bibitem{CM} E. Caglioti and C. Maffei,
+Time asymptotics for solutions of Vlasov--Poisson equation in a
+circle, J. Stat. Phys. 92 (1998), 301--323.
+\bibitem{HV} H. J. Hwang and J. J. L. Vel\'azquez,
+\href{https://arxiv.org/abs/0810.3456}{On the existence of exponentially
+decreasing solutions of the nonlinear Landau damping problem}.
+\bibitem{MV} C. Mouhot and C. Villani,
+\href{https://arxiv.org/abs/0904.2760}{On Landau damping}.
+\bibitem{BMM} J. Bedrossian, N. Masmoudi and C. Mouhot,
+\href{https://arxiv.org/abs/1311.2870}{Landau damping: paraproducts and
+Gevrey regularity}.
+\bibitem{CL} S. Chaturvedi and J. Luk,
+\href{https://arxiv.org/abs/2409.14626}{Linear and nonlinear phase
+mixing for the gravitational Vlasov--Poisson system under an
+external Kepler potential}.
+\bibitem{LMR} M. Lemou, F. M\'ehats and P. Rapha\"el,
+\href{https://arxiv.org/abs/0904.2443}{A new variational approach
+to the stability of gravitational systems}.
+\bibitem{RS} A. Rainer and G. Schindl,
+\href{https://arxiv.org/abs/1407.6673}{Equivalence of stability
+properties for ultradifferentiable function classes}.
+\bibitem{Pf} K. Pfaffelmoser,
+\href{https://doi.org/10.1016/0022-0396(92)90033-J}{Global classical
+solutions of the Vlasov--Poisson system in three dimensions for general
+initial data}, J. Differential Equations 95 (1992), 281--303.
+\bibitem{BBC} A. Bohun, F. Bouchut and G. Crippa,
+\href{https://cvgmt.sns.it/media/doc/paper/2591/vlasov-poisson.pdf}{Lagrangian
+solutions to the Vlasov--Poisson system with $L^1$ density},
+equations (1.1)--(1.5) and Theorem 1.1.
+\end{thebibliography}
+\end{document}

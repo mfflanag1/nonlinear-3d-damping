@@ -1,0 +1,24 @@
+# Author audit and numerical controls
+
+12 December 2026. These checks are local diagnostics. There is no numerical integration of the full nonlinear many-star evolution or formal proof. No independent review is claimed.
+
+## Analytical evidence
+
+* The source for the coercivity step is [Lemou, Méhats and Raphaël, Proposition 3.6 and (3.29)](https://arxiv.org/pdf/1007.4095#page=20). Use their distribution \(4\pi f_0\) and divide the quadratic form by \(4\pi\). The energy projection is contained in the two-angle average, so replacing the former by the latter decreases the subtracted squared norm. The translations are removed by decomposition followed by the exact moment constraint. The classical compact-data result is recalled in [Bohun, Bouchut and Crippa, Theorem 1.1](https://cvgmt.sns.it/media/doc/paper/2591/vlasov-poisson.pdf#page=2). Finite terminal time evolution can be reversed by reversing velocity.
+* In (3) the rotation angle after taking out the minus sign has generator \(H[L]_\times\). It stays differentiable at zero angular momentum. For a fixed time step, differentiating the period also multiplies the variation of the invariants. In the perturbed recurrence only the sum of the step errors weighted by \(1+n\) must be small.
+* For the primitive the radial action volume is \(O(\delta^2)\). The denominator is bounded below by \(cj\). Its inverse costs a square root of a logarithm in phase \(L^2\), and the derivative costs \(t^\alpha\) after cutoff. The derivative of the uncut average is integrable, with the inner \(j<t^{-3}\) part handled directly. At \(k\) near one it is the integrability of \(e^{k-2}\) in the interior energy variable that yields the quadratic \(L^1\) Taylor error.
+* In the work identity the force due to a spatially linear potential drops out by centering, and its pairing with \(p DS\) drops out by parity. The derivative of the external Hessian uses the zero integral of the centered current. The primitive is evaluated only on the support of the centered calculation. Testing against \(h-g\) at the endpoints is essential.
+* With \(\alpha=3/4,\beta=29/8,\gamma=41/20\), the low-angular-momentum work after integration costs \(t^{-\beta-3-\alpha}\), better than \(t^{-2\beta}\) by \(1/8\) of a power. The terminal margin is \(1/4\). The residual force is \(O(t^{-31/10})\), which integrates to \(O(t^{-21/10})\) after adding the leading tide and induced potential to the particle energy. The perturbed characteristic derivative grows at most linearly. The tail in phase derivatives is then bounded by \(O(B^{-1/40})\), uniformly in terminal time.
+* For the final distance, all translates except at most one are asymptotically orthogonal to any moving template with convergent rotations along a subsequence. The energy-matching dilation preserves mass and the zero vector constraints. The time shift into the small-data regime is chosen separately for every satellite mass.
+
+## Checks with controls
+
+[Return map](return_map.py) integrates the Cartesian orbit and six tangent columns to the next apocenter at four stellar indices from 1.2 to 3.4. It includes the exactly radial path and two small nonzero angular momenta. The largest fixed-action tangent discrepancy is below \(5\,10^{-9}\), while the unrestricted matrix differs from the rotation by more than 1.5 in norm. At zero momentum the quotient by \(j\) is deliberately omitted. An initial integration cap of 150 failed to reach the surface at \(k=3.4\). The check now extends to 350 and uses the stellar ODE for the radial Hessian. [Log](return_map.log)
+
+[Work identity](work.py) uses complex-step differentiation of a quadratic Hamiltonian with a second skew generator. It retains a low frequency sector, nonzero invariant and noncommuting field terms. The largest relative discrepancy is below \(1.5\,10^{-10}\). Dropping the low band or reversing a primitive contribution fails. The power margins are computed as exact fractions. [Log](work.log)
+
+[Tidal coefficient](tidal.py) solves the projected kinetic quadrupole on actual orbits at two resolutions. The positive induced moment changes by less than 0.02%. Angular quadrature of the full Newton acceleration at two separations recovers the signed radial factor \(-3\) to the displayed precision. This checks the one-component contribution in Corollary 7. The \(1/30\) displacement coefficient follows by integrating \(s^{-7}\) twice from infinity. [Log](tidal.log)
+
+## Literature check
+
+The [dispersion study](https://arxiv.org/abs/0909.0166) distinguishes forms of galactic dispersion. The [relative equilibria construction](https://arxiv.org/abs/1001.4866) treats rotating separated components. The present construction instead has distinct limiting velocities. A targeted literature search on the project date is not a priority determination.

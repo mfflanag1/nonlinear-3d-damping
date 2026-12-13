@@ -1,0 +1,14 @@
+# Revision checkpoints
+
+This is an internal check of the changes after independent review. See also the [previous audit](../../tail/verify/AUDIT.md).
+
+* O1. All high-frequency paths use one closed interval strictly inside the star. Only selected occupied chords are needed. The proof tracks the endpoint orientation, the strip between maps, regularity after zero extension and the distinction between a Fredholm correction and actual extra columns.
+* O2. The cut is a physical point at every chosen level. The split forcing vanishes at the cut. Its derivative has an inverse square-root bound in the complex domain, whose second Abel integral is bounded by the beta integral. A nonzero trace would add a singular term. The second-kind kernel iterates cost a single exponential in frequency squared because segment distances add. Each of the three integral equations has the old solution on the overlap, and all continue on one domain.
+* O3. Only arcs bounded away from zero are used as charts. Signed momentum continues the identities through the omitted portion. On the two closed arcs both period partials dominate the bounded angular corrections.
+* O4. The order of choices for geometric constants is explicit. At zero the divided difference column is used before selecting a nonzero minor. On compact parameter products the remaining estimates only involve actual occupied charts. A star-dependent degree was already permitted by the statement. The revision also gives local uniformity of the compact-band cutoff.
+* O5. The coefficient functions before restriction are smooth in the free parameter. One obtains the differentiated remainders by subtracting past the required order.
+* The unit interval proof uses the original sublevel and flow estimates. The exponents after the delay cuts are 128/6−4 and 128/4−19, both above one. The localized sum has exponent at most 140. The companion Cauchy theorem is invoked as a known result with the [gravitational sign and compact C¹ hypotheses](https://cvgmt.sns.it/media/doc/paper/2591/vlasov-poisson.pdf). Its proof is not reproduced here.
+
+[Fixed-window check](fixed_windows.log) uses the numerical Lane–Emden model and three frequencies from 12000 to 48000. The minimum sampled initial binding energy exceeded 0.0015. The signed derivative margin divided by frequency exceeded 1.18. The [complex forcing check](forcing.log) differentiates a twofold Abel integral on a separate model at four complex points. The residual was below 1e−28 and the scaled nonzero-trace control was one. These test formulas, without certifying geometric constants, the exceptional set, or the inverse. The previous five checks are retained for comparison.
+
+All seven logs reproduced byte for byte. The final three-pass build reported 20 pages with no warnings or box diagnostics, and the extracted text agreed exactly. The rendered page overview was inspected. No external review was requested on this revision.

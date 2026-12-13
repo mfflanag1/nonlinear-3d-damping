@@ -1,0 +1,911 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.94in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15566B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\color{ink}Separating stars}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\U}{\mathcal U}
+\newcommand{\dd}{\,d}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\Om}{\Omega}
+\newcommand{\sg}{\sigma}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\Lip}{\mathrm{Lip}}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Bf}{\mathfrak b}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\begin{document}
+\newcommand{\Omst}{\mathcal O}
+\newcommand{\Vn}[1]{\|#1\|_{\mathcal V}}
+\newcommand{\po}[1]{\Phi[#1]}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rot}{\operatorname{rot}}
+\newcommand{\vx}{\dd x\dd v}
+\newcommand{\dz}{\dd z}
+\newcommand{\He}{\mathcal H}
+\newcommand{\av}{\operatorname{av}}
+
+\newcommand{\ang}{\langle}
+\newcommand{\ad}{\mathfrak a}
+\newcommand{\ec}{\mathcal E}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\RR}{\mathcal R}
+\begin{center}
+{\small\color{ink}\textsc{Forward problem IV \quad / \quad 12 December 2026}}\\[10pt]
+{\LARGE\bfseries Separating stars in gravitational Vlasov--Poisson}\\[6pt]
+{\large Persistent fields near one polytrope in a topology allowing distant matter}
+\end{center}
+\begin{abstract}
+We construct classical solutions with finitely many compact
+components approaching prescribed spherical polytropes with distinct
+velocities. In each center frame the leading deformation is the
+static kinetic response to the inverse-cube tide. Subtracting this
+response and integrating the remaining work against an orbital
+primitive gives a phase $L^2$ error of order $t^{-29/8}$.
+This permits a classical limit as the terminal time goes to infinity.
+The centers differ from the corresponding Newtonian motions
+by an explicit inverse-fifth-power term.
+The construction yields data arbitrarily close to any one such star
+in $C^1$ and kinetic weighted $L^1$, with the same mass and zero
+center, momentum and angular momentum, for which the global force
+does not relax even modulo time-dependent rigid motions.
+Spatial supports are compact individually but grow along the
+small-data sequence.
+\end{abstract}
+
+\section{Statements}
+Write $z=(x,v)$,
+$\{a,b\}=a_x\cdot b_v-a_v\cdot b_x$ and
+\[
+ \partial_t f+\{f,|v|^2/2+U_f\}=0,\qquad
+ U_f=-|x|^{-1}*\rho_f,\qquad \rho_f=\int f\dd v .
+\]
+There is no point mass. Write $\Vn U=\|\nabla U\|_2/\sqrt{4\pi}$
+on $\mathcal V=\dot H^1(\R^3)$ with the $L^6$ representative.
+An isolated star has the form
+\[
+ f_0=F(e),\quad F(s)=d(s_+)^k,\quad
+ e=E_0-E,\quad E=|v|^2/2+U_0(x),\quad U_0=U_{f_0} .
+\]
+Here $d>0$, $E_0<0$ and $1<k<7/2$. We take nonzero compact spherical Lane--Emden stars centered at zero.
+The subscript zero always refers to the isolated star in the
+calculation at hand.
+
+\begin{theorem}[Separation]\label{sep}
+Choose finitely many such stars $f_{0,i}$ of masses $M_i$,
+pairwise distinct velocities $u_i$ and arbitrary offsets $b_i$.
+Set
+\[
+ a_i=\sum_{j\ne i}M_j\frac{u_j-u_i}{|u_j-u_i|^3},\qquad
+ d_i(t)=u_i t-a_i\log t+b_i .
+\]
+There is a global classical solution $f=\sum f_i$ with nonnegative
+$C^1$ components transported by the common field, of masses $M_i$.
+Their centers $\xi_i$ satisfy
+\[
+ |\xi_i-d_i|+t|\dot\xi_i-\dot d_i|\le C t^{-1}\log t
+\]
+at large positive times. In variables centered at
+$(\xi_i,\dot\xi_i)$ the components $F_i(t,x,v)
+=f_i(t,\xi_i+x,\dot\xi_i+v)$ have fixed compact support bounds
+for all large times, and
+\begin{equation}\label{bounds}
+ \|F_i-f_{0,i}\|_{C^1}=o(1),\quad
+ \|F_i-f_{0,i}\|_\infty\le C t^{-41/20},\quad
+ \|F_i-f_{0,i}-g_i(t)\|_2\le C t^{-29/8}.
+\end{equation}
+Here $g_i$ is $t^{-3}$ times the response in \eqref{g} to
+the external quadrupole \eqref{w}. Symmetries of the specified
+list under orthogonal transformations and index permutations
+can be preserved.
+\end{theorem}
+
+\begin{theorem}[Failure of single-profile relaxation]\label{counter}
+For each star $f_*$ of the above type and each $\varepsilon>0$
+there are nonnegative compact $C^1$ data with the same mass and total energy and
+zero center, momentum and total angular momentum such that
+\[
+ \sup_{t\ge0}\left(\|f(t)-f_*\|_{C^1}
+ +\iint (1+|v|^2)|f(t)-f_*|\dz+\Vn{U_{f(t)}-U_{f_*}}\right)
+ <\varepsilon .
+\]
+The data can be chosen with no axis of symmetry. For this single
+solution, with $\mathcal G$ the group of spatial rotations and
+translations acting by pullback,
+\begin{equation}\label{nog}
+ \inf_{B\in\mathcal V}\ \liminf_{t\to+\infty}
+             \inf_{G\in\mathcal G}\Vn{U_{f(t)}-G B}>0 .
+\end{equation}
+\end{theorem}
+The order of the quantifiers in \eqref{nog} allows a template
+chosen for the solution and a different rigid motion at every time.
+The obstruction is global in space. Near the central component
+in our example the force does converge locally. The result does
+not address a common compact support at initial time, smallness
+with large spatial weights, or relaxation to several profiles.
+
+The distinction between local and global dispersion is relevant
+in stellar dynamics \cite{disp}. For compact rotating systems of
+several components see \cite{CDD}. Here the distances diverge
+in time for one solution. We use classical global Cauchy theory
+\cite{Pf,Sch,BBC} (attractive sign and rescaling the distribution
+by $4\pi$ in \cite[Theorem 1.1]{BBC}) and a generalized Antonov
+inequality \cite{LMR}. No spectral exclusion is used.
+
+\section{Free orbits and one-period estimates}\label{orbits}
+Suppress the component index. Fix a small $\eta>0$.
+All local calculations may be made on $E\le E_0+4\eta<0$,
+a fixed compact set. Write $D=\{\cdot,E\}$,
+$L=x\times v$, $j=|L|$, $I=(E,L)$, and let $\Psi_s$ be the
+free flow of $D$. Denote by $P$ the double average over a radial
+period and rotations around $L/j$ at fixed $(E,L)$, for $j>0$.
+No assumption about rational advances is necessary.
+
+\begin{lemma}\label{orbit}
+The radial period $T$ and the apsidal advance $\Delta$ satisfy
+\[
+ 0<c\le T\le C,\qquad \Delta=\pi+j H,\qquad
+ 0<c\le H\le C,\qquad \Delta\le2\pi-c ,
+\]
+where $T,H$ have bounded continuous first derivatives in $(E,j^2)$.
+At every point including the radial edge,
+\begin{equation}\label{turn}
+ \Psi_{T(I)} z=-\exp\!\big(H(I)[L]_\times\big)z,
+             \qquad [L]_\times u=L\times u .
+\end{equation}
+The matrix acts simultaneously on both vectors.
+On the compact sublevel $\int_{j<\delta}\dz\le C\delta^2$.
+\end{lemma}
+\begin{proof}
+We give the details needed at the two degeneracies.
+Set $s=|x|^2$, $Y(s)=E_0-U_0(\sqrt s)$,
+$P_0(s)=2sY(s)$, and write $m(r)$ for enclosed mass.
+By velocity integration $\rho_0(\sqrt s)=c_k Y_+^{k+3/2}$,
+$c_k>0$. The radial Newton equation gives
+\[
+ Y'=-2\pi\int_0^1\rho_0(\sqrt s\,v)v^2\dd v,\qquad
+ -P_0''/2=\pi\rho_0(\sqrt s)-Y'/2 .
+\]
+Thus $-P_0''/2$ is positive and its derivative strictly negative
+also at zero, uniformly on each bounded interval. Here $Y$ is
+analytic in the positive interior including the center (integrate
+the displayed equation by contraction on a small complex disk
+at zero), and $C^4$ across the surface by the density formula
+and radial equation. The squared radial momentum $(x\cdot v)^2$
+is $P_0(s)-2es-j^2=(s-a)(b-s)Q(s)$ on the turning interval.
+The negative second divided difference
+$Q(s)=-P_0[a,b,s]$ is the simplex integral of $-P_0''$
+at the convex combinations of the three arguments, by two
+integrations. It is bounded above and below by positive constants
+and its derivative in the third argument is bounded above by a
+negative constant. Put $s_\theta=a+(b-a)(1-\cos\theta)/2$.
+Since $\dot s=2x\cdot v$, angular speed is $j/s$ and
+$ab Q(0)=j^2$, integration gives
+\[
+ T=\int_0^\pi Q(s_\theta)^{-1/2}\dd\theta,\qquad
+ H=\int_0^\pi\frac{Q(s_\theta)^{-1/2}-Q(0)^{-1/2}}
+                          {s_\theta}\dd\theta .
+\]
+Use $\int_0^\pi \dd\theta/s_\theta=\pi/\sqrt{ab}$ for the
+subtracted term. This proves the two-sided bounds. At simple
+roots the quotient has a $C^1$ extension. Double roots remain
+strictly inside the star on choosing $\eta$ small. Near such
+a root the analytic function $P_0(s)-2es$ is its maximum
+minus a square of an analytic coordinate, by factoring the
+quadratic Taylor remainder at the maximum. Thus the two roots
+are analytic in the signed square root of maximum minus $j^2$,
+interchanged on sign reversal. The two displayed integrals
+are symmetric analytic functions of the roots, hence analytic
+in $(E,j^2)$ there.
+
+For $j>0$ with azimuth as independent variable, $u=1/r$
+satisfies $u''+u=m(1/u)/j^2$. Between turning points
+$z_1=u'$ solves $z_1''+(1+m'(1/u)/(j^2u^2))z_1=0$.
+The argument of $(z_1',z_1)$ increases at speed at least
+one, strictly faster on the occupied interior except at zeros.
+Thus $\Delta<2\pi$ on the occupied actions. At circles use
+the limiting coefficient by linearization, strictly above one.
+Compactness and the formula at $j=0$ give the uniform bound
+on a small enlargement. A radial cycle rotates both vectors by
+$\Delta$, proving \eqref{turn} by continuity since they are
+perpendicular to $L$. Finally phase integration of functions
+of $(E,j)$ has measure $4\pi^2 T\dd E\dd(j^2)$ by polar
+coordinates in velocity and $\dd r/|v_r|$ on the radial
+branches. Conditional orientation is uniform by rotations,
+and radial phase uniform in time. This also proves the volume
+bound and the conditional expectation property of $P$.
+\end{proof}
+
+
+\begin{lemma}[Perturbed shear]\label{shear}
+Suppose trajectories of $E+B(t,x)$ on $[s,t]$ stay in the
+sublevel of Lemma~\ref{orbit}, and on its spatial neighborhood
+$\|\nabla B(u)\|_{C^1}\le C u^{-2-\sigma}$ with $\sigma>0$.
+For large $s$ the derivative of their flow in initial phase
+variables is bounded by $C'(1+t-s)$.
+\end{lemma}
+\begin{proof}
+Use steps of length $T(I)$ chosen at the current base point,
+held \emph{fixed} when propagating a variation. Let $Z_n$ be the
+norm of the variation and $J_n$ the norm of its image by $dI$
+at step $n$. Write $s_n$ for that time and
+$\delta_n=s_n^{-2-\sigma}$. Over a bounded step the free and
+perturbed maps and their derivatives differ by $O(\delta_n)$
+by the variational equation, bounded third derivatives of $U_0$
+and Gronwall. Differentiating \eqref{turn}, the rotation is
+orthogonal and its variation costs $C J_n$. Subtracting the
+end velocity times the variation of the period to pass to a
+fixed step also costs $C J_n$. Free preservation of $I$ thus gives
+\[
+ Z_{n+1}\le (1+C\delta_n)Z_n+C J_n,\qquad
+ J_{n+1}\le J_n+C\delta_n Z_n .
+\]
+After summation, $Z_n\le C(1+n) Z_0+
+C\sum_{m<n}(1+n-m)\delta_m Z_m$.
+Since $\sum_m(1+m)\delta_m\le C s^{-\sigma}$ by the lower
+period bound, division by $1+n$ and absorption give the result.
+The last partial step costs a bounded factor. No polar frame
+is differentiated at $L=0$.
+\end{proof}
+
+\section{Tidal response and its primitive}
+For component $i$ let $K(x)=-1/|x|$ and set
+\begin{equation}\label{w}
+ w_i(t,x)=\frac1{2t^3}\sum_{j\ne i}M_j
+                  x^t\nabla^2 K(u_i-u_j)x .
+\end{equation}
+We use this harmonic quadratic on a fixed ball covering the
+enlarged component, with a smooth radial cutoff farther out.
+Omit $i$ and put $p=F'(e)$, $\mathcal O=\{e>0\}$.
+There is a degree-two spatial potential $V$ with
+\begin{equation}\label{g}
+ A=P(w+V),\qquad g=p(A-w-V),\qquad V=U_g .
+\end{equation}
+All three quantities are $t^{-3}$ times fixed functions. To see
+this let $P_E$ be conditional expectation on energy surfaces.
+By \cite[Proposition 3.6 and (3.29)]{LMR}
+\begin{equation}\label{lmr}
+ \int p|(1-P_E)W|^2\dz\le(1-c)\Vn W^2
+ \quad (W\perp_{\mathcal V}\mathcal Z),\qquad
+ \mathcal Z=\operatorname{span}\{\partial_i U_0\}_{i=1}^3 .
+\end{equation}
+Their normalization uses $4\pi f_0$ and the quadratic form
+divided by $4\pi$. The equilibrium is compact and strictly
+decreasing in energy below cutoff. Replacing $P_E$ by $P$
+decreases the left side. Hence the equation
+\[
+ \langle V,W\rangle_\mathcal V-\int p(1-P)V(1-P)W\dz
+                =\int p(1-P)w(1-P)W\dz
+\]
+is coercive in degree two. Its solution satisfies the full
+equation by rotation equivariance, or by averaging a trace-free
+quadratic twice over great circles. In particular $g$ is even
+in $v$ and even in $x$ separately. It has zero mean at each
+energy. The source of $V$ is initially in spatial $L^2$ by
+bounded velocity volumes and local Sobolev embedding. The Newton
+kernel on this bounded support gives bounded potential, hence
+bounded source and continuous bounded gradient by direct
+integration. We use $\|V\|_{C^1}\le C t^{-3}$.
+
+Extend $A$ by the same orbital average on the enlargement,
+multiplying by an energy cutoff one through $E_0+2\eta$ and
+zero at $E_0+3\eta$. It is invariant, bounded, and for $j>0$
+\[
+ \|\partial_z A\|\le C t^{-3}(1+1/j).
+\]
+Indeed one only differentiates the bounded-period flow, the
+period and rotations about $L/j$. The bound is locally integrable
+in phase volume. All integrations by parts involving $A$ follow
+by cutting away $j<\delta$, since the cutoff derivative costs
+$C/\delta$ on volume $O(\delta^2)$ and $Dj=0$.
+
+Let $Q=(1-P)(w_t+V_t)$ on the enlargement, with the same energy
+cutoff understood on the entire expression. Then $g_t=-pQ$.
+Take a smooth scalar cutoff $\chi$ equal to zero on $[0,1]$
+and one on $[2,\infty)$, with values in $[0,1]$, and write
+$\alpha=3/4$, $\chi_t^*=\chi(t^\alpha j)$.
+\begin{lemma}\label{prim}
+There is a real compact $C^1$ phase function $S$ such that
+\[
+ DS=\chi_t^* Q,\quad \int g_t S\dz=0,\quad
+ \|S\|_2+t\|S_t\|_2\le C t^{-4}\sqrt{\log t},\quad
+ \|\nabla_z S\|_2\le C t^{-4+\alpha}\qquad(t\ge2).
+\]
+\end{lemma}
+\begin{proof}
+At a fixed point take Fourier components $Q_m$ under rotations
+about $L/j$, with character $e^{im\theta}$. Only $0,\pm2$
+occur since the spatial direction lies in the plane and the
+original field is degree two. $Q_0$ has zero period average.
+For $m=\pm2$ and zero respectively use
+\[
+ S_m=\chi_t^*\frac{\int_0^T Q_m(t,\Psi_s z)\dd s}
+                  {e^{im\Delta}-1},\qquad
+ S_0=\frac{\chi_t^*}{T}\int_0^T s Q_0(t,\Psi_s z)\dd s .
+\]
+The sum has the asserted derivative by the period rotation.
+On the support $|e^{2i\Delta}-1|\ge cj$ by Lemma~\ref{orbit}.
+The numerators without cutoff are bounded by $Ct^{-4}$,
+their phase derivatives by $Ct^{-4}(1+1/j)$.
+The denominator derivative is bounded. Therefore
+$|S|+t|S_t|\le Ct^{-4}/j$ and
+$|\nabla_z S|\le Ct^{-4}/j^2$ there, including derivatives
+of the cutoff. The phase measure gives the stated norms.
+The sum before multiplication by $\chi_t^*$ is a primitive
+of $Q$ on $j>0$. Integrating its square's flow derivative
+with invariant weight $p\chi_t^*$ gives the orthogonality.
+\end{proof}
+
+\section{Terminal data and a centered energy inequality}
+We construct the solution backwards from times $N\to\infty$.
+All component quantities in this section use its own centered
+frame. Define
+\[
+ b=A-w-V,\qquad G=F(e+b),\qquad
+ C(y)=\int_0^y (s/d)^{1/k}\dd s,
+\]
+\[
+ \mathcal D(f)=\int[C(f)-C(f_0)-e(f-f_0)]\dz .
+\]
+Here $G$ is only a comparison function. Actual terminal data are
+\begin{equation}\label{terminal}
+ f(N)=F(e+\chi_N^* b(N))+\lambda_N\eta_0(E)
+\end{equation}
+with a fixed nonnegative smooth interior bump of integral one
+and $\lambda_N$ restoring the component mass. The term with $b$
+may be cut off outside the enlargement since all the corresponding
+cutoff powers vanish there for large times. The data are even
+separately in position and velocity. They are compact $C^1$,
+including at the free boundary and at the radial edge.
+
+Here are quantitative expansion details, valid for every $k$
+in the stated range. Write $l=t^{-3}$. For $|\xi(z)|\le C l$
+on the compact region,
+\begin{align}
+ \|F(e+\xi)-F(e)-p\xi\|_1&\le C l^2,\qquad
+ \|F(e+\xi)-F(e)-p\xi\|_2\le C l^{3/2},\label{tay}\\
+ \int\left|C^*(e+\xi)-C^*(e)-F(e)\xi-p\xi^2/2\right|\dz
+ &\le C l^3 .\notag
+\end{align}
+Here $C^*(s)=d(s_+)^{k+1}/(k+1)$ is the convex dual for
+nonnegative arguments of $C$. The energy variable has bounded
+volume density near $e=0$ by integrating speed on a fixed ball.
+On $|e|\le 2Cl$ the first remainder costs $O(l^k)$ pointwise.
+On $e>2Cl$ use $C l^2 e^{k-2}$, integrable for $k>1$.
+The $L^2$ estimate follows from $O(l)$ in supremum.
+Integrate this Taylor bound along the segment to get the
+dual expansion. Since $P(\chi_t^* g)=0$, this shows
+$|\lambda_N|\le C N^{-6}$ and nonnegativity follows for
+large $N$. For any smooth $C_1$ vanishing near zero with
+bounded first two derivatives on the common range,
+\begin{equation}\label{cas}
+ \int(C_1(f(N))-C_1(f_0))\dz=O_{C_1}(N^{-6}),\qquad
+ \int(C_1(G)-C_1(f_0))\dz=O_{C_1}(t^{-6}) .
+\end{equation}
+The linear terms vanish by the projection. The first estimate
+persists for all earlier times by transport of each component.
+
+For a centered component $f$ set $h=f-f_0$, $y=h-g$, $\phi=U_h$ and
+\[
+ X^2=2\int [C(f)-C(G)-(e+b)(f-G)]\dz,
+ \quad \mathcal A(g)=\int g^2/p\dz-\Vn V^2
+\]
+with zero integrand for $g^2/p$ outside the star. Define
+\begin{equation}\label{R}
+ R=2\mathcal D(f)-\Vn\phi^2+2\int h(w-A)\dz+\mathcal A(g).
+\end{equation}
+Duality, $\langle \phi,V\rangle_\mathcal V=-\int hV\dz$ and
+\eqref{tay} give exactly up to the indicated uniform remainder
+\begin{equation}\label{RX}
+ R=X^2-\Vn{\phi-V}^2+O(t^{-9}),\qquad
+ \|y\|_2\le C(X+t^{-9/2}).
+\end{equation}
+Indeed $X^2=2\mathcal D(f)-2\int hb+\int p b^2+O(t^{-9})$.
+Strong convexity on uniformly bounded ranges gives the
+second bound. At the terminal time
+\begin{equation}\label{Xt}
+ X(N)^2=O(N^{-6-2\alpha}+N^{-12}).
+\end{equation}
+For the uncorrected datum the relative integrand is a dual
+Taylor remainder between the two cutoff arguments, bounded by
+$C N^{-6}$ where $j\le 2N^{-\alpha}$ and zero elsewhere.
+On the interior bump the additional cost is bounded by a
+constant times its squared size plus the existing squared
+argument difference.
+
+\begin{lemma}[Coercivity with the physical center fixed]\label{coer}
+Let $\beta=29/8$. On intervals $t\le N$ where the centered
+components have a fixed compact support bound in $E\le E_0+\eta$
+and $\|h\|_\infty=o(1)$ uniformly as $t\to\infty$,
+\[
+                     R\ge c X^2-o(t^{-2\beta})
+\]
+uniformly for these solutions. Here $f$ has exactly zero first
+spatial moment in its own frame.
+\end{lemma}
+\begin{proof}
+We have $X=o(1)$ and $R\ge-C(X^2+t^{-9})$ by compact support,
+\eqref{RX} and the bounded potential map from phase $L^2$.
+Consider any sequence with $X\ge c_1 t^{-\beta}$ for fixed
+$c_1>0$. Extract a weak $L^2$ limit $r$ of $(f-G)/X$.
+Its potential converges strongly in $\mathcal V$ by the compact
+source support, the $L^2$ bound on the spatial second derivatives
+by Fourier transform, local Rellich and the inverse-square
+gradient tail. Thus $(\phi-V)/X\to U_r$ by \eqref{tay}.
+The penalty $2(-e-b)_+ f$ in $X^2$ shows $r=0$ off $\mathcal O$
+by testing away from its boundary. The tangent at $G+X u$,
+for any smooth compact interior $u$, gives
+$1\ge\int(2ru-u^2)/p$ by local Taylor expansion, using the
+nonnegative integrand elsewhere. Hence $\int r^2/p\le1$
+by exhaustion. By \eqref{cas}, Taylor expansion around $G$
+gives $\int C_1'(f_0)r=0$ since $t^{-6}/X+X=o(1)$.
+These tests are dense among energy functions in $L^2(p\dz)$
+by the strict monotonicity of $F$ inside. Also $\int x r=0$
+since $G$ is even in $x$.
+
+Decompose $U_r=Z+W$ with $Z\in\mathcal Z$, $W\perp\mathcal Z$.
+Then $U_{-p Z}=Z$ by differentiation, so $r_1=r+pZ$
+has potential $W$ and the same zero energy averages.
+Equation \eqref{lmr} and pairing against $(1-P_E)W$ imply
+$\Vn W^2\le (1-c)\int r_1^2/p$. Also
+$\int r^2/p=\int r_1^2/p+\Vn Z^2$, by orthogonality.
+Since $\int x p\partial_i U_0=M e_i$ by integration by parts
+with coordinate vectors $e_i$, the zero spatial moment implies
+$\Vn Z\le C\|r_1\|_2$. Hence $\Vn{U_r}^2\le1-c'$ with a
+uniform $c'>0$. This proves the claim by \eqref{RX} on every
+sequence with the lower bound on $X$. On sequences where
+$t^\beta X\to0$ use the initial crude bound. These alternatives
+give the uniform little-oh statement by subsequence contradiction.
+\end{proof}
+
+
+\section{The moving components and the work identity}
+Place the terminal data \eqref{terminal} at
+$(d_i(N),\dot d_i(N))$ and solve backwards by global classical
+theory, transporting the labels. Write $\xi_i$ for the actual
+center of mass of each label, normalized by $M_i$. Its derivative
+is the mean velocity. For brevity $f$ again denotes a single
+centered component and $W$ its external potential in that frame,
+including the inertial linear term $\ddot\xi_i\cdot x$ and
+subtracting its spatial constant at zero. Then
+\begin{equation}\label{eq}
+ h_t+D(h+p(\phi+W))+\{h,\phi+W\}=0 .
+\end{equation}
+For $N\ge t\ge t_0$ take the following simultaneous bootstrap
+bounds for each component, with $\gamma=41/20$. We require
+\begin{align}
+ |\xi_i-d_i|+t|\dot\xi_i-\dot d_i|&\le1,\qquad
+ \supp f\subset\{E\le E_0+\eta\},\notag\\
+ \|y\|_2\le t^{-\beta},\qquad
+ \|h\|_\infty&\le t^{-\gamma},\qquad
+ \|h\|_{C^1}\le1 .\label{boot}
+\end{align}
+All are strict at large $N$ by \eqref{terminal}, \eqref{Xt},
+\eqref{RX}, and
+$\|\chi_N^* b(N)\|_{C^1}=O(N^{-3+\alpha})$ on the enlargement.
+Constants may depend on the entire fixed list of stars.
+
+\paragraph{Center and tide.}
+The support balls are separated by at least $ct$ at large times.
+Self forces have zero mean by antisymmetry. Averaging the other
+forces over both components gives
+\[
+ \ddot\xi_i=-\sum_{j\ne i} M_j\nabla K(\xi_i-\xi_j)+O(t^{-4})
+            =a_i/t^2+O(t^{-3}\log t).
+\]
+First moments vanish in centered variables, and the quadratic
+error uses bounded second moments and $\nabla^3 K=O(t^{-4})$.
+Integrating twice from the matching terminal data improves the
+first bound to $C t^{-1}\log t$.
+On every fixed ball in the moving frame write
+\begin{equation}\label{external}
+ W=w+r+\lambda(t)\cdot x,\qquad
+ |\lambda|\le C t^{-4},\qquad
+ \|r\|_{C^2}+t\|r_t\|_{C^1}\le C t^{-4}\log t .
+\end{equation}
+Here $\lambda$ is the full gradient at zero, estimated by
+averaging the force over the centered component. For the spatial
+Hessian of the external field use the kernels
+$\nabla^2 K(\xi_i-\xi_j+x-y')$ against the centered densities
+at $y'$. Replacing the argument by $t(u_i-u_j)$ costs
+$O(t^{-4}\log t)$. In the time derivative, differentiating
+the centers gives the derivative of the leading Hessian to
+$O(t^{-5}\log t)$ since their velocities are $u_i+O(1/t)$.
+The density derivative pairs the next kernel derivative with
+the centered current by continuity. Its spatial integral
+vanishes, so subtracting the value of that derivative at
+$y'=0$ gives $O(t^{-5})$ by compact support and bounded
+velocities. Integration in $x$ proves \eqref{external}.
+These local estimates also hold on a fixed larger neighborhood
+needed for bounded flow steps.
+
+\paragraph{Basic force bounds.}
+By \eqref{boot}, $\|h\|_2\le Ct^{-3}$ and
+$\|\rho_y\|_\infty\le C t^{-\gamma}$. For the Newton gradient
+split at radius $b_1>0$ to get a bound by
+$C(b_1\|\rho_y\|_\infty+b_1^{-1/2}\|\rho_y\|_2)$.
+Optimization and bounded velocity volumes give
+\begin{equation}\label{force}
+ \|\nabla(\phi-V)\|_\infty\le C t^{-(2\beta+\gamma)/3}
+        =C t^{-31/10},\qquad
+ \|\nabla(\phi+W)\|_\infty\le C t^{-3}
+\end{equation}
+on the fixed region. Further,
+$\|\nabla^2\phi\|_\infty\le C t^{-\gamma}\log t$.
+Indeed in the singular Hessian integral subtract the central
+value out to radius $t^{-3}$ and use the uniform Lipschitz
+bound on $\rho_h$ there. On the remaining part to unit radius
+use $\|\rho_h\|_\infty\le Ct^{-\gamma}$, including the local
+trace term, and bound the far part by the $L^1$ norm.
+In particular Lemma~\ref{shear} applies with $\sigma=1/40$.
+
+\paragraph{Cancellation of the work.}
+All phase integrals below are over the component variables.
+The prime denotes the ordinary time derivative, and a subscript
+$t$ on a function is the partial time derivative.
+The centered energy with the external potential excluded has
+derivative $-\int h_t W$ by the transport equation and
+continuity of mass. Indeed the kinetic energy acquires the work
+$-\int v\cdot\nabla W f$ in addition to its self-field term,
+which cancels the self-energy derivative. Thus
+$(2\mathcal D(f)-\Vn\phi^2)'=-2\int h_t W$.
+Moreover $\mathcal A(g)'/2=\int g(A_t-w_t)$ by \eqref{g}
+and symmetry of the potential. Using $\int x h_t=0$ gives
+\begin{align}
+ R'/2
+ &=-\int h_t (r+A)+\int y(w_t-A_t)\notag\\
+ &=-\int h_t (r+A)+\int (y+p(\phi-V))Q .\label{work}
+\end{align}
+The last identity uses $w_t-A_t=Q-V_t$ on the support and
+$V_t=U_{-pQ}$. The integrations involving $A$ are legitimate
+by the cutoff argument above. In particular $DA=0$ gives
+$\int h_t A=\int h\{A,\phi+W\}$.
+
+Put $Q_<=(1-\chi_t^*)Q$. By \eqref{eq}, $g+p(V+w)=pA$
+and Lemma~\ref{prim},
+\[
+ \int(y+p(\phi-V))DS
+  =\int h_t S-\int h\{S,\phi+W\}-\int p r DS .
+\]
+The omitted linear potential has zero pairing with $p DS$ by
+spatial parity, since $DS=\chi_t^*Q$ is even in space.
+Define $\RR=R+2\int y(r-S)$. Differentiating, using
+$g_t=-pQ$ and $\int g_t S=0$, gives
+\begin{equation}\label{key}
+ \frac{\RR'}2=
+ -\int h\{A+S,\phi+W\}
+ +\int y(r_t-S_t)+\int \big(y+p(\phi-V)+p r\big)Q_< .
+\end{equation}
+This step removes a potentially leading product of $g_t$
+and the next external multipole. It also replaces $h$ by
+the smaller $y$ in the time derivative and endpoint terms.
+
+For clarity the following bounds are uniform under \eqref{boot}.
+By Lemma~\ref{orbit} and Cauchy--Schwarz on $j\ge t^{-3}$,
+\[
+ \int |h|(1+1/j)\le C t^{-3}\sqrt{\log t}.
+\]
+On $j<t^{-3}$ the bounded supremum suffices by the same
+volume formula. Thus the $A$ term is $O(t^{-9}\sqrt{\log t})$
+by \eqref{force}. The $S$ term is $O(t^{-10+\alpha})$
+by Lemma~\ref{prim} and $\|h\|_2\le Ct^{-3}$.
+Also $\|Q_<\|_2\le Ct^{-4-\alpha}$ and
+$\|p(\phi-V)\|_2\le C\|y\|_2$ by compact support.
+Consequently
+\begin{align*}
+ |\RR'|&\le C\big(t^{-9}\sqrt{\log t}+t^{-10+\alpha}
+       +t^{-\beta-5}\log t+t^{-\beta-4-\alpha}\big),\\
+ |\RR-R|&\le C t^{-\beta-4}\log t .
+\end{align*}
+Since $\beta<3+\alpha$ and $\beta<4$, the integral of the first
+line from $t$ to infinity and the second line are $o(t^{-2\beta})$.
+At $N$, \eqref{Xt} and \eqref{RX} give $R(N)=o(N^{-2\beta})$.
+By backwards integration and Lemma~\ref{coer} this yields
+$X=o(t^{-\beta})$, so the phase $L^2$ bound improves strictly.
+
+\section{Closing the classical estimates}
+All the following assertions are uniform in $N$ for $t_0$
+sufficiently large. Along a trajectory in the enlarged region,
+$\dot E=-v\cdot\nabla(\phi+W)$. Thus the drift between any
+two times after $t$ is $O(t^{-2})$ by \eqref{force}. Transport
+from the terminal support gives $E\le E_0+\eta/2$ on the actual
+support, for large $t_0$. Also every trajectory starting at
+$E\le E_0+2\eta$ stays in $E\le E_0+3\eta$ up to time $N$ by
+the same estimate up to first exit. For the sharper bound on the
+distribution use the identity
+\[
+ \frac{\dd}{\dd u}(E+V+w)
+  =V_u+w_u-v\cdot\nabla(\phi-V+r+\lambda\cdot x)
+\]
+along such an orbit at time $u$. Since $V_u,w_u=O(u^{-4})$,
+\eqref{force} and \eqref{external} give
+$|E(N)-E(t)|\le C(t^{-3}+t^{-21/10})$.
+Lipschitz continuity of $F$ on the relevant range and
+\eqref{terminal} give $\|h\|_\infty\le C t^{-21/10}$,
+improving $\gamma=41/20$. Outside the indicated initial
+sublevel both distributions vanish.
+
+For derivatives let $Z(u;t,z)$ denote the perturbed flow and
+$E(u)=E(Z(u;t,z))$. Lemma~\ref{shear} gives
+$\|\partial_z Z(u;t,z)\|\le C(1+u-t)$. In the unmodified
+energy identity integrate the phase derivative to obtain
+\[
+ |\partial_z(E(N)-E(t))|\le
+ C\int_t^N(1+u-t)u^{-2-1/40}\dd u\le C t^{-1/40}.
+\]
+The terminal shift $\chi_N^* b(N)$ transported back has derivative
+$O((1+N-t)N^{-3+\alpha})$, and the mass correction costs
+$O((1+N-t)N^{-6})$. The chain rule for the $C^1$ function $F$,
+with uniformly continuous derivative on the bounded range,
+proves $\|h\|_{C^1}=o(1)$. This use of the cutoff power avoids
+an estimate on its second derivative at zero.
+
+All bounds in \eqref{boot} therefore improve for sufficiently
+large $t_0$ independent of $N$. By continuity on finite intervals
+and compact transport of supports, continuation gives the estimates
+on $[t_0,N]$. Uniform little-oh here means that the supremum
+over admissible times and terminal times with $N\ge t\ge s$
+tends to zero as $s\to\infty$. The sequential argument in
+Lemma~\ref{coer} provides precisely that uniformity.
+
+
+\paragraph{Limit at infinite terminal time.}
+On every fixed interval $[t_0,B]$ the centers and velocities
+are bounded and equicontinuous, the lab-frame supports are
+uniformly compact and the distributions uniformly Lipschitz
+in space, velocity and time by the equation. Pass to a diagonal
+subsequence converging uniformly there, centers also in $C^1$.
+The fields and their spatial first derivatives converge
+uniformly there. For the latter, the singular integral of
+the density difference on a ball of radius $\delta$ about
+the singularity is $O(\delta)$ after subtraction by the common
+Lipschitz bound. Outside use uniform convergence at fixed
+$\delta$, and for the local trace use the same convergence.
+Center accelerations converge by the force formula. It follows
+by the integral and variational equations that the centered
+flows converge with their phase derivatives over each fixed
+finite time range on the sublevels used above. This follows
+also by subtracting the two variational equations, since the
+limiting coefficient is continuous and the coefficients
+converge uniformly.
+
+For explicit control of the derivatives of the distributions,
+at time $t$ write the transported argument of $F$ as
+\[
+ e(z)+\int_t^N (v\cdot\nabla(\phi+W))(u,Z(u;t,z))\dd u
+                  +(\chi_N^* b(N))(Z(N;t,z)).
+\]
+The integral beyond $B$ is $O(B^{-1/40})$ in phase $C^1$
+uniformly for $t_0\le t\le B$, by the preceding shear estimate.
+The terminal shift and the separate mass correction vanish
+in this norm as $N\to\infty$. The integral up to $B$ converges
+with phase derivatives by finite-interval convergence.
+First take the limit on finite intervals, then send $B$ to
+infinity. This gives uniform convergence with phase derivatives
+on every compact time interval by the chain rule. The formula is
+needed only on $E\le E_0+2\eta$ with a collar where the solution
+vanishes. The equation gives convergence of time derivatives.
+The limit thus solves the equation classically, with the stated
+asymptotics. Classical Cauchy theory extends it to all real
+times. All choices including energy bumps can be made equivariant
+under the symmetries of the finite list. Uniqueness at finite
+$N$ then preserves these symmetries through the limit. This
+proves Theorem~\ref{sep}.
+
+
+\section{The first correction to point-particle trajectories}
+We can recover a signed finite-size correction from the same
+estimates. This also gives a check on the sign of the response.
+Write
+\[
+ \mathcal F_i(X)=-\sum_{j\ne i} M_j\nabla K(X_i-X_j),\qquad
+ B_i=\frac{1}{M_i}\int xx^t\,t^3 g_i(t,x,v)\dz .
+\]
+Here $B_i$ is independent of time. Use a colon for contraction
+in the two matrix slots of a third derivative.
+
+\begin{corollary}\label{tidal}
+Let $X$ be the Newtonian solution $\ddot X=\mathcal F(X)$
+asymptotic to the same $d$ up to $o(1)$ at infinity. For the
+solution of Theorem~\ref{sep} one has
+\[
+ \xi_i(t)-X_i(t)=\frac{C_i}{30t^5}+o(t^{-5}),\qquad
+ C_i=-\frac12\sum_{j\ne i}M_j
+                 \nabla^3 K(u_i-u_j):(B_i+B_j).
+\]
+For two stars the component $C_i\cdot(u_i-u_j)$ is strictly
+negative for each $i$.
+\end{corollary}
+\begin{proof}
+First, on a sufficiently late half-line solve
+\[
+ Y(t)=\int_t^\infty(s-t)
+       [\mathcal F(d(s)+Y(s))-\ddot d(s)]\dd s,\quad X=d+Y .
+\]
+The residual at $Y=0$ inside the integral is $O(s^{-3}\log s)$.
+The force has Lipschitz bound $C s^{-3}$ on the unit ball
+about $d(s)$. This is a contraction on the closed unit ball
+in supremum norm, and gives $Y=O(t^{-1}\log t)$.
+Any $o(1)$ difference has derivative tending to zero by integrable
+acceleration, so the same equation gives uniqueness there.
+
+In the exact center force, averaging the kernel gradient against
+the two spherical reference densities gives precisely the point
+force by the harmonic mean value property on separated balls.
+The difference of the products of the two centered probability
+densities and their spherical references has $L^1$ norm $O(t^{-3})$
+by \eqref{bounds} and common centered supports. It has zero mass
+and first moments. Its second moment in the difference of the two
+local positions is
+$t^{-3}(B_i+B_j)+O(t^{-\beta})$ by the same bounds.
+Taylor expand the force through second order in these positions.
+The cubic remainder costs $O(t^{-5}t^{-3})$.
+Since $(\xi_i-\xi_j)/t\to u_i-u_j$, this gives
+$\ddot\xi_i=\mathcal F_i(\xi)+t^{-7} C_i+o(t^{-7})$.
+On subtracting the point system and integrating twice from
+infinity, the implied source $O(t^{-7})$ gives $O(t^{-5})$.
+Indeed the supremum of $|\xi-X|$ on $[t,\infty)$ appears
+on the right times $C/t$ from the Lipschitz term and can be
+absorbed. That term then contributes $O(t^{-6})$ in position.
+Finally $\int_t^\infty(s-t)s^{-7}\dd s=t^{-5}/30$.
+
+For two stars \eqref{g} gives
+$\int g_i w_i=-\mathcal A(g_i)<0$.
+The identity follows from $Pg_i=0$ and the Newton pairing.
+Positivity of $\mathcal A$ on such even perturbations follows
+by pairing $g_i$ against $(1-P)V_i$ and using \eqref{lmr}.
+Here $V_i$ denotes the response potential. If $g_i=0$ then
+$V_i=0$ and $w_i$ would be invariant on the occupied region,
+impossible since $v\cdot\nabla w_i$ does not vanish identically.
+Hence $\nabla^2 K(u_i-u_j):B_i<0$, and likewise for $B_j$
+by evenness of the Hessian. The sign follows by homogeneity
+of degree $-3$ of this Hessian.
+\end{proof}
+
+\section{A single solution that cannot relax to one shape}
+\begin{proof}[Proof of Theorem~\ref{counter}]
+We spell out the scaling. Given a reference star $f_*$ of mass
+$M$, positive mass ratio $\mu$ and length factor $a$, put
+\[
+ b=(\mu/a)^{1/2},\qquad
+ f_{\mu,a}(x,v)=\frac{\mu}{a^3 b^3} f_*(x/a,v/b).
+\]
+This is a star in the same exponent class since its potential
+is $b^2 U_{f_*}(x/a)$ by the Newton kernel. Its mass is $\mu M$,
+its field norm is $\mu a^{-1/2}\Vn{U_{f_*}}$ and the supremum
+of its velocity derivative is
+$\mu^{-1}a^{-1}\|\nabla_v f_*\|_\infty$.
+Take four copies with $a=\mu^{-2}$, so their $C^1$ norms
+tend to zero. Give them distinct velocities
+$\pm e_1,\pm 2e_2$, and take as central star $f_{1-4\mu,1}$
+with zero velocity. All offsets are zero. Reflections in
+the three coordinate planes are symmetries of this list.
+Hence the primary stays centered at zero, and the total center,
+momentum and angular momentum vanish. In fact every component
+of the angular momentum changes sign under some reflection.
+The total mass is exactly $M$.
+
+For fixed small $\mu>0$ apply Theorem~\ref{sep} and take a
+sufficiently late time as the new initial time. The centered
+distributions converge to the specified profiles in $C^1$
+on fixed compact sets containing their supports. This implies
+convergence also in kinetic weighted $L^1$ in the lab frame
+relative to the translated, boosted profiles since the velocities
+of their centers are bounded. Potential errors converge in
+$\mathcal V$ by the compact supports in centered coordinates.
+The four translated profiles together cost $o_{\mu\to0}(1)$
+in all three norms by the scaling, uniformly in position and
+bounded boosts. The central star tends to $f_*$ in these
+norms by continuity of scaling. First choose $\mu$, then
+the initial time. Allow a strict margin in the target bound.
+For the lack of axial symmetry, at large
+times the second spatial moment tensor divided by $t^2$
+converges to $\sum_i M_i u_i u_i^t$ with three distinct
+eigenvalues. Any rotation axis would pass through the center
+of mass and require a repeated eigenvalue.
+
+To match energy as well, let
+$\mathcal H(f)=\tfrac12\iint |v|^2 f\dz-\tfrac12\Vn{U_f}^2$.
+For the isolated star $\mathcal H(f_*)<0$ since testing the
+steady equation against $x\cdot v$ and symmetrizing the Newton
+integral gives $\iint |v|^2 f_*=\Vn{U_{f_*}}^2/2$.
+By the size estimates and energy conservation
+$\Lambda=\mathcal H(f)/\mathcal H(f_*)$ tends to one.
+Replace the shifted solution by
+\[
+ \Lambda^{-3/2}f(t/\Lambda^{3/2},x/\Lambda,\sqrt{\Lambda}\,v).
+\]
+This preserves mass and the zero moments, divides energy by
+$\Lambda$, and gives another solution by substitution with
+potential $\Lambda^{-1}U_f(t/\Lambda^{3/2},x/\Lambda)$.
+This rescaling acts uniformly boundedly on all three norms near
+one, and on $f_*$ it converges to the identity. Thus the
+arbitrarily small bound persists. The rescaled solution still
+has the separated asymptotics with rescaled stars and centers.
+
+Finally set $V_i=U_{f_{0,i}}$ for the resulting stars. For any $B\in\mathcal V$,
+\begin{equation}\label{distance}
+ \liminf_{t\to\infty}\inf_{G\in\mathcal G}
+       \Vn{U_{f(t)}-G B}^2
+ \ \ge\ \sum_i\Vn{V_i}^2-\max_i\Vn{V_i}^2 .
+\end{equation}
+Indeed the potential is the sum of translates of the $V_i$
+up to $o_{\mathcal V}(1)$. Along any sequence of motions
+extract a converging rotation. The translation can stay
+within bounded distance of at most one center on a further
+subsequence, and distances to all others tend to infinity.
+Translated gradients with diverging relative displacement
+have vanishing inner product by $L^2$ approximation with
+compactly supported functions. The surviving cross term with
+$B$ costs at most $2\Vn B\max_i\Vn{V_i}$, giving
+\eqref{distance} by completing the square. The positive
+lower bound is independent of $B$. Equality after taking the
+infimum over templates follows by following a largest component.
+\end{proof}
+
+\paragraph{Scope.}
+The time shift in the small-data corollary can depend on
+the masses. Each datum is compact and the smallness holds
+for the entire forward orbit in the displayed norms.
+No uniform spatial radius or spatial moment bound over
+the small-data family is obtained. This distinguishes a
+global failure of one-profile relaxation from the still open
+question of internal damping for a single localized star.
+
+\begin{thebibliography}{9}
+\bibitem{CDD} J. Campos, M. del Pino and J. Dolbeault,
+\href{https://arxiv.org/abs/1001.4866}{Relative equilibria in
+continuous stellar dynamics}.
+\bibitem{disp} S. Calogero, J. Calvo, O. S\'anchez and J. Soler,
+\href{https://arxiv.org/abs/0909.0166}{Dispersive behavior in
+galactic dynamics}, \emph{Discrete Contin. Dyn. Syst. B} 14
+(2010), 1--16.
+\bibitem{LMR} M. Lemou, F. M\'ehats and P. Rapha\"el,
+\href{https://arxiv.org/abs/1007.4095}{Orbital stability of spherical
+galactic models}, Proposition 3.6 in the arXiv version.
+\bibitem{Pf} K. Pfaffelmoser,
+\href{https://doi.org/10.1016/0022-0396(92)90033-J}{Global classical
+solutions of the Vlasov--Poisson system in three dimensions for general
+initial data}, \emph{J. Differential Equations} 95 (1992), 281--303.
+\bibitem{Sch} J. Schaeffer,
+\href{https://doi.org/10.1080/03605309108820801}{Global existence of
+smooth solutions to the Vlasov--Poisson system in three dimensions},
+\emph{Comm. Partial Differential Equations} 16 (1991), 1313--1335.
+\bibitem{BBC} A. Bohun, F. Bouchut and G. Crippa,
+\emph{Lagrangian solutions to the Vlasov--Poisson system with
+$L^1$ density}, \href{https://cvgmt.sns.it/media/doc/paper/2591/vlasov-poisson.pdf}{author manuscript},
+equations (1.1)--(1.5) and Theorem 1.1.
+\end{thebibliography}
+\end{document}

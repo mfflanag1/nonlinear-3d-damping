@@ -1,0 +1,443 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.94in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15566B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\color{ink}A periodic tide}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\U}{\mathcal U}
+\newcommand{\dd}{\,d}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\Om}{\Omega}
+\newcommand{\sg}{\sigma}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\Lip}{\mathrm{Lip}}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Bf}{\mathfrak b}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\begin{document}
+\newcommand{\Omst}{\mathcal O}
+\newcommand{\Vn}[1]{\|#1\|_{\mathcal V}}
+\newcommand{\po}[1]{\Phi[#1]}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rot}{\operatorname{rot}}
+\newcommand{\vx}{\dd x\dd v}
+\newcommand{\dz}{\dd z}
+\newcommand{\He}{\mathcal H}
+\newcommand{\av}{\operatorname{av}}
+
+\newcommand{\N}{\mathcal N}
+\newcommand{\Q}{\mathcal Q}
+\begin{center}
+{\small\color{ink}\textsc{Forward problem V \quad / \quad 12 December 2026}}\\[10pt]
+{\LARGE\bfseries A periodic tide arbitrarily close to a compact star}\\[6pt]
+{\large Small companions, a nonzero interior response and a localization obstruction}
+\end{center}
+\begin{abstract}
+Around any compact isotropic Lane--Emden star of kinetic index
+$1<k<7/2$ we construct time-periodic classical solutions of
+gravitational Vlasov--Poisson converging to that star in $C^1$
+and kinetic weighted $L^1$, uniformly in time. Two remote
+corotating components have vanishing mass and vanishing phase
+derivatives. The primary has a nonzero periodic force component
+on every fixed concentric interior ball for sufficiently small
+mass ratio. The total angular momentum tends to zero through
+positive magnitudes. We also show that a common spatial and
+velocity support bound excludes this mechanism near the star
+for distributions isotropic in the rotating velocity.
+\end{abstract}
+
+\section{The two conclusions}
+Write $\N\rho=|x|^{-1}*\rho$, $U_f=-\N\rho_f$,
+$\rho_f=\int f\dd v$. We solve
+\[
+ f_t+v\cdot\nabla_x f-\nabla U_f\cdot\nabla_v f=0 .
+\]
+Fix a nonzero compact spherical star at rest
+$f_*=d(E_0-|v|^2/2-U_*)_+^k$,
+$U_*=U_{f_*}$, $E_0<0$, $d>0$, $1<k<7/2$.
+Its mass and radius are $M,R$. Use rotations $R_\theta$
+about axis three acting on both phase vectors, and
+$x_\perp=(x_1,x_2,0)$. Let $\Q$ subtract the average over
+these rotations in the spatial variable.
+
+\begin{theorem}\label{periodic}
+For all sufficiently small $m>0$ there is a nonnegative
+compact $C^1$ profile $f_m$ of mass $M$ and the energy of
+$f_*$, with zero center and zero
+momentum such that $f_m(R_{-\Omega_m t}z)$ is an exact
+classical solution. With $a=m^{-6/5}$ and $D=m^{-17/10}$,
+the spatial support consists of a primary and two companions centered
+at $\pm(1+o(1))D e_1$ of radii $O(a)$, each of mass $(1+o(1))m M$.
+The speed and total angular momentum satisfy
+\[
+ \Omega_m\sim\sqrt M D^{-3/2},\qquad
+ \iint x\times v\, f_m\dz
+          =(2M^{3/2}+o(1))m D^{1/2} e_3 .
+\]
+As $m\to0$,
+\[
+ \|f_m-f_*\|_{C^1}+\iint(1+|v|^2)|f_m-f_*|\dz
+          +\|\nabla(U_{f_m}-U_*)\|_2\to0 .
+\]
+For each fixed $0<r\le R$ one has on $B_r$
+\begin{equation}\label{lim}
+  \frac{D^3}{m}\Q U_{f_m}\longrightarrow -H_2
+           \quad\text{in }C^1,\qquad
+  \|\nabla H_2\|_{L^2(B_r)}>0 ,
+\end{equation}
+where $H_2$ has angular dependence
+$\widehat x_1^2-\widehat x_2^2$.
+\end{theorem}
+The norms of the perturbation are independent of time by
+rotation. The time average of the squared $L^2(B_r)$ distance
+of the force to its best fixed vector field over each period
+is $\|\nabla\Q U_{f_m}\|_{L^2(B_r)}^2$. Indeed the optimal
+field is the average and rotation preserves the norm. Thus
+for each such fixed radius and then each sufficiently small
+fixed $m$ there is no relaxation even locally to a time-independent
+field. Rotation of a template accounts for the motion exactly.
+
+\begin{theorem}[Local rigidity of the ansatz]\label{local}
+Suppose $f_i(R_{-\Omega_i t}z)$ are nonnegative classical
+relative equilibria of zero center, $\Omega_i\to0$,
+$f_i\to f_*$ uniformly, all with support in a common compact
+phase set. Suppose at each position $f_i$ is isotropic in
+$v-\Omega_i e_3\times x$. Then for all sufficiently large $i$
+the distribution is axisymmetric and the solution stationary
+in the inertial frame.
+\end{theorem}
+The second result includes local functions of the Jacobi
+integral with different laws on different spatial components.
+It leaves velocity-anisotropic distributions open.
+
+Campos, del Pino and Dolbeault \cite{CDD} constructed relative
+equilibria of separated components in stellar dynamics by
+finite-dimensional reduction. We use the componentwise Jacobi
+prescription of that setting. The estimates below take the
+companion mass to zero and change its internal scale as the
+orbit expands. Existence for each fixed list of masses at
+sufficiently small angular speed would not by itself give the
+required simultaneous control of phase derivatives, angular
+momentum and the primary tide. We give a direct argument.
+
+\section{The centered response on a fixed ball}
+Fix $S>R$, $B=B_S$. Let $Y=E_0-U_*$ on $B$, and set
+\[
+ n=k+3/2,\quad
+ \rho(H)=c(H_+)^n,\quad c=4\pi\sqrt2\,d\int_0^1 s^{1/2}(1-s)^k\dd s,
+ \qquad p=\rho'(Y).
+\]
+All densities on $B$ are extended by zero. Near $Y$ in
+$C(\bar B)$ they vanish in a collar of the boundary. For a
+small continuous external potential $T$ vanishing at zero
+solve for $H$ near $Y$ and a vector $\ell$ near zero using
+\begin{equation}\label{imp}
+ H=Y(0)+\N\rho(H)-\N\rho(H)(0)+T+\ell\cdot x,
+        \qquad \int_B x\rho(H)\dd x=0 .
+\end{equation}
+
+\begin{lemma}\label{ift}
+The system \eqref{imp} defines a unique local $C^1$ solution
+map, equivariant for orthogonal transformations. For $C^1$
+inputs it satisfies
+$\|H-Y\|_{C^1}+|\ell|\le C\|T\|_{C^1}$ and is differentiable
+also as a map on this space. Moreover
+\begin{equation}\label{force}
+         \ell=-\frac{\int_B\rho(H)\nabla T\dd x}{\int_B\rho(H)\dd x}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+On $C(\bar B)\times\R^3$ the linearization in the unknowns
+is identity plus compact, since $\N$ on bounded densities
+maps to $C^1$ boundedly by local integrability of the gradient
+kernel and continuity of translations in local $L^1$.
+For a null pair $(h,l)$,
+\[
+ h=\N(ph)-\N(ph)(0)+l\cdot x,\quad h(0)=0,\qquad
+                     \int x p h\dd x=0 .
+\]
+In particular $h$ is $C^1$. Integrating
+$\rho(Y)\nabla h+p h\nabla Y=\nabla(\rho(Y)h)$ gives zero.
+The two Newton terms cancel by antisymmetry, leaving $M l=0$.
+The radial part of $h$ satisfies
+$(r^2 h_0')'=-4\pi r^2 p h_0$ with zero value and derivative at
+the center, hence vanishes by integration twice near zero
+and ODE uniqueness farther out.
+
+For the other harmonics $h_{\rm nr}=\N(p h_{\rm nr})$,
+extended by the Newton potential. We include the elementary
+kernel argument. Put $u=U_*'(r)>0$ for $r>0$. It solves
+$(r^2 u')'=(2-4\pi r^2p)u$, is proportional to $r$ to leading
+order near zero and equals $M/r^2$ outside. A harmonic
+coefficient $b$ of degree $l\ge1$ solves the same equation
+with $2$ replaced by $l(l+1)$ and decays as $r^{-l-1}$
+outside. Integrating by parts gives
+\[
+ 0=\int_0^\infty\Big[
+ r^2 u^2 |(b/u)'|^2+(l(l+1)-2)|b|^2\Big]\dd r .
+\]
+The endpoint terms vanish by $b=O(r)$, $b'=O(1)$ at zero
+and the exterior powers. Hence only the three translations
+$\partial_i U_*$ survive. Their weighted moments are $M e_i$
+by integration by parts since $\nabla\rho(Y)=-p\nabla U_*$.
+Thus $h=0$. The Fredholm alternative and the implicit function
+theorem apply since the cutoff power defines a continuously
+differentiable map in supremum norm. Equivariance follows
+by uniqueness. The equation itself upgrades both estimates
+and differentiability to $C^1$ for $C^1$ inputs.
+Finally integrate $\rho(H)\nabla H$, a compactly supported
+gradient of a primitive of $\rho$. Its self term vanishes
+by antisymmetry, proving \eqref{force}.
+\end{proof}
+
+\section{Three components and the orbital speed}
+Use indices $0,+,-$ with centers $c_i=0,De_1,-De_1$, length
+factors $a_i=1,a,a$, and mass parameters $\mu_i=1,m,m$,
+respectively. Put $b_i^2=\mu_i/a_i$. A normalized profile
+$H_i$ on $B$ gives density
+$\mu_i a_i^{-3}\rho(H_i)((x-c_i)/a_i)$ in its ball. Its own
+positive Newton potential there is $b_i^2\N\rho(H_i)$ in local
+coordinates. For $\omega\in[M/2,2M]$ put $\Omega^2=\omega/D^3$
+and write the remaining positive potential including rotation as
+\[
+ W_i(x)=\tfrac12\Omega^2|x_\perp|^2+
+ \sum_{j\ne i}\mu_j\int_B\frac{\rho(H_j)(y)}
+                                    {|x-c_j-a_j y|}\dd y .
+\]
+In the local coordinate $x=c_i+a_i z$ use the input
+\[
+ T_i(z)=b_i^{-2}\big(W_i(c_i+a_i z)-W_i(c_i)
+                          -a_i\nabla W_i(c_i)\cdot z\big)
+\]
+in \eqref{imp}. On fixed small closed supremum balls about
+the three copies of $Y$,
+\begin{equation}\label{small}
+ \|T_i\|_{C^1}\le C a_i^3/(\mu_iD^3) .
+\end{equation}
+The Lipschitz constant in the input profiles in supremum norm
+has the same bound. Indeed all distinct balls are separated
+by at least $D/2$ for small $m$. The Hessian of each kernel
+is bounded by $C/D^3$ there, and $\rho$ is locally Lipschitz.
+The largest bound tends to zero as $a^3/(mD^3)=m^{1/2}$.
+Applying Lemma~\ref{ift} simultaneously is therefore a contraction
+on the three closed balls for small $m$, continuous in $\omega$.
+The resulting profiles obey
+\[
+ \|H_0-Y\|_{C^1}=O(D^{-3}),\qquad
+ \|H_\pm-Y\|_{C^1}=O(m^{1/2}).
+\]
+The supports are separated and each positivity set is connected.
+Indeed $Y$ is positive on inner closed balls and strictly decreasing
+with derivative bounded away from zero on a collar of $R$, and
+the profiles are negative beyond the collar. Reflection in
+the first coordinate swaps the companions and each other
+coordinate reflection preserves the list. Uniqueness transfers
+these symmetries to the densities.
+
+To obtain genuine Jacobi profiles the affine coefficients must
+satisfy $\ell_i=a_i b_i^{-2}\nabla W_i(c_i)$. By \eqref{force}
+this is exactly
+\[
+ \int_B\rho(H_i)(z)\nabla W_i(c_i+a_i z)\dd z=0 .
+\]
+For the primary this follows by symmetry. For the other two
+it suffices to solve one scalar equation in the first coordinate
+of the positive companion. Uniformly in $\omega$ and $z\in B$,
+\[
+        D^2\partial_1 W_+(De_1+a z)=\omega-M+o(1).
+\]
+Indeed the central normalized mass tends to $M$, the other
+companion contributes $O(m)$ after scaling, and $a/D=o(1)$.
+The signs at the two endpoints are opposite. Continuity yields
+a solution $\omega=M+o(1)$ with all three affine coefficients
+correct. In particular, on each ball there is a constant $C_i$
+such that
+\begin{equation}\label{pot}
+ b_i^2 H_i((x-c_i)/a_i)
+                =C_i-U(x)+\tfrac12\Omega^2|x_\perp|^2 ,
+\end{equation}
+where $U$ is the negative Newton potential of the three densities.
+
+\paragraph{Phase realization.}
+In each ball use
+\[
+ f(x,v)=\frac{\mu_i}{a_i^3 b_i^3}\,d
+ \left(H_i((x-c_i)/a_i)-\frac{|v-\Omega e_3\times x|^2}{2b_i^2}
+ \right)_+^k ,
+\]
+and zero elsewhere. The velocity integral is the specified density.
+There is a vacuum collar in each ball, so the construction is
+globally $C^1$. The cutoff argument times $b_i^2$ equals
+$C_i-(|v|^2/2+U-\Omega(x\times v)_3)$ by \eqref{pot}.
+The expression in parentheses is the rotating Hamiltonian.
+Consequently the rotating-frame Poisson bracket vanishes
+everywhere, and $f(R_{-\Omega t}z)$ solves the equation in
+inertial coordinates. No global continuation of a cutoff law
+through a vacuum gap is required.
+
+The mass $\widetilde M=\sum_i\mu_i\int\rho(H_i)$ tends to $M$.
+For $\lambda=M/\widetilde M$ rescale the full solution by
+$\lambda^{-1/2}f(\sqrt\lambda\,t,x,v/\sqrt\lambda)$, here
+writing $f(t)$ for its lab-frame evolution. Direct substitution
+multiplies the potential by $\lambda$ at the new time and
+gives speed $\Omega_m=\sqrt\lambda\,\Omega$.
+This gives the exact mass without requiring any derivative of
+isolated mass with respect to stellar depth. Reflections give
+zero center. The mean velocity at $x$ is $\Omega_m e_3\times x$,
+so total momentum vanishes. The integrated angular momentum
+is along axis three with magnitude $\Omega_m\int|x_\perp|^2\rho_{f_m}$.
+The primary contributes $O(\Omega_m)$ and the two companions
+contribute $(2M+o(1))\Omega_m mD^2$, as claimed.
+
+The primary distribution tends to $f_*$ in $C^1$ on a fixed
+compact domain by continuity of the cutoff derivative.
+For a companion the phase prefactor apart from fixed constants
+is $m^{-1/2}a^{-3/2}$, and its first derivatives are bounded
+by this times $C(a^{-1}+b_i^{-1}(1+\Omega))$ by the chain rule.
+In particular the velocity derivative costs $O((ma)^{-1})=o(1)$.
+Velocity support remains bounded since $\Omega D=o(1)$.
+The companions therefore vanish in $C^1$ and kinetic weighted
+$L^1$. Their individual field norms are $O(m/\sqrt a)$ by
+scaling of the Newton integral on bounded normalized densities.
+The primary field converges by compact support and uniform
+density convergence. These estimates also give
+$\int |x\times v|\,|f_m-f_*|\dz\to0$, since the contribution
+from the companions is $O(mD(\Omega_m D+b_+))=o(1)$.
+
+There is one further dilation to impose energy. The total
+energy $\mathcal H(f)=\tfrac12\iint |v|^2 f\dz-
+\|\nabla U_f\|_2^2/(8\pi)$ tends to $\mathcal H(f_*)<0$.
+Indeed the virial identity from testing the steady equation
+with $x\cdot v$ gives
+$\iint |v|^2 f_*\dz=\|\nabla U_*\|_2^2/(8\pi)$ by symmetrization.
+With $\Lambda=\mathcal H(f_m)/\mathcal H(f_*)\to1$, apply
+\[
+ f(t,x,v)\mapsto
+       \Lambda^{-3/2} f(t/\Lambda^{3/2},x/\Lambda,\sqrt\Lambda\,v).
+\]
+Direct substitution preserves the equation and mass, divides
+energy by $\Lambda$, multiplies angular momentum by
+$\sqrt\Lambda$ and divides the angular speed by $\Lambda^{3/2}$.
+All size conclusions persist by continuity of the scaling on
+the fixed reference star and uniform boundedness on the stated
+norms. The companion centers become $\pm\Lambda D e_1$.
+
+\section{Resolving the tide inside the primary}
+In the primary input $T_0$ the centrifugal term is axisymmetric.
+After subtracting the constant and linear terms, each companion
+contributes its degree-two Taylor polynomial to leading order.
+More precisely,
+\begin{equation}\label{limT}
+ \frac{D^3}{m}\Q T_0(x)\to
+           L_2(x)=\frac{3M}{2}(x_1^2-x_2^2)
+                           \quad\hbox{in }C^1(\bar B).
+\end{equation}
+Indeed $D^3$ times the Hessian of the positive kernel converges
+uniformly there, for all source points of either companion, to
+$3e_1 e_1^t-I$. Each normalized mass tends to $M$.
+Their sum gives $M(3x_1^2-|x|^2)$ before applying $\Q$.
+
+Let $\mathcal S$ be the profile part of the map in Lemma~\ref{ift}.
+The axisymmetric input $(1-\Q)T_0$ has axisymmetric output.
+Both inputs tend to zero, and $\Q T_0$ is much smaller than
+the full input. Subtract the two outputs and integrate the
+derivative along their connecting segment. Equations
+\eqref{limT} and \eqref{pot} then give
+\[
+ \frac{D^3}{m}\Q H_0\to H_2=\mathcal S'(0)L_2,\qquad
+ \Q U_{f_m}=-\lambda\Q H_0
+\]
+on $B$ before the last dilation. After it, the potential is
+evaluated at $x/\Lambda$ and divided by $\Lambda$, so the same
+limit holds on every smaller closed ball, including the closed
+stellar ball. The response has the same degree and orientation by
+equivariance, or directly by harmonic separation in the
+linearized equation. It solves $H_2=\N(pH_2)+L_2$. In particular
+it cannot vanish identically. Its radial coefficient solves
+the homogeneous degree-two radial equation from Lemma~\ref{ift}
+on $(0,S)$ because $L_2$ is harmonic. If the gradient vanished
+on any concentric ball of positive radius, angular degree would
+force vanishing there and ODE uniqueness would force vanishing
+everywhere. This proves \eqref{lim} and Theorem~\ref{periodic}.
+
+\section{Why common support excludes this mechanism}
+\begin{proof}[Proof of Theorem~\ref{local}]
+Write $u=v-\Omega_i e_3\times x$ and
+$f_i(x,v)=F_i(x,|u|)$. In these variables the steady rotating
+transport acts by $u\cdot\nabla_x$ and acceleration
+$-\nabla(U_i-\Omega_i^2|x_\perp|^2/2)-2\Omega_i e_3\times u$,
+where $U_i=U_{f_i}$. The last term is perpendicular to $u$.
+Testing all directions of $u$ at fixed $s=|u|>0$ gives
+\[
+ \nabla_x F_i(x,s)=s^{-1}\partial_s F_i(x,s)
+                           \nabla(U_i-\Omega_i^2|x_\perp|^2/2).
+\]
+Velocity integration and one integration by parts imply
+$\nabla\rho_i=-p_i\nabla(U_i-\Omega_i^2|x_\perp|^2/2)$,
+where $p_i(x)=4\pi\int_0^\infty F_i(x,s)\dd s$.
+Uniform convergence, common compact support and $\Omega_i\to0$
+give uniform convergence of $p_i$ to $p$ (differentiate
+the stellar velocity integral or use the same integration by
+parts). Let $D_3=(e_3\times x)\cdot\nabla_x$ and $h_i=D_3 U_i$.
+Then $D_3\rho_i=-p_i h_i$ and
+\[
+ h_i=\N(p_i h_i),\qquad \int x p_i h_i\dd x=0 ,
+\]
+the latter by rotation of the zero spatial moment.
+
+Take a fixed larger ball containing the supports and the star.
+If infinitely many $h_i$ are nonzero normalize their suprema
+there to one. The Newton equation gives compactness there.
+A uniform limit $h$ of norm one solves $h=\N(p h)$ with zero
+weighted first moment and zero azimuthal mean. The nonradial
+kernel calculation of Lemma~\ref{ift} forces $h=0$,
+a contradiction. Thus $D_3 U_i=0$ eventually and the equation
+for $F_i$ forces axisymmetry of the distribution itself.
+\end{proof}
+
+The zero-angular-momentum case under the same velocity isotropy
+is even more restrictive. The total third angular momentum is
+$\Omega_i\int |x_\perp|^2\rho_i\dd x$, nonzero whenever
+$\Omega_i\ne0$ and the gas is nontrivial. Exact internal rotation
+with zero net angular momentum therefore requires a different
+velocity structure. The construction here addresses arbitrarily
+small nonzero angular momentum and a family with growing spatial
+extent.
+
+\begin{thebibliography}{9}
+\bibitem{CDD} J. Campos, M. del Pino and J. Dolbeault,
+\href{https://arxiv.org/abs/1001.4866}{Relative equilibria in
+continuous stellar dynamics}.
+\end{thebibliography}
+\end{document}

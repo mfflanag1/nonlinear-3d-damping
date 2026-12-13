@@ -1,0 +1,948 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.97in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15566B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\color{ink}Internal oscillations}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\U}{\mathcal U}
+\newcommand{\dd}{\,d}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\Om}{\Omega}
+\newcommand{\sg}{\sigma}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\Lip}{\mathrm{Lip}}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Bf}{\mathfrak b}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\begin{document}
+\newcommand{\Omst}{\mathcal O}
+\newcommand{\Vn}[1]{\|#1\|_{\mathcal V}}
+\newcommand{\po}[1]{\Phi[#1]}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rot}{\operatorname{rot}}
+\newcommand{\vx}{\dd x\dd v}
+\newcommand{\dz}{\dd z}
+\newcommand{\He}{\mathcal H}
+\newcommand{\av}{\operatorname{av}}
+
+\newcommand{\Sob}{\mathcal H_b}
+\newcommand{\avrot}{\mathsf R}
+\newcommand{\wh}{\widehat}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\begin{center}
+{\small\color{ink}\textsc{Forward problem VI \quad / \quad 12 December 2026}}\\[10pt]
+{\LARGE\bfseries Internal oscillations in a single compact star}\\[6pt]
+{\large A sharp regularity threshold for radial mixing at static field}
+\end{center}
+\begin{abstract}
+We construct exact classical, time-periodic Vlasov--Poisson
+solutions near every compact isotropic Lane--Emden star of kinetic
+index $1<k<7/2$. There is one connected stellar ball, with the
+original radius, mass and total energy, and zero momentum and
+angular momentum. The density is static and differs from the
+original only in an arbitrarily small central ball. A radial
+second velocity moment oscillates forever. In particular even
+weak phase relaxation fails. The mechanism is a local change of
+the equilibrium producing an exactly harmonic region, followed
+by an oscillation in the null space of velocity integration.
+We obtain a criterion at three phase derivatives, including a
+logarithmic endpoint, for this failure of spherical mixing in
+the class with static spherical fields. The construction gives
+no oscillation of the gravitational force. Separately we show
+that weak convergence of the occupied phase volumes implies
+strong force convergence for any confined classical solution.
+\end{abstract}
+
+\section{Statements and scope}
+Use $\{f,g\}=\partial_x f\cdot\partial_v g-\partial_v f\cdot\partial_x g$,
+$\rho_f=\int f\dd v$ and
+\[
+ f_t+\{f,|v|^2/2+U_f\}=0,\qquad
+ U_f=-|x|^{-1}*\rho_f,\qquad \Delta U_f=4\pi\rho_f .
+\]
+Fix a compact spherical Lane--Emden star $f_*$ without a point mass,
+\[
+ F(s)=d(s_+)^k,\qquad
+ f_*=F(E_0-|v|^2/2-U_*(x)),\qquad U_*=U_{f_*},
+ \quad E_0<0,\quad d>0,\quad 1<k<7/2.
+\]
+Let $R$ be its radius. Let $\avrot$ be the normalized average
+over simultaneous rotations of $x,v$. Write
+$\omega_*^2=4\pi\rho_*(0)/3$ and $\rho_*=\rho_{f_*}$.
+
+\begin{theorem}[A localized periodic solution]\label{osc}
+For every sufficiently small $r_0>0$ and every $\varepsilon>0$
+there is a nonnegative classical time-periodic solution with
+\begin{equation}\label{small}
+ \sup_{t\in\R}\|f(t)-f_*\|_{C^1}<\varepsilon,\qquad
+ \rho_f(t)=\rho,\quad U_f(t)=U,\qquad U=U_*\ \text{for } |x|\ge r_0 .
+\end{equation}
+Here $\rho$ is spherical, the spatial positivity set is exactly
+$B_R$, and phase support is contained in a common compact set.
+Mass and energy equal those of $f_*$. The center, momentum and
+angular momentum vanish. The data at zero are velocity even.
+For a smooth compact radial test $\psi$,
+\begin{equation}\label{test}
+ \iint \psi(x)|v|^2 f(t,x,v)\dz = c_0+c_1\cos(2\omega_*t),
+                         \qquad c_1\ne0.
+\end{equation}
+One can choose either spherically symmetric data or data with
+no rotation axis and with nonstationary local current.
+In both cases $\avrot f(t)$ has no weak $L^2$ limit, even along
+a change of rotating frame. The $C^1$ distance in \eqref{small}
+can be replaced by $C^{1,\alpha}$ distance for any fixed
+$0<\alpha<\min(1,k-1)$.
+\end{theorem}
+
+For a finer statement fix a smooth inhomogeneous dyadic partition
+$\Delta_j$ of phase Fourier space, $j\ge0$, low frequencies in
+block zero. Use nondecreasing weights $b_j\ge1$ with
+$b_{j+1}/b_j\to1$, and define
+\[
+ \|h\|_{\Sob}^2=\sum_{j\ge0}b_j^2 2^{6j}\|\Delta_j h\|_2^2 .
+\]
+We use two distances in addition to $C^1$. The first measures
+the deviation from the energy law in the actual potential,
+\[
+ h_U=f(0)-F(E_0-|v|^2/2-U(x)).
+\]
+It avoids differentiating through a displaced vacuum boundary.
+The second is the ordinary perturbation $h_*=f(0)-f_*$.
+
+\begin{theorem}[Static spherical fields]\label{threshold}
+Consider nonnegative classical solutions with static spherical
+density, a fixed compact phase support bound for all time, and
+$f(0)$ near $f_*$ in $C^1$.
+\begin{enumerate}
+\item If $\sum_j b_j^{-2}=\infty$, the examples of
+Theorem~\ref{osc} may have arbitrarily small $\|h_U\|_{\Sob}$.
+The same bound holds uniformly over time.
+\item If $\sum_j b_j^{-2}<\infty$ and the $C^1$ distance and
+$\|h_U\|_{\Sob}$ are sufficiently small, $\avrot f(t)$ converges
+weakly in $L^2$ to its radial orbit average. In particular
+\eqref{test} is impossible.
+\end{enumerate}
+With $\|h_*\|_{\Sob}$ in place of $\|h_U\|_{\Sob}$, the
+second conclusion holds for every index, and the first is
+also asserted for $5/2<k<7/2$. For every $1<k<7/2$ the second conclusion also holds
+if $\|\rho-\rho_*\|_{C^2}$ is sufficiently small, without the
+phase Sobolev condition.
+\end{theorem}
+
+For $b_j=(1+j)^\sigma$, $\sigma\ge0$, the endpoint
+$\sigma=1/2$ belongs to the oscillatory side. In particular,
+for $k>5/2$ there are examples arbitrarily small in ordinary
+$H^3$, while sufficiently small $H^{3+\delta}$ perturbations
+in this class mix in the spherical observables for every
+$\delta>0$. For this implication choose any admissible summable
+inverse-square weight bounded by $C_\delta 2^{\delta j}$.
+The conclusion concerns the radial projection of the distribution.
+It neither requires an axis for the distribution nor asserts
+mixing of all its angular components.
+
+
+\begin{theorem}[The fixed phase boundary]\label{boundary}
+Let $h(t)=f(t)-f_*$ for a classical solution on an open time
+interval $I$, with no symmetry or static field hypothesis.
+If
+\begin{equation}\label{edgeassump}
+    h\in L^1_{\rm loc}(I;H^{k+1/2}_{\rm loc}(\R^6)),
+\end{equation}
+then $\nabla U_f=\nabla U_*$ on $I\times B_R$.
+For nonnegative solutions of the same mass as the star this
+equality holds everywhere in space. In that case, if $I$ is
+a forward ray and the support is uniformly confined,
+$\avrot f(t)$ converges weakly in $L^2$ to its radial orbit
+average in $U_*$.
+
+For $1<k\le5/2$ the examples in Theorem~\ref{osc} can be made
+arbitrarily close uniformly in time in ordinary $H^s$ distance
+for every fixed $0\le s<k+1/2$. Thus $k+1/2$ is the sharp
+ordinary Sobolev threshold for persistence of the oscillation
+under this time-interval regularity requirement at these
+indices.
+\end{theorem}
+
+In particular \eqref{edgeassump} is a strong restriction on
+a forward theorem about an open set of Cauchy data. For example,
+a smooth interior perturbation with nonzero initial force
+change somewhere in $B_R$ cannot satisfy \eqref{edgeassump}
+even on a short interval $(0,\tau)$. This follows by continuity
+at zero. The theorem does not assume or infer propagation of
+the initial Sobolev norm.
+
+Theorem~\ref{occ} below gives a force estimate for moving
+phase regions. It involves their unweighted occupied volume,
+which is independent of how the particles are distributed
+inside at any given time.
+
+Anisotropic inversion of spherical densities has a substantial
+history, including the augmented-density methods discussed in
+\cite{JO}. We give the inverse with its scale dependence below.
+For periodic weak solutions associated with the homogeneous
+Kurth sphere see \cite{KO}. Here a small core of an otherwise
+inhomogeneous classical star is changed. The two observables
+in question are different. The oscillation in \eqref{test}
+precludes convergence to any single steady distribution in
+the weak topology. The gravitational field already equals that
+of a nearby equilibrium. Thus this example is consistent with
+a damping theorem formulated only for the force.
+
+\section{Prescribing the potential on nested scales}
+Use $u=|x|^2$, and write radial functions as functions of $u$
+when differentiating in $u$. The central expansion is
+$U_*(u)=U_*(0)+\omega_*^2 u/2+O(u^2)$, smooth to every order
+there by the interior equation. For example, integration of
+the radial equation gives
+$U_*'(u)=2\pi\int_0^1\rho_*(u y^2)y^2\dd y$, which can be
+iterated since $\rho_*=c(E_0-U_*)_+^{k+3/2}$, $c>0$.
+Here and below $c$ in this density law includes $d$.
+
+Choose a sufficiently large integer $J$, put $r_i=2^{-i}$
+for $i\ge J$, and fix smooth functions $\chi,\varphi$ on
+$[0,\infty)$ with $\chi=1$ through $1/4$, zero from $1$ on,
+and $\varphi\ge0$ nonzero supported in $(2,3)$. Write
+\[
+ P_i(u)=\chi(u/r_i^2)
+  \left[U_*(0)+\omega_*^2 u/2-U_*(u)\right],\qquad
+ B_J(u)=r_J^4\varphi(u/r_J^2).
+\]
+For a finite list of nonnegative coefficients
+$\sum_{i=J}^N a_i=1$ set
+\begin{equation}\label{patch}
+ U=U_*+\sum_{i=J}^N a_i P_i+\lambda B_J,\qquad
+ \rho=\Delta U/(4\pi).
+\end{equation}
+Take $\sqrt3 r_J<r_0$. In $r\le r_N/2$ the potential is
+exactly $U_*(0)+\omega_*^2 r^2/2$.
+Mass is unchanged by the compact potential correction.
+There is a choice
+\[
+ |\lambda|\le C\sum_{i=J}^N a_i (r_i/r_J)^7,\qquad
+                  \int|\nabla U|^2=\int|\nabla U_*|^2 .
+\]
+Indeed the inner correction changes the squared norm by at most
+$C\sum a_i r_i^7$ by integration by parts for the linear term
+and convexity for the quadratic term ($\|\nabla P_i\|_2^2=O(r_i^9)$).
+Its support is disjoint from $B_J$. The derivative of the
+remaining scalar equation at zero is
+$-8\pi\int\rho_* B_J$, with magnitude comparable to $r_J^7$,
+and the quadratic coefficient is $O(r_J^9)$. The intermediate
+value theorem on an interval of the asserted size gives the
+root for large $J$. Each fixed bounded multiple of $B_J$ may
+be included provided $J$ is sufficiently large.
+
+For clarity about partial sums, add $\lambda B_J$ first and
+then the terms in increasing $i$. At every stage $U$ is close
+to $U_*$ in spatial $C^3$ by $O(r_J)$, the spatial fourth
+derivatives of the correction are uniformly bounded, $\rho$
+is positive on $B_R$ and unchanged outside the patch. These
+facts follow from $\|\nabla_x^l P_i\|_\infty\le C_l r_i^{4-l}$
+and the same estimates for $B_J$. Each prescribed potential
+is its density's Newton potential by uniqueness. We now realize
+these potentials by steady distribution functions.
+
+
+\section{A two-branch inverse with derivative estimates}
+Fix once and for all $U_*(0)<E_c<E_0$. At any partial sum
+write $E=|v|^2/2+U(x)$, $Y=E_c-U$, $l=|x\times v|^2$,
+$s=2uY$, and
+\[
+ D(u)=\rho(u)-c(E_0-U(u))_+^{k+3/2}.
+\]
+This difference vanishes outside the central patch.
+We seek a steady state
+\begin{equation}\label{state}
+ f^U=F(E_0-E)+q_U,\qquad
+ q_U=\sum_{n=8,9}(E_c-E)_+^{n-3/2} h_n(l) .
+\end{equation}
+The two integrals $E,l$ are conserved by any static spherical
+potential. At $Y>0$ the velocity integral of the $n$th term is
+\begin{equation}\label{forward}
+ Y^n P^{[n]}(s),\qquad
+ P^{[n]}(s)=\kappa_n s^{-n}\int_0^s(s-l)^{n-1}h_n(l)\dd l,
+ \quad
+ \kappa_n=2\pi\sqrt2\int_{-1}^1(1-w^2)^{n-3/2}\dd w .
+\end{equation}
+Indeed integrate the radial velocity first, then set
+$|v_{\rm tan}|^2=2Y l/s$ in the tangential disk. Inversion is
+\begin{equation}\label{inv}
+ h_n(l)=\frac{1}{\kappa_n(n-1)!}
+          \left(\frac{\dd}{\dd l}\right)^n(l^n P^{[n]}(l)).
+\end{equation}
+For smooth prescribed functions this is exact by the $n$
+zero initial jets of orders $0$ through $n-1$ before differentiation.
+
+For every sufficiently small $s\ge0$ there are two branches
+$u_-(s)$ near zero and $u_+(s)$ near the zero of $Y$.
+In fact $U$ increases strictly with radius by positivity of density.
+The two endpoint derivatives of $2uY$ have opposite strict signs,
+and on every compact subinterval between the endpoints $2uY$
+is bounded below uniformly. The outer branch is unchanged.
+Write $Y_\pm=Y(u_\pm(s))$. On a fixed small interval
+$Y_--Y_+\ge c_1>0$. Take
+\begin{equation}\label{branches}
+ P^{[9]}=\frac{D(u_-(s))}{Y_-^8(Y_--Y_+)},\qquad
+ P^{[8]}=-Y_+ P^{[9]} .
+\end{equation}
+Extend by zero past the interval, where the numerator already
+vanishes in a collar. These functions are smooth, supported
+on $s\le C r_J^2$ and zero at zero because the central density
+and potential have not changed. By \eqref{forward} their
+contribution is exactly $D$ on the inner branch and zero
+on the outer one. Elsewhere both sides vanish. Values at the
+center follow by continuity. In particular \eqref{state}
+has density $\rho$ everywhere.
+
+\begin{lemma}[Cost of one step]\label{step}
+When adding $a_i P_i$ let $q^{(i)}$ denote the increment of
+$q_U$ as a function on physical phase space. Then
+\begin{equation}\label{cost}
+ \|\nabla_z^m q^{(i)}\|_\infty\le C a_i r_i^{2-m},\qquad
+ \|\nabla_z^m q^{(i)}\|_2\le C a_i r_i^{3-m},
+                  \qquad 0\le m\le4 .
+\end{equation}
+The initial bump obeys the same bounds with $|\lambda|,r_J$.
+Constants are uniform in the list length.
+\end{lemma}
+\begin{proof}
+Here are details of the scale estimates. On $u\le C_2 r_i^2$
+write $u=r_i^2 y$. Each earlier term at scale $r_h\ge r_i$
+is $u^2$ times a smooth bounded coefficient times
+$\chi(u/r_h^2)$, or the analogous outer bump at scale $r_J$.
+Thus after rescaling, on bounded $y$ intervals the previously
+accumulated correction is $O(r_i^4)$ in each fixed $C^p_y$ norm.
+The new increment is $O(a_i r_i^4)$ in those norms. It follows
+from $\Delta_x=4u\partial_u^2+6\partial_u$ on radial functions
+that the defect there is $O(r_i^2)$ with change
+$O(a_i r_i^2)$ in each such norm. All evaluations of the density
+law here are uniformly inside its positive region.
+
+The scaled map $s/r_i^2=2yY(r_i^2 y)$ has derivative bounded
+away from zero on these bounded intervals, and changes by
+$O(a_i r_i^4)$ in every fixed scaled norm. Its inverse enjoys
+the same change bound. This follows by interpolating the added
+coefficient from zero to $a_i$ and differentiating the inverse
+identity, dividing by the uniformly positive first derivative.
+For $s>C_3 r_i^2$ the inner inverse and density defect are
+unchanged, with $C_3$ fixed large enough to contain the images
+of the changed set. For smaller $s$ one may take $C_2$ large
+enough to include the preimages. The outer inverse never
+changes. Hence in the variable $s/r_i^2$ the two functions
+in \eqref{branches} are $O(r_i^2)$ with change $O(a_i r_i^2)$.
+The same holds for $h_n$ by \eqref{inv}, since $n$ powers
+cancel $n$ derivatives. These estimates use only a fixed
+finite number of smooth interior derivatives.
+
+The changed $h_n$ are supported in $l\le C_3 r_i^2$.
+On this set $|\nabla_z l|\le C r_i$ and higher derivatives
+are bounded in our fixed compact region. The chain rule
+gives the first estimate in \eqref{cost} for the contribution
+from changing $h_n$. The change of the other factor in
+\eqref{state} is supported on $|x|\le C r_i$ where also
+$l\le C r_i^2$ for bounded velocities. Its derivatives through
+order four cost $O(a_i r_i^{4-m})$ by the power chosen in
+\eqref{state} and the mean value formula. Multiply by the
+corresponding local estimates $O(r_i^{2-m})$ for the previous
+$h_n(l)$. This proves the asserted supremum estimates.
+The same rescaling at $J$ handles the initial bump.
+Finally the volume of $l\le C r_i^2$ on a bounded phase set
+is $O(r_i^2)$ by integrating
+$C\min(1,r_i^2/|x|^2)$ over $x$. This gives the second bound.
+\end{proof}
+
+Consequently $\|q_U\|_{C^{1,\alpha}}\le C_\alpha r_J^{1-\alpha}$
+for $0<\alpha<1$ by interpolation and summation. On the support
+of $q_U$ the first term in \eqref{state} is bounded below
+uniformly. Thus $f^U$ is nonnegative, with positivity set
+exactly $E<E_0$. This phase region is connected since the
+spatial ball is connected and each velocity fiber is a ball
+about zero. By the cutoff derivative and interpolation,
+$F(E_0-E)$ converges in $C^{1,\alpha}$ to $f_*$ as $J\to\infty$
+for the exponents of Theorem~\ref{osc}. All phase supports
+are uniformly bounded. Energy of the steady state is the
+prescribed one since
+\[
+ \iint |v|^2 f^U\dz=\frac1{8\pi}\int|\nabla U|^2\dd x
+\]
+by testing the steady equation with $x\cdot v$ and symmetrizing
+the Newton interaction. Hence the total energy is
+$-(16\pi)^{-1}\int|\nabla U|^2$.
+
+\paragraph{The borderline norm.}
+For a single increment, the $L^2$ estimates of orders two and
+four in \eqref{cost} and Fourier localization imply
+\[
+    2^{3j}\|\Delta_j q^{(i)}\|_2\le C a_i 2^{-|j-i|}.
+\]
+At block zero use the zeroth order bound if needed.
+Since $b_j/b_i\le C2^{|j-i|/2}$ by the ratio hypothesis,
+discrete convolution with an absolutely summable sequence gives
+\begin{equation}\label{weight}
+ \|q_U\|_{\Sob}\le C
+ \left[\left(\sum_{i=J}^N b_i^2a_i^2\right)^{1/2}
+                         +b_J|\lambda|\right] .
+\end{equation}
+The second term is bounded by a constant times the first by
+the estimate on $\lambda$, monotonicity and Cauchy--Schwarz.
+If the inverse-square sum diverges choose
+$a_i=b_i^{-2}/\sum_{h=J}^N b_h^{-2}$. For any sufficiently large
+$J$ the right hand side can be made arbitrarily small by
+increasing $N$. The last harmonic ball still has positive
+radius.
+
+\paragraph{The ordinary phase perturbation.}
+For $k>5/2$ the difference $F(E_0-E)-f_*$ tends to zero in
+$\Sob$ as $J\to\infty$ uniformly in $N$. Here are details at
+the moving energy boundary. The defining functions
+$E_0-E$ have uniform $C^4$ bounds on a common compact domain
+and gradient bounded below near their zero set, by the
+spatial boundary force at $R$ and the velocity away from that
+boundary. A finite set of charts with one coordinate
+$E_0-E$ therefore has uniform bi-Lipschitz and $C^4$ bounds,
+by the implicit function theorem and closeness in $C^1$.
+Cut off on such charts. The positive power has a uniform
+$H^{3+\delta}$ bound for $0<\delta<\min(1,k-5/2)$.
+Indeed its third derivative in the distinguished variable
+is a constant times $s_+^{k-3}$, interpreted as an indicator
+when $k=3$. For $\beta=k-3>-1/2$, the squared fractional
+difference integral on $0<y<x<1$ factors under $y=tx$ into
+\[
+ \int_0^1 x^{2\beta-2\delta}\dd x
+ \int_0^1\frac{|1-t^\beta|^2}{(1-t)^{1+2\delta}}\dd t .
+\]
+The crossing integral from the negative side has the same
+condition $\delta<\beta+1/2$. Smooth cutoffs, the other
+coordinates and the changes of variables preserve these
+bounds by the chain rule and the fractional difference norm
+(use Lipschitz coefficients on third derivatives).
+Away from the edge the asserted bound is immediate. Interpolating
+with convergence in $L^2$ proves the claim since $b_j$ grows
+more slowly than $2^{\delta j/2}$. This argument explains
+the restriction in the ordinary norm statement.
+
+
+\section{Exact internal motion}
+Write $\omega=\omega_*$, $D_\omega=v\cdot\nabla_x-\omega^2x\cdot\nabla_v$.
+In the harmonic ball introduce the three constant-coefficient
+operators
+\[
+ B_i=(\nabla_x\times\nabla_v)_i
+        =\sum_{a,b}\epsilon_{iab}\partial_{x_a}\partial_{v_b}.
+\]
+They commute with $D_\omega$ since each commutator is a
+contraction of an antisymmetric tensor against two derivatives
+of the same type. Each $B_i H$ has zero density for compact smooth
+$H$. The following identities follow by velocity integration
+by parts. Write $j_g=\int v g\dd v$ and $p_g=\int |v|^2g\dd v$. Then
+\begin{align}
+ j_{B_i H}&=-e_i\times\nabla\rho_H,& j_{B_i B_j H}&=0,\notag\\
+ p_{B_i B_j H}&=2(\delta_{ij}\Delta_x-\partial_{x_i}\partial_{x_j})
+                        \rho_H .\label{mom}
+\end{align}
+Here $e_i$ is a coordinate vector. In particular the total
+kinetic energy of a double application is zero.
+
+Set $I=|x|^2+|v|^2/\omega^2$. Choose a smooth nonnegative
+nonzero function $\eta$ with compact support in
+$(0,r_N^2/4)$ and put
+\[
+ H_c=\eta(I)(|x|^2-|v|^2/\omega^2),\qquad
+ H_s=2\eta(I)x\cdot v/\omega .
+\]
+These functions are supported on entire harmonic orbits.
+The solution of $(\partial_t+D_\omega)H=0$ with initial value
+$H_c$ is $H_c(t)=H_c\cos(2\omega t)-H_s\sin(2\omega t)$,
+and $H_s(t)=H_s\cos(2\omega t)+H_c\sin(2\omega t)$ is the
+solution from $H_s$. Write $P(x)=\rho_{H_c}(x)$, a nonzero
+compact smooth radial function. Indeed $P(0)<0$ and
+$\rho_{H_s}=0$. Also $\int P=0$ by interchanging $x,v/\omega$.
+
+For a symmetric positive matrix $A$ and a vector $b$ consider
+\begin{equation}\label{mode}
+ Q(t)=\sum_{i,j} A_{ij} B_i B_j H_c(t)+\sum_i b_i B_i H_s(t),
+ \qquad f(t)=f^U+\epsilon Q(t).
+\end{equation}
+All added terms have zero density, so the potential is exactly
+$U$ for all time. By commutation the perturbation is transported
+in $U$ since the transport agrees with $D_\omega$ throughout its
+support. Thus the full nonlinear equation holds. The background
+has a positive lower bound on this compact set. For fixed
+$J,N$ choose $\epsilon>0$ sufficiently small for positivity
+and for all claimed distances, uniformly in time since there
+are only two time factors. The initial value is velocity even.
+All required moments except energy follow at once at time zero
+and are conserved. For the energy, single applications in
+\eqref{mode} integrate to zero against $|v|^2$ by their outer
+spatial derivative. Use \eqref{mom} for the double applications.
+The energy and the entire positivity set are unchanged.
+
+The choice $A=I_3$, $b=0$ gives a spherical solution. More
+generally the double term has second moment
+\[
+ 2\big((\operatorname{tr}A)\Delta_x-A:\nabla_x^2\big)P
+                         \cos(2\omega t) .
+\]
+The spherical part is $(4/3)(\operatorname{tr}A)\Delta_x P$
+times the cosine. The single term has zero spherical average
+by rotation equivariance since its seed is radial under
+simultaneous rotations. Taking $\psi=\Delta_x P$ proves
+\eqref{test} because a nonzero compact smooth function cannot
+be harmonic. To apply weak $L^2$ convergence, cut the velocity
+test off outside the common support bound. The same scalar
+pairing is unchanged under arbitrary time-dependent simultaneous
+rotations. This proves failure of weak relaxation in all these
+frames. The coefficient of the trace-free part of $A$ in the
+initial scalar second moment is proportional to $P''(r)-P'(r)/r$
+in radius, nonzero somewhere since otherwise $P$ would be a
+quadratic polynomial. Three distinct eigenvalues of $A$
+therefore exclude every rotation axis. For $b\ne0$ the current
+is $-\epsilon b\times\nabla P\sin(2\omega t)$, which is also
+nonstationary. This proves Theorem~\ref{osc} and the existence
+assertions of Theorem~\ref{threshold}.
+
+\begin{corollary}[Several frequencies]\label{many}
+The periodic perturbation may be replaced by one with any
+prescribed finite number of rationally independent positive
+time frequencies, chosen sufficiently close to $2\omega_*$
+after fixing the construction scales. Each is detected by a
+separate radial second-moment test. All smallness conclusions
+on the existence side persist.
+\end{corollary}
+\begin{proof}
+Choose finitely many disjoint closed annuli strictly inside
+$r_N/2$ and away from zero, with nonempty interior. Add to
+$U$ on each annulus a smooth radial cutoff times
+$(\omega_i^2-\omega_*^2)r^2/2$, with cutoff one on a smaller
+open annulus. Readjust $\lambda$ for the energy by its nonzero
+scalar derivative. For fixed scales all perturbations can be
+made arbitrarily small in every needed finite smooth norm.
+The inverse \eqref{branches}--\eqref{inv} and realization
+\eqref{state} are continuous in these norms into $C^1$ and
+into $\Sob$ for the correction by the same formulas and
+$H^4$ control. For the full energy law use the boundary argument
+above when $k>5/2$. The central quantities are unchanged.
+
+In each smaller annulus choose a compactly supported cutoff
+on harmonic invariants $(I_i,l)$, where
+$I_i=|x|^2+|v|^2/\omega_i^2$. Use a nonnegative smooth bump
+supported near a slightly eccentric orbit whose full range of
+radii lies strictly in that annulus. Such orbits exist by
+small perturbations of circles. Replace $\eta(I)$ by that bump
+in both seeds at frequency $\omega_i$. The new $P_i$ is nonzero
+because its integral against $|x|^2$ equals half the phase
+integral of the bump times $(|x|^2-|v|^2/\omega_i^2)^2$
+by interchange of $x,v/\omega_i$, preserving $l$.
+All operations in \eqref{mode} are local and the supports are
+disjoint. The resulting tests do not see the other annuli.
+Choose $2\omega_i$ outside the countable family of rational
+relation hyperplanes and take sufficiently small amplitudes.
+\end{proof}
+
+
+\section{A trace estimate using short orbit segments}
+We prove the converse at the sharp weight without a pointwise
+trace assumption on second spatial derivatives. Denote by
+$\Phi_t$ the phase flow of a static potential with uniform
+$C^{3}$ bounds on a neighborhood of the short orbits under
+consideration. Spatial variables are restricted to a fixed ball
+and velocities to a fixed ball. Choose $\tau>0$ uniformly small.
+
+\begin{lemma}\label{trace}
+For bounded measurable $a(t,v)$ supported in these velocities,
+$0\le t\le\tau$, for $0\le m\le2$ and any phase derivative of
+order $m$,
+\[
+ \left|\int_0^\tau\!\int a(t,v)
+     (\partial^m\Delta_j h)(\Phi_{-t}(x,v))\dd v\dd t\right|
+ \le C\|a\|_\infty 2^{(m+1)j}\|\Delta_j h\|_2 .
+\]
+The constant is independent of the fixed observation point $x$.
+\end{lemma}
+\begin{proof}
+Insert a smooth Fourier cutoff equal to one on the block.
+The square of the $L^2$ norm of the resulting adjoint kernel
+applied to $a$ is at most $C\|a\|_\infty^2 2^{(6+2m)j}$ times
+\[
+ \int_{[0,\tau]^2}\iint
+   (1+2^j|\Phi_{-t}(x,v)-\Phi_{-s}(x,w)|)^{-12}
+                    \dd v\dd w\dd s\dd t ,
+\]
+with velocities in the balls. This follows from the inverse
+Fourier transform of the squared differentiated multiplier
+by scaling and integration by parts. Apply $\Phi_t$ to both
+points, using the short-time Lipschitz bound. Write
+$(X_h,V_h)=\Phi_h$ and $h_1=t-s$. The $v$ integral costs at most
+\[
+ C2^{-3j}(1+2^j|x-X_{h_1}(x,w)|)^{-8}.
+\]
+For $h_1\ne0$ the map $w\mapsto(X_{h_1}(x,w)-x)/h_1$
+is a uniformly bi-Lipschitz perturbation of the identity
+on the ball since its derivative is $I+O(h_1^2)$ by the
+variational equation. Integration in $w$ gains
+$C\min(1,(2^j|h_1|)^{-3})$. Finally the time integrations
+give $C2^{-j}$. Taking the square root proves the claim.
+\end{proof}
+
+Under the hypotheses on $h_U$ the uniform potential bounds in
+the lemma are available before estimating the second derivative
+of the density. Indeed $C^1$ closeness and common compact
+support imply $C^1$ closeness of the densities and $C^2$
+closeness of the potentials by moving one derivative onto
+the density in the Newton gradient. The two energy law
+supports are uniformly bounded as $E_0<0$.
+The density of $h_U$ is bounded in spatial $H^3$ by integration
+in bounded velocity sets and thus in $C^{1,\theta}$
+for $0<\theta<1/2$. The density of the energy law is
+$c(E_0-U)_+^{k+3/2}$, uniformly bounded in the same H\"older
+space. This gives uniform $C^3$ control of $U$ by the Newton
+kernel, differentiating the density once and subtracting
+its central derivative value in the singular integral.
+
+Since the density and potential are stationary and the energy
+law is invariant, the defect $\sigma=\rho-c(E_0-U)_+^{k+3/2}$
+equals
+\[
+  \frac1{\tau}\int_0^\tau\!\int
+            h_U(\Phi_{-t}(x,v))\dd v\dd t .
+\]
+Insert a fixed smooth velocity cutoff equal to one over the
+transported support. Differentiate this expression up to twice
+in $x$. Coefficients involving derivatives of the flow are
+uniformly bounded by the variational equations and $C^3$
+control. Lemma~\ref{trace} and Cauchy--Schwarz give
+\begin{equation}\label{tracebound}
+ \|\sigma\|_{C^2}\le C\sum_{j\ge0} 2^{3j}\|\Delta_j h_U\|_2
+ \le C\left(\sum_{j\ge0} b_j^{-2}\right)^{1/2}\|h_U\|_{\Sob}.
+\end{equation}
+For rigor first apply this to partial sums with the same
+velocity cutoff. The series converges uniformly through two
+derivatives and has the claimed distributional limit by
+$L^2$ convergence and volume preservation. The estimate holds
+on a fixed ball containing all supports. The energy law density
+converges in $C^2$ by the already available $C^2$ convergence
+of $U$ and $k+3/2>2$. This proves $C^2$ closeness of $\rho$.
+
+For the ordinary perturbation formulation at every $k$,
+small $\|h_*\|_{\Sob}$ and common support imply convergence
+of the density differences in $H^3$ and of the potentials
+in $C^3$. Here it is enough that $\rho_*$ itself has
+$C^{1,\theta}$ regularity. Write
+\[
+ \rho-\rho_*=
+ \frac1\tau\int_0^\tau\!\int
+ \left[h_*(\Phi_{-t}(x,v))+
+ f_*(\Phi_{-t}(x,v))-f_*(\Phi^*_{-t}(x,v))\right]\dd v\dd t
+\]
+where $\Phi^*$ is the stellar flow. The first term is controlled
+as in \eqref{tracebound}. For the other terms the flows converge
+in $C^2$ on the required bounded sets. To justify two derivatives
+after velocity integration even at low $k$, put
+$S(x,v)=E_0-E_*(\Phi_{-t}(x,v))$ where
+$E_*=|v|^2/2+U_*$. For $\tau$ small, $S$ is uniformly strictly
+concave in $v$ on a fixed large velocity ball, with Hessian
+between $-2I_3$ and $-I_3/2$, since the flows are uniformly
+close to the identity in $C^2$. The maximum in velocity lies
+inside the ball, by closeness to the initial quadratic. On
+each ray from that maximum the absolute radial derivative
+is at least half the distance from the maximum. Thus a slab
+$|S-\lambda|\le\eta$ has velocity volume at most $C\eta$,
+uniformly in $x,t,\lambda$, by polar integration.
+
+Approximate $F(S)$ by cutting it off smoothly to zero for
+$S\le\eta$ with no change above $2\eta$. Two derivatives of the
+difference in the integrated expression cost $C\eta^{k-1}$
+or less by the slab bound and dyadic summation of $S^{k-2}$
+on the positive side. More precisely this estimate first
+applies between successive cutoff scales by the smooth chain
+rule, giving uniform convergence through two derivatives.
+At each fixed cutoff the integrated functions converge in
+$C^2$ by flow convergence. Removing the cutoff proves the
+claim. This argument does not differentiate an unintegrated
+vacuum trace twice.
+
+\section{Radial mixing and the regularity barrier}
+Suppose $\rho$ is radial and sufficiently close to $\rho_*$
+in $C^2$. In this section $s=|x|^2$, $Y(s)=-U(\sqrt{s})$
+and $\rho(s)$ denotes the density at squared radius $s$.
+For clarity $\rho_*$ is also written in this coordinate.
+On any fixed interval $[0,S]$ containing all the radii
+squared under consideration,
+\[
+ -\tfrac12(2sY)''=q(s)=\pi\rho(s)-Y'(s)/2,\qquad
+ Y'=-2\pi\int_0^1\rho(s y^2)y^2\dd y .
+\]
+The density derivative in squared radius is uniformly close
+to the corresponding stellar derivative since the spatial
+radial derivative vanishes at zero and the spatial second
+derivatives are close. For the star, $q>0$ and $q'<0$ strictly
+throughout $[0,S]$ including outside the surface. Indeed the
+density is strictly decreasing in squared radius up to the
+surface in the open interior and $Y''$ is strictly positive
+by the integral. At zero use the central expansion. Thus
+$q$ stays positive with $q'$ strictly negative on the fixed
+interval under these perturbations.
+
+Write $L=|x\times v|^2$. Along each regular orbit
+\[
+ (x\cdot v)^2=2s(Y(s)+E)-L=(s-a)(b-s)Q(a,b,s).
+\]
+Here $0<a<b$ are the turning values and $Q$ is the negative
+second divided difference of $2sY$. The roots are simple by
+strict concavity. Nonzero values of a compactly confined
+distribution travel on bounded trajectories, so such roots
+exist away from circular and radial orbits, null sets in phase
+volume. Twice integrating the second derivative gives
+\[
+ Q=2\int_{\lambda,\mu\ge0,\ \lambda+\mu\le1}
+        q(\lambda a+\mu b+(1-\lambda-\mu)s)\dd\lambda\dd\mu .
+\]
+It decreases strictly in each argument with strictly negative
+derivatives. Since $\dot s=2x\cdot v$, the radial period is
+\[
+ T(a,b)=\int_0^\pi Q(a,b,a+(b-a)(1-\cos\theta)/2)^{-1/2}
+                                       \dd\theta .
+\]
+Therefore $T_a,T_b>0$. The two root equations give a local
+change of coordinates between $(a,b)$ and $(E,L)$, since the
+roots are simple and the determinant in $(E,L)$ has magnitude
+$2(b-a)$. The radial frequency $2\pi/T$ has nonzero gradient.
+
+Finally, $\avrot$ commutes with this transport. Its range is
+described almost everywhere by energy, squared angular momentum
+and a radial angle advancing by $2\pi/T$ per unit time.
+Indeed rotation averaging leaves $r$, radial velocity and $L$,
+and at fixed $E,L$ the two radial branches form a circle.
+Phase volume after averaging is $4\pi^2 T\dd E\dd L$
+times uniform angular probability, by
+$\dd r\dd v_r=\dd E\dd r/|v_r|$ on each branch.
+Approximate the initial projection and a projected test by
+finite Fourier sums on compact regular action patches.
+Every nonconstant Fourier pairing tends to zero by using the
+frequency as one coordinate and applying the Riemann--Lebesgue
+lemma to the resulting integrable density. Approximation in
+$L^2$ and unitarity give weak convergence to the zero harmonic.
+This proves Theorem~\ref{threshold}.
+
+
+\section{Rigidity at the fixed phase boundary}
+We prove Theorem~\ref{boundary}. Set $\sigma=k+1/2$ and
+$S=E_0-|v|^2/2-U_*(x)$. Subtracting the steady equation gives
+\[
+ \partial_t h+v\cdot\nabla_x h-\nabla U_f\cdot\nabla_v h
+       =-dk\,(\nabla U_f-\nabla U_*)\cdot v\, (S_+)^{k-1}.
+\]
+Test in time against any $\zeta\in C_c^\infty(I)$.
+Locally the integrated left side belongs to $L^2_x H^{\sigma-1}_v$.
+For the time derivative integrate by parts. For the other
+terms one phase derivative is available at the stated cost
+and the bounded force coefficient is independent of velocity.
+All statements can be localized by product cutoffs in $x,v$
+with larger cutoffs equal to one on the sets being tested.
+
+Write $A(x)=\int\zeta(t)(\nabla U_f-\nabla U_*)(t,x)\dd t$.
+For almost every $x$ in the open stellar ball the right side
+after testing must then belong locally to $H^{k-1/2}_v$.
+If $A(x)\ne0$, choose a point on the positive-radius sphere
+$S=0$ where $A(x)\cdot v\ne0$. Divide by the nonzero smooth
+factor and take $S$ as one velocity coordinate. This would put
+$s_+^\beta$, $\beta=k-1>0$, locally in $H^{\beta+1/2}$
+across zero, which is impossible. Indeed at integral order
+$m=\beta+1/2$ the $m$th derivative has a nonzero $s^{-1/2}$
+term on the positive side. At nonintegral order differentiate
+$m=\lfloor\beta+1/2\rfloor$ times. The resulting positive
+side power $s^{\beta-m}$ (a constant if $\beta=m$) is zero
+on the negative side. With $\delta=\beta+1/2-m$, its squared
+fractional difference integral across zero dominates
+$c\int_0^\epsilon s^{2(\beta-m)-2\delta}\dd s=\infty$.
+These one-dimensional tests suffice in a product chart by
+multiplying by smooth nonzero tangential cutoffs and applying
+Fourier separation.
+
+Thus $A=0$ almost everywhere in $B_R$ and everywhere there by
+continuity. Arbitrary time tests yield the force assertion.
+Poisson's equation gives $\rho_f=\rho_*$ in the ball. Equal
+mass and nonnegativity leave no exterior matter, giving the
+global assertion by Newton's formula. Radial weak convergence
+on the forward ray now follows from the preceding section.
+
+For existence below the endpoint, the same one-variable
+calculation as in the ordinary perturbation estimate gives
+uniform $H^{s'}$ bounds for the energy law for every nonintegral
+$s'<k+1/2\le3$. With $m=\lfloor s'\rfloor$ and
+$\delta=s'-m$, the derivative power is $k-m>-1/2$ and
+$\delta<k-m+1/2$. The chart bounds used earlier are uniform
+also here since $k+3/2>2$ gives $C^2$ density for the star
+and the radial integral gives bounded fourth spatial derivatives
+of the potential (away from zero use the radial ODE).
+Interpolate from $L^2$ convergence using $s<s'<k+1/2$.
+The correction can be made small even in $H^3$ by
+\eqref{weight} with $b_j=1$, and then the compact smooth
+oscillation is scaled last. This proves the assertion.
+
+
+\section{From the occupied phase region to the force}
+There is also a quantitative force implication for a moving
+phase region. Use the gravitational acceleration
+$G_t=-\nabla U_{f(t)}$ and the indicator
+$e_t=\mathbf1_{\{f(t)>0\}}$, with Lebesgue measure in phase
+space. One may instead take the indicator of the closed support.
+For $t,s\ge0$ set
+\[
+ d_1(t,s)=\sup_{0\le u\le1}\|e_{t+u}-e_{s+u}\|_1,\qquad
+ d_w(t,s)=\sup_{0\le u\le1}\|e_{t+u}-e_{s+u}\|_{\rm BL^*},
+\]
+where the second dual norm tests against functions of phase
+with supremum plus Lipschitz norm at most one.
+
+\begin{theorem}[Observation of phase volume]\label{occ}
+For any nonnegative uniformly confined classical solution,
+without symmetry or smallness assumptions,
+\[
+    \|G_t-G_s\|_{L^2(\R^3)}
+          \le C\min\{d_1(t,s)^{1/6},d_w(t,s)^{1/8}\}.
+\]
+The constant depends only on the confinement bounds and
+$\|f(0)\|_\infty$. In particular weak convergence of the
+occupied phase volumes as measures implies strong convergence
+of the gravitational field. If the phase region is fixed,
+the field is static. Mere inclusion in a common compact set
+does not imply that the region is fixed.
+\end{theorem}
+\begin{proof}
+Write $a_t=\int e_t\dd v$, $b_t=\int v e_t\dd v$,
+$C_t=\int v\otimes v\,e_t\dd v$. The region is transported
+by the phase flow, also for the closed support since the flow
+is a homeomorphism. Hence distributionally
+\[
+             \partial_t b_t+\operatorname{div} C_t=a_t G_t .
+\]
+No derivative of its boundary is used. We have
+$0\le\rho_{f(t)}\le C a_t$, and $a_t$, $G_t$ are bounded
+in $L^\infty$ and $L^2$. Also $\|\nabla G_t\|_2\le C$ and
+$\|G_{t+u}-G_t\|_2\le C u$ for $u\ge0$. The first follows
+by the Fourier multiplier of Poisson's equation and the
+second from the continuity equation for $f$, since the time
+derivative of the field is a constant times the gradient
+projection of its bounded, confined current.
+
+Put $D=G_t-G_s$, $A^2=\int(a_t+a_s)|D|^2\dd x$.
+For $0<h\le1$ let $D_h$ and $G_{s,h}$ be smooth spatial
+convolutions at scale $h$ with a fixed compact unit mollifier.
+They are uniformly bounded with derivatives of order $m$
+bounded by $C_m h^{-m}$ and $L^2$ approximation errors $O(h)$.
+Subtract the two indicator momentum equations at $t+u,s+u$,
+test with $D_h$ and average against $h^{-1}\zeta(u/h)$,
+where $\zeta$ is smooth, nonnegative, supported in $(0,1)$
+and of integral one. Write brackets for this average. Then
+\[
+ \left|\left[\int D_h\cdot(a_{t+u}G_{t+u}-a_{s+u}G_{s+u})
+                                      \dd x\right]\right|
+       \le C\min\{d_1/h,d_w/h^2\}=:\mathcal B_h .
+\]
+Indeed the time derivative costs $h^{-1}$ on the weight
+and the flux costs one spatial derivative on $D_h$. In the
+weak norm one additional derivative is sufficient on the
+phase tests. Insert fixed smooth velocity cutoffs equal to
+one on the support when testing with the moments.
+
+Use the decomposition
+\begin{align*}
+ a_{t+u}G_{t+u}-a_{s+u}G_{s+u}
+   &=a_{t+u} D+(a_{t+u}-a_{s+u})G_{s,h}\\
+   &\quad +a_{t+u}(G_{t+u}-G_t)
+           -a_{s+u}(G_{s+u}-G_s)\\
+   &\quad +(a_{t+u}-a_{s+u})(G_s-G_{s,h}).
+\end{align*}
+The second term tested with $D_h$ costs at most $\mathcal B_h$
+up to constants. The last three cost $O(h)$ times
+$\big[\int(a_{t+u}+a_{s+u})|D_h|^2\big]^{1/2}$ by the $L^2$
+bounds. The same estimate permits replacing $D$ by $D_h$
+in the first term. Interchange $t,s$ and add. With
+$A_h^2=\big[\int(a_{t+u}+a_{s+u})|D_h|^2\big]$, this gives
+\[
+                  A_h^2\le C(\mathcal B_h+h A_h).
+\]
+To return to $A$ one must control the change in the individual
+weights $a_{t+u}$ and $a_{s+u}$. Along each label in the
+transported region the displacement in position is $O(h)$.
+More precisely, for either starting time $t$,
+\[
+ \int e_t(z)|D_h(X_{t+u,t}(z))-D_h(x)|^2\dd z
+ \le C u\int_0^u\!\int a_{t+r}|\nabla D_h|^2\dd x\dd r
+ \le C u^2 ,
+\]
+where $X_{t+u,t}$ is position after time $u$ starting at $t$.
+This uses bounded velocities, volume preservation and the
+uniform $L^2$ derivative bound. Thus $A\le A_h+C h$ by the
+triangle inequality and spatial approximation at the two
+starting times.
+
+Finally the field need not be supported inside the star.
+The all-space identity
+\[
+ \tfrac12\int |D|^2\dd x
+     =\int (x\cdot D)\operatorname{div} D\dd x
+     =-4\pi\int (x\cdot D)(\rho_{f(t)}-\rho_{f(s)})\dd x
+\]
+follows by integration by parts using symmetry of $\nabla D$
+and $D=O(|x|^{-2})$ at infinity. Its absolute right side
+is bounded by $C A$ by confinement and density domination.
+Take $h=d_1^{1/3}$ or $h=d_w^{1/4}$ when between zero and
+one, take the limit for zero distance and use boundedness
+for larger distances. This proves the inequalities.
+Weak convergence implies the Cauchy criterion in the bounded
+Lipschitz dual norm by compact support and finite uniform
+nets of the test family, hence the stated force limit.
+\end{proof}
+
+\paragraph{What is ruled out.}
+A single compact star can sustain periodic kinetic stress with
+a fixed force, even when mass, energy and the vector constraints
+agree with the reference star. This is a loss of information
+in observing the potential. Neither a periodically varying force
+nor a counterexample to gravitational force damping follows.
+The upper mixing theorem assumes a static spherical field.
+The fixed-boundary rigidity theorem uses regularity on a time
+interval. Neither gives damping from Cauchy smallness alone.
+
+\begin{thebibliography}{9}
+\bibitem{JO} Z. Jiang and L. Ossipkov,
+\href{https://arxiv.org/abs/0812.4898}{Anisotropic distribution
+functions for spherical galaxies}.
+\bibitem{KO} M. Kunze and R. Ortega,
+\href{https://arxiv.org/abs/2512.07746}{Bifurcation from the Kurth
+solution in galactic dynamics}.
+\end{thebibliography}
+\end{document}

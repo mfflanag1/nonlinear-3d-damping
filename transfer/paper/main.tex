@@ -1,0 +1,676 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.97in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15566B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\color{ink}From force decay to mixing}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\U}{\mathcal U}
+\newcommand{\dd}{\,d}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\Om}{\Omega}
+\newcommand{\sg}{\sigma}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\Lip}{\mathrm{Lip}}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Bf}{\mathfrak b}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\begin{document}
+\newcommand{\Omst}{\mathcal O}
+\newcommand{\Vn}[1]{\|#1\|_{\mathcal V}}
+\newcommand{\po}[1]{\Phi[#1]}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rot}{\operatorname{rot}}
+\newcommand{\vx}{\dd x\dd v}
+\newcommand{\dz}{\dd z}
+\newcommand{\He}{\mathcal H}
+\newcommand{\av}{\operatorname{av}}
+
+\newcommand{\Sob}{\mathcal H_b}
+\newcommand{\avrot}{\mathsf R}
+\newcommand{\wh}{\widehat}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+
+\newcommand{\LL}{\mathcal L}
+\newcommand{\nrm}[1]{\left\|#1\right\|}
+\newcommand{\proj}{\mathsf P}
+\newcommand{\ang}{\vartheta}
+\newcommand{\act}{\mathcal I}
+\newcommand{\tor}{\mathbb T}
+\newcommand{\UU}{\mathsf S}
+\begin{center}
+{\small\color{ink}\textsc{Forward problem VII \quad / \quad 12 December 2026}}\\[10pt]
+{\LARGE\bfseries From force decay to mixing in a confined star}\\[6pt]
+{\large Work and torque at and below the inverse-square rate}
+\end{center}
+
+\begin{abstract}
+For a uniformly confined solution of gravitational Vlasov--Poisson
+in three dimensions, suppose the force tends to that of a compact
+spherical Lane--Emden star in spatial $L^2$, at rate $t^{-p}$
+in dyadic root mean square, $p>11/6$. We prove that almost every
+occupied trajectory has a limiting orbit with a limiting phase,
+and that the distribution converges weakly to a stationary
+distribution generating that force. No symmetry of the evolving
+solution is imposed. The argument uses two independent orbital
+frequencies. Their drift is integrable in time by a cancellation
+in accumulated work and torque against gradient forces. The
+usual absolute first moment of the force error need not be
+assumed finite. Proving the assumed force decay from Cauchy
+smallness remains open.
+\end{abstract}
+
+\section{Statements}
+Consider a nonnegative classical solution on $t\ge0$ with
+\[
+ \partial_t f+v\cdot\nabla_x f+F(t,x)\cdot\nabla_v f=0,\qquad
+ F=-\nabla U_f,\qquad U_f=-|x|^{-1}*\int f\dd v .
+\]
+Assume that $\supp f(t)$ lies in a fixed compact phase set.
+Write $Z_t(z)$ for its characteristics from time zero,
+$z=(x,v)$, and $\dd\mu=f(0,z)\dd z$. The measure $\mu$ is
+finite, $Z_t$ preserves phase volume and $(Z_t)_\#\mu=f(t)\dd z$.
+In particular the density and $F$ are uniformly bounded, by
+conservation of $\|f\|_\infty$, confinement and local integrability
+of the force kernel.
+
+Let $U$ be the potential of a compact spherical Lane--Emden
+star without point mass, with phase law
+$d(E_0-|v|^2/2-U)_+^k$, $d>0$, $E_0<0$, $1<k<7/2$.
+Let $R$ be the star's radius, $\Phi_t$ its phase flow and
+$G=F+\nabla U$. Our sole decay hypothesis is
+\begin{equation}\label{hyp}
+ \left(\frac1T\int_T^{2T}\|G(s)\|_{L^2(\R^3)}^2\dd s\right)^{1/2}
+ \le C T^{-p},\qquad T\ge1,\quad p>11/6 .
+\end{equation}
+
+\begin{theorem}\label{main}
+Under these assumptions, there exists a measurable map $Y$
+defined $\mu$-almost everywhere such that
+\[
+ \Phi_{-t}Z_t(z)\longrightarrow Y(z),\qquad
+ |Z_t(z)-\Phi_t Y(z)|\longrightarrow0
+ \quad\text{for }\mu\text{-almost every }z .
+\]
+The measure $Y_\#\mu$ has a compactly supported bounded density
+$g$. The pulled back distributions $f(t,\Phi_t\,\cdot)$ converge
+weakly in $L^2$ to $g$. In the original variables
+\[
+            f(t)\rightharpoonup \bar g \quad\text{in }L^2(\R^6),
+\]
+where $\bar g$ is the average of $g$ over both fast angles at
+fixed energy and angular momentum vector. This is a stationary
+weak solution with potential $U$. Its distribution need not be
+identified with the specified isotropic law by this argument.
+\end{theorem}
+
+In particular $p=2$ and $p=5/2$ are included. The proof
+does not replace the decay hypothesis by a smallness condition.
+It does not prove that the map $Y$ is invertible or that the
+pulled back distributions converge strongly. The exponent
+$11/6$ is sufficient and we make no optimality claim.
+
+Here is a wider class of candidate final potentials, relevant
+when the limiting star itself must be determined. Assume $U$
+is the Newton potential of a spherical, nonnegative compact
+$C^1$ density, positive in the ball $B_R$, zero outside, smooth
+in the interior. Require that on the regular interior bound
+orbits the two frequencies have differential of rank two
+almost everywhere in energy and angular momentum magnitude.
+Then the same conclusion holds. In particular it holds if
+$U$ is real analytic for $0<r<R$ and analytic near the center
+in $r^2$ with a nonzero quartic coefficient, as proved below.
+A star with an exactly harmonic core is excluded.
+The result concerns a fixed limiting potential in an inertial
+frame.
+
+The stationary transport mixing step is related to the
+work of Rioseco and Sarbach \cite{RS}. We include it to isolate
+the issue in the time-dependent problem. The velocity averaging
+argument below uses the classical Fourier method of \cite{GLPS}.
+Both estimates needed here are proved directly.
+
+\section{The limiting orbit geometry}\label{geom}
+Write $E=|v|^2/2+U$, $\mathbf j=x\times v$, $j=|\mathbf j|$,
+$N=\mathbf j/j$. On nonradial, noncircular orbits with two
+turning radii strictly inside $B_R$, use the parameters
+\[
+  0<a<b<R^2,\qquad
+  2s(E-U(\sqrt s))-j^2=(s-a)(b-s)Q(a,b,s),
+             \quad s=|x|^2 .
+\]
+Both roots are simple. Indeed the effective potential
+$U(r)+j^2/(2r^2)$ has derivative
+$(r M(r)-j^2)/r^3$ with $M(r)$ the enclosed mass.
+The radial minimum is unique, and any such pair $a,b$
+determines a unique real $E$ and positive $j$, by the two linear equations in $E,j^2$. The numerator
+defining $Q$ is strictly concave between the roots since
+$(2s U(\sqrt s))''=2\pi\rho(\sqrt s)+\partial_s U(\sqrt s)>0$,
+where $\rho=\Delta U/(4\pi)$. The root coordinates have
+nonsingular Jacobian by simplicity and $b-a>0$.
+
+For $s=a+(b-a)(1-\cos u)/2$ one obtains
+\begin{equation}\label{rates}
+ T=\int_0^\pi\frac{\dd u}{\sqrt Q},\qquad
+ \Delta=\int_0^\pi\frac{j\dd u}{s\sqrt Q},\qquad
+ \Om=(2\pi/T,\Delta/T).
+\end{equation}
+Indeed $\dot s^2=4(s-a)(b-s)Q$ and the planar azimuthal
+speed is $j/s$. Both integrals are smooth, and real analytic
+for analytic potentials, by the divided difference formula
+for $Q$ and compact integration locally in the open triangle.
+For analytic dependence one can use a common complex neighborhood
+of each compact real segment of integration with $s>0$.
+
+\begin{lemma}\label{rank}
+The stated analytic condition implies the rank hypothesis.
+Every indicated Lane--Emden potential satisfies this condition.
+\end{lemma}
+\begin{proof}
+Write $U=U_c+\omega^2s/2+D s^2+O(s^3)$, $\omega>0$, $D\ne0$.
+For $b$ small with $a/b$ near $1/2$, the root equations give
+\[
+ Q=\omega^2+2D(a+b+s)+O(b^2),\qquad
+ j^2=ab\left(\omega^2+2D(a+b)+O(b^2)\right).
+\]
+Substitution into \eqref{rates}, using
+$\int_0^\pi\dd u/s=\pi/\sqrt{ab}$, gives
+\begin{align*}
+ T&=\frac{\pi}{\omega}
+    \left(1-\frac{3D}{2\omega^2}(a+b)+O(b^2)\right),\\
+ \Delta&=\pi\left(1-\frac{D}{\omega^2}\sqrt{ab}+O(b^2)\right).
+\end{align*}
+In the second integral the $a+b$ terms cancel in $j/\sqrt Q$.
+The errors have first derivatives $O(b)$ by analytic dependence
+after writing $a/b$ and $b$ as the variables. The leading
+Jacobian is nonzero along $a=b/2$ since $a+b,\sqrt{ab}$
+have independent differentials there. A nontrivial analytic
+determinant on the connected triangle has a null zero set
+by the real analytic zero set theorem. This proves the rank
+claim without a sign requirement on any apsidal derivative.
+
+For the star, $\rho=c(E_0-U)^{k+3/2}$ in the interior.
+The radial ODE is analytic away from zero there. At zero take
+the integral equation
+$\partial_s U=2\pi\int_0^1\rho(\sqrt{s}\,y)y^2\dd y$
+with the density expressed through $U(sy^2)$ in squared
+radius. Integrating once in $s$ on a small complex disk gives
+a contraction on a small closed sup norm ball of functions
+holomorphic inside and continuous on its closure about the
+constant $U_c$. This uses only the local analytic power about
+$E_0-U_c>0$ and the small disk radius. Uniqueness also on the
+real interval identifies the solution. The coefficient of
+$s$ in the density is strictly negative and equals
+$20D/(4\pi)$ by Poisson's equation.
+\end{proof}
+
+On a compact regular patch choose a smooth frame in the plane
+normal to $N$. Use radial phase $\ang_1$ from pericenter,
+advancing at speed $2\pi/T$, and the azimuth in that frame
+minus the periodic part of its advance as $\ang_2$.
+Explicitly subtract the time integral from pericenter of
+$j/s-\Delta/T$. This defines smooth circle coordinates through
+both turning points by smooth dependence of the radial flow
+and transversality of the pericenter section in radial velocity.
+The second angle advances at speed $\Delta/T$.
+Thus on a sufficiently small patch of invariants one has
+smooth coordinates $(\Om,N,\ang)$ with $\ang\in\tor^2$
+and uniform bounds on compact subsets including the full
+tori. In particular $D\Phi_h=O(1+|h|)$ there. Phase volume
+has a smooth positive density relative to these coordinates.
+That density is independent of angles by invariance and
+density of irrational flows for almost every $\Om$, then
+continuity. All patches below are strictly inside the regular
+rank-two region with one choice of frame.
+
+
+\section{Cancellation in the stationary problem}
+Let $\chi=\chi(E,j,N)$ be a smooth cutoff supported within
+one such compact patch. For either $I=E$ or $I=j$, set
+\[
+ B(z)=\chi\,\partial_v I,\qquad
+ Jg(x)=\int B(x,v)g(x,v)\dd v,\qquad
+ \UU_h g=g\circ\Phi_{-h}.
+\]
+Extend $B$ by zero. Denote by $\proj$ the orthogonal projection
+onto gradient vector fields on $\R^3$, with multiplier
+$\xi\otimes\xi/|\xi|^2$. Use spatial Fourier projections
+$P_{\le K}$ and $P_{> K}$ to the indicated frequencies.
+
+\begin{lemma}[Work and axial torque]\label{stat}
+For all $K\ge1$ and all $g\in L^2(\R^6)$,
+\begin{equation}\label{planch}
+ \|P_{\le K}\proj J\UU_h g\|_{L^2(\R_h\times\R^3_x)}
+               \le C K^{1/2}\|g\|_2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The adjoint of $\proj J$ applied to a smooth spatial field
+$u$ has zero torus mean on each patch. Indeed for
+$\proj u=\nabla W$ it equals either
+$\chi\,v\cdot\nabla W$ or $\chi\,(N\times x)\cdot\nabla W$.
+These are $\chi\,\Om\cdot\partial_\ang W$ and
+$\chi\,\partial_{\ang_2}W$, respectively. This cancellation
+holds for every spatial gradient, with no restriction on
+angular degrees. For band limited gradients the identity
+also follows by approximation.
+
+Use duality with a space-time test $u(h,x)$, initially smooth
+and rapidly decreasing, and denote its Fourier transform in
+time by $\wh u(\lambda,x)$. Let $A_n(\lambda,\Om,N)$ be the
+angle Fourier coefficients of
+\[
+       B\cdot(P_{\le K}\proj\wh u)(\lambda,x)
+\]
+in the patch, extended by zero in the invariant variables.
+In particular $A_0=0$. Phase volume is equivalent to product
+measure there, with no angle dependence. By differentiating
+once in $\Om$ and applying Parseval in the angles,
+\begin{align}
+ \sum_n\|A_n(\lambda)\|_2^2&\le C\|\wh u(\lambda)\|_2^2,\notag\\
+ \sum_n\|\nabla_\Om A_n(\lambda)\|_2^2
+      &\le C K^2\|\wh u(\lambda)\|_2^2 .\label{parse}
+\end{align}
+The left norms use $\dd\Om\dd N$. In the original variables
+these inequalities just integrate over bounded velocities
+with bounded coefficients and use the spatial band limit.
+
+Pairing with $\UU_h g$, integrating in $h$ and using
+Cauchy--Schwarz in the phase Fourier coefficients of $g$
+bounds the pairing by $C\|g\|_2$ times the square root of
+\[
+ \sum_{n\ne0}\int |A_n(\pm n\cdot\Om,\Om,N)|^2\dd\Om\dd N .
+\]
+The sign depends only on the transform convention. Slice
+$\Om$ in the direction $n/|n|$ and use $\lambda=\pm n\cdot\Om$
+in that coordinate. The cost is $1/|n|\le1$. For fixed
+$\lambda$, integration over the line in $\Om$ and over $N$
+is bounded by $2\|A_n(\lambda)\|_2\|\nabla_\Om A_n(\lambda)\|_2$
+by the fundamental theorem of calculus in the normal direction.
+Sum by Cauchy--Schwarz and use \eqref{parse}. Integration in
+$\lambda$ gives $C K\|u\|_2^2$, proving \eqref{planch}.
+One can first take finite angle sums for $g$ and pass by
+density. There is no summation loss in the number of harmonics.
+\end{proof}
+
+We need two complementary short-time estimates. The first
+uses only the smooth limiting flow on the patch.
+
+\begin{lemma}\label{short}
+For some fixed $\tau>0$ and $K\ge1$,
+\[
+     \|P_{>K}J\UU_h g\|_{L^2([0,\tau]\times\R^3)}
+             \le C K^{-1/2}\|g\|_2 .
+\]
+\end{lemma}
+\begin{proof}
+The operator times its adjoint has time kernel
+$P_{>K}J\UU_{h-h'}J^*P_{>K}$. Put $d=h-h'$.
+For $0<|d|\le\tau$ the central operator before the projections
+has a matrix kernel of size $C|d|^{-3}$ supported on
+$|x-y|\le C|d|$. Its first two spatial derivatives in $x$
+cost at most $C|d|^{-1}$ per derivative. To see this, change
+variables from velocity to $y=X_{-d}(x,v)$ in
+\[
+  \int B(x,v)\left[B(\Phi_{-d}(x,v))\cdot
+                          u(X_{-d}(x,v))\right]\dd v .
+\]
+For $x$ on the spatial support, work in a velocity ball with
+a collar about the support of $B$. The trajectory stays in
+a smooth interior region for short times. The map
+$v\mapsto (x-X_{-d}(x,v))/d$ is the identity plus $O(|d|)$
+in each required smooth norm by the flow equation, hence
+uniformly invertible onto its image with bounded derivatives.
+The kernel after extracting $|d|^{-3}$ is a uniformly smooth
+function of $x,(x-y)/d$ supported in a fixed compact set.
+The collar permits smooth extension by zero.
+
+By the integral kernel norm bound using the two absolute
+integrals, the unprojected operator costs $C$ and its output
+Laplacian costs $C|d|^{-2}$ on $L^2$. Thus with projections
+the bound is $C\min(1,(K|d|)^{-2})$. Integration in $d$ costs
+$C/K$. Taking the square root gives the result.
+\end{proof}
+
+\section{Estimates along the evolving flow}
+Fix any measurable $w(z)$ with $|w|\le1$. Transport the signed
+density $g_0=w f(0)$ with the true flow to get $g_s$.
+Its $L^\infty$ and $L^2$ norms and phase supports are uniformly
+bounded, independently of $w$. No derivative of $w$ will be used.
+Write $\|u\|_{[T]}=T^{-1/2}\|u\|_{L^2([T,2T]\times\R^3)}$.
+
+\begin{lemma}\label{high}
+For every $M\ge1$ and $T\ge2$,
+\[
+                 \|P_{>M}Jg_s\|_{[T]}\le C M^{-1/4}.
+\]
+\end{lemma}
+\begin{proof}
+Multiply $g_s$ by a component of $B$ and a smooth time cutoff
+equal to one on $[T,2T]$ supported in $(T/2,3T)$ with bounded
+first derivative. The product $h$ solves in distributions
+\[
+   (\partial_s+v\cdot\nabla_x)h=h_0+\nabla_v\cdot h_1,
+   \qquad
+   \|h\|_2+\|h_0\|_2+\|h_1\|_2\le C\sqrt T .
+\]
+Indeed $h_1=-Fh$ and the other terms involve only derivatives
+of the cutoffs and $B$. All velocities are in a fixed ball.
+In time and space Fourier variables $\lambda,\xi$, write
+$D=\lambda+v\cdot\xi$, $L=|\xi|^{1/2}$ for $|\xi|\ge1$.
+The part of $\int\wh h\dd v$ with a smooth cutoff to $|D|\le2L$
+costs $C(L/|\xi|)^{1/2}\|\wh h\|_{L^2_v}$ by the slab volume.
+On the complement of the cutoff (zero for $|D|\le L$),
+divide the equation by $iD$ and integrate the derivative
+term by parts. The respective coefficients in $L^2_v$ on
+the ball cost $C(|\xi|L)^{-1/2}$ and
+$C|\xi|^{1/2}L^{-3/2}$, by integration in $D$ including the
+cutoff derivative. All three bounds gain at least $|\xi|^{-1/4}$.
+Plancherel gives the lemma.
+\end{proof}
+
+
+\begin{lemma}[Comparison on a block]\label{block}
+Partition $[T,2T]$ into blocks of length $H$, $0<H\le T$,
+shortening the last block as needed. On a block beginning at
+$s_0$ put $\widetilde g_s=\UU_{s-s_0}g_{s_0}$. Then
+\[
+  \|P_{\le K}J(g_s-\widetilde g_s)\|_{[T]}
+       \le C K H(1+H)T^{-p}.
+\]
+\end{lemma}
+\begin{proof}
+Test at time $s$ against a spatial vector field $u\in L^2$.
+Transport $J^*P_{\le K}u=B\cdot P_{\le K}u$ backwards with
+the stationary equation. Its velocity derivative at an earlier
+time $r\in[s_0,s]$ has phase $L^2$ norm at most
+$C K(1+s-r)\|u\|_2$ by the patch flow bound, phase volume
+preservation and bounded velocity support. The test stays in
+the invariant patch. The source for the difference is
+$-\nabla_v\cdot(G g_r)$ whose undifferentiated factor has
+$L^2$ norm at most $C\|G(r)\|_2$ by boundedness and confinement.
+This gives a pointwise spatial norm bound by
+\[
+         C K\int_{s_0}^s (1+s-r)\|G(r)\|_2\dd r .
+\]
+This dual calculation is valid with merely measurable $w$
+by the transported weak equation, approximating the spatial
+test by smooth tests. Time convolution on each block costs
+$C H(1+H)$, and summing the squares gives the claim.
+\end{proof}
+
+\begin{proposition}[An integrable action error]\label{gain}
+Decreasing $p$ if necessary, fix $11/6<p\le2$. Then
+\begin{equation}\label{gainJ}
+             \|\proj Jg_s\|_{[T]}\le C T^{-p/11}.
+\end{equation}
+For any subinterval $[t_1,t_2]\subset[T,2T]$,
+\begin{equation}\label{gainI}
+ \int\left|\int_{t_1}^{t_2}
+     \chi(Z_s)\frac{\dd}{\dd s}I(Z_s)\dd s\right|\dd\mu
+                      \le C T^{1-12p/11}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+For frequencies through $K$ use Lemma~\ref{block} and then
+Lemma~\ref{stat} separately on each block of length $H\ge1$.
+The latter costs $C(K/H)^{1/2}$ in the normalized norm, since
+there are at most $2T/H$ blocks with uniformly bounded initial
+norms. For frequencies between $K$ and $M$ use a new partition
+with fixed length $\tau$ from Lemma~\ref{short}. Comparison now
+costs $C M T^{-p}$, and the stationary estimate costs $C K^{-1/2}$.
+Above $M$ use Lemma~\ref{high}. Thus
+\[
+ \|\proj Jg_s\|_{[T]}\le C\left((K/H)^{1/2}
+         +K H^2T^{-p}+K^{-1/2}+M T^{-p}+M^{-1/4}\right).
+\]
+Taking $K=T^{2p/11}$, $H=M=K^2$ proves \eqref{gainJ}.
+To see \eqref{gainI}, use invariance under the stationary flow
+to write the integrand before time integration as
+$B(Z_s)\cdot G(s,X_s)$, where $X_s$ here denotes position
+in $Z_s$. Dualize the outer absolute value against $w$.
+The resulting integral is
+\[
+  \int_{t_1}^{t_2}\!\int G(s,x)\cdot\proj Jg_s(x)\dd x\dd s
+\]
+because $G$ is a gradient. Apply Cauchy--Schwarz,
+\eqref{hyp} and \eqref{gainJ}. The test $w$ may depend on the
+interval and the solution. It is fixed as a function of the
+initial label during transport on that interval.
+\end{proof}
+
+\section{From local estimates to global phase limits}
+We first verify that almost every occupied trajectory ends
+up in the class of patches used above. By \eqref{hyp},
+\[
+ \int_1^\infty\int |G(s,X_s(z))|\dd\mu(z)\dd s
+        \le C\sum_{m\ge0}2^{m(1-p)}<\infty ,
+\]
+using the bounded density on a bounded spatial set.
+Consequently $E(Z_t)$ and $\mathbf j(Z_t)$ have limits
+$\mu$-almost everywhere by their derivatives $v\cdot G$
+and $x\times G$. The distribution of these limiting invariants
+is their pushforward from any weak subsequential phase limit
+$f_\infty$ of $f(t)$. Such limits exist by boundedness and
+confinement and are bounded densities by the same bounds.
+This follows by testing continuous functions of the invariants
+and applying dominated convergence.
+
+We claim every such $f_\infty$ is supported, up to a null set,
+on orbits of the reference flow remaining in $\overline B_R$.
+Take $t_i\to\infty$ along the subsequence. For bounded $h\ge0$
+and a compact smooth phase test, comparing evolution over
+$[t_i,t_i+h]$ to $\Phi_h$ costs at most
+$C_h\int_{t_i}^{t_i+h}\|G(s)\|_2\dd s=o(1)$, uniformly on
+bounded $h$ intervals, by the same backward test argument as
+in Lemma~\ref{block}. Here only bounded-time derivative bounds
+for the full reference flow are needed. Thus the shifted
+distributions converge against such tests to
+$(\Phi_h)_\#(f_\infty\dd z)$. By Poisson's equation and
+\eqref{hyp}, the spatial marginals on every bounded time window
+converge in distributions in $h,x$ to $\rho=\Delta U/(4\pi)$.
+Indeed the $L^2$ norm of $G$ there tends to zero. Confinement
+permits testing with a cutoff in velocity, enlarged if needed
+for the reference evolution on that window. Continuity in $h$
+identifies every limiting marginal with $\rho$.
+Use nonnegativity and a countable dense set of times to conclude
+that almost every reference trajectory from $f_\infty$ stays
+in $\overline B_R$ for all forward times.
+
+Radial and circular orbits form phase null sets. For all other
+such confined orbits there are two simple turning radii and
+radial motion is periodic by the effective potential. Orbits
+touching $R$ satisfy $E=U(R)+j^2/(2R^2)$, a null condition
+in the regular phase coordinates (or directly in velocity).
+The determinant exception in Section~\ref{geom} is likewise
+null. Thus the limiting invariants are regular interior
+rank-two invariants almost everywhere. There is no second
+exterior component with the same $E,j$ since $r M(r)$ increases.
+Each trajectory with such limiting invariants is eventually
+in one compact patch, with its entire reference torus in the
+patch. This assertion uses just convergence of the invariants
+and an open neighborhood of their limiting value.
+
+For one cutoff $\chi$ and one $I$ put
+\[
+            D_t(z)=\int_t^\infty \chi(Z_s(z))
+                             \frac{\dd}{\dd s}I(Z_s(z))\dd s .
+\]
+This integral exists absolutely almost everywhere by the first
+estimate in this section. By \eqref{gainI} on successive doubled
+intervals starting at $t$,
+\[
+     \|D_t\|_{L^1(\mu)}\le C t^{1-12p/11},
+               \qquad \int_2^\infty\|D_t\|_{L^1(\mu)}\dd t<\infty .
+\]
+The second assertion uses $p>11/6$. Take a countable collection
+of cutoffs with interiors of their unit plateaus covering the
+regular invariant region. For almost every initial point,
+some cutoff is eventually one there for all subsequent times.
+For that cutoff $D_t=I_\infty-I(Z_t)$ eventually. In particular
+both scalar invariant errors, hence also the frequency error,
+are integrable in time along almost every occupied trajectory.
+No global uniform twist constant is required.
+
+On the eventual patch the angle derivative differs from
+$\Om(E(Z_t),j(Z_t))$ by at most $C|G(t,X_t)|$ by the chain
+rule. In a continuous lift on the time ray it follows that
+\[
+          \ang(Z_t)-t\Om_\infty\longrightarrow\ang_\infty
+                    \pmod{2\pi}.
+\]
+Choose $Y$ at the limiting invariants, including the limiting
+normal, and these limiting angles. This proves
+$|Z_t-\Phi_tY|\to0$. To identify the pullback limit as well
+one needs $t|\Om(Z_t)-\Om_\infty|\to0$. Time integrability
+alone would not give this conclusion. We give the additional
+argument next.
+
+
+\begin{lemma}[Maximal estimate]\label{max}
+For $T=2^m$, $m\ge1$,
+\[
+ \int \sup_{T\le t\le2T}|D_t|\dd\mu
+    \le C\left[(1+m)T^{1-12p/11}+T^{1/2-p}\right].
+\]
+\end{lemma}
+\begin{proof}
+The square of \eqref{gainJ} also holds summed over any finite
+list of transported tests $w_i$ with $\sum_i|w_i|^2\le1$
+pointwise on the initial labels. Indeed
+$\sum_i|g^i_s|^2\le f(s)^2$, so the initial phase $L^2$
+norms squared sum uniformly at every block start.
+The comparison proof uses the bound
+$\sum_i\|G g^i_s\|_2^2\le C\|G(s)\|_2^2$ before time
+convolution, which holds for the same reason. The three
+phase space-time norms squared in Lemma~\ref{high} likewise
+sum to $O(T)$. This proves the vector estimate with no
+dependence on list length.
+
+For each label choose an integer endpoint in $[T,2T]$ maximizing
+the absolute accumulated increment from $T$, resolving ties
+by the first such time. This is measurable. Decompose the
+selected prefix into dyadic subintervals of $[T,2T]$ down to
+length one, with at most one interval of each size per label,
+by the binary expansion of its length. At a fixed size use
+as $w_i$ for interval $i$ the indicator that the interval was
+selected times the sign of the entire selected increment.
+These weights have disjoint label supports. The intervals at
+that size are disjoint in time. Thus summing the dual pairings
+at this size costs at most
+\[
+   \|G\|_{L^2([T,2T]\times\R^3)}
+   \left(\sum_i\|\proj Jg_s^i\|_{L^2([T,2T]\times\R^3)}^2\right)^{1/2}
+          \le C T^{1-12p/11}.
+\]
+Sum over the $m+1$ sizes. Within any unit interval the increment
+is at most $C(\int_T^{2T}|G(s,X_s)|^2\dd s)^{1/2}$ for each
+label, costing $C T^{1/2-p}$ in $L^1(\mu)$ by confinement
+and the density bound. Add $\|D_T\|_1$ to obtain the claim.
+\end{proof}
+
+The right side times $T$ is summable on this dyadic sequence
+since $p>11/6$. Thus $tD_t\to0$ almost everywhere, simultaneously
+for the countably many chosen cutoffs. This proves the required
+frequency assertion by smoothness in $E,j$ on each eventual
+patch. Subtracting $t\Om(Z_t)$ from the angles now proves
+$\Phi_{-t}Z_t\to Y$ almost everywhere. In particular $Y$ is
+measurable and independent of frame choices.
+
+\section{Distributional limits}
+Dominated convergence on labels identifies $Y_\#\mu$ as the
+limit against compact continuous tests of $f(t,\Phi_t\,\cdot)$
+by volume preservation. The uniform $L^\infty$ and $L^2$
+bounds give a bounded density $g$ and weak $L^2$ convergence
+by approximation. Its support is bounded since the limiting
+orbits are interior and the limiting energies uniformly
+bounded. The tracking conclusion likewise implies
+\[
+ \int u(z) f(t,z)\dd z-\int u(\Phi_t z)g(z)\dd z\longrightarrow0
+\]
+for compact smooth $u$, hence for all $L^2$ tests by uniform
+bounds. On regular patches the second integral tends to the
+pairing with the angle average of $g$. Indeed approximate
+in $L^2$ by finite angular Fourier sums there, with compact
+invariant support. Each nonzero index contributes an integral
+with oscillatory factor $e^{it n\cdot\Om}$ against an integrable
+density in $\Om,N$, tending to zero by the Riemann--Lebesgue
+lemma. Exhaust the full measure set by the countable patch
+cover, using a disjoint measurable subdivision in invariant
+variables and the $L^2$ contraction of angular averaging.
+This proves weak convergence to $\bar g$.
+
+The average is invariant under $\Phi_t$ by construction and
+has spatial density $\rho$ by the limiting marginal argument
+above, so it solves the stationary system weakly. This completes
+the proof of Theorem~\ref{main}.
+
+\begin{corollary}[Transported populations]\label{pop}
+Under the assumptions of Theorem~\ref{main}, let $e_0$ be
+any bounded measurable density vanishing outside $\{f(0)>0\}$,
+transported by the same evolving flow. Then $e_t$ has a weak
+$L^2$ limit, given by the two-angle average of the density of
+$Y_\#(e_0\dd z)$. In particular the occupied phase indicators
+$\mathbf1_{\{f(t)>0\}}$ and all positive superlevel indicators
+$\mathbf1_{\{f(t)>\lambda\}}$, $\lambda>0$, converge weakly.
+\end{corollary}
+\begin{proof}
+The measure $|e_0|\dd z$ is absolutely continuous with respect
+to $\mu$ even when the ratio is unbounded. The two trajectory
+limits and eventual regularity therefore hold also for these
+labels. The preceding volume preservation and angle mixing
+argument applies verbatim with $e_0$ as the weight. This
+argument only applies on occupied labels. It makes no claim
+about positive-volume vacuum portions of a closed support.
+\end{proof}
+
+\paragraph{Scope of the implication.}
+The estimated quantities are work and the component of torque
+changing $j$. There is no corresponding torus cancellation for
+the full change of the normal. Its plain integrability suffices
+because the frequencies are independent of orientation.
+Neither smallness of the original perturbation nor conservation
+laws alone supplied \eqref{hyp}. Persistent kinetic oscillations
+in a harmonic region of a different final star would not
+contradict this result, since that region has rank zero.
+
+\begin{thebibliography}{9}
+\bibitem{GLPS} F. Golse, P.-L. Lions, B. Perthame and R. Sentis,
+\href{https://doi.org/10.1016/0022-1236(88)90051-1}{Regularity
+of the moments of the solution of a transport equation},
+J. Funct. Anal. \textbf{76} (1988), 110--125.
+\bibitem{RS} P. Rioseco and O. Sarbach,
+\href{https://arxiv.org/abs/2005.05988}{Phase space mixing
+in an external gravitational central potential}.
+\end{thebibliography}
+\end{document}

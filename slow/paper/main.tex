@@ -1,0 +1,1222 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.03in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15566B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\color{ink}Slow orbital evolution}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\U}{\mathcal U}
+\newcommand{\dd}{\,d}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\Om}{\Omega}
+\newcommand{\sg}{\sigma}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\Lip}{\mathrm{Lip}}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Bf}{\mathfrak b}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\begin{document}
+\newcommand{\Omst}{\mathcal O}
+\newcommand{\Vn}[1]{\|#1\|_{\mathcal V}}
+\newcommand{\po}[1]{\Phi[#1]}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rot}{\operatorname{rot}}
+\newcommand{\vx}{\dd x\dd v}
+\newcommand{\dz}{\dd z}
+\newcommand{\He}{\mathcal H}
+\newcommand{\av}{\operatorname{av}}
+\begin{center}
+{\small\color{ink}\textsc{Forward problem II \quad / \quad 12 December 2026}}\\[9pt]
+{\LARGE\bfseries Slow evolution of orbital planes at a compact star}\\[6pt]
+{\large A forward limit on the inverse-amplitude time scale}
+\end{center}
+
+\begin{abstract}
+We study the three-dimensional attractive Vlasov--Poisson equation
+near a spherical polytrope without a point mass. On times of order
+inverse amplitude the projected perturbation satisfies, in the
+limit, a self-consistent transport equation on spheres of orbital
+normals. The potential is determined by a linear static response
+to the instantaneous population of the planes. A second-moment
+identity cancels the fast contribution to torque without a
+spectral exclusion. Time averages over diverging intervals of
+vanishing slow length recover the evolving field modulo translations.
+We obtain uniqueness of the slow limit for populations supported
+away from zero angular momentum or admitting a regular comparison
+solution, strong convergence for prepared data, and an open
+dense obstruction to uniform decay to a static
+field. On a nonempty open set of directions the field changes
+shape even after arbitrary translations and rotations. The
+results concern bounded slow times.
+\end{abstract}
+
+\section{Setting and statements}
+Use $\{a,b\}=\partial_xa\cdot\partial_vb-\partial_va\cdot\partial_xb$,
+$\rho_g(x)=\int g(x,v)\dd v$, and
+\[
+ \partial_t f+\{f,|v|^2/2+U_f\}=0,\qquad
+ \Delta U_g=4\pi\rho_g,\qquad U_g(\infty)=0.
+\]
+Fix $f_0=(E_0-E)_+^k$, $1<k<7/2$, $E_0<0$,
+$E=|v|^2/2+U_0(r)$, $U_0=U_{f_0}$, without a point mass.
+Let $\Omst=\{E<E_0\}$, $p=k(E_0-E)_+^{k-1}$ and
+$D=\{\cdot,E\}$. Write
+$\mathcal V=\dot H^1(\R^3)$ with squared norm
+$\Vn{V}^2=(4\pi)^{-1}\int|\nabla V|^2$, using $L^6$ representatives.
+Put $\He=L^2(\Omst,\dz)$, $z=(x,v)$. Denote by $P$ the orthogonal
+projection onto $\ker D$ in $\He$. The same averaging acts in
+the weights $p$ and $1/p$. It averages over radial time phase
+and longitude in the orbit plane. Invariants are functions
+of $E,j=|x\times v|,n=(x\times v)/j$, up to null sets.
+They are even under simultaneous inversion $(x,v)\mapsto(-x,-v)$.
+For functions on the sphere use
+\[
+ [a,b]_j=j^{-1} n\cdot(\nabla_n a\times\nabla_n b).
+\]
+Spatial functions in a phase integral are pulled back by $(x,v)\mapsto x$.
+Let $\mathcal Z=\operatorname{span}\{\partial_i U_0:1\le i\le3\}$,
+and $Q$ the $\mathcal V$ projection onto $\mathcal Z^\perp$.
+
+For invariant $q\in\He$ define $\po q$ by
+\begin{equation}\label{static}
+ \Delta\po q=4\pi\rho_{q-p(I-P)\po q},\qquad \po q\perp\mathcal Z .
+\end{equation}
+It is even and unique as shown below. The slow equation is
+\begin{equation}\label{plane}
+ \boxed{\quad \partial_\tau q+[q,P\po q]_j=0,\qquad q(0)=q_0 .\quad}
+\end{equation}
+We mean the weak equation
+$\frac{\dd}{\dd\tau}\int q a=\int q[a,P\po q]_j$
+for smooth invariant tests compact on regular actions.
+Neither energy nor the magnitude of angular momentum changes in
+this equation. They need not be conserved along the original
+nonlinear particle trajectories.
+
+\paragraph{Initial conditions.}
+The main examples are $f^\epsilon(0)=f_0+\epsilon d$ with
+$d\in C^\infty_c(\Omst)$ and $\iint v d=0$.
+More generally assume nonnegative compact $C^1$ data with
+uniform supremum bound, zero momentum and
+\begin{equation}\label{setup}
+ \cD(f^\epsilon(0))\le C\epsilon^2,\qquad
+ P\left((f^\epsilon(0)-f_0)/\epsilon\big|_{\Omst}\right)
+        \rightharpoonup q_0\ \text{in }\He,\qquad q_0\in L^\infty,
+\end{equation}
+where
+\[
+ \cD(f)=\int\big[C(f)-C(f_0)+(E-E_0)(f-f_0)\big]\dz,\qquad
+ C(y)=\frac{k}{k+1}y^{1+1/k}.
+\]
+Set
+\[
+ \tau=\epsilon t,\quad h_\epsilon(\tau)=\epsilon^{-1}(f^\epsilon(t)-f_0),
+ \qquad \phi_\epsilon(\tau)=\epsilon^{-1}(U_{f^\epsilon(t)}-U_0).
+\]
+For simplicity $Ph_\epsilon$ denotes projection after restriction.
+The time orientation in all statements is forward.
+
+\begin{theorem}[Slow limit]\label{slow}
+Under \eqref{setup} the classical solution on every fixed
+$0\le\tau\le T$ satisfies
+\[
+ \sup_{[0,T]}\left(\|h_\epsilon\|_{L^2(\R^6)}+\Vn{\phi_\epsilon}\right)
+ \le C_T.
+\]
+From every sequence $\epsilon\downarrow0$ a subsequence can be
+extracted on which $Ph_\epsilon\to q$ uniformly in weak $\He$
+on $[0,T]$. The limit is a bounded, strongly $L^2$ continuous
+solution of \eqref{plane}. It preserves the distribution of the
+values of $q$ on almost every sphere. For any subintervals
+$J_\epsilon\subset[0,T]$ of slow length satisfying
+$|J_\epsilon|\to0$, $|J_\epsilon|/\epsilon\to\infty$,
+\begin{equation}\label{window}
+ \left\| Q\frac1{|J_\epsilon|}
+       \int_{J_\epsilon}\phi_\epsilon(\tau)\dd\tau-
+                \po{q(\tau_\epsilon)}\right\|_{\mathcal V}\to0
+                  \qquad(\tau_\epsilon\in J_\epsilon).
+\end{equation}
+The same subsequence works for all these intervals. If $q_0$
+vanishes for $j<j_*>0$, the slow solution in this class is
+unique, and the convergence is for the whole family.
+\end{theorem}
+For inversion-symmetric initial data one can omit $Q$.
+The restriction for uniqueness concerns only the invariant
+part of the initial direction. Neither the equation nor
+subsequence compactness requires a gap at the radial edge.
+
+\begin{theorem}[Prepared data]\label{prep}
+Assume $\int_{\Omst}q_0^2/p<\infty$ and
+\begin{equation}\label{prepared}
+ \frac{2\cD(f^\epsilon(0))}{\epsilon^2}
+ -\Vn{\phi_\epsilon(0)}^2\ \longrightarrow\
+ \mathcal A(\ell(q_0)),\qquad
+ \ell(q)=q-p(I-P)\po q,\qquad
+ \mathcal A(w)=\int_{\Omst}w^2/p-\Vn{U_w}^2 .
+\end{equation}
+Phase profiles on $\Omst$ are extended by zero.
+Put $Z_\epsilon=(I-Q)\phi_\epsilon(0)$.
+Along each converging subsequence of Theorem~\ref{slow},
+\[
+ \sup_{[0,T]}\left(\|h_\epsilon-\ell(q)+pZ_\epsilon\|_{L^2(\R^6)}
+            +\Vn{\phi_\epsilon-\po q-Z_\epsilon}\right)\longrightarrow0 .
+\]
+Neither inversion symmetry nor a gap in $j$ is required.
+If the slow solution is unique the conclusion holds along the whole
+family. There are such Cauchy families for every bounded invariant
+$q_0$ with finite $\int q_0^2/p$.
+\end{theorem}
+
+Section~\ref{generic} gives a consequence for ordinary fixed
+initial directions, without preparation. The obstruction in
+\cite{F} used a static comparison by contradiction. The present
+problem is to obtain the evolution without that comparison.
+Our main additional step is the cancellation in
+Section~\ref{cov}. Equation~\eqref{window} averages the field before
+taking its norm. Pointwise damping of the remaining
+fast field for unprepared data and the limit $\tau\to\infty$
+are separate questions. Orbit-normal dynamics also occurs in
+models of vector resonant relaxation \cite{KT}. We use no
+finite-particle or point-mass approximation.
+
+
+\section{A linear-in-amplitude bound and control of the center}
+Use global classical Cauchy theory \cite{Pf,Sch,BBC}, with
+gravitational sign, zero background and distribution multiplied
+by $4\pi$ in \cite[Theorem 1.1]{BBC}. In particular the
+phase supremum is preserved. Let $f_y=f_0(x-y,v)$ and
+$V_y=U_0(x-y)$. Use $\cD_y$ for the corresponding translate
+of $\cD$. Direct expansion gives
+\begin{equation}\label{identity}
+ 2\cD_y(f^\epsilon(t))-\Vn{U_{f^\epsilon(t)}-V_y}^2
+       =2\cD(f^\epsilon(0))-\Vn{U_{f^\epsilon(0)}-U_0}^2 .
+\end{equation}
+The left side is twice the difference of energy plus Casimir
+minus $E_0$ times mass, between the solution and a translated
+star. It is independent of both $t$ and $y$.
+Since $C''(a)=a^{1/k-1}/k$ is bounded below by a positive
+constant on the bounded positive range,
+\begin{equation}\label{tail}
+ \cD(f)\ge c\|f-f_0\|_2^2+\int(E-E_0)_+ f\dz .
+\end{equation}
+
+\begin{lemma}[Small relative energy]\label{compact}
+If $\cD(g_i)=O(\lambda_i^2)$ for nonnegative uniformly bounded
+$g_i$ with $\lambda_i\downarrow0$, then
+$w_i=(g_i-f_0)/\lambda_i$ is bounded in phase $L^2$.
+For every weak limit $w$, along the corresponding subsequence,
+\[
+ w=0\ \text{off }\Omst,\qquad U_{w_i}\to U_w\text{ in }\mathcal V,
+ \qquad \liminf_i 2\cD(g_i)/\lambda_i^2\ge\int_{\Omst} w^2/p .
+\]
+Equality in the limit implies strong phase $L^2$ convergence.
+Moreover, uniformly under such bounds, replacing $w_i$ by its
+restriction to $\Omst$ costs $o(1)$ in the potential norm.
+\end{lemma}
+\begin{proof}
+Use \eqref{tail} and exhaust the exterior by sets at positive
+energy distance from the boundary. On a fixed enlarged negative
+sublevel $E\le E_0+\delta<0$ the potential map on phase $L^2$
+is compact into $\mathcal V$. Density is bounded in $L^2_x$ on
+a common ball, second derivatives of the potential are bounded
+in $L^2$ by Fourier transform, and the gradient tails are
+$O(|x|^{-2})$. This applies also to the intervening shell, where
+the weak limit is zero. On the remaining exterior the unscaled
+distribution has mass and kinetic energy $O(\lambda_i^2)$.
+Splitting velocity at an optimized radius gives the bound
+$\int\rho_{\rm ext}^{5/3}\le C\iint |v|^2g_{\rm ext}$.
+Interpolation with mass gives $\|\rho_{\rm ext}\|_{6/5}
+=O(\lambda_i^{5/3})$. Sobolev duality finishes the field bound.
+The uniform version follows by subsequence contradiction.
+
+For the lower bound, compare $g_i$ by strong convexity with
+$f_0+\lambda_i u$, $u\in C^\infty_c(\Omst)$. On this support
+Taylor expansion is uniform and $C''(f_0)=1/p$. Outside,
+the unused first variation is nonnegative. Thus
+\[
+ 2\cD(g_i)/\lambda_i^2\ \ge\
+ \int_{\Omst}(2u w_i-u^2)/p+c\|w_i-u\|_2^2+o(1).
+\]
+Use density of the tests in the weighted space, or first
+exhaust compact interior sets. This proves both assertions,
+since $p$ is bounded.
+\end{proof}
+
+\paragraph{Two projections.}
+Let $P_E$ average on each energy surface. We use the generalized
+Antonov inequality of Lemou, M\'ehats and Rapha\"el
+\cite[Proposition 3.6, (3.7)--(3.8), (3.29)]{LMR} in the form
+\begin{equation}\label{LMR}
+ \int p|(I-P_E)V|^2\le(1-c)\Vn V^2,\qquad V\perp\mathcal Z.
+\end{equation}
+Indeed in their normalization use the distribution $4\pi f_0$
+and divide the quadratic form by $4\pi$. Their energy law is
+strictly decreasing below the cutoff and the equilibrium has
+compact support. Their orthogonality to translations is the
+energy inner product. The energy projection is unchanged by
+the weight $p$. Since $P_E$ projects onto a subspace of
+$\operatorname{ran}P$, \eqref{LMR} holds also with $P$.
+Each translation potential has zero orbital average, since
+$\partial_i U_0=-Dv_i$.
+
+\begin{proposition}\label{stability}
+The distance of $U_{f^\epsilon(t)}$ to the translation orbit
+in $\mathcal V$ is $O(\epsilon)$ uniformly in physical time.
+On $0\le t\le T/\epsilon$ the distance to $U_0$ itself is
+$O_T(\epsilon)$.
+\end{proposition}
+\begin{proof}
+Initially the distance to $U_0$ is $O(\epsilon)$ by
+Lemma~\ref{compact}, so the right side of \eqref{identity}
+is $O(\epsilon^2)$. If the first assertion fails, by continuity
+select times with distance $\lambda\to0$ and
+$\epsilon/\lambda\to0$, shortening at distance $\sqrt\epsilon$
+if necessary. At small distance a minimizing translation exists,
+since translates going to infinity tend weakly to zero in
+$\mathcal V$. Translate the solution at these times to put a
+minimizer at zero. Write $w_\lambda=(f-f_0)/\lambda$ in those
+coordinates. Then $U_{w_\lambda}\perp\mathcal Z$ by first
+variation, and $\Vn{U_{w_\lambda}}=1$.
+Lemma~\ref{compact} and \eqref{identity} yield
+\[
+ \Vn{U_w}=1,\qquad U_w\perp\mathcal Z,\qquad
+                                \int w^2/p\le1.
+\]
+For every smooth Casimir with bounded second derivative and first
+derivative supported away from zero, conservation and
+\eqref{tail} give $\int C_1'(f_0)w=0$ by Taylor expansion.
+Here the initial difference is $O(\epsilon)$, since the first
+derivative at $f_0$ has compact support and the quadratic
+remainder is $O(\epsilon^2)$. The Casimir is taken zero at
+zero. Strict monotonicity in energy makes these derivatives
+dense among energy tests in $L^2(p\dz)$, by interior approximation.
+Thus
+\[
+ 1=-\int w U_w=-\int w (I-P_E)U_w
+          \le \left(\int w^2/p\right)^{1/2}\sqrt{1-c},
+\]
+a contradiction.
+
+Here are details to control the center without a global
+spatial moment assumption on the escaping matter.
+Choose a smooth compact vector cutoff $b(x)$ equal to $x$
+on a ball strictly containing the entire enlarged sublevel
+in Lemma~\ref{compact}, with a further unit margin.
+The minimizing translation $y(t)$ at small distance is unique
+and continuous. Indeed the translation map is $C^2$ into
+$\mathcal V$ by stellar regularity and exterior Newton decay.
+Its derivative has positive definite Gram matrix. Squared
+distance has strictly positive Hessian on a uniform small
+coordinate ball about any close translate. All near minimizers
+are in this ball as distinct translates a fixed distance apart
+have a uniform positive separation, by continuity and weak
+decay at infinity. At $y$ the relative energy is $O(\epsilon^2)$.
+Therefore $\int b(x-y) f^\epsilon\dz=O(\epsilon)$ by
+\eqref{tail} in these coordinates and the symmetry of the star.
+For centers within a fixed small distance of $y$, the derivative
+of this integral in the center is $-M_\epsilon I+O(\epsilon^2)$,
+where $M_\epsilon=\int f^\epsilon\dz$ tends to the stellar mass.
+Indeed all points where the cutoff differs from the identity
+lie in the translated exterior with mass and kinetic energy
+$O(\epsilon^2)$. The mass convergence follows from the initial
+compact part and the same exterior estimate.
+Consequently a unique center $a(t)$ within $O(\epsilon)$ of $y$
+solves $\int b(x-a)f^\epsilon\dz=0$ by local inversion.
+It is $C^1$ by the implicit function theorem and continuity of
+$y$. Differentiation in time at fixed center gives
+$\int Db(x-a)v f^\epsilon\dz=O(\epsilon^2)$ by zero total
+momentum and the exterior bounds. Hence $|a'|\le C\epsilon^2$.
+Initially $y=O(\epsilon)$ by the local translation metric.
+This proves the second assertion and, by \eqref{identity}
+and \eqref{tail}, the claimed phase bound.
+\end{proof}
+
+
+\section{Linear constraints and short averages}
+We recall the orbital description used in \cite[Section 3]{F}.
+On regular tori the phase measure is
+\[
+ \dd\mu(E,j)\frac{\dd n}{4\pi}
+       \frac{\dd\theta}{2\pi}\frac{\dd\chi}{2\pi},\qquad
+ \dd\mu=4\pi^2 T_r(E,j)\dd E\dd(j^2).
+\]
+Here $\theta$ is the time angle of period $T_r$ and $\chi$ the
+uniformized azimuth. The period is bounded on the occupied action
+domain by the arcsine substitution in squared radius, since the
+negative second derivative of $2r^2(E-U_0)$ in $r^2$ is
+$m(r)/(2r^3)+2\pi\rho_0(r)$ with strictly positive minimum
+on the closed star, $m(r)=r^2 U_0'(r)$. Circular and radial
+edges have zero volume. Apsidal advance is real analytic on the
+connected regular action domain and nonconstant by its
+small-circular-orbit limits, as in \cite{F}. Thus the countable
+rational levels are null. Fourier series give the asserted
+description of $P$. The only facts about frequency geometry
+needed here are these almost-everywhere statements.
+In particular, a spatial odd function has zero projection $P$,
+and for any smooth invariant $a$ compact on regular actions
+\begin{equation}\label{Pa}
+ P\{a,V\}=[a,PV]_j .
+\end{equation}
+Indeed the energy generator averages to zero and the three
+angular momentum generators commute with $P$ by rotation
+invariance. Use $\{L_i,L_j\}=\sum_k\varepsilon_{ijk}L_k$
+for $L=x\times v$ and the chain rule. Approximation proves
+\eqref{Pa} for $V\in\mathcal V$, on the action support of $a$.
+Such tests $a$ are dense in the invariant subspace of $\He$.
+
+The form
+\[
+ \mathcal B(V,W)=\langle V,W\rangle_\mathcal V
+               -\int p(I-P)V(I-P)W
+\]
+is bounded on $\mathcal V$ by local Sobolev embedding and
+coercive on $\mathcal Z^\perp$ by \eqref{LMR}.
+Translations are null by the differentiated stellar equation.
+Since an invariant $q$ is orthogonal to translations,
+$\mathcal B(\po q,V)=-\int q V$ defines the unique solution
+of \eqref{static}. It is even by inversion invariance.
+The map $q\mapsto\po q$ is compact into $\mathcal V$
+by the compactness of the Poisson map on the star and bounded
+inversion of the form. Moreover
+\begin{equation}\label{smooth}
+ \|\po q\|_\infty+\|\po q\|_{H^2(B_R)}\le C_R\|q\|_\He
+\end{equation}
+on every fixed ball containing the star. Indeed the source in
+\eqref{static} has $L^2$ norm bounded by $C\|q\|_\He$ on that
+fixed support, and one uses the Newton kernel and its second
+derivative Fourier multipliers. The map $q\mapsto P\po q$
+is self-adjoint on invariants for the unweighted phase pairing.
+
+The scaled equation is
+\begin{equation}\label{scaled}
+ \epsilon\partial_\tau h_\epsilon+D(h_\epsilon+p\phi_\epsilon)
+       +\epsilon\{h_\epsilon,\phi_\epsilon\}=0.
+\end{equation}
+Set $u_\epsilon=h_\epsilon|_{\Omst}$ and
+$Uu=U_{u\mathbf1_{\Omst}}$ (also restricted to $\Omst$
+as a phase function when needed). Lemma~\ref{compact} gives
+\begin{equation}\label{exterior}
+ \sup_{[0,T]}\Vn{\phi_\epsilon-Uu_\epsilon}=o(1).
+\end{equation}
+On the support of any smooth compact phase test the nonlinear
+term paired against that test before multiplication by $\epsilon$
+is bounded by $C\|h_\epsilon\|_2\Vn{\phi_\epsilon}$.
+Testing with $a$ as in \eqref{Pa} gives exactly
+\begin{equation}\label{test}
+ \partial_\tau\langle u_\epsilon,a\rangle
+                  =\int u_\epsilon\{a,\phi_\epsilon\}.
+\end{equation}
+The right side is uniformly bounded. Density and a diagonal
+extraction give uniform weak convergence of $Pu_\epsilon$ to
+a weakly continuous $q$, with the prescribed initial value.
+Extract also $u_\epsilon\rightharpoonup^* h$ in
+$L^\infty([0,T];\He)$ and let $\phi=Uh$. Passing to
+distributions on $\Omst$ in \eqref{scaled} gives, almost
+everywhere in time,
+\[
+ D(h+p\phi)=0,\qquad Ph=q,\qquad
+           h=q-p(I-P)\phi,\qquad Q\phi=\po q .
+\]
+Distributional invariance implies flow invariance by testing
+along the complete stellar flow on the open set. No strong
+convergence in time of the fields has been used.
+
+For any intervals in \eqref{window}, average \eqref{scaled}
+and test inside $\Omst$. The time boundary term is bounded
+by $C\epsilon/|J_\epsilon|$. The remaining error is $O(\epsilon)$.
+On any further subsequence with $\tau_\epsilon\to\tau_*$
+and weak limit of the averaged $u_\epsilon$, the projection
+of that limit is $q(\tau_*)$. The averaged potentials converge
+strongly in $\mathcal V$ by compactness and \eqref{exterior}.
+The same stationary relation therefore gives \eqref{window}
+on that further subsequence. This proves it on the original
+extracted sequence by contradiction. The proof also gives
+uniform convergence $Q U(Pu_\epsilon)\to Q U q$ by compactness,
+although the actual response in \eqref{window} is $\po q$.
+
+\section{Cancellation of the fast torque}\label{cov}
+It remains to pass through the product in \eqref{test}.
+All Hilbert spaces and traces here can be taken real. We
+write $x\otimes y$ for $w\mapsto x\langle y,w\rangle$.
+Along a further subsequence there is a positive trace class
+operator $C_\tau$ such that for every compact operator $K$ on $\He$,
+\begin{equation}\label{moment}
+ \langle u_\epsilon,K u_\epsilon\rangle
+       \rightharpoonup^* \Tr(K C_\tau)\quad\text{in }L^\infty_\tau,
+ \qquad \Tr C_\tau\le C_T .
+\end{equation}
+Indeed take a countable orthonormal basis and extract all
+matrix elements of $u_\epsilon\otimes u_\epsilon$ in weak
+star time topology. Positivity on rational finite combinations
+and the trace bound on each partial sum give the asserted
+operator off a common null set. Approximation by finite rank
+operators proves \eqref{moment}. There is no claim of trace
+convergence against the identity. The uniform weak convergence
+of $Pu_\epsilon$ gives
+\begin{equation}\label{CP}
+ C_\tau P=h(\tau)\otimes q(\tau)
+\end{equation}
+by testing all fixed pairs and using density.
+
+On $\He$, $D$ is the skew-adjoint generator of composition
+with the free flow. Define
+\[
+ M=I+pU,\qquad A=-DM=-D-DpU .
+\]
+Here $DpU$ denotes $u\mapsto p\,v\cdot\nabla Uu$, bounded
+on $\He$ by bounded velocities and the potential estimate.
+Consequently $A^*=M^*D$ on the domain of $D$.
+The smooth interior tests form a core for $D$. For example
+smooth in the time variable of the unitary group first and
+then approximate the input in $\He$ by smooth compact tests.
+Convolution with the derivative of the fixed time kernel
+controls the graph error, and finite flow arcs of compact
+interior sets are compact in the smooth region.
+
+For smooth compact interior tests $e,f$, differentiate the
+product of their two pairings with $u_\epsilon$ and multiply
+by $\epsilon$. Each differentiated factor equals the pairing
+with $A^* e$ or $A^* f$ up to $o(1)$ by
+\eqref{scaled}--\eqref{exterior}. The full derivative tends
+to zero in time distributions. Thus for almost every $\tau$,
+writing $C=C_\tau$,
+\begin{equation}\label{stationary}
+ \langle A^*e,C f\rangle+\langle e,C A^*f\rangle=0
+                      \qquad(e,f\in\operatorname{Dom}D).
+\end{equation}
+Use a countable graph core and continuity for a common
+exceptional set. In particular we do not assume that the
+fast motion has purely continuous spectrum.
+
+\begin{lemma}\label{cancel}
+For every $C$ as in \eqref{stationary} and every smooth
+invariant $a$ compactly supported on regular actions, set
+$X V=\{a,V\}$. Then
+\[
+                      \Tr\big((I-P)X U C\big)=0.
+\]
+\end{lemma}
+\begin{proof}
+The Hamiltonian vector field acting by $X$ is smooth, compactly
+supported and divergence free. Its flow defines a unitary group
+$W_s$ commuting with the stellar group since $\{a,E\}=0$.
+It preserves $p$. Replace $X$ by the bounded skew operator
+$X_l=(W_l-W_{-l})/(2l)$, $l>0$. Its output is zero off a
+fixed compact subset of the occupied region. Choose a smooth
+bounded function $b(E)$ equal to $1/p(E)$ on the energy
+range of that support. Then $B=b X_l$ is bounded skew,
+commutes with $D$ and $Bp=X_l$.
+
+Let $\chi$ be the spectral projection of $|D|$ onto
+$[\delta,\delta^{-1}]$, $0<\delta<1$.
+The bounded operator $J=D^{-1}\chi B$ is self-adjoint,
+commutes with the free group, and satisfies $DJ=\chi B$.
+To justify tracing \eqref{stationary} without any domain
+restriction on $C$, put $S=\mathbf1_{[0,N]}(|D|)$ for
+$N>\delta^{-1}$. The equation tested on $Se,Sf$ gives
+\[
+ (S A) C S+S C(S A)^*=0 ,
+\]
+where $S A=-S D M$ is its bounded extension. Multiply by $J$
+and take the trace. Both terms have the same real trace
+by transposition. Cyclicity, $SJ=J$ and $JD=\chi B$
+therefore give $\Tr(\chi B M C)=0$.
+The identity part of $M$ vanishes because $\chi B$ is skew
+and $C$ self-adjoint. The remaining term gives
+$\Tr(\chi X_l U C)=0$. Let $\delta\downarrow0$.
+Strong convergence of the projections to $I-P$ suffices
+against trace class. Finally $X_l U\to X U$ strongly with
+uniform operator bound, since $X U$ is bounded and
+$X_l U$ is an average of $W_s X U$. This proves the lemma.
+The inverse of $D$ was used only between fixed spectral cuts.
+\end{proof}
+
+The operator $XU$ is compact on $\He$ by compactness of
+potential gradients and boundedness of the test coefficients.
+Hence the right side of \eqref{test} converges weak star to
+\begin{align*}
+ \Tr(X U C_\tau)&=\Tr(P X U C_\tau)=\Tr(X U (h\otimes q))\\
+                &=\langle q,X\phi\rangle
+                 =\int q[a,P\po q]_j .
+\end{align*}
+Here we used \eqref{CP}, \eqref{Pa} and the zero orbital
+average of translation potentials. This proves the closed
+equation \eqref{plane}, even in the presence of possible
+fast field oscillations. Discarding the covariance by simply
+multiplying two weak limits would not justify this conclusion.
+
+
+\section{Transport, regularity and uniqueness}
+We detail the solution class since the factor $1/j$ is
+singular on a set approached by regular tori.
+For almost every action pair, \eqref{plane} is the linear
+continuity equation on the sphere with the given velocity
+\begin{equation}\label{velocity}
+     b_\tau(E,j,n)=j^{-1}\nabla_n P\po q\times n .
+\end{equation}
+Indeed disintegrate using compactly supported action tests
+and a countable dense system of smooth angular and time tests
+including time zero. The velocity has zero spherical divergence.
+For almost every pair $q\in L^2_{\tau,n}$ and
+$b\in L^2_\tau H^1_n$ by \eqref{smooth}. To see the latter
+commute up to two rotation derivatives with $P$, use that
+rotations span each tangent space, and integrate first on
+compact action sets. No uniform estimate down to $j=0$ is
+needed for this step.
+
+\paragraph{Preservation of values.}
+For these exponents the local commutator argument is included
+here. Use equal-area coordinate charts on the sphere and
+mollify in space on compactly contained subcharts. If
+$\eta_\delta$ is a smooth mollifier, the transport error is
+\[
+ \int\nabla\eta_\delta(y)\cdot
+      (b(x)-b(x-y))q(x-y)\dd y .
+\]
+It is bounded in space-time $L^1$ by
+$C\|\nabla b\|_{L^2_{\tau,n}}\|q\|_{L^2_{\tau,n}}$
+on a slightly larger subchart, by the translation estimate
+and Cauchy--Schwarz. It tends to zero there, first for
+smooth inputs by zero divergence and then by approximation
+in both norms (ordinary convolution preserves divergence on
+the smaller patch). The mollified equation has integrable
+time derivative and initial value given by the mollified
+trace. Apply the chain rule with any smooth bounded-derivative
+function of the unknown, pass to the limit and use a partition
+of unity. Integrating over the sphere shows that the distribution
+of values equals its initial one at almost every time, by
+a countable determining set. Thus $\|q\|_\infty\le\|q_0\|_\infty$,
+including the weakly continuous representative. This also gives
+uniqueness for a fixed given velocity by applying the same
+argument to a difference with zero initial value.
+
+\paragraph{Characteristic interpretation.}
+The right hand side of \eqref{static} now has bounded density
+on a fixed ball by \eqref{smooth}. Its field has a uniform
+modulus $C\omega(d)$ where
+$\omega(d)=d(1+\log(1/d))$ for $0<d\le1$,
+$\omega(0)=0$, and $\omega(d)=1$ above one.
+For the Newton gradient split at distance $2d$. The inner
+integral costs $Cd$ and outside use the derivative bound
+$C|x|^{-3}$. Weak continuity of $q$ implies continuity of
+the field in uniform norm by compactness in $\mathcal V$,
+the modulus and the common far tail. The same modulus holds
+for each rotational derivative of the potential on the
+stellar ball, since it has the form $x\times\nabla\po q$.
+Rotation of the entire orbit to compare two normals therefore
+gives the modulus $C\omega(d)/j$ for \eqref{velocity}, with
+speed bounded by $C/j$.
+For each regular action the characteristic flow exists uniquely
+by the divergence of $\int_{0+}1/\omega$. To see that it preserves area,
+smooth the Hamiltonian by averaging rotations near the identity.
+The resulting smooth-in-angle velocities converge uniformly
+at that action. Compactness and uniqueness give convergence
+of the flows and hence area preservation. Measurability in
+the action parameters follows by the same approximations.
+Pushing forward the initial values gives a weak solution for
+the given velocity, so the fixed-velocity uniqueness just proved
+identifies it with $q$. This representative is strongly continuous
+in $L^2$, by approximation on each sphere and dominated
+convergence in actions. The argument also preserves
+$\int q^2/p$ when finite.
+
+\paragraph{Comparing two self-consistent solutions.}
+We first record an elementary bound for the response on even
+potentials. For $w=q^1-q^2$, put $V=\po w$. On a fixed closed
+ball containing the star,
+\begin{equation}\label{Fred}
+ \|V\|_\infty\le C\|Uw\|_\infty,\qquad
+ \|\nabla V\|_\infty\le\|\nabla Uw\|_\infty+C\|Uw\|_\infty .
+\end{equation}
+Indeed $V=Uw-U(p(I-P)V)$, where the second operator is compact
+on continuous even functions of the ball by bounded density
+and equicontinuity. A homogeneous solution extends by the
+same potential to a null vector of $\mathcal B$, necessarily
+zero by evenness. A normalized contradictory sequence proves
+the first bound, and direct integration the second.
+
+Assume now the $j$ gap in Theorem~\ref{slow}. It persists
+under transport. Let $d(\tau)$ be the essential supremum of
+the distances of two transported normals starting at the same
+normal and actions $j\ge j_*$. For each initial normal, the
+two resulting uniform circle distributions of spatial directions
+can be coupled by a rotation of angle at most $C d(\tau)$
+at every radial phase. The radius is the same. Thus the
+two spatial sources for $Uq^i$ are the pushforwards of the
+same signed measure with paired positions at distance at most
+$C d(\tau)$. Explicitly integrate $q_0$ against action measure,
+initial uniform normals, radial phase and a uniform in-plane
+angle, using the paired circles. Each marginal of the absolute
+measure has bounded spatial density since the orientation flows
+preserve area, $|q_0|$ is bounded, and velocity volumes are bounded.
+For $d$ small the part where either position is within $2Cd$
+of a test point costs $O(d)$ for the gradients by both marginal
+bounds. On the rest the mean value bound gives $O(\omega(d))$.
+For the potentials the bound is $O(d)$ by the same split.
+Thus \eqref{Fred} gives a field difference of order $\omega(d)$.
+By \eqref{velocity} and the individual moduli,
+\[
+ d(\tau)\le C j_*^{-1}\int_0^\tau \omega(d(s))\dd s.
+\]
+The integral criterion gives $d=0$. This proves uniqueness,
+and the subsequence principle proves Theorem~\ref{slow}.
+
+\section{When the initial quadratic energy is prepared}
+For invariant $q$ with finite weighted norm, the solution
+$\ell(q)$ of the stationary linear constraint satisfies
+$U_{\ell(q)}=\po q$ and $P\ell(q)=q$. Its quadratic energy is
+\begin{equation}\label{energy}
+ \mathcal A(\ell(q))=\int q^2/p+\int q\po q .
+\end{equation}
+Indeed $\ell(q)/p+\po q=q/p+P\po q$ in the occupied region.
+If $Pw=q$, the cross term of $\ell(q)$ with $r=w-\ell(q)$
+vanishes. Write $Z=(I-Q)U_r$. For any $Z\in\mathcal Z$,
+$PZ=0$ and $U_{-pZ}=Z$ by the differentiated stellar
+equation. Thus $\mathcal A$ has zero pairing of $-pZ$ with
+every test. Consequently
+\begin{equation}\label{minimum}
+ \mathcal A(w)-\mathcal A(\ell(q))=\mathcal A(r+pZ)
+                   \ge c\int|r+pZ|^2/p .
+\end{equation}
+Indeed $P(r+pZ)=0$, and its potential $QU_r$ is orthogonal
+to translations. Pair it against $-(r+pZ)$ after subtracting
+its orbital average and apply \eqref{LMR}.
+
+Both terms of \eqref{energy} are separately conserved, without
+a gap in $j$. The first is conserved sphere by sphere.
+For the second, set $V(t)=\po{q(t)}$ in slow time.
+For any spatial test $W$ of class $C^1$ on the stellar ball,
+\begin{equation}\label{polartest}
+ \int(q(t)-q(s)) W=\int_s^t\int q(u)[PW,PV(u)]_j\dd u .
+\end{equation}
+This follows by testing with $PW$ on compact action sets,
+smooth approximation there and removal of the action cutoffs.
+The bracket is bounded by $C\|\nabla W\|_\infty/j$, integrable
+since $\dd\mu\le Cj\dd j\dd E$. The right hand side per
+unit time is continuous by truncating at small $j$, strong
+continuity of $q$ and uniform continuity in time of the field.
+The increment of $\int q V$ is the left side of
+\eqref{polartest} with $W=V(t)+V(s)$ by self-adjointness.
+Divide by $t-s$ and let $t\to s$. The derivative is
+$2\int q(s)[PV(s),PV(s)]_j=0$. In particular
+$\mathcal B(V,V)$ is constant even for unprepared limits.
+
+\begin{proof}[Proof of Theorem~\ref{prep}]
+Take arbitrary $\tau_\epsilon\to\tau_*$ in the time interval
+along the subsequence of Theorem~\ref{slow}.
+At these individual times use Lemma~\ref{compact} to extract
+a weak phase limit $w$ and strong field limit $U_w$.
+By Theorem~\ref{slow}, $Pw=q(\tau_*)$. Conservation
+\eqref{identity}, preparation and lower semicontinuity give
+\[
+ \mathcal A(\ell(q(\tau_*)))=\mathcal A(\ell(q_0))
+                  \ge\mathcal A(w)\ge\mathcal A(\ell(q(\tau_*))).
+\]
+Thus $w=\ell(q(\tau_*))-pZ$ by \eqref{minimum}, with
+$Z=(I-Q)U_w$. Equality in Lemma~\ref{compact} gives strong
+convergence. It also gives
+$\int(E-E_0)_+ f^\epsilon(\tau_\epsilon/\epsilon)\dz
+=o(\epsilon^2)$, since the entire exterior penalty can be
+retained in the lower bound there. This last conclusion
+holds uniformly in the interval by the arbitrary-time argument.
+
+To identify $Z$, use the fixed vector cutoff $b(x)$ from the
+center argument at the origin. Uniformly the exterior of
+$E\le E_0+\delta$ has mass and kinetic energy $o(\epsilon^2)$.
+By zero momentum the physical time derivative of
+$\int b f^\epsilon$ is $o(\epsilon^2)$. Therefore
+$\int b h_\epsilon(\tau_\epsilon)-\int b h_\epsilon(0)=o(1)$.
+For passage to both limits discard the exterior by its mass
+bound and use compactness on the sublevel. Apply the same
+subsequence argument at time zero, with translation potential
+$Z_0$. Since $\ell(q)$ is inversion even at both times, this gives
+$\int b p(Z-Z_0)=0$. But $\int b p\partial_i U_0=M_0 e_i$
+by spatial integration by parts, with stellar mass $M_0$ and
+coordinate vectors $e_i$. Thus $Z=Z_0$. In particular it
+is recovered to $o(1)$ by $(I-Q)\phi_\epsilon(0)$ on this
+further subsequence. Strong continuity of $q$ and boundedness
+of $\ell$ into phase $L^2$ now prove the uniform assertion.
+
+For existence approximate $\ell(q_0)$ in $L^2(1/p)$ by
+smooth compact interior directions $d_i$, symmetrized under
+simultaneous inversion. The latter holds for the target since
+all invariants have this symmetry and the response is even.
+For each fixed $i$ small enough $\epsilon$ ensures positivity
+of $f_0+\epsilon d_i$ and its scaled relative energy tends to
+$\int d_i^2/p$ with the factor two of \eqref{prepared}.
+Decrease the thresholds to make this error below $1/i$ and
+$\epsilon\|d_i\|_\infty\le1/i$. Taking the index to infinity
+successively as $\epsilon$ decreases gives the required family.
+These are initial data. No terminal condition at infinity is used.
+\end{proof}
+
+
+
+\section{Comparison without an angular momentum gap}\label{compare}
+We give a second uniqueness criterion. It applies to a rotating
+solution whose population can extend to arbitrarily small $j$.
+In fact all limits in Theorem~\ref{slow} have finite weighted
+norm by Lemma~\ref{compact} at zero, contraction of $P$ and
+preservation of values. Put
+\[
+ H(d)=\int d^2/p+\int d\po d .
+\]
+Whenever $P_Ed=0$ for an invariant $d$,
+\begin{equation}\label{crossgap}
+ c\int d^2/p\le H(d)\le\int d^2/p .
+\end{equation}
+For the lower bound $P_E\ell(d)=0$ and $U_{\ell(d)}$ is even.
+Pair against its potential minus its energy average, use
+\eqref{LMR}, then $\int d^2/p\le\int\ell(d)^2/p$.
+The upper bound follows from positivity of $\mathcal B$.
+
+\begin{proposition}\label{ws}
+Let $q_*$ be a bounded solution of \eqref{plane} with finite
+weighted norm, $V_*=\po{q_*}$ and
+$a=q_*/p+PV_*$. Suppose $q_*$ is continuously differentiable
+in $L^2(1/p)$ and $a$ has bounded, continuous first time and
+angular derivatives on regular actions, with $a$ bounded and
+$|\nabla_n a|\le Cj$. For every bounded solution $q$ of finite
+weighted norm with $P_E q(0)=P_E q_*(0)$,
+\[
+      H(q(t)-q_*(t))\le e^{Ct} H(q(0)-q_*(0))
+\]
+in slow time. In particular the weak solution with this
+reference initial value is unique.
+\end{proposition}
+\begin{proof}
+Write $d=q-q_*$, $W=\po d$. The equality of energy
+averages persists by preservation of the spherical means.
+Each individual $H$ is conserved. By symmetry of the response,
+the cross term is $\int q a$. It has derivative
+$\int q(\partial_t a+[a,P(V_*+W)]_j)$.
+The test is justified by compact action truncation, local
+approximation and the stated bounds, since there are no
+action derivatives. The part with $q_*$ and $V_*$ in this
+formula vanishes by conservation of $H(q_*)$. Further,
+\[
+ \partial_t a+[a,PV_*]_j=P\po{\partial_t q_*},\qquad
+ \int q_*[a,PW]_j=-\int(\partial_t q_*) PW .
+\]
+The first identity is the equation for $q_*$. For the second,
+the contribution of $q_*/p$ vanishes by angular integration
+by parts, and the other term follows by testing the equation
+with $PW$. All identities can first be taken on compact
+action sets, then integrated by the bounds on $a$, $V_*$,
+$W$ and integrability of $1/j$. The two linear terms cancel.
+Therefore
+\[
+ |H'(d)|=\left|2\int d[a,PW]_j\right|
+ \le C\|d\|_{\He}\|\nabla_n PW\|_{\He}
+ \le C\|d\|_{\He}\Vn W\le C H(d)
+\]
+where the prime denotes the time derivative of the composite,
+and we used rotation derivatives and \eqref{crossgap}.
+\end{proof}
+
+\paragraph{Rotations with arbitrary fast components.}
+Use the independent construction of \cite[Sections 2--3]{R}.
+There is a nonzero spatial quadrupole $V=u(r)(\widehat
+x_1^2-\widehat x_2^2)$ and a smooth signed weight $\zeta$ on
+compact regular actions such that
+$U_{-pV-\zeta PV}=V$ and $\int(p+\zeta)j^2=0$.
+For $J=(x\times v)_3$, $\omega\ne0$ and rotation $R_s$
+about axis three put
+\[
+ V_*(t)=V(R_{-\omega t}\cdot),\qquad
+ q_*(t)=(p+\zeta)(\omega J-PV_*(t)).
+\]
+Indeed the candidate lift $-pV_*-\zeta PV_*+\omega(p+\zeta)J$ has
+potential $V_*$ by velocity oddness and rotation, whence
+$\po{q_*}=V_*$ by uniqueness of the static response.
+In rotating coordinates $[q_*,PV_*-\omega J]_j=0$,
+which is precisely \eqref{plane} in those coordinates.
+The coefficient $a=\omega J+(\zeta/p)(\omega J-PV_*)$
+meets Proposition~\ref{ws} because only the first term
+reaches small $j$. The weighted differentiability follows
+from bounded rotation derivatives of $V$.
+
+Thus every family satisfying \eqref{setup} with $q_0=q_*(0)$
+obeys the window conclusion for the rotating potential along
+the entire family, regardless of the initial energy in fast
+components. For example add $\epsilon d$ to the prepared data
+of \cite{R}, for any smooth compact interior $d$ of zero
+momentum with $Pd=0$. Interior positivity holds for small
+$\epsilon$. To check \eqref{setup} for those data, the reference
+$(e+\epsilon A)_+^k$ with $e=E_0-E$ and bounded shift $A$
+on a common compact region has relative energy $O(\epsilon^2)$.
+Indeed its pointwise convex remainder is the integral from
+$0$ to $\epsilon$ of $s A^2 k(e+s A)_+^{k-1}\dd s$.
+Interior corrections of size $O(\epsilon)$ preserve that
+bound. The initial projected limit follows by differentiation.
+Pointwise tracking through logarithmically many periods in
+\cite{R} uses specially prepared data. The present assertion
+for arbitrary fast components concerns averages on bounded
+slow intervals.
+
+\section{Which fast fields can survive in mean square?}\label{waves}
+A refinement of the same argument isolates a spectral question.
+Complexify when taking eigenvectors. Let $\mathcal W$ be the
+closed real span in $\mathcal V$ of the translation directions
+and the real and imaginary parts of $Uw$ where
+\begin{equation}\label{waveset}
+ w\in\operatorname{Dom}_{\He}D,\quad
+ \int |w|^2/p<\infty,\quad
+ A w=i\gamma w,\qquad \gamma\in\R\setminus\{0\}.
+\end{equation}
+There is no exclusion of embedded eigenvalues in this definition.
+
+\begin{proposition}\label{ms}
+On the subsequence of Theorem~\ref{slow}, with $J_\epsilon$
+and $\tau_\epsilon$ as in \eqref{window},
+\begin{equation}\label{dist}
+ \frac1{|J_\epsilon|}\int_{J_\epsilon}
+ \dist_{\mathcal V}\big(\phi_\epsilon(\tau)
+              -\po{q(\tau_\epsilon)},\mathcal W\big)^2\dd\tau\to0 .
+\end{equation}
+In particular if there are no nonzero-frequency modes in
+\eqref{waveset}, the scaled field tracks the slow response
+in local mean square after removing translations.
+\end{proposition}
+\begin{proof}
+Pass to a subsequence with $\tau_\epsilon\to\tau_*$ and
+take weak limits of the first and second moments on the
+intervals with normalized measure. Denote the mean limit
+by $m$, and the second moment by $C$. The same countable
+basis argument as in \eqref{moment} applies to scalar averages.
+We have $P m=q(\tau_*)$, $A m=0$ and $QUm=\po{q(\tau_*)}$
+by the window proof. The stationary relation implies $m$
+is in the domain since $D p U$ is bounded.
+The product proof gives \eqref{stationary}, now with boundary
+error $O(\epsilon/|J_\epsilon|)$. Thus
+$Z=C-m\otimes m$ is positive trace class, satisfies
+\eqref{stationary}, and $ZP=0$.
+
+The operator $R=Z^{1/2}$ is Hilbert--Schmidt also as a map
+from $\He$ into $L^2(1/p)$. For an orthonormal basis $(e_i)$
+of $\He$ chosen in $C^\infty_c(\Omst)$ and each fixed $N$,
+\[
+ \limsup_{\epsilon\to0}\ \sup_{\tau\in[0,T]}
+ \sum_{i=1}^N|\langle u_\epsilon,e_i/\sqrt p\rangle|^2\le C_T
+\]
+with the same constant for every $N$. Otherwise extract a
+weak limit at violating times and use Lemma~\ref{compact}
+and Bessel's inequality. The estimate passes to $Z\le C$.
+To avoid any domain issue, take the basis by applying
+Gram--Schmidt to a countable family dense also in the test
+function topology on every interior compact exhaustion.
+Parseval and summation then give
+$\sum_j\int|R e_j|^2/p\le C_T$ because for each $j$ the coefficients
+$\langle R e_j,e_i/\sqrt p\rangle$ represent the distribution
+$(R e_j)/\sqrt p$ by that density.
+
+We detail the use of stationarity since the generator need
+not be skew-adjoint on the unweighted space.
+The bounded perturbation $A$ generates a strongly continuous
+group $G_t$ there. Differentiating the bilinear form of $Z$
+on $G_t^*e,G_t^*f$ for adjoint-domain inputs and using density
+gives $G_t Z G_t^*=Z$. On $\mathcal K=\overline{\operatorname{ran}R}$
+the rule $R e\mapsto R G_t^* e$ defines a strongly continuous
+unitary group by this identity. Taking adjoints yields
+$G_t R=R V_t$ on $\mathcal K$ for the adjoint unitary group $V_t$.
+Use the spectral theorem in its countable cyclic decomposition
+to represent $\mathcal K$ as a sum of $L^2(\nu_l)$ with
+$V_t$ acting by $e^{it\gamma}$. On each component $R$ is
+integration against a vector kernel $r_l(\gamma)$ square
+integrable in $L^2(1/p)$, by the Hilbert--Schmidt bound
+(expand in an orthonormal basis of the target).
+Uniqueness of these kernels as $\He$-valued functions gives
+\[
+                G_t r_l(\gamma)=e^{it\gamma}r_l(\gamma)
+\]
+almost everywhere, first for rational $t$ and then for all
+$t$ by continuity. Each nonzero kernel value there is thus
+a generator eigenvector. Also $P r_l=0$ by $PR=0$.
+At frequency zero $w=r_l$ therefore satisfies
+$w=-p(I-P)Uw$, giving $Uw\in\mathcal Z$.
+Consequently the potential of the entire range of $R$ lies
+in the complexification of $\mathcal W$.
+
+Let $L$ be the orthogonal projection off $\mathcal W$ composed
+with $U$. Then $L$ is compact, $LR=0$ and
+$\Tr(L^*L Z)=0$. This is exactly the limit of the averaged
+squared norm of $L(u_\epsilon-m)$ by compact testing.
+Use \eqref{exterior} and continuity of the slow response
+to conclude \eqref{dist}. Every interval subsequence admits
+this argument, proving the assertion.
+\end{proof}
+This statement does not give decay in the span of the mode
+fields. Nor does it convert an average of squares into a
+pointwise rate.
+
+
+\section{An open dense forward obstruction}\label{generic}
+For an even spatial probe $\psi$ smooth on a closed stellar
+ball and compactly supported in space define
+\begin{equation}\label{torque}
+ \mathcal T_\psi(d)=\int_{\Omst}(Pd)[P\psi,P\po{Pd}]_j\dz .
+\end{equation}
+There is no cut at small angular momentum in this expression.
+For every bounded $q_0$ and every limit of Theorem~\ref{slow},
+\begin{equation}\label{deriv}
+ \left.\frac{\dd}{\dd\tau}\{-\mathcal B(\po{q(\tau)},\psi)\}
+            \right|_{0+}=\int q_0[P\psi,P\po{q_0}]_j .
+\end{equation}
+Indeed $-\mathcal B(\po q,\psi)=\int qP\psi$.
+Insert action cutoffs, then remove them. The integrand is
+dominated by $C/j$ in a finite measure with action density
+bounded by $Cj\dd j\dd E$. Moreover $q(\tau)$ is strongly
+continuous in $L^2$ and the field is uniformly continuous in
+time with values in the spatial supremum norm. Truncating
+$j$ below and then passing to the limit gives continuity of
+the right side. These arguments do not require uniqueness of
+the slow solution.
+
+\begin{theorem}\label{open}
+There is a fixed smooth compact even probe $\psi$ for which
+$\mathcal T_\psi(d)\ne0$ on an open dense set of real smooth
+compact interior directions satisfying zero mass, center,
+momentum and total angular momentum variations. Use the relative
+test-function topology. The same holds in the inversion-even
+subspace. One may also work on a fixed compact interior support
+set containing the witness below. For every such direction
+and fixed $T>0$ there exist $c>0$ and $\epsilon_0>0$ such that
+the solution from $f_0+\epsilon d$ satisfies
+\begin{equation}\label{lower}
+ \inf_{B\in \mathcal V}
+ \int_0^{T/\epsilon}\!
+      \Vn{Q(U_{f^\epsilon(t)}-U_0)-B}^2\dd t\ge c\epsilon,
+                 \qquad 0<\epsilon<\epsilon_0 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+A witness is the invariant direction of \cite[Theorem 1]{F},
+\[
+ d_*=\zeta(E,j)\big[n_3^2-1/3+n_1(5n_3^2-1)\big]
+\]
+with $\zeta$ a nonnegative nonzero smooth bump on compact
+regular actions. The harmonics have degrees two and three,
+so its angular integrals against constants and degree one
+vanish. Simultaneous inversion gives zero center and momentum.
+Averaging over velocity directions at fixed $x$ gives density
+$-\tfrac12(\widehat x_3^2-1/3)\int\zeta\dd v$ since the
+odd part drops out. Thus
+$\po{d_*}=u(r)(\widehat x_3^2-1/3)$ is nonzero by rotation
+equivariance and the static equation. Its average is
+$-\tfrac12\bar u(E,j)(n_3^2-1/3)$, by uniform angle in the
+orbital plane. Bars denote radial time averages. Since
+$\int d_*\po{d_*}=-\mathcal B(\po{d_*},\po{d_*})<0$,
+$\bar u$ is nonzero on a set where $\zeta>0$.
+For $\psi=v(r)\widehat x_2\widehat x_3$ the corresponding
+average is $-\tfrac12\bar v n_2n_3$. Direct spherical
+integration gives
+\[
+ \mathcal T_\psi(d_*)=\frac4{105}\int
+                           \zeta\,\bar u\,\bar v\,j^{-1}\dd\mu .
+\]
+Here $\mathbb E_n[n_1^2n_3^2(5n_3^2-1)]=8/105$.
+Choose $v$ smooth and compact in the open radial interval,
+uniformly close to $u$ on the radii visited by the support
+of $\zeta$. Fix this probe henceforth.
+The functional is a continuous quadratic polynomial by the
+bounded projection, \eqref{smooth}, bounded-density Newton
+estimate and integrability of $1/j$. Adding a real multiple
+of $d_*$ preserves the constraints and yields a polynomial
+with nonzero leading coefficient, hence at most two roots.
+This proves openness and density.
+
+If \eqref{lower} failed along a sequence, in slow time
+$Q\phi_\epsilon$ would approach a sequence of constant
+potentials in $L^2([0,T];\mathcal V)$. Those constants are
+bounded by Proposition~\ref{stability}, so a weak limit is
+constant. But the weak limit of the projected potentials is
+$\po q$ by the first-moment argument. Its derivative against
+the fixed probe in \eqref{deriv} is nonzero at the initial time,
+a contradiction.
+\end{proof}
+
+The estimate precludes a uniform amplitude-linear bound by
+any locally square-integrable vanishing rate relative to a fixed
+field chosen separately for each initial datum. It even allows
+removal of arbitrary time-dependent linearized translations.
+It does not preclude an evolving quadrupole. The functional
+in \eqref{torque} vanishes for velocity-even initial directions,
+and the separate fourth-order argument of \cite[Theorem 4]{F}
+addresses an example in that subspace. Recurrence at fixed nonzero amplitude remains open.
+
+
+\section{Change of shape in every moving rigid frame}\label{shape}
+Rotating a fixed pattern is only one possible outcome.
+Let $\mathcal G$ be the group of translations and proper
+rotations acting isometrically on $\mathcal V$ by pullback.
+Use $U^\epsilon(t)=U_{f^\epsilon(t)}$ in physical time.
+
+\begin{theorem}\label{shapeThm}
+There are two disjoint closed intervals $I_1,I_2$ of positive
+length in $(0,\infty)$, $\max I_1<\min I_2$, and $c>0$
+such that on a nonempty relatively open set of smooth compact
+interior directions with the four moment constraints of
+Theorem~\ref{open}, for all sufficiently small $\epsilon$
+depending on the direction,
+\begin{equation}\label{split}
+ \inf_{\substack{s\in I_1,\ t\in I_2\\ G\in\mathcal G}}
+       \Vn{U^\epsilon(t/\epsilon)-G U^\epsilon(s/\epsilon)}
+                        \ge c\epsilon .
+\end{equation}
+The set also meets the inversion-even subspace in a relatively
+open set. In particular for each such ray,
+\begin{equation}\label{rigid}
+ \inf_{B\in\mathcal V}\int_{(I_1\cup I_2)/\epsilon}
+       \inf_{G\in\mathcal G}\Vn{U^\epsilon(t)-G B}^2\dd t
+                 \ge \tfrac14 c^2\min_i|I_i|\,\epsilon .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Take $q_0=d_*$ as above and the unique solution $q$ in
+Theorem~\ref{slow}, obtained for instance by using
+$f_0+\epsilon d_*$. Write $V(s)=\po{q(s)}$ in slow time.
+Initially $V(0)$ is entirely of degree two. Take the probe
+\[
+ \psi_4=v(r)\widehat x_2\widehat x_3(7\widehat x_3^2-3),
+\]
+a pure degree-four harmonic times a smooth radial coefficient
+compact in the open stellar interval. Averaging over the
+orbital plane multiplies this harmonic on $n$ by $3/8$.
+Indeed for a uniform unit vector in the plane the second
+moment is half of $I-nn^t$ and the fourth moment is the sum
+of the three pairings of that projector divided by eight.
+Using \eqref{deriv} gives
+\[
+ \left.\frac{\dd}{\dd s}\{-\mathcal B(V(s),\psi_4)\}\right|_{0+}
+       =-\frac1{21}\int \zeta\,\bar u\,\bar v\,j^{-1}\dd\mu .
+\]
+In detail, the angular bracket contributes
+$-3n_1n_3^2(7n_3^2-3)/8$ after factoring out
+$\bar u\bar v/j$. The spherical mean of
+$n_1^2n_3^2(7n_3^2-3)(5n_3^2-1)$ is $8/63$.
+Choose $v$ close to $u$ on the active radii as before.
+The derivative is nonzero. By rotation invariance
+$\mathcal B$ pairs different degrees to zero.
+Thus the energy norm of the degree-four projection of $V$
+is zero at zero and positive at some later slow time.
+By continuity choose $I_1,I_2$ as claimed with a positive
+gap $3c$ between these norms, the second larger.
+
+Here is a uniform neighborhood argument which transfers this
+gap to ordinary rays. Write $g_*=\ell(d_*)$ and fix $K$
+strictly larger than
+$1+\|f_0\|_\infty+\int g_*^2/p$. For some $\delta>0$,
+\eqref{split} holds whenever $0<\epsilon<\delta$ and the
+nonnegative compact $C^1$ data of zero momentum satisfy at
+time zero
+\begin{align}
+ \|f^\epsilon\|_\infty+\cD(f^\epsilon)/\epsilon^2&<K,\notag\\
+ \|P h_\epsilon-d_*\|_\He+
+ \left|2\cD(f^\epsilon)/\epsilon^2-\Vn{\phi_\epsilon}^2
+                     -\mathcal A(g_*)\right|&<\delta .\label{near}
+\end{align}
+Otherwise there is a violating sequence with $\delta\downarrow0$.
+It satisfies Theorem~\ref{prep}, with unique slow limit since
+$d_*$ has the gap in $j$. Extract $s_i\to s\in I_1$,
+$t_i\to t\in I_2$ from the violation and a limit of the bounded
+initial translation potentials $Z_{\epsilon_i}\to Z$.
+At these times the two scaled perturbations converge strongly
+to $V(s)+Z$ and $V(t)+Z$ in $\mathcal V$.
+
+Write $G_i$ as rotation followed by translation by $y_i$.
+Since the star is radial, the violation of \eqref{split}
+requires $\Vn{U_0(\cdot-y_i)-U_0}=O(\epsilon_i)$.
+The local translation metric in Proposition~\ref{stability}
+therefore gives $|y_i|=O(\epsilon_i)$. Extract a limiting
+rotation $R$ and a limit $y$ of $y_i/\epsilon_i$.
+On division by $\epsilon_i$, strong continuity of the
+isometries and differentiability of translations of $U_0$
+show that the limiting difference equals
+\[
+              V(t)+Z-R(V(s)+Z)+y\cdot\nabla U_0 .
+\]
+Its degree-four projection alone has norm at least $3c$,
+a contradiction. This proves \eqref{near} suffices.
+
+Finally $g_*$ is inversion even with zero mass and angular
+momentum, since the extra part $-p(I-P)V(0)$ is orthogonal
+to invariants. Approximate it in $L^2(1/p)$ by smooth compact
+interior directions with the same constraints. Symmetrize
+under simultaneous inversion and correct mass and angular
+momentum with fixed interior tests $\eta(E)$ and
+$\eta(E)L_i$, where $\eta$ is a smooth nonzero nonnegative
+interior bump. The correction tends to zero by continuity
+of the moments and invertibility of their diagonal matrix.
+For a fixed sufficiently close direction $d$,
+$f_0+\epsilon d$ is admissible at small amplitude and satisfies
+\eqref{near} with strict slack by the initial Taylor expansion.
+The limiting inequalities remain strict in a relative open
+neighborhood by continuity in the test-function topology.
+This proves \eqref{split}. For any template $B$, if either
+interval contains a time at distance less than $c\epsilon/2$
+from its orbit, all times of the other interval are at least
+that far away by the triangle inequality. This gives \eqref{rigid}.
+\end{proof}
+
+A single template here may depend arbitrarily on the datum,
+and its position and orientation may change at arbitrary rates.
+Even a bound $C_d\,o(1/t)$ uniform along the ray, with no
+amplitude prefactor, would contradict \eqref{split} on the
+two intervals. Modulation that changes the intrinsic
+shape and relaxation at fixed amplitude remain open.
+
+\begin{thebibliography}{9}
+\bibitem{F} Companion manuscript, \emph{A slow obstruction to uniform
+forward damping}, 12 December 2026, \texttt{forward/paper/main.tex}.
+\bibitem{R} Companion manuscript, \emph{Long-lived rotating quadrupoles
+at a compact star}, 12 December 2026, \texttt{rotating/paper/main.tex}.
+\bibitem{LMR} M. Lemou, F. M\'ehats and P. Rapha\"el,
+\href{https://arxiv.org/abs/1007.4095}{Orbital stability of spherical
+galactic models}, in particular Proposition 3.6 in the arXiv version.
+\bibitem{KT} B. Kocsis and S. Tremaine,
+\href{https://arxiv.org/abs/1406.1178}{A numerical study of vector
+resonant relaxation}.
+\bibitem{Pf} K. Pfaffelmoser,
+\href{https://doi.org/10.1016/0022-0396(92)90033-J}{Global classical
+solutions of the Vlasov--Poisson system in three dimensions for general
+initial data}, \emph{J. Differential Equations} 95 (1992), 281--303.
+\bibitem{Sch} J. Schaeffer,
+\href{https://doi.org/10.1080/03605309108820801}{Global existence of
+smooth solutions to the Vlasov--Poisson system in three dimensions},
+\emph{Comm. Partial Differential Equations} 16 (1991), 1313--1335.
+\bibitem{BBC} A. Bohun, F. Bouchut and G. Crippa,
+\emph{Lagrangian solutions to the Vlasov--Poisson system with
+$L^1$ density}, \href{https://cvgmt.sns.it/media/doc/paper/2591/vlasov-poisson.pdf}{author manuscript},
+equations (1.1)--(1.5) and Theorem 1.1.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,535 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.03in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15566B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\color{ink}The first field correction}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\U}{\mathcal U}
+\newcommand{\dd}{\,d}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\Om}{\Omega}
+\newcommand{\sg}{\sigma}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\Lip}{\mathrm{Lip}}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PiG}{\Pi}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\ff}{f^{\rm fr}}
+\newcommand{\fr}{F^{\rm fr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Ltwo}{L^2_x}
+\begin{document}
+\begin{center}
+{\small\color{ink}\textsc{Research supplement X \quad / \quad 12 December 2026}}\\[9pt]
+{\LARGE\bfseries The field at the zeros of the free signal}\\[6pt]
+{\large A second term for superexponential return at a gravitational star}
+\end{center}
+\begin{abstract}
+For a particular oscillatory outgoing field we compute the first
+self-consistent correction in the spatial energy norm. It points
+partly across the leading spatial profile. The two coefficients have
+different phases, so the field perturbation stays nonzero at every
+sufficiently late time. We compute its upper and lower limiting
+amplitudes on their respective scales, and the exact logarithmic
+decay rate in both energy and $C^1$. We separate the terminal-value
+argument from the existence of profiles with the prescribed free
+signal. For that input the application relies on Supplement IX.
+\end{abstract}
+
+\section{The statement for a prescribed signal}
+Write $\rho_g(x)=\int g(x,v)\dd v$, $\Delta U_g=4\pi\rho_g$,
+$U_g(\infty)=0$, and $\Pp g=\nabla U_g$ in three dimensions.
+We use the potential gradient as the field, so the acceleration is
+its negative. Consider
+\[
+ \partial_t f+v\cdot\nabla_x f-\Pp f\cdot\nabla_v f=0.
+\]
+Fix an isotropic Lane--Emden equilibrium
+$f_0=(E_0-E)_+^k$, $E=|v|^2/2+U_0(x)$, $U_0=U_{f_0}$,
+$1<k<7/2$, $E_0<0$, without a central point mass. Its Hamiltonian
+flow is $\Phi_t=(X_t,V_t)$ and $S_0(t)g=g\circ\Phi_{-t}$.
+Put $\rho_0=\rho_{f_0}$.
+Let $q\in C^1_c(\R^6)$ be real, supported in $E\le E_0$, and assume
+$f_+=f_0+q\ge0$. Set
+\[
+ \ff(t)=S_0(t)f_+,\qquad \fr(t)=\Pp S_0(t)q,\qquad
+ F(t)=\Pp(f(t)-f_0).
+\]
+For the principal result suppose, for large positive $t$,
+\begin{equation}\label{input}
+ \fr(t)=B h(t),\qquad
+ G(t)=\int_{\R} e^{-it\sigma-\sigma^p}\dd\sigma,\qquad
+ h(t)=-G''(t),
+\end{equation}
+where $p\ge4$ is even and $B$ is the decaying Poisson gradient
+of a nonzero real smooth density supported compactly inside the star.
+All statements concern the full field on $\R^3$.
+Write $\PiG$ for orthogonal projection in $\Ltwo$ onto the closure
+of gradients of compact smooth functions, and define
+\[
+ D=\PiG(\rho_0 B),\qquad
+ d=\frac{\langle D,B\rangle}{\|B\|_2^2},\qquad D_\perp=D-dB .
+\]
+The scalings, for $t>0$, are
+\begin{align*}
+ R&=(t/p)^{1/(p-1)}, & \theta&=\frac{\pi}{2(p-1)},&
+ C_p&=2\sqrt{\frac{2\pi}{p(p-1)}},\\
+ \beta&=\frac p{p-1},&
+ A&=(p-1)p^{-\beta}\sin\theta,&
+ W(t)&=R^{3-p/2}e^{-At^\beta}.
+\end{align*}
+
+\begin{theorem}\label{main}
+Under \eqref{input} there is a global classical nonnegative
+solution, compactly supported at each time, with
+$f(t)\circ\Phi_t\to f_+$ in $C^1$. If $S_0(t)q\rightharpoonup0$
+in phase $L^2$, then $f(t)\rightharpoonup f_0$ there.
+The following expansion holds in $\Ltwo$ as $t\to+\infty$,
+\begin{equation}\label{expansion}
+ \boxed{\quad F(t)=B h(t)-4\pi D G(t)+O_{\Ltwo}(W(t)R^{-3}).\quad}
+\end{equation}
+In particular $D_\perp\ne0$ and
+\begin{align}
+ \limsup_{t\to\infty}\frac{\|F(t)\|_2}{W(t)}
+    &= C_p\|B\|_2,\label{max}\\
+ \liminf_{t\to\infty}\frac{R^2\|F(t)\|_2}{W(t)}
+    &=4\pi C_p\sin(2\theta)\|D_\perp\|_2>0.\label{min}
+\end{align}
+Along the unbounded set of exact zeros of $h$ the ratio in
+\eqref{min} converges to $4\pi C_p\sin(2\theta)\|D\|_2$.
+For each of $X=\Ltwo,L^\infty_x,C^1_x$ one has
+\begin{equation}\label{log}
+ \lim_{t\to\infty} t^{-\beta}\log\|F(t)\|_X=-A .
+\end{equation}
+\end{theorem}
+
+The liminf concerns the smallest attainable amplitude on a
+continuously varying time axis. At an exact free zero the component
+of $D$ along $B$ is still present. The smaller limiting amplitude
+occurs where the total component along $B$ vanishes. The theorem
+concerns a norm and makes no assertion of pointwise nonvanishing at
+each spatial position. Equation~\eqref{log} leaves subexponential
+factors in the stronger norms undetermined.
+
+\paragraph{Application and dependencies.}
+In \cite[Section 9]{IX} the free spatial density is
+a small constant times $2u(r^2)\mathcal Y(x/r)/r$ times $h(t)$,
+with $u$ a nonzero smooth bump in an interior annulus. Its regular
+frequency charts give weak mixing against smooth tests by changing
+variables to frequency and using the Riemann--Lebesgue lemma.
+Summability of their phase norms on a common compact set and density
+give the phase $L^2$ assertion. Thus the theorem applies subject to
+that paper's synthesis, for Lebesgue almost every index, each
+sufficiently large fixed even outgoing degree and each sufficiently
+large even $p$, with profiles chosen accordingly. The estimates here
+do not supply a particular admissible triple or an open class of
+forward data. The argument below requires no inverse estimate or
+spectral exclusion once the free signal is given.
+
+\section{Transfer of an upper bound}
+We give the terminal construction in order to specify precisely
+which conclusions follow from decay alone. This extends the argument
+of \cite[Section 9]{IX}. In the next proposition replace
+\eqref{input} by a bound. Retain the admissibility conditions on $q$.
+
+\begin{proposition}\label{transfer}
+Let $W(t)=t^b e^{-At^\beta}$ up to a positive constant, with
+$b\in\R$, $A>0$, $\beta>1$. If $\|\fr(t)\|_2\le C W(t)$
+on a future half-line, a global solution with the scattering and
+conditional weak limit of Theorem~\ref{main} exists. It obeys
+\begin{align}
+ \|F(t)-\fr(t)\|_2&\le C t^{-2(\beta-1)}W(t),\label{first}\\
+ \|F(t)\|_{C^1}+\|f(t)-\ff(t)\|_\infty&\le C e^{-c t^\beta}.
+ \label{rough}
+\end{align}
+It is unique among classical solutions with that uniform outgoing
+limit in interaction coordinates, common compact phase support on a
+tail, and field perturbation bounded in $C^1$ by $C e^{-c t^\beta}$
+for some $c>0$. If additionally
+$\|\fr(t)\|_\infty+\|\rho_{\ff(t)}-\rho_0\|_\infty\le C W(t)$, then
+\begin{equation}\label{better}
+ \|F(t)\|_{C^1}\le C e^{Ct} W(t).
+\end{equation}
+\end{proposition}
+No nonzero leading term follows from the upper bound alone.
+For example $q=0$ satisfies it. Weak phase return is a separate
+condition on the outgoing dynamics.
+
+\paragraph{Geometric and Cauchy inputs.}
+The velocity integral gives $\rho_0=c_k(E_0-U_0)_+^{k+3/2}$.
+The radial mass formula $r^2 U_0'(r)=4\pi\int_0^r s^2\rho_0(s)\dd s$
+gives strict decrease of $\rho_0$ inside its positive radius
+and the exterior inverse-radius potential. At the center use
+$U_0'(r)/r=4\pi\int_0^1 s^2\rho_0(sr)\dd s$ and regularity of
+the central solution. The density law is $C^2$ through the edge.
+In particular the first three derivatives of $U_0$ are bounded.
+The variational equations and Gronwall give
+$\|D\Phi_t\|_\infty+\|D^2\Phi_t\|_\infty\le C e^{C|t|}$.
+The flow preserves volume and the compact sublevels $E\le e<0$.
+
+We use classical global Cauchy theory \cite{Pf,Sch} in the formulation
+of \cite[Theorem 1.1, p.~2]{BBC}. In equations (1.1)--(1.5) there
+take $N=3$, $\omega=-1$, zero background, and distribution $4\pi f$.
+The theorem gives a unique classical solution for nonnegative
+$C^1_c$ data, with compact support at each time. Backward evolution
+also follows by reversing time and velocity. Transport of the
+compact support on finite intervals follows from characteristics.
+
+
+\paragraph{A velocity derivative on the test.}
+For a compact $C^1$ distribution $g$ supported on such a sublevel
+and a smooth bounded field $H\in\Ltwo$, put
+\[
+ K_u(g)H=\Pp S_0(-u)(H\cdot\nabla_v g),\qquad u\ge0 .
+\]
+For $Z=\nabla\varphi$, $\varphi\in C^\infty_c$, Poisson's
+equation, change of variables and integration by parts give
+\begin{align}
+ \langle Z,K_u(g)H\rangle
+ &=-4\pi\int \varphi(X_{-u})H(x)\cdot\nabla_v g(x,v)\dd x\dd v
+ \notag\\
+ &=4\pi\int g(x,v) Z(X_{-u})\cdot
+                      [\partial_v X_{-u} H(x)]\dd x\dd v .\label{dual}
+\end{align}
+The first variational equation gives
+$\|\partial_v X_{-u}\|_\infty\le Cu e^{Cu}$ since this block
+vanishes at zero. Cauchy--Schwarz, before and after the flow,
+uses bounded velocity volumes on the sublevel. Decaying Poisson
+gradients lie in the closed gradient subspace by cutting off their
+potentials at infinity and mollifying. Hence
+\begin{equation}\label{kernel}
+ \|K_u(g)H\|_2\le C u e^{Cu}\|g\|_\infty\|H\|_2 .
+\end{equation}
+The estimate extends by density. It also holds for the backward
+characteristic map of a time-dependent field with uniformly bounded
+first spatial derivative, provided both the starting set of
+integration and its image have bounded velocity volumes. The same
+derivation uses preservation of phase volume and the corresponding
+variational equations.
+
+\paragraph{Terminal bounds.}
+Choose $\epsilon>0$ with $E_0+2\epsilon<0$. Start backwards at
+$T$ with $f_T(T)=\ff(T)$ and denote the field difference by $F_T$.
+On a terminal interval $[t_1,T]$, $t_1\ge t_*$, assume
+\[
+ \supp f_T(s)\subset\{E\le E_0+\epsilon\},\qquad
+ \int_{t_1}^T C_0 e^{C_0s}\|F_T(s)\|_{C^1}\dd s\le 1 .
+\]
+Both hold with slack at $T$. The constant $C_0$ will be
+fixed by the free flow. Duhamel's formula has the backward sign
+\begin{equation}\label{duh}
+ F_T(t)=\fr(t)-\int_0^{T-t} K_u(f_T(t+u)) F_T(t+u)\dd u.
+\end{equation}
+In particular $\|f_T\|_\infty=\|f_+\|_\infty$. For each fixed
+$C$ and integer $j\ge0$, large $t$ gives
+\begin{equation}\label{mom}
+ \int_0^\infty u^j e^{Cu} W(t+u)\dd u
+ \le C_j W(t)t^{-(j+1)(\beta-1)}
+\end{equation}
+by $-(\log W)'(s)\ge c t^{\beta-1}$ on $s\ge t$.
+Take the finite supremum of $\|F_T(t)\|_2/W(t)$ on the interval.
+The coefficient from \eqref{kernel} and \eqref{mom} is at most
+$1/2$ for $t_*$ large. Absorb and substitute back to obtain
+$\|F_T(t)\|_2\le C W(t)$ and \eqref{first} uniformly in $T$.
+
+In coordinates $y=\Phi_{-s}(x,v)$ the characteristic velocity is
+\[
+ b_T(s,y)=D\Phi_{-s}(\Phi_s y)\,(0,-F_T(s,X_s(y))).
+\]
+Its $C^1_y$ norm is at most $C_0 e^{C_0s}\|F_T(s)\|_{C^1}$
+by the first two flow bounds. The interaction map from $t$ to
+$T$ therefore has derivative bounded by $e$.
+Pulling back $f_+$ gives $\|\nabla_{x,v} f_T(t)\|_\infty\le Ce^{Ct}$.
+The same bound holds for the Lipschitz constant of
+$\eta_T=\rho_{f_T}-\rho_0$ by confinement.
+
+For any compactly supported Lipschitz density $\eta$ in a fixed
+ball and its Poisson gradient $J$,
+\begin{equation}\label{newton}
+ \|\nabla J\|_\infty\le C\big[(1+|\log r|)\|\eta\|_\infty+
+                         r\|\nabla\eta\|_\infty\big],\qquad 0<r<1 .
+\end{equation}
+Subtract the central value in the ball of radius $r$ using the
+zero spherical mean of the Hessian kernel away from zero. Bound the
+trace term by $C\|\eta\|_\infty$, integrate the absolute kernel out
+to radius one, then use the support volume. First take fixed $r$.
+Averaging $F_T$ on balls and optimizing the radius gives
+\[
+ \|F_T\|_\infty\le C\|F_T\|_2^{2/5}\|\nabla F_T\|_\infty^{3/5}
+ \le C e^{-c t^\beta}.
+\]
+The divergence theorem gives
+$\|\eta_T\|_\infty\le C(r^{-1}\|F_T\|_\infty+r e^{Ct})$.
+Use $r=e^{-c t^\beta/2}$ here and in \eqref{newton}, decreasing
+$c$ in the resulting estimate. This gives the first bound of
+\eqref{rough} and strictly improves the integral bootstrap for
+large $t_*$. Along occupied trajectories $|\dot E|\le |v|\|F_T\|_\infty$
+improves the energy bound to $E_0+\epsilon/2$. Continuity gives the
+same $t_*$ for every $T\ge t_*$. The interaction map from $t$ to
+$T$ differs from identity in $C^1$ by at most $Ce^{-c' t^\beta}$,
+by integration and Gronwall. This proves the second bound of
+\eqref{rough} for $f_T$.
+
+\paragraph{Infinite terminal time.}
+On each finite time interval after $t_*$, compact support and the
+equation give uniform space-time Lipschitz bounds. Extract a
+diagonal locally uniform limit $f$. The fields converge in $C^1_x$
+uniformly on those intervals by direct integration for the fields
+and \eqref{newton} for their derivatives, taking $r$ small first
+and then taking the sequence limit. They converge in $\Ltwo$ by
+the common $O(|x|^{-2})$ bound at infinity. The interaction
+velocities converge locally in $C^1_y$, with a common integrable
+$C^1$ bound on the tail. On fixed finite intervals the flows and
+their derivatives converge locally uniformly by the integral
+equations, using uniform continuity of the limiting spatial
+derivative there. To pass to infinite terminal time, first truncate
+at a fixed large $S$. The map after $S$ differs from identity in
+$C^1$ by $Ce^{-c' S^\beta}$ and the preceding maps have uniformly
+bounded derivatives. The composition error is therefore uniformly
+small in $C^1$ independently of $T\ge S$. This proves convergence
+of the pullbacks of $f_+$ in local $C^1_y$ by uniform continuity
+of its derivative. The equation then supplies the continuous time
+derivative. The limiting tail maps tend to identity globally in
+$C^1$, proving scattering. Continue backwards by Cauchy theory.
+Uniform confinement and \eqref{rough} give the stated weak return.
+In \eqref{duh} take $T\to\infty$ at fixed $t$ by local convergence
+and the integrable majorant from \eqref{kernel} and \eqref{mom}.
+
+\paragraph{Uniqueness in the stated class.}
+Take two such solutions $f_1,f_2$ and put $H=F_1-F_2$.
+Transport the difference with the full characteristics of $f_1$.
+The source is $H\cdot\nabla_v f_2$. The terminal term transported
+back from $T$ tends uniformly to zero since the outgoing limits
+agree uniformly. For uniform spatial confinement, observe that the
+interaction maps of $f_1$ and $f_2$ are uniformly close to identity
+on late tails, by the preceding flow estimate. Each occupied point
+in interaction coordinates maps at infinite time into $\supp f_+$,
+since the value there is preserved and the outgoing limit is uniform.
+Thus both terminal supports in interaction coordinates are contained
+in an arbitrarily small neighborhood of $\supp f_+$ for late $T$.
+Backward transport by $f_1$ to any sufficiently late $t\le T$
+enlarges this neighborhood by an arbitrarily small amount.
+Returning by $\Phi_t$ stays in a fixed compact negative sublevel.
+This also bounds the transported support of the source at every
+$s\in[t,T]$. The terminal Poisson field thus tends to zero in
+$\Ltwo$ by the bounded support and the Newton kernel.
+Apply the time-dependent version of \eqref{kernel} and pass to
+infinite $T$ at each fixed sufficiently late $t$. This gives
+\[
+ \|H(t)\|_2\le C\int_0^\infty u e^{Cu}\|H(t+u)\|_2\dd u .
+\]
+The ratio to $e^{-a t^\beta}$ is bounded for some $a>0$ by
+confinement, the assumed uniform decay and the far field bound for
+the density difference (use $\operatorname{div}H$ on its fixed
+support). Only now take the tail supremum and use \eqref{mom} to
+force it to vanish. The difference solves homogeneous transport
+on the tail and has zero uniform outgoing limit. Cauchy uniqueness
+extends equality to all times.
+
+
+\paragraph{Retaining the exponential constant.}
+Suppose the additional bounds in Proposition~\ref{transfer} hold.
+Let $a=f-\ff$. For $r=2,4,\infty$, the unprojected Duhamel formula,
+phase volume preservation, the gradient bound and bounded velocity
+volumes give
+\begin{equation}\label{lift}
+ \|a(t)\|_{L^r_{x,v}}\le C\int_t^\infty e^{Cs}
+                                  \|F(s)\|_{L^r_x}\dd s .
+\end{equation}
+The terminal contribution vanishes by \eqref{rough} and confinement.
+Integration in velocity bounds $\|\rho_a\|_r$ by a constant times
+the left side. Suppose a quantity is bounded by $C e^{Ct}W(t)$,
+allowing different constants at each use. Estimate \eqref{mom}
+preserves this form in \eqref{lift}. Start with $r=2$.
+The Newton gradient kernel restricted to a fixed ball belongs to
+$L^{4/3}$, so Young's inequality takes $\rho_a$ from $L^2$ to
+$\Pp a$ in $L^4$, and from $L^4$ to $L^\infty$. Outside a ball
+twice the support radius use $C\|\rho_a\|_1 |x|^{-2}$ directly.
+Since $\fr$ has $L^4$ bound $CW$ by interpolation, $F=\fr+\Pp a$
+first has the claimed form in $L^4$. Repeat \eqref{lift} at $r=4$
+to get the field bound in $L^\infty$, and finally at $r=\infty$
+to get the density bound. Add the free density difference and
+apply \eqref{newton} with radius $e^{-2At^\beta}$. Its logarithmic
+loss is absorbed by $Ce^{Ct}$, proving \eqref{better} and completing
+Proposition~\ref{transfer}.
+
+\section{The response on the short time scale}
+
+\begin{lemma}\label{stationary}
+With the notation of Theorem~\ref{main} put
+$\psi=(p-1)\cos\theta\,R^p-(p-6)\theta/2$. Then
+\[
+ \frac{h(t)}{C_p W(t)}=\cos\psi+o(1),\qquad
+ \frac{R^2 G(t)}{C_p W(t)}=\cos(\psi-2\theta)+o(1).
+\]
+Moreover $\int_0^\infty u h(t+u)\dd u=-G(t)$ exactly.
+\end{lemma}
+\begin{proof}
+For the powers $j=2,0$ in the Fourier integral rescale
+$\sigma=Rz$ and shift to $z=x-i\sin\theta$. The vertical sides
+vanish by the leading power. The phase is $R^p\phi(z)$ with
+$\phi=z^p+ipz$ in the negative exponential.
+Stationarity of $\Re\phi$ on the line requires
+$\arg z=-(\pi/2+n\pi)/(p-1)$ for $0\le n\le p-2$.
+There $|z|\le1$ and
+$\Re z^p=(-1)^{n+1}\sin\theta\,|z|^{p-1}$.
+Thus the only global minima are $z_+=e^{-i\theta}$ and
+$z_-=-\overline{z_+}$. Both are complex stationary points with
+$\phi(z_+)=i(p-1)z_+$,
+$\phi''(z_+)=p(p-1)e^{-i(p-2)\theta}$ of positive real part.
+On small fixed neighborhoods rescale horizontal distance by
+$R^{-p/2}$. After dividing by the stationary exponential, a Gaussian
+majorant applies. On the complement use a strict gap on bounded
+sets and polynomial growth at infinity. The first point contributes
+the factor $\sqrt{2\pi}z_+^j/\sqrt{\phi''(z_+)}$ with positive-real-part
+square root, times $R^{j+1-p/2}e^{-R^p\phi(z_+)}$. The second
+contributes its conjugate. This gives the two phases with the
+same positive constant. Since $G$ and its derivatives are Schwartz,
+twice integrating $h=-G''$ gives the last identity.
+\end{proof}
+
+The lemma and \eqref{input} imply all the free bounds in
+Proposition~\ref{transfer} since $\operatorname{div} B$ is bounded.
+We use its infinite-time formula. The next step retains the
+dependence on the past and future evaluation points in \eqref{dual}.
+
+\begin{lemma}\label{short}
+For the solution constructed above, uniformly for large $t$
+and $0\le u\le1$,
+\[
+ \big\|K_u(f(t+u))B+4\pi u D\big\|_2
+           \le C\big(u^2+u e^{-ct^\beta}\big).
+\]
+\end{lemma}
+\begin{proof}
+In \eqref{dual} change variables $(x,v)=\Phi_u(y,w)$.
+The tested gradient becomes exactly $Z(y)$.
+The free variational equation, with bounded Hessian of $U_0$,
+gives $\partial_v X_{-u}=-u I+O(u^3)$ uniformly. On the
+common compact energy set $B(X_u(y,w))=B(y)+O(u)$ by its bounded
+derivative. All product errors in the pairing cost at most
+$Cu^2\|Z\|_2$ by the finite volumes and bounded $f$.
+For the remaining factor use
+\[
+ f(t+u,\Phi_u(y,w))=\ff(t,y,w)+O(e^{-ct^\beta}),
+\]
+by \eqref{rough} and the exact group law. Both distributions
+are supported in a fixed compact set in $(y,w)$.
+The integral in $w$ of the leading term is
+$\rho_0(y)+h(t)\operatorname{div}B(y)/(4\pi)$.
+Consequently the pairing is
+$-4\pi u\langle Z,\rho_0 B\rangle$ with the asserted errors.
+Projection and density finish the proof. This change of variables
+avoids differentiating the rapidly filamenting phase distribution
+or translating the $L^2$ test by a small but uncontrolled amount.
+\end{proof}
+
+\paragraph{Proof of the expansion.}
+In \eqref{duh} with infinite upper limit replace $F(t+u)$ in
+the integral by $B h(t+u)$. The error is at most $CW R^{-4}$
+by \eqref{kernel}, \eqref{first}, \eqref{mom} and
+$t^{\beta-1}=p^{1/(p-1)}R$.
+On $0\le u\le1$, Lemma~\ref{short} costs at most $CW R^{-3}$
+after integration. On $u>1$, both the exact operator applied to
+$B$ and the linear approximation in $u$ cost $O(u e^{Cu})$.
+Their contributions are bounded by $CW e^{-cR}$ by the proof
+of \eqref{mom}. The two minus signs in \eqref{duh} and
+Lemma~\ref{short} therefore give
+\[
+ F(t)=B h(t)+4\pi D\int_0^\infty u h(t+u)\dd u
+                       +O_{\Ltwo}(W R^{-3}).
+\]
+The last identity in Lemma~\ref{stationary} gives \eqref{expansion}.
+Here the coefficient of $B$ uses the exact transform. An
+unspecified $o(W)$ in that term could exceed the entire correction.
+
+\section{Separation of the two spatial directions}
+\begin{lemma}\label{directions}
+For the field in \eqref{input}, $0<d<\rho_0(0)$ and $D_\perp\ne0$.
+\end{lemma}
+\begin{proof}
+Write $B=\nabla V$. The projection formula gives
+$d=\int\rho_0|B|^2/\int|B|^2$. Positivity follows because
+$\operatorname{div}B$ is nonzero somewhere in the interior.
+Strict decrease of $\rho_0$ up to the stellar surface gives the
+strict upper bound. If $D=d B$, orthogonality to gradient tests
+yields $\operatorname{div}((\rho_0-d)\nabla V)=0$.
+There is exactly one sphere on which $\rho_0=d$. Multiply by
+$V$ and integrate separately inside and outside that sphere.
+Its flux term vanishes since the coefficient is zero. At infinity
+$V=O(|x|^{-1})$, $\nabla V=O(|x|^{-2})$, so that boundary term
+also vanishes. On each region the coefficient has a strict fixed
+sign. Hence $B=0$ on both, a contradiction.
+\end{proof}
+
+\paragraph{The two limits.}
+Equation~\eqref{max} follows immediately from \eqref{expansion}
+and the unbounded strictly increasing phase. Along any sequence
+on which $R^2\|F\|_2/W$ stays bounded one must have
+$h/W=O(R^{-2})$. Lemma~\ref{stationary} then gives
+$\cos\psi=o(1)$ and
+\[
+  R^2|G|/W \longrightarrow C_p\sin(2\theta)>0 .
+\]
+Projecting \eqref{expansion} orthogonally to $B$ gives the lower
+bound in \eqref{min} on every such sequence. Conversely at the
+successive times $\psi=n\pi$ the continuous scalar
+$\langle F(t),B\rangle$ alternates in sign for all large $n$.
+At each intervening zero, $h=4\pi d G+O(W R^{-3})$ and
+$F=-4\pi D_\perp G+O_{\Ltwo}(W R^{-3})$. This gives equality.
+The same sign test gives arbitrarily late exact zeros of $h$.
+There \eqref{expansion} gives the stated constant with $D$ in
+place of $D_\perp$.
+
+\paragraph{Uniform norms.}
+Fix a finite spatial ball $K$ on which $B,D$ remain linearly
+independent in $L^2(K)$. Such a ball exists since the Gram
+matrices converge to the positive definite global matrix.
+Consequently $\|V_1\|_{L^2(K)}\ge c\|V_1\|_2$ for all
+$V_1\in\operatorname{span}\{B,D\}$. Apply this to the first two
+terms in \eqref{expansion}. By \eqref{min} the remainder is
+negligible even at the smallest amplitudes. Thus for all large $t$,
+\[
+ c W R^{-2}\le |K|^{-1/2}\|F\|_{L^2(K)}
+       \le\|F\|_\infty\le\|F\|_{C^1}\le C e^{Ct}W .
+\]
+Together with \eqref{max} and \eqref{min}, taking logarithms
+and using $\beta>1$ proves \eqref{log}. This completes the proof
+of Theorem~\ref{main}.\hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{IX} Companion research supplement IX,
+\emph{Quantitative synthesis at high frequency}, 12 December 2026,
+Section 9, original 19-page version.
+\bibitem{Pf} K. Pfaffelmoser,
+\href{https://doi.org/10.1016/0022-0396(92)90033-J}{Global classical
+solutions of the Vlasov--Poisson system in three dimensions for general
+initial data}, \emph{J. Differential Equations} 95 (1992), 281--303.
+\bibitem{Sch} J. Schaeffer,
+\href{https://doi.org/10.1080/03605309108820801}{Global existence of
+smooth solutions to the Vlasov--Poisson system in three dimensions},
+\emph{Comm. Partial Differential Equations} 16 (1991), 1313--1335.
+\bibitem{BBC} A. Bohun, F. Bouchut and G. Crippa,
+\emph{Lagrangian solutions to the Vlasov--Poisson system with
+$L^1$ density}, \href{https://cvgmt.sns.it/media/doc/paper/2591/vlasov-poisson.pdf}{author manuscript},
+equations (1.1)--(1.6) and Theorem 1.1.
+\end{thebibliography}
+\end{document}

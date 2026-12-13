@@ -1,0 +1,671 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.03in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15566B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\color{ink}Slow changes of orbital planes}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\U}{\mathcal U}
+\newcommand{\dd}{\,d}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\Om}{\Omega}
+\newcommand{\sg}{\sigma}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\Lip}{\mathrm{Lip}}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Bf}{\mathfrak b}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\begin{document}
+\begin{center}
+{\small\color{ink}\textsc{Forward problem \quad / \quad 12 December 2026}}\\[9pt]
+{\LARGE\bfseries A slow obstruction to uniform forward damping}\\[6pt]
+{\large Torques between orbital planes in the gravitational Vlasov--Poisson system}
+\end{center}
+\begin{abstract}
+We exhibit smooth interior directions at a compact spherical star
+for which the squared spatial energy distance to the best static
+field, integrated up to inverse amplitude, is bounded below by
+a constant times the amplitude. The data preserve mass, center,
+momentum and total angular momentum. A putative static limit
+on this time scale forces a transport equation on each sphere of
+orbital normals. Its solution creates a density component forbidden
+by the static limit. This obstructs uniform amplitude-linear
+relaxation with any vanishing rate on a full neighborhood.
+A second construction gives the obstruction for data even in
+velocity and of pure quadrupole degree. The argument leaves
+open late relaxation for individual data.
+\end{abstract}
+
+\section{Initial data and conclusion}
+Consider the attractive classical system on $\R^3_x\times\R^3_v$,
+\[
+ \partial_t f+\{f,|v|^2/2+U_f\}=0,\qquad
+ \Delta U_f=4\pi\rho_f,\qquad \rho_f=\int f\dd v,\qquad U_f(\infty)=0,
+\]
+with $\{a,b\}=\nabla_x a\cdot\nabla_v b-\nabla_v a\cdot\nabla_x b$.
+Fix a compact isotropic Lane--Emden equilibrium $f_0=(E_0-E)_+^k$,
+$1<k<7/2$, $E=|v|^2/2+U_0(|x|)$, $U_0=U_{f_0}$, $E_0<0$,
+without a point mass. Write $L=x\times v$, $j=|L|$, $n=L/j$.
+Regular occupied actions have $E<E_0$, $j>0$ and two distinct
+positive radial turns. Let $\zeta(E,j)$ be any nonnegative
+nonzero smooth function compactly supported in this open action
+domain. Extend the following direction by zero off those actions,
+with the subscripts denoting Cartesian components,
+\begin{equation}\label{dir}
+ d=\zeta(E,j)\left[n_3^2-\tfrac13+
+                \eta\,n_1(5n_3^2-1)\right],\qquad
+                       0\ne\eta\in\R .
+\end{equation}
+The terms have degrees two and three in the orbital normal.
+The second one has zero spatial density in the unperturbed flow.
+
+\begin{theorem}\label{main}
+Let $f^\epsilon(0)=f_0+\epsilon d$ and
+$F^\epsilon(t)=\nabla(U_{f^\epsilon(t)}-U_0)$.
+For every fixed $T>0$ there are $c,\epsilon_0>0$ such that
+\begin{equation}\label{ob}
+ \boxed{\quad\inf_{B\in L^2(\R^3;\R^3)}
+ \int_0^{T/\epsilon}\!\!\|F^\epsilon(t)-B\|_2^2\dd t
+                 \ \ge\ c\,\epsilon
+       \qquad(0<\epsilon<\epsilon_0).\quad}
+\end{equation}
+Here $B$ may depend on $\epsilon$. The perturbation is smooth
+and supported in a fixed compact subset of $E<E_0$. The data
+are nonnegative for small $\epsilon$, with the same mass,
+center of mass, momentum and angular momentum as $f_0$.
+\end{theorem}
+
+\begin{corollary}\label{uniform}
+No bound $\|F^\epsilon(t)-B_\epsilon\|_2\le C\epsilon\,a(t)$
+with $a$ locally square integrable and tending to zero can hold
+uniformly on this ray. This includes the proposed rates
+$(1+t)^{-2}$ and $(1+t)^{-5/2}$, even when the equilibrium is
+selected separately for each datum. The same conclusion holds
+on any neighborhood containing the ray for all sufficiently
+small amplitudes.
+\end{corollary}
+Indeed the putative bound gives $o(\epsilon)$ by Ces\`aro
+averaging. The obstruction also excludes an amplitude
+$O(\epsilon^\theta)$ for any $\theta>1/2$ when $a\in L^2(0,\infty)$.
+Allowing a fixed bounded initial time interval makes no difference
+if the amplitude-linear rate starts at a fixed later time.
+The finite-time field is $O(\epsilon)$ on any such fixed interval
+by the characteristic comparison below, so a fixed later bound
+first gives $B_\epsilon=O(\epsilon)$.
+
+The infimum includes all perturbations of a static gravitational
+field, including translated stars in the zero-momentum frame.
+It does not include a time-dependent reference field.
+The conclusion is compatible with convergence after a delay
+depending on amplitude and with special scattering data. It
+does not settle the radial problem or a class constrained to a leaf of specified fine-grained invariants.
+
+\paragraph{Context.}
+Orbital stability of isotropic stars uses gravitational energy
+and Antonov coercivity \cite{LMR}. Long-lived torques on orbital
+normals also appear in models of vector resonant relaxation
+\cite{KT}. Here a slow equation follows as a necessary condition
+under a hypothesized small error against a static field. We make
+no averaging ansatz about the actual nonlinear solution.
+The earlier finite-horizon estimate in \cite[Theorem 3]{main}
+uses the radial-orbit edge and is compatible with a uniform
+$t^{-2}$ bound. The data in Theorem~\ref{main} stay away from that edge.
+Theorem~\ref{even} below also gives velocity-even data of pure
+degree two by a separate construction reaching the radial edge.
+The proof has no input from the scattering supplements.
+
+\section{Compactness under the negation of the bound}
+Use classical Cauchy theory \cite{Pf,Sch} as formulated in
+\cite[Theorem 1.1]{BBC}, with gravitational sign and distribution
+rescaled by $4\pi$. The support and positivity assertions follow
+from the action cutoff. The direction is even under
+$(x,v)\mapsto(-x,-v)$, a symmetry preserved by the equation.
+This gives zero center and momentum. Rotational invariance of
+phase volume makes $n$ uniform at fixed actions. Both harmonics
+have mean zero and are orthogonal to degree one, giving zero
+mass change and zero total angular momentum.
+
+On a fixed finite time interval $\|F^\epsilon\|_2=O(\epsilon)$.
+For detail, bootstrap a velocity bound one larger than a uniform
+bound on trajectories of the equilibrium flow from the initial
+compact support. Positions then stay in a fixed ball.
+The difference transported along the true flow is driven by
+$F^\epsilon\cdot\nabla_v f_0$. On these compact sets the Newton
+kernel gives $\|F^\epsilon\|_\infty+\|F^\epsilon\|_2
+\le C\|f^\epsilon-f_0\|_\infty$, using the exterior inverse-square
+bound for the second norm. Gronwall and comparison with the
+Lipschitz equilibrium flow improve the velocity bound for small
+$\epsilon$. The constants may depend on the fixed interval.
+
+Suppose \eqref{ob} fails along a sequence $\epsilon\downarrow0$
+with integral $o(\epsilon)$ for fields $B_\epsilon$.
+The initial unit interval gives $\|B_\epsilon\|_2\to0$. Put
+\[
+ \lambda=\max(\epsilon,\|B_\epsilon\|_2),\qquad
+ \tau=\lambda t,\quad h_\lambda=\frac{f^\epsilon-f_0}{\lambda},
+ \qquad \phi_\lambda=\frac{U_{f^\epsilon}-U_0}{\lambda}.
+\]
+Along a subsequence let $\epsilon/\lambda\to b\in[0,1]$.
+Since $T/\lambda\le T/\epsilon$,
+\begin{equation}\label{strong}
+ \int_0^T\|\nabla\phi_\lambda-B_\epsilon/\lambda\|_2^2\dd\tau
+              \le o(\epsilon)/\lambda=o(1).
+\end{equation}
+In particular the scaled fields are bounded in space-time $L^2$.
+
+\paragraph{Relative energy.}
+For $C(z)=k z^{1+1/k}/(k+1)$, conservation of energy, mass
+and $\int C(f)$ gives the exact identity
+\begin{align}
+ \mathcal D(f)&=\int\left[C(f)-C(f_0)+(E-E_0)(f-f_0)\right]\dd x\dd v,
+ \notag\\
+ \mathcal D(f^\epsilon(t))&=
+ \mathcal D(f^\epsilon(0))-\frac{\|F^\epsilon(0)\|_2^2}{8\pi}
+                              +\frac{\|F^\epsilon(t)\|_2^2}{8\pi}.
+ \label{relative}
+\end{align}
+The first term on the right is $O(\epsilon^2)$ by interior
+support. On the common bounded range of the distributions
+$C''(z)=z^{1/k-1}/k$ has positive lower bound. Since
+$C'(f_0)=(E_0-E)_+$, the first line controls
+\[
+ c\|f-f_0\|_{L^2_{x,v}}^2+
+       \int_{E>E_0}(E-E_0) f\dd x\dd v .
+\]
+By \eqref{strong} the integral of $\mathcal D$ in $\tau$ is
+$O(\lambda^2)$. Take a weak $L^2_{\tau,x,v}$ limit $h$ of
+$h_\lambda$. It vanishes outside $E\le E_0$ by the vacuum term,
+first on sets separated from the boundary and then by exhaustion.
+
+\paragraph{Strong compactness of the putative static field.}
+There are times $\tau_\lambda$ where the error in
+\eqref{strong} tends to zero and $\mathcal D=O(\lambda^2)$,
+by \eqref{relative}. Fix $\delta>0$ with $E_0+\delta<0$.
+At these times the part of $h_\lambda$ on the compact set
+$E\le E_0+\delta$ has density bounded in $L^2_x$ with common
+compact support. Its Poisson gradients are precompact in $L^2_x$,
+by the Fourier bound on second derivatives, local Rellich and
+the uniform inverse-square tail. The $L^2$ bound on the gradients
+also follows by Sobolev duality from the $L^{6/5}$ density bound.
+For the remaining nonnegative unscaled part, mass and kinetic
+energy are $O(\lambda^2)$ by the vacuum term. Its density $\rho$
+satisfies $\|\rho\|_{5/3}^{5/3}\le C\iint |v|^2 f_{\rm out}$
+by splitting the velocity integral at an optimized radius using
+the uniform phase supremum. Thus $\|\rho\|_{6/5}=O(\lambda^{5/3})$
+by interpolation with mass. After division by $\lambda$ its
+Poisson gradient tends to zero in $L^2$. Consequently, along
+a subsequence,
+\begin{equation}\label{limit}
+ B_\epsilon/\lambda\to\nabla\phi\ \text{in }L^2_x,\qquad
+ \nabla\phi_\lambda\to\nabla\phi\ \text{in }L^2_{\tau,x},
+ \qquad \Delta\phi=4\pi\rho_h \ \text{for a.e. }\tau .
+\end{equation}
+Use the $\dot H^1$ representative in $L^6$. The last equality
+follows by velocity integration on the compact set and the
+$O(\lambda)$ scaled exterior mass in $L^1_\tau$ from
+\eqref{relative}. In particular $\rho_h$ is independent of time.
+The spatial potential is even by inversion symmetry and is
+bounded and continuous by its compact $L^2$ source.
+If $b=0$, then $\|\nabla\phi\|_2=1$.
+
+
+\section{The equation forced on orbital normals}
+Put $D=\{\cdot,E\}$ and $p(E)=k(E_0-E)_+^{k-1}$.
+The scaled equation is
+\begin{equation}\label{scaled}
+ \lambda\partial_\tau h_\lambda+D(h_\lambda+p\phi_\lambda)
+                      +\lambda\{h_\lambda,\phi_\lambda\}=0.
+\end{equation}
+Testing on compact sets and using \eqref{limit} shows
+$Dg=0$ for $g=h+p\phi$ in distributions for almost every time.
+The product term before multiplication by $\lambda$ is bounded
+on tests by the $L^2$ bounds. Distributional invariance is
+equivalent to flow invariance by testing along the stellar flow.
+
+\paragraph{Description of the projection.}
+Write $P$ for orthogonal projection onto stellar invariants on
+the occupied set in phase volume. We include the orbit argument
+to specify what this removes. Except on a null set the invariant
+functions are functions of $(E,j,n)$, and $P$ averages the radial
+time phase and the in-plane angle uniformly. Indeed the phase
+volume disintegrates as
+\begin{equation}\label{measure}
+ 4\pi^2 T_r(E,j)\dd E\dd(j^2)\,\frac{\dd n}{4\pi}
+                 \frac{\dd\theta}{2\pi}\frac{\dd\chi}{2\pi}.
+\end{equation}
+Here $T_r$ is the radial period, $\theta$ its time angle,
+and $\chi$ an azimuth corrected by a periodic function of
+$\theta$ for uniform advance. This follows by writing
+$\dd x\dd v=4\pi^2\dd r\dd v_r\dd(j^2)$ times probability Haar
+measure of the oriented frame, and replacing $\dd r\dd v_r$
+on both branches by $\dd E$ times radial time.
+
+On regular tori the angular advance per radial cycle is analytic
+in $(E,j)$ by the simple-root substitution and interior
+analyticity of the star. It is nonconstant on the connected
+open action domain. In fact the limit at a circular orbit
+of radius $r$ is
+\[
+ 2\pi\left(1+\frac{4\pi r^3\rho_0(r)}{m(r)}\right)^{-1/2},
+ \qquad m(r)=4\pi\int_0^r s^2\rho_0(s)\dd s ,
+\]
+by comparing the circular frequency squared $U_0'/r$ with
+the radial frequency squared $U_0''+3U_0'/r$. Small circular
+orbits are occupied, this expression tends to $\pi$ at zero
+and is strictly greater than $\pi$ at positive radii by strict
+decrease of $\rho_0$. Connectedness follows since
+$r^3U_0'=rm(r)$ is strictly increasing, so the effective radial
+potential has a unique minimum and the allowed $j$ at fixed
+interior energy range from zero to the circular value.
+The countable rational resonances therefore have measure zero.
+Fourier series on the tori give the assertion. The radial and
+circular edges carry zero volume. The projection also acts
+orthogonally in weights depending only on energy.
+
+\paragraph{Testing before averaging.}
+For any smooth invariant $a=a(E,j,n)$ compact in the regular
+action domain, test \eqref{scaled} before taking a limit.
+The $D$ term drops out exactly. Divide by $\lambda$ and use
+weak-strong convergence on the compact support. In the time
+distribution sense including the initial trace,
+\begin{equation}\label{slow}
+ \frac{\dd}{\dd\tau}\int h a=\int h\{a,\phi\}
+              =\int g\{a,\phi\},\qquad
+ \left.\int h a\right|_{0+}=b\int d a .
+\end{equation}
+The second equality uses
+$\int p\{a,\phi^2/2\}=0$ since $\{a,p\}=0$.
+It is valid by smooth approximation on the action support.
+The initial trace is an invariant moment, with no assertion
+of strong convergence of the full distribution at initial time.
+
+For clarity define the bracket on a sphere here by
+\[
+ [A,B]_j=\frac1j n\cdot(\nabla_n A\times\nabla_n B).
+\]
+It depends only on restrictions to the sphere. For smooth spatial
+$\phi$, the orbital average of $\{a,\phi\}$ equals $[a,P\phi]_j$.
+To verify this, expand the derivative of $a$ using $E,L_i$.
+The $E$ term averages to zero, and the $L_i$ terms commute
+with $P$ since their flows are rotations preserving the stellar
+flow and phase volume. The brackets $\{L_i,L_j\}=\sum_k
+\varepsilon_{ijk}L_k$ give the formula, including the vanishing
+of the derivative in the length $j$. For $\phi$ in $\dot H^1$
+the same equality holds weakly on compact regular actions by
+approximation, with angular derivatives in $L^2$ there.
+Thus the time-independent $\phi$ forces the following linear
+transport on these spheres,
+\begin{equation}\label{sphere}
+ \frac{\dd}{\dd\tau}\int g a=\int g [a,P\phi]_j,\qquad
+             g(0+)=b d+pP\phi .
+\end{equation}
+All integrations of invariant quantities use \eqref{measure}.
+In particular there are no derivatives across action boundaries.
+This is a necessary condition for \eqref{strong}.
+
+\section{Determining the static field at the slow initial trace}
+The initial constraint is
+\begin{equation}\label{static}
+            \Delta\phi=4\pi\rho_{b d-p(I-P)\phi}.
+\end{equation}
+Indeed for a smooth compact spatial test $\psi$, only $P\psi$
+pairs with $g$. Approximate this projection by smooth invariant
+tests cut off inside regular actions. The limit actually belongs to
+$L^\infty_\tau L^2_{x,v}$. Indeed, on every fixed interval
+$I\subset[0,T]$ weak lower semicontinuity, \eqref{relative}
+and strong convergence \eqref{limit} imply
+\[
+ \int_I\|h\|_2^2\dd\tau
+  \le \liminf\int_I\|h_\lambda\|_2^2\dd\tau
+  \le C|I|(1+\|\nabla\phi\|_2^2).
+\]
+Apply differentiation of integrals, first taking rational
+endpoints. The same essential bound holds for $g$. Consequently
+the time averages of $g$ over $(0,\delta)$ converge weakly to
+$b d+pP\phi$ by \eqref{sphere} and density of smooth tests in
+the invariant subspace. Pair \eqref{limit} with $\psi$ and
+use $h=g-p\phi$ to get \eqref{static}.
+
+
+\begin{lemma}\label{null}
+The homogeneous version of \eqref{static} has no nonzero
+even spatial solution in $\dot H^1(\R^3)$.
+\end{lemma}
+\begin{proof}
+Rotational projection commutes with every operation in
+\eqref{static}. In each sector a solution $\varphi$ satisfies
+\begin{equation}\label{en}
+ \frac1{4\pi}\int|\nabla\varphi|^2
+                 =\int p|(I-P)\varphi|^2\le\int w(r)|\varphi|^2,
+                 \qquad w(r)=\int p(E)\dd v .
+\end{equation}
+The coefficient $u=U_0'(r)>0$ satisfies
+$-(r^2u')'+2u=4\pi r^2 w u$ by differentiating Poisson's
+equation. For the radial coefficient $v$ of a normalized
+spherical harmonic, expansion of $u^2|(v/u)'|^2$ gives
+\[
+ \int_0^\infty(r^2|v'|^2+2|v|^2-4\pi r^2w|v|^2)\dd r
+                 =\int_0^\infty r^2u^2|(v/u)'|^2\dd r\ge0
+\]
+first on compact subintervals with compactly supported tests.
+The inequality extends by density in the energy norm (the
+$L^2(\dd r)$ term controls cutoff errors at both ends).
+The additional $\ell(\ell+1)-2$ excludes every $\ell\ge2$.
+Odd spatial degrees are absent by parity.
+
+Here are details for the radial part. Approximate
+$z=(I-P)\varphi$ in $L^2(p\dd x\dd v)$ by $D H_i$, where
+$H_i$ are smooth radial, odd in $v_r$, compact on regular
+occupied actions. To construct them approximate $\varphi$
+by smooth radial functions in the weighted norm, subtract
+their radial time averages and multiply by smooth action
+cutoffs tending to one. Integrate the resulting zero-mean
+function in radial time from pericenter. The primitive is
+periodic and odd about each turn by reflection, with smooth
+action dependence on each cutoff. It is divisible smoothly
+by $R=x\cdot v$ at each turn since $R$ has a simple zero
+there. For such $H$ the identity
+\[
+ D^2R=-(4\pi\rho_0+U_0'/r)R
+\]
+and integration by parts with $Dp=0$ give
+\begin{equation}\label{antonov}
+ \int p|DH|^2
+ =\int p R^2|D(H/R)|^2+
+               \int p(4\pi\rho_0+U_0'/r)|H|^2 .
+\end{equation}
+The potential $\varphi_i=U_{-pD H_i}$ satisfies
+$\varphi_i'=-4\pi\int p v_r H_i\dd v$ by radial divergence.
+Since $\int p v_r^2\dd v=\rho_0$ by integration in velocity,
+\[
+ \frac1{4\pi}\|\nabla\varphi_i\|_2^2
+ \le\int 4\pi\rho_0 p H_i^2
+ \le\int p|D H_i|^2-c\int p H_i^2 .
+\]
+Here $U_0'/r$ is bounded below on the closed star.
+The sources converge to $-p z$ in phase $L^2$ on a compact set,
+hence the fields converge in energy to $\nabla\varphi$.
+By \eqref{en} the extreme terms agree in the limit, forcing
+$H_i\to0$ in the weighted space. Thus $z=0$ by distributional
+differentiation inside the occupied set. Equation~\eqref{en}
+finishes the radial argument.
+\end{proof}
+
+It follows that $b>0$, since $b=0$ would give
+$\|\nabla\phi\|_2=1$ and the homogeneous equation.
+The odd-in-velocity term of $d$ makes no contribution to its
+density. At fixed $x$ the normal is uniform on the great circle
+perpendicular to $\widehat x$ after averaging over tangential
+velocity direction. Thus the source $\rho_d$ equals
+\[
+ -\tfrac12(\widehat x_3^2-1/3)\int\zeta(E,j)\dd v
+\]
+and is nonzero. By \eqref{static} and Lemma~\ref{null},
+\begin{equation}\label{shape}
+ \phi=u_2(r)(\widehat x_3^2-1/3),\qquad
+ P\phi=-\tfrac12\,\bar u_2(E,j)(n_3^2-1/3),
+\end{equation}
+where the bar is radial time average. The latter formula uses
+uniform angle in the orbital plane. The energy identity
+for this inhomogeneous equation and the strict degree-two
+inequality in the lemma give
+\[
+ -b\int d\,\phi=
+   \frac1{4\pi}\|\nabla\phi\|_2^2-\int p|(I-P)\phi|^2>0 .
+\]
+Since $\int d\,\phi=\int d\,P\phi$, the function
+$\bar u_2$ is nonzero on a set of positive action measure where
+$\zeta>0$.
+
+
+\section{A forbidden density component}
+For \eqref{shape}, the spherical characteristics of
+\eqref{sphere} have fixed $E,j,n_3$ and rotate in longitude
+with angular speed
+\[
+                        \omega=-\bar u_2 n_3/j .
+\]
+In particular the solution is obtained by transporting the
+initial value in \eqref{sphere} by this rotation. To justify
+uniqueness at the regularity obtained, restrict to compact
+regular actions and $|n_3|<1$. The equation is the distributional
+equation $\partial_\tau g+\omega\partial_\varphi g=0$
+in the longitude $\varphi$. Each Fourier coefficient satisfies
+a scalar equation at almost every $(E,j,n_3)$, by testing against
+products and using a countable dense family of time tests,
+including the initial trace. Multiplication by the integrating
+factor gives uniqueness. Exhaustion covers all but a null set.
+The axisymmetric part of $g(0+)$ is fixed. Only the term
+$b\eta\zeta\, n_1(5n_3^2-1)$ moves. Its support in actions
+is separated from $j=0$ so its speeds are bounded.
+
+Take the spatial probe $\psi=u_2(r)\widehat x_2\widehat x_3$.
+It is bounded on the occupied ball, and
+$P\psi=-\bar u_2 n_2 n_3/2$. Constancy of $\rho_h$ requires
+$\int h\psi=\int gP\psi-\int p\phi\psi$ to be constant.
+Differentiate the explicit rotation at $0+$ on the moving
+component. With $\dd\mu=4\pi^2T_r\dd E\dd(j^2)$ one obtains
+\begin{align}
+ \left.\frac{\dd}{\dd\tau}\int h\psi\right|_{0+}
+ &=\frac{b\eta}{2}
+   \int\frac{\zeta\,\bar u_2^2}{j}\dd\mu
+   \int_{\mathbb S^2} n_1^2 n_3^2(5n_3^2-1)\frac{\dd n}{4\pi}
+ \notag\\
+ &=\frac{4b\eta}{105}\int\frac{\zeta\,\bar u_2^2}{j}\dd\mu
+ \ne0 .\label{torque}
+\end{align}
+Indeed $\dot n_2=\omega n_1$ and the two spherical moments
+are $1/35$ and $1/15$. Differentiation is justified on the
+compact action support just identified. The expression obtained
+by explicit transport is continuous in time, so its almost
+everywhere constancy would imply constancy up to the initial
+time. This contradiction proves Theorem~\ref{main}.
+\hfill$\square$
+
+\paragraph{Interpretation.}
+The data have zero total angular momentum. A degree-three
+imbalance between orientations is invisible in the linear
+density and produces an off-axis quadrupole under the putative
+slow evolution. Equation~\eqref{torque} is a contradiction
+under the small-error hypothesis. It is not a formula for the
+unconditional slow-time derivative of the exact field.
+For the interval in \eqref{ob} the root mean square distance
+from every static field is at least $c_T\epsilon$.
+No statement of failure of relaxation at fixed nonzero
+amplitude follows by letting $\epsilon$ go to zero.
+
+
+\section{Velocity-even initial data of pure degree two}
+We remove the odd-in-velocity part of \eqref{dir} and use a
+different invisible perturbation. This also shows why the
+linear static response alone gives insufficient information.
+
+\begin{theorem}\label{even}
+For each of the same stars there is a nonzero smooth compact
+interior direction of pure rotation degree two, even in velocity,
+for which \eqref{ob} holds for every fixed $T>0$. All the moment
+conditions of Theorem~\ref{main} hold.
+\end{theorem}
+\begin{proof}
+Keep $d_0=\zeta(n_3^2-1/3)$. First solve \eqref{static}
+with $b=1$ and direction $d_0$, writing its solution as
+$u(r)(\widehat x_3^2-1/3)$. Existence on this harmonic follows
+by Lax--Milgram in the spatial energy space. Indeed the form
+\[
+ \frac1{4\pi}\|\nabla V\|_2^2-\int p|(I-P)V|^2
+\]
+controls $\int|v(r)|^2\dd r$ for the radial coefficient in
+a normalized degree-two harmonic by the proof of
+Lemma~\ref{null}. The subtracted term is at most a constant
+times that integral because $r^2w$ is bounded. Thus the form
+controls the full energy norm. The source is bounded as a
+functional by compact support and Sobolev embedding. As before,
+$u$ is continuous, bounded and nonzero in the star (otherwise
+the equation inside would force $\rho_{d_0}=0$).
+
+Let $E_c=U_0(0)$ and $r(y)$ be the inverse of $U_0$ in
+the open star. The radial average $\bar u(E,0)$ is nonzero
+on some open interval in $(E_c,E_0)$. Indeed for continuous
+$v$ the radial time average satisfies
+\begin{equation}\label{abel}
+ T_r(E,0)\bar v(E,0)=\sqrt2
+ \int_{E_c}^{E}\frac{v(r(y))r'(y)}{\sqrt{E-y}}\dd y .
+\end{equation}
+This left Abel integral is injective by applying it twice
+and differentiating. At the center $r'(y)=O((y-E_c)^{-1/2})$,
+which is integrable. On compact interior energy intervals
+the average is continuous up to $j=0$. To see this use
+$s=r^2$ and factor the radial polynomial
+$2s(E-U_0(\sqrt s))-j^2$ at its two roots. The remaining
+positive factor is bounded above and below through $j=0$
+and circular limits by the second divided difference.
+Indeed writing $M(r)=r^2U_0'(r)$, the second derivative
+in $s$ of $2s(E-U_0(\sqrt{s}))$ is
+$-M(r)/(2r^3)-2\pi\rho_0(r)$, strictly negative to the
+center. The arcsine substitution gives continuity and a
+uniform period bound also at small energies.
+
+\paragraph{An invisible stationary direction for the stellar flow.}
+We seek
+\[
+ d_1=\big[j^2 A(E)+j^4 B(E)\big]n_1n_3
+                      =\big[A(E)+j^2 B(E)\big] L_1L_3
+\]
+with zero density. At a fixed position the angular average gives
+$-\widehat x_1\widehat x_3/2$ times the scalar density of the
+bracketed expression in the first formula. Define the right
+fractional integral
+\[
+ I^\nu V(y)=\Gamma(\nu)^{-1}\int_y^{E_0}
+                         (E-y)^{\nu-1}V(E)\dd E .
+\]
+The scalar density of $j^{2l}V(E)$ at potential value $y$ is
+$c_l r(y)^{2l}I^{l+3/2}V(y)$ with
+\[
+ c_l=2^{l+1/2}\Gamma(l+3/2)
+                  2\pi\int_{-1}^1(1-z^2)^l\dd z .
+\]
+This is direct polar integration in velocity.
+Fix a point $E_*$ where $\bar u(E_*,0)\ne0$.
+Take a nonnegative nonzero $J\in C^\infty_c((E_*,E_0))$ and put
+\[
+ A=-\frac{c_2}{c_1}(-\partial_E)^3 I^{1/2}(r^2 J),\qquad
+ B=(-\partial_E)^4 I^{1/2}J .
+\]
+Here $r^2J$ uses the inverse potential evaluated at the
+energy variable. Both inputs are smooth compact interior
+bumps. The outputs are smooth down through $E_c$ by
+translation of the integration variable, and vanish above
+a common energy below $E_0$. Derivatives commute with these
+integrals on functions vanishing near the top, and the beta
+integral gives the semigroup identity. Thus
+$I^{5/2}A=-(c_2/c_1)r^2 J$ and $I^{7/2}B=J$.
+This proves exact cancellation. Also $A(E_*)\ne0$, since
+the third derivative of the separated kernel
+$(y-E)^{-1/2}$ at $E=E_*$ has strict sign on the support
+of $r^2J$. The Cartesian formula makes $d_1$ smooth through
+$j=0$. All its occupied points are in a fixed interior
+energy sublevel. The factor $L_1L_3$ is a trace-free
+quadratic, hence the rotation degree is two.
+
+\paragraph{The logarithmic term.}
+Take $d=d_0+d_1$. Both terms are stellar invariants,
+and the density is that of $d_0$. All arguments through
+\eqref{sphere} and \eqref{static} still hold. The hypothetical
+static limit must have $b>0$ and $u_2=b u$. Its only
+moving spherical component is $b d_1$. Now probe with
+$\psi=v(r)\widehat x_1\widehat x_3$, $v$ smooth compact
+in the open radial interval. Let $m(\tau)=\int h\psi$.
+The rotation solution gives exactly
+\begin{align}
+ m(\tau)-m(0+)&=-\frac b2\int\dd\mu\,
+      (j^2 A+j^4 B)\bar v\,
+      \mathbb E_n\!\left[n_1^2 n_3^2
+              \left(\cos(\tau b\bar u n_3/j)-1\right)\right],
+ \label{m}
+\end{align}
+where $\mathbb E_n$ is uniform spherical average. The quadratic
+Taylor term is integrable. Denote its coefficient by $m_2$.
+Then
+\begin{align}
+ \lim_{\tau\downarrow0}
+ \frac{m(\tau)-m(0+)-m_2\tau^2}{\tau^4\log(1/\tau)}
+ &=-\frac{\pi^2 b^5}{6}\mathbb E_n[n_1^2 n_3^6]\,
+     \int_{E_c}^{E_0} T_r(E,0) A(E)
+        \bar v(E,0)\bar u(E,0)^4\dd E .\label{logterm}
+\end{align}
+In fact $\dd\mu=8\pi^2 T_r j\dd j\dd E$. For $j<\tau$
+bound the cosine remainder after the quadratic term by
+$C\tau^2/j^2$. This part costs $O(\tau^4)$.
+For $j\ge\tau$ the sixth order error costs at most
+$C\tau^6\int_\tau^\infty j^{-3}\dd j=O(\tau^4)$.
+The $B$ part of the fourth order term is integrable without a
+logarithm. For the $A$ part integrate with $\dd j/j$ up to
+the circular value $j_c(E)$. After division by $\log(1/\tau)$
+this integral converges to its continuous integrand at zero
+for each interior energy. The normalized integrals are uniformly
+bounded since $j_c$ is bounded and the action range has finite
+energy length. Dominated convergence proves \eqref{logterm}.
+
+The last integral is nonzero for some $v$. Otherwise insert
+\eqref{abel} for $T_r\bar v$, interchange integrals and vary
+$v$ in the interior. The right Abel integral of
+$A(E)\bar u(E,0)^4$ would vanish almost everywhere, forcing
+that function to vanish by a second Abel integration. This
+contradicts continuity and the choice of $E_*$. The spherical
+moment is $1/63>0$. Constancy of $m$ would first imply $m_2=0$
+and then contradict \eqref{logterm}. Positivity and conservation
+of the specified moments follow as before.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{main} Companion paper, \emph{Nonlinear scattering at a compact
+spherical star without symmetry of the perturbation}, 12 December 2026.
+\bibitem{LMR} M. Lemou, F. M\'ehats and P. Rapha\"el,
+\href{https://arxiv.org/abs/1007.4095}{Orbital stability of spherical galactic models}.
+\bibitem{KT} B. Kocsis and S. Tremaine,
+\href{https://arxiv.org/abs/1406.1178}{A numerical study of vector resonant relaxation}.
+\bibitem{Pf} K. Pfaffelmoser,
+\href{https://doi.org/10.1016/0022-0396(92)90033-J}{Global classical
+solutions of the Vlasov--Poisson system in three dimensions for general
+initial data}, \emph{J. Differential Equations} 95 (1992), 281--303.
+\bibitem{Sch} J. Schaeffer,
+\href{https://doi.org/10.1080/03605309108820801}{Global existence of
+smooth solutions to the Vlasov--Poisson system in three dimensions},
+\emph{Comm. Partial Differential Equations} 16 (1991), 1313--1335.
+\bibitem{BBC} A. Bohun, F. Bouchut and G. Crippa,
+\emph{Lagrangian solutions to the Vlasov--Poisson system with
+$L^1$ density}, \href{https://cvgmt.sns.it/media/doc/paper/2591/vlasov-poisson.pdf}{author manuscript},
+equations (1.1)--(1.5) and Theorem 1.1.
+\end{thebibliography}
+\end{document}

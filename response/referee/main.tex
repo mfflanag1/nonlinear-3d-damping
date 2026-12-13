@@ -1,0 +1,1666 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.03in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15566B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\color{ink}Quantitative synthesis}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\U}{\mathcal U}
+\newcommand{\dd}{\,d}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\Om}{\Omega}
+\newcommand{\sg}{\sigma}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\Lip}{\mathrm{Lip}}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\newcommand{\av}{\mathbb E}
+\newcommand{\od}{\mathcal D}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\J}{\mathcal J}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\suppo}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cAstar}{\mathcal A^*}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Bf}{\mathfrak b}
+\newcommand{\sO}{O_{\rm c}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cR}{\mathcal R}
+\begin{document}
+\begin{center}
+{\small\color{ink}\textsc{Research supplement IX \quad / \quad 12 December 2026}}\\[10pt]
+{\LARGE\bfseries Quantitative synthesis at high frequency}\\[6pt]
+{\large Superexponential return at a compact gravitational star}
+\end{center}
+\begin{abstract}
+We give a quantitative argument for the high-frequency
+inverse of the preceding supplement. The proposed bound is
+the exponential of a fixed power of frequency, for almost
+every polytropic index. An approximate adjoint test has local
+analytic representatives to high accuracy. The outer
+representative continues on a sector in the logarithm of
+distance to the stellar surface. This allows recovery of
+polynomially many fractional coefficients. We use finite
+expansions with a moving lower cutoff and a separate
+estimate for the collapsing chord. A finite rank approximation
+then controls the cost of choosing lifts in frequency.
+A direct terminal-value argument then gives a visible
+superexponential return in one fixed outgoing even degree
+and the leading nonlinear field in spatial energy norm. This reading copy incorporates
+clarifications following an independent model review of the
+original manuscript. The mathematical claims are unchanged.
+\end{abstract}
+
+\section{Statement and conventions}
+Use the units and notation of \cite{viii}, revision 2.
+The isotropic equilibrium is $f_0=(E_0-E)_+^k$,
+$1<k<7/2$, $E=|v|^2/2+U_0(|x|)$, with
+$\Delta_x U_0=4\pi\int f_0\dd v$ and no point mass.
+Write $S_0(t)$ for transport in that field,
+$U_g$ for the decaying Poisson potential, and
+$\mathsf P$ for projection onto transport invariants.
+
+\begin{theorem}\label{expthm}
+For Lebesgue almost every $k$ in this interval, for each
+such star and every sufficiently large fixed even rotation
+degree there is a real compact $C^1$ profile $q$ in that
+degree with support on $E\le E_0$, $f_0+q\ge0$,
+$\mathsf P q=0$, $\rho_q\ne0$, and, for some $\delta>0$,
+\[
+ \|\nabla U_{S_0(t)q}\|_{L^2_x}
+                 \le C e^{-c|t|^{1+\delta}}\quad(t\in\R).
+\]
+There is a global
+nonnegative classical solution with this outgoing profile,
+weak phase $L^2$ return and
+$\|\nabla U_f(t)-\nabla U_0\|_{C^1_x}\le Ce^{-ct^{1+\delta}}$ for
+$t\ge0$. The true force differs from equilibrium at
+arbitrarily late times.
+\end{theorem}
+In Section 9 we obtain a matching upper envelope and a
+positive normalized limsup for the nonlinear force in $L^2$.
+One can take $1+\delta=p/(p-1)$ for any sufficiently large
+even integer $p$. The constant in the $C^1$ exponent may
+be smaller than the one for the spatial $L^2$ asymptotic.
+The statement concerns existence for selected final states.
+The Poisson field may be tested at nonzero arbitrarily
+late times. No assertion is made that the nonlinear
+solution stays in a single angular degree.
+We do not specify a degree cutoff or a numerical value of
+$\delta$.
+
+Put $s=r^2$, $S=R^2$, $P(s)=2s(E_0-U_0(\sqrt s))$,
+$\alpha=k+5/2$, and
+\[
+ H(s)=P(s)-2es-j^2=(s-a)(b-s)Q(a,b,s),\quad
+ Q=-P[a,b,s],\quad e=E_0-E,\quad j=|x\times v|.
+\]
+For outgoing time $\tau$ and azimuth $\chi$ measured
+from the lower turn $a$, $\tau'=1/(2\sqrt H)$ and
+$\chi'=j/(2s\sqrt H)$. Their values at $b$ are
+$T/2,\Delta/2$. At $\sigma=(2\pi n+m\Delta)/T$
+the observed chord functional is
+\[
+ \cJ v=\int_a^b v(s)
+        \cos(m\chi-\sigma\tau)\frac{\dd s}{\sqrt H}.
+\]
+The operator $\BB_\sigma$ integrates these kernels against
+chart densities in one turn coordinate, summing over labels,
+with output relative to $\dd s$. We use $m=0,\pm4$
+at high frequency. The period charts have $m=0$.
+
+\paragraph{Scales.}
+Take $\sigma\to+\infty$, possibly on a sequence. Call
+a quantity polynomially bounded if it is at most
+$C(1+\sigma)^C$ in modulus. Write $O(\cE)$ for a bound
+$\exp(C(1+\sigma)^C)$, and $O(\cN)$ for a bound
+$\exp(-\sigma^A)$ eventually for \emph{every} fixed $A>0$.
+All constants may depend on the star. Uniformity over a
+specified family is part of either notation.
+A polynomially long product of $O(\cE)$ factors is
+$O(\cE)$. An $O(\cN)$ error remains so after a factor
+$O(\cE)$ or taking a positive root of polynomially bounded
+order. An unspecified positive power deteriorating at
+each of polynomially many iterations would not suffice.
+
+\paragraph{Propagation rule.}
+On a chain of $O(\log(2+\sigma))$ complex disks with
+successive radii comparable and a fixed fractional overlap,
+suppose analytic functions have $O(\cE)$ bounds and match
+to $O(\cN)$ on real overlap intervals of comparable size
+(or are a single function). Smallness $O(\cN)$ on a real
+interval of fixed relative length in the first disk propagates
+to smaller concentric disks, hence along the chain, provided
+each step uses a fixed interior margin. Indeed on a unit
+disk slit along a fixed interior interval, the maximum
+principle for log modulus gives the geometric interpolation
+bound $M^{1-\theta}\epsilon^\theta$ on compact interior
+subdisks. The harmonic measure of the slit is bounded
+below there by a positive constant, by positivity and
+compactness (or map the exterior of the segment by the
+inverse Joukowski map and use concentric circles locally).
+Shorten intervals and use a bounded number of intermediate
+disks if necessary. The same estimate from disk to disk
+follows by three circles. The product of these powers has
+polynomially bounded reciprocal. Added matching errors can
+be bounded by replacing the initial $\epsilon$ by the maximum
+of all errors and allowing a factor two per step. This also
+applies on a sector
+\[
+ {\cal Z}=\{z:\ \Re z>0,\ |\Im z|<\kappa\Re z\}
+\]
+from a fixed positive real interval out to any polynomial
+real distance, by geometrically increasing disks. Here
+$\Re,\Im$ denote real and imaginary parts.
+
+\section{A quantitative generic set}\label{generic}
+Use $\Bf(t)=\sqrt\pi\,\Gamma(-t-1/2)/\Gamma(-t)$,
+with value zero at nonnegative integers. The reflection
+formula gives
+\[
+ \Bf(t)=\sqrt\pi\,\tan(\pi t)\,
+                        G(t),\qquad G(t)=\Gamma(t+1)/\Gamma(t+3/2).
+\]
+We will use indices with the following bounds.
+\begin{lemma}\label{arith}
+For almost every $\alpha\in(7/2,6)$ one has
+$\dist(2n\alpha,\mathbb Z)\ge c n^{-2}$ for $n\ge1$.
+Moreover, for $r\ge2$, $q=r-1+2j$, $j\ge0$,
+$\gamma=r\alpha+q/2$, the difference
+\[
+ D_{rq}=(\gamma+\alpha+1)\Bf(\gamma+\alpha)
+   -r(1+2\alpha)\Bf(2\alpha)\Bf(\gamma)/\Bf(\alpha)
+\]
+satisfies $|D_{rq}|\ge \exp(-C(1+r+q)^C)$.
+\end{lemma}
+\begin{proof}
+The first assertion follows by summing the measures
+$O(n^{-2})$ of the bad sets and removing rational points.
+For the second multiply the difference by
+\[
+ \cos(\pi(\gamma+\alpha))\cos(\pi\gamma)
+ \cos(2\pi\alpha)\sin(\pi\alpha)G(\alpha).
+\]
+Call the resulting holomorphic function $F$. All tangent
+denominators and the inverse gamma ratio are removed.
+On $|\alpha-4|<4.1$ it has modulus at most $e^{C m}$
+where $m=2+r+q$. Indeed $\Re\gamma\ge q/2-r/10$
+and $\Re(\gamma+\alpha)>-1/2$. The ratios are bounded
+by the beta integral and sines and cosines cost $e^{Cm}$.
+At $\alpha_0=1/(2(r+1))$ for odd $r$, $1/(r+1)$
+for even $r$, the second term vanishes. The first sine
+has modulus one, the remaining trigonometric factors
+are bounded below by inverse powers of $m$ (the distance
+of $\gamma$ from a half integer is $\alpha_0$).
+The real beta integral gives $G(t)\ge c(1+t)^{-1/2}$
+for $t\ge0$, by restricting near one. Thus
+$|F(\alpha_0)|\ge c m^{-C}$.
+
+For detail on sublevel sets, normalize by the disk
+upper bound. The supremum on radius $1$ about $4$
+is at least $e^{-Cm}$ by three circles at radii
+$1,4,4.05$. Choose a point attaining this lower bound.
+Jensen's formula centered at $4$ can equivalently be
+replaced by factoring zeros in the radius-$4$ disk
+by disk Blaschke factors. Each zero inside radius $3.5$
+contributes a factor of modulus at most a fixed $\rho<1$
+at the chosen point. The quotient is bounded by one by
+the maximum principle. Hence there are $O(m)$ such
+zeros. After removing them, minus log modulus of the
+quotient is nonnegative harmonic inside radius $3.5$,
+and is at most $Cm$ on radius $2.5$ by Harnack.
+Outside disks of radius $e^{-m^2}$ about the removed
+zeros each factor is at least $c e^{-m^2}$ on radius
+$2.5$. Thus $|F|\ge e^{-Cm^3}$ there. The exceptional
+lengths are summable over the two indices, and the
+multiplier on the real interval is bounded. Remove the
+countable union of exact zero sets and absorb the
+finitely many exceptional pairs at each remaining point.
+\end{proof}
+Fix one of these indices henceforth. Integer shifts
+of the symbol use
+$\Bf(t+1)/\Bf(t)=(t+1)/(t+3/2)$ away from its poles
+and zeros. Up to any polynomial order the nonzero
+symbols at $n\alpha+q/2$, $n>0$, and their reciprocals
+cost at most polynomial factors by Lemma~\ref{arith}.
+
+
+\section{Local analytic representatives for approximate tests}\label{patches}
+
+Adopt the fixed geometry of \cite[Sections 2 and 7]{viii}.
+There are a fixed working interval $I=[a_*,c+\eta]$,
+$c=S-d$, a finite cover by period paths, three physical
+period windows on $c\le b\le c+\eta$ and the two
+signed arcs. All required turn graphs are on fixed
+extended compact charts, with uniformly separated
+endpoints, uniformly analytic geometry and strict energy
+margins. The three periods may vary with frequency
+inside the three separated windows. We need only the
+finitely many path edges on their working neighborhoods,
+these three windows and the two signed arcs. At interval
+ends we use one-sided neighborhoods. Choose edges on
+slightly extended intervals to allow interior cutoffs at
+every artificial end. In the path cover all vertices
+after the start are strictly interior. Uniformity follows
+from the finite prototypes and rounding with slack.
+The central paths, including the first edge at zero,
+are chosen before $d$ as in \cite{viii}.
+
+\begin{proposition}\label{near}
+There is no sequence of tests $v$ on $I$ with
+$\|v\|_\infty=1$, Lipschitz norm $O(\cE)$ and all
+the indicated chord observations uniformly $O(\cN)$.
+\end{proposition}
+We prove this through Section~\ref{collapse}. Suppose
+such a sequence exists. All $O(\cN)$ estimates below
+are along this sequence.
+
+\begin{lemma}\label{germs}
+On a fixed finite cover of $I$ the test is $O(\cN)$
+close on the real axis to holomorphic representatives
+bounded by $O(\cE)$ on disks of fixed positive radii.
+The central representative at the left end may be
+taken to include a fixed disk about zero and the short
+negative turns of the three levels.
+\end{lemma}
+\begin{proof}
+Orient an edge from a start $p$ toward its partner
+$G(p)$ by reflection if necessary. With a fixed
+$h=p+\delta<G(h)$ and $x$ near $p$, split at $h,G(h)$
+as in \cite[Section 4]{crossing}. The endpoint operators
+on $[x,h]$ have kernels
+\[
+ \frac{P_i(x,z)\cos(\sigma\sqrt{z-x}\,L_i(x,z))}
+      {\sqrt{z-x}},
+\]
+acting on $v(z)$ and $v(G(z))$ respectively. The
+geometric factors are uniformly analytic on fixed
+bidisks, and the diagonal amplitudes are nonzero.
+The middle integral is uniformly bounded for real
+arguments and holomorphic with bound $Ce^{C\sigma}$
+near $p$ by separation. The measured error on
+$[x,h]$ is $O(\cN)$, with Lipschitz norm $O(\cE)$ by
+the arcsine formula. Applying a second Abel integral
+and differentiating keeps the error $O(\cN)$ near $p$.
+Indeed the differentiated integral from $x$ to $h$
+is bounded by a boundary term $O(\epsilon/\sqrt{h-x})$
+plus a constant times
+$\int_0^{h-x}\min(2\epsilon,Lt)t^{-3/2}\dd t
+\le C\sqrt{\epsilon L}$ for uniform error $\epsilon$
+and Lipschitz constant $L$. This follows by subtracting
+the value at $x$ and integrating by parts.
+
+The analytic terms after double integration are
+arcsine averages. Split the remaining integrals at
+$p$. Those from $p$ to $h$ use only real values of the
+test. For the middle forcing split its Abel integral at
+an intermediate point separated from $p$ and use its
+analytic extension on the near portion. Dividing by
+the first diagonal gives
+\begin{align*}
+ v(x)&=H(x)+c_G(x)v(G(x))\\
+ &\quad+\int_p^x
+ [R(x,z)v(z)+D(x,z)v(G(z))]\dd z+O(\cN).
+\end{align*}
+Here the sign is included in $c_G$, whose modulus at
+$p$ is the endpoint weight of \cite{viii}, and $H$
+is holomorphic on a fixed disk with bound $O(\cE)$.
+Both kernels have bounds
+$C\lambda^2 e^{C\lambda\sqrt{|x-z|}}$, $\lambda=1+\sigma$,
+by differentiating their arcsine averages. Resolve the
+$R$ term on the segment from $p$ to $x$.
+The resulting operator on the partner on an image
+of a disk of radius $r$ has norm at most
+\[
+ (|c_G(p)|+Cr)\exp(C\lambda^2r).
+\]
+Indeed the resolvent is bounded by the ordered simplex
+estimate of \cite[Lemma 4]{viii}. For the identity term
+in that estimate use $1+C y e^{Cy}\le e^{C'y}$ for
+$y=\lambda^2 r$, so no constant greater than one is
+introduced at radius zero. The partner integral admits
+the same estimate after adding the diagonal, since its
+modulus there is uniformly bounded below. This also
+holds on real segments and preserves $O(\cN)$ errors.
+
+Compose along a path. On a sufficiently small common
+disk size the last image has radius at most $\kappa_0 r$,
+$\kappa_0<1$, about the last vertex. Intermediate radii
+are at most $Cr$. By strict contraction of the product
+the norm of the full partner operator is at most
+$\tfrac12 e^{C\lambda^2 r}$. Repeat from the last
+vertex. Each member of the finite open cover carries a smooth
+family of paths parametrized by the starting point in that
+member, by the strict inequalities and the implicit chart
+maps above. At step $j$ choose a member containing the
+actual last vertex $p_j$, use its path starting at $p_j$,
+and work on the disk of radius $\kappa_0^j r$ about $p_j$.
+This avoids an accumulated error in the centers. All later
+vertices have fixed interior slack. The forcing series
+obtained by dropping the terminal unknown converges
+normally with bound $O(\cE)$, since the $j$th product
+is bounded by $2^{-j}\exp(C\lambda^2 r/(1-\kappa_0))$.
+On the real part in $I$ the terminal remainder tends
+to zero and the sum of the errors is $O(\cN)$.
+This proves the assertion also at one-sided starts.
+The central disk size follows from the central paths
+alone and is independent of the subsequent outer
+geometry. Take $d$ and $a_*$ small enough relative
+to this size at the outset. In particular the disk
+at $a_*$ contains the segment from all the continued
+inner turns to a fixed positive $h_0$ with slack.
+The outer paths are then fixed. A finite subcover
+with overlap intervals of fixed length completes
+the proof.
+\end{proof}
+
+\section{Continuation on a logarithmic sector}\label{spiral}
+For the three windows replace $v$ below $h_0$
+by the left representative of Lemma~\ref{germs},
+retaining the original bounded values on $[h_0,c]$.
+Here $h_0$ exceeds all moving inner turns and is still
+inside the central disk. We can arrange this by the
+order of choices above. For each period define $W_p$
+as in \cite[Lemma 4]{viii} from these lower data.
+On the physical overlap the full observation is still
+$O(\cN)$ and $W_p(c)=O(\cN)$.
+
+\begin{lemma}\label{unwind}
+There is a common outer function $v_o$ differing from
+$v$ by $O(\cN)$ on $[c,c+\eta]$ (with endpoint limits),
+holomorphic in the variable $z$ on $\mathcal Z$ for
+\[
+                  s=S-d e^{-z},
+\]
+and bounded there by $O(\cE)$. We may take a fixed
+small $\kappa>0$. All three observations with the
+modified lower data and this outer function are
+$O(\cN)$ on real $b$ with
+\[
+ c+\eta/2\le b<S,\qquad
+                     \log(d/(S-b))\le \sigma^A
+\]
+for any fixed $A$. The same holds on fixed smaller
+complex neighborhoods in the log coordinate.
+\end{lemma}
+\begin{proof}
+We justify the continuation including its sheets.
+For $z\in\mathcal Z$ take the path
+$b(t)=S-d e^{-tz}$, $0\le t\le1$. The length of any
+subarc is at most $\sqrt{1+\kappa^2}$ times the difference
+of the endpoint moduli about $S$, hence at most this
+multiple of its chord. This remains true up to a fixed
+factor when a real initial segment to the left of $c$
+is prefixed. In particular there are no self intersections.
+The stellar solution on the path is given by the convergent
+representation $P(S-x)=x\,U(x,x^\alpha)$ of
+\cite[Lemma 5]{viii}, with the logarithm followed along
+the path. Its first three derivatives have the same
+uniform limits as on the real axis, since $\alpha>7/2$
+and the moduli of the powers are unchanged.
+
+For clarity, all the divided differences needed along
+a terminal subarc are regular also on this continuation.
+For two points $s,b$ on it the first difference is the
+average of $P'$ along the arc divided by the chord
+in the integral formula. Its difference from $P'(S)$
+is $O(d)$ by the length bound. A derivative in either
+endpoint is bounded by Taylor subtraction of degree
+one with integral remainder along the arc. Thus
+$H(s)/(b-s)=2e-P[s,b]$ is separated from zero near
+the surface for small inner turn $a$, where
+$2e=P[a,b]$. On the part below $c$ down to $h_0$
+use the same argument near the surface and the
+compact interior lower bound elsewhere. For the
+part from $a$ to $h_0$ use the regularized inner
+square-root substitution. In particular the phase
+from the outer endpoint on a subarc is $\sqrt{b-s}$
+times a bounded factor with bounded endpoint derivatives.
+To see the derivative bound, put $\xi=(w-s)/(b-s)$
+in the subarc integral. The new path has bounded
+length, and the distances to zero and one are comparable
+to the corresponding fractions of arclength. Differentiate
+at fixed $\xi$, using the preceding divided-difference
+bounds and $w=(1-\xi)s+\xi b$. The weight
+$(1-\xi)^{-1/2}$ is integrable uniformly.
+This differentiation is local at each finite path:
+the stellar branches are analytic on a neighborhood
+of the lifted arc, so infinitesimal deformations fixing
+the rescaled endpoints leave the integral unchanged
+by Cauchy's theorem, with the endpoint limits obtained
+by truncation. No uniform thickness of that neighborhood
+is needed. The same reasoning works with two endpoint
+weights and with a prefixed real segment. Branches
+of square roots are continued from positive real paths.
+Ratios of differences to a nonzero difference of path
+parameters have no zeros in the simply connected sector,
+so these choices are holomorphic for each ordered
+tuple of distinct parameters.
+
+One can also check regularity of the rescaled averages
+directly. Fix a reference path at a finite log parameter and
+let $\Gamma_0$ be the image of its subarc in the $\xi$ plane.
+Use $w=s+\xi(b-s)$ with $\xi$ on this same $\Gamma_0$
+for nearby endpoints. Its lift remains inside the local
+analytic neighborhood of the reference arc, by compactness
+and after shrinking the parameter neighborhood. Then
+$\partial_b w=\xi$ at fixed $s,\xi$. For
+$U(b,w)=(P(w)-P(b))/(b-w)$ the two partial derivatives
+are bounded by a constant times the supremum of $|P''|$
+on that arc, multiplied by the square of the ratio of
+length to chord. This follows by integrating
+$P'(v)-P'(b)$ or $P'(v)-P'(w)$ along the arc.
+Both partials therefore stay bounded even for an arc
+whose two ends have small radii about $S$ on widely
+separated sheets. In the outer phase the rescaled kernel
+is a constant multiple of
+$(1-\xi)^{-1/2}(U(b,w)+2e)^{-1/2}$. The same computation
+with $\partial_s w=1-\xi$ handles the other derivative.
+On a prefixed real segment away from the surface the
+claim uses the fixed separation from $b$. Thus no
+negative power of the distance to $S$ enters these
+derivative bounds.
+
+The period integral along the concatenated path
+extends holomorphically in $z$ and small $a$.
+Its value and $a$ derivative are uniformly close to
+$T(a,S)$ and $T_a(a,S)$ when $d$ is small. Indeed a
+terminal part within distance $r$ of $S$, $d<r/2$,
+costs $C\sqrt r$ also after $a$ differentiation,
+and the remaining compact part converges uniformly
+as $d\to0$. More precisely the $b$ derivative along
+the lifted path is bounded uniformly, by the fixed
+$\xi$ argument for the terminal part from $h_0$ to $b$
+and the regular inner substitution. Integrating from
+$c$ therefore changes $T$ by $O(d)$. The contraction
+in \cite[Section 2.1]{viii} gives a common small
+$a_p(b)$ with bounded $b$ derivative and $|a_p|\le Cd$
+for each level. The identities are local analytic
+continuations of the real ones. For a subendpoint
+$b(t)$ the path chosen for $tz$ is precisely the
+corresponding initial segment.
+
+Replace the real forcing by $W_p(b)-W_p(c)$.
+Use the second Abel integral and differentiated
+equation of \cite[Lemma 4]{viii} along this path.
+Here are details of the uniform estimates. The real
+middle integral defining $W_p$ satisfies
+$|b-s|\ge C^{-1}(|b-c|+c-s)$ by the path length bound.
+Thus $|W'_p|\le O(\cE)(1+|b-c|^{-1/2})$ and the
+Abel derivative of the subtracted forcing is $O(\cE)$
+by the two-endpoint weight estimate. The outer kernel
+has the form in that lemma with the phase just estimated.
+Its double Abel average uses the path between $s$ and
+the final endpoint $x$, in the coordinate
+$\xi=(b-s)/(x-s)$. Differentiation at fixed $\xi$
+as above bounds its derivative by
+$C\lambda^2\exp(C\lambda\sqrt{\operatorname{length}[s,x]})$.
+One may first establish the averaged formula on real
+paths and continue the rescaled integrals, whose endpoint
+weights have uniform integrable majorants. All diagonal
+factors are units. The ordered simplex series therefore
+converges with bound $O(\cE)$ by additivity of lengths
+and the uniform total length bound. Each term is
+holomorphic in $z$, using the nested initial segments
+and local dominated convergence. This constructs a
+solution on the sector for each period.
+
+On the physical overlap the error before the second
+Abel step is $O(\cN)$ and vanishes at $c$. To estimate
+its derivative as input to this step, regard it as
+the original \emph{whole} observation minus its value
+at $c$, with the lower representative inserted. This
+function is Lipschitz with bound $O(\cE)$ by fixed
+cuts and the two endpoint substitutions. The only
+possible jump of the lower data is at a fixed separated
+cut. Subtraction at $c$ bounds the boundary term by
+$\min(2\epsilon,L|b-c|)/\sqrt{|b-c|}$. The estimate
+in Lemma~\ref{germs} now bounds the differentiated
+error uniformly by $O(\cN)$. The real Volterra
+resolvent costs $O(\cE)$. This proves closeness to
+the original test on the overlap for each solution.
+
+Take the first solution for $v_o$. For each period
+the actual whole observation with this solution is
+holomorphic on the sector and $O(\cE)$ there, by
+direct integration on the same paths. It is $O(\cN)$
+on the initial real overlap. The propagation rule
+proves the lemma. In particular no matching of a
+number of fixed-width disks proportional to the
+logarithmic depth is required.
+\end{proof}
+
+
+\section{Finite surface jets with error bounds}\label{finite}
+Use the lower analytic piece from the preceding section,
+the old real middle and $v_o$ above $c$. Let $f(x)=v_o(S-x)$.
+For clarity we suppress the sequence index. We say that
+an estimate holds to polynomial order if for every
+fixed $B$ it holds uniformly up to order $(1+\sigma)^B$,
+with constants in $O(\cE)$ allowed to depend on $B$.
+No convergent expansion of $f$ is claimed.
+
+With $p_1=-P'(S)$ use the coordinates of \cite[Section 3]{viii}
+\[
+ D=p_1+2e,\quad F_D(x)=x+(P(S-x)-p_1x)/D,\quad
+ X_D=F_D^{-1},\quad u=(2eS+j^2)/D .
+\]
+Thus $H(S-x)=D(F_D(x)-u)$. Let $D_*$ be the limiting
+value on one of the levels at $u=0$, and use $D$ also
+as a free parameter near it. The three $D_*$ are
+separated, positive and have $|T_D(D_*,0)|$ bounded
+below. Write $J(D,u)$ for the fixed-frequency period
+integral, with time measured from the inner turn even
+off resonance. Its local part, with a fixed small
+$\delta>0$, is
+\begin{align}
+ &\int_u^\delta f(X_D(z))D^{-1/2} X_D'(z)
+            \cos(\sigma\tau_D(z,u))\frac{\dd z}{\sqrt{z-u}},\notag\\
+ &\tau_D(z,u)=A(D,u)+\frac1{2\sqrt D}
+ \int_z^\delta X_D'(w)\frac{\dd w}{\sqrt{w-u}} .
+ \label{local}
+\end{align}
+Here $A$ and the separated part of $J$ are analytic
+with bounds $O(\cE)$ on uniform smaller neighborhoods.
+Indeed the moving inner turn is in the central disk,
+the middle can be integrated at fixed real arguments
+with separated endpoints, and the moving cut $X_D(\delta)$
+lies in the outer analytic region.
+
+\paragraph{Choice of a lower cutoff.}
+There is $H_0$ growing faster than every polynomial
+such that the three on-level errors are at most
+$e^{-H_0^3}$ on real log depths up to $H_0$ starting at
+any sufficiently large fixed depth, also on complex
+disks of a fixed small radius in that coordinate.
+Indeed for each integer $n$ use Lemma~\ref{unwind}
+to depth $(1+\sigma)^n$ with exponent $4n$ and
+diagonalize, letting $n$ tend to infinity sufficiently
+slowly. On moving to the $u$ coordinate we may halve
+the depth and reduce the constant in the exponent.
+This follows as well from the convergent period
+expansion below: $u=x+O(x^2)$ with the same differentiated
+estimate on a fixed small sector. All polynomially many
+Euler derivatives of those errors on the resulting
+real interval are bounded by $e^{-cH_0^3}$ by Cauchy.
+Constants in $O(\cE)$ below are independent of $H_0$.
+
+\begin{lemma}[Truncated comparison]\label{finitelemma}
+To any polynomial order one can use the coefficient
+comparisons of \cite[Sections 4--5]{viii} with an
+$O(\cN)$ error in each scalar equation. More precisely,
+for any polynomially bounded $M\ge 2$, with
+\[
+ {\cal L}=\mathbb N_0\ \cup\
+       \{k'\alpha+q/2:k'\ge1,\ q\in\mathbb N_0\},
+\]
+one has on $e^{-H_0/4}\le x\le x_0$ for a small fixed $x_0$
+\[
+ f(x)=\sum_{\ell\in{\cal L},\,\ell<L}a_\ell x^\ell
+                  +O(\cE)x^L,\qquad M\le L\le M+1 .
+\]
+The coefficients are $O(\cE)$. The on-level expansions
+of $J$ through order $M-2$ have coefficients $O(\cN)$.
+They are obtained from a common expansion of $f$ by
+the usual formal substitution, including a separate
+regular series for each level. With $y=T_{\rm r}(D,u)-L_p$
+the regular series is $\sum A_{ij}y^iu^j$. Its $u^0$
+series evaluated before imposing the level gives the
+Taylor coefficients of $J(D,0)$ in $y$, up to $O(\cN)$.
+The regular series is understood only to the needed finite
+order. Its parameter derivatives come from the same
+subtracted integrals at fixed free $D$.
+Here the expansion of $J$ need only be used below the
+stated order, and one may freely increase $M$.
+\end{lemma}
+
+\begin{proof}
+We detail the order dependence since an iterated loss of
+exponents would invalidate the conclusion.
+
+\paragraph{Elementary series.}
+The analytic inverse turn is $z$ times a convergent
+series in $z,z^\alpha,D-D_*$ by \cite[Lemma 5]{viii}.
+The powers of its derivative are $t=k'\alpha+j$ with
+$k',j\ge0$. In the time integral \eqref{local} their
+lower terms are
+\[
+ z^{t+1/2}\sum_{i\ge0}\frac{-b_i}{t+1/2-i}\rho^i,
+ \qquad \rho=u/z,\qquad b_i=4^{-i}\binom{2i}{i}.
+\]
+The upper terms replace $z$ by $\delta$, $\rho$ by
+$u/\delta$ and reverse the sign. For fixed $t$ the
+absolute sum of the lower coefficients is at most
+$C(1+t)^C$: split at $2t+3$, use Lemma~\ref{arith}
+and $b_i\le C(i+1)^{-1/2}$. Thus the sums over powers
+of the analytic inverse converge normally after shrinking
+$\delta$, uniformly for $|\rho|\le1$, with complex $D$
+on a fixed disk. At $\rho=1$ this gives the convergent
+period series in $u,u^\alpha,\sqrt u$, with noninteger
+terms $u^{k'\alpha+1/2+j}$ for $k'\ge1$ and ordinary
+Taylor part $T_{\rm r}$. Indeed for $t$ integral the
+lower term is divisible by $\sqrt{z-u}$, and otherwise
+its value at $\rho=1$ is the Abel symbol $\Bf(t)$.
+The implicit slope $D(u)$ is analytic in the three
+independent variables near zero by $T_D\ne0$. Its
+noninteger terms have offset at least $1/2$.
+All series bounds are uniform over the closed level
+windows. The same holds for the formal change
+$D\leftrightarrow y$ with $u$ fixed.
+
+\paragraph{Integration bounds.}
+Here are explicit conventions for the finite estimates.
+Let $m=\lceil M\rceil+10$. Powers of numerical size
+$O(m)$ in the enlarged lattice $k'\alpha+q/2$,
+$k',q\ge0$, have mutual distance at least $c m^{-2}$
+by Lemma~\ref{arith}. Choose thresholds off this
+lattice and its half shifts with distances at least
+$c' m^{-3}$ in any prescribed interval of fixed positive
+length in $[0,2m]$, by counting the $O(m^2)$ entries.
+Use a sufficiently small fixed $c'$. For the following
+operations the amplification of a remainder norm or
+a monomial coefficient is at most
+\[
+                      \exp(C(m+\sigma)^C).                 \tag{*}
+\]
+Only polynomially many successive operations are needed.
+We give the estimates also for derivatives of any
+prescribed polynomial count $p$, replacing $m$ on the
+right by $m+p$. Derivatives of a single real argument
+are Euler derivatives. Parameter derivatives are ordinary.
+
+First, for a monomial $x^\ell$ in \eqref{local} expand
+the numerator at fixed $\rho$ as a series in
+$z^{1/2},z^\alpha$. After extracting $z^\ell$ the
+series is analytic in those independent variables on
+fixed small disks. Indeed $X_D(z)/z$ is an analytic
+unit and the preceding time series has analytic upper
+part in $u=z\rho$. Its lower part has absolutely
+summable $\rho$ coefficients. The resulting sup bound
+on the disks is $C e^{C(\sigma+\ell)}$. Thus each term
+$z^t L(D,\rho)$ has bounded coefficient function for
+$0\le\rho\le1$ and is holomorphic for $|\rho|<1$.
+All bounds through order $O(m)$ fit (*), including
+derivatives in $\rho$ on $[0,1/2]$ by Cauchy.
+Tails cut above $2m$ satisfy the corresponding higher
+power estimate on smaller fixed disks by geometric
+summation, including Euler derivatives at fixed $\rho$.
+The integral of one term is
+\[
+ u^{t+1/2}\int_{u/\delta}^1
+  \rho^{-t-3/2}(1-\rho)^{-1/2}L(D,\rho)\dd\rho .
+\]
+Taylor subtraction below $1/2$ costs at most (*) by
+the separation of powers. If $t+1/2$ is integral,
+only ordinary powers of the stellar series and of the
+monomial can enter. As in \cite[Lemma 7]{viii} the
+lower terms of time then have the form
+$\sqrt{z-u}$ times polynomials. Integrating a polynomial
+times $(z-u)^{(i-1)/2}$ directly yields ordinary Taylor
+terms without logarithms. The same direct
+integration covers all purely rational powers, including
+$t$ integral, so a pure half-integer output outside the
+ordinary series is absent. This can be done at each
+finite order with (*) since the binomial expansions
+have at most exponential coefficient sums. The regular
+upper terms in time, which may depend on the whole star,
+are ordinary Taylor terms and do not affect this argument.
+
+Second, for a remainder $E(D,z,\rho)$ of order $z^a$
+with norm $N$ for the indicated derivatives, the result
+through a threshold $b<a+1/2$ has a Taylor part and a
+remainder of order $u^b$ costing $N$ times (*), provided
+the thresholds have the separation just specified.
+Split at $2u$. In the near integral use $z=u t$.
+On the far part Taylor expand $(1-\rho)^{-1/2}E$
+through $i<b$ at zero, extending these coefficient
+integrals down to zero. The denominators
+$a+1/2-i$ are bounded away from zero by inverse powers
+of $m$ with the chosen thresholds. The remaining
+integral costs at most
+\[
+ CN C_{m,p}\,u^{\lceil b\rceil}
+       \int_{2u}^\delta z^{a-\lceil b\rceil-1/2}\dd z ,
+\]
+with $C_{m,p}$ of size (*). Use the same separation
+or the elementary logarithmic bound at equality.
+For derivatives, moving cuts give endpoint evaluations,
+on the near part differentiate at fixed $\rho$,
+and on the far part apply $\rho\partial_\rho$ before
+Taylor subtraction. Here $D,z$ are fixed during the far
+Taylor subtraction. In particular $\partial_\rho$ never
+differentiates the unknown $g(X_D(z))$ or $g(z)$.
+The product rule, factorials and
+binomial coefficients up to polynomial orders cost
+at most (*). These estimates use full $\rho$ derivatives
+only for $\rho\le1/2$. They also apply to the ordinary
+right Abel integral without the time phase.
+
+\paragraph{Bootstrap with a moving lower end.}
+Start with exponent $L=0$ and subtract no terms.
+Cauchy on a circle of radius proportional to $x$ in
+Lemma~\ref{unwind} gives the starting Euler bounds
+through polynomial orders, uniformly for $0<x\le x_0$
+with $x_0$ fixed small. Suppose a residual $g$ is
+bounded with its Euler derivatives by $N x^L$ above
+a lower endpoint $a_0$, starting with $a_0=e^{-H_0/2}$
+(or $e^{-0.45H_0}$ to leave slack). For estimates it
+can be extended below $a_0$ with the same power at cost
+(*). In the variable $\log(x/a_0)$ extend $x^{-L}g$
+by its Taylor polynomial through the number of derivatives
+in use at zero on $[-1,0]$ times a cutoff equal to
+one near zero and zero near $-1$. For $p$ derivatives
+a cutoff with bounds $e^{C(p+1)^2}$ is obtained by
+integrating a normalized $t^{p+1}(1-t)^{p+1}$ on a
+fixed transition interval. This is a finite-order
+extension. It changes no local integral for $u\ge2a_0$,
+since $X_D(z)\ge z/2$ there for real $D$.
+
+As in \cite[Lemma 7]{viii}, isolate in \eqref{local}
+\[
+ b(D)\int_u^\delta g(z)\frac{\dd z}{\sqrt{z-u}},
+ \qquad b(D)=D^{-1/2}\cos(\sigma T(D,0)/2).
+\]
+The error numerator has order $L+1/2$ at cost $N$
+times (*): $X_D(z)-z=O(z^2)$, and the time difference
+from $T(D,0)/2$ has order $z^{1/2}$ at fixed $\rho$.
+For the composition difference integrate the Euler
+derivative of $g$ between the two log arguments;
+their displacement is $O(z)$ with all required derivatives.
+Parameter derivatives of the displacement have the same
+gain. Differentiation of the compositions uses at most
+one additional derivative of $g$ beyond the total number
+of differentiations. The coefficients in these chain
+rules obey (*) by Cauchy for the analytic factors and
+the product rule. On the level $b(D_*)=(-1)^p/\sqrt{D_*}$,
+where $p$ here denotes the period label. Reciprocation
+after substitution is safe on $0<u\le c_2(1+\sigma)^{-2}$
+with $c_2$ small, using the analytic implicit series on
+polydisks of inverse polynomial radii. This costs (*)
+to the orders used. Outside that interval one may
+estimate the residual directly: sacrificing a power
+$u^{-O(m)}$ there costs only (*). In the local formula
+choose $\delta<x_0/3$, so that the known estimates up
+to $x_0$ suffice.
+
+The observed error on the truncated interval and its
+Euler derivatives cost less than $u^{2m}$ there by the
+choice of $H_0$. Consequently the ordinary Abel integral
+of $g$ has an expansion through an intermediate threshold
+between $L+7/8$ and $L+15/16$. Its powers are integers
+and $k'\alpha+q/2$ with $k',q\ge1$. For the regular
+Taylor part depending smoothly on $D$ this uses ordinary
+finite Taylor substitution in $D-D_*=O(u)$ before
+restriction, with differentiated remainder as above.
+Apply a second right Abel integral and $-\partial_x/\pi$.
+The identity on the same fixed upper limit is exact by
+Fubini and the beta integral. Only arguments $u\ge x$
+enter. For the expansion of this second integral use
+the preceding remainder estimate, extending the error
+below $2a_0$ as before if necessary. The part above the
+inverse polynomial cut is analytic for $x$ below half
+that cut, with Taylor bounds (*) by separation and the
+absolute bound on the Abel integral. Ordinary terms
+remain ordinary after differentiation. Other powers
+are lowered by $1/2$ in addition to ordinary terms.
+We obtain the next threshold between $L+1/4$ and
+$L+1/3$ on $[2a_0,x_0]$, extending the bound above
+half the cut by the direct estimate just described.
+In detail, let $g_{\rm new}$ be the same residual after
+subtraction of the newly recovered terms, whose orders
+are at least $L$. It and the retained Euler derivatives
+still have the crude order $x^L$ on the upper part.
+For $x\ge u_{\rm cut}/2$ use
+\[
+ x^L\le (u_{\rm cut}/2)^{-(L_{\rm next}-L)}x^{L_{\rm next}},
+ \qquad u_{\rm cut}=c_2(1+\sigma)^{-2}.
+\]
+The extra factor costs at most (*). This step introduces
+no splice at the cut.
+All intermediate thresholds can be chosen with the
+specified gaps. For $L=0$ the relevant nonintegral
+thresholds are selected in the same open intervals.
+
+For the gain just used, let $b$ be the intermediate
+threshold. The first error has exponent $a=L+1/2$,
+so $a+1/2-b>1/16$. Its Taylor coefficients through
+$i<b$ are evaluated with the extension at the lower end,
+hence can depend on that end. No bound on an unweighted
+ordinary derivative at the cutoff is needed. The next
+Abel integral of the error can be expanded up to a
+separated threshold between $L+4/3$ and $L+11/8$,
+chosen strictly above $1$ plus the next desired threshold.
+One ordinary derivative is $x^{-1}$ times an Euler
+derivative and lowers this by one. For an integer
+polynomial the derivative of its constant term vanishes.
+For the other explicit terms, $k'\alpha+q/2$ with
+$k',q\ge1$ becomes $k'\alpha+(q-1)/2$ in the lower
+term. This gives exactly the asserted list of powers
+and a strict margin for the gain. The new expansion
+replaces the previous finite list by adding the expansion
+of $g$ and collecting equal powers. Coefficient uniqueness
+at a finite cutoff is unnecessary in this induction.
+
+For precision about derivative bookkeeping, at a step
+retaining $p$ Euler derivatives, the right Abel inverse
+uses at most $p+1$ Euler derivatives of its integrand,
+plus $O(m)$ ordinary Taylor orders in the ratio.
+In each Taylor subtraction mixed derivatives are needed
+through total order at most $p+1+O(m)$: applying
+the Euler derivatives to a Taylor remainder can instead
+be done before subtraction, using at most $\lceil b\rceil$
+additional derivatives. Substitution of $D(u)$ uses
+total order bounds, with at most another $O(m)$
+derivatives for the Taylor remainder. The composition
+difference costs one further derivative. Thus one may
+start with $C(m+1)^3$ derivatives for a sufficiently
+large fixed $C$, decreasing the budget by $C'(m+1)$
+at each of at most $4m+4$ steps. All remainders and
+coefficients depend linearly on the previous profile
+values, coefficients and errors. In particular each
+step multiplies the preceding bound by at most (*)
+with enlarged polynomial arguments, without raising it
+to a growing power. The product is $O(\cE)$.
+Doubling the lower endpoint this many times still
+leaves it below $e^{-H_0/4}$. Stop just past $M$.
+
+\paragraph{Extraction.}
+Extend the final remainder below its lower end as
+above. Use this one modified test on all three levels.
+It differs from the original only in a terminal segment
+of length at most $e^{-H_0/4}$, where both are bounded
+by $O(\cE)$. For $u=0$ the change in the integral
+is $O(\cE)e^{-H_0/8}$, also for complex $D$ on a fixed
+small disk by keeping the terminal segment real in
+the original coordinate. Hence the Taylor coefficients
+at polynomial orders change by $O(\cN)$. The local
+rules now give the on-level expansion with the regular
+part expressed in $y,u$, all coefficients costing
+$O(\cE)$. To read the coefficients, truncate at a
+separated threshold between $M-1$ and $M-1/2$. Write
+the distinct exponents below it as $t_i$, $1\le i\le n$.
+Sample at $u=\exp(-H_0/8-j)$, $0\le j<n$.
+At each such node $u_j$, one has
+$u_j/2>e^{-H_0/4}$ since $n$ grows polynomially and
+$H_0/8>n+\log 2$ for the chosen scale.
+As $X_D(z)\ge z/2$ for $z\ge u_j$ in the local integral,
+the modified and original observations agree exactly
+there. This differs from the small error at $u=0$.
+The Vandermonde matrix has nodes $e^{-t_i}$ with
+pairwise gaps at least $e^{-Cm}c m^{-2}$ and polynomial
+size. Its inverse costs $O(\cE)$ by Lagrange interpolation.
+The unknowns are the coefficients times $e^{-t_i H_0/8}$.
+The remainder after undoing this weight gains at least
+$e^{-cH_0/m^3}$ and the observed errors were
+$e^{-cH_0^3}$. This proves the claimed precision.
+\end{proof}
+
+\section{Quantitative elimination}\label{eliminate}
+Subtract from the modified test and its representatives
+a linear combination of the exact period tests
+\[
+                         1,\qquad P'(s)+\sigma^2s/2
+\]
+so that the coefficients at $1,x^\alpha$ vanish,
+using Lemma~\ref{finitelemma} first with
+$M=\lceil(1+\sigma)^4\rceil$. The second pivot is
+$-(1+\alpha)c_1\ne0$ where $c_1=[x^{1+\alpha}]P(S-x)$.
+The multipliers cost $O(\cE)$. Here we subtract on the
+whole interval and its continuations, keeping the
+actual outer function down to $x=0$ exclusive.
+Each exact test continues to satisfy the three
+identities by the acceleration calculation in
+\cite[Section 2]{viii}. At every larger polynomial
+order the two normalized coefficients are $O(\cN)$:
+compare two expansions on their common range by the
+same Vandermonde argument at $x=e^{-H_0/8-j}$, cutting
+both above $\alpha$ at a common separated threshold.
+The log-depth choice can be fixed once for all polynomial
+orders by the diagonal choice above.
+
+\begin{lemma}\label{jets}
+For the normalized test all the coefficients of $f$
+and the Taylor coefficients in $D$ of $J(D,0)$
+are $O(\cN)$ through any prescribed polynomial order,
+taking the expansion sufficiently far.
+\end{lemma}
+\begin{proof}
+We spell out the finite triangular system. Use
+$Z=u^\alpha$, $T_*(Z)=\sum_{r\ge1}t_{r0}(D_*)Z^r$,
+where the period's noninteger terms before restriction
+are $t_{rj}(D)u^{r\alpha+1/2+j}$. Set
+$\lambda_1=c_1/D_*$, $\mu_1=c_2/D_*$, with
+$c_2=[x^{1+2\alpha}]P(S-x)$. The slope of $T_*$ is
+$-(1+\alpha)\lambda_1\Bf(\alpha)/\sqrt{D_*}$, bounded
+away from zero. The $\lambda_1$ for the three levels
+are separated by a fixed amount. Write $a_{rq}$ for
+the coefficient of $x^{r\alpha+q/2}$, using $a_{0q}=0$
+for odd $q$.
+
+Work offset by offset through $q=Q_0$, using powers of
+$Z$ through $K_0\ge Q_0+3$. Both cutoffs may be
+polynomial. Take $M> K_0\alpha+Q_0/2+10$.
+After terms already determined at lower offsets have
+been moved to the right, the equations at offset
+$(q+1)/2$ are the coefficients through degree $K_0$ of
+\[
+ \sum_{i+2j=q+1} A_{ij}(-T_*(Z))^i
+ +\frac{(-1)^p}{\sqrt{D_*}}\sum_{r\ge1}
+  \Bf(r\alpha+q/2)B_r Z^r,\quad
+ B_r=[z^{r\alpha+q/2}] X_{D_*}'(z) f(X_{D_*}(z)).
+\]
+The initial constant equation gives $A_{00}$.
+This formula follows from the two-scale calculation:
+a lower Abel term adds $1/2$, the first phase correction
+costs at least $1/2$, and all nonconstant terms of $D(u)$
+have positive offset. The first offset of
+$y=T_{\rm r}-L_p$ is $-u^{1/2}T_*(Z)$. No term of
+larger $Z$ degree enters a smaller one. All entries
+in these linear substitutions cost $O(\cE)$ by the
+preceding estimates. The coefficient at $Z^0$ fixes
+the ordinary regular entry when present.
+
+For $q=2j$, let $a=a_{0q}$, $b=a_{1q}$, $d_2=a_{2q}$.
+The first two rows in the nonconstant powers use only
+the linear regular term in $T_*$ and
+\begin{align*}
+ B_1&=b-(j+\alpha+1)\lambda_1 a,\\
+ B_2&=d_2-(j+2\alpha+1)\lambda_1 b+
+ (j+2\alpha+1)((j+2\alpha+2)\lambda_1^2/2-\mu_1)a .
+\end{align*}
+Eliminating that regular term as in \cite[Proposition 8]{viii}
+gives the polynomial in $\lambda_1$
+\[
+ R_2(j)B_2-R_1(j) B_1\frac{1+2\alpha}{1+\alpha}
+       (\mu_1/\lambda_1-(1+\alpha)\lambda_1),\qquad
+ R_i(j)=\prod_{l=1}^j\frac{i\alpha+l}{i\alpha+l+1/2}.
+\]
+Its quadratic coefficient divided formally by $a$ is
+at least $R_1(j)j(j+1)/2$. For $j>0$ recover $a$
+with cost $O(\cE)$ by the three separated values.
+At $j=0$ normalization supplies $a$.
+
+Proceed in increasing $r\ge1$. At $Z^r$ the only
+new unknowns are $a_{rq}$ and, if $r\le q+1$ has the
+correct parity, one regular coefficient per level,
+multiplying $(-T_*)^r$. Without that regular coefficient
+solve directly. When present, use also the next power,
+which has no new regular coefficient by parity.
+Eliminating the regular term gives, with
+$\gamma=r\alpha+q/2$, the expression
+\[
+ \Bf(\gamma+\alpha)
+ [a_{r+1,q}-(\gamma+\alpha+1)\lambda_1 a_{rq}]
+          -r\Bf(\gamma)a_{rq}\,t_{20}/t_{10}
+\]
+up to the previously determined terms. Here
+\[
+ t_{20}/t_{10}=\frac{\Bf(2\alpha)}{\Bf(\alpha)}
+  \frac{1+2\alpha}{1+\alpha}
+            (\mu_1/\lambda_1-(1+\alpha)\lambda_1).
+\]
+Subtract two levels. The new $a_{r+1,q}$ cancels and
+the pivot is $D_{rq}$ times a separated difference
+up to sign. For $r=1,q=2j>0$ the analogous pivot
+divided by $\Bf(2\alpha)$ is
+$(2\alpha+j+1)R_2(j)-(1+2\alpha)R_1(j)\ge j R_1(j)$.
+At $r=1,q=0$ normalization supplies the coefficient.
+Back-substitution costs at most $O(\cE)$ including
+powers of the reciprocal first period coefficient.
+There are polynomially many operations along any dependency
+chain. More explicitly the running largest error increases
+by at most an $O(\cE)$ factor per solved entry, using
+the original equations with previously solved entries
+moved to the other side. Hence all solved entries
+are $O(\cN)$. This includes the regular $A_{i0}$, and
+the analytic change of variable at $u=0$ gives the
+same conclusion for the requested derivatives.
+\end{proof}
+
+\section{Recovery on a collapsing chord}\label{collapse}
+Write $v_*$ for the normalized piecewise test. It uses
+the left holomorphic representative up to $h_0$, the
+normalized old test up to $c$, and the normalized outer
+function thereafter. Let
+\[
+ J_0(a)=\int_a^S
+ \frac{v_*(s)\cos(\sigma\tau(s;a,S))}
+      {\sqrt{(s-a)(S-s)Q(a,S,s)}}\dd s .
+\]
+Near the negative limiting inner turn of one chosen
+level, $J_0$ is analytic in $a$ on a disk of fixed radius
+with bound $O(\cE)$. Use the simple-root substitution
+at the lower end, fixed real data in the middle and at
+the surface, and $2e=P[a,S]$ as in \cite[Lemma 9]{viii}.
+By Lemma~\ref{jets}, all Taylor coefficients to polynomial
+order are $O(\cN)$ since $D=p_1+P[a,S]$. On half the
+disk this gives $J_0=O(\cN)$: for any desired exponent
+take a polynomial truncation order exceeding both that
+exponent's required power of $\sigma$ and the logarithm
+of the fixed disk bound.
+
+Continue this estimate along the real inner turn to a
+compact interval strictly inside $(c,S)$. Although
+$v_*$ need not be analytic through the middle, on each
+of a fixed chain of overlapping real intervals it is
+$O(\cN)$ close to an analytic function with $O(\cE)$
+bound, by Lemmas~\ref{germs} and~\ref{unwind}.
+At the joins the central and outer pieces agree with
+the old test up to $O(\cN)$ on real overlap intervals.
+For the join at $c$ one may use an old representative
+on a small interval about $c$ before switching farther
+to the right. For each local continuation of $J_0$
+replace $v_*$ by the corresponding analytic representative
+only from $a$ to a fixed cut within that interval strictly
+above the moving turn. The separated integral beyond
+the cut stays analytic in $a$ by the same argument as
+at the negative turn. These local functions differ from
+the real integral by $O(\cN)$ on their real pieces.
+The propagation rule applies. Once the lower turn
+lies strictly above $c$, use the actual analytic $J_0$.
+
+Now set $t=S-a=d e^{-z}$. On the sector $\mathcal Z$
+the last integral with both turns near $S$ is holomorphic
+and bounded by $O(\cE)$. In fact put $s=S-t r$,
+$0<r<1$. The outer representative is evaluated at
+$z+\log(1/r)$ in the same sector. The divided difference
+$Q$ is uniformly close to $-P''(S)/2>0$ after taking
+$d$ small, by integration on this ray using the
+convergent stellar series. The time is a bounded
+arcsine integral. Dominated convergence on compact
+subsets, with the integrable arcsine weight, proves
+the assertion. Hence for every fixed $B_0$,
+\[
+ \sup_{t_0\le t\le t_1} (|J_0(S-t)|+
+                  t|\partial_t J_0(S-t)|)=O(\cN),
+ \qquad t_0=e^{-\sigma^{B_0}},
+\]
+with a fixed $t_1<d$ chosen inside the overlap or
+farther toward zero. The derivative follows by Cauchy
+in log coordinates.
+
+\paragraph{The short unobserved end.}
+Let $w(x)=v_*(S-x)/\sqrt{x}$. By the first normalization,
+Lemma~\ref{finitelemma} at order $M=\lceil(1+\sigma)^4\rceil$
+and Lemma~\ref{jets}, for $0<x\le t_0$,
+\[
+              |v_*(S-x)|\le \epsilon+C_\sigma x^M,
+       \qquad \epsilon=O(\cN),\quad C_\sigma=O(\cE),
+\]
+on the part $x\ge e^{-H_0/4}$. Below that much smaller
+cutoff only the bound $O(\cE)$ is available. Thus
+\[
+ \int_0^{t_0}|w(x)|\dd x
+ \le O(\cN)+2 C_\sigma t_0^{M+1/2}.
+\]
+The constant $C_\sigma$ here was obtained at the fixed
+order $M$ independently of $B_0$.
+
+Use the real kernel $K(t,x)$ of \cite[Lemma 9]{viii}
+so $J_0(S-t)=\int_0^t K(t,x)w(x)(t-x)^{-1/2}\dd x$.
+Its diagonal has a fixed lower bound and
+$|\partial_t K(t,x)|\le C(1+\sigma)^2/t$
+by the sine cancellation at $x=t$. Apply the second
+Abel integral starting at $t_0$, moving the part
+$x<t_0$ to the right. For $t>t_0$ the contribution
+of the measured right hand side after differentiation
+is bounded by
+$O(\cN)((t-t_0)^{-1/2}+2\sqrt{t-t_0}/t_0)$.
+For $x<t_0$ the averaged kernel is
+\[
+ \int_{(t_0-x)/(t-x)}^1
+       K(x+\theta(t-x),x)\frac{\dd\theta}{\sqrt{\theta(1-\theta)}} .
+\]
+Its derivative is bounded by
+$C(1+\sigma)^2/t+
+ C\sqrt{t_0-x}/((t-x)\sqrt{t-t_0})$
+by the moving lower limit. The second term has integral
+in $t$ bounded by $C\pi$, uniformly in $x$. The same
+average with lower limit zero for $x\ge t_0$ has
+derivative bounded by $C(1+\sigma)^2/t$.
+All estimates follow by truncation and integrable
+domination, including the singularity at $t_0$.
+It follows that $F(t)=\int_0^t|w|$ satisfies
+\[
+ F'(t)\le C(1+\sigma)^2F(t)/t+g(t),\qquad
+ \|g\|_{L^1(t_0,t_1)}\le O(\cN)+C F(t_0).
+\]
+Integration gives
+\[
+ F(t_1)\le
+ \exp(C(1+\sigma)^2(1+\sigma^{B_0}))
+        \big[O(\cN)+C C_\sigma e^{-M\sigma^{B_0}}\big].
+\]
+Given any desired power in the definition of $O(\cN)$,
+choose $B_0$ sufficiently large. The left side is
+independent of that choice. Thus $F(t_1)=O(\cN)$.
+
+On a fixed interior interval of this short arc the
+derivative costs $O(\cE)$ by analyticity. The integral
+bound gives a uniform $O(\cN)$ bound on a smaller
+interval by interpolation. Propagating back through
+the outer domain and the finite cover of
+Lemma~\ref{germs} shows that the original test on $I$
+differs by $O(\cN)$ from
+$A+B(P'+\sigma^2s/2)$ with $A,B=O(\cE)$.
+
+\paragraph{Signed arcs.}
+The latter explicit test has $O(\cN)$ observations on
+both signed physical subarcs. Use the two detoured
+holomorphic integrals of \cite[Lemma 6]{crossing}
+with $h=2$. Their disks about signed momentum zero
+can be chosen uniformly: the central base varies in
+a compact interval, the implicit graph uses $4/\sigma$
+in a compact set, and the Cartesian solution on a
+bounded time interval has a uniform analytic neighborhood.
+The simple crossing speed is bounded below.
+Take the physical subarcs inside these disks when
+choosing $j_0$ in \cite{viii}. On the detours the
+exponential costs at most $e^{C\sigma}$ and the
+denominator is separated from zero. Both germs are
+therefore $O(\cE)$ and by propagation $O(\cN)$
+near zero. The linear coefficient of their residue
+difference is a nonzero constant times the test value
+at zero, with modulus of the multiplier bounded below
+by the formula in \cite[Lemma 6]{crossing}.
+Remove that $O(\cN)$ constant test. The cubic coefficient
+now gives the derivative at zero with another multiplier
+bounded below. Thus $B(\sigma^2/2-2)=O(\cN)$, so
+$A,B=O(\cN)$. This contradicts the unit norm and proves
+Proposition~\ref{near}.
+
+\section{A controlled right inverse}\label{inverse}
+We give the operator argument since qualitative surjectivity
+at individual frequencies gives no bound on differentiable
+lifts. Continue to use the finite systems of charts chosen
+above, freezing the labels on a small neighborhood of each
+selected frequency. All constants below are uniform over
+these choices at large frequency.
+
+\begin{theorem}\label{quant}
+On each unit shell of sufficiently large frequencies,
+a smooth target supported in the common central annulus
+with polynomially bounded spatial $W^{4,1}$ norm and
+first frequency derivative in $W^{3,1}$ has local
+$C^1$ lifts with total phase-space $C^1$ cost at most
+$\exp(C(1+|\sigma|)^C)$, including the frequency partition.
+Here the derivative norm is also assumed polynomially
+bounded. The same bound holds with the positivity cost
+of \cite[Section 8]{viii}.
+\end{theorem}
+\begin{proof}
+Let $X_j=W^{j,1}_0(I)$, $X_0=L^1$. Use the finite
+path parametrix of \cite[Section 3]{range} in the form
+of \cite[Lemma 3]{viii}. Write
+\[
+       M_\sigma=\BB_\sigma P_{\rm path,\sigma}
+                =A_\sigma+K_\sigma,\qquad
+       A_\sigma=I+T_{\rm end,\sigma}.
+\]
+Here $K:X_j\to X_{j+1}$, $K^*:L^\infty\to{\rm Lip}$
+and $A^{-1}:X_j\to X_j$ have norms $O(\cE)$ for
+$0\le j\le 4$, as does $(A^*)^{-1}$ on Lipschitz
+functions. In fact the geometry has uniform fixed
+derivative bounds at every required order. Derivatives
+of the cosine after factoring the endpoint root are
+bounded by $Ce^{C\sigma}$ by Cauchy on fixed disks.
+The smooth strip kernels use finitely many such
+operations and arcsine averages on separated charts.
+All cutoffs and subdivisions are of fixed sizes.
+The final slope and weight bounds of \cite{viii}
+give uniform top-order contraction for the endpoint
+sums, and at each of the finitely many derivative
+levels the lower terms are bounded by $O(\cE)$.
+The same estimates with loss of one spatial derivative
+hold for first frequency derivatives in the strong
+topology by the moving endpoint formula and inverse
+identity. For $K$ this gives $\partial_\sigma K:X_j\to X_j$.
+These assertions on moving charts apply on an interval
+of fixed small length by rounding with strict slack
+and bounded derivatives of the graphs in frequency.
+For $P_{\rm path}$ use the one derivative loss of
+\cite[Section 3]{range}, with an additional derivative
+loss for frequency differentiation.
+
+Adjoin to $M$ the columns $\BB f$ on the chosen
+physical edges, the three windows and the two signed
+arcs, with independent inputs from a finite sum $Y$
+of $W^{6,1}_0$ spaces in the turn coordinates. The
+working ranges can be extended slightly at artificial
+ends and then held fixed. The true endpoints $a_*$ and
+$c+\eta$ of $I$ stay fixed throughout. At either true end
+we keep only the inward range, with the prescribed zero
+traces. No working range is extended through a true end. Transversality, inward
+support at the true ends and zero extension give
+$\BB:Y\to X_5$ and $\partial_\sigma\BB:Y\to X_4$
+with bounds $O(\cE)$. To see this directly split the
+kernel near each end and in the middle. Use the
+endpoint as input coordinate in each end piece, then
+translate by the output coordinate before integrating
+against the fixed integrable square-root weight.
+Each derivative falls on a smooth amplitude or the
+translated density. A parameter derivative of the
+coordinate change loses at most one more derivative.
+Density of compact inputs proves the zero-trace
+assertions. Only these spaces of ordinary inputs
+are used for the added columns.
+
+\paragraph{Dual bound.}
+We claim that for some fixed $C$
+\[
+ \|v\|_\infty\le e^{C(1+\sigma)^C}
+  \left(\|M_\sigma^*v\|_\infty+
+                   \|\BB_\sigma^*v\|_{Y^*}\right).
+\]
+Failure at large frequencies gives a sequence of
+unit vectors with right-hand norms $O(\cN)$ by taking
+successively increasing powers and frequencies.
+Then $v$ differs from $-(A^*)^{-1}K^*v$ by $O(\cN)$
+in essential supremum. The latter representative is
+Lipschitz with bound $O(\cE)$ and still satisfies
+the small dual measurements. Each of its chord observations
+is Lipschitz in the input turn with norm $O(\cE)$ by
+the arcsine formula. If the supremum is $s>0$ and
+the Lipschitz bound is $L$, choose an interval of length
+comparable to $\min(1,s/(1+L))$ on which the real part
+after a single phase adjustment is at least $s/2$.
+A unit integral bump costs at most a constant times
+length to power $-6$ in $Y$, also at a one-sided end.
+Thus each supremum is $O(\cN)$. Normalizing the
+representative contradicts Proposition~\ref{near}.
+
+By Hahn--Banach separation the closure of the image
+of the unit ball of $X_0\oplus Y$ under $(M,\BB)$
+contains the ball of radius reciprocal to the displayed constant. Successively halving the residual and summing
+preimages gives exact lifts of norm $O(\cE)$ times
+the target norm. This argument alone need not select
+a linear or differentiable lift.
+
+\paragraph{Finite smoothing correction.}
+Fix the frequency $\sigma_0$. In the next formulas
+operators without subscript vary with the frequency
+$\sigma'$ near $\sigma_0$. Put $D=KA^{-1}$, gaining
+one derivative. Choose a fixed finite rank $E$ on $X_0$
+so that
+\[
+ \|(I-E)D\|_{X_0\to X_0}\le1/4 .
+\]
+Indeed divide $I$ into equal cells of length $h$
+and on each take the mass times a smooth interior
+bump of mass one approximating the cell's uniform
+density in $L^1$ to error $h$. Then
+$\|(I-E)g\|_1\le Ch\|g\|_{W^{1,1}}$ by cell averages.
+Take $h^{-1}=O(\cE)$ sufficiently large for the whole
+working neighborhood. The bumps $e_i$ can have transition
+width comparable to $h^2$ and $X_5$ norms $O(\cE)$.
+Write $E=\sum e_i\ell_i$ with cell integrals $\ell_i$.
+
+At $\sigma_0$ choose lifts $(u_i,f_i)$ of $e_i$ by
+the dual bound. In fact $\|u_i\|_{X_4}=O(\cE)$:
+iterate $u_i=A^{-1}(e_i-\BB f_i-Ku_i)$ four times
+at that point. Keep these inputs fixed. Put
+\[
+ H=\sum (Mu_i+\BB f_i)\ell_i .
+\]
+Then $H(\sigma_0)=E$ and $H$ has derivative bounded
+by $O(\cE)$ into $X_3$ as an operator from $X_0$.
+On an interval of radius at least
+$\exp(-C(1+\sigma_0)^C)$ we have
+$\|(H-E)D\|_{X_0\to X_0}\le1/4$.
+Consequently $F=I+(I-H)D$ is invertible on $X_0$
+with inverse norm at most two. Since the correction
+gains one derivative through $X_4$, iteration gives
+$O(\cE)$ bounds for the inverse there. Strong continuity
+and the derivative with one loss follow by the inverse
+identity on $X_4,X_3$, using the bounds above. In
+particular the derivative of $D$ on $X_4$ into $X_3$
+uses just the one loss for $A^{-1}$.
+
+For target $g$ set $z=F^{-1}g$. The required pair
+is
+\[
+             (A^{-1}z,0)-\sum_i (u_i,f_i)\ell_i(Dz),
+\]
+since its output is $z+Dz-HDz$. This has the stated
+$X_4,Y$ bounds and derivatives in $X_3,Y$.
+Applying the path input operator leaves $W^{3,1}$
+densities differentiable into $W^{2,1}$, hence $C^1$
+zero extensions. The phase realization of
+\cite[Section 7]{range} costs at most $O(\cE)$:
+the physical turns and the pericenter sections are
+uniformly separated and regular, frequency derivatives
+in actions are polynomial by the resonance formula,
+and the action Jacobian in the denominator is bounded
+below by $c/(1+\sigma)$ by transversality and bounded
+geometry. The fixed-degree frame factors are nonzero.
+All charts used here have a uniform positive lower
+binding energy.
+
+Finally on a unit shell the local radii just obtained
+have a common lower bound of the stated size. Use a
+mesh finer by a fixed factor, and a partition by scaled
+smooth bumps divided by their sum. The number and
+derivative costs are $O(\cE)$. A preliminary smooth
+partition into overlapping unit-size windows deals
+with the seams. Reflection supplies the other ray.
+This proves Theorem~\ref{quant}.
+\end{proof}
+
+\section{Assembly and limitations}
+\begin{proof}[Proof of Theorem~\ref{expthm}]
+Choose the tail threshold first, then one fixed even
+degree large enough for the remaining compact interval
+with overlap, by \cite[Theorems 1 and 2]{surface}.
+Take a nonzero smooth nonnegative $u$ supported in
+the common central annulus. Lift $\sigma^2u(s)$
+with the indicated partitions, using the zero moment
+at frequency zero. Multiply every chart density at
+its own frequency by
+\[
+                  w(\sigma)=\exp(-\sigma^{2m})
+\]
+where $2m$ is an even integer strictly larger than
+the cost exponent in Theorem~\ref{quant} and at least
+four. This absorbs both the costs and the derivative
+of the weight. The sum of the phase-space $C^1$ norms
+and of the positivity costs is finite. Taking the real
+part and rescaling by a small positive constant gives
+an admissible compact profile as in \cite[Section 8]{viii}.
+Each term has zero invariant projection, since its
+frequency is a regular coordinate. For a prescribed
+real spherical harmonic $\mathcal Y$ of unit norm the
+density before rescaling is exactly
+\[
+ \frac{2u(r^2)}r\mathcal Y(x/r)\,h(t),\qquad
+ h(t)=\int_{\R} e^{-it\sigma}\sigma^2e^{-\sigma^{2m}}\dd\sigma .
+\]
+It has nonzero field at zero. The function $h$ is
+entire. For $t>0$ shift the real line to $\Im\sigma=-y$.
+The inequality
+$\Re(x-iy)^{2m}\ge x^{2m}/2-C_m y^{2m}$
+follows by homogeneity and the leading power.
+The vertical sides vanish at infinity. Taking
+$y=\epsilon t^{1/(2m-1)}$ with $\epsilon$ small gives
+$|h(t)|\le C\exp(-c t^{2m/(2m-1)})$ after absorbing
+the polynomial factor. Use reflection for $t<0$.
+
+We next prove a matching large-time asymptotic and
+construct the nonlinear solution directly. This part
+uses neither spectral information nor the unit interval
+cancellation estimate of \cite{main}.
+
+\paragraph{The two stationary points.}
+Write $p=2m\ge4$, $R=(t/p)^{1/(p-1)}$ for $t>0$,
+$\theta=\pi/(2(p-1))$ and
+\[
+ \beta=p/(p-1),\qquad
+ W(t)=R^{3-p/2}\exp(-(p-1)\sin\theta\, R^p).
+\]
+Then, with $C_p=2\sqrt{2\pi/(p(p-1))}$,
+\begin{equation}\label{saddle}
+ h(t)=C_p W(t)
+ \left[\cos\left((p-1)\cos\theta\,R^p-(p-6)\theta/2\right)
+                                   +o(1)\right].
+\end{equation}
+Indeed set $\sigma=Rz$ and move the contour to
+$z=x-i\sin\theta$ as above. The exponent is
+$-R^p\phi(z)$, $\phi(z)=z^p+ipz$.
+The global minima of its real phase $\Re\phi$ are
+at $z_+=e^{-i\theta}$ and $z_-=-\overline{z_+}$.
+To check this, at a real minimum $\Re z^{p-1}=0$,
+so the angle below the real axis is
+$(\pi/2+j\pi)/(p-1)$ between zero and $\pi$.
+There $|z|\le1$ and $\Re z^p=(-1)^{j+1}\sin\theta\,|z|^{p-1}$.
+Equality at the lowest value occurs only at the two
+specified points, and the tails grow like $|x|^p$.
+Both are stationary for the complex phase, with
+$\phi(z_+)=i(p-1)z_+$ and
+$\phi''(z_+)=p(p-1)z_+^{p-2}$ of positive real part.
+Near each point put $x-\Re z_\pm=R^{-p/2}u$.
+After factoring out its stationary exponential,
+the absolute integrand is dominated by a Gaussian
+on a fixed small original neighborhood. The complement
+is exponentially smaller by the strict gap and polynomial
+tail. Gaussian integration gives the complex factor
+$\sqrt{2\pi}\,z_+^2/\sqrt{\phi''(z_+)}$ with the root
+of positive real part and its conjugate. This proves
+\eqref{saddle} including the phase shift.
+
+\paragraph{A short future integral.}
+Let $B_0$ denote the nonzero Poisson gradient of the
+spatial factor including the constant rescaling.
+Thus $F_{\rm free}(t)=B_0 h(t)$. For $T$ large start
+the attractive system backwards with
+$f_T(T)=S_0(T)(f_0+q)$. These are nonnegative compact
+$C^1$ data. We use classical global Cauchy theory
+from \cite{Pf,Sch} in the formulation of
+\cite[Theorem 1.1]{bbc}, gravitational
+sign, no background, with density rescaled by $4\pi$
+and time and velocity reversed for the backward problem.
+
+Write $F_T=\nabla U_{f_T}-\nabla U_0$ and
+$\mathcal P g=\nabla U_g$. Choose a small $\epsilon>0$
+with $E_0+4\epsilon<0$. Bootstrap on a terminal interval
+$t_*\le t\le T$ the support bound $E\le E_0+\epsilon$
+and the estimate $\|F_T(t)\|_{C^1}\le1$.
+These hold strictly at $T$ for $T$ large, since the
+free spatial factor is smooth. The exact formula is
+\[
+ F_T(t)=F_{\rm free}(t)-
+   \int_t^T\mathcal P S_0(t-s)
+           [F_T(s)\cdot\nabla_v f_T(s)]\dd s .
+\]
+For a field $B$ and compact $g$ on this energy set,
+\[
+ \|\mathcal P S_0(-u)(B\cdot\nabla_v g)\|_2
+        \le C u e^{Cu}\|g\|_\infty\|B\|_2,\qquad u\ge0 .
+\]
+Pair with a gradient of a smooth compact potential,
+use Poisson's equation and integrate in velocity.
+The derivative on the transported potential gives
+its gradient at $X_{-u}$ times $\partial_v X_{-u}$,
+bounded in matrix norm by $C u e^{Cu}$ for this
+last factor by the variational ODE and its zero initial
+value. Cauchy--Schwarz, the invariant compact energy
+set, bounded velocity volumes and phase-volume preservation
+give the estimate. Gradient tests suffice by the
+gradient representation of the decaying Poisson field.
+In particular no derivative of $g$ occurs in the bound.
+
+Since $-(\log W)'(t)\ge c t^{\beta-1}$ for $t$ large,
+\[
+ \int_0^\infty u e^{Cu}\frac{W(t+u)}{W(t)}\dd u
+                          \le C' t^{-2(\beta-1)} .
+\]
+Use conservation of $\|f_T\|_\infty$ and take the
+supremum of $\|F_T\|_2/W$ on the finite terminal interval.
+The free ratio is bounded by \eqref{saddle}, and the
+integral coefficient is less than $1/2$ for large
+$t_*$, independently of $T$. Absorption and substitution
+give
+\begin{equation}\label{sharp}
+ \|F_T(t)\|_2\le C W(t),\qquad
+ \|F_T(t)-B_0 h(t)\|_2\le C t^{-2(\beta-1)}W(t).
+\end{equation}
+
+\paragraph{Closing the classical estimates.}
+For the free Hamiltonian flow $\Phi_t$ the first two
+derivatives cost at most $Ce^{C|t|}$ by the bounded
+derivatives of the stellar potential through order
+three. In the interaction variables $y=\Phi_{-s}Z(s)$
+the true characteristic vector field is
+\[
+ {\cal B}_s(y)=D\Phi_{-s}(\Phi_s y)
+              (0,-F_T(s,\pi_x\Phi_s y)).
+\]
+It has global $C^1$ norm at most $Ce^{Cs}\|F_T(s)\|_{C^1}$.
+Temporarily bootstrap also
+$\int_t^T Ce^{Cs}\|F_T(s)\|_{C^1}\dd s\le1$
+with that fixed constant. This holds initially.
+The interaction map to $T$ has derivative bounded by
+$e$ (the exponential of one) by Gronwall. Pullback
+of $f_0+q$ therefore gives
+$\|\nabla f_T(t)\|_\infty\le Ce^{Ct}$.
+The density difference has the same Lipschitz bound
+by confinement. The Poisson integral on the common
+compact support gives
+\[
+ \|\nabla F_T\|_\infty\le C[(1+|\log r|)
+       \|\rho_{f_T}-\rho_0\|_\infty
+                    +r\|\nabla(\rho_{f_T}-\rho_0)\|_\infty]
+ \quad(0<r<1).
+\]
+This follows by subtracting the central value in the
+inner singular integral and integrating the absolute
+kernel outside, including the local trace term.
+It first gives $Ce^{Ct}$ by a fixed choice of $r$.
+Interpolation on balls gives
+$\|F_T\|_\infty\le C\|F_T\|_2^{2/5}
+\|\nabla F_T\|_\infty^{3/5}\le Ce^{-ct^\beta}$.
+Averaging the divergence on a ball of radius $r$
+now bounds the density difference by
+$C(r^{-1}\|F_T\|_\infty+r e^{Ct})$. Take
+$r=e^{-ct^\beta/2}$ and use the logarithmic estimate
+again to get $\|F_T\|_{C^1}\le C'e^{-c't^\beta}$.
+This strictly improves both field bootstraps for
+large $t_*$ since $\beta>1$. Integrating
+$|\dot E|\le |v|\|F_T\|_\infty$ along occupied trajectories
+improves the energy bound to $E_0+\epsilon/2$.
+Continuity closes the estimates down to the same
+$t_*$ for every large $T$.
+
+\paragraph{Limit and visibility.}
+On bounded time intervals in $[t_*,\infty)$ the
+functions are uniformly Lipschitz by the equation and
+the preceding bounds. Take a locally uniform limit on
+a diagonal subsequence. The fields converge in spatial
+$C^1$ on these intervals by the Poisson bound applied
+to differences, first fixing the small radius and then
+sending it to zero. Their $L^2$ convergence follows
+from uniform convergence on bounded sets and the common
+$O(|x|^{-2})$ far bound. Interaction vector fields converge
+locally in spatial $C^1$ and have integrably small
+uniform $C^1$ tails. On finite intervals their flows
+and first derivatives converge by their integral
+equations and uniform continuity of the limiting
+derivative on compacts. The tail interaction maps differ
+from identity in $C^1$ by $O(e^{-ct^\beta})$ by Gronwall.
+Consequently the limiting pullback of $f_0+q$ is
+$C^1$, with local convergence of the derivatives by
+uniform continuity of $\nabla(f_0+q)$. Integrating the
+equation gives the time derivative and the classical
+solution. Continue to earlier times by the same global
+Cauchy theorem. The limit has
+$f(t)\circ\Phi_t\to f_0+q$ in $C^1$ and obeys
+\eqref{sharp}. Weak return follows since each chart
+has absolutely continuous frequency coordinate, so
+pairings of the transported profile against smooth
+tests tend to zero by Fourier decay of integrable
+functions. Use absolute summability and $L^2$ density
+to pass to all tests. Thus
+\[
+ \limsup_{t\to\infty}
+ \frac{\|\nabla U_f(t)-\nabla U_0\|_2}{W(t)}
+                              = C_p\|B_0\|_2>0 .
+\]
+This uses \eqref{saddle} along a sequence of cosine
+maxima. As in \cite[Section 8]{viii}, one can choose a
+harmonic with trivial proper rotation stabilizer.
+\end{proof}
+
+\paragraph{What the estimate costs.}
+For the fixed compact physical charts the inverse
+already encounters an exponential loss. For example
+take the spatial dual test $s^{\ell/2}$ in a fixed
+even degree. In azimuthal mode $m$ its integrand
+along the physical orbit is proportional to
+$s(t)^{\ell/2}e^{im\chi(t)}e^{-i\sigma t}$.
+After removal of $e^{im\Delta t/T}$ the spatial
+factor is periodic and holomorphic with uniform
+bounds in a strip of positive width by analytic
+ODE existence on the compact set of separated
+interior orbits. Its $n$th coefficient is therefore
+$O(e^{-c|\sigma|})$ by translation of the contour,
+since $|n|\gtrsim|\sigma|$ there. The two half-orbits
+give exactly the chord functional up to a fixed
+normalization. Pairing against the chosen nonnegative
+bump gives a fixed nonzero value. Thus synthesizing
+that bump with these charts requires total absolute
+chart mass at least $c e^{c|\sigma|}$.
+This bound concerns compact chart families with
+fixed degree. It does not address charts approaching
+vacuum or arbitrarily large degrees.
+
+\paragraph{Status.}
+This proposed quantitative proof depends on the indicated
+companion results. Its sensitive steps include uniform
+bounds along the lifted complex arcs, the derivative
+budget in the finite expansions and the quantitative
+selection of lifts. Finite diagnostics do not certify
+these steps. We have not established a result for every
+index, a sharp inverse exponent or an open set of
+forward data.
+\begin{thebibliography}{9}
+\bibitem{main} Companion manuscript,
+\emph{Nonlinear scattering at a compact spherical star without
+symmetry of the perturbation}, 12 December 2026, 32-page version,
+\texttt{nonlinear\_3d\_damping/paper/main.tex}.
+\bibitem{range} Companion supplement V,
+\emph{The range at a fixed frequency}, 12 December 2026,
+17-page version,
+\texttt{nonlinear\_3d\_damping/range/paper/main.tex}.
+\bibitem{crossing} Companion supplement VI,
+\emph{Radial crossings and synthesis}, 12 December 2026,
+11-page version,
+\texttt{nonlinear\_3d\_damping/crossing/paper/main.tex}.
+\bibitem{surface} Companion supplement VII,
+\emph{The surface and the zero frequency}, 12 December 2026,
+10-page version,
+\texttt{nonlinear\_3d\_damping/surface/paper/main.tex}.
+\bibitem{viii} Supplement VIII, revision 2,
+\emph{Period rigidity and rapid return}, 12 December 2026,
+20-page version, \texttt{nonlinear\_3d\_damping/tail\_v2/paper/main.tex}.
+\bibitem{Pf} K. Pfaffelmoser,
+\href{https://doi.org/10.1016/0022-0396(92)90033-J}{Global classical
+solutions of the Vlasov--Poisson system in three dimensions for general
+initial data}, \emph{J. Differential Equations} 95 (1992), 281--303.
+\bibitem{Sch} J. Schaeffer,
+\href{https://doi.org/10.1080/03605309108820801}{Global existence of
+smooth solutions to the Vlasov--Poisson system in three dimensions},
+\emph{Comm. Partial Differential Equations} 16 (1991), 1313--1335.
+\bibitem{bbc} A. Bohun, F. Bouchut and G. Crippa,
+\emph{Lagrangian solutions to the Vlasov--Poisson system
+with $L^1$ density}, Theorem 1.1 and equations (1.1)--(1.6),
+\href{https://cvgmt.sns.it/media/doc/paper/2591/vlasov-poisson.pdf}{author manuscript}.
+\end{thebibliography}
+\end{document}

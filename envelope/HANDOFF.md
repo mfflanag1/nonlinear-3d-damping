@@ -1,0 +1,20 @@
+# Forward VIII · Review and continuation
+
+Read [the source](paper/main.tex) without depending on prior project claims. Reproduce locally from this directory with `sh verify/reproduce.sh`. The comparison of PDFs is by extracted layout text. The checks are diagnostics and do not establish the nonlinear proof.
+
+## Independent review priorities
+
+1. **Geometry.** The material region is \(\{f>0\}\). The normalizing matrix has determinant one. Check coefficient comparison in the cubic transport identity before imposing any rotation. The center of the velocity ellipsoid is unrelated in general to the first moment of the mass.
+2. **Finite-dimensional calculation.** Check the homogeneous kernel by complex null directions, including the two equivalent poloidal copies, then the fifth-derivative argument for the matrix constraint. Verify the uniform derivative estimates right up to the moving surface. A derivative-losing bound would not suffice for the compactness argument.
+3. **Matching.** Audit the exterior multipole computation and the nontrivial dipole null vector. It survives even when all exterior derivatives are used. The interior curl is necessary. Independently check whether three matching derivatives really follow from the vanishing density jets, and inspect the passages involving material derivatives without assuming a fourth derivative of force.
+4. **Nonlinear normalization.** The commutator of tensor and rotation appears twice. In the rotating case the initial tensor is the identity, so it is included in the normalization and estimated at the end by integrating its equation. For initially anisotropic tensors the stated second case imposes zero central spin throughout. Do not substitute zero total angular momentum for this geometric condition.
+5. **Continuation.** Recheck the fixed interval bootstrap from initial data and preservation of supremum closeness using the Jacobi integral measured against time zero at every restart. Check separately the complement of the rotating positivity region.
+6. **Unrestricted boundary test.** The first nonzero free density derivative is found by analytic moments even for smooth nonanalytic perturbations. Verify the two extra orders of the nonlinear force via the current projection and the small logarithmic loss. The degree-three defect uses a fitted quadratic, which removes angular terms created by changes in velocity center or axes.
+7. **Source recovery.** Check the sixth angular moment, all exterior derivatives and the radial Dirichlet optimization. Distinguish the source in Poisson's equation from the density, and probability normalization in the velocity angle from area normalization of spatial harmonics.
+8. **Force variation.** Verify that the central fall rays sample every radius, the comparison error is quadratic in the initial gradient after velocity optimization, and the cap layer has volume of order \(B^2\). For a strict discrepancy one needs positivity, whereas a uniform lower bound needs the stated population comparison.
+
+## Remaining directions
+
+The immediate defect gives an observable for a general boundary only while it is a radial graph in velocity. After folding, a late-time analysis must use transported measures or multiple velocity branches. [Forward VI](../core/STATUS.md) gives a sufficient criterion in terms of weak convergence of the occupied phase volumes. [Forward VII](../transfer/STATUS.md) gives the reverse implication under sufficiently fast field convergence to the specified two-frequency targets.
+
+A worthwhile next test is to control time-separated differences of the occupied indicator for the same fixed datum, allowing general nonellipsoidal deformation. Any proposed iterative use of the first-fall estimate must establish the comparability and boundary assumptions at later reference times. A second unresolved class is steady or rotating streaming with both nonzero central spin and initially anisotropic fibers. At a spherical potential the conserved quadratic forms built from angular momentum already allow anisotropic streaming, so treating all motion of the fiber centers as a change in force would be incorrect.

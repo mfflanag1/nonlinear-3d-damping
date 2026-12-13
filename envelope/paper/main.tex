@@ -1,0 +1,1282 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.97in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15566B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\color{ink}A moving velocity boundary}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\U}{\mathcal U}
+\newcommand{\dd}{\,d}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\Om}{\Omega}
+\newcommand{\sg}{\sigma}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\Lip}{\mathrm{Lip}}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Bf}{\mathfrak b}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cK}{\mathcal K}
+\begin{document}
+\newcommand{\Omst}{\mathcal O}
+\newcommand{\Vn}[1]{\|#1\|_{\mathcal V}}
+\newcommand{\po}[1]{\Phi[#1]}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rot}{\operatorname{rot}}
+\newcommand{\vx}{\dd x\dd v}
+\newcommand{\dz}{\dd z}
+\newcommand{\He}{\mathcal H}
+\newcommand{\av}{\operatorname{av}}
+
+\newcommand{\Sob}{\mathcal H_b}
+\newcommand{\avrot}{\mathsf R}
+\newcommand{\wh}{\widehat}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+
+\newcommand{\LL}{\mathcal L}
+\newcommand{\nrm}[1]{\left\|#1\right\|}
+\newcommand{\proj}{\mathsf P}
+\newcommand{\ang}{\vartheta}
+\newcommand{\act}{\mathcal I}
+\newcommand{\tor}{\mathbb T}
+\newcommand{\UU}{\mathsf S}
+
+\newcommand{\sk}{\operatorname{skew}}
+\newcommand{\tf}{\operatorname{tf}}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\bs}{\boldsymbol}
+\newcommand{\ddt}{\mathfrak D}
+\newcommand{\rr}{\mathsf R}
+\newcommand{\ssph}{\mathsf S}
+\newcommand{\ttor}{\mathsf T}
+\begin{center}
+{\small\color{ink}\textsc{Forward problem VIII \quad / \quad 12 December 2026}}\\[9pt]
+{\LARGE\bfseries Rigidity of a moving velocity boundary}\\[5pt]
+{\large A single confined star with ellipsoidal velocity fibers}
+\end{center}
+
+\begin{abstract}
+We study classical solutions of gravitational Vlasov--Poisson
+near a compact isotropic Lane--Emden star without a point mass.
+Suppose the occupied velocities at each position form an
+ellipsoid, allowed to move, tilt and change its axes smoothly.
+We impose no ellipsoidal law on the values of the distribution
+inside. For initially round fibers we show that the only
+possible motion of the boundary and field is a common rigid
+rotation at constant speed. For initially centered balls the
+field is static. The static conclusion also holds for initially
+anisotropic ellipsoids if the skew derivative of their center
+velocity vanishes at the stellar center throughout the evolution.
+The calculation uses spatial compatibility, matching to the
+exterior gravitational field through three derivatives, and
+an interior curl obstruction. For smooth compact interior perturbations we also prove
+a dichotomy without assumptions on the future boundary.
+Either the field equals the stellar field for all time,
+or a degree-three defect from ellipsoids appears immediately,
+at an explicit finite order which may be arbitrarily high.
+A sharp two-sided estimate recovers the size of the first
+source gradient from that boundary signal for centered data.
+For nearby data with the stellar positivity set we also bound
+variation of the force itself over one radial fall time,
+without a hypothesis on the subsequent boundary. No relaxation conclusion is drawn when such
+departures persist.
+\end{abstract}
+
+\section{Problem and results}
+Write $z=(x,v)\in\R^6$ and consider
+\[
+ \partial_t f+v\cdot\nabla_x f+F\cdot\nabla_v f=0,\quad
+ \rho=\int f\dd v,\quad F=-\nabla U,\quad
+ U=-|\cdot|^{-1}*\rho .
+\]
+Fix $f_*=d(E_0-|v|^2/2-U_*)_+^k$ with $U_*=U_{f_*}$,
+$d>0$, $E_0<0$, $1<k<7/2$. Choose units so the stellar mass
+and radius are both one, with Newton's constant one. Write
+\[
+ q_*=2(E_0-U_*),\qquad F_*=\tfrac12\nabla q_*,
+ \qquad q_e=2(1/|x|-1),\qquad F_e=-x/|x|^3 .
+\]
+Thus $q_*=q_e$ outside the unit ball. The density is a
+constant times $(q_*)_+^{k+3/2}$. In particular $F_*$ is
+$C^3$ across the surface by the radial mass formula, and
+$q_*$ is $C^4$ on a neighborhood of the ball.
+
+We take nonnegative compact classical solutions with zero
+center of mass and zero momentum. We use the positivity set,
+not positive level sets of $f$. On a time interval a regular
+ellipsoidal boundary means
+\begin{equation}\label{ellipsoid}
+ \{f(t)>0\}=\{x\in D(t),\
+         (v-u(t,x))^t A(t,x)(v-u(t,x))<q(t,x)\}
+\end{equation}
+with $A=A^t>0$, $\det A=1$, $q>0$ in $D$, $q=0$ and
+$\nabla q\ne0$ on $\partial D$. The superscript $t$ denotes
+transpose on vectors and matrices. Take $D$ a bounded smoothly
+moving domain containing zero, with no extra components.
+For definiteness assume $A,u$ are $C^2$ in time with spatial
+derivatives through order ten, and $q$ is continuous in time
+in spatial $C^4$, $C^1$ in time in spatial $C^3$. These
+regularities are up to the moving closure, understood via local
+extensions. They are assumptions on the geometry. They do not
+follow here from classical regularity of $f$.
+
+Take $D(0)$ a radial graph about the origin, meaning the
+region inside $r=R_0(n)$, $n\in S^2$. Use the initial distance
+\begin{equation}\label{distance}
+ \|f(0)-f_*\|_\infty+\|R_0-1\|_{C^1(S^2)}
+ +\|A(0)-\Id\|_{C^4}+\|u(0)\|_{C^4}+\|q(0)-q_*\|_{C^4}
+\end{equation}
+with the last three norms on $\overline{D(0)}$.
+Write $D_x u$ or $Du$ for the matrix with rows
+$\nabla u_i$, and $\sk L=(L-L^t)/2$.
+
+\begin{theorem}[Rigidity on a fixed interval]\label{main}
+Fix $L>0$. For sufficiently small \eqref{distance} depending
+on $L$ and the star, assume \eqref{ellipsoid} is regular
+throughout $[0,L]$. Either of the following hypotheses suffices.
+\begin{enumerate}
+\item All initial velocity fibers are balls, so $A(0)=\Id$.
+There is no symmetry requirement.
+\item The center velocity satisfies $\sk Du(t,0)=0$
+throughout $[0,L]$. The initial ellipsoids need not be balls.
+\end{enumerate}
+In the first case set $S=\sk Du(0,0)$ and in the second
+set $S=0$. For $Q(t)=\exp(tS)$ one has
+\begin{align}
+ u(t,x)&=Sx,\qquad A(t,x)=A(0,x),\notag\\
+ D(t)&=Q(t)D(0),\quad q(t,x)=q(0,Q(t)^t x),\notag\\
+ F(t,x)&=Q(t)F(0,Q(t)^t x) \quad (x\in\R^3).\label{rigid}
+\end{align}
+In particular the field is static in the first case if
+$u(0)=0$, and always in the second case.
+\end{theorem}
+
+\begin{corollary}\label{global}
+With regular geometry on the whole forward ray and either
+hypothesis there, sufficiently small \eqref{distance} gives
+\eqref{rigid} for all forward times. In particular for small
+perturbations preserving initially the entire positive phase
+region of $f_*$ one has $F=F_*$ throughout if the regular
+ellipsoidal description persists. This includes small smooth
+perturbations supported strictly inside that region, subject
+to the center and momentum conditions.
+\end{corollary}
+
+The center velocity $u$ in this theorem is geometric. It need
+not agree with the mass-weighted mean velocity. The hypotheses
+allow arbitrary interior populations consistent with positivity
+and the equation. Neither point symmetry nor alignment of the
+axes of $A$ is assumed. The second case includes spherical
+geometry and also geometry invariant under the three coordinate
+reflections. The theorem gives no general classification for
+initially anisotropic ellipsoids with nonzero central spin.
+Nor does it prove existence of a nonspherical rotating figure.
+For comparison, Kunze \cite{K} studies transformations acting
+on an entire spherical distribution in relation to the
+pulsating Kurth solution. Our assumption concerns just the
+outer velocity surface. The continuous vanishing of density
+at the edge plays an essential role below.
+
+\section{Boundary transport}
+Let $y$ denote centered velocity. Write
+$\mathcal C(A)=0$ for the polynomial condition
+\begin{equation}\label{c}
+             y^t(D_y A)y=(a\cdot y)(y^t A y)
+                   \quad\text{for some }a=a(t,x),
+ \qquad D_y=y\cdot\nabla_x .
+\end{equation}
+Equivalently subtract from the left its projection onto the
+cubics $(b\cdot y)y^t A y$. One can use any fixed Euclidean
+coefficient norm. This defines a smooth residual $\mathcal C$
+and a smooth coefficient $a(A,DA)$, linear in $DA$ for fixed
+$A$. At $A=\Id$ we also use the trace-free cubic projection,
+which has that same kernel. Define
+\[
+ P(A,q)=\tfrac12 A^{-1}(\nabla q-q a).
+\]
+Transport of \eqref{ellipsoid} implies \eqref{c} and
+\begin{align}
+ (\partial_t+u\cdot\nabla)A
+    &= A Du+(Du)^t A-\tfrac23(\diver u)A,\label{At}\\
+ (\partial_t+u\cdot\nabla)q&=-\tfrac23 q\diver u,\label{qt}\\
+ F&=(\partial_t+u\cdot\nabla)u+P(A,q).\label{press}
+\end{align}
+Indeed the transported defining polynomial
+$y^t A y-q$, $y=v-u$, has zero transport derivative on the
+boundary. Its derivative is cubic in $y$. A polynomial of
+degree at most three vanishing on the ellipsoid is the defining
+polynomial times an affine polynomial. After an affine change
+to a sphere this follows by division in the last coordinate
+and testing both roots over the open disk. The cubic part gives
+\eqref{c}. Taking the $A^{-1}$ trace of the quadratic coefficient
+gives the constant multiplier $-2\diver u/3$ by $\det A=1$.
+The constant and linear coefficients then give \eqref{qt}
+and \eqref{press}. In particular the spatial domain is
+transported by $u$ since $q=0$ is regular there.
+
+Two spatial operators will be used. Differentiating
+$\mathcal C(A)=0$ in time and inserting \eqref{At} gives
+\begin{equation}\label{B}
+ \cB_A u=0,\qquad
+ \cB_A b=\tfrac12\mathcal C'(A)
+  [A Db+(Db)^t A-\tfrac23(\diver b)A-b\cdot\nabla A] .
+\end{equation}
+This is linear of order two with coefficients depending
+smoothly on $A,DA,D^2 A$. At identity its null condition is
+\begin{equation}\label{k}
+       (D_y^2 b)\cdot y=|y|^2 p_b\cdot y,\qquad
+       p_b=(\Delta b+2\nabla\diver b)/5 .
+\end{equation}
+Use the Laplacian in $y$ on the cubic for the trace formula,
+with $D_y^2 b$ here denoting the second directional spatial
+derivative. Write $\cK$ for this null space.
+
+
+\section{The finite-dimensional spatial constraints}\label{secfinite}
+For a scalar spherical harmonic $Y$ of degree $\ell$ write
+\[
+ \rr=Y(n)n,\qquad \ssph=\nabla_{S^2}Y(n),\qquad
+ \ttor=n\times\ssph,\qquad n=x/r .
+\]
+In the following table each entry $(d,a,b,c)$ denotes
+$r^d(a\rr+b\ssph+c\ttor)$, with one copy for every $Y$ in the
+given degree. For $\ell=0$ the last two fields are zero.
+
+\begin{lemma}\label{basis}
+On any connected open domain the solutions of \eqref{k}
+are restrictions of polynomials of degree at most four.
+A basis by angular type is
+\[
+\begin{array}{c|l}
+ \text{type}&(d,a,b,c)\\ \hline
+ P_0 & (1,1,0,0),\ (3,1,0,0)\\
+ P_1 & (0,1,1,0),\ (2,1,0,0),\ (2,0,1,0),\ (4,1,-1,0)\\
+ P_2 & (1,2,1,0),\ (3,2,-1,0)\\
+ T_1 & (1,0,0,1),\ (3,0,0,1)\\
+ T_2 & (2,0,0,1)
+\end{array}
+\]
+In particular the dimension is $35$.
+\end{lemma}
+\begin{proof}
+First treat homogeneous vector polynomials. For a solid
+harmonic $H_\ell=r^\ell Y$, $s=r^2$, they split into copies
+spanned by
+\[
+       s^p xH_\ell,\qquad s^{p+1}\nabla H_\ell,\qquad
+       s^j x\times\nabla H_\ell .
+\]
+Here $p,j\ge0$ except that $p=-1$ is allowed for the second
+term alone. Independence follows on the sphere from scalar
+harmonic orthogonality and the orthogonality of surface
+gradients and rotated gradients by integration by parts.
+They span by counting. For degree $d$ there is one radial copy
+for $\ell=d-1,d-3,\ldots\ge0$, one gradient copy for
+$\ell=d+1,d-1,\ldots\ge1$ and one rotated copy for
+$\ell=d,d-2,\ldots\ge1$. Their dimensions sum to
+$3\binom{d+2}{2}$.
+
+The equation commutes with rotations. By irreducibility of the
+degree $\ell$ spherical harmonics the kernel can be tested on
+one highest weight vector in each copy, allowing combinations
+between equivalent copies. For recall, the azimuthal weights
+$-\ell,\ldots,\ell$ are simple and the two infinitesimal
+raising and lowering rotations link consecutive weights with
+nonzero coefficients. This gives irreducibility and, on a
+sum of copies, the same subspace of coefficients at every
+weight. Distinct degrees separate by the angular Casimir.
+Take $H_\ell=(a_0\cdot x)^\ell$ with $a_0=(1,i,0)$.
+
+A cubic is divisible by $y\cdot y$ exactly when it vanishes
+on the complex null cone. This follows by division in $y_3$
+as before. Thus $(b(x+t y)\cdot y)$ must have degree at most
+one in $t$ for every null $y$. Put $z=a_0\cdot x$,
+$B=x\cdot y$, $C=a_0\cdot y$. Under that translation
+$s,z$ become $s+2Bt,z+Ct$. For the first two copies with
+$p\ge0,\ell\ge1$ the expression is
+\[
+        \alpha B s^p z^\ell+\beta C s^{p+1}z^{\ell-1}
+\]
+at $t=0$, absorbing $\ell$ into $\beta$. Its generic degree
+is $p+\ell$, dropping exactly one if $\alpha+2\beta=0$
+for a nonzero combination, by factoring out
+$s^p z^{\ell-1}$. For $p=-1$ the degree is $\ell-1$.
+For $\ell=0$ the radial term has degree $p$. The rotated
+copy has generic degree $j+\ell-1$, since
+$y\cdot(x\times a_0)$ is invariant. Within one homogeneous
+degree the rotated copy has opposite parity in $\ell$ from
+the other two types. Keeping the degrees at most one gives
+the table via $\nabla H_\ell=r^{\ell-1}(\ell\rr+\ssph)$.
+
+For a general smooth solution, its homogeneous Taylor term
+of degree five at every point satisfies the constant coefficient
+equation by three differentiations. It vanishes by the
+calculation above. Thus all fifth derivatives vanish, proving
+the result. The same argument works under $C^5$ regularity.
+\end{proof}
+
+We give the corresponding uniform derivative bounds used
+in the nonlinear argument. All spatial norms below are
+supremum derivative norms on the indicated domains.
+No shrinking of the domain at its edge is involved.
+
+\begin{lemma}\label{jets}
+If $\|A-\Id\|_{C^4}$ is sufficiently small, $\det A=1$
+and \eqref{c} holds, then, subject to the stated regularity,
+\[
+ \|A-\Id\|_{C^m}\le C_m\|A-\Id\|_{C^4}
+                       \quad (5\le m\le10).
+\]
+For $5\le m\le10$ and $\cB_A b=g$,
+\[
+       \|b\|_{C^m}\le C_m\big(\|b\|_{C^4}+\|g\|_{C^{m-2}}\big).
+\]
+On domains uniformly close to the unit ball as $C^1$ radial
+graphs, one can replace $\|b\|_{C^4}$ on the right at $m=5$
+by $\|b\|_\infty$.
+\end{lemma}
+\begin{proof}
+For the first assertion differentiate \eqref{c} four times
+in its residual form and $\det A=1$ five times. At identity,
+a vector in the kernel on the highest derivatives is a symmetric
+trace-free matrix polynomial $T$ homogeneous of degree five
+in $x$, with $D_y(y^t T y)=0$ for null $y$. There is no such
+nonzero polynomial. In complex linear coordinates in which
+the null directions have parametrization $(1,\lambda,\lambda^2)$,
+the polynomial $y^t T(x)y$ at these directions has degree at
+most four in $\lambda$. Invariance along $y$ makes it a
+homogeneous polynomial of degree five in
+$x_2-\lambda x_1,x_3-\lambda x_2$ with coefficients polynomial
+in $\lambda$. To see polynomiality evaluate at
+$x_1=0,x_2=z_1,x_3=z_2+\lambda z_1$. If nonzero, the terms
+with highest coefficient degree give a nonzero leading
+polynomial in $x_1,x_2$ at degree at least five in $\lambda$.
+This contradicts degree four. Vanishing on the cone and the
+trace condition imply $T=0$.
+
+For the second assertion differentiate \eqref{B} three times
+in the equation for $b$. Injectivity on fifth derivatives
+at identity is exactly the homogeneous degree-five calculation
+in Lemma~\ref{basis}. In both cases the highest-order linear
+maps remain injective with bounded left inverses by finite
+dimensional continuity for $A$ close to identity. The other
+terms involve derivatives of the unknown through order four,
+with coefficients bounded by previously controlled lower
+derivatives (for $b$ use also the first assertion through
+order five). For $A$ every remaining term has a derivative of
+$A$ as a factor. Further differentiations use the same
+injective maps on fifth derivatives with additional derivative
+indices held fixed, giving the claims by induction.
+
+Finally the domains have a common interior cone at every point.
+Taylor expansion in a cone of length $\delta$ gives
+$\|b\|_{C^4}\le C_\delta\|b\|_\infty+C\delta\|b\|_{C^5}$
+by polynomial norm equivalence after scaling. Absorb with
+a fixed small $\delta$. These arguments also justify using
+the estimates for time derivatives with the regularity imposed
+above.
+\end{proof}
+
+\section{Matching the exterior field}
+We isolate the linear algebra for the limiting problem. For
+$b,w\in\cK$ and a potential variable $q$ with $G=\nabla q/2$
+write
+\begin{equation}\label{H}
+ H_q=w-(Db+2(Db)^t)G-(DG)b-q\,p_b.
+\end{equation}
+Use $H_*$ for $q=q_*$ and $H_e$ for $q=q_e$.
+
+\begin{lemma}\label{match}
+Suppose $H_*$ is curl free in the ball. Suppose the values
+and first three radial derivatives of $H_e$ on $r=1$ agree
+with those of a decaying exterior harmonic gradient whose
+scalar potential has zero monopole and dipole. Then $w=0$
+and $b$ is an infinitesimal rotation.
+\end{lemma}
+\begin{proof}
+Here is the full finite calculation. In each row of
+Lemma~\ref{basis}, write $m=(a,b_1,c)$ for the component
+triple of a basis field of degree $d$, using $b_1$ for the
+second entry to distinguish the field $b$. Write $P$ for the
+triple of $p_b$ after taking out $r^{d-2}$. Set
+$L=\ell(\ell+1)$, $D=d(d+1)-L$, $e=(d+2)a-Lb_1$.
+The trace formula in \eqref{k} gives
+\[
+ 5P=\big((D-2)a+2L b_1+2(d-1)e,\ D b_1+2a+2e,\ D c\big).
+\]
+Indeed $\diver b=r^{d-1}eY$, and the vector Laplacian
+follows by applying $\Delta$ to $xH_\ell$, $\nabla H_\ell$
+and $x\times\nabla H_\ell$ with their radial factors.
+Drop entries corresponding to zero basis vectors.
+The contribution to $H_e$ is
+\begin{equation}\label{columns}
+ r^{d-3}\Big(((3d-2)a,\,2a+(d-1)b_1,\,(d-1)c)-2P\Big)
+                         +2 r^{d-2}P .
+\end{equation}
+For example $(Db)^tn$ has triple
+$r^{d-1}(d a,a-b_1,-c)$, giving \eqref{columns} directly.
+The $w$ columns are simply $r^d m$.
+
+For each degree take the columns of $b$ in table order, then
+those of $w$ in the same order. For $P_2$ append
+$r^{-4}(3,-1,0)$ for subtraction of the exterior potential
+mode. There are no exterior columns for degrees zero and one
+by the moment conditions, and none for the rotated harmonics
+since the exterior is a gradient. Use derivatives of orders
+zero through three at one as successive rows, in each order
+taking radial before surface-gradient entries for $P_1,P_2$.
+For the other types use their one nonzero component type.
+The following minors use indices starting at one. They can be
+checked by replacing $r^a$ by $1,a,a(a-1),a(a-1)(a-2)$.
+\[
+\begin{array}{c|c|c|r}
+  &\text{rows}&\text{columns}&\det\\\hline
+ P_0 &1,2,3,4&1,2,3,4&-900\\
+ P_1 &1,2,3,4,5,6,8&1,2,3,4,6,7,8&-311040\\
+ P_2 &1,2,3,4,6&1,2,3,4,5&-36000\\
+ T_1 &1,2,3&2,3,4&-12\\
+ T_2 &1,2&1,2&3
+\end{array}
+\]
+The zero first column for $T_1$ represents rotations.
+Direct substitution gives the remaining $P_1$ null vector
+\[
+                     (0,-1/4,-1/2,0,1,0,0,0).
+\]
+Equivalently, allowing arbitrary constant vectors $c_0$,
+\[
+             b=-\tfrac12 r^2 c_0+\tfrac14(x\cdot c_0)x,
+                         \qquad w=c_0 .
+\]
+These fields even have $H_e=0$ identically. They must be
+tested inside the star.
+
+Write $F_*=g(r)x$. More generally for
+$b=\alpha r^2c_0+\beta(x\cdot c_0)x$ and constant $w$,
+the terms in $H_*-w$ have form
+$A(r)c_0+B(r)(x\cdot c_0)x$ with
+\[
+ A=-(3\alpha+2\beta)r^2g-2(\alpha+\beta)q_*,
+ \qquad B=-(4\alpha+5\beta)g-(\alpha+\beta)r g'.
+\]
+Thus $\nabla\times H_*=(A'/r-B)x\times c_0$ and
+$A'/r-B=-(2\alpha+\beta)(3g+rg')$.
+Here $3g+rg'=-4\pi\rho_*$ and $2\alpha+\beta=-3/4$.
+Positivity in the interior forces $c_0=0$. A rotation
+contributes zero also to $H_*$ by radiality.
+\end{proof}
+
+
+\section{Uniform control from the initial geometry}\label{control}
+We first justify a small-interval continuation argument on
+any fixed $[0,L]$. Consider a sequence with \eqref{distance}
+tending to zero. In this proof $o(1)$ refers to this sequence,
+uniformly over that interval. We claim
+\begin{equation}\label{close}
+ \|A-\Id\|_{C^{10}}+\|u\|_{C^{10}}+\|q-q_*\|_{C^4}
+       +\|u_t\|_{C^4}+\|F-F_*\|_{C^3(\overline D)}=o(1).
+\end{equation}
+The spatial norms here and below are taken on the current
+closure unless indicated otherwise.
+
+Bootstrap first on closeness in $C^4$ of $A,u,q$ and in
+$C^1$ of the spatial boundary graph by a fixed small constant.
+There is a common phase support bound by \eqref{ellipsoid}.
+The transported equation for $f-f_*$ has source
+$-(F-F_*)\cdot\nabla_v f_*$. Since on these supports
+$\|F-F_*\|_\infty\le C\|f-f_*\|_\infty$ by local integrability
+of the Newton gradient, Gronwall gives uniform $o(1)$
+supremum bounds on both differences. Denote the initial
+distance by $\delta$ and put
+\[
+ E(t)=\|u\|_\infty+\|A-\Id\|_{C^4}+\|q-q_*\|_{C^1}.
+\]
+Lemma~\ref{jets} gives $\|u\|_{C^{10}}\le C\|u\|_\infty$.
+The material derivatives of $u$, of the spatial derivatives
+through order four of $A-\Id$, and through order one of
+$q-q_*$ are bounded by $C_L(\delta+E(t))$ from
+\eqref{At}--\eqref{press}. In commuting derivatives through
+$u\cdot\nabla$, at least one derivative falls on $u$.
+The domain is material. Integration along its flow gives
+$E(t)\le C_L\delta$ by Gronwall. This yields the high
+bounds on $u,A$ by Lemma~\ref{jets}. The spatial flow of
+$u$ is now close to identity through order five by its
+variational equations. The transported formula \eqref{qt}
+gives $C^4$ closeness of $q$ by composition, including at
+the moving boundary, using uniform continuity of the fourth
+derivatives of $q_*$ on a fixed neighborhood. This also
+preserves the boundary graph with $C^1$ closeness, closing
+the bootstrap by continuity.
+
+Equation \eqref{press} gives $u_t=o(1)$ in supremum norm.
+The time derivative of \eqref{B} has right side
+$-(\partial_t\cB_A)u$ in the equation for $u_t$.
+It is $o(1)$ in $C^3$ since \eqref{At} gives
+$A_t=o(1)$ in $C^5$. Lemma~\ref{jets} controls $u_t$ in
+$C^4$. Equation \eqref{press} now gives the last assertion
+of \eqref{close}. We have used no bound on derivatives
+of the evolving distribution other than classical regularity.
+
+\section{Removing rotation and normalizing}
+Choose an orthogonal frame by
+$Q'=S(t)Q$, $Q(0)=\Id$, $S(t)=\sk Du(t,0)$. Define
+$W=Q^t Q'$ and in these coordinates put
+\[
+ h(t,x)=Q^t u(t,Qx)-W x,\qquad G(t,x)=Q^t F(t,Qx).
+\]
+Use $A,q,D$ from now on for the rotated tensor $Q^t A(t,Qx)Q$,
+rotated scalar and rotated domain, respectively. Thus
+$\sk Dh(t,0)=0$ identically and the new domain moves with
+$h$. Write $\ddt=\partial_t+h\cdot\nabla$. Direct transformation
+of \eqref{At}--\eqref{press} gives
+\begin{align}
+ \ddt A&= A Dh+(Dh)^t A-\tfrac23(\diver h) A
+                       +2[A,W],\label{rotA}\\
+ \ddt q&=-\tfrac23 q\diver h,\notag\\
+ G&=\ddt h+2Wh+(W'+W^2)x+P(A,q).\label{rotF}
+\end{align}
+Here $[A,W]=AW-WA$. One commutator in \eqref{rotA} comes
+from changing tensor axes and one from the derivative of
+$Wx$. Both are necessary. The spatial constraint \eqref{c}
+is rotation invariant. Differentiating it in this frame gives
+\begin{equation}\label{rotB}
+               \cB_A h=-\mathcal C'(A)[[A,W]] .
+\end{equation}
+The double brackets mean application of the linearization
+to the single commutator.
+
+Put $\iota=1$ in case one and $\iota=0$ in case two of
+Theorem~\ref{main}, so in case two $W$ vanishes throughout.
+Define the nonnegative number
+\begin{equation}\label{norm}
+ M=\sup_{0\le t\le L}\left(\iota\|A-\Id\|_{C^4}+
+ \sum_{i=0}^2\|\partial_t^i h\|_{C^4}+|W'|+|W''|\right).
+\end{equation}
+If $M=0$, then $h=0$ and $W$ is constant. In case one
+$A=\Id$ and in case two $W=0$ and $\partial_t A=0$.
+Equation \eqref{rotF} gives a stationary field in these
+coordinates on the fixed domain. Poisson's equation gives
+the stationary density there and zero density outside, so
+the entire field is stationary in this frame. This yields
+\eqref{rigid}.
+
+Suppose by contradiction there is a sequence with initial
+distances tending to zero and $M>0$. All estimates in what
+follows are uniform in time. In particular $W,W'=o(1)$,
+$h=o(1)$ in $C^9$ and $h_t=o(1)$ in $C^4$ by \eqref{close}.
+We do not require a smallness hypothesis on $M$.
+We record the estimates used to pass to a limit:
+\begin{align}
+ \iota\|A-\Id\|_{C^9}+\|h\|_{C^8}+\|h_t\|_{C^6}
+                         +\|h_{tt}\|_{C^5}&\le C M,\label{high}\\
+ \max_{i=0,1,2}\|\cB_\Id\partial_t^i h\|_{C^3}
+                                            &=o(1)M.\label{flat}
+\end{align}
+Indeed Lemma~\ref{jets} first bounds the indicated derivatives
+of $A$. The right side of \eqref{rotB} is $o(1)M$ even in
+$C^6$, by $W=o(1)$ and the bound for $A-\Id$ in case one,
+or is zero in case two. Apply Lemma~\ref{jets} to $h$.
+Now $A_t$ is $O(M)$ in $C^7$ and also $o(1)$ there by
+\eqref{rotA}. Differentiate \eqref{rotB} once. The equation
+for $h_t$ has source $o(1)M$ in $C^4$. The coefficient
+derivative involves $A_t$ through order six and multiplies
+a derivative of $h$. The differentiated commutator terms use
+$[A_t,W]$ and $[A-\Id,W']$. This gives the bound on $h_t$.
+Likewise $A_{tt}$ is $O(M)$ through order five. On a second
+differentiation the highest terms are coefficients containing
+$A_{tt}$ times derivatives of $h$, coefficients containing
+$A_t$ times derivatives of $h_t$, and the second commutator
+derivative with terms $[A_{tt},W],2[A_t,W'],[A-\Id,W'']$.
+Products with two $A_t$ factors use one small factor.
+The resulting source is $o(1)M$ in $C^3$. Apply the lemma
+again. The differences between $\cB_A$ and $\cB_\Id$ now
+cost $o(1)M$ in $C^3$ by \eqref{close} and \eqref{high}.
+This proves both estimates. In the first derivative estimate
+one may use $\|h_t\|_{C^4}\le M$ before controlling order six.
+The stated time differentiations only use two time derivatives
+of the coefficients.
+
+\section{The gravitational matching argument}\label{pass}
+Choose any times along the sequence. After passing to a
+subsequence there are limits
+\[
+           h/M\to b,\qquad (h_{tt}+W''x)/M\to w
+\]
+in $C^4$ up to the approaching boundaries, with $b,w\in\cK$.
+Here and below this convergence means uniform convergence
+of the spatial jets to the limiting ones evaluated at points
+of the unit ball identified by near-identity maps. Indeed
+\eqref{high} gives equicontinuity on these uniformly regular
+domains, and \eqref{flat} gives the equation in the open
+ball. One can identify the domains by a radial adjustment
+of the boundary graph cut off away from the surface, convergent
+to the identity in $C^1$. Apply compactness to each spatial
+derivative separately. We use that $\cB_\Id$ kills linear
+fields, and that $\sk Db(0)=0$.
+
+Set $J=\ddt G/M$. From \eqref{rotF}, its limit in $C^3$ is
+\begin{equation}\label{limJ}
+        J_*=w-(Db+2(Db)^t)F_*-q_* p_b .
+\end{equation}
+To check the order and coefficients, the material derivative
+of all the velocity terms in \eqref{rotF}, divided by $M$,
+equals $(h_{tt}+W''x)/M+o(1)$ in $C^3$ by \eqref{high}
+and the small factors $W,W',h,h_t$. At leading order
+$\ddt A/M\to B=Db+(Db)^t-\tfrac23(\diver b)\Id$.
+The commutator has negligible size by the same two cases
+as in \eqref{rotB}. Also
+\[
+ \ddt a/M\to 2p_b-\tfrac23\nabla\diver b,\qquad
+ \ddt(\nabla q)/M\to
+ -\tfrac23\nabla(q_*\diver b)-(Db)^t\nabla q_* .
+\]
+For the first limit differentiate the cubic in \eqref{c}.
+The commutation error on $DA$ contains $Dh$ times $DA$
+and vanishes after division, and
+$y^t(D_y B)y=|y|^2(2p_b-\tfrac23\nabla\diver b)\cdot y$.
+For the second limit commute $\ddt$ past the gradient.
+All these convergences use at most four derivatives of $q$.
+Combining the limits in $P$ gives \eqref{limJ}.
+In the interior $\partial_tG/M=J-(DG)h/M$ therefore
+converges through order two to $H_*$ of \eqref{H},
+which is curl free.
+
+\paragraph{The exterior data.}
+We need both the correct decaying exterior field and matching
+of higher derivatives. The rotated density, again denoted
+by $\rho$, is $C^1$ and compactly supported. On the interior
+side it is $C^2$ by $\diver G=-4\pi\rho$ and \eqref{rotF}.
+At each fixed time
+\[
+                 \rho(x)=O(\dist(x,\partial D)^{5/2}).
+\]
+Indeed the fiber volume is $O(q^{3/2})$ and $f$ is bounded
+by a constant times distance to the spatial surface by
+its $C^1$ bound and vanishing there at every velocity.
+No uniform bound on this constant is needed. Taylor expansion
+in the inward normal, followed by tangential differentiation
+of the zero traces, shows that all jets of $\rho$ through
+order two vanish at the surface. In particular $\partial_t
+\rho/M$ is zero outside the closure, and bounded uniformly
+inside by the formula for $\partial_t G/M$ and its first
+derivatives. This formula uses only mixed derivatives available
+from \eqref{rotF}; it can also be read distributionally.
+
+Consequently the Newton fields of $\partial_t\rho/M$ converge
+uniformly on compact sets to the field of a bounded source
+on the closed unit ball. Indeed the sources converge in $L^1$
+by the interior limit and the approaching domains. Split the
+force kernel at small radius, using the common supremum bound
+on the near part. These Newton fields are precisely
+$\partial_t G/M$ globally by differentiation of the rotated
+Newton formula. Their limit agrees with $H_*$ inside, is
+continuous across the sphere and is a decaying harmonic gradient
+outside. The limiting source has zero mass and first moment
+because the rotated mass is constant and the center is fixed
+at zero. The exterior scalar potential therefore has no
+monopole or dipole. Its gradient has the same boundary values
+as $H_e$ since $F_*,DF_*,q_*$ agree with their exterior
+values there. It is smooth up to the sphere from outside:
+each component is the decaying harmonic extension of a
+polynomial trace, a finite sum of spherical harmonics.
+
+\paragraph{Higher jets without a fourth derivative of force.}
+The matrix $DG$ is symmetric and its trace has zero spatial
+jets through order two on the moving surface. Transporting
+these identities along the $h$ flow gives that the antisymmetric
+part and trace of
+\[
+                    DJ-(DG)D(h/M)
+\]
+have vanishing spatial jets through order two on the surface.
+Indeed this matrix is $\ddt(DG)/M$. Commuting material
+differentiation with spatial derivatives of the trace adds
+only terms multiplying already vanishing jets. For rigor
+pull $DG$ back by the flow of $h$ and use the chain rule in
+the material coordinates. The derivative of this pullback
+is the displayed matrix times $M$ along the flow, continuous
+through two spatial derivatives by \eqref{rotF} and the
+formulas for $\ddt P$. This also follows by differentiating
+the spatial derivative of the pulled back $G$ using the inverse
+flow Jacobian. It requires no fourth spatial derivative of $G$.
+
+Pass to \eqref{limJ}. In the limiting identities we may replace
+$F_*,q_*$ by $F_e,q_e$, since only their matching jets through
+order three are used. Write $J_e$ accordingly. The matrix
+$DH_e$ differs from $DJ_e-(DF_e)Db$ by $-D_b(DF_e)$,
+symmetric and trace free in a neighborhood of the sphere.
+Thus curl and divergence of $H_e$ vanish through order two
+there. Together with equality of boundary values this matches
+its radial jets through order three to the exterior field.
+Explicitly, if a field difference vanishes to order $j-1$
+on the surface, the only possible order $j$ derivative tensor
+has its $j$ spatial slots normal. The order $j-1$ divergence
+and curl traces give the dot and cross product of that vector
+coefficient with the normal, hence the coefficient vanishes.
+Apply this for $j=1,2,3$.
+
+\paragraph{Conclusion of the contradiction.}
+Lemma~\ref{match} applies. The rotation in $b$ is zero by
+$\sk Db(0)=0$, and $w=0$. Taking the skew derivative at zero
+of the second limit shows $W''/M\to0$ since
+$\sk Dh_{tt}(0)=0$. Consequently
+\[
+    \|h\|_{C^4}+\|h_{tt}\|_{C^4}+|W''|=o(1)M
+\]
+uniformly in time, since the sequence of times was arbitrary.
+Also $\|h_t\|_{C^4}=o(1)M$. To see this, first work on
+each smaller concentric closed ball, contained in all
+domains for large indices. Apply ordinary time interpolation
+on $[0,L]$ to each spatial derivative through order four
+using the preceding estimates. The $C^6$ bound in
+\eqref{high} extends the conclusion to the edge by approaching
+it radially from inside and then sending the inner radius to
+one. Here the interval length is fixed.
+
+In case one, \eqref{rotA} starting at identity now gives
+$\|A-\Id\|_{C^4}=o(1)M$. For the terms containing derivatives
+of $h$ of order five use $\|h\|_{C^5}=o(1)M$ by interpolation
+from \eqref{high} on the common cones. The commutator is
+$O(|W|\|A-\Id\|_{C^4})$, so integration along the material
+flow gives the assertion. At time zero $P=\nabla q/2$,
+a gradient. Take the skew derivative of \eqref{rotF} at the
+origin. Both $G$ and $W^2x$ have symmetric derivatives,
+and $\sk Dh_t(0)=0$. The remaining products involving $h$
+are $o(1)M$. Hence $|W'(0)|=o(1)M$. Integration gives
+$|W'|=o(1)M$ throughout. In case two $W$ vanishes by
+definition. Every term in \eqref{norm} is now $o(1)M$,
+a contradiction. This proves Theorem~\ref{main}.
+
+\section{Continuation and the initial stellar boundary}
+To prove Corollary~\ref{global}, use the theorem with $L=1$.
+On a concatenation of rigid intervals, $S$ is the same by
+continuity of $Du$ at zero. All initial geometry distances
+remain unchanged up to rotations. The force is exactly the
+rotation of the initial force and the same is true of its
+Newton potential. Along the true occupied characteristics
+\[
+      \frac{|v|^2}{2}+U(t,x)-v\cdot Sx
+\]
+is constant by differentiation. On the whole rigid interval
+the phase support has a fixed bound and
+$\|U(t)-U_*\|_\infty\le C\delta$ by the initial bound
+and rotation. Thus the reference energy changes by at most
+$C\delta$ from time zero there. The stellar energy law is
+Lipschitz on the relevant range. It follows that
+$\|f(t)-f_*\|_\infty\le C\delta$ on the occupied region
+with the same constant for any number of intervals.
+On its complement $f_*$ is $O(\delta)$ since the positivity
+region is a simultaneous rotation of the initial region
+and $f_*$ is invariant under such rotations. This estimate
+references time zero at every restart. Choosing $\delta$
+small enough once allows induction. If initially the full
+positive region is the stellar one, $S=0$, $u=0$, $A=\Id$,
+$q=q_*$ there and \eqref{press} gives $F=F_*$ inside.
+The density and the global Newton field then agree as well.
+
+
+\section{A short-time obstruction without a shape assumption}
+We give a local diagnostic which uses the Cauchy data
+directly. Fix $f(0)=f_*+d_0\ge0$ with $d_0$ smooth and
+compactly supported strictly inside $\{f_*>0\}$ and with
+the same positivity set as the star. No smallness, symmetry, centering or moment condition
+is used in this section. Fix any interior position $x$.
+For small times its positive velocity region has a radial
+graph $v=R(t,n)n$ about the velocity origin, with
+$R(0,n)=\sqrt{q_*(x)}$. Indeed the initial boundary is regular
+here in the radial velocity variable and the transported
+defining function is close in $C^1$ on a compact neighborhood.
+The positivity away from the edge follows from the transported
+initial region. Write $\Pi_j$ for degree $j$ projection on
+the direction sphere, and $\Pi_{\le2}=\Pi_0+\Pi_1+\Pi_2$.
+
+Use the quadratic
+\[
+    P_t(v)=|v|^2+c_t+b_t\cdot v+v^t B_t v,\qquad
+       B_t=B_t^t,\quad\tr B_t=0,
+       \qquad \Pi_{\le2}P_t(R(t,n)n)=0 .
+\]
+It is unique by invertibility at time zero on degrees
+zero, one and two, and continuity. For an ellipsoid this
+quadratic vanishes on the full surface by normalizing the
+trace of its defining form. The converse holds locally
+as its quadratic part stays positive definite.
+
+\begin{theorem}[Immediate departure or invisibility]\label{cubic}
+Let $\Phi_t$ denote the fixed stellar flow, and
+$D_*=v\cdot\nabla_x+F_*\cdot\nabla_v$. Define
+\[
+        \rho_j(x)=\frac1{j!}\int (-D_*)^j d_0(x,v)\dd v .
+\]
+Exactly one alternative occurs.
+\begin{enumerate}
+\item Every $\rho_j$ vanishes. Then $f=f_*+d_0\circ\Phi_{-t}$
+and $F=F_*$ at all times, with the original positivity region.
+\item There is a least $m\ge0$ with $\rho_m\ne0$. Set
+$V=-|\cdot|^{-1}*\rho_m$. The force difference is
+$-t^m\nabla V+O(t^{m+1})$ in supremum norm, and
+\begin{equation}\label{initial}
+ \Pi_3 P_t(R(t,n)n)=
+ -\frac{2 t^{m+3}q_*(x)^{3/2}}{(m+1)(m+2)(m+3)}
+     \Pi_3\big(D^3 V(x)[n,n,n]\big)+o(t^{m+3}) .
+\end{equation}
+At some fixed interior point the coefficient is nonzero.
+For every sufficiently small positive time the positive
+velocity region at that point fails to be an ellipsoid.
+\end{enumerate}
+Consequently, if all interior fibers are ellipsoids along
+any sequence of positive times decreasing to zero, the
+first alternative holds. Here it suffices that for each
+fixed interior point the fiber is ellipsoidal for all
+sufficiently late members of the sequence.
+\end{theorem}
+\begin{proof}
+The transported perturbation $d_0\circ\Phi_{-t}$ stays in
+a compact interior energy region since the initial support
+has an energy margin. Its density $\rho^0(t)$ is smooth
+in time, with Taylor coefficients $\rho_j$ at zero.
+For every spatial polynomial $p$,
+\[
+          \int p(x)\rho^0(t,x)\dd x
+              =\int p(X_t^*(z))d_0(z)\dd z
+\]
+is real analytic in time, where $X_t^*$ is position under
+$\Phi_t$. Indeed the stellar potential is real analytic in
+the open ball by the interior radial equation. At the center
+use the formula in squared radius $s$,
+$\partial_s U_*=2\pi\int_0^1\rho_*(\sqrt{s}\,y)y^2\dd y$.
+Insert the analytic density law in $U_*(sy^2)$ in squared
+coordinates and integrate once in $s$ on a small complex disk.
+This is a contraction on a small closed ball in sup norm
+about the central value among continuous functions holomorphic
+inside, and agrees with the real solution by the same local
+uniqueness. On compact interior phase sets the analytic flow
+has a common positive local time radius by the same Picard
+argument. Polynomial moments are therefore analytic even
+though the perturbation need not be. If all $\rho_j$ vanish,
+all moments vanish identically. Polynomial approximation
+on a compact ball gives $\rho^0(t)=0$ for every time.
+The formula in the first alternative solves the full equation
+and classical uniqueness identifies the solution. For example,
+compare the two transports in supremum norm on each bounded
+time interval, bounding the field difference by the supremum
+difference using compact supports.
+
+Now take the first nonzero index $m$. Put $G=F-F_*$,
+$f^0=f_*+d_0\circ\Phi_{-t}$, $g=f-f^0$. Write $G^0$ for the
+force produced by $\rho^0$. It has a smooth expansion
+$G^0=t^m G_m+t^{m+1}G_{m+1}+t^{m+2}G_{m+2}+O(t^{m+3})$
+with $G_m=-\nabla V$. Derivatives of the Newton convolution
+may be put onto the smooth interior density. Since
+\[
+       (\partial_t+v\cdot\nabla_x+F\cdot\nabla_v)g
+                                  =-G\cdot\nabla_v f^0
+\]
+with zero initial value, the supremum force estimate on the
+common compact support and Gronwall give $\|g\|_\infty
+=O(t^{m+1})$ and $G=t^m G_m+O(t^{m+1})$.
+
+We need two more powers in the force expansion. Fix
+$0<\alpha<\min(1,k-1)$. The stellar cutoff has a
+$C^{0,\alpha}$ velocity derivative. Along the short true
+flow the displacement is $O(t)$ on bounded sets, so the
+last equation gives uniformly
+\[
+ g(t)=-\frac{t^{m+1}}{m+1}G_m\cdot\nabla_v f(0)
+                +O(t^{m+1+\alpha}),\qquad
+ j_g=\int v g\dd v
+     =\frac{t^{m+1}}{m+1}\rho(0)G_m+O(t^{m+1+\alpha}).
+\]
+The second identity uses integration by parts. Both transports
+obey continuity equations, hence
+$\partial_t(G-G^0)=4\pi\proj j_g$ with $\proj$ the spatial
+gradient projection (symbol $\xi\otimes\xi/|\xi|^2$).
+The error in the current has a uniformly bounded spatial
+Lipschitz norm on a fixed short interval by classical
+regularity. For a compactly supported Lipschitz input of
+size $\eta\le1/2$ with uniformly bounded Lipschitz norm,
+$\|\proj u\|_\infty\le C\eta(1+|\log\eta|)$.
+Indeed subtract the value at the singularity on the ball
+of radius $\eta$ in the Hessian kernel, estimate the annulus
+up to one absolutely, and use bounded support farther away.
+The local multiple of the input obeys the same bound.
+Integration in time therefore gives
+\[
+ G(t)=G^0(t)+\frac{4\pi t^{m+2}}{(m+1)(m+2)}
+                     \proj(\rho(0)G_m)+o(t^{m+2})
+\]
+in supremum norm. The displayed additional coefficient is
+continuous by the same kernel argument. Thus no high time
+regularity of the nonlinear moving cutoff is required.
+
+Along the characteristic ending at $(x,v)$ at time $t$
+write $(X_s,V_s)$ for the point at $s$. Twice the initial
+stellar energy excess transported to time $t$ is
+\[
+   |v|^2-q_*(x)-2\int_0^t V_s\cdot G(s,X_s)\dd s .
+\]
+This is zero on the surface. For $0\le s\le t$ put $a=t-s$.
+Then $X_s=x-av+a^2 F(0,x)/2+o(t^2)$ and
+\[
+ V_s=v-aF(0,x)-\tfrac12(t^2-s^2)F_t(0,x)
+                   +\tfrac12 a^2 DF(0,x)v+o(t^2).
+\]
+These follow by integration using the first-order field
+expansion and spatial regularity at zero.
+Inserting the force expansion in the energy integral,
+the only term cubic in velocity through order $m+2$ in
+the integrand is $-s^m a^2 D^3 V(x)[v,v,v]/2$.
+The coefficient of $s^{m+2}$ in the field itself is needed
+only at $x$ and gives a linear term. Integration and
+multiplication by $-2$ give a quadratic polynomial plus
+\[
+       \frac{2t^{m+3}}{(m+1)(m+2)(m+3)}
+                      D^3 V(x)[v,v,v]+o(t^{m+3})
+\]
+uniformly on the velocity annulus. Divide by one third
+of the trace of the quadratic part, tending to one.
+The resulting normalized quadratic differs from $P_t$ by
+coefficients $O(t^{m+3})$ by the uniformly invertible
+projection equations. Those coefficient changes contribute
+$o(t^{m+3})$ after projection to degree three, since on the
+limiting sphere a quadratic has no such component. This proves
+\eqref{initial}.
+
+If the degree-three coefficient vanished on the whole ball,
+the symmetric third derivative would have form
+$V_{ijk}=\delta_{ij}a_k+\delta_{ik}a_j+\delta_{jk}a_i$
+with $5a=\nabla\Delta V$. Fourth derivative symmetry gives
+$\partial_j a_i=0$ for $i\ne j$ by using a third, distinct
+index twice, and $\partial_i a_i=\partial_j a_j$ by using
+two indices twice each. Thus $Da$ is a constant multiple
+of the identity, and $\Delta V$ is a polynomial of degree
+at most two. It vanishes on an interior collar of the
+surface by the support of $\rho_m$, hence everywhere inside,
+a contradiction.
+\end{proof}
+
+The delay index $m$ is unbounded even under mass, center,
+momentum and angular momentum constraints. For any $m\ge2$
+take a small multiple of $\partial_{v_1}^m\psi$ with $\psi$
+a nonnegative nonzero smooth bump strictly inside the occupied
+region. In each Taylor coefficient of a test $p(X_t^*)$
+of order $j$ the velocity degree is at most $j$. Its top
+term is $(v\cdot\nabla_x)^j p/j!$ because using a force
+derivative in the transport reduces velocity degree. Thus the
+lower density coefficients vanish by integration by parts
+and the test $p=x_1^m$ gives a nonzero coefficient at $m$.
+The constraints follow by the same integration by parts.
+
+\section{How much of the source is seen at degree three?}
+The first boundary signal provides more than a test for
+nonvanishing. Normalize it pointwise on the open stellar ball
+$B$ by dividing the leading coefficient in \eqref{initial}
+by its explicit scalar factor, including $q_*^{3/2}$.
+The resulting observable is
+\[
+                  Z(x,n)=\Pi_3(D^3 V(x)[n,n,n]) .
+\]
+The normalization is on Taylor coefficients at fixed interior
+positions. We do not take a uniform small-time limit up to
+the moving surface. Write $h=\Delta V=4\pi\rho_m$ and use
+angular probability $\dd\bar\sigma=\dd\sigma/(4\pi)$ for $n$.
+For a mass and momentum centered perturbation, more precisely
+$\int (1,x,v)d_0\dd z=0$, $h$ has zero monopole and dipole.
+Indeed the free zeroth moment is constant, the first derivative
+of the spatial first moment at zero is the momentum change,
+and its second derivative as a function of time is
+$\int F_*(x)\rho^0(t,x)\dd x$. At $m\ge2$ the coefficient
+at $m-2$ in the latter vanishes by minimality.
+
+\begin{theorem}[Sharp recovery bound]\label{inverse}
+For an arbitrary smooth compact source $h$ in $B$ let
+$V$ solve $\Delta V=h$ with decay at infinity and define
+$Z$ as above. Suppose the integrals of $h$ against all
+solid harmonics of degrees below $l_0$ vanish, $l_0\ge0$.
+Then
+\begin{equation}\label{sharp}
+ \left(\tfrac25-c_{l_0}\right)\|\nabla h\|_2^2
+ \ \le\ \tfrac{35}2\int_B\!\int_{S^2}|Z|^2\dd\bar\sigma\dd x
+ \ \le\ \tfrac25\|\nabla h\|_2^2,\quad
+ c_l=\frac{(l+1)(l+2)(l+3)}{(2l+1)(2l+3)(2l+5)} .
+\end{equation}
+Both constants are sharp. In particular the lower coefficient
+is $22/105$ with zero monopole and dipole. The normalized
+observation on the star alone controls the full source
+gradient in this case. Without a mass constraint there is
+no positive uniform lower coefficient.
+\end{theorem}
+\begin{proof}
+Write $T=\tf D^3 V$, the symmetric tensor with the traces
+removed. Degree three projection of the cubic is exactly
+$T[n,n,n]$. The sixth moment of the unit sphere in dimension
+three is the sum over pairings of Kronecker deltas divided
+by $3\cdot5\cdot7$ (by rotation invariance and contracting
+twice successively, then using the second moment).
+Only the six cross pairings survive, so the integral in angle
+is $2|T|^2/35$. In the whole space
+$\|T\|_2^2=(2/5)\|\nabla h\|_2^2$ by Fourier transform,
+since $|\tf \xi^{\otimes3}|^2=(2/5)|\xi|^6$.
+Equivalently subtract from $\xi^{\otimes3}$ the three
+permutations of $\delta_{ij}\xi_k|\xi|^2/5$.
+These are identities for square-integrable third derivatives
+and require no square integrability of the potential.
+
+We compute the lost exterior norm exactly. Take real spherical
+harmonics $Y_{la}$ orthonormal for surface area, and put
+$H_{la}=r^l Y_{la}$, $I_{la}=\int h H_{la}\dd x$.
+The exterior potential has coefficients
+$-I_{la}r^{-l-1}/(2l+1)$ by Green's identity on the ball
+against $H_{la}$ and the decaying radial equation.
+Outside, $T=D^3V$. Each Cartesian derivative of an exterior
+harmonic of degree $l$ is an exterior harmonic of degree
+$l+1$ by homogeneity. For a term $r^{-l-1}Y$, the squared
+gradient integral on the unit sphere is
+$(l+1)(2l+1)\|Y\|_2^2$ by the radial and tangential
+derivatives. Apply this rule twice, and then integrate the
+gradient energy of each second derivative outside the ball
+by parts, giving an additional factor $l+3$. Distinct degrees
+are orthogonal, and the norm formula within each degree
+polarizes. We obtain
+\[
+        \int_{\R^3\setminus B}|T|^2\dd x=
+      \sum_{l,a}\frac{(l+1)(l+2)(l+3)(2l+3)}{2l+1}\,I_{la}^2 .
+\]
+The series may be differentiated at the sphere because the
+source is supported strictly inside it.
+
+The Dirichlet solution to $-\Delta\psi_{la}=H_{la}$ on $B$
+is $\psi_{la}=(1-r^2)H_{la}/(4l+6)$.
+These functions have orthogonal gradients and
+\[
+        \|\nabla\psi_{la}\|_2^2
+           =\int_B H_{la}\psi_{la}\dd x
+           =\frac1{(2l+3)^2(2l+5)} .
+\]
+Since $I_{la}=\int_B\nabla h\cdot\nabla\psi_{la}\dd x$,
+Bessel's inequality bounds the exterior loss by
+$c_{l_0}\|\nabla h\|_2^2$. Each factor
+$(l+j)/(2l+2j-1)$ decreases with $l$ for $j=1,2,3$,
+so the maximum occurs at $l_0$. This proves \eqref{sharp}.
+
+Approximate $\psi_{l_0 a}$ in $H^1_0(B)$ by multiplying
+by smooth radial cutoffs going to one inside the ball.
+The linear vanishing at the surface makes the squared
+gradient error $O(\eta)$ for collars of width $\eta$
+and cutoff derivative $O(1/\eta)$. These compact sources
+saturate the lower coefficient in the limit. For the upper
+coefficient take $h=\Delta\varphi$ for nonzero smooth
+compactly supported $\varphi$ in $B$. Then there is no
+exterior loss. These tests can be realized at $m=0$ by taking
+small multiples of $h(x)$ times a smooth even velocity bump
+of unit integral with sufficiently small support for each
+individual source, absorbing the factor $4\pi$. This also
+respects the centering constraints for $l_0=2$.
+\end{proof}
+
+
+\section{Force variation in one fall time}\label{fall}
+The preceding boundary test detects a difference from the
+reference force. We now detect variation of the force itself,
+even if allowed to subtract any fixed field. No ellipsoid
+hypothesis is imposed at positive times.
+
+Let $r_*(s)$ be the radius of a reference particle released
+from rest at the unit surface, until its first arrival at the
+center. The travel time is finite and equals
+\[
+              T_*=\int_0^1\frac{\dd r}{\sqrt{q_*(r)}} .
+\]
+The surface zero is simple. The backwards reference ray from
+$(n,0)$ of duration $s$ has initial position $r_*(s)n$.
+
+\begin{theorem}[Surface observation]\label{surftest}
+Assume $f(0)$ is sufficiently close in $C^1$ to $f_*$ and
+has the same positivity set. Write
+\[
+  V_0=U(0)-U_*,\qquad B=\sup_{\overline B_1} V_0
+                         -\inf_{\overline B_1} V_0,\qquad
+  D_j=\sup_{0\le t\le T_*}\|F(t)-F(0)\|_{L^j(\R^3)}
+                       \quad(j=2,\infty).
+\]
+If $f(0)\ge c_0 f_*$ for some $c_0>0$, then
+\begin{equation}\label{surfbounds}
+          D_\infty\ge c B^{k+5/2},\qquad
+          D_2\ge c B^{k+7/2}.
+\end{equation}
+The constants may depend on the star and $c_0$.
+The left sides may be replaced by the corresponding best
+uniform errors relative to any fixed field at cost of a
+factor two. No optimality of these powers is asserted.
+
+Even without the lower comparison, a field constant on this
+time interval must be the stellar field. For the compact
+interior data in Theorem~\ref{cubic}, the only orbit with
+constant field on this interval is therefore in the invisible
+class, with the stellar field for all time.
+\end{theorem}
+\begin{proof}
+We give the estimates for sufficiently small initial $C^1$
+distance $\delta$. Compact support bounds on $[0,T_*]$
+are uniform. Indeed bootstrap confinement in a ball containing
+the reference trajectories from the initial region with a
+fixed positive margin. On this bootstrap interval the
+supremum comparison to $f_*$ as in Section~\ref{control}
+bounds the force difference by $C\delta$, and comparison to
+the Lipschitz reference flow gives distance $O(\delta)$ for
+occupied trajectories. This closes the bootstrap. We will
+also use a uniform spatial Lipschitz bound on $F$ there.
+For completeness the Hessian kernel estimate gives
+$\|DF\|_\infty\le C(1+\log(2+\|D_z f\|_\infty))$ by splitting
+at $(2+\|D_z f\|_\infty)^{-1}$ and using bounded density,
+the gradient bound inside that radius and bounded support
+outside. The differentiated transport equation then bounds
+$\log(2+\|D_z f\|_\infty)$ on this fixed interval by Gronwall.
+Consequently
+\begin{equation}\label{interpol}
+                  D_\infty\le C D_2^{2/5}
+\end{equation}
+by integrating on a ball with radius proportional to the
+pointwise size of the field difference.
+
+Write $g=\|\nabla V_0\|_\infty$.
+Each component of $\nabla V_0$ is harmonic outside the unit
+ball and decays, so its maximum absolute value is controlled
+on the ball. Also $\|D^2 V_0\|_\infty\le C\delta$ by moving
+one derivative onto the initial density in the gradient
+kernel. First difference quotients in an interior cone of
+length $l\le1/4$ bound the interior gradient by
+$C(B/l+l\delta)$. Optimization and $B\le C\delta$ give
+\begin{equation}\label{interpg}
+                         g^2\le C\delta B .
+\end{equation}
+If $B=0$ the force already agrees initially by this argument.
+Assume $B>0$.
+
+Let $(X_0,V_{\rm in})$ be the initial point of the true
+characteristic ending at $(x,v)$ at time $t\le T_*$.
+Use the transported stellar excess
+$\Psi_t(x,v)=|V_{\rm in}|^2/2+U_*(X_0)-E_0$.
+It is negative precisely on the positive region.
+For $x$ near the unit surface and velocities in a fixed
+large ball, comparison of energies in the frozen potential
+$U(0)$ gives
+\[
+ \Psi_t(x,v)=|v|^2/2+U_*(x)-E_0+V_0(x)-V_0(X_0)+O(D_\infty).
+\]
+Indeed the derivative of frozen energy is velocity dotted
+with $F(s)-F(0)$ and velocities on the fixed backwards
+interval are uniformly bounded. At $x=n$ the starting
+position differs from $r_*(t)n$ by
+$O(|v|+g+D_\infty)$ by reference flow comparison.
+Also $\Psi_t$ is uniformly Lipschitz in $x$ on these sets.
+Hence for $x$ close to $n$,
+\begin{equation}\label{raybound}
+ \left|\Psi_t(x,v)-|v|^2/2-\Lambda_t(n)\right|
+       \le C\left(g|v|+g^2+D_\infty+|x-n|\right),
+ \quad \Lambda_t(n)=V_0(n)-V_0(r_*(t)n).
+\end{equation}
+The sign of the work in this estimate is immaterial to
+the error bound. The order of the two potential values in
+$\Lambda_t$ is essential.
+
+On some ray $|\Lambda_t(n)|\ge B/4$. Indeed the maximum
+distance of $V_0(x)$ from $V_0(0)$ is at least $B/2$,
+and the difference splits via the point $n$ on the same
+ray, using two times (one is $T_*$). On a cap of angular
+radius $c_1\sqrt B$ about this $n$, the same signed
+discrepancy has magnitude at least $B/8$, by \eqref{interpg}
+and the Lipschitz bound $2g$ on $\Lambda_t$ in the direction.
+If $D_\infty\ge c_2 B$ for a sufficiently small fixed $c_2$,
+both conclusions follow at once from \eqref{interpol}
+and $B$ small. Otherwise shrink the initial neighborhood so
+that $C g^2$ is as small a multiple of $B$ as needed.
+
+Use \eqref{raybound} at every direction of the cap at
+radial distances to the unit sphere between $c_3 B$ and
+$2c_3 B$, with $c_3$ sufficiently small. There are two cases.
+\begin{itemize}
+\item For positive $\Lambda_t$, work on the inner side.
+By $C g|v|\le |v|^2/4+C' g^2$, the entire velocity fiber
+is empty at time $t$ (outside the fixed velocity ball
+use confinement). Initially the density is at least
+$c B^{k+3/2}$ there by the lower comparison and the
+simple zero of $q_*$.
+\item For negative $\Lambda_t$, work on the outer side.
+The initial density is zero. At time $t$, for all
+$|v|\le c_4\sqrt B$ with $c_4$ small, the initial excess is
+at most $-c B$, so the transported lower comparison gives
+density at least $c B^{k+3/2}$ by velocity integration.
+\end{itemize}
+Without a lower comparison there is still a strict density
+change of one sign, excluding a constant field by Poisson's
+equation.
+
+In the quantitative case the cap layer has spatial volume
+comparable to $B^2$. Test the divergence of $F(t)-F(0)$
+with a nonnegative smooth cutoff bounded by one supported
+in this layer, equal to one on a fixed proportional sublayer,
+with gradient at most $C/B$. Its gradient has $L^1$ norm
+$O(B)$ and $L^2$ norm $O(1)$. The absolute density pairing
+is bounded below by $c B^{k+7/2}$. Integration by parts gives
+\eqref{surfbounds}. The fixed-field assertion follows by the
+triangle inequality. Finally, a constant field equal to $F_*$
+on this interval gives the first alternative in
+Theorem~\ref{cubic} by the leading-force expansion there.
+\end{proof}
+
+For a fixed smooth compact interior ray $f_*+\epsilon d_0$
+of nonzero initial density variation, $B$ is a positive
+constant times $|\epsilon|$ and $c_0$ can be taken as $1/2$
+at small amplitude. The bound is for a fixed time interval
+beginning at preparation. It cannot be reapplied at late
+times without renewed information on the occupied region.
+
+\paragraph{Scope.}
+The rigidity theorem eliminates a class of moving boundaries as a
+mechanism for pulsation. The degree-three test shows precisely
+why this geometric class is restrictive for the forward
+initial value problem. No argument here gives damping or
+persistent field oscillation for general perturbed fibers.
+The proof does not use numerical data, spectral exclusion
+or the sign of an apsidal derivative.
+
+\begin{thebibliography}{9}
+\bibitem{K} M. Kunze,
+\href{https://arxiv.org/abs/2107.01541}{A second look at
+the Kurth solution in galactic dynamics}, arXiv:2107.01541.
+\end{thebibliography}
+\end{document}

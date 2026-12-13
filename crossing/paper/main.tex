@@ -1,0 +1,892 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.03in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15566B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\color{ink}Radial crossings and synthesis}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\U}{\mathcal U}
+\newcommand{\dd}{\,d}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\Om}{\Omega}
+\newcommand{\sg}{\sigma}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\Lip}{\mathrm{Lip}}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\newcommand{\av}{\mathbb E}
+\newcommand{\od}{\mathcal D}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\J}{\mathcal J}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\suppo}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cAstar}{\mathcal A^*}
+\begin{document}
+\begin{center}
+{\small\color{ink}\textsc{Research supplement VI \quad / \quad 12 December 2026}}\\[11pt]
+{\LARGE\bfseries Radial crossings and synthesis}\\[6pt]
+{\large Removal of the orbit constraints on linearly growing\\
+frequency intervals for a compact gravitational star}
+\end{center}
+\begin{abstract}
+At an isotropic Lane--Emden star with $1<k<7/2$, we prove
+that every bounded dual obstruction to the orbital observation
+vanishes on a fixed interior annulus for
+$S\le|\sigma|\le c\ell$ in every sufficiently large even
+degree $\ell$. The constants and annulus are independent
+of the degree. This is a statement at each frequency,
+including exceptional frequencies. The proof combines a
+quantitative continuation estimate for period levels with
+a residue at a radial orbit. A complex contour in a double
+Abel integral gives an analytic growth bound exponential
+in $|\sigma|$, hence a linear bound on the order of a
+central zero. Opposite longitudes impose a larger order.
+The resulting synthesis uses only nonradial orbits bounded
+away from the center. The interval is bounded at each
+fixed degree, so the result leaves universal necessity
+of the Ingham condition open.
+\end{abstract}
+
+\section{Statement and conventions}
+
+Use $f_0=(E_0-E)_+^k$, $E=|v|^2/2+U_0(|x|)$ and
+$\Delta U_0=4\pi\int f_0\dd v$, without a point mass.
+We use the notation of \cite{range}.
+Normalize units so $Y(r)=E_0-U_0(r)$ has $Y(0)=1$,
+$(r^2Y')'=-3r^2Y^N$, $N=k+3/2$. A constant change in
+time units only changes the rate constants.
+Put $s=r^2$, $P_0(s)=2sY(\sqrt s)$, $e=E_0-E$,
+$j=|x\times v|$. Let $a<b$ be the squared turning radii.
+We work in a small closed interval $I\subset(0,\infty)$
+of positive length near zero, away from zero itself.
+All pairs in $I$ are occupied with $e,j$ bounded below by
+positive constants. Define
+\begin{align*}
+ H(s)&=P_0(s)-2es-j^2=(s-a)(b-s)Q(a,b,s),\\
+ Q(a,b,s)&=-P_0[a,b,s],\qquad 2e=P_0[a,b],\qquad j^2=abQ(a,b,0),\\
+ T&=\int_a^b\frac{\dd s}{\sqrt{H(s)}},\qquad
+ \Delta=j\int_a^b\frac{\dd s}{s\sqrt{H(s)}} .
+\end{align*}
+Brackets are divided differences. Here $Q>0$ since
+$P_0(s)=2s-s^2+O(s^3)$. On the outgoing branch let
+$\tau,\chi$ start at zero at $a$, with derivatives
+$1/(2\sqrt H)$ and $j/(2s\sqrt H)$.
+For a fixed even degree $\ell$ take
+\[
+ n\in\mathbb Z,\quad |m|\le\ell,\quad m\equiv\ell\pmod2,\quad
+ (n,m)\ne(0,0),\qquad
+ \omega_{nm}(a,b)=\frac{2\pi n+m\Delta}{T}.
+\]
+At $\sigma=\omega_{nm}(a,b)$ write
+\begin{equation}\label{test}
+ {\cal J}_{nm}v(a,b)=\int_a^b
+  v(s)\frac{\cos(m\chi(s)-\sigma\tau(s))}{\sqrt{H(s)}}\dd s .
+\end{equation}
+Here $v(s)$ is a scalar spatial test. On the central
+square the arcsine substitution gives
+\begin{equation}\label{central}
+ T/\pi=1+\frac{9N}{80}(a+b)+O((a+b)^2),\qquad
+ \Delta=\pi+jH_1,\qquad H_1/\pi=\frac{3N}{40}+O(a+b),
+\end{equation}
+with $T,H_1$ symmetric analytic functions of $a,b$,
+also at $a=0$ and at the diagonal. In particular
+$T_a,T_b,H_1$ have positive lower bounds there.
+
+At fixed $\sigma$ and $I=[A,B]$, $0<A<B$, a bounded
+annihilator means $v\in L^\infty(I)$ with
+$\mathcal J_{nm}v=0$ on every interior chord
+$A<a<b<B$ with $\omega_{nm}=\sigma$. Equivalently one
+can use arbitrary compact smooth testing on each transverse
+level chart, where both partials of the frequency are
+nonzero. Indeed the integral is continuous in the endpoints
+on separated chords by $L^1$ continuity of the kernel,
+and transverse chords are dense along the central levels
+\cite[Section 3]{range}.
+
+\begin{theorem}[Full range on a growing interval]\label{main}
+For each star choose $B>0$ sufficiently small. There exist
+$A_*>0$, $S>0$ and $D>1$, depending only on the star and
+$B$, with the following property. For any fixed
+$0<A<A_*$, every even $\ell$ and
+\begin{equation}\label{window}
+                 S\le |\sigma|,\qquad D|\sigma|\le\ell ,
+\end{equation}
+the bounded annihilator space on $[A,B]$ is zero.
+For positive frequency it suffices to test the $m=0$
+levels and one pair of opposite longitudes $\pm 2h$
+on two arcs with labels $(p-h,2h)$ and $(p+h,-2h)$.
+Here $p,h$ may depend on $\sigma$, with $2h\le D|\sigma|$.
+At negative frequency negate both labels.
+\end{theorem}
+
+\begin{corollary}[Synthesis]\label{syn}
+For the window \eqref{window} every target in
+$X_4=W^{4,1}_0(I)$ is realizable by the observation
+operator of \cite[Theorem 3]{range}. On a compact
+subinterval one can choose the right inverses locally
+with one continuous parameter derivative at the cost of
+one Sobolev order, as in Section~\ref{assembly} below.
+In particular any $C^\infty$ spectrum compactly supported
+in the open window and $I^\circ$, with the usual conjugate
+symmetry in frequency, is the free density spectrum
+relative to $\dd s$ of a compact real $C^1$ outgoing
+profile in this degree. The profile has zero invariant
+projection and can be rescaled for positivity.
+\end{corollary}
+
+This is synthesis of the \emph{sum} of the orbit
+observations. A spectrum supported in this interval
+at a fixed degree has open frequency gaps. By the one-sided
+uniqueness result in \cite[Section 6]{main} it cannot
+itself be a visible example for a divergent Ingham weight.
+The issue is global assembly at a single fixed degree.
+
+\section{Period tests and the center}\label{periods}
+
+\begin{proposition}\label{order}
+For all sufficiently small $B$ there exist positive
+constants $a_0,S_0,r_0,C_0,C_1$ independent of $A$
+and $\sigma$ such that, for $0<A<a_0$ and
+$\sigma\ge S_0$, any bounded annihilator of the
+$m=0$ levels on $[A,B]$ has an analytic representative
+extending over $[0,B]$ and to its complex $r_0$-tube.
+With $V=\max_{[0,B]}|v|$,
+\begin{equation}\label{growth}
+ \sup_{\dist(z,[0,B])<r_0}|v(z)|\le e^{C_0\sigma} V .
+\end{equation}
+Unless the test is zero, $\operatorname{ord}_0v\le C_1\sigma$.
+\end{proposition}
+
+The constants in \eqref{growth} involve only period
+levels. In particular they do not depend on the large
+angular label chosen later.
+
+\subsection{The geometric input}
+On an oriented period chord let $x$ be one endpoint,
+$G(x)$ the other. Since $T_x,T_y>0$, $G'<0$. Write
+\[
+ c_G(x)=\sqrt{|G'(x)|}
+       \frac{K(x,G(x))}{K(x,x)},\qquad
+ K(x,s)=\frac{\cos(\sigma\tau(s))}{\sqrt{Q(x,G(x),s)}} .
+\]
+At the two ends the cosine values are $1$ and $(-1)^n$.
+These are geometric weights up to sign.
+
+For all sufficiently large $\sigma$ there is a finite
+cover by paths $G_1,\ldots,G_d$ starting at points
+$p\in[0,B]$, with $T=2\pi n/\sigma$ on each edge and
+with the following uniform bounds. Every vertex after the
+starting one lies in a compact subinterval of $(0,B)$,
+consecutive turns are separated, all edge maps and
+inverse maps are analytic on uniform complex neighborhoods
+with bounded derivatives and $d$ is uniformly bounded.
+The total map $F$ and product $c$ of weights along
+the path satisfy
+\begin{equation}\label{contraction}
+    1/4<|F'|<1/2,\qquad |c|<2^{-16}
+\end{equation}
+at the starting point. The first edge near zero can be
+fixed on a common neighborhood of zero, with its period
+rounded separately at each frequency.
+
+Here is the justification up to the zero endpoint.
+For continuous choices of period levels use
+\cite[Lemma 4]{range} in an interior subinterval.
+The two independent polygon sums there are those of
+$\log(T_x/T_y)$ and $\log(Q(x,y,x)/Q(x,y,y))$.
+Append such a polygon to an edge joining the starting
+point to an interior point. The two sums can give total
+slope modulus $1/3$ and total second sum $-40$,
+since the connector terms are finite also at zero.
+Take a finite cover with slack, then round each prescribed
+period to a multiple of $2\pi/\sigma$, as in
+\cite[Lemma 5]{range}. This changes the analytic graphs
+by a uniformly small amount on slightly smaller fixed
+complex neighborhoods by the analytic implicit function
+theorem. Uniform bounds here refer to the geometry.
+Only period levels are rounded. No angular sweep chart
+at $j=0$ is needed.
+
+For $A$ sufficiently small these paths for starting points
+of $I$ work on $I$ with all later turns interior.
+The argument of \cite[Sections 3--4]{range} gives a smooth,
+then real analytic, representative on $I$ for every bounded
+period test. To clarify the restriction to $m=0$, the
+smoothing argument uses just the path columns. Their
+combined right parametrix is the identity plus a transfer
+of norm less than one on $L^1$ and a strip operator
+gaining one derivative. A transpose null vector therefore
+has all continuous derivatives by the contracting final
+maps. The analytic step there uses the adjoint equation
+only on the same paths. Neither step needs extra labels.
+
+\subsection{Continuation to zero}
+On the fixed first edge near zero, a period identity
+continues the representative from $[A,B]$ to $[0,B]$.
+Indeed the endpoint equation of \cite[Lemma 6]{range}
+has the form, with $q=G(A)$,
+\begin{equation}\label{eqord}
+ v(x)=-c_G(x)v(G(x))
+       +\int_q^{G(x)}D(x,w)v(w)\dd w+H_v(x)
+\end{equation}
+near $A$. Its derivation splits the chord at a fixed
+$h>A$ and $G(h)$, applies a second Abel integral and
+solves a Volterra equation based at $A$.
+The kernels are analytic for $x$ in a fixed neighborhood
+of zero, by separation of the turns and analyticity of
+the time phase in the square root at either end.
+The known integrals defining $H_v$ involve only
+$[A,B]$ and are analytic in $x$ across zero: the portions
+separated from $x$ stay separated, and the fixed-limit
+pieces after double integration have analytic kernels.
+One can choose $h$, the separated cutoffs and the kernel
+disks independent of $A,\sigma$ since the cosine is
+entire and the Volterra resolvent converges on every
+smaller kernel disk. The bounds on those disks may
+depend on $\sigma$. The terms involving $v(G(x))$
+use only an interior region where $v$ is already real
+analytic. Equation \eqref{eqord} thus supplies a real
+analytic extension along $[0,A]$ for all sufficiently
+small $A$. The original period identity holds there
+by analytic continuation. Use this first edge in the
+paths starting between $0$ and $A$. The quantitative
+bounds that follow use the extended real norm $V$.
+
+\section{A compensating Abel integral}\label{abel}
+
+Simply bounding a differentiated cosine kernel by
+$C\sigma^2$ near an endpoint would give excessive growth
+on Volterra inversion. We first remove the leading
+oscillation in the term that must be inverted.
+
+\begin{lemma}\label{compose}
+Let $P(x,z),L(x,z)$ be holomorphic and uniformly bounded
+in a fixed bidisk about a real diagonal point, with
+$P(x,x)$ bounded away from zero. For $\sigma\ge1$ put
+\begin{align*}
+ (\mathcal A f)(u)&=\int_u^h
+  \frac{P(u,z)\cos(\sigma\sqrt{z-u}L(u,z))}{\sqrt{z-u}}
+      f(z)\dd z,\\
+ (\mathcal D f)(x)&=\int_x^h
+  \frac{\cosh(\sigma\sqrt{u-x}L(u,x))}{\sqrt{u-x}}
+       f(u)\dd u .
+\end{align*}
+Here $h$ is a nearby fixed upper limit. The composition
+$\mathcal D\mathcal A$ has analytic Volterra kernel $M(x,z)$
+with $M(x,x)=\pi P(x,x)$. On a smaller fixed bidisk
+\begin{equation}\label{M}
+  |M(x,z)|\le C e^{C\sigma|z-x|},\qquad
+  |\partial_x M(x,z)|\le C\sigma e^{C\sigma|z-x|}.
+\end{equation}
+If $\mathcal A$ instead uses any uniformly bounded analytic
+phase factor $L_2$ in place of $L$, keeping $\mathcal D$
+unchanged, the bounds hold with $\sqrt{|z-x|}$ in the
+exponent and $\sigma^2$ in the derivative prefactor.
+\end{lemma}
+
+\begin{proof}
+Write $d=z-x$. The substitution $u=x+d\cos^2\theta$ in
+the composition gives the angular average
+\begin{equation}\label{circle}
+ M(x,z)=\frac12\int_0^{2\pi} P(u,z)
+ e^{\sigma\sqrt d\,(\cos\theta L(u,x)+i\sin\theta L(u,z))}
+ \dd\theta .
+\end{equation}
+Indeed the four quadrants average the independent signs
+and reproduce the product of cosine and hyperbolic cosine.
+The expression is even in $\sqrt d$ and analytic in $d$.
+This immediately gives the square-root bound for an
+unmatched phase and the diagonal factor. For the matched
+phase set $\lambda=e^{i\theta}$ and deform the circle to
+$\lambda=\sqrt d\,w$ with $|w|=R$ large and fixed.
+Then $u=x+\tfrac14(dw+w^{-1})^2$ and
+\[
+ \sqrt d\,(\cos\theta L(u,x)+i\sin\theta L(u,z))
+  =\tfrac{dw}2(L(u,x)+L(u,z))
+    +\tfrac1{2w}(L(u,x)-L(u,z)).
+\]
+Choose $R$ first so $R^{-2}$ is small relative to the
+bidisk radius. Take $|d|$ small enough that $R\sqrt{|d|}<1$.
+On the annulus of deformation
+$\sqrt{|d|}(|\lambda|+|\lambda|^{-1})\le\sqrt{|d|}+R^{-1}$,
+so the integrand is holomorphic there. The new exponent
+has modulus at most $C\sigma |d|$ by the difference
+in the last term. The contour measure is $\dd w/(iw)$.
+This proves the first bound. Use Cauchy estimates in $x$
+on circles of radii $\epsilon/\sigma$ and
+$\epsilon/\sigma^2$, respectively, for the derivatives.
+\end{proof}
+
+\section{The order bound}\label{bound}
+
+\begin{proof}[Proof of Proposition~\ref{order}]
+Normalize $V=1$. At any start $p$ orient an edge toward
+the other end so $p<G(p)$, reflecting the real coordinates
+if needed. Choose $h=p+\delta$ with a small fixed positive
+$\delta$, with $h<G(h)$ and the entire edge equation
+available for starts on the segment. The uniform slack
+at all intermediate vertices makes this possible.
+Split the original integral at $h,G(h)$ and set
+$s=G(z)$ in its last part. This gives
+\[
+    \mathcal A v(u)+\mathcal A_2(v\circ G)(u)=W(u).
+\]
+Both operators have the form in Lemma~\ref{compose}.
+For instance the elapsed time from the first end is
+$\sqrt{z-u}L(u,z)$ by the square-root substitution in
+the time integral. The time from the second end at
+$G(z)$ is $\sqrt{z-u}L_2(u,z)$ by the same substitution
+and the negative slope of $G$. Both factors are analytic
+on uniform disks. The endpoint signs $1,(-1)^n$ can
+be absorbed in $P,P_2$, and $P_2(u,u)/P(u,u)=c_G(u)$.
+The middle term $W$ is bounded on the real segment by
+a fixed constant by the arcsine integral, and analytic
+near $p$ on a fixed disk with bound $Ce^{C\sigma}$,
+since both ends there are separated from the middle.
+
+Apply $\mathcal D$ matched to the first term and then
+$-\partial_x$. The known term $-\partial_x\mathcal D W$
+is analytic near $p$ with bound $Ce^{C\sigma}$. To check
+this, split at a fixed interior point close to $p$.
+The far integral is separated, and in the near integral
+an affine change followed by a square-root substitution
+uses the analytic extension of $W$. Differentiate by
+Cauchy on a smaller disk. The two diagonal terms from
+the left side have coefficients $\pi P(x,x)$ and
+$\pi P_2(x,x)$. In all remaining integrals from $x$ to $h$
+split at $p$. The portions from $p$ to $h$ are analytic
+on a fixed disk about $p$ with bound $Ce^{C\sigma}$ by
+Lemma~\ref{compose}, using only real values of the test.
+After division this leaves an equation
+\begin{align}
+ v(x)&=-c_G(x)v(G(x)) + H_*(x)\notag\\
+     &\quad+\int_p^x R(x,z)v(z)\dd z
+               +\int_p^x S_2(x,z)v(G(z))\dd z,\label{edge}\\
+ |R(x,z)|&\le C\sigma e^{C\sigma|x-z|},\qquad
+ |S_2(x,z)|\le C\sigma^2 e^{C\sigma\sqrt{|x-z|}},
+ \qquad |H_*(x)|\le Ce^{C\sigma} .\notag
+\end{align}
+This equation holds first on real one-sided neighborhoods
+and then on any sufficiently small complex disk by analyticity.
+
+For $|x-p|\le t$, invert the $R$ integral on straight
+segments. Its $j$th iterate on functions bounded by one
+is bounded by $(C\sigma t)^je^{C\sigma t}/j!$ for $j>0$,
+because the distances add on the ordered integration
+simplex. Thus the inverse has norm at most $e^{C'\sigma t}$,
+including the identity term. If $\|v\|_{p,t}$ denotes
+the sup norm on the closed disk, \eqref{edge} gives
+\begin{equation}\label{disk}
+ \|v\|_{p,t}\le e^{C\sigma}
+   + (|c_G(p)|+Ct)e^{C\sigma t+C\sigma\sqrt t}\,
+                 \sup_{|x-p|\le t}|v(G(x))|.
+\end{equation}
+Indeed $|c_G'|$ is uniformly bounded and $|c_G(p)|$
+is bounded below. The additional term
+$C\sigma^2t e^{C\sigma\sqrt t}$ can be absorbed in
+the exponential factor without changing the multiplier
+at $t=0$, since $1+C u^2 e^{Cu}\le e^{C'u}$
+for $u\ge0$ after increasing $C'$.
+The same inversion gives analytic continuation to the
+stated disk whenever the values of $v$ at the image points
+are defined on a neighborhood of that image. The resulting
+function agrees with the original germ by analytic
+uniqueness and Volterra inversion.
+
+Apply \eqref{disk} with successive radii
+$t_{i+1}=(|G_i'(p_i)|+C t_i)t_i$, $p_{i+1}=G_i(p_i)$,
+starting at $t_1=t$. Use the corresponding real
+reflections in each step. By the uniform length bound
+and \eqref{contraction}, after decreasing a fixed $r_0$,
+the final radius is at most $\kappa t$, $\kappa=3/4$,
+and the product of the factors $|c_{G_i}(p_i)|+Ct_i$
+is at most $1/2$ for $t\le 2r_0$. All intermediate
+radii are bounded by $C t$ and fit in the edge disks.
+Starting with a positive tube, available by real
+analyticity and compactness, we can extend to a larger
+tube by solving the equations backwards from each final
+image. If the known width is $r$, use, for example,
+$t\le\min(6r/5,2r_0)$ so the last disk lies strictly
+inside the known tube. The extended disks agree on
+intersections since their centers lie on the same
+interval and the real germs coincide. This reaches
+the closed $r_0$-tube in finitely many steps at each
+frequency.
+
+Let $M(t)=\sup_{p\in[0,B]}\|v\|_{p,t}$.
+The path estimates give
+\[
+ M(t)\le e^{C\sigma}+
+          \tfrac12 e^{C\sigma\sqrt t}M(\kappa t).
+\]
+On iteration the product of the exponential factors is
+bounded by $\exp(C\sigma\sqrt t/(1-\sqrt\kappa))$,
+and $M(\kappa^j t)\to1$. Summing the geometric series
+proves \eqref{growth}.
+
+Finally let $d$ be the order of the zero at zero, using
+$d=0$ at a nonzero value. Put $r=r_0/8$ and
+$M_0=e^{C_0\sigma}$. On the radius-$r$ disk about zero
+the bound is $2^{-d}M_0$ by the maximum principle on
+the radius-$2r$ disk. Move the center by steps of length
+at most $r$ along the real interval. A bound $\epsilon M_0$
+on a radius-$r$ disk implies the bound
+$\sqrt\epsilon M_0$ at radius $2r$ by the three-circles
+inequality at $r,2r,4r$. This controls the next disk.
+After at most $J=\lceil B/r\rceil+1$ steps one reaches
+a point with modulus one. Hence
+$1\le M_0\,2^{-d/2^J}$. This proves the claimed order bound.
+\end{proof}
+
+\begin{corollary}\label{dim}
+For $\sigma\ge S_0$ the space of bounded period tests
+on $[A,B]$ has dimension at most $\lfloor C_1\sigma\rfloor+1$.
+\end{corollary}
+\begin{proof}
+The jet through $\lfloor C_1\sigma\rfloor$ at zero is
+injective by Proposition~\ref{order}.
+\end{proof}
+
+\section{A pole at a radial crossing}\label{pole}
+
+Fix $\sigma>0$ and $b_0>0$ with $\sigma T(0,b_0)=2\pi p$
+for some positive integer $p$. In this section $J$ denotes
+\emph{signed} angular momentum. The relation
+$J^2=abQ(a,b,0)$ defines $a=a(b,J^2)$ analytically near
+$(b_0,0)$. For a positive integer $h$ consider the curve
+\begin{equation}\label{signed}
+ \sigma T(a,b)=2\pi p+2hJ H_1(a,b),\qquad b=b(J).
+\end{equation}
+It is analytic through $b_0$ since $T_b>0$ at $J=0$.
+The labels on the two physical sides are
+\[
+ J>0:\ (p-h,2h),\qquad J<0:\ (p+h,-2h).
+\]
+This uses $\Delta=\pi+|J|H_1$. The two sides have the
+same radial label at the radial limit in the convention
+$p=n+m/2$.
+
+\begin{lemma}[Crossing residue]\label{residue}
+Let $v$ be analytic on a neighborhood of $[0,b_0]$.
+If the two orbit tests above vanish on the two punctured
+sides of \eqref{signed} near zero, then
+\begin{equation}\label{jet}
+             v(s)=s^h v_*(s)
+\end{equation}
+with $v_*$ analytic near zero. Conversely, under
+\eqref{jet} the two tests are restrictions of one analytic
+germ, up to the same constant sign $(-1)^{p+h}$.
+In particular vanishing on one side then implies it
+on the other.
+\end{lemma}
+\begin{proof}
+Take the planar solution $(X(t,J),Y_2(t,J))$ starting
+at apocenter $(\sqrt{b(J)},0)$ with velocity
+$(0,J/\sqrt{b(J)})$. Analyticity of the central potential
+in squared radius gives analytic dependence on $t,J$
+on neighborhoods of the compact real arc at $J=0$.
+Use the two holomorphic functions $Z_\pm=X\pm iY_2$
+and $s=Z_+Z_-$. For nonzero real $J$ consider
+\begin{equation}\label{int}
+ I(J)=\int_0^{T(J)}v(Z_+Z_-)
+           \left(\frac{Z_+}{Z_-}\right)^h e^{-i\sigma t}\dd t .
+\end{equation}
+Here $T(J)=T(a,b)$ along \eqref{signed}.
+On either side, the in-plane phase has net change
+an integral multiple of $2\pi$ after subtracting $\sigma T$.
+Its value at pericenter relative to the starting frame
+is $\operatorname{sgn}(J)h\Delta-\sigma T/2$,
+equal to $(\operatorname{sgn}(J)h-p)\pi$.
+Pair the two halves around pericenter. The remaining
+angles are opposite and $\dd t=\dd s/(2\sqrt H)$
+on the outgoing half. Thus
+\begin{equation}\label{isign}
+ I(J)=(-1)^{p+h}\mathcal J_{nm}v(a,b).
+\end{equation}
+Only equality of the signs on the two sides is needed.
+
+Let $t_0=T(0)/2$, and let $u>0$ be the radial speed
+at the crossing at $J=0$. At $(t_0,0)$,
+$X_t=-u$, $Y_2=0$, $(Y_2)_t=0$. The angular momentum
+identity $X(Y_2)_t-Y_2 X_t=J$ yields
+$\partial_JY_2(t_0,0)=1/u$, even though $b$ varies.
+The simple complex zero of $Z_-$ near $t_0$ has
+imaginary part $-J/u^2+O(J^2)$ for real $J$.
+Indeed the derivative of its time with respect to $J$
+is $(X_J-i/u)/u$. The rest of the real arc is free of
+zeros at $J=0$.
+
+Detour the time contour above and below $t_0$ in a
+fixed small disk, keeping the remaining segments and
+the analytic moving endpoint. This gives two holomorphic
+germs of $J$. The upper detour equals the physical integral
+for $J>0$, the lower for $J<0$. If both vanish, both
+germs vanish identically, so their difference, up to
+orientation $2\pi i$ times the residue at the zero of
+$Z_-$, must vanish.
+
+Suppose $v(s)=v_ds^d+O(s^{d+1})$ with $v_d\ne0$
+and $0\le d<h$. Use $\zeta=Z_-$ as local coordinate.
+By the preceding derivatives,
+\[
+ Z_+=\zeta+2iJ/u+O((|\zeta|+|J|)^2),\qquad
+ e^{-i\sigma t}\frac{\dd t}{\dd\zeta}
+      =-(-1)^p/u+O(|\zeta|+|J|).
+\]
+Consequently the residue of the one-form in \eqref{int}
+is
+\begin{equation}\label{res}
+ -\frac{(-1)^p v_d}{u}
+     \binom{h+d}{h-d-1}
+       (2iJ/u)^{2d+1}+O(J^{2d+2}).
+\end{equation}
+Indeed extract the coefficient of $\zeta^{h-d-1}$
+in the leading power of $Z_+^{h+d}$. Higher total
+degrees can only raise the order in $J$ after extraction.
+This contradicts vanishing. If \eqref{jet} holds, the
+integrand near the crossing becomes
+$Z_+^{2h} v_*(Z_+Z_-)e^{-i\sigma t}$, holomorphic
+without a detour. This proves both claims.
+\end{proof}
+
+\section{Elimination of the tests}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+It suffices to take positive frequencies. Fix $B$ and the
+constants in Proposition~\ref{order} first. Increase $S_0$
+so every $\sigma\ge S_0$ admits an integer $p$ with
+\[
+  \sigma T(0,b_0)=2\pi p,\qquad B/3<b_0<B/2 .
+\]
+Indeed the period is strictly increasing and the level mesh
+is $2\pi/\sigma$. Let
+$h=\lfloor C_1\sigma\rfloor+1$. Take $S\ge\max(S_0,1)$,
+$D>2(C_1+1)$, so $2h\le D\sigma$. In particular
+$2h/\sigma$ lies in a fixed compact interval.
+
+We must reach the true annulus on both branches.
+Divide \eqref{signed} by $\sigma$ and use
+$T(0,b_0)=2\pi p/\sigma$. The resulting equation has
+parameters $b_0$ and $2h/\sigma$ in fixed compact sets.
+Its derivative in $b$ at zero is uniformly positive.
+By compactness the implicit solutions exist on
+$|J|<\eta$, with $\eta$ independent of $\sigma,h$,
+$b\in(B/4,3B/4)$ and
+\[
+   cJ^2\le a(b(J),J^2)\le C J^2 .
+\]
+Shrink $\eta$ to ensure $a<B/8$. Take
+$A_*<\min(a_0,c\eta^2/4,B/8)$. For $0<A<A_*$
+both branches have open arcs inside the working
+annulus near $|J|=\eta/2$.
+
+Any bounded period annihilator there has the analytic
+extension of Proposition~\ref{order}. Vanishing of the
+two additional tests on the indicated arcs propagates
+on each punctured branch to arbitrarily small $|J|$
+by real analyticity. This uses no values of the
+physical profile outside the annulus. Lemma~\ref{residue}
+gives order at least $h$, in contradiction with the
+order bound unless the test is zero.
+\end{proof}
+
+\begin{corollary}[A restriction beyond the window]\label{beyond}
+With the same choice of constants and $|\sigma|\ge S$,
+every bounded annihilator for even $\ell$ extends to
+the center and is divisible there by
+$s^{\min(\ell/2,\lfloor C_1|\sigma|\rfloor+1)}$.
+In particular outside the proved window its space has
+dimension at most
+\[
+       \max\{0,\lfloor C_1|\sigma|\rfloor+1-\ell/2\}.
+\]
+\end{corollary}
+\begin{proof}
+Use the smaller of the two integers in the exponent as
+$h$, with no extra test required at $h=0$. The same
+compactness proof covers $2h/\sigma$ down to zero.
+Combine the jet condition with Corollary~\ref{dim}.
+\end{proof}
+
+\section{Which high frequency changes survive?}\label{events}
+
+We now keep $\ell$ fixed and go beyond \eqref{window}.
+The dimension $\mathfrak d$ of \cite[Theorem 10]{range}
+counts analytic families of annihilators over the field
+of meromorphic frequency germs. At a frequency $\sigma_0$
+one imposes the identity in the two chord variables near
+each interior chord through that frequency, evaluating
+$v$ at $\sigma=\omega_{nm}(a,b)$. This count can be
+smaller than the dimension at one fixed frequency.
+Use generic $A,B$ in the sense of that theorem so distinct
+endpoint events do not coincide in the high frequency regime.
+
+For $p=n+m/2$ set
+\[
+ W_{p,m}(a,b)=\frac{2\pi p+m jH_1(a,b)}{T(a,b)},\qquad
+ W_{p,m}(s)=W_{p,m}(s,s).
+\]
+For $\sigma>0$ sufficiently large compared with $\ell$,
+both partial derivatives at every relevant level on
+$I^2$ are negative, by the positive lower bounds for
+$T_a,T_b$ and bounded derivatives of $jH_1$ there.
+Equivalently the level equation is
+\begin{equation}\label{level}
+ T(a,b)-(m/\sigma)\sqrt{abQ(a,b,0)}H_1(a,b)=2\pi p/\sigma
+\end{equation}
+with both partial derivatives of the left side positive.
+Each nonempty interior level is connected, entering at
+$W_{p,m}(B)$ and leaving at $W_{p,m}(A)$ as $\sigma$
+increases. In fact it is a decreasing graph over an interval,
+cut at the unique diagonal intersection. The set of $a$
+with $a<b<B$ is an interval by strict increase of the
+left side on $b=a$ and $b=B$.
+
+\begin{theorem}[Paired endpoints]\label{paired}
+Reduce $A_*$ if necessary. For each generic $I$ as above
+there is $C_I$ such that for $\sigma>C_I(1+\ell)$
+the analytic dimension $\mathfrak d$ cannot change at
+either
+\[
+ W_{p,-2h}(A)\quad\text{or}\quad W_{p,2h}(B),
+            \qquad 1\le h\le\ell/2 .
+\]
+Thus among the two entrances with opposite nonzero
+longitudes only the earlier one can change the dimension.
+Among the two exits only the later one can. This conclusion
+leaves the $m=0$ events untreated.
+\end{theorem}
+
+\begin{proof}
+At the negative-longitude exit the positive-longitude
+level with the same $p$ is still present. At the
+positive-longitude entrance the negative-longitude
+level is already present. Indeed at each diagonal
+endpoint $W_{p,-2h}<W_{p,0}<W_{p,2h}$, and separation
+between the two endpoints dominates the splitting at
+high frequency. These strict facts persist on a small
+neighborhood of the event. We will prove the absent
+constraint follows wherever it becomes available.
+
+Consider the analytic frame of dimension
+$\mathfrak d(\sigma_0)$ at the event, from the proof
+of \cite[Theorem 10]{range}. Each member annihilates
+every other relevant label for all nearby frequencies.
+For completeness, for each such label every closed
+level point at $\sigma_0$ is approached by interior
+points at the same frequency, by monotonicity and
+absence of another vertex event. The analytic germ
+identity continues on a neighborhood of the point
+in the separated open triangle, also when the point
+is diagonal. Compactness and local finiteness of labels
+give the assertion. In particular all $m=0$ levels
+and the partner are available. Although we have set
+one constraint aside, the jet conclusion through
+order $\ell/2-1$ still holds for these frame members.
+In Corollary~\ref{beyond} choose the radial level
+$b_0\in(B/3,B/2)$ and $h'=\ell/2$. Its integer differs
+from the event integer $p$: in the limiting period variable
+the event values are $T(A,A)$ or $T(B,B)$, separated
+from $T(0,[B/3,B/2])$ by \eqref{central} and small $A/B$.
+This persists for $\ell/\sigma$ sufficiently small.
+
+We explain how both branches at the event integer
+are connected to the same radial point. Denote $L=2\pi p/\sigma$,
+and let $s_*=A$ or $B$. The value $L$ is close to
+$T(s_*,s_*)$, with deviation arbitrarily small on taking
+$C_I$ large and the frequency neighborhood small.
+The solution $b_*$ of $T(0,b_*)=L$ is close to
+$2s_*+O(s_*^2)$ by \eqref{central}. Use the variable
+$r=\sqrt a$ in \eqref{level}. At $m/\sigma=0$ the
+solution $b$ is a decreasing function of $a$ from
+$b_*$ to the diagonal near $s_*$. The derivative of
+the equation in $b$ is strictly positive throughout.
+It follows by the implicit function theorem on a compact
+arc that both perturbed graphs in $r$ run from the same
+$b_*$ to their diagonal points. Away from the diagonal
+their tests are analytic along the open arc whenever
+$v$ is analytic at the radii visited. Near $r=0$ these
+are precisely the two sides of \eqref{signed}, since
+$|J|=r\sqrt{bQ(a,b,0)}$ is a regular coordinate there.
+All the turns involved are in the small analytic central
+square, chosen initially to include $[0,3B]^2$.
+For the exit at $A$, Proposition~\ref{order} already
+gives the required extension of $v$.
+
+\paragraph{Continuation beyond the outer endpoint.}
+For the entrance at $B$ we have $L<T(B,B)$ and
+$L>T(0,B)$, also on a neighborhood of this event.
+The period level $T(a,b)=L$ therefore meets the interior.
+Let $a=g(b)$ be its decreasing graph for $b$ increasing
+from the diagonal to $b_*$. Then $g(b_*)=0$.
+We claim $v$ extends analytically up to $b_*+\delta$
+for a fixed $\delta>0$ when $L$ is sufficiently close
+to $T(B,B)$ from below.
+
+Indeed Proposition~\ref{order} gives a fixed-width
+tube at both $0$ and $B$. Choose $0<\epsilon<r_0/4$
+small compared with $B$. The period equation continues
+from its interior arc to $b=B+\epsilon$ by the initial
+tube. For $b\ge B+\epsilon/2$ the endpoints are separated
+uniformly and $g(b)\le B-c\epsilon$ by monotonicity
+and the uniform slope bounds. Continue $g$ a fixed
+distance past $b_*$, keeping $g(b)>-r_0/2$, reducing
+the distance as needed to stay in the central analytic
+coordinate region. To extend $v$ use \eqref{eqord}
+with the outer endpoint as starting variable and
+reflection of both coordinates. The other endpoint
+$g(b)$ lies in the known real domain, including its
+short negative extension. The fixed-limit terms use
+only the already covered interval between the two
+turns: the cutoffs in the reflected coordinate point
+inward. The kernel disks and a positive step size are
+uniform on this compact separated arc, since $T$
+and $Q$ remain analytic, $Q>0$ and the slopes stay
+away from zero. More explicitly, at a current outer
+endpoint $b_c$ choose a fixed short inward cut
+$b_c-\eta$ still in the separated region. Split the
+integral at this cut and its partner. The separated
+piece stays analytic for $|b-b_c|<c'\eta$, and the
+second Abel integration based at $b_c$ gives
+\eqref{eqord} there. For $b>b_c$ the unknown values
+occur only on the left side, since the variable integral
+on the right is taken at the inner endpoint. Choose
+$\eta$ and then $c'$ uniformly using the separation
+and derivative bounds. Analyticity of the continued
+period equation follows by the identity theorem.
+Finitely many steps prove the claim. The continuation
+past $g=0$ involves only the mathematical period
+kernel and uses no orbit at negative squared radius.
+
+By compact dependence on $m/\sigma$ the two perturbed
+graphs stay below $b_*+\delta$ after a further increase
+of $C_I$. This accounts also for a possible initial
+increase of $b$ from $b_*$ on the positive branch.
+Thus in both cases the partner identity reaches the
+radial point. Divisibility by $s^h$ and
+Lemma~\ref{residue} continue it to the other branch.
+When that label is present its entire interior level
+is reached, by connectedness. The analytic frame
+therefore persists on both sides. The nearby dimension
+cannot exceed the dimension at the event by the local
+containment in \cite[Theorem 10]{range}. Independence
+of the persisting frame gives the reverse bound.
+\end{proof}
+
+\section{Realization and remaining questions}\label{assembly}
+
+\begin{proof}[Proof of Corollary~\ref{syn}]
+In the notation of \cite[Section 3]{range}, a chart
+has coordinates $(\sigma,x)$, second turn $G(\sigma,x)$,
+and input $f(\sigma,x)$. Its observation is the integral
+in $x$ of the kernel in \eqref{test} times $f$, on the
+chords containing $s$. The combined period paths in
+Section~\ref{periods} give the right parametrix and
+finite residual formula of that reference at each
+frequency in \eqref{window}. This uses the period
+part alone and therefore requires no independent
+lower cutoff on $\ell$. The residual rows are smooth
+spatial tests depending smoothly on frequency. By
+Theorem~\ref{main} the columns from compact smooth
+transverse chart inputs span the residual space.
+Otherwise a nonzero linear combination of the independent
+rows would be a bounded annihilator. Choose a square
+nonsingular minor at the point. It stays invertible
+locally, so the column correction followed by the
+period parametrix applies to arbitrary $X_4$ targets,
+without multiplication by a vanishing frequency factor.
+For a continuous $X_4$ curve with continuous derivative
+in $X_3$, the inverse estimates of \cite[Section 3]{range}
+give continuous $W^{3,1}$ inputs with derivative in
+$W^{2,1}$. Their zero extensions are $C^1$. A finite
+smooth partition over any compact frequency subinterval
+gives the assertion there.
+
+For a compact smooth spectrum use the pericenter
+frame realization of \cite[Section 7]{range}, with
+a normalized real spherical harmonic of degree $\ell$.
+In each chart divide the input by
+$4\pi^2\beta_m|\partial(E,j^2)/\partial(\sigma,x)|$
+and attach the frame harmonic of index $m$ and the
+phase $e^{i\sigma\tau}$. Here $\beta_m>0$ is its
+squared Haar norm. Reflection at apocenter gives the
+cosine in \eqref{test}, with the observed measure
+relative to $\dd s$. Conjugate labels give reality.
+The finite charts are separated from circular orbits,
+$j=0$ and $e=0$, and their nonconstant temporal modes
+have zero invariant projection. Rescaling for positivity
+is legitimate on this support.
+\end{proof}
+
+\paragraph{Quantifiers.}
+For a fixed sufficiently small annulus of the stated
+shape, the dimension in \cite[Theorem 10]{range}
+is identically zero on the interior of \eqref{window}.
+No change of this dimension there can support universal
+necessity. If universal necessity holds, for every
+sufficiently high even degree some nonzero obstruction
+band must lie outside the window. The result gives no
+uniform extension of the window to all frequencies at
+one fixed degree. Summing over degrees cannot evade
+the single-degree gap argument by angular projection.
+The proof concerns the free observation in the nonlinear
+correspondence \cite[Theorem 1]{main}. It does not
+assume a spectral exclusion or a sign of the fixed-energy
+apsidal derivative. It does not prove a nonlinear violation
+of the divergent-weight condition.
+
+\paragraph{Checks.}
+On the cubic star the direct test takes $b_0=0.24$, $p=h=2$
+and integrates the planar equations along above and below
+detours in complex time. For the lower integral minus
+the upper one, the predicted linear and cubic coefficients
+for $1,s$ are $8\pi/u^2$ and $-16\pi/u^4$, respectively.
+Averaging the normalized differences at $J=\pm0.000375$
+gave $116.035$ and $-1071.281$, compared with
+$116.023$ and $-1071.220$. The $s^2$ difference vanished
+to within $8\cdot 10^{-13}$.
+The scripts in \texttt{verify/} test the matched contour,
+the local residue, signed orbit integrals and the geometry
+of paired levels. These are checks on the formulas.
+They do not determine the existential degree cutoff or
+resolve the remaining low and high frequencies.
+
+\begin{thebibliography}{9}
+\bibitem{main} Companion manuscript,
+\emph{Nonlinear scattering at a compact spherical star without
+symmetry of the perturbation}, 12 December 2026, 32-page version,
+\texttt{nonlinear\_3d\_damping/paper/main.tex}.
+\bibitem{range} Companion supplement V,
+\emph{The range at a fixed frequency}, 12 December 2026,
+17-page version,
+\texttt{nonlinear\_3d\_damping/range/paper/main.tex}.
+\end{thebibliography}
+\end{document}
