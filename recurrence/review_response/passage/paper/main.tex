@@ -1,0 +1,2170 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.96in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15566B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\color{ink}Long passages near one equilibrium}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dz}{\dd z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+
+\newcommand{\OO}{\mathcal O}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\om}{\omega}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ddg}{\dd\gamma}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\grad}{\nabla}
+\newcommand{\Sp}{\mathbb S^2}
+\newcommand{\Fz}{F_*}
+\newcommand{\bfe}{\bar f_\eps}
+\newcommand{\ve}{\vartheta}
+\newcommand{\fbar}{\bar f}
+\newcommand{\X}{\mathcal X}
+\newcommand{\LLs}{\mathcal U}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\No}{\mathcal N}
+\newcommand{\ddist}{\mathfrak d}
+\newcommand{\Chi}{\mathcal C}
+\newcommand{\Eq}{\mathcal E}
+\newcommand{\cJ}{\mathcal J}
+\begin{document}
+\begin{center}
+{\small\color{ink}\textsc{Forward problem XVII \quad / \quad Revised 13 December 2026}}\\[7pt]
+{\LARGE\bfseries Long passages near a counterrotating star}\\[6pt]
+{\large Independent entrance and exit, exact returns of shape, and a limit on recurrence}
+\end{center}
+
+\begin{abstract}
+Consider a compact Lane--Emden star with weak internal streaming,
+zero total spin and unchanged density. We join any two exponentially
+approaching half-orbits, one incoming and one outgoing, through
+an arbitrarily long visit to this equilibrium. The joining orbit
+is an exact classical solution of the gravitational Vlasov--Poisson
+equation. At the midpoint its distribution is a smooth Hamiltonian
+rearrangement of the equilibrium, supported on the original phase
+region, with exactly the original energy and momenta. It shadows
+the two chosen solutions with error exponentially small in the
+duration. Reversibility yields two identical force shapes separated
+by an arbitrarily long visit to a different shape. A separate
+construction gives one forward-confined solution with arbitrarily
+long runs of repeated changes of shape comparable to its entire
+field perturbation at the time. Their absolute size tends to zero.
+A local expansion estimate explains why a persistent return along
+a fixed fast unstable direction requires dynamics outside the
+local construction. We also prove that a symplectic map
+matching the distributions of two streaming polytropes must
+preserve the underlying star, both central actions and the
+streaming magnitude as a function of those actions.
+This gives individual work constraints on any sufficiently
+rapid connection. We extend this constraint to a finite first
+time moment of the $C^1$ force error and subsequential phase
+$L^1$ visits at both ends. Even without decay assumptions, we construct
+smooth families of any finite dimension of equimeasurable
+equilibria with identical fields and a quantitative obstruction
+to visiting two distinct members in phase $C^1$.
+The existence of one confined orbit with
+nonvanishing changes at arbitrarily late times remains open.
+\end{abstract}
+
+\section{The passage problem}
+Write $z=(x,v)\in\R^6$, $\rho_h=\int h\dd v$ and
+\[
+ U_h=-|\cdot|^{-1}*\rho_h,\qquad F_h=-\nabla U_h,\qquad
+ \partial_t f+\{f,|v|^2/2+U_f\}=0,\qquad
+ \{a,b\}=a_x\cdot b_v-a_v\cdot b_x .
+\]
+There is no point mass. For a compact isotropic star put
+\[
+ E=|v|^2/2+U_*(|x|),\quad
+ f_*=G(E)=a_0(e_0-E)_+^k,\quad U_*=U_{f_*},\quad F_*=F_{f_*},
+ \quad 1<k<7/2 ,
+\]
+where $e_0<0$ and $a_0>0$. Write $\OO=\{E<e_0\}$,
+$L=x\times v$, $j=|L|$ and $J=L_3$. Fix
+\begin{equation}\label{eq}
+ \fbar=G(E)+\eps w(E,j)J,\qquad
+                   \int_{\OO} w(E,j)j^2\dz=0 .
+\end{equation}
+The real smooth nonzero weight has compact support on regular
+interior actions, away from radial and circular orbits and the
+two energy endpoints. Take $\eps>0$ small enough that
+$\{\fbar>0\}=\OO$. Velocity parity and central symmetry give
+$F_{\fbar}=F_*$, zero center and both momenta zero. These
+equilibria approach the isotropic star in all finite additive
+derivative norms. The conserved energy and third component of
+angular momentum are
+\[
+ \Eq(f)=\int\tfrac12|v|^2 f\dz-\frac1{8\pi}\|F_f\|_2^2,\qquad
+ \cJ(f)=\int Jf\dz .
+\]
+Here and below field norms are over all space. Phase $C^1$ is
+the global norm, including the vacuum edge.
+
+An incoming solution $f^{\rm in}$ is classical, compactly
+supported in a common phase set on $[0,\infty)$ and obeys
+$\|f^{\rm in}(t)-\fbar\|_{C^1}\le C e^{-\sigma t}$.
+An outgoing solution $f^{\rm out}$ obeys the corresponding
+estimate $C e^{\sigma t}$ on $(-\infty,0]$.
+We allow different positive exponents and the constant solution.
+No symmetry is required. Define the reversing involution
+\[
+ Q=\operatorname{diag}(1,-1,-1),\qquad
+ R(x,v)=(Qx,-Qv),\qquad \RR h=h\circ R .
+\]
+It fixes $\fbar$ since $L(Rz)=-QL(z)$. In particular an
+outgoing orbit yields an incoming orbit to \emph{the same}
+equilibrium by $\RR f^{\rm out}(-t)$.
+
+\begin{theorem}[Independent entrance and exit]\label{pass}
+For every such pair, there are $C,c>0$ such that for every
+sufficiently large real $T$ there exists a nonnegative global
+classical solution $f_T$ satisfying
+\begin{align}
+ \sup_{-T\le t\le0}\|f_T(t)-f^{\rm in}(t+T)\|_{C^1}
+       &\le C e^{-cT},\label{in}\\
+ \sup_{0\le t\le T}\|f_T(t)-f^{\rm out}(t-T)\|_{C^1}
+       &\le C e^{-cT}.\label{out}
+\end{align}
+The midpoint datum equals $\fbar\circ\Xi_T^{-1}$ for a smooth
+Hamiltonian diffeomorphism equal to the identity off a fixed
+compact subset of $\OO$, tending to the identity exponentially
+in every fixed finite derivative norm. The energy, center, linear
+and angular momentum and phase distribution of values agree
+exactly with those of $\fbar$. Positivity is connected and all
+particles remain in a common compact phase set through the
+passage. For a reversed pair one can require
+\begin{equation}\label{rev}
+                 f_T(-t)=\RR f_T(t) \quad(t\in\R).
+\end{equation}
+\end{theorem}
+
+Use the rigid-motion distance on $L^2(\R^3,\R^3)$
+\[
+ \ddist(B,C)=\inf_{a\in\R^3,\ S\in SO(3)}
+       \| B-SC(S^{-1}(\cdot-a))\|_2 .
+\]
+It satisfies the triangle inequality by composition.
+A nontrivial outgoing solution with
+$\ddist(F_{f^{\rm out}(0)},F_*)>0$ gives by \eqref{rev}
+\begin{equation}\label{collision}
+ \ddist(F_{f_T(-T)},F_{f_T(T)})=0,\qquad
+ \ddist(F_{f_T(0)},F_*)=O(e^{-cT}),\qquad
+ \ddist(F_{f_T(\pm T)},F_*)\ge b>0
+\end{equation}
+for all large $T$. This is exact equality of two force shapes
+with a distinct intermediate shape. Both end states can be
+arbitrarily small perturbations of a single star, choosing the
+streaming and then the outgoing segment small. The lower bound
+is fixed after these choices. For each $T$ all three observations
+are on one trajectory. The trajectory varies with $T$.
+
+\paragraph{Inputs and scope.}
+We use the stellar geometry in Sections 2 and 6 of the earlier
+project manuscript \cite{XVI}. We give the passage argument
+independently of its proofs of instability. For nontrivial
+applications we use its growing quadrupoles, specifically
+Theorems 1 and 9, and the response bound (19) there.
+These are proposed analytic results subject to independent review.
+We include the needed nonlinear tail construction below.
+Global extension uses \cite{Pf}. No frequency exclusion,
+numerical premise or global apsidal derivative sign is required.
+Prescribing data on opposite ends of a long interval is related
+to classical boundary value methods near a saddle \cite{Sh}.
+Here infinitely many rates can accumulate at zero. We split at
+a nonzero rate and use degrees of freedom in the middle of the
+interval to enforce the kinetic constraints.
+
+The first five sections solve the local matching problem.
+Proposition~\ref{exit} records the obstruction to staying local.
+Theorem~\ref{beats} uses a sequence of different rates on
+one trajectory. The last two results concern the opposite
+ordering of the tails. Theorem~\ref{rigidity} gives global
+action constraints on sufficiently rapid connections.
+Theorem~\ref{cantor} gives a quantitative exclusion for
+arbitrary pairs of visits to a particular family in phase
+$C^1$. Both restrictions are compatible with returns to
+the same equilibrium.
+
+\section{Spectral coordinates}\label{spectral}
+Take a negative collar $K=\{E\le e_1\}$, $e_0<e_1<0$, and
+$\X=C_0(\operatorname{int} K)$ extended by zero. Use real spaces
+except for spectral calculations. Let
+\[
+ D=\{\cdot,E\},\quad S_0(t)h=h\circ\Phi_{-t},\quad
+ \BB h=-F_h\cdot\nabla_v\fbar,\quad
+ \LL=-D+\BB,\quad \UU(t)=e^{t\LL},
+\]
+where $\Phi$ is the stellar flow. The free group is isometric.
+On a fixed collar $\|F_h\|_\infty+\|F_h\|_2\le C\|h\|_\infty$.
+Splitting the inverse square kernel gives the force modulus
+$C r\log(2/r)\|h\|_\infty$ for $0<r<1$. Thus with
+$\theta=\min(1,k-1)$, $\alpha=\theta/2$,
+\[
+ \|\BB h\|_{C^\alpha}\le C\|h\|_\infty,\qquad
+ \|\BB h\|_{C^\theta}+\|F_h\|_{C^1}\le C\|h\|_{C^\alpha}.
+\]
+The last estimate follows by subtraction in the differentiated
+kernel. The norms on $\BB h$ are in phase. In particular $\BB$
+is compact into $\X_* = C_0(\OO)$. The difference $\UU(1)-S_0(1)$
+is compact into $\X_*$ by Duhamel, since the integrands on
+the unit ball range in a relatively compact set by strong
+continuity on the compact closure of the $\BB$ images. Its
+closed convex hull is compact by finite nets. The same holds
+for negative time.
+
+By analytic Fredholm theory outside the unit circle, applied
+also to the inverse, the spectrum off that circle consists of
+isolated eigenvalues of finite algebraic multiplicity accumulating
+only on the circle. Indeed one factors out the free resolvent
+and starts at large modulus. Reversibility gives
+$\RR\UU(t)\RR=\UU(-t)$. Choose $\beta>0$ so that the circles
+of radii $e^{\pm\beta}$ avoid the spectrum of $\UU(1)$.
+Use the commuting real spectral projections $P_+,P_-,P_0$
+for moduli above $e^\beta$, below $e^{-\beta}$ and in between.
+Write $P=P_++P_-$ and $Y_\pm=P_\pm\X$, $Y=P\X$.
+For some $0<\beta_0<\beta<\beta_1$,
+\begin{equation}\label{gaps}
+ \|\UU(t)P_0\|\le C e^{\beta_0 |t|},\qquad
+ \|\UU(\mp t)P_\pm\|\le C e^{-\beta_1 t}\quad(t\ge0).
+\end{equation}
+These estimates follow from the spectral radius formula at
+integer times and local boundedness. Reversal swaps $P_\pm$.
+The quotient by $\X_*$ has the free isometry in both directions,
+so $Y\subset\X_*$. We use no bound at rate zero on $P_0$.
+
+\section{Hamiltonian data with exact constraints}
+Let $\Xi_g$ be the time-one map generated by a real
+$g\in C_c^\infty(\OO)$ and write
+$d(g)=\fbar\circ\Xi_g^{-1}-\fbar$.
+Its derivative at zero in direction $g$ is
+$d_1(g)=\{g,\fbar\}$. On each fixed finite-dimensional
+space of such generators the map is smooth into every
+finite derivative norm, since the perturbation stays
+strictly inside $\OO$.
+
+\begin{lemma}[A section of the projection]\label{section}
+For small $y\in Y$ there are generators $g(y)$ in a fixed
+finite-dimensional space, locally Lipschitz including at zero,
+with $g(0)=0$. Writing $d_y=d(g(y))$, one has
+\[
+ P d_y=y,\qquad d_{\RR y}=\RR d_y .
+\]
+The datum $\fbar+d_y$ has exactly the energy, center, linear
+momentum and angular momentum of $\fbar$.
+\end{lemma}
+\begin{proof}
+First $P d_1$ is onto $Y$. Indeed the closed linear span
+$Z$ of the variations is invariant under $S_0(t)$ by symplectic
+invariance and stationarity. It contains $\BB\X$, since
+$\BB h=\{U_h,\fbar\}$ and $U_h$ can be approximated in
+$C^1$ on the star by smooth functions. Multiply these by
+smooth interior energy cutoffs tending to one. The derivative
+of the cutoff contributes zero because $\{E,\fbar\}=0$,
+and the omitted term tends uniformly to zero since
+$\nabla\fbar$ vanishes at the edge. The quotient by $Z$
+therefore has isometric free evolution in both directions.
+It follows that $Y\subset Z$ and finite dimensionality gives
+surjectivity.
+
+Let $M$ collect the three first spatial moments, three momenta
+and the first two components of angular momentum. We claim
+$(P d_1,M d_1)$ is onto $Y\times\R^8$. Translations and
+velocity boosts give the first six independent moment variations
+with zero spin since the center and momentum vanish. Their
+tangent vectors belong to $Z$ by the same energy cutoff applied
+to linear generators. They have zero $P$ by Galilean invariance,
+as their linear evolutions grow at most linearly in both time
+directions. For the other two moments use generators
+$w L_1$ and $w L_2$. Their variations are the two functions
+$\pm\eps w^2 L_i$, $i=2,1$, by the angular momentum brackets.
+They are stellar invariants of zero density and therefore
+have zero $P$. Their spin matrix has rank two by rotational
+integration. The range of the joint linear map is closed
+because its target is finite dimensional, proving the claim
+even for the cutoff limits. Take a linear right inverse on
+$(y,0)$ and more generally on $(y,m)$, denoted $A(y,m)$.
+Average it under reversal, acting on generators by
+$g\mapsto-g\circ R$ since $R$ is anti-symplectic, and on
+moments by the induced linear action.
+
+The two remaining scalar constraints have zero first variation,
+since $\{E,\fbar\}=\{J,\fbar\}=0$. Their quadratic coefficients
+are
+\begin{align}
+ B_E(g)&=-\tfrac12\int d_1(g)\{g,E\}\dz
+                          -\tfrac1{8\pi}\|F_{d_1(g)}\|_2^2,
+                                  \label{BE}\\
+ B_J(g)&=-\tfrac12\int d_1(g)\{g,J\}\dz .\label{BJ}
+\end{align}
+Indeed the second term in the distribution expansion is
+$\{g,\{g,\fbar\}\}/2$ and integration by parts gives the signs.
+We construct four generators in the joint linear kernel,
+each odd under $R$, whose quadratic pairs have signs
+\[
+                (+,0),\qquad (0,+),\qquad (0,-),
+                \qquad (-,*) .
+\]
+Rescale the first three to unit nonzero magnitude. There are
+no mixed coefficients between the four.
+
+\begin{enumerate}
+\item On a low energy interval below the weight support take
+$g=x_1x_2\chi(E)$ for a smooth cutoff. The first variation
+$G'(E)\{g,E\}$ is odd in $v$ and has zero density.
+Its kinetic quadratic coefficient is positive and $B_J=0$
+by parity. Infinitely many independent choices with disjoint
+energy supports allow the finite linear conditions to be imposed.
+\item On disjoint regular patches of opposite sign take
+$g=\chi(E,j)L_1L_2J$. These generators commute with $E$ and
+$d_1=\eps w\{g,J\}$ is odd in $v$. Thus $B_E=0$ and
+$B_J=-\eps\int w|\{g,J\}|^2\dz/2$ has the opposite sign to
+$w$. Use disjoint subpatches within each patch and take a
+nonzero linear combination in the joint kernel. Strictness
+is preserved by disjointness.
+\item In a further disjoint patch with $w$ of one strict
+sign take $g=\chi(E,j)L_1L_2$. Again $\{g,E\}=0$. Now
+$d_1=\eps w\chi(L_1^2-L_2^2)$ up to an overall sign.
+Choose nonnegative cutoffs on subpatches with pairwise
+disjoint radial ranges if available, or use the following
+nested construction. Inside a turning-radius rectangle
+take disjoint small subpatches with strictly increasing,
+separated upper turning radii, all lower turns below the
+smallest upper turn. The two simple turning equations
+give independent coordinates since their determinant
+in $(E,j^2)$ has modulus twice the difference of the
+squared turns. At fixed $x$ the azimuthal average of
+$L_1^2-L_2^2$ is
+$j^2(\widehat x_2^2-\widehat x_1^2)/2$. Each resulting
+density is nonzero on a radial interval beyond all
+preceding supports, by fixed sign and positivity of the
+velocity measure there. These densities are independent.
+A nonzero combination killing the linear constraints
+therefore retains nonzero force and $B_E<0$.
+\end{enumerate}
+The local mixed coefficients vanish by disjointness and
+only the fourth variation has nonzero density. All the stated
+parities follow from the formula for $L(Rz)$.
+
+Denote these generators by $g_i$ and put $B=(B_E,B_J)$.
+There is a combination $g_*=\sum t_i g_i$ with $B(g_*)=0$
+and every $t_i>0$. Fix $t_4=1$, balance the first component
+by $t_1$, then choose $t_2,t_3$ positive with the required
+difference of squares. Variation in $g_1,g_2$ has invertible
+two-dimensional derivative there.
+For $y=r s$, $\|s\|=1$ in an invariant Euclidean norm on $Y$,
+use the ansatz
+\[
+ g=r\left[A(u,m)+D_0(g_*+p_1 g_1+p_2 g_2)\right]
+\]
+with $D_0$ a large fixed constant. Divide the first equations
+$(P d(g),M d(g))=(rs,0)$ by $r$ and the energy and spin changes
+by $r^2D_0^2$. At $r=0$ these equations extend smoothly to
+$(u,m)=(s,0)$ and
+$B(g_*+p_1g_1+p_2g_2+D_0^{-1}A(u,m))=0$.
+First solve at $D_0^{-1}=0$, then for large fixed $D_0$
+uniformly on the compact sphere. The derivative is block
+triangular and invertible. Apply the implicit function theorem
+again for small $r$. The local solutions agree by uniqueness
+in the uniform small neighborhood. They are equivariant under
+$R$ since the two scalar constraints are invariant, the
+auxiliary generators are fixed by $g\mapsto-g\circ R$ and
+$A$ is equivariant. Multiplication by $r$ gives Lipschitz
+dependence through zero by bounded sphere and radial derivatives.
+For $Y=0$ take $g=0$. This proves the lemma.
+\end{proof}
+
+\section{The construction on a long interval}
+Fix $\beta$ as in \eqref{gaps} and write
+\[
+ r(t)=e^{-\beta(T-|t|)},\qquad b(t)=\delta r(t),
+                    \qquad -T\le t\le T .
+\]
+Constants may depend on the cut, star and weight, never on $T$.
+We prescribe $a_\pm\in Y_\pm$ with $\|a_+\|+\|a_-\|\le\delta$.
+They will be the projections at $\pm T$ of a corrected linear
+variable. The correction removes the derivative loss of a
+nonlinear Vlasov source.
+
+\subsection*{Forced solutions}
+For continuous trial paths $h(t)\in\X$ and a central coordinate
+$y\in Y$ assume
+\begin{equation}\label{ball}
+ \|h(t)\|_{C^\alpha}\le M b(t),\qquad |y|\le M b(0).
+\end{equation}
+Here $M$ will be fixed large before choosing $\delta$ small.
+Use $Z_h(s;t,z)$ for the characteristic at $s$ with endpoint
+$z$ at $t$ under force $F_*+F_{h(t)}$.
+On fixed negative energy collars we use the bounds
+\begin{equation}\label{flow}
+ \|D_z\Phi_t\|\le C(1+|t|),\qquad
+ \|D_z^2\Phi_t\|\le C(1+|t|)^4,\qquad
+ \|D_z Z_h(s;t,\cdot)\|\le C_\eta e^{\eta|t-s|}.
+\end{equation}
+The first two are the stellar flow estimates of \cite[Section 6]{XVI}.
+After two radial periods the return is a rotation with axial
+vector $2H(E,j)L$, where the apsidal advance is $\pi+jH$.
+The return matrix and period have bounded phase derivatives,
+including in the limit of a diameter, by the turning-node
+estimates there. Keeping the integer number of double returns
+fixed under local differentiation gives the first bound.
+Variation of the first variational equation gives the second.
+For the third, choose a block length $l$ so
+$C(1+l)+1<e^{\eta l}$. On each block the true derivative
+differs from the stellar derivative starting at the same point
+by at most one for $\delta$ small, by the force $C^1$ estimate
+and Gronwall. Multiplying blocks in either direction gives
+the result, for any fixed $\eta>0$. We take $\eta$ sufficiently
+small relative to $\beta$ and the spectral margins below.
+
+Use several nested negative sublevels between $\overline\OO$
+and $K$, and an enlarged negative collar beyond $K$.
+Along the trial flow $\dot E=v\cdot F_h$.
+Since $\int_{-T}^T b(s)\dd s\le 2\delta/\beta$, a first-exit
+argument keeps trajectories meeting $\overline\OO$ inside the
+innermost collar and trajectories meeting $K$ inside the enlarged
+one. Thus \eqref{flow} is used with a fixed margin.
+For $s$ between $0$ and $t$ we have
+$b(s)=b(t)e^{-\beta|t-s|}$ even on the negative half.
+Integrals with negative upper limit below are oriented.
+
+Define the exact prescribed response $H$, its free linear part
+$R_0$ and remainder $N$ by
+\begin{align}
+ H(t,z)&=(\fbar+d_y)(Z_h(0;t,z))-\fbar(z)\notag\\
+       &=d_y(Z_h(0;t,z))+
+          \int_0^t(\BB h(s))(Z_h(s;t,z))\dd s,\label{pres}\\
+ R_0(t)&=S_0(t)d_y+\int_0^t S_0(t-s)\BB h(s)\dd s,
+                      \qquad N=H-R_0.\notag
+\end{align}
+All three vanish outside the inner collar.
+The estimates we will use are
+\begin{align}
+ \|H(t)\|_{C^1}&\le C_M b(t)^\theta,\quad
+ \|N(t)\|_\infty\le C_M b(t)^{1+\theta},\quad
+ \|N(t)\|_{C^\alpha}\le C_M b(t)^{1+\alpha},\label{small}\\
+ \|N_1(t)-N_2(t)\|_\infty&\le C_M\, d\,r(t)b(t)^\alpha,\label{lip}\\
+ d&=\sup_t\frac{\|h_1(t)-h_2(t)\|_\infty}{r(t)}
+                        +\frac{|y_1-y_2|}{r(0)}.\notag
+\end{align}
+For the first estimate, for $A=E$ and $A=wJ$ use
+\[
+ A(Z_h(0;t,z))-A(z)
+      =-\int_0^t (F_{h(s)}\cdot\partial_v A)(Z_h(s;t,z))\dd s .
+\]
+Its derivative costs at most
+$C_M b(t)\int_0^\infty e^{-(\beta-\eta)u}\dd u$
+by \eqref{flow}, and the same supremum bound uses $\eta=0$.
+With these two invariant differences, the composition
+estimate in Section~6 of \cite{XVI} for the cutoff $G$
+gives $C_M(b(t)+b(t)^\theta)$ even across the surface.
+The transported $d_y$ costs
+$C_M b(0)e^{\eta|t|}\le C_M b(t)$.
+For the two estimates on $N$, differentiating the intermediate
+composition $\Phi_{s-u} Z_h(u;t,z)$ gives
+\[
+ |Z_h(s;t,z)-\Phi_{s-t}(z)|\le C_M(1+|t-s|)b(t)
+\]
+for $s$ between zero and $t$. Apply this to $d_y$ and
+$\BB h(s)$ in \eqref{pres}, using their $C^\theta$ norms
+$O_M(b(0))$ and $O_M(b(s))$. This gives the supremum estimate.
+Both $H,R_0$ have $C^\theta$ norm $O_M(b(t))$ by direct
+integration in \eqref{pres} with \eqref{flow}, since
+$\theta\eta<\beta$. The geometric mean of the two
+increment bounds, $2\|N\|_\infty$ and
+$[N]_\theta|z-z'|^\theta$, gives exponent
+$(1+\theta+1)/2=1+\alpha$ on $b(t)$ in \eqref{small}.
+
+For \eqref{lip} let $g=h_1-h_2$ and $Z_1=Z_{h_1}$.
+Transport the second prescribed solution along the first flow.
+Subtracting the free difference gives
+\begin{align*}
+ N_1-N_2={}&(d_{y_1}-d_{y_2})(Z_1(0;t,z))
+                     -(d_{y_1}-d_{y_2})(\Phi_{-t}z)\\
+ &+\int_0^t[(\BB g(s))(Z_1(s;t,z))
+                     -(\BB g(s))(\Phi_{s-t}z)]\dd s\\
+ &-\int_0^t(F_{g(s)}\cdot\partial_v H_2(s))(Z_1(s;t,z))\dd s .
+\end{align*}
+The first line uses the Lipschitz section into $C^1$ and the
+displacement estimate, the second uses
+$\|\BB g(s)\|_{C^\alpha}\le C d r(s)$, and the third uses
+\eqref{small}. More precisely, after factoring out $C_M d r(t)$,
+the three bounds are respectively
+\[
+ \begin{gathered}
+ (1+|t|)e^{-\beta|t|}b(t),\qquad
+ b(t)^\alpha\int_0^\infty e^{-\beta u}(1+u)^\alpha\dd u,\qquad
+ b(t)^\theta\int_0^\infty e^{-(1+\theta)\beta u}\dd u .
+ \end{gathered}
+\]
+This proves \eqref{lip} without derivatives of $g$.
+
+\subsection*{The two end conditions}
+Use $N$ from the input $(h,y)$. Write $G_N=\BB N$ and set
+\begin{equation}\label{tails}
+ w_\pm(t)=\UU(t\mp T)a_\pm+
+              \int_{\pm T}^t\UU(t-s)P_\pm G_N(s)\dd s,
+ \qquad y'=w_+(0)+w_-(0).
+\end{equation}
+Complete the update by
+\begin{equation}\label{center}
+ w_0(t)=\UU(t)P_0 d_{y'}+
+           \int_0^t\UU(t-s)P_0G_N(s)\dd s,\qquad
+ w=w_++w_-+w_0,\qquad h'=w+N .
+\end{equation}
+In particular $w(0)=d_{y'}$. For the exterior integrals,
+$r(s)/r(t)\le e^{\beta|s-t|}$ is absorbed by $\beta_1$.
+For the middle integral the ratio equals $e^{-\beta|s-t|}$
+and absorbs $\beta_0$. Thus \eqref{gaps} and \eqref{small} give
+\[
+ |y'|/r(0)+\sup_t\|w(t)\|_\infty/r(t)
+          \le C\delta+C_M\delta^{1+\theta}.
+\]
+The term from $P_0 d_{y'}$ uses the Lipschitz section, with
+constant independent of $M$. Also
+\begin{equation}\label{free}
+ w(t)=S_0(t)d_{y'}+\int_0^t S_0(t-s)\BB(w+N)(s)\dd s
+\end{equation}
+since $w$ solves $\partial_t w=\LL w+\BB N$ in the mild sense.
+This gives the same estimate on $w$ in $C^\alpha$ by the free
+polynomial bound and the bounded-to-H\"older estimate for $\BB$.
+No spectral bound in a H\"older space is needed.
+First choose $M$ large and then $\delta$ small to preserve
+\eqref{ball}. By \eqref{lip} and the same integrals the output
+distance is at most $C_M\delta^\alpha d$, less than $d/2$.
+The input set is complete in this metric by passing to the limit
+in the spatial H\"older inequalities. Hence there is a unique
+fixed point within this ball for these data and this section.
+
+At the fixed point \eqref{free} says $w=R_0$, so $h=H$ is
+the exact nonlinear response. It gives a nonnegative classical
+solution by \eqref{pres} and the continuity of the force in
+time into $C^1$ (kernel subtraction with a fixed uniform
+H\"older bound). It extends globally by \cite{Pf}. The central
+datum has precisely the stated constraints by Lemma~\ref{section}.
+In particular it is a smooth interior addition even when the
+stellar cutoff has no second derivative. If $a_-=\RR a_+$,
+the iteration commutes with simultaneous time reversal and
+$\RR$ by \eqref{pres}--\eqref{center}. Take invariant norms
+or symmetrize the defining ball. Uniqueness proves \eqref{rev}.
+
+\section{Shadowing prescribed solutions}\label{shadow}
+We give the error argument because convergence at the ends alone
+would give weaker information than \eqref{in}--\eqref{out}.
+
+Choose the cut $\beta$ below both given decay rates. By first
+restricting each tail further, arrange that its support is
+strictly inside $K$ and its perturbation $u$ on the outgoing
+side obeys $\|u(s)\|_{C^1}\le \delta' e^{\sigma s}$ for $s\le0$,
+with $\sigma>\beta$ and $\delta'$ arbitrarily small. The support
+assertion follows because every occupied characteristic has
+fixed positive value, so in the remote past it enters $\OO$.
+The integral of $|v\cdot F_u|$ is uniformly small by compact
+confinement. Reverse the incoming side for the same argument.
+We will remove the restriction to later tails at the end.
+
+Use as outgoing coordinate
+\[
+ a_+=P_+\int_{-\infty}^0 S_0(-s)\BB u(s)\dd s .
+\]
+Use the corresponding coordinate for the reversed incoming
+solution, transformed by $\RR$ into $Y_-$. These are independent
+and have total size at most $\delta$ if $\delta'$ is small.
+For a reversed pair the coordinates are related by $\RR$.
+At the fixed point \eqref{tails} gives, for any fixed
+\[
+              \beta<\lambda<\min(\beta_1,(1+\theta)\beta,\sigma),
+\]
+\begin{equation}\label{mid}
+ |y|\le C\delta e^{-\lambda T}.
+\end{equation}
+Indeed on the positive side the integral at zero is bounded
+by $C_M\delta^{1+\theta}\int_0^T e^{-\beta_1 s}
+ e^{-(1+\theta)\beta(T-s)}\dd s$, and similarly on the negative.
+
+On $0\le t\le T$ put $u_T(t)=u(t-T)$ and $q=h-u_T$.
+Define
+\[
+ W(t)=S_0(t)q(0)+\int_0^t S_0(t-s)\BB q(s)\dd s,\qquad
+ E_q=q-W,\qquad A_q=\sup_{0\le t\le T}\|q(t)\|_\infty/r(t).
+\]
+Here $E_q$ is a phase function. The difference identity used
+for \eqref{lip} applies to these two exact solutions with the
+second initial perturbation $u(-T)$. Bound the first line by
+$2\|q(0)\|_\infty$ and the last by the small $C^1$ norm of
+$u_T$. By \eqref{mid},
+\begin{equation}\label{ineq}
+ \sup_{[0,T]}\|E_q(t)\|_\infty/r(t)
+             \le C\delta e^{-(\lambda-\beta)T}
+                                 +C_M\delta^\alpha A_q .
+\end{equation}
+By construction $P_+ w(T)=a_+$. Subtracting the free linear
+part for $u_T$ gives
+\[
+ P_+W(T)=P_+\left[\int_{-\infty}^{-T}S_0(-s)\BB u(s)\dd s
+                                      -S_0(T)u(-T)\right].
+\]
+This is $O(\delta e^{-\sigma T})$. Propagate
+$\partial_t W=\LL W+\BB E_q$ from $T$ on $P_+$ and from
+zero on $1-P_+$. The latter has forward bound $Ce^{\beta_0 t}$
+and $W(0)=q(0)$. The same weighted integrations as before
+and \eqref{ineq} yield
+\[
+ A_q\le C\delta e^{-(\lambda-\beta)T}+C_M\delta^\alpha A_q .
+\]
+Absorb the last term. Reversing proves the incoming estimate.
+
+\paragraph{First derivatives.}
+Put $\ell=\lambda-\beta>0$. Kernel subtraction with bounded
+density derivatives gives $\|F_q\|_{C^1}\le C e^{-\ell T/2}$
+uniformly. The two true forces have uniformly $1/2$-H\"older
+first derivatives by the bounded density Lipschitz norm
+(split the differentiated kernel at the distance of the two
+observations and use the resulting logarithmic modulus).
+Choose $\eta>0$ in \eqref{flow} much smaller than
+$\min(\ell,\beta)$, making the tail data smaller if needed.
+The difference of the two backward flows over lengths at most
+$T$ is at most $C(1+T)e^{\eta T}e^{-\ell T/2}$ by transporting
+one flow along the other. In the variational equation the
+coefficient difference is bounded by $C e^{-\ell T/2}$ plus
+a constant times the square root of this displacement. Variation
+of constants between the two fundamental matrices costs at
+most $C(1+T)e^{2\eta T}$. Thus the first derivative difference
+also decays exponentially. Composing the two initial data
+with these flows uses only $\fbar\in C^{1,\theta}$ and
+$\|d_y\|_{C^1}+\|u(-T)\|_{C^1}\le C e^{-\lambda T}$.
+For example take $\eta<\theta\min(\ell,\beta)/100$ to absorb
+also the product of a $\theta$-power displacement with one
+flow derivative. This proves exponential $C^1$ shadowing.
+
+Finally truncate both given half-orbits by the same fixed
+time $S$, apply the argument with length parameter $T-S$,
+then continue each end for $S$. The exponential error persists,
+possibly with a smaller exponent. Here are details of this
+last regularity point. Each prescribed orbit is uniformly
+$C^{1,\nu}$ in phase on the retained fixed pieces for some
+$\nu>0$. On its small tail the maps
+$\Phi_{t-s} Z_u(s;t,\cdot)$ converge in $C^1$ exponentially
+in $t-s$ as $s\to-\infty$, since the derivative of this
+composition in $s$ is
+\[
+ D\Phi_{t-s}(Z_u(s;t,z))(0,F_{u(s)}(\pi_x Z_u(s;t,z))) ,
+\]
+with $\pi_x$ spatial projection. Use \eqref{flow} and exponential
+$C^1$ force decay. For integer travel length $n$ their
+$C^{1,1/2}$ norms on collars are at most $Ce^{C n}$ by the
+variational equation, uniform force derivative modulus and
+the stellar second derivative bound. Interpolate consecutive
+differences between $C^1$ and $C^{1,1/2}$, then sum for
+a small positive exponent. Transport from the past identifies
+the distribution with $\fbar$ composed with the limiting map.
+This proves the claimed modulus on the tail and finite-time
+composition propagates it. For a fixed continuation interval,
+stop at larger support and derivative bounds than those of the
+prescribed solution. Supremum errors then obey Gronwall by
+transporting the reference distribution with the other flow.
+Kernel subtraction and the same derivative comparison as above
+give exponential $C^1$ closeness on that interval, with constants
+depending on $S$. The strict margins close the stopping argument.
+This proves Theorem~\ref{pass} including confinement. Connectedness
+follows by transport of $\OO$.
+
+\section{What it takes to return}
+The previous theorem prescribes a visit in the order
+incoming, then outgoing. Reversing that order requires
+a different argument. Here is an obstruction at every
+fixed positive spectral cut.
+
+\begin{proposition}[Local exit]\label{exit}
+Fix the cut \eqref{gaps}. There is $\rho_\beta>0$ such that
+a nonconstant solution approaching $\fbar$ in the past
+at a $C^1$ exponential rate strictly greater than $\beta$,
+with support in $K$ there, must leave
+\[
+    \{f:\supp f\subset K,\ \|f-\fbar\|_{C^1}<\rho_\beta\}
+\]
+in forward time. Until it leaves, sufficiently far along
+the past tail its $P_+$ coordinate dominates its complement
+and expands under unit steps in a fixed equivalent norm.
+On any full orbit remaining in that neighborhood with
+$\|f-\fbar\|_{C^1}\le\rho\le\rho_\beta$ at all times,
+\[
+ \sup_t\|P(f(t)-\fbar)\|_\infty
+     \le C_\beta \rho\sup_t\|f(t)-\fbar\|_\infty .
+\]
+\end{proposition}
+\begin{proof}
+For $h=f-\fbar$ on one such unit interval, Duhamel with
+source $-F_h\cdot\nabla_v h$ gives
+\[
+ h(t+1)=\UU(1)h(t)+e(t),\qquad
+ \|e(t)\|_\infty\le C\rho\|h(t)\|_\infty
+\]
+by Gronwall. Use equivalent norms on $Y_+$ and $(1-P_+)\X$
+giving lower expansion $b>e^\beta$ on the former and
+upper growth $a<e^\beta$ on the latter. For instance use
+the supremum of $b^n\|\UU(-n)v\|$ on the first and of
+$a^{-n}\|\UU(n)v\|$ on the second for $n\ge0$, with rates
+strictly within the margins of \eqref{gaps}.
+Write the two norms as $p,q$. Then $p\ge q$ is forward
+invariant and $p$ grows by at least $b-C'\rho>e^\beta$
+inside it. If at some time outside the cone, all preceding
+integer times still in the small past tail are outside by
+contraposition. There $q$ grows by at most $a+C'\rho<e^\beta$.
+Propagating from $-n$ relative to the given time contradicts
+the assumed decay. Thus the cone holds on the whole connected
+small interval from the past. Indefinite expansion is impossible
+for a bounded nonzero solution. For the last assertion use
+Duhamel from the future on $P_+$ and from the past on $P_-$,
+integrating \eqref{gaps} against the small source.
+\end{proof}
+
+The threshold may collapse at small cuts. The exit concerns
+phase support or first derivatives or values. It does not
+guarantee a specified field amplitude at that exit.
+
+\section{One orbit with repeated changes at its current scale}
+We now address a different quantifier. We will observe one
+orbit forever. Choose the two separated populations of
+\cite[Theorem 9]{XVI} and fix a sufficiently small nonzero
+streaming amplitude. Let $\omega\ge0$ be locally bounded with
+$\omega(t)=o(t)$ as $t\to\infty$. We may increase it by
+$t/\log(2+t)$. For a forward solution use
+\[
+             \|f-\fbar\|_\omega=
+                  \sup_{t\ge0} e^{\omega(t)}\|f(t)-\fbar\|_{C^1}.
+\]
+
+\begin{theorem}[Repeated changes on one confined solution]\label{beats}
+There is one global classical solution with arbitrarily small
+$\|f-\fbar\|_\omega$, supported in a common negative sublevel
+for $t\ge0$, with connected positivity, and the energy,
+momenta, center and distribution of values of $\fbar$.
+There are disjoint intervals
+$I_n=[t_n,t_n+n p_n]$ tending to infinity, periods $p_n\to\infty$
+and sizes $A_n\downarrow0$ such that $e^{t_n/n}A_n\to\infty$ and,
+writing $F(t)=F_{f(t)}$,
+\begin{align}
+ \sup_{t\in I_n}\left|\frac{\|F(t)-F_*\|_2}{A_n}-1\right|
+                                  &\longrightarrow0,\label{size}\\
+ \sup_{t,t+p_n\in I_n}\ddist(F(t),F(t+p_n))&=o(A_n),\label{periodic}\\
+ \inf_H\left(\frac1{p_n}\int_{J_n}
+          \ddist(F(t),H)^2\dd t\right)^{1/2}&\ge c A_n\label{osc}
+\end{align}
+for every complete period $J_n\subset I_n$ of length $p_n$,
+with an absolute $c>0$ and arbitrary $H\in L^2_x$.
+One may start the sequence at $n=2$. In fact
+\[
+ \inf_{J_n\subset I_n,\ |J_n|=p_n}
+   \ \sup_{t,s\in J_n}\frac{\ddist(F(t),F(s))}{A_n}
+                         \longrightarrow\sqrt2 .
+\]
+The normalized fields
+$(F(t)-F_*)/A_n$ tend weakly to zero uniformly on $I_n$,
+even after arbitrary rotations. In particular they have no
+strongly convergent subsequence modulo rotations.
+\end{theorem}
+
+Thus during each run the size of the perturbation is nearly
+constant while its shape changes repeatedly, by a fixed
+fraction of its size. A change in amplitude alone would not
+give these conclusions.
+
+\subsection*{The input modes}
+We specify precisely the spectral input from \cite{XVI}.
+In angular order $m=2$ take distinct unstable eigenfrequencies
+$\zeta=x+i b$ accumulating at zero in $0<\arg\zeta<\pi/4$,
+with linear solutions $e^{-i\zeta t}h_\zeta$.
+The spatial potentials are degree two. In potential energy
+norm the equation on the radial coefficient $V$ is
+\begin{equation}\label{input}
+   (B-\eps m K_0/\zeta+O(|\zeta|))V=0 ,
+\end{equation}
+where $B\ge(2/5)\Id$ and $K_0$ is compact self-adjoint.
+These are the sector count and the closed sector estimate
+of \cite[Section 4]{XVI}, with $\eps$ fixed. The modes are
+in $\X$ by the phase reconstruction there. They may be used
+in the full space. Normalize the complex forces to unit $L^2$ norm.
+
+Multiplying \eqref{input} by $\zeta$ and testing against
+$V$ gives $b=O(x^2)$. In particular $b/x\to0$.
+The normalized radial coefficients tend weakly to zero.
+Indeed for $u=B^{1/2}V$ the equation reads
+\[
+  \eps m B^{-1/2}K_0 B^{-1/2}u
+                       =\zeta u+O(|\zeta|^2)\|u\|.
+\]
+Any weak limit belongs to the kernel on the left and projection
+onto that kernel gives a component $O(|\zeta|)\|u\|$.
+The norms of $u$ are bounded above and below by the force
+normalization. This proves the assertion including the case of
+a large kernel.
+
+\subsection*{Geometry of two rotating forces}
+A real quadrupole force is isometrically represented by a radial
+potential coefficient in a real Hilbert space $\mathcal H$
+tensored with the five-dimensional real harmonic space of
+degree two. Indeed the inner product of gradients separates
+by spherical orthogonality, with radial energy
+$\int (r^2 |V'|^2+6|V|^2)\dd r$ for unit area-integral
+normalization. Use orthonormal cosine and sine harmonics $e_1,e_2$
+of order two and $Y=(e_1+i e_2)/\sqrt 2$.
+For a unit complex radial vector $v$ put
+\[
+       C_v(\phi)=\operatorname{Re}(e^{i\phi}v\otimes Y).
+\]
+This has norm $1/\sqrt2$ and a common shift of phases
+is a rigid rotation.
+
+Use $[u,v]$ for the bilinear extension of the real radial
+inner product. For $C(u)=\operatorname{Re}(u\otimes Y)$ one
+has the exact identity
+\begin{equation}\label{rotation}
+ \sup_{S\in SO(3)}\la C(u),S C(v)\ra =
+                   \tfrac12\max(|[\bar u,v]|,\ |[u,v]|).
+\end{equation}
+Here $S$ acts by the induced rotation on the harmonic space.
+Indeed $Y$ is proportional to $(\widehat x_1+i\widehat x_2)^2$.
+Writing $S$ as an axial rotation, a tilt through $\iota$ about
+the second axis and another axial rotation, the two components
+of $S Y$ on $Y$ and $\bar Y$ have magnitudes
+$(1+\cos\iota)^2/4$ and $(1-\cos\iota)^2/4$. This follows by
+expanding the tilted square in $\widehat x_1\pm i\widehat x_2$
+and $\widehat x_3$. Expanding the real parts gives half the
+sum of the two radial products times those coefficients,
+with real parts taken and phases from the axial rotations.
+The magnitudes sum to at most one. At tilt zero or $\pi$
+only the desired term remains and its phase can be set freely,
+proving \eqref{rotation}.
+
+Multiply each mode by a scalar phase so $[v,v]\ge0$ and pass
+to a subsequence on which $[v,v]\to q\in[0,1]$. Choose a first
+mode $v_1$ sufficiently late and then a much later mode $v_2$
+so both $|[v_i,v_i]-q|$ and the two cross products
+$|[v_1,v_2]|,|[\bar v_1,v_2]|$ are at most $\eta$, with
+$\eta\to0$ in successive choices. Set
+\[
+ B(\phi)=C_{v_1}(\phi)+C_{v_2}(0),\qquad
+ D_q(\phi,\psi)^2=2-2\max\left\{
+ \left|\cos\frac{\phi-\psi}{2}\right|,
+ q\left|\cos\frac{\phi+\psi}{2}\right|\right\}.
+\]
+Uniformly, $\|B(\phi)\|=1+O(\eta)$, and by \eqref{rotation}
+the squared distance of its rotation orbit to that of
+$B(\psi)$ is $D_q(\phi,\psi)^2+O(\eta)$.
+In particular at zero and $\pi$ the distance tends to $\sqrt2$.
+Every rotated inner product at those phases tends to zero.
+This achieves the largest possible minimum distance for two
+unit quadrupoles, since averaging over rotations gives zero
+inner product. The separation persists on fixed arcs about
+zero and $\pi$ by the uniform phase derivative bound.
+
+For each \emph{fixed pair}, passing from rotations to arbitrary
+rigid motions in the comparison of $F_*+A B(\phi)$ and
+$F_*+A B(\psi)$ loses only $o(A)$ as $A\downarrow0$,
+uniformly in the two phases. Indeed only translations
+$|y|=O(A)$ can improve on the zero translation and identity
+rotation. The translates of $F_*$ are separated from it away
+from zero by decay of correlations and absence of periods.
+At zero their derivative is injective by sphericity and
+$F_*\in H^1$. Translation changes the perturbation by $o(A)$
+by compactness of the rotated phase family. The linear
+translation of $F_*$ is even and the quadrupole forces are
+odd. Project onto the odd part. The same proof compares
+$F_*+A B(\phi)$ with $F_*$. We will take $A$ small only
+after choosing the pair. No translation modulus uniform over
+the high modes is being assumed.
+
+\subsection*{Inserting a slower mode with a relative error}
+Use past time and apply $\RR$ at the end. We give the
+difference estimate which is needed when the two growth
+rates are very different. Suppose $u^0$ is an exact solution
+perturbation on $(-\infty,0]$, with common collar support,
+converging exponentially in phase $C^1$ at some rate $\sigma$.
+Allow $u^0=0$. Pick a growing eigenmode $h_z$ with
+frequency $z=x+ib$, $0<b<\sigma$. Fix
+\[
+   b<\gamma<\min(\sigma,(1+\alpha)b)
+\]
+away from the log moduli of the time-one spectrum. Denote the
+projections for growth above $\gamma$ and the remainder by
+$P_f,P_s$. Use the corresponding bounds \eqref{gaps} on $P_f$
+backward and $P_s$ forward with exponents straddling $\gamma$.
+After shifting the endpoint to a fixed sufficiently negative
+time, use the coordinate $\tau\le0$ from that endpoint.
+There are exact past solutions $u^\lambda$ for small complex
+$\lambda$, depending continuously at zero in every fixed
+subexponentially weighted phase $C^1$ norm, with
+\begin{equation}\label{relative}
+ u^\lambda(\tau)-u^0(\tau)
+   =\operatorname{Re}(\lambda e^{-iz\tau} h_z)
+                           +O_\X(|\lambda|e^{\gamma\tau}).
+\end{equation}
+Here and below the notation for $u^0$ uses the shifted
+argument. Constants may depend on the mode, cut and fixed shift.
+On the new tail $\|u^\lambda(\tau)\|_{C^1}\le C e^{\theta b\tau}$.
+
+For a proof, replace zero in the lower integration limit of
+\eqref{pres} by $-\infty$ and drop $d_y$. The integral for $H$
+is the limit of transporting $\fbar$ from the remote past.
+Indeed
+\[
+ \Psi_t=\lim_{s\to-\infty}\Phi_{t-s}Z_h(s;t,\cdot)
+\]
+exists in $C^1$ on collars by the derivative estimate in
+Section~\ref{shadow} with $C\delta e^{bs}$ in place of
+the exponential bound there. The limit has distance at most
+$C_M\delta e^{bt}$ from the identity in $C^1$.
+Consequently $\fbar+H=\fbar\circ\Psi_t$ on the collar
+and is transported by the prescribed force, with the same
+classical regularity across vacuum. The same estimates
+\eqref{small}--\eqref{lip} hold with $r(t)=e^{bt}$ and
+no initial term, by the very same integrals. Write $R_\infty$
+for the free linear integral from $-\infty$, and
+$N=H-R_\infty$. Define
+\[
+ Z[N](t)=\int_{-\infty}^t\UU(t-s)P_s\BB N(s)\dd s
+                 -\int_t^0\UU(t-s)P_f\BB N(s)\dd s .
+\]
+Put $a=P_f R_\infty[u^0](0)$, as small as necessary by the
+initial shift. The iteration on the tail is
+\begin{equation}\label{iter}
+ h\longmapsto \UU(t)a+\operatorname{Re}(\lambda e^{-izt}h_z)
+                                  +N[h]+Z[N[h]] .
+\end{equation}
+The first two terms are $O_\X((\|a\|+|\lambda|)e^{bt})$.
+They have the same estimate in $C^\alpha$ since each
+satisfies $v=R_\infty[v]$ by free Duhamel. Likewise
+$Z[N]=R_\infty[Z[N]+N]$ by decay and the mild equation.
+Thus \eqref{small} and \eqref{lip} give an invariant H\"older
+ball and a contraction in the weighted supremum metric.
+More explicitly the input difference of distance $d$ gives
+\[
+ \|N_1(t)-N_2(t)\|_\infty
+     \le C_M d\delta^\alpha e^{(1+\alpha)bt}
+     \le C_M d\delta^\alpha e^{\gamma t}.
+\]
+Both integrals for $Z$ preserve the last exponential bound.
+For the individual bounds on $Z$ use the same integration
+on $\|N(t)\|_\infty\le C_M(\delta e^{bt})^{1+\theta}$,
+then its free identity to obtain $C^\alpha$ control.
+Choosing $\|a\|+|\lambda|$ sufficiently small relative to
+$\delta$ proves contraction on the ball. A fixed point
+satisfies $h=H[h]$ by the free identities.
+
+At $\lambda=0$ the old solution is exactly the fixed point.
+Indeed $u^0=H[u^0]$ by past convergence, and
+$R_\infty[u^0]-Z[N[u^0]]$ solves the homogeneous linear
+equation. It is $O_\X(e^{\gamma t})$, so its $P_s$ part
+vanishes by propagation from the past and its $P_f$ part
+equals $\UU(t)a$. The contraction gives distance $O(|\lambda|)$
+from this point and the preceding difference bound now proves
+\eqref{relative}. The factor $|\lambda|$ in the error is
+essential. Continuity in $C^1$ on bounded time intervals
+follows from uniform convergence of forces and their derivatives
+by kernel subtraction, then convergence of flow derivatives on
+finite intervals and the uniform $C^1$ tail of $\Psi_t$.
+The bound $C e^{\theta b t}$ controls all fixed subexponential
+weights on the remote tail. Continue to the original endpoint
+for a fixed time by the finite-time argument of Section~\ref{shadow}.
+This proves the insertion assertion. In particular starting
+at zero gives the nontrivial outgoing examples needed in
+\eqref{collision}. Their leading force is a rotating real
+quadrupole, of norm $|\lambda|e^{b\tau}/\sqrt2$ with a
+strictly smaller error as $\tau\to-\infty$. The odd projection
+argument above prevents a translation from removing this term.
+One chooses the final time on this small tail.
+
+\subsection*{Choosing the two modes and the time of observation}
+\begin{proof}[Proof of Theorem~\ref{beats}]
+At stage $n$ start with an exponential past solution,
+initially the equilibrium. Choose a tolerance $\eta_n>0$
+tending to zero, always smaller than a sufficiently small
+absolute constant. Pick a first mode with $b_1$ below the
+current decay rate and $1/(2n)$, and with $x_1$ sufficiently
+small. Pick a second mode further down the sequence with
+$x_2<x_1/2$, $b_2<\theta b_1/2$, and the radial cross bounds
+above at tolerance $\eta_n$. Require
+\[
+   p_n=2\pi/(x_1-x_2)>n,\qquad
+         (b_1+b_2)n p_n<\eta_n .
+\]
+This is possible since $b_i\le C x_i^2$. Use distinct
+successively later modes. Insert the first with a nonzero
+coefficient so small that the change in the old path is as
+small as desired in the weighted norm. The new path has that
+mode as a leading term in $\X$ by \eqref{relative}, with
+an error exponentially smaller, and admits insertion of
+the second by the $C^1$ bound.
+
+Fix the second shift and use time $\tau$ from that endpoint.
+The leading term of the first path now has a fixed nonzero
+complex coefficient $a$ in this coordinate. Use the phase
+choices in the geometry argument, absorbing all changes in
+the coefficients. Choose arbitrarily large $S$ with
+$a e^{i x_1 S}=|a|$. In the second insertion take
+\begin{equation}\label{match}
+    \lambda=|a|e^{-(b_1-b_2)S}e^{-ix_2 S},\qquad
+                    A_n=|a|e^{-b_1 S}.
+\end{equation}
+On $\tau=-S+s$, $0\le s\le n p_n$, divide by $A_n$.
+The first error tends uniformly to zero as $S\to\infty$.
+For the second, \eqref{relative} gives an error bounded by
+$C_n e^{-(\gamma-b_2)S}$ after division, since the interval
+length is fixed before taking $S$ large. Thus the force on
+the interval, up to error at most $C\eta_n A_n$, is
+\[
+ F_*+A_n\left[C_{v_1}(-x_1 s)+C_{v_2}(-x_2 s)\right].
+\]
+We used the bounded force map from $\X$ to $L^2$ and
+replaced the two exponentials of growth by one using the
+period condition. By a time-dependent rotation the expression
+in brackets is $B(-(x_1-x_2)s)$. It repeats after $p_n$
+modulo rotation. The two fixed phase arcs occupy fixed
+fractions of every whole period and their fields have
+mutual rigid distance at least $c_0 A_n$ for some absolute
+$c_0>0$, increasing $S$ to use the translation estimate.
+For any $H$ the triangle inequality on pairs from those
+arcs gives \eqref{osc}, with a smaller absolute constant,
+by integration of the squared distances. The norm and
+period conclusions hold with errors $O(\eta_n)$ in units
+of $A_n$. The whole squared distance function in these units
+approaches $D_q^2$ uniformly in the two relative phases, by
+\eqref{rotation} and the translation estimate. In particular
+every full period has the asserted diameter limit. The normalized fields are weakly null uniformly
+after rotations because the angular space is finite dimensional
+and all new radial coefficients tend weakly to zero.
+
+The interval in reversed time starts at $t_n=S-np_n$
+plus the fixed shift to the original endpoint. We can take
+$S$ large enough to make these intervals disjoint, to make
+$A_n$ smaller than half the previous size, to have
+$e^{t_n/n}A_n>n$, and to make the second change arbitrarily
+small in the weighted norm. The constraints are compatible
+by \eqref{match}. Include the limit error by choosing nested
+closed balls of paths in the weighted $C^1$ norm. At each
+step keep the new center inside the previous open ball and
+take the radius less than $2^{-n}$ and sufficiently small
+that later changes of force on this fixed run are at most
+$\eta_n A_n$. This is possible by the common support bound
+justified below. Start inside any prescribed small ball.
+The resulting limit has all the stated estimates.
+
+For completeness, all paths can be kept on the same negative
+collar. During a new insertion first use a larger collar for
+the finite-time continuation. Up to the first exit from the
+smaller one the change of stellar energy is bounded by
+$C\|h\|_\omega\int_0^\infty e^{-\omega(t)}\dd t$ with the
+past version of the norm. All occupied trajectories start
+in the remote past with energy at most $e_0+o(1)$ by
+uniform convergence to $\fbar$. The integral is finite by
+our allowed increase of $\omega$ and smallness prevents exit.
+The weighted limit solves the equation by passing on bounded
+time intervals in phase $C^1$ and in the integrated equation.
+Conservation and the past limit give the stated invariants.
+
+Connected positivity requires a separate argument since it
+need not survive uniform convergence. For $s\le t\le0$ on
+collars the functions $y(s)=\Phi_{t-s} Z_h(s;t,z)$ solve
+\[
+ y'(s)=D\Phi_{t-s}(\Phi_{s-t}y)
+       (0,F_{h(s)}(\pi_x\Phi_{s-t}y)).
+\]
+By \eqref{flow} the $C^1_y$ norm of the right side is bounded
+by $C(1+t-s)^5\|h\|_\omega e^{-\omega(-s)}$ with small
+integral, uniformly in $t$. Gronwall and the first variation
+give a $C^1$ limit map close to identity. Multiply its
+displacement by a smooth cutoff equal to one on the occupied
+collar and zero outside a larger one. This gives a global
+diffeomorphism since the displacement has Lipschitz constant
+less than one, and its new part stays outside $\overline\OO$
+by the energy margin. The solution is $\fbar$ composed
+with this map by transport from the past. Thus positivity
+is connected. Apply $\RR$ and reverse time, preserving all
+estimates, and extend globally by classical existence.
+\end{proof}
+
+\section{A global restriction on the return}\label{global}
+So far the two tails have been joined in the order that
+passes \emph{through} a neighborhood of the equilibrium.
+For the opposite order there is a further constraint, which
+does not require the intermediate orbit to be small. We allow
+the two asymptotic stars to be different at the outset.
+
+Use subscripts $-$ and $+$ for two centered compact isotropic
+Lane--Emden stars in the same physical units, allowing different
+indices, normalizations and radii in the above range. Write
+\begin{equation}\label{two}
+ f_i=G_i(E_i)+W_i(E_i,j)\cdot L,\qquad i=-,+ .
+\end{equation}
+Here $W_i$ are smooth vector weights with compact regular
+support. Their directions may vary. Assume positivity precisely
+on $\OO_i=\{E_i<e_{0,i}\}$ and that at least one weight is
+nonzero. Total spin need not vanish in this section.
+Use the radial action
+\[
+ I(E,j)=\frac1\pi\int_{r_-}^{r_+}
+           \sqrt{2(E-U_*(r))-j^2/r^2}\dd r
+\]
+in the star in question. For regular actions write
+$E=E(I,j)$, $g(I,j)=G(E(I,j))$, $w(I,j)=W(E(I,j),j)$.
+For a shorter proof one may impose in both stars
+\begin{equation}\label{weakstream}
+             |w(I,j)|<\tfrac12|\partial_I g(I,j)| .
+\end{equation}
+This holds for every fixed compact regular weight after
+sufficiently small scaling. We give a separate argument below removing \eqref{weakstream}.
+
+\begin{theorem}[Rigidity of the two endpoints]\label{rigidity}
+Suppose a $C^1$ symplectic diffeomorphism $S:\OO_-\to\OO_+$
+satisfies $f_+\circ S=f_-$. Then the two underlying isotropic
+stars are identical, including their kinetic indices and
+scales, and throughout the occupied region
+\begin{equation}\label{preserve}
+          E_+\circ S=E_-,\qquad j\circ S=j,\qquad
+                       |w_+(I,j)|=|w_-(I,j)| .
+\end{equation}
+On every active action patch ($w\ne0$), projection of $L$
+onto the local direction of $w$ is preserved, using the
+corresponding direction on each side.
+The result holds even without \eqref{weakstream}.
+
+In particular this applies to any uniformly confined global
+classical orbit tending in phase $L^1$ to $f_\pm$ at the
+two ends, provided
+\begin{equation}\label{short}
+ \int_0^\infty(1+t)^5
+  \left(\|F_{f(t)}-F_{f_+}\|_{C^1}
+       +\|F_{f(-t)}-F_{f_-}\|_{C^1}\right)\dd t<\infty .
+\end{equation}
+Here $S$ is the particle scattering map. In this case
+\eqref{preserve} gives zero net change in the stellar energy
+and in the angular momentum magnitude of \emph{each} occupied
+trajectory. This is stronger than conservation of integrated
+moments.
+\end{theorem}
+
+Theorem~\ref{first} below proves the same work tests under
+weaker tail hypotheses by a different argument. It only
+requires differentiability on selected sets for the limiting
+correspondence.
+
+For two scalar weights times the same axial vector, equality of
+magnitudes means equality up to one sign on each connected
+component of the nonzero set. With exactly two such components
+and zero total spin, both signs must agree with each other
+because the two nonzero spin integrals cancel. Thus a rapid
+connection cannot switch between genuinely different members
+of this two-population family, even with a large excursion
+in between. A return to the same equilibrium or to its rotation
+is not excluded. For comparison with work on local uniqueness
+of equilibria under Hamiltonian changes, see \cite{Iac}.
+Our hypothesis here permits an arbitrary symplectic map
+between the two occupied regions.
+
+\subsection*{Actions and dense auxiliary orbits}
+We record the geometry used in the proof. For a regular central
+orbit, differentiation at simple turns gives
+\begin{equation}\label{actions}
+ I_E=\TT/(2\pi)>0,\qquad I_j|_E=-\Delta/(2\pi),\qquad
+        g_j/g_I=E_j/E_I=\Delta/(2\pi)\in(1/2,1),
+\end{equation}
+with radial period $\TT$ and azimuthal advance $\Delta$.
+The strict bounds and the limit $\Delta\to\pi$ at a diameter
+are the stellar geometry estimates of \cite[Section 2]{XVI}.
+They hold also on the outer energy boundary at nonzero
+noncircular $j$. To recall why, in $u=r^2$ divide
+$2u(E-U_*)-j^2$ by $(u-u_-)(u_+-u)$ to get a positive
+decreasing function $Q_0(u)$. It is a simplex average of
+$\pi\rho_*+\tfrac12\partial_u U_*$ at the three nodes,
+strictly decreasing by the density law. With
+$u_\theta=u_-+(u_+-u_-)\sin^2(\theta/2)$,
+\[
+ \TT=\int_0^\pi Q_0(u_\theta)^{-1/2}\dd\theta,\qquad
+ \Delta=\pi+j\int_0^\pi
+       \frac{Q_0(u_\theta)^{-1/2}-Q_0(0)^{-1/2}}{u_\theta}\dd\theta .
+\]
+The upper bound follows by Sturm comparison of the derivative
+of the reciprocal radius in azimuthal time, whose oscillator
+coefficient is $1+4\pi r^4\rho_*(r)/j^2$. These formulas
+also show $\TT(E,0)$ increases strictly with $E$, since
+the upper squared turn increases and $Q_0$ decreases in
+each node. The interior potential is analytic, including
+as a function of $u$ at zero by the central Lane--Emden series.
+The action and its inverse are analytic on the connected open
+domain of regular occupied actions by simple turns and the
+sine substitution. First and second derivatives of $E(I,j)$
+extend to the outer energy edge away from the radial and
+circular ends by the same formulas and $C^4$ potential
+regularity. The domain has the form $0<j<j_{\max}$,
+$0<I<I(e_0,j)$, with upper boundary strictly decreasing
+by \eqref{actions}. Indeed the circular radius is unique
+since $r^3 U_*'(r)$ is strictly increasing and circular
+energy increases strictly with radius.
+
+We use the flow generated by the \emph{distribution} $f_i$
+as an auxiliary Hamiltonian. It is conjugated exactly by
+$S$ by the chain rule and symplecticity. On an active patch
+set $a=|w|$, $n=w/a$, $J_n=n\cdot L$. In variables
+$(I,j,J_n)$ the auxiliary Hamiltonian is
+\[
+                       g(I,j)+a(I,j)J_n .
+\]
+For a fixed axis $n$, when $|J_n|<j$, the common levels
+of these three actions are three-tori. Their $2\pi$-periodic
+flows give a primitive basis of cycles. Indeed $j$ rotates in
+the orbit plane, $J_n$ rotates the normal about $n$, and
+$I$ advances one radial period subtracting its apsidal
+advance, by \eqref{actions}. The radial phase, in-plane
+angle and normal azimuth also show primitivity. The integrals
+of the Liouville form $v\cdot\dd x$ on these cycles, divided
+by $2\pi$, are exactly $I,j,J_n$. For the first, the azimuthal
+contribution $j\Delta$ is canceled by the subtracted rotation.
+The two rotations give their angular momenta directly.
+The same conclusions hold for an action-dependent axis.
+Locally choose a smooth family of rotations taking a fixed
+axis to $n(I,j)$, written as a product of exponentials of
+skew matrices. Each factor is lifted by the time-one
+Hamiltonian flow of $b(I,j)\cdot L$ with the corresponding
+axial vector $b$. It fixes $I,j$ and rotates $L$ as specified
+since $I,j$ commute with all $L_i$. This canonical lift
+preserves the periods of the Liouville form, as is seen by
+differentiating its pullback along a Hamiltonian flow. This
+also justifies using the action-dependent coordinate without
+omitting angle changes.
+
+On a dense set of these tori the auxiliary flow has dense
+orbits. Indeed a nonzero integer resonance identically on
+an open box would give, writing $D_c=c_1\partial_I+c_2\partial_j$,
+\[
+              D_c a=0,\qquad D_c g+c_3 a=0.
+\]
+If $(c_1,c_2)=0$ this contradicts activity. Otherwise
+$D_c^2 g=0$ on an open set and hence everywhere by analyticity
+of $g$ alone. At the outer energy edge divide the identity
+$G''(E)(D_cE)^2+G'(E)D_c^2 E=0$ by $G''(E)$ inside
+and take limits. Since $G'/G''\to0$, the result is
+$c_1+c_2\Delta/(2\pi)=0$ along the edge, impossible by
+the strict lower bound and diameter limit. Thus each
+resonance set is relatively closed and nowhere dense.
+Baire and the elementary density criterion for linear
+flows on tori give the assertion. Smooth, possibly
+nonanalytic weights suffice.
+
+\subsection*{The integer change of cycles}
+Take a connected active component in the two source actions
+and all $-j<J_n<j$ over it. Each dense three-torus is mapped
+onto a regular active three-torus in the target by conjugacy
+of orbit closures. At an inactive action the angular momentum
+vector is fixed by the auxiliary flow, since its derivative
+is the cross product of $w$ with $L$. The possible action
+derivatives of $w$ only affect in-plane motion. Such a closure
+has dimension at most two. At an active pole the same is
+true. At radial or circular actions the weights vanish in
+a neighborhood and there is at most a one-dimensional closure.
+
+Every source torus over the specified open component therefore
+maps to a full torus of fixed target actions and a circle of
+target normals, even if at first the target weight might vanish
+on some exceptional tori. Here are details of the limiting
+point. Choose dense tori approaching it. Their target $(I',j')$
+stay in the compact regular support of $w_+$, and a subsequence
+of target axes and heights converges. The corresponding
+level sets converge in Hausdorff distance to the entire
+limiting level set. One may parametrize them by rotating an
+in-plane orbit through all plane angles and the normal around
+its latitude circle. This parametrization is continuous in
+the turns and latitude, including at a pole by using a
+rotation of the reference axis. The same is true in the
+source. Continuity of $S$ on compact neighborhoods identifies
+the limiting set with the image. A genuine three-torus cannot
+map onto a two-torus, so the target normal circle is nondegenerate.
+
+Locally the target axis and signed height of that circle can
+be chosen continuously even at zero height or at a zero of
+$w_+$. Choose three points with noncollinear target normals
+and continue the three source points in a local trivialization.
+The plane through the three normals gives the axis up to sign.
+For each torus use the fixed-axis primitive cycles just described
+with its chosen axis. This gives continuous local cycle bases.
+The map $S$ preserves the integrals of the Liouville form
+because the difference of the pullback and the original form is closed
+and the source occupied set is star shaped about zero. For
+$C^1$ maps the same assertion follows by integrating the
+symplectic form over a spanning disk and using Stokes, or by
+$C^1$ approximation on the disk. Thus
+\begin{equation}\label{integral}
+                 (I',j',J')^\top=M(I,j,J_n)^\top,
+                 \qquad M\in GL(3,\mathbb Z).
+\end{equation}
+The cycle change is locally constant by continuity on integer
+homology. The first two rows are intrinsic, and the third is
+intrinsic up to sign by the normal-circle description. Equivalently
+any two local formulas on an open overlap agree, after possibly
+reversing the last row. Hence a single matrix, modulo this row
+sign, works throughout the connected component. No choice of
+orientation around loops is needed.
+
+Let $J_n\to\pm j$ at each fixed pair of interior actions.
+The source torus collapses to a two-torus. The same compactness
+argument forces $|J'|=j'$ in the limit, with $j'>0$ because
+the target actions stay in the compact regular support.
+Each source face therefore maps into one target face. The
+sign on a face is constant by connectedness and $j'>0$.
+The two faces cannot map into the same face by invertibility.
+The rows giving $j'\pm J'$ are primitive integer vectors since
+$M$ is unimodular. They vanish on the corresponding source
+faces, so they must be the two primitive forms $j\pm J_n$
+in some order, with positive signs by positivity inside.
+It follows that
+\[
+                 j'=j,\qquad |J'|=|J_n|,\qquad
+                 I'=c I+d j+e J_n,\quad c=\pm1,\ d,e\in\mathbb Z .
+\]
+At $J_n=0$, equality of the distribution values gives
+$g_-(I,j)=g_+(cI+d j,j)$. The negative $I$ derivatives force
+$c=1$, and the ratios in \eqref{actions} differ by the
+integer $d$, forcing $d=0$.
+
+\subsection*{Identifying the star and excluding shear}
+The two analytic $g$ agree on the intersection of the regular
+domains, since it is connected by the decreasing upper boundaries
+and they agree on an open set. To see that the domains
+coincide, observe that at any
+common $j$ unequal upper bounds would make one function vanish
+where the other is positive, and unequal $j_{\max}$ are
+impossible by continuity as the shorter bound shrinks to zero.
+At an interior point of the outer edge, the order of vanishing
+in the radial action distance to that edge is precisely $k$
+because $E_I=2\pi/\TT$ is finite and positive. Thus the
+indices coincide.
+
+The common limiting value at zero actions is
+$g_c=a_0 D_*^k$, $D_*=e_0-U_*(0)>0$. The central density is
+$C_k g_c D_*^{3/2}$ by velocity integration. The central
+harmonic frequency is $\nu_c=\sqrt{4\pi\rho_*(0)/3}$,
+so $E_I\to2\nu_c$ by the period formula. Hence
+$-g_I/g_c\to2k\nu_c/D_*$ determines $D_*$ uniquely, as it
+is a known positive multiple of $D_*^{-1/4}$.
+This determines $a_0$ and the Lane--Emden initial value problem
+for $e_0-U_*$. Its unique regular solution determines the
+radius and mass, and $U_*(\infty)=0$ determines $e_0$.
+Both underlying stars coincide.
+
+Now the shear $e$ in the first row must vanish. Under
+\eqref{weakstream} one can simply compare values at $J_n$
+and zero, divide by $|J_n|$ and pass to the limit. This
+gives $|e g_I|\le |w_-|+|w_+|<|g_I|$ at the same $(I,j)$.
+For the unrestricted argument take a small open set where
+both weights are active, which exists by the dense-torus
+argument. There the oriented identity reads
+\[
+   g(I,j)+a_-(I,j)J_n
+       =g(I+e J_n,j)+s\,a_+(I+e J_n,j)J_n,\qquad s=\pm1
+\]
+with fixed local sign. If $e\ne0$, take two derivatives in
+$J_n$ at fixed $I,j$, then view the result in the independent
+coordinates $(I'=I+eJ_n,j,J_n)$. We obtain
+\[
+ 0=e^2 g_{II}(I',j)+s\big(2e\,\partial_I a_+(I',j)
+                           +e^2 J_n\,\partial_I^2 a_+(I',j)\big).
+\]
+Thus $\partial_I^2 a_+=0$ there, and differentiation in $I'$
+gives $g_{III}=0$. Analyticity extends this to the whole domain.
+Being quadratic in $I$ is impossible unless $k=2$, by the
+outer vanishing order and $k>1$. For $k=2$ it would give
+$g(I,j)=C(j)(I(e_0,j)-I)^2$ and hence energy affine in $I$
+at every fixed $j$. This would make $\TT$ independent of
+energy, contrary to its strict increase at $j=0$ by continuity.
+This eliminates the shear in all cases.
+
+The active tori therefore preserve $I,j$ and the equality of
+values at all heights gives equality of weight magnitudes
+and preservation of the oriented projection. In particular
+the image is active on the whole component. Repeating with
+$S^{-1}$ identifies the active regions exactly. If only one
+weight was initially known to be nonzero, the dense orbit
+argument applied from that side already forces activity on
+the other side.
+
+\subsection*{The inactive region}
+On the open interior of the inactive action set the target
+weight vanishes by the preceding correspondence. The target
+energy equals the source energy by strict monotonicity of $G$.
+The auxiliary flow on each such regular source torus at
+\emph{fixed normal} is a rescaling of the stellar flow.
+For a dense set of actions the apsidal ratio is irrational,
+by analyticity, \eqref{actions} and the diameter limit.
+These two-tori map to full target two-tori at fixed normal.
+Indeed the image of the open inactive region is open and
+inactive, so the target weight and its derivatives vanish
+there. Nonregular target closures have dimension at most one.
+We explain
+how to extend the conclusion without assuming that angular
+coordinates are regular on a limiting diameter.
+
+Work over one connected component of the open inactive
+regular actions. Its inverse image in phase is open and
+connected by connectedness of the fibers and local triviality.
+Remove from this phase set the preimages of $j'=0$ and of
+the circular locus. They do not disconnect it. Indeed away
+from the central point the radial locus is smooth of
+codimension two (parallel position and velocity, using the
+nonzero one as axis), and so is the circular locus, by the
+two independent conditions of zero radial velocity and
+circular speed. The central point is excluded by the energy.
+A path in the open set can be perturbed to miss these
+submanifolds, for instance by local polygonal detours in
+coordinate charts, or by general position.
+
+At each remaining point the two-tori of nearby irrational
+actions through nearby points converge to the whole source
+two-torus. The target normal and turns converge by regularity
+at the chosen image point, so the image of this torus is the
+whole corresponding regular two-torus. The two cycle integrals
+now give $(I',j')^\top=M_2(I,j)^\top$ for a locally constant
+integer matrix. Connectedness gives a single matrix on the
+punctured phase set. Every such component has a boundary
+point inside the regular action domain, since there is a
+nonempty active region and the regular domain is connected.
+At any such boundary point there are active actions arbitrarily
+nearby. By continuity the target there is regular and has
+the same two actions. Their first derivatives in phase agree
+there too, by continuity from the active open set. Approaching
+from the inactive component we get
+$M_2\,\dd(I,j)^\top=\dd(I,j)^\top$, forcing $M_2=\Id$ by
+independence. Now pass by continuity over the removed loci,
+the remaining boundary actions and all degeneracies. This
+proves \eqref{preserve} without assigning a plane normal to
+a radial orbit.
+
+\subsection*{From a solution to a symplectic map}
+Let $Z(t;s,\cdot)$ denote the actual flow. At a sufficiently
+late positive time $t_0$ form the label
+\[
+       \Psi_+(z)=\lim_{s\to\infty}\Phi^+_{t_0-s} Z(s;t_0,z)
+\]
+on a compact negative collar strictly containing
+$\overline\OO_+$. Here $\Phi^+$ is the stellar flow of
+the target star. Use nested collars and the energy estimate
+with the integrable field difference. As in the last part of
+the proof of Theorem~\ref{beats}, the transformed vector
+field has $C^1$ norm bounded by
+$C(1+s-t_0)^5\|F_{f(s)}-F_{f_+}\|_{C^1}$.
+Indeed differentiating the inverse flow derivative produces
+a quartic factor times the linear derivative of the forward
+flow by \eqref{flow}. Differentiating the perturbation gives
+at most a quadratic factor. Use the positive half of
+\eqref{short} here and its negative half for the other label.
+The integral is small for large $t_0$. This proves $C^1$
+convergence, closeness to the identity and injectivity
+on an inner collar by the cutoff extension. The image contains
+$\overline\OO_+$ by the same extension and a fixed margin.
+Each approximating map is symplectic, hence so is the
+limit on the collar.
+
+One can already replace the fifth power by the second in
+this $C^1$ construction. The transformed field is Hamiltonian
+with Hamiltonian $(U_{f(s)}-U_{f_+})\circ\pi_x\Phi^+_{s-t_0}$
+by symplecticity, where $\pi_x$ takes position. Its Hessian
+is bounded by $C(1+s-t_0)^2\|F_{f(s)}-F_{f_+}\|_{C^1}$
+by the linear and improved quadratic bounds of Section~6
+of \cite{XVI}. The gradient costs only one power. Integrate
+on each half as above.
+
+On this collar $f(t_0)=f_+\circ\Psi_+$. Indeed use transport,
+invariance of $f_+$ under $\Phi^+$ and volume preservation
+to bound the integrated difference before taking the limit
+by $\|f(s)-f_+\|_1$. Equality is pointwise by continuity.
+All mass is already accounted for on the preimage of
+$\OO_+$, by equality of masses in the $L^1$ limit. Thus
+no positive particles are missed. The negative-time
+construction gives $\Psi_-$ at an early negative time
+$t_1$. Compose
+\[
+              S=\Psi_+\circ Z(t_0;t_1,\cdot)\circ\Psi_-^{-1}
+\]
+on the occupied regions. This is the required symplectic
+map and conjugates the values. Changing label times by
+stellar transports does not change $E,j$. These invariants
+of each label are exactly the limits along the corresponding
+physical trajectory by the label formulas. In particular
+with the common stellar field obtained above, every occupied
+trajectory satisfies
+\begin{equation}\label{work}
+ \int_{-\infty}^{\infty} v(t)\cdot(F_{f(t)}-F_*)(x(t))\dd t=0,
+ \qquad
+ \int_{-\infty}^{\infty} L(t)\cdot
+       \big[x(t)\times(F_{f(t)}-F_*)(x(t))\big]\dd t=0 .
+\end{equation}
+These are the changes of $E$ and $j^2/2$.
+This finishes the proof of Theorem~\ref{rigidity}.
+
+\section{A test without decay or confinement hypotheses}\label{aux}
+We now exclude some proposed returns without assuming any
+rate, or even that a limiting map exists. The exclusion will
+apply to two visits in either order, however long the intervening
+evolution. The topology in this section is phase $C^1$.
+This is substantially stronger control of the distribution than
+a bound on the force.
+
+For a positive-level closed orbit $z$ of the auxiliary Hamiltonian
+$h(x,v)$ of period $P>0$ (not necessarily minimal) set
+\begin{equation}\label{auxaction}
+       \mathcal A_P(h,z)=
+          \int_0^P[v\cdot\dot x-h(x,v)]\dd s,\qquad
+           \dot z=X_h(z)=(\nabla_v h,-\nabla_x h).
+\end{equation}
+The definition makes sense for any $C^1$ solution of this
+auxiliary ODE, even without uniqueness. When $h=f(t)$ the
+parameter $s$ here is independent of physical time $t$.
+Between any two finite physical times, transport is a $C^1$
+symplectic diffeomorphism preserving the distribution values.
+It conjugates the two auxiliary vector fields. The integral
+of $v\cdot\dd x$ on any closed curve is unchanged, by the
+spanning disk argument above on $\R^6$. Thus $P$, the
+distribution level and \eqref{auxaction} are preserved exactly.
+
+\begin{lemma}[A closed-orbit obstruction]\label{action}
+Let a compact nonnegative $h_0$ be smooth near a regular
+action torus at level $h_*>0$. In action and angle coordinates
+suppose $h_0=H(A)$ there, the angular variables have period
+$2\pi$, the cycle integrals divided by $2\pi$ are $A$, and
+\[
+    P\nabla H(A_*)=2\pi m,\quad m\in\mathbb Z^d,\qquad
+                         \det H''(A_*)\ne0 .
+\]
+Here the torus is full dimensional in an open symplectic
+chart (in our case $d=3$). Let $h_1$ be compact, $C^1$
+and smooth on its positive set. If a sequence of classical
+trajectories visits arbitrarily small $C^1$ neighborhoods of
+both $h_0$ and $h_1$ on each trajectory, then $h_1$ has an
+auxiliary closed orbit of period $P$, level $h_*$ and action
+\begin{equation}\label{crit}
+                     2\pi m\cdot A_*-P H(A_*) .
+\end{equation}
+For every fixed $h_1,P$ and lower level cutoff $c>0$ the set
+of possible actions in levels at least $c$ is compact and has
+Lebesgue measure zero.
+\end{lemma}
+
+\begin{proof}
+We give details of persistence under $C^1$ perturbations,
+since convergence of derivatives of the auxiliary vector
+fields is unavailable. Write $A=A_*+a$ and
+$\varphi=2\pi m s/P+\varphi_0+u(s)$, where $u$ is periodic
+of mean zero and $\varphi_0$ is a point of the angle torus.
+In these coordinates the primitive differs from $A\cdot\dd\varphi$
+by an exact form by the cycle normalization. The charts used
+below exist directly from the commuting circle actions described
+in Section~\ref{global}. Choose a smooth local section of their
+orbits and flow by the three angles. Contraction of the symplectic
+form with each angle direction gives its action differential
+with the Hamiltonian sign. The remaining discrepancy is a
+closed two-form in the actions alone, removed by translating
+the angles using a local primitive on the action ball.
+
+Let $D_*=H''(A_*)$ in this proof. Replace a perturbed Hamiltonian
+by the quadratic Taylor polynomial of $H$ at $A_*$ plus a
+cutoff times its difference from that polynomial. The cutoff
+is one for $|a|\le r$ and zero for $|a|\ge2r$. For sufficiently
+small fixed $r$ and $C^1$ error at most $r^3$, the added
+function $V$ has supremum $O(r^3)$ and first derivatives
+$O(r^2)$, with constants independent of the perturbation
+and $r$. Apart from the constant \eqref{crit}, the resulting
+functional is
+\[
+ \int_0^P
+ \left[a\cdot\dot u-\tfrac12 a\cdot D_*a
+       -V(a,2\pi m s/P+\varphi_0+u)\right]\dd s .
+\]
+Use real Fourier polynomials of degree at most $N$ for $a,u$.
+Keep $\varphi_0$ as a separate compact variable. In the $L^2$
+metric the Hessian of the quadratic part on the polynomial
+variables is invertible with a uniform inverse bound from
+$L^2$ into $H^1$. Indeed it sends $(a,u)$ to
+$(\dot u-D_*a,-\dot a)$. Solve the mean equation using
+$D_*^{-1}$ and the other equations by zero-mean integration.
+The derivative of the perturbation in the polynomial variables
+has $L^2$ norm $O_P(r^2)$ by orthogonal projection.
+
+For clarity, there is a critical point in every truncation.
+Split the polynomial variables into the negative and positive
+spaces of the Hessian. Take a large closed ball in the negative
+space at one fixed angle. Minimize the maximum of the functional
+over continuous maps of this ball into the full space that
+agree with the inclusion on its boundary. Every such image
+meets the zero set of the negative projection by degree.
+There the functional is bounded below by $-P\|V\|_\infty$,
+whereas the boundary is strictly below that by choice of
+radius. The inclusion gives a finite upper bound. If the
+intermediate minimax value were not critical, a thin closed
+band about it would have gradient bounded away from zero.
+Indeed outside a large ball the gradient grows by invertibility
+and the bounded perturbation, and the angle space is compact.
+A bounded locally Lipschitz descent field on the band is obtained
+by taking local unit descent directions and a partition of
+unity, with a cutoff in value inside a slightly larger band.
+Its flow lowers a near-minimizing image below the minimax
+value while fixing the boundary, a contradiction. This uses
+only continuity of the gradient.
+
+At the critical point the uniform inverse bound gives
+$\|a\|_{H^1}+\|u\|_{H^1}\le C_P r^2$. The cutoff is
+therefore identically one along the loop for $r$ small,
+by the one-dimensional Sobolev bound. Pass to a subsequence
+as $N\to\infty$ by weak $H^1$ and uniform convergence.
+Testing against every fixed Fourier polynomial, and including
+the angle variation for the missing mean equation, gives
+the Hamilton equations. Continuous right sides make the
+solution $C^1$. Along a sequence approaching $h_0$, take
+$r\downarrow0$ sufficiently slowly. We obtain orbits with
+levels tending to $h_*$ and actions tending to \eqref{crit}.
+
+Transport these loops to the other visit. The new levels
+are bounded away from zero, so all loops there lie in a
+fixed compact set by global uniform closeness to $h_1$.
+Their speeds are uniformly bounded. A subsequence converges
+uniformly and then in $C^1$ by the equation and gradient
+convergence. This proves the necessary action condition.
+
+Finally let $\varphi_s$ be the smooth auxiliary flow of
+$h_1$ on its positive set and $\lambda=v\cdot\dd x$.
+On initial points there define
+\[
+ A(z)=\mathcal A_P(h_1,\varphi_\cdot z)-
+             \lambda_z(\varphi_P z-z),
+\]
+using the path integral in \eqref{auxaction} also for open
+paths. The first variation of that integral is
+$\varphi_P^*\lambda-\lambda$. At any fixed point of
+$\varphi_P$ the differential of the subtracted term equals
+this same covector, so $A$ is critical and its value is the
+closed action. Sard's theorem proves the null-set assertion.
+Compactness follows from continuity on the compact superlevel
+and closedness of the fixed-point condition.
+\end{proof}
+
+\begin{theorem}[Pairwise exclusion of two visits]\label{cantor}
+Near each prescribed isotropic star one can choose
+for every $N\ge1$ a smooth family $f_s$ indexed by
+$s\in[-r,r]^N$, $r>0$, of distinct zero-spin equilibria
+of the form \eqref{eq} with two separated regular populations.
+They have identical fields, energy, center, momenta,
+even velocity moments, positivity set and phase distributions
+of values. Even the conditional distributions of values
+and integrated spin at fixed stellar energy agree.
+There is a constant $c_N>0$ such that for \emph{every}
+classical solution $f$, any two times $t,u$ in its domain
+and all parameters $s,s'$ in this box,
+\begin{equation}\label{separate}
+   \|f(t)-f_s\|_{C^1}+\|f(u)-f_{s'}\|_{C^1}
+                       \ge c_N |s-s'|_\infty .
+\end{equation}
+The inequality holds also for any two distributions related
+by a global $C^1$ symplectic diffeomorphism. In particular
+one can optimize the two visits separately over translations,
+boosts and simultaneous rotations. For any fixed compact
+nonnegative $C^1$ target smooth where positive, for almost
+every parameter there are neighborhoods of that member and
+the target which no trajectory visits both.
+
+Here proximity is to the underlying isotropic star, in any
+prescribed finite number of additive derivative norms. The
+result uses no limit in physical time, no uniform confinement
+hypothesis on the trajectory and no input about unstable
+spectrum.
+\end{theorem}
+\begin{proof}
+Use two patches of regular actions with disjoint radial
+ranges. In the first, a rectangle in $(E,j)$, use
+\[
+       u(E,j)=\int_{j_0}^j l\,\TT(E,l)\dd l,
+                        \qquad j=\ell(E,u).
+\]
+Restrict to a smaller $(E,u)$ rectangle. The invariant
+measure after averaging the angles and normal is
+$8\pi^2\dd E\dd u$ by radial time integration, and the
+normal has probability area measure. The signed addition
+to the star in this patch will be
+\[
+ \frac{J}{j}\,b(E)
+ \big[p(u)+\chi(u-c_1(E,s))+\chi(u-c_2(E,s))\big],
+\]
+where $s$ is the parameter. Use a positive interior bump
+$b$ on an energy interval and a positive interior bump $p$
+on a $u$ interval, flat and constant on a smaller interval.
+Use two disjoint translates of the same nonnegative compact
+smooth bump $\chi$ strictly inside that plateau, with one
+point of nonzero derivative. At $s=0$ take the centers
+constant and move the first by $s$. Choose the second to keep
+\[
+   \sum_{i=1}^2\int\ell(E,u)\chi(u-c_i(E,s))\dd u
+\]
+unchanged at every $E$ of the interval. The derivative in
+the second center is the integral of $\ell_u\chi>0$ on
+the bump by parts, uniformly positive on the compact energy
+interval. This defines a smooth center for small $s$, also
+on a slightly larger interval. Because $J/j$ is uniform
+on $[-1,1]$, translating the two disjoint bumps on the
+constant plateau preserves the conditional distribution of
+values. Averaging $L J/j$ gives $j e_3/3$ with $e_3$ the
+third coordinate vector. Thus the additional integral
+constraint preserves the conditional spin. Choose a fixed
+negative smooth weight in the other patch scaled to cancel
+total spin. Multiply all additions by one common small
+positive constant. This gives every stated equality and
+a common positive lower bound for the distribution on
+compact subsets of the patches. The first population has
+one connected positive action support and the other may be
+chosen with one connected negative support.
+
+We first arrange a band in which auxiliary resonances
+have an action varying strictly with the shift. Let $H_s(I,j,J)=g(I,j)+w_s(I,j)J$ in the first
+patch, using the scalar axial coefficient. Choose the patch
+so $g_{II}>0$ somewhere in it. This is possible near a
+diameter at an interior energy where $\partial_E\TT(E,0)>0$,
+by strict increase and smoothness, since then $E_{II}<0$,
+$G'<0$ and $G''>0$. By shrinking the first patch about such
+a regular point retain a second radially disjoint patch,
+for instance at smaller radii than its strictly positive
+lower turning radius. Place a flank of the first moving bump
+at this point with $\chi'<0$. Choose $b'/b$ there to arrange
+$\partial_E w_0|_j=0$, possible by multiplying the positive
+bump by an exponential of an affine function. Then
+$(w_0)_I=0$, $(w_0)_j|_I\ne0$ since $u_j|_E>0$ and the
+factor $1/j$ also decreases, and $\partial_s w_s|_0\ne0$.
+At $J=0$ the determinant of the three-action Hessian of
+$H_0$ is $-g_{II}((w_0)_j)^2\ne0$. Move slightly to
+$0<|J|<j$ retaining invertibility and now
+$\partial_s H_s|_0\ne0$.
+
+The frequency map is locally open by the inverse function
+theorem. Take $N$ points in this neighborhood with disjoint
+small energy windows and at each choose a nearby torus $A_i^*$
+with $\nabla H_0(A_i^*)=2\pi m_i/P_i$ for some $P_i>0$ and
+integer vector $m_i$, by density of rational directions.
+For each $i$, fix an open action box $V_i$ about $A_i^*$
+strictly inside the regular domain. Take these so small that
+the closed boxes are disjoint in energy, the frequency map
+has a Lipschitz inverse there and its frequency image meets
+$2\pi\mathbb Z^3/P_i$ only at the specified frequency, with
+positive distance to the other lattice points. These properties
+persist under small smooth perturbations, shrinking once
+if necessary, by closeness of the derivative to one invertible
+matrix on each box. Continue the selected tori by the
+implicit function theorem.
+
+Now let $s=(s_1,\ldots,s_N)$ shift the first center by
+$\sum s_i \xi_i(E)$ with smooth disjointly supported cutoffs
+equal to one on the respective boxes. The second center is
+adjusted by the same conditional spin equation. It is useful
+also to adjust the shape of the first moving bump once before
+fixing the family. Denote its $N$ adjustment parameters by
+$p_i'$ to distinguish them from the plateau $p$.
+At zero shift, choose small windows $U_i$ in $(E,u)$
+around the respective tori, strictly inside the first bump.
+Whenever $(E,u)\in U_i$ and the value of the distribution
+is within a small fixed tolerance of
+$h_i^*=H_0(A_i^*)$, the actions belong to $V_i$.
+Indeed $J$ is uniquely and continuously recovered from the
+value at these actions since the coefficient of $J$ is
+bounded below by a positive number locally. Retain this
+property for all small adjustments and shifts.
+
+Inside $U_i$ perturb the first bump by $p_i'\psi_i(E,u)$,
+where $\psi_i$ is smooth, compactly supported there,
+nonzero at the selected point and
+\[
+              \int\ell(E,u)\psi_i(E,u)\dd u=0
+                       \quad\hbox{for every }E .
+\]
+Subtracting a second bump with the proper smooth coefficient
+in the same window gives this normalization. Keep these
+adjustments small enough to preserve positivity. During
+the subsequent shifts translate each adjustment together
+with the first bump. The spin equation uses this adjusted
+bump in its first summand. The derivative in the second
+center is unchanged at zero shift and stays positive, and
+the desired unshifted spin is independent of the adjustments.
+Consequently the other population is unchanged at every
+parameter and all the equalities of distributions and
+moments above still hold.
+
+\paragraph{Isolating the critical action.}
+For the continued torus of index $i$ denote its action by
+$\mathcal A_i$. Under any scalar variation $\tau$ of the
+parameters the formula
+\[
+ \mathcal A_i=2\pi m_i\cdot A_i-P_i H(A_i),\qquad
+              \partial_\tau\mathcal A_i=-P_i\partial_\tau H(A_i)
+\]
+holds by the frequency equation. In particular the derivatives
+in $p_i'$ and $s_i$ are nonzero near the original choice,
+by the construction and $J\ne0$. Other coordinates have
+no effect there by disjointness of the windows.
+
+Fix all adjustments except $p_i'$ and set all shifts to
+zero. Let $c>0$ be a common lower bound strictly below the
+selected levels throughout a small parameter box. Every
+period-$P_i$ orbit of level at least $c$ outside $U_i$
+has action in a compact null set independent of $p_i'$.
+Indeed $E,j$ are conserved by the auxiliary scalar axial
+Hamiltonian, so orbits missing $U_i$ stay unchanged when
+$p_i'$ is set to zero. Use the entire compact action set
+of that reference Hamiltonian above $c$ in Lemma~\ref{action}.
+Thus for almost every $p_i'$ the selected action is outside
+this compact set. Apply Fubini to choose all adjustments
+simultaneously for the finite list. Measurability follows
+from compactness of the positive-level loops, as in the proof
+of the lemma. At the resulting zero-shift equilibrium,
+every auxiliary loop with period $P_i$, the selected level
+and the selected action is on the chosen torus. It must
+meet $U_i$, hence lies in $V_i$, where only the one
+frequency vector and one action point are possible.
+
+\paragraph{Quantitative separation.}
+Fix these adjustments. For some sufficiently small closed
+box of shifts and small fixed tolerances, every $P_i$ loop
+of a distribution $h$ sufficiently close to a member in
+$C^1$, with level and action within the tolerances of the
+zero-shift selected values, stays in $V_i$ and has winding
+$m_i$. Otherwise take shifts, errors and tolerances tending
+to zero. Uniform positivity of the tested levels keeps
+the loops on a common compact phase set, since the distributions
+are uniformly close to the compact base. Compactness of the
+loops and convergence in $C^1$ give a limiting base loop
+of the selected level and action. Its torus is strictly
+inside $V_i$, a contradiction including for the winding
+since the angle charts are regular.
+
+Here are the estimates with constants uniform after another
+shrinking. For $h$ at distance $\delta$ in $C^1$ from $f_s$,
+the persistence construction gives a $P_i$ loop in the
+chart, with the indicated winding and level and action
+within the fixed tolerances. This also follows by compactness
+of the parameter box and the uniform Taylor and Hessian
+bounds in that construction. For \emph{any} such loop let
+$A(t)$ be its actions in the chart. Hamilton's equations
+give $|\dot A|\le C\delta$ and
+$|\dot\varphi-\nabla H_s(A)|\le C\delta$. Integration over
+$P_i$ and the Lipschitz inverse yield
+\[
+ \sup_t |A(t)-A_i(s)|\le C_i\delta,\qquad
+ |\mathcal A_{P_i}(h,z)-\mathcal A_i(s)|\le C_i'\delta .
+\]
+The second bound follows from the primitive in the chart
+and bounded angle speeds. The level has the same error
+bound relative to the selected level at $s$.
+
+Take the persisting loop at the first visit and transport it
+to the second. Its level and action are unchanged, so the
+same estimates there imply
+\[
+ |\mathcal A_i(s)-\mathcal A_i(s')|
+       \le C_i'(\|f(t)-f_s\|_{C^1}+\|f(u)-f_{s'}\|_{C^1}).
+\]
+Each $\mathcal A_i$ depends only on $s_i$ and has derivative
+bounded away from zero. This proves \eqref{separate} when
+both errors are small, and decreasing $c_N$ handles larger
+errors by boundedness of the box. The proof uses only the
+symplectic relation between the two visits. Finally for a
+fixed target the compact null action set at period $P_1$
+and levels above $c$ excludes almost every $s_1$ by the
+nonvanishing derivative. Lemma~\ref{action} proves the
+last assertion.
+\end{proof}
+
+In particular positive-level invariants can distinguish
+two phase targets for which the gravitational field itself
+is identical. This exclusion gives no separation of their
+force neighborhoods. It does not prohibit two visits to a
+single equilibrium.
+
+\section{A first time moment suffices for the work tests}\label{moment}
+This section is a new extension. Its proof does not assume that
+the limiting particle labels have a full derivative. We use the
+derivatives of energy and angular momentum and differentiate
+inverse labels only along compact stellar orbits of fixed $E,j$.
+
+\begin{theorem}[Two visits at infinity]\label{first}
+Let $f$ be a nonnegative global classical solution with compact
+phase support on bounded time intervals. Take $f_\pm$ as in
+\eqref{two}, including positivity there and at least one nonzero
+weight. Suppose there are sequences $s_n^\pm\to\pm\infty$ with
+$\|f(s_n^\pm)-f_\pm\|_1\to0$ and
+\begin{equation}\label{firstmoment}
+ \int_0^\infty(1+t)
+ \left(\|F_{f(t)}-F_{f_+}\|_{C^1}
+       +\|F_{f(-t)}-F_{f_-}\|_{C^1}\right)\dd t <\infty .
+\end{equation}
+Then the solution is uniformly confined, $f(t)\to f_\pm$ in
+phase $C^1$ at the respective ends, and the two stars coincide.
+The particle correspondence is a homeomorphism between the
+occupied sets, satisfies \eqref{preserve} and preserves the
+oriented projection on active actions. In particular both
+integrals in \eqref{work} vanish on every occupied trajectory.
+\end{theorem}
+
+The new force condition includes $C^1$ tails of order
+$(1+|t|)^{-2-\sigma}$ for any $\sigma>0$. No conclusion at a
+bare inverse square follows from this inclusion. The visits
+may equivalently be replaced by weak $L^2$ visits with the
+full initial $L^2$ norm and mass at the target. Indeed weak
+convergence plus equality of norms gives strong $L^2$
+convergence, hence $L^1$ on the target support, and the remaining
+mass tends to zero by nonnegativity. In particular, if the past
+limit is strong and the proposed future weak limit is a rotation
+of it, these two scalar equalities are automatic.
+
+\begin{proof}
+Work first at the positive end, suppress the plus signs and put
+$D(s)=\|F_{f(s)}-F_{f_+}\|_{C^1}$, $A=(E,L)$.
+Use nested compact negative energy sublevels with fixed margins
+around the occupied closure. Take $a$ large with
+$m_a=\int_a^\infty(1+s-a)D(s)\dd s$ small.
+Trajectories starting in any inner collar at $a$ stay in the
+next larger one, by $\dot E=v\cdot(F_f-F_*)$ up to first
+exit. This works also on finite intervals backwards from
+any later endpoint with the same margins. In this proof $F_*$
+denotes the field of the end under consideration.
+
+\paragraph{Two trajectories and a common clock.}
+For two such trajectories write $d(s)=|z_1(s)-z_2(s)|$,
+$h(s)=|A(z_1(s))-A(z_2(s))|$. Differentiating the invariants
+under the perturbation gives
+\[
+ |h(v)-h(u)|\le C\int_u^v D(s)d(s)\dd s,\qquad u\le v .
+\]
+On a bounded time block with one endpoint $u$, either sign of
+time, the true map differs from the stellar one in $C^1$
+by $C\int_{\rm block}D$. For positions this is finite-time
+Gronwall. For derivatives first bound the linear propagator by
+$\exp(C|{\rm block}|+C\int D)$, then subtract the variational
+equations using the Lipschitz stellar derivative. One can use
+a convex ball of initial points in this comparison, since the
+stellar vector field has bounded first and second derivatives
+on bounded sets and the times are bounded.
+
+Choose the block length $2\TT(A(z_1(u)))$, bounded above and
+bounded away from zero. Compare the two stellar motions by
+first making their own double returns and then correcting
+the second time. In either direction the first rotation is
+an isometry. The rotations differ by at most $Ch(u)$ since
+their axial vectors are $\pm2HL$ and both $H,\TT$ are
+Lipschitz in $(E,L)$ by Section~6 of \cite{XVI}. The time
+correction also costs $Ch(u)$. For the other endpoint $v$
+we have proved
+\begin{equation}\label{blockineq}
+ d(v)\le (1+C\textstyle\int_{\rm block}D)d(u)+Ch(u).
+\end{equation}
+On a partial block use $d(v)\le C d(u)$. It is essential that
+the coefficient on full blocks tends to one with their
+integrated error.
+
+Iterating forward, the products are bounded by $e^{C m_a}$
+and there are at most $C(1+s-a)$ blocks to time $s$. Since
+$h(a)\le C d(a)$, we obtain
+\[
+ \sup_{a\le s\le b}\frac{d(s)}{1+s-a}
+ \le C d(a)+C m_a\sup_{a\le s\le b}\frac{d(s)}{1+s-a}.
+\]
+Absorb and differentiate by difference quotients. For
+$Z_s=Z(s;a,\cdot)$ this yields $\|DZ_s\|\le C(1+s-a)$.
+The time derivative of $A\circ Z_s$ is the composition of
+$(v\cdot(F_f-F_*),x\times(F_f-F_*))$ with $Z_s$. Therefore
+\begin{equation}\label{alim}
+ A\circ Z_s\to A_\infty\ \text{in }C^1,\qquad
+             \|A_\infty-A\|_{C^1}\le C m_a .
+\end{equation}
+
+\paragraph{Labels and injectivity.}
+Set $Y_s=\Phi_{a-s}Z_s$. The linear first flow bound gives
+uniform convergence to $Y$ with
+$\|Y-\Id\|_\infty\le C m_a$ by integration of
+$C(1+s-a)D(s)$. Thus $A_\infty=A\circ Y$. If two limits
+agree, then for fixed $u\ge a$ the limits of
+$\Phi_{u-s}z_i(s)$ agree by the group law. Consequently
+$d(u)\le C\int_u^\infty(1+s-u)D(s)\dd s\to0$.
+Also $h(u)\le C\int_u^\infty D(s)d(s)\dd s$. Starting at
+$b>u$ apply \eqref{blockineq} backwards with a final partial
+block. Each tail integral at a block start counts a time
+$s$ at most $C(1+s-u)$ times by the minimum block length.
+This gives
+\[
+ d(u)\le C d(b)+C\int_u^\infty(1+s-u)D(s)d(s)\dd s .
+\]
+Let $b\to\infty$, take the supremum over $u\ge a$ and absorb.
+Thus $Y$ is injective. Its restriction to a compact collar
+is a homeomorphism onto its image. Every strictly inner collar
+is covered for small $m_a$, by applying the fixed point
+theorem on a small closed ball about each desired $y$ to
+$z\mapsto y-(Y(z)-z)$. The same holds uniformly for $Y_s$.
+Their inverses converge uniformly there by compactness and
+uniqueness of the limiting preimage.
+
+Use the positive visit sequence as in the proof following
+\eqref{short}. On the collar, $f(a)=f_+\circ Y$ by transport,
+volume and uniform convergence of labels. Integrals of continuous
+functions supported strictly inside the covered collar are
+preserved in the limit by uniform convergence and the finite
+maps' volume identity. Apply this to $f_+$ to account for the
+full mass. Continuity and the strict margin imply zero elsewhere.
+Since $f_+$ is a $C^1$ function of $(E,L)$, \eqref{alim} gives
+$\|f(a)-f_+\|_{C^1}\to0$ as $a\to\infty$. This also gives a
+common support bound. At the negative end repeat with the
+other star and reversed time. Compose each label with true
+transport from the common physical time zero, and denote
+the resulting homeomorphisms by $Y_\pm$. Their composition
+$S=Y_+Y_-^{-1}$ matches distribution values. We next show
+precisely which parts of the symplectic proof survive.
+
+\paragraph{Differentiation along fixed-energy and fixed-$j$ sets.}
+For either star and one physical slice let $B$ be its limiting
+label, $B_s$ the corresponding finite symplectic labels.
+For each $P=E,L_1,L_2,L_3$, $P\circ B_s\to P\circ B$ in
+$C^1$ on the required compact sets, by \eqref{alim} and
+finite transport. Write $X_P$ for its Hamiltonian vector
+field. On target compact sets in the covered interior,
+\[
+ D B_s^{-1}(y) X_P(y)
+        =X_{P\circ B_s}(B_s^{-1}y)
+           \longrightarrow X_{P\circ B}(B^{-1}y)
+\]
+uniformly. This formula concerns only four directions.
+
+At fixed admissible $E,j$ the entire set $\mathcal M$ of
+states is a compact smooth manifold spanned tangentially by
+these fields. For regular turns, rotations move each frame
+and stellar time moves the radial phase, with nonzero radial
+acceleration at the turns. For a diameter of positive amplitude
+use a direction and signed oscillator phase modulo simultaneous
+reversal and half-period shift. At $x=0$ rotations move the
+nonzero velocity direction and stellar time changes position.
+For a circle rotations act transitively on the frame. The
+central rest point needs no directions. Equivalently these
+are the orbits of commuting stellar time and spatial rotations,
+with a compact parametrization by one radial cycle and rotations
+(the return is a rotation). Thus in local charts the coordinate
+vectors are smooth linear combinations of a locally independent
+subset of the indicated fields. The displayed convergence gives
+$C^1$ convergence of $B_s^{-1}$ restricted to each $\mathcal M$.
+
+The limiting restriction is an immersion. To check the rank
+for one fixed $\mathcal M$, move the reference slice sufficiently
+far into its end. On that slice the right sides in the limit
+are uniformly close to $X_P(y)$ by \eqref{alim} and uniform
+closeness of inverse labels. A finite cover by independent
+frames gives the full tangential rank. This proves the same
+on the original slice because changing the label time composes
+with stellar transport on $\mathcal M$ and changing physical
+time composes with a true finite diffeomorphism. Hence each
+restriction is a $C^1$ embedding by compactness and injectivity.
+No rank bound uniform in the choice of $\mathcal M$ is needed.
+
+\paragraph{Auxiliary orbits and periods.}
+Write $f^0=f(0)$. By the chain rule and the four-direction
+identity, $B^{-1}$ carries the auxiliary vector field of its
+target $f_i$ into $X_{f^0}$, since $f_i$ is a function of
+$(E_i,L)$. Every integral curve of $X_{f^0}$ stays on one
+embedded $\mathcal M$ for each end. Indeed the brackets of
+$E_i\circ B$ and $j^2\circ B$ with $f^0$ vanish by $C^1$
+passage from the finite symplectic labels, using
+$f_i\circ B_s\to f^0$ in $C^1$. This also proves uniqueness
+of those curves. In the embedded manifold pull them back by
+the $C^1$ inverse of the restricted embedding. They solve
+the smooth interior auxiliary equation on $\mathcal M$.
+Thus $S$ conjugates the two auxiliary flows even though
+ambient differentiability of $S$ has not been assumed.
+
+For every $C^1$ loop on a fixed $\mathcal M$ the integral
+of $v\cdot\dd x$ is unchanged by $B^{-1}$. This holds for
+each finite inverse by Hamiltonian transport on phase space,
+and convergence on the loop is $C^1$. Whenever $S$ sends a
+torus onto a torus as in Theorem~\ref{rigidity}, its restriction
+is $C^1$ in both directions by the two embeddings. Apply the
+period identity on both sides of the common physical loop.
+It gives exactly \eqref{integral} and its two-dimensional
+counterpart, with no limiting line integral along an
+uncontrolled family of curves.
+
+\paragraph{Completion of the rigidity argument.}
+Conjugacy and the homeomorphism give the same dense orbit
+closures, Hausdorff limits and face correspondence as before.
+The period identities therefore give the same integer matrices.
+The active-component argument from \eqref{integral} through
+the exclusion of shear uses only these properties and matching
+of distribution values. In the inactive argument take detours
+in the target open set and pull them back by the homeomorphism.
+At the boundary of an inactive component compare derivatives
+on the common physical slice. Both action pairs pulled to that
+slice are $C^1$ at regular points by \eqref{alim}. The source
+pair has rank two there by moving the slice far into the source
+end as above, using independence of $\dd E,\dd j$ at regular
+points and $I_E>0$. The derivatives agree at the boundary by
+continuity from active points. Thus again $M_2=\Id$. Continuity
+over the excluded loci proves \eqref{preserve} everywhere.
+The physical invariants limit to those of the labels. Integrating
+their derivatives now gives \eqref{work} with absolute convergence.
+\end{proof}
+
+
+\section{Remaining distinction}
+In \eqref{collision} the unscaled separation from the
+intermediate shape stays bounded below for arbitrarily
+long passages, but the initial datum varies. In
+Theorem~\ref{beats} the datum is fixed and each run
+contains many repetitions. Its relative changes survive
+rigid motion while its absolute perturbation tends to zero.
+Neither assertion gives a trajectory that returns repeatedly
+to two shapes a fixed positive distance apart. In particular
+the expansion estimate of Proposition~\ref{exit} prevents
+closing a loop entirely inside the small neighborhood along
+any fixed fast outgoing tail. Theorem~\ref{rigidity} excludes rapid connections between
+different action magnitudes in the indicated family and gives
+the exact work tests \eqref{work}. It allows a connection from
+a state back to itself. A global return from an exit
+to a new entrance, with control of all particles, is still
+missing.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{XVI} Project manuscript, \emph{Instability of
+counterrotating stellar equilibria}, Forward XVI,
+revised 13 December 2026, \texttt{tumbling/paper/main.tex}
+in the same revision package. The independent review covered
+the earlier version. The revised bounds and new endpoint
+extension await review.
+\bibitem{Pf} K. Pfaffelmoser,
+\href{https://doi.org/10.1016/0022-0396(92)90033-J}{Global classical
+solutions of the Vlasov--Poisson system in three dimensions for
+general initial data}, J. Differential Equations 95 (1992), 281--303.
+\bibitem{Iac} M. Iacobelli,
+\href{https://arxiv.org/abs/1701.00262}{On the local uniqueness of
+steady states for the Vlasov--Poisson system},
+J. Funct. Anal. 286 (2024), 110347.
+\bibitem{Sh} L. P. Shilnikov,
+\href{https://www.mathnet.ru/eng/sm4065}{On the generation of
+a periodic motion from trajectories doubly asymptotic to an
+equilibrium state of saddle type}, Math. USSR Sbornik 6 (1968), 427--438.
+\end{thebibliography}
+\end{document}

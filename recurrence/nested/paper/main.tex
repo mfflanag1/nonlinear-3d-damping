@@ -1,0 +1,794 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.94in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathrsfs,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15566B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\color{ink}Nested internal motions}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dz}{\dd z}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\Om}{\mathcal O}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\Fz}{F_*}
+\newcommand{\fb}{\bar f}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\CC}{\mathcal C}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\scal}{\mathfrak b}
+\newcommand{\del}{\delta}
+\newcommand{\nn}{\mathbf n}
+\newcommand{\HHs}{\mathsf H}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\rot}{\operatorname{Rot}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\Dt}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\bV}{\mathcal V}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\bb}{\mathfrak b}
+\begin{document}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\pr}{\mathfrak p}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\cl}{\mathcal L}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\sg}{\mathfrak s}
+\newcommand{\ssg}{\mathfrak S}
+\newcommand{\Zz}{\mathfrak z}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\hhh}{\mathsf h}
+\newcommand{\wt}{\widetilde}
+\newcommand{\hi}{\mathrm{hi}}
+\newcommand{\lo}{\mathrm{lo}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\osc}{\mathrm{osc}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\Sc}{\mathcal S}
+\newcommand{\wK}{\mathcal K}
+\newcommand{\DIV}{\operatorname{div}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\rad}{\mathrm{rad}}
+\newcommand{\FF}{\mathcal F}
+
+\newcommand{\hh}{\mathsf H}
+\newcommand{\jj}{\mathcal I}
+\newcommand{\Lh}{\mathcal L}
+\newcommand{\bbh}{b_{\rm h}}
+\newcommand{\bbl}{b_{\rm l}}
+\newcommand{\Bh}{B_{\rm h}}
+\newcommand{\Bl}{B_{\rm l}}
+\newcommand{\trm}{\mathsf T}
+\newcommand{\rd}{\rho_0}
+\newcommand{\Pe}{\Pi_E}
+\newcommand{\LLp}{\mathscr P}
+\newcommand{\vv}{v_\perp}
+\newcommand{\UV}{\mathscr V}
+\newcommand{\hc}{h_{\rm c}}
+\newcommand{\ho}{h_{\rm o}}
+\newcommand{\bga}{\mathscr A}
+\newcommand{\Dop}{\mathfrak D}
+\newcommand{\eg}{\mathcal E}
+
+\newcommand{\aaa}{\alpha_*}
+\newcommand{\PiY}{P_E}
+\newcommand{\hb}{\widehat b}
+\newcommand{\hs}{h_{\rm s}}
+\newcommand{\hhc}{h_{\rm c}}
+\newcommand{\Rho}{\varrho}
+\newcommand{\LLL}{\mathfrak L}
+\newcommand{\Bq}{\mathcal B}
+\hypersetup{pdftitle={Quasiperiodic gravitational fields in one compact star}}
+\begin{center}
+{\color{ink}\LARGE\bfseries Quasiperiodic gravitational fields in one compact star\par}
+\vspace{6pt}
+{\large An arbitrary finite number of independently visible phases\par}
+\vspace{5pt}
+{\small Research manuscript for verification \quad $\cdot$ \quad December 2026\par}
+\end{center}
+\begin{abstract}
+We iterate the harmonic construction of \cite{I}. In a frame following
+one internal mass redistribution, another much smaller one can move
+at a different frequency. The main issue is stationary matching.
+We give a replacement of a confined distribution that preserves its
+density exactly outside a small ball, admits an inner motion and has
+arbitrarily small phase $H^1$ cost. Given any fixed finite $m\ge2$,
+the resulting smooth solutions have a set of limiting field shapes
+containing an $m$-dimensional cube even after quotienting by translations
+and rotations. At each finite time the density has no rotational axis.
+The uniform phase distance from the reference star is large.
+\end{abstract}
+
+\section{Statement and inputs}
+Use the attractive gravitational Vlasov--Poisson equations on
+$\R^3\times\R^3$,
+\[
+ \partial_t f+v\cdot\nabla_x f-\nabla U\cdot\nabla_v f=0,\quad
+ \Delta U=4\pi\int f\dd v,\quad U(\infty)=0.
+\]
+A shape is an orbit of $F=-\nabla U$ under
+$F\mapsto QF(Q^{-1}(\cdot-y))$, $y\in\R^3$, $Q\in SO(3)$.
+The distance is the infimum of the global $L^2_x$ difference over
+these motions. On nonzero fields this is a metric on shapes since
+unbounded translations yield vanishing correlations uniformly in
+rotations by compact approximation.
+
+\begin{theorem}\label{theorem}
+Fix a compact isotropic Lane--Emden star $f_*$ of index
+$1<k<7/2$ and an integer $m\ge2$. There is a sequence of nonnegative
+$C^\infty$ solutions, defined for all real times, with the following
+properties.
+\begin{enumerate}
+\item The supports have a common compact phase bound. For each solution
+the positive phase set is connected, its nonempty velocity fibers are
+connected and its spatial projection is a fixed ball. Mass and energy
+are stellar. First spatial moment, momentum and angular momentum vanish.
+\item The solutions approach $f_*$ uniformly in time in phase $H^1$
+and in every finite $L^p$, $1\le p<\infty$. Their forces approach the
+stellar force in $C_b^2$ uniformly in time.
+\item Each solution is a smooth function of $m$ phases running at
+rationally independent frequencies. At every time its spatial density
+has trivial stabilizer in $SO(3)$. Its set of force shapes attained
+as subsequential limits at positive infinity contains a homeomorphic
+copy of $[0,1]^m$.
+\end{enumerate}
+\end{theorem}
+
+In particular, for each individual solution one can choose two
+sequences of arbitrarily late times a fixed positive distance apart
+in force shape. The solutions constructed below have large phase
+supremum. The theorem leaves smallness in phase $C^0$ open.
+No frequency spacing, uniform size of the cube, or lower bound on
+a gap across the sequence is asserted.
+
+\paragraph{Dependence.}
+This is a companion to the proof of periodic motions in \cite{I},
+denoted I below. It uses the stationary construction and estimates
+of I, Sections 4--5, the localized linear inverse of I, Lemma 2,
+and the elementary single motion of I, Section 3. The new matching
+argument is given here. There is no use of a recurrence conjecture
+or of a quantitative lower bound on the frequency change.
+
+\subsection{The pieces in harmonic units}
+Write $s=|x|^2$, $l=|x\times v|^2$, $H=(s+|v|^2)/2$,
+$\rd=3/(4\pi)$. A confined population from I at scale $R$
+is denoted $b=b_R$. Put $S=R^2/4$ and use its plateau radius
+$a=a_R\ll R$. On $s<S$,
+\begin{equation}\label{law}
+ b=q(H,l),\quad q(E,l)=g_0(1-2E/S+l/S^2)+q_h(E,l),
+ \quad g_0(y)=\mathbf1_{\{y>0\}}e^{-1/y},
+\end{equation}
+with the zero branch understood separately. It is zero on $s\ge S$.
+The smooth nonnegative $q_h$ is confined to $S/8<E<S/4$.
+The density $B(s)$ equals $\rd$ through $a^2$. Positivity is
+exactly the ellipsoid
+\[
+ s<S,\qquad 1-2H/S+l/S^2>0 .
+\]
+As $R\downarrow0$, $b_R\to0$ in $H^1$ and each finite $L^p$ by I.
+For fixed $R$ the constants below may depend on every feature of $b_R$.
+
+Initially there is a stationary exterior population $h$ from I,
+missing $s\le a^2$ and positive near the circles $s=H=S$, $l=S^2$.
+Together $h+b$ generate the force $-x$ for $s<R^2$.
+In later applications this exterior role will be played locally by
+the parent population. We need just the positive reserve of the sum
+near the compact set of circles
+\begin{equation}\label{reserve}
+ s=H,\qquad l=H^2,\qquad a^2/4\le H\le S.
+\end{equation}
+For $H<S$ the confined law supplies this itself.
+
+A smooth signed density $g(s)$ supported on $[a^2/4,S]$ has a
+linear lift to a harmonic invariant on an arbitrarily small fixed
+neighborhood of \eqref{reserve}, by I, Lemma 2. The operator there is
+continuous from $C^{j+2}$ to $C^j$ for fixed neighborhood and each
+integer $j\ge0$. Indeed the construction differentiates an angular
+average of $\sqrt{s}\,g(s)$ against an integrable logarithmic kernel
+only at a fixed positive distance from the circular degeneracy. The
+operator will be used both for stationary corrections and for motion.
+
+\section{Replacing the confined population}\label{replacement}
+Choose a smooth nonincreasing cutoff $\chi$ which is one through
+$a^2/256$, zero from $a^2/64$ on and analytic and strictly decreasing
+between. For $\omega$ near one put
+\[
+ u(s)=\tfrac12(\omega^2-1)s\chi(s),\qquad
+ Y(s)=s/2+u(s),\qquad D(s)=(6u'(s)+4su''(s))/(4\pi).
+\]
+Thus $Y$ increases strictly, $D$ has zero mass and the new
+inner force has frequency $\omega$. Let the child scale be $d\ll a$.
+Write $S_d=d^2/4$, $\alpha=a_d$, and set
+\[
+ b^+(x,v)=\omega^2 b_d(\omega x,v).
+\]
+This population is stationary for $Y$ with support in
+$s\le S_d/\omega^2$. It is exactly a new copy in harmonic units
+$(t',x',v')=(\omega t,\omega x,v)$.
+
+\begin{proposition}[Local replacement]\label{local}
+For sufficiently small $d$ and then $\omega$ sufficiently close to one,
+there are smooth populations $h^+\ge0$ and signed $P_*$, stationary
+for $Y$, such that
+\begin{equation}\label{match}
+ \int (h^++b^++P_*)\dd v=B(s)+D(s).
+\end{equation}
+$P_*$ lies on a fixed arbitrarily narrow neighborhood of
+\eqref{reserve}. With $E=Y(s)+|v|^2/2$, the positive set of $h^+$ is
+\begin{equation}\label{positive}
+ s<S,\quad 1-2E/S+l/S^2>0,\quad E>S_d/8,\quad
+ l>(\alpha/\omega)^2(2E-\alpha^2).
+\end{equation}
+In particular it misses $s\le(\alpha/\omega)^2$.
+At $\omega=1$ as $d\to0$, $h^+\to b$ and $b^+\to0$
+in $H^1$ and each fixed finite $L^p$, $P_*\to0$ in $C^1$,
+and $h^+\to b$ uniformly where $l$ is bounded below by a positive
+constant. For fixed small $d$ these quantities and the populations
+vary continuously in the stated topologies at $\omega=1$.
+\end{proposition}
+
+This is a local modification of matter already present. The signed
+term is controlled on the reserve of the full star. Positivity is
+not imposed on a signed component in isolation.
+
+\subsection{Matching at the inner edge}
+In this subsection work in $x'=\omega x$, with $t=|x'|^2$
+a squared radius, $L=|x'\times v|^2=\omega^2l$. At $t\le3d^2/2$
+the energy is $E=(t+|v|^2)/2$. Put $\Pi_E(t)=t(2E-t)$
+and $t_E(P)=E-\sqrt{E^2-P}$. All laws produced in these variables
+are used globally with the actual energy $E=Y(s)+|v|^2/2$ and
+$L=\omega^2l$, truncated at $s=S$ as in \eqref{law}.
+We write $\jj$ for the angular inverse of I,
+\begin{equation}\label{inv2}
+ \jj A(L)=\int_0^1
+  \left[A(Lz)+2Lz A'(Lz)\right]\frac{\dd z}{\pi\sqrt{z(1-z)}}.
+\end{equation}
+The mean of a fixed-energy angular law $p$ at angular ceiling $P$
+is $\mathcal M p(P)=\int_0^1 p(Pz)\dd z/(2\sqrt{1-z})$.
+The density at that energy is $4\pi\sqrt{2E-t}\,\mathcal M p(\Pi_E(t))$.
+Both inverse identities $\mathcal M\jj=\jj\mathcal M=1$ hold on
+smooth functions on any initial interval. The first is the beta
+integral in I. Injectivity of $\mathcal M$ follows by applying the
+same square-root integral a second time to $2\sqrt P\mathcal M p(P)$
+and differentiating, giving the second identity.
+
+Choose the bridge $\hc(E,L)$ of I at scale $d$, with harmonic
+density $K(t)$ there, and use $\omega^2\hc(E,L)$ in the new law.
+Its conditional density bound is
+\[
+ |K|+t|K'|\le(\rd-B_d)/100,\qquad 0\le t\le3d^2/2 .
+\]
+Choose its free coefficient so small that its $C^j$ norms on all
+the compact ranges used below, and those of its harmonic density,
+are $\le d^{20}$ for $j\le 10$. This is possible for each fixed
+$d$ by linearity. The bridge is positive precisely for
+$S_d/8<E<4d^2$ and $L>\Pi_E(\alpha^2)$. Its whole physical support
+is near the origin, where the upper ellipsoid condition is automatic.
+
+For $E\ge3d^2$ put
+\[
+ q_\omega(E,L)=q(E,L/\omega^2),\quad
+ Q_E(P)=\mathcal M[q_\omega(E,\cdot)](P),\quad
+ \zeta_d(E)=\zeta(E/d^2)
+\]
+using the smooth lower energy cutoff of I, zero through 3 and one
+from 4 on. Define on $0\le t\le3d^2/2$
+\begin{align}
+ D_0(t)&=4\pi\int_{3d^2}^\infty\zeta_d(E)\sqrt{2E-t}\,
+                Q_E(\Pi_E(t))\dd E,\label{high}\\
+ A(t)&=\omega^2(\rd-B_d(t)-K(t))/D_0(t).\label{Anew}
+\end{align}
+Only a fixed compact energy range contributes by \eqref{law}.
+At $\omega=1$, $D_0(t)$ is exactly $\rd$ minus the low energy
+part removed from $b$. On this interval the removal and its $j$th
+derivative have bounds $C_j d^{3-2j}$. This follows by integrating
+at fixed velocity scaled by $d$, with $l=t|\vv|^2$ and
+$E=(t+|v|^2)/2$. Here and below $\vv$ denotes the component of
+velocity tangent to the sphere. Hence $D_0\ge\rd/2$ for small $d$
+and then for $\omega$ sufficiently close to one. At fixed $d$ we
+can also keep $|tD_0'|\le C d^3$ by continuity.
+
+Define the high part $\widehat h$ by multiplying $\zeta_d(E)$ by
+\begin{equation}\label{mnew}
+ q_\omega(E,L)+\beta(t_E(L)/d^2)
+   \big\{\jj[Q_E(\cdot) A(t_E(\cdot))](L)-q_\omega(E,L)\big\}.
+\end{equation}
+The function $\beta$ in I equals one up to $1$ and zero from $3/2$
+on, with values in $[0,1]$. Omit the correction outside
+$L\le\Pi_E(3d^2/2)$. At $t\le d^2$ the density of
+$\widehat h$ equals $D_0 A$ by \eqref{inv2}. Thus the preliminary
+law $h_0=\omega^2\hc+\widehat h$ together with $b^+$ already
+satisfies \eqref{match} there without $P_*$.
+
+\paragraph{Sign and smooth joins.}
+On $P=\Pi_E(t)$, $t\le3d^2/2$, one has
+$1\le P t_E'(P)/t\le3/2$. For $\alpha^2<t\le c_0d^2$,
+monotonicity of $B_d$ and the relative bridge bound give
+\[
+ A(t)+2P t_E'(P) A'(t)\ge A(t)/2>0.
+\]
+For $c_0d^2<t\le3d^2/2$ the same inequality follows from the
+smallness of $B_d+t|B_d'|$, by I, Lemma 3. Below the onset both
+sides vanish. The term $g_0$ in $q_\omega$ is nondecreasing in
+$L$. On the band of $q_h$ all its derivatives are bounded at
+the fixed parent geometry and $g_0$ is bounded below there.
+Consequently $2P Q_E'(P)\ge-Cd^2 Q_E(P)$ in the inversion range.
+The integrand of \eqref{inv2} applied to the product is positive
+where $A Q_E>0$, and zero where that product vanishes. At fixed
+$E$, positivity of $q_\omega$ is an upper interval in $L$
+because the extra band lies strictly inside the ellipsoid.
+Thus the inverted value is positive exactly where
+$L>\Pi_E(\alpha^2)$ and $q_\omega(E,L)>0$. The cutoff blend
+preserves this criterion. Adding the bridge fills exactly the
+remaining energies of \eqref{positive}.
+
+The join at $s=S$ needs care. At fixed $d,\omega$ the inverted
+law is smooth in $(E,L)$ on the full parameter range used, even
+off the physical domain. In a neighborhood of $s=S$ the bridge
+and $q_h$ are absent on that domain. The resulting formula before
+spatial truncation vanishes with all derivatives on
+$1-2E/S+l/S^2\le0$, by the sign characterization and smoothness.
+At $s=S$ the left side is $-w^2/S\le0$, where $w=x\cdot v/|x|$.
+This proves smooth extension by zero. The stationary transport
+identity holds in both open regions and hence across the join.
+
+\subsection{Estimates before changing the frequency}\label{pre}
+Work at $\omega=1$ until the end of the proof of
+Proposition~\ref{local}. All implicit constants may depend on
+the fixed parent. With $b_{+,d}=d\exp(-1/d)$,
+$N_d=\exp(1/d)$ as in I, let $M$ denote the correction in
+\eqref{mnew}, including $\beta$ but before multiplying by $\zeta_d$.
+For any product $\mathcal D$ of at most six log derivatives
+$E\partial_E,L\partial_L$, including the empty product,
+\begin{align}
+ |\mathcal D M|&\lesssim d^3+\min(1,b_{+,d}\sqrt{E/L}),
+       &&L\lesssim E d^2,\label{point}\\
+ \int_0^\infty |L\partial_L M|^2\frac{\dd L}{L}
+     &\lesssim d^6+1/N_d .\label{costnew}
+\end{align}
+The correction vanishes outside the inversion interval. These
+estimates hold for $3d^2\le E\le 2S$, which covers its physical
+use. We include details since the old distribution is anisotropic.
+
+Write $B_d=B_{\rm l}+\langle B_\lambda\rangle$ using I's confined
+low component and its log average over radii $\lambda\in[a_d,b_{+,d}]$.
+The notation $B_\lambda$ here means the density of one high band
+at scale $d$ before averaging. For $A-1=A_{\rm sm}-\langle A_\lambda\rangle$
+with
+\[
+ A_{\rm sm}=(\rd-B_{\rm l}-K)/D_0-1,\qquad
+ A_\lambda=B_\lambda/D_0,
+\]
+the bounds through $j=7$ are
+\begin{align*}
+ |A_{\rm sm}|&\lesssim d^3,&
+ |(t\partial_t)^j A_{\rm sm}|&\lesssim d t \quad(j\ge1),\\
+ |A_\lambda|&\lesssim\min(1,\lambda^2/t),&
+ |(t\partial_t)^j A_\lambda|&\lesssim
+        \min(t/\lambda^2,\lambda^2/t)\quad(j\ge1).
+\end{align*}
+For the first line use the bounds following \eqref{high} and
+the scaled smoothness of $B_{\rm l}$. The second line extends the
+two-derivative estimates of I, Lemma 3 as follows. Through
+$t\le\lambda^2$ the high density is $\rd-B_{\rm l}$. Up to
+$4\lambda^2$ substitute $l=\Pi_E(t)y$ in the density of the
+high band. Every log derivative of
+$\Pi_E(t)y/\Pi_E(\lambda^2)$ is bounded there and the remaining
+functions have bounded scaled derivatives of every fixed order.
+Up to $c_0 d^2$ beyond this transition, the separated kernel
+$t^{-1/2}(\Pi_E(t)-l)^{-1/2}$ has log derivatives bounded by constant
+multiples of itself since $\Pi_E(t)-l\gtrsim d^2 t$ on the band.
+For $t\ge c_0d^2$ use the velocity integral in $(w,l)$ of I, where
+the measure is $\pi\dd w\dd l/t$ and log derivatives of
+$E=(w^2+t+l/t)/2$ of positive order cost $O(d^2)$ on the support
+$|w|\lesssim d$, $l\lesssim d^2\lambda^2$. Every energy derivative
+of the band costs at most a factor $C_j d^{-2}$ per order including
+its smooth cutoff. These estimates give the stated bounds by
+the product rule, also for division by $D_0$.
+
+By the second inverse identity, $M$ is $\beta$ times the inverse
+of $Q_E(P)(A(t_E(P))-1)$. The functions $Q_E$ have bounded
+ordinary derivatives of any fixed order on this compact set.
+A positive number of log $P$ derivatives falling on $Q_E$ gains
+$O(P)$. Further, $t_E(P)\asymp P/E$, and each of its mixed
+log derivatives has size $O_j(t_E(P))$ by the explicit inverse
+on $t/E\le1/2$. Thus the integrand before the weight in
+\eqref{inv2}, even after six log derivatives, is bounded by
+$C d^3$ for the smooth part and $C\min(1,E\lambda^2/P)$
+for each high part. A log $L$ derivative on the smooth part gives
+$O(dL/E)$ after integration. For the high part its integrand is
+bounded by $C\min(P/(E\lambda^2),E\lambda^2/P)$, since factors
+differentiating $Q_E$ gain $O(P)$. Integrating at $P=Lz$
+gives respectively a bound $C\min(1,y^{-1/2})$ for the high
+part and $C\min(y,y^{-1/2})$ for its log angular derivative,
+where $y=L/(E\lambda^2)$. Differentiating $\beta$ only acts
+where $L/E\asymp d^2$, so the same bounds hold there.
+Averaging proves \eqref{point}. The second kernel is integrable
+in $\log y$. Its log convolution with the uniform density of
+length $2N_d$ has squared $L^2$ norm $O(1/N_d)$, as in I,
+Lemma 4. This gives \eqref{costnew}.
+
+The preliminary distribution $h_0$ therefore approaches $b$ in
+$H^1$ and finite $L^p$. Indeed the small bridge and the low energy
+removal have that property by their derivative bounds and the
+$O(d^6)$ volume of $H\lesssim d^2$. For $\zeta_d M$ the energy
+gradient is bounded by $C/\sqrt H$, tends to zero almost everywhere
+and is square integrable on a common compact domain. The angular
+part costs at most $C(d^6+1/N_d)$ in squared norm by \eqref{costnew},
+$|\nabla l|\lesssim\sqrt{Hl}$ and the harmonic coarea formula
+of I. For the values use bounded convergence. There is no surface
+term at $s=S$ by the smooth join already proved.
+
+Let $J(s)=B(s)+D(s)-\int(h_0+b^+)\dd v$, at present with
+$D=0$. It vanishes for $s\le d^2$. One has
+\begin{equation}\label{J}
+ \sup_{d^2\le s\le S}|(s\partial_s)^jJ(s)|\lesssim d^3,
+ \qquad 0\le j\le6 .
+\end{equation}
+In fact $b^+$ is absent there. In velocity components $w,\vv$,
+$s\partial_s$ differentiates the law by
+$(s/(2E))E\partial_E+l\partial_l$.
+The coefficients and their log derivatives are bounded on the
+physical domain. Low energy removal and the bridge have velocity
+volume $O(d^3)$ and bounded log derivatives. For $M$ integrate
+\eqref{point}, bounding the tail by
+$C b_{+,d}/(\sqrt s\,|\vv|)$. Its integral is
+$O(b_{+,d}/d)=O(d^3)$. These estimates extend to $S$ by continuity.
+
+\subsection{Two exact repairs and the change of frequency}
+For this step use the original $s,l$ and put
+$\PiY(s)=2s(E-Y(s))$. Choose a smooth nonnegative function
+$p(E)$ of integral one compactly supported in $S/3<E<2S/5$.
+On these energies $\PiY$ is strictly increasing through $a^2/2$
+and $\PiY(s)\asymp S s$ there. Write $s_E$ for this inverse.
+Choose a smooth cutoff $\gamma$ equal to one through $a^2/4$ and
+zero from $a^2/2$ on. Add to $h_0$ the law
+\begin{equation}\label{repair}
+ \hs(E,l)=p(E)\gamma(s_E(l))\,
+ \jj\left[\frac{J(s_E(\cdot))}
+                {4\pi\sqrt{2(E-Y(s_E(\cdot)))}}\right](l),
+\end{equation}
+with the correction set to zero beyond the inverse range.
+For general $\omega$, the definition of $J$ uses the actual
+$D,h_0,b^+$, so $J$ vanishes through $d^2/\omega^2$.
+The original velocity formula has angular ceiling $\PiY(s)$.
+Consequently \eqref{repair} supplies exactly $J$ through $a^2/4$.
+
+At $\omega=1$ all mixed log derivatives of \eqref{repair} through
+order five are $O(d^3)$ by \eqref{J} and \eqref{inv2}.
+Indeed $s_E(P)\asymp P/S$ with log derivatives of the same size
+and every denominator is bounded away from zero. The first possible
+support has $l\ge\PiY(d^2)\gtrsim S d^2$. Hence this law is
+$O(d^2)$ in phase $C^1$, using $|\nabla l|\lesssim\sqrt l$ on
+the fixed domain. On its possible support $h_0$ is bounded below by
+a fixed positive constant for small $d$. The old $g_0$ is bounded
+below by $g_0(1/5)$ in this energy interval, and the only correction
+to it here is bounded by $C(d^3+b_{+,d}/d)$ by \eqref{point}.
+Furthermore all physical points at these energies are strictly inside
+$s<S$ by the monotonicity of $Y$ and $Y(S)=S/2$.
+Thus $h^+=h_0+\hs$ retains exactly \eqref{positive}.
+
+The remaining error $J-\int \hs\dd v$ is smooth with support
+in $[a^2/4,S]$. On that interval every ordinary derivative through
+order five is $O(d^3)$ at $\omega=1$. For $\hs$ use the
+same fixed-velocity differentiation as for \eqref{J}, now away
+from $s=0$. Apply the localized harmonic lift on \eqref{reserve}
+to this error to obtain $P_*$. Choose the neighborhood so that
+$a/3<|x|<3R/4$ on its support. Its transport is harmonic even in
+the potential $Y$, and its $C^1$ norm tends to zero at $\omega=1$.
+It can extend beyond $s=S$ in phase space. Its density is exactly
+zero there. This is why we use the reserve of the total population.
+
+Finally keep $d$ fixed. In the definitions of $h_0$, \eqref{repair}
+and $P_*$ every inverse on its range has a positive derivative
+denominator and every cutoff is smooth. Formula \eqref{inv2}
+integrates against an integrable fixed weight. The join at $S$
+is smooth jointly in $\omega$ by the same flatness argument.
+The vanishing on $s\le d^2/\omega^2$ is exact for all nearby
+$\omega$. Hence all estimates needed for smallness persist by
+continuity with arbitrarily small additive loss. The sign argument
+at the flat onset was proved for nearby $\omega$ directly.
+On the possible support of \eqref{repair} the lower bound persists
+as well, since $l\ge\PiY(d^2/\omega^2)$ and the bound at $\omega=1$
+also holds down to half this threshold. Thus one may choose $\omega$
+in an open interval about one after choosing the geometry. This
+proves Proposition~\ref{local}. \qed
+
+\section{Putting the motions together}
+We describe carefully how to insert a time-dependent child. Each step
+uses the same physical force near the support in question. Conservation
+of individual particle actions across different steps is unnecessary.
+
+\subsection{A local translation identity}
+In coordinates with background force $-x$, suppose a population $b$
+of \eqref{law} has been replaced by an internal solution $G(t,z)$
+with density $B+\Delta V(t,\cdot)/(4\pi)$, solving transport in
+$-x-\nabla V$. The internal solution can contain signed terms. Assume
+its phase support lies in $|x|\le 3R/4$ and $V$ is supported in
+$|x|\le a/8$. The other population in this frame misses $|x|<a$.
+For a sufficiently small solution $c$ of $\ddot c=-c$, put
+$Z_\sigma=(x-\sigma c,v-\sigma\dot c)$. The replacement in the
+original frame is
+\begin{equation}\label{move}
+ G(t,Z_1)+\int_0^1 (c\cdot(x-\sigma c)+\dot c\cdot(v-\sigma\dot c))
+                      P(Z_\sigma)\dd\sigma ,
+\end{equation}
+where $P$ lifts $2B'$ as in I. Choose its support in the same
+narrow neighborhood of \eqref{reserve} as $P_*$.
+The density of the integral is $B(|x|^2)-B(|x-c|^2)$ by integration
+in $\sigma$. The resulting additional potential is $V(t,x-c)$.
+The translated $G$ therefore solves its own transport equation by the
+accelerating frame change. The correction sees only $-x$ since it
+misses the translated support of $V$. Its scalar factor and harmonic
+law are both transported. The other population sees its old force.
+This proves the identity, including for explicitly time-dependent
+$V$. The same argument works inside a larger ball of harmonic flow
+provided all affected supports are strictly inside it.
+
+\subsection{Finite induction}
+Begin with the outer stationary star of I, with $b=b_{R_1}$ and
+an exterior population. In this frame first use
+Proposition~\ref{local} to obtain $h^++P_*+b^+$ and $u$.
+In $x'=\omega x$, $t'=\omega t$, a replacement of $b_d$
+in harmonic units adds its potential $V'(t',x')$ as
+$V'(\omega t,\omega x)$ and its phase distribution with the factor
+$\omega^2$. This follows by the chain rule and Poisson's equation.
+The new motion is supported within the ball where $Y=\omega^2 s/2$.
+Specifically the entire translated child and its correction lie in
+$|x'|<d$ and its additional potential in $|x'|<a_d/4$.
+The latter is missed by $h^+$ and by $P_*$. Hence the internal
+population $G$ consisting of $h^++P_*$ and the replaced $b^+$ has
+exactly the required density and transport with
+\[
+ V(t,x)=u(|x|^2)+V'(\omega t,\omega x).
+\]
+It is supported as required by \eqref{move}, with all scales chosen
+strictly separated. Now apply \eqref{move} also to this parent.
+In this paragraph $G$ is supported in $|x|\le3R/4$ and $V$ in
+$|x|\le a/8$. The expressions for a child after translation use the
+slightly larger bounds $d$ and $a_d/4$.
+
+Continue this prescription at $m-1$ levels. At the last use the
+stationary compact change from I, Section 3, then \eqref{move}.
+Choose the last profile nonzero, smooth and supported on
+$[a_m^2/256,a_m^2/64]$ in squared radius, analytic in the interior
+of that interval, where $a_m=a_{R_m}$ in the last harmonic units.
+For example use a positive multiple of the exponential of the
+negative reciprocal of the product of the distances to the two
+endpoints. This terminates the recursion. At every step only
+gradients of potentials enter transport, and all added potentials
+are compact. The force on the support of each particle population
+is therefore the force from the sum of all densities.
+
+In the original normalized units write the successive frequencies
+as $\nu_1=1$, $\nu_{i+1}=\omega_i\nu_i$.
+Choose $\omega_i$ in the open interval allowed at the corresponding
+step so that $\nu_{i+1}$ lies outside the rational span of its
+predecessors. We may keep $1/2<\nu_i<2$.
+In physical coordinates before final mass and energy scaling the
+potential is exactly
+\begin{equation}\label{pot}
+ U(t,x)=U_0(x)+\sum_{i=1}^m
+        u_i(\nu_i^2|x-X_i(t)|^2),\qquad
+ X_i=\sum_{j=1}^i c_j,\qquad X_0=0,
+\end{equation}
+where $U_0$ is the original radial background and
+\[
+ c_i(t)=\eta_i(e_i'\cos(\nu_i t)+\kappa_i e_i''\sin(\nu_i t)),
+ \qquad 0<\kappa_i<1 .
+\]
+The two vectors in each pair are orthonormal, and the amplitudes
+$\eta_i>0$ are in the original position units. Indeed
+$\nu_i c_i$ is the unit-frequency displacement in local time.
+Its velocity shift in original units is $\dot c_i$. The construction
+gives smooth periodic dependence on each phase separately, for the
+distribution as well as the force.
+
+\subsection{Sign of the full distribution}
+At each step the new unsigned population replacing $b$ has two
+pieces, the surrounding $h^+$ and the next confined population.
+At the last step the stationary replacement in I is itself
+nonnegative. Consider first zero translation amplitudes. On
+\eqref{reserve} the old unsigned population plus its immediate
+exterior has a strictly positive minimum. At the first level this
+follows from I. At subsequent levels the exterior is exactly the
+preceding $h^+$ in the appropriate units. In the child coordinates
+its upper ellipsoid inequality is strict throughout the small child
+ball and for velocities on the child circles. Its energy floor and
+angular barrier are strict at the last circle $H=S_d$.
+Thus \eqref{reserve} again holds, using $b_d$ below that circle.
+
+Fix the lifting neighborhood with closure in this positive open
+set, with $l$ bounded away from zero. By Proposition~\ref{local}
+the replacement preserves a positive minimum there, since
+$h^+\to b$ uniformly on this neighborhood as the child scale tends
+to zero and then $\omega\to1$. The signed $P_*$ can be made smaller
+than one quarter of the original minimum. At the last step the small
+stationary potential change in I preserves the same reserve. Further
+child replacements have disjoint spatial supports from this
+neighborhood, which lies outside $|x|\le a/3$ in parent units.
+The neighborhoods of distinct levels can be taken disjoint in
+position by choosing $R_{i+1}\ll a_i$. Once all scales are fixed
+there are only finitely many compact inclusions. Small translations
+preserve them by uniform continuity, also on slightly enlarged
+neighborhoods. The integral in \eqref{move} can be made smaller than
+the remaining reserve since it is $O(\eta_i)$ at fixed geometry.
+This reasoning is uniform in all phases. Thus the positive set
+of the summed distribution equals the union of the positive sets
+of the unsigned components, including at the spatial boundaries.
+
+\subsection{Connected velocity fibers}
+For clarity consider \eqref{positive} in one parent frame, before
+translation into the next larger frame. Write
+$A=\alpha^2/\omega^2$ and $w=x\cdot v/|x|$. Necessarily
+$A<s<S$. With $p=|\vv|^2$, the interval for $p$ is
+\begin{equation}\label{fiber}
+ \max\left(\frac{A(2Y(s)-\alpha^2+w^2)}{s-A},
+                 S_d/4-2Y(s)-w^2\right)
+ <p<\frac{S-2Y(s)-w^2}{1-s/S}.
+\end{equation}
+At $w=0$ the first lower term is at most $C A$ by
+$2Y(A)=\alpha^2$ and bounded $Y'$. The second is at most $S_d/4$.
+The upper term is $S$ off the changed region and at least $S/2$
+on it. Thus precisely this spatial annulus occurs. As $w^2$
+increases the upper bound decreases more rapidly than either lower
+bound. The $w$ interval is connected and so is the tangential annulus
+for each $w$. Continuous radii give connected velocity fibers.
+
+Each time a child is inserted its spatial positive set is the entire
+shifted ball $|x' - c'|^2<S_d$, where $x'=\omega x$ and $c'$ is
+the child displacement in its local coordinates. To see this by
+induction, start with the last ellipsoid of I. The child covers
+the missing ball of \eqref{fiber} and lies strictly inside the outer
+ball $s<S$. The two velocity sets overlap whenever both are present.
+Here are details including proximity to the shifted edge. In the
+child units and for $\alpha^2<|x'|^2<S_d/4$ take a velocity of
+length $4\sqrt{S_d}/5$ perpendicular to $x'$. This is above the
+floor and the angular barrier of the exterior $h^+$ and below its
+upper bound. In the child at zero shift it is strictly within the
+upper ellipsoid and above any next energy and angular cutoffs.
+For the last ellipsoid of I the small potential change preserves
+this inclusion. All the inequalities on the child side have
+uniform slack at fixed geometry also down to $|x'|=\alpha$,
+since the next scales are strictly smaller. Hence it remains
+available for all sufficiently small shifts.
+
+For $|x'|^2\ge S_d/4$ within the shifted ball take the child velocity
+shift plus a vector of the same length perpendicular to both $x'$
+and $c'$. It is exactly tangential in the child frame. It satisfies
+the upper ellipsoid strictly up to the open edge and the other
+child cutoffs with slack. The exterior conditions hold uniformly
+for small shifts by \eqref{fiber}. Further inserted cores are far
+inside this radius. This proves the induction. At the outermost join
+with the unconfined part of the stationary construction the same
+overlap argument applies using I, Section 3. The open positive phase
+set has connected fibers and connected projection, hence is connected.
+
+\subsection{Smallness and invariants}
+The parameter choices in this proof can be made in a definite order.
+For a prescribed tolerance and finitely many exponents, start with
+the stationary state in I close to the star. Fix its first geometry
+and positive reserve. For each level take the next scale small
+by Proposition~\ref{local}, then the frequency shift small enough
+for the required cost, compact inclusions and sign bounds. The
+potential change at that level can be arbitrarily small in $C^3$
+since the parent geometry is already fixed. Proceed until the
+last, where the small change from I has the same property. All
+dilations at preceding levels are now fixed. The sum of the phase
+$H^1$ and finite $L^p$ errors can be made less than the prescribed
+tolerance at zero translation amplitudes by assigning each replacement
+a sufficiently small share of the tolerance. Finally take the
+translation amplitudes strictly positive and sufficiently small.
+All added velocity shifts, position shifts and dipoles tend to
+zero in their effects on the distribution in $C^1$ uniformly
+in phase at this fixed geometry. The formula \eqref{pot} preserves
+the force estimates. All changes are inside the original harmonic
+region in position, with velocities in a common bounded set by
+\eqref{positive} and the bounded translations. For a sequence
+one may take the exponents $1$ and $n$ at step $n$ and use
+interpolation. As in I, taking the final change and the translations
+sufficiently small leaves values of order $R_m^{-3}$ in the last
+confined population.
+
+For the spin calculation, the stationary replacements have zero
+momentum and spin in their own frames by parity, including $P_*$
+which depends only on $H,l$. Their mass and first spatial moment are
+unchanged by \eqref{match}. A child motion with added density
+$\Delta V'/(4\pi)$ preserves both its mass and first spatial moment
+by compact support of $V'$. Its momentum also stays zero by the
+continuity equation in that frame. Under \eqref{move}, the translated
+population therefore adds $M_b c\times\dot c$ to its previous spin.
+The signed integral contributes the opposite quantity since
+\[
+ \int x_i x_j P\dd z=\int v_i v_j P\dd z=-\delta_{ij} M_b,\qquad
+ M_b=\int b\dd z,
+\]
+by the harmonic quarter-turn and integration by parts as in I.
+This proves the invariants inductively for the total solution.
+Energy is constant by transport and converges to the stellar
+energy by the common support and force convergence including the
+Newton exterior. Apply the two-parameter scaling in I, Section 1,
+to fix mass and energy and return to stellar units. It multiplies
+all frequencies by the same positive factor and preserves all
+shape distinctions.
+
+\section{Reading the phases from the field}
+Work before the final dilation. From the field recover its density
+by divergence. Its barycenter fixes the origin, so an exact match
+of two shapes can only require a rotation. Subtract the radial
+background density and take the spatial gradient. By \eqref{pot}
+the support of this vector field is a union of the closed annuli
+\begin{equation}\label{rings}
+ \frac{a_i}{16\nu_i}\le |x-X_i|\le\frac{a_i}{8\nu_i},
+ \qquad i=1,\ldots,m,\quad a_i=a_{R_i}.
+\end{equation}
+For every intermediate profile the density change in the interior
+is constant and different from its exterior value zero. Its
+derivative is analytic on the transition interval and cannot vanish
+on any open part of it. For the last profile the same conclusion
+follows by analyticity and compact support, since constant Laplacian
+on the entire interval would give zero Laplacian by smooth matching
+and hence the zero profile. We choose all scales so that the outer
+radii in \eqref{rings} decrease strictly, and shifts so small that
+each later annulus lies strictly in the preceding hole. This is
+possible uniformly on the full product of phase circles. Each
+connected component is therefore labeled by its diameter and
+determines its center uniquely. The distances
+\[
+ |X_i-X_{i-1}|=\eta_i
+     \sqrt{\cos^2(\nu_i t)+\kappa_i^2\sin^2(\nu_i t)}
+\]
+are determined by the force shape.
+
+Choose the first pair of directions to be the first and second
+coordinate vectors, and the second pair to be the second and third.
+Then $c_1$ and $c_2$ can be parallel only if
+$\cos(\nu_1t)=0$ and $\sin(\nu_2t)=0$. This contradicts rational
+independence. Every rotation fixing the density fixes these two
+vectors, hence is the identity. No such assertion is needed at
+all points of the limiting torus.
+
+The force is continuous as a function of the phases into $L^2$,
+and so is its image in the shape metric. Every tail of the phase
+flow is dense on the torus. Indeed every nonconstant Fourier
+character has time average zero by rational independence, hence
+time averages of continuous functions are their torus averages
+by polynomial approximation. In particular every open ball is
+visited at arbitrarily large times. The whole image is therefore
+attained in the limit. On the cube where each phase ranges between
+$0$ and $\pi/2$ the displayed distances determine every phase
+uniquely. A continuous injection of this compact cube into a metric
+space is a homeomorphism onto its image. This proves
+Theorem~\ref{theorem}. \qed
+
+\begin{thebibliography}{1}
+\bibitem{I}
+\emph{Periodic gravitational fields inside one compact star}.
+Companion manuscript, December 2026. The accompanying review
+archive includes the exact source and PDF.
+\end{thebibliography}
+\end{document}

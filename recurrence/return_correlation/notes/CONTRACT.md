@@ -1,0 +1,5 @@
+# Long return problem · 15 December 2026
+
+Investigate the first exit under the fixed-star assumptions of (1) in the pinned passage_balance draft. The direct target is to preclude the signed aggregate (52) on the same pre-exit window. The alternative target is to rule out the energy gain that implies it by a sharper argument. No bounds on later derivatives of f, extra observations beyond the stop, or independent preparation at successive times. Preserve the spherical, classical, no-point-mass setting, the fixed negative guard and the quantifiers in the handoff.
+
+Probe return maps in volume with both signs, investigate repeated passages on varying lengths, and examine whether time concentrations can repeatedly induce the required changes in incident phases. Test a proposed unconditional estimate against known free shear, the true finite-duration example in §7 and area-preserving maps with focusing. If a step needs additional assumptions, isolate and test it and keep the global question open. Any new work stays separate from the independent audit of the pinned input.

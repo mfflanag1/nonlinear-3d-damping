@@ -1,0 +1,680 @@
+\documentclass[11pt,letterpaper]{article}
+% Stable trailer identifier across temporary build directories.
+\ifdefined\pdftrailerid
+  \edef\draftID{\pdfmdfivesum{\pdfmdfivesum file{paper/main.tex}\pdfmdfivesum file{paper/bounds.tex}}}
+  \pdftrailerid{[<\draftID> <\draftID>]}
+\fi
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,enumitem,xcolor,tikz}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{174F56}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Dipole modes in two compact stars},
+ pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Dipole modes in two compact stars}}
+\fancyhead[R]{\small 17 December 2026}
+\fancyfoot[C]{\thepage}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]\raggedbottom
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\wt}{\mathfrak w}
+\newcommand{\ph}{\varphi}
+\newcommand{\Om}{\Omega}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\nn}[1]{\left\|#1\right\|}
+\newcommand{\pa}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\begin{document}
+\newcommand{\av}{\mathop{\rm av}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\loA}{\frac{123}{1024}}
+\newcommand{\loB}{\frac{177}{2048}}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{ink}\textsc{Gravitational Vlasov--Poisson \quad / \quad Spectral estimates}}\\[10pt]
+{\LARGE\bfseries Dipole modes in two compact stars}\\[6pt]
+{\large Exclusion of positive eigenfrequencies in the continuum}\\[5pt]
+{\small Research draft \quad $\cdot$ \quad 17 December 2026}
+\end{center}
+\begin{abstract}
+For two compact isotropic polytropes we exclude all positive real dipole eigenfrequencies of the attractive gravitational linearization. A centered compression has a spurious root in the continuum. Testing the full Poisson equation gives a signed mixed functional whose Green representative controls the crossing. Above it we use a finite rank estimate for the centered static response, subtracting resonant trace vectors before estimating a Gram matrix. Direct comparison of orbital primitives and a frequency change of variable bound the remaining positive part. The finite cover contains 947 and 921 closed cells, respectively, followed by explicit decreasing bounds from frequency 24. Zero retains the translation mode.
+\end{abstract}
+
+\section{Results and conventions}
+Write $p=k+3/2$, $E=|v|^2/2-y(r)$ and $G=c_*(-E)_+^k$. Choose the constant so $4\pi\int G\,\dd v=y_+^p$. There is no central mass. The relative potential solves
+\[
+ y''+2y'/r=-y_+^p,\qquad y(0)=1,\quad y'(0)=0 .
+\]
+Write $R$ for the first zero, $\rho=y_+^p$, $A=-y'/r$, $\wt=-G'$ and $D=v\cdot\nabla_x+\nabla y\cdot\nabla_v$. We use the attractive sign throughout the main argument. The equations on $E<0$ and in physical space respectively are
+\begin{equation}\label{sys}
+ (D-i\omega)g=-\wt D\Psi,\qquad
+ \Delta_x\Psi=4\pi\int g\,\dd v,\qquad
+ g\in L^2(1/\wt),\quad \Psi\in\dot H^1(\R^3).
+\end{equation}
+We consider a spherical harmonic $Y_{\ell m}$ of norm one and $\Psi=\psi(r)Y_{\ell m}$. Use the decaying harmonic extension outside the star.
+\begin{thm}[Computer-assisted dipole exclusion]\label{main}
+For $k=3/2$ and $k=2$, in degree $\ell=1$, the only solution of \eqref{sys} for any real $\omega>0$ is zero. This includes internal thresholds and the onset of the dipole continuum.
+\end{thm}
+The calculation addresses the two intervals left open for this degree in \cite{nr}, namely $(123/1024,24)$ and $(177/2048,24)$. We recheck the two ends as well. Throughout, centering means vanishing physical first moment. Translation orthogonality in the field norm is used only as a change of unknown.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Sufficient test & $k=3/2$ & $k=2$\\
+\midrule
+Mixed Poisson test through $\omega_s$ & 0.86717 & 0.85064\\
+Static and excess on $[\omega_s,b_0]$ & 0.94230 & 0.96265\\
+Static and excess on $[b_0,9/16]$ & 0.79604 & 0.91157\\
+Kinetic and excess on $[9/16,2]$ & 0.90094 & 0.91462\\
+Frequency integral on $[2,24]$ & 0.88438 & 0.91667\\
+Infinite tail from 24 & 0.86896 & 0.96289\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $(\omega_s,b_0)$ equals $(250/2048,288/1024)$ and $(180/2048,168/1024)$ respectively. Entries are upper bounds rounded up. The tests differ by row and all have strict target one.
+
+\newpage
+\subsection*{Where the estimates are tight}
+The two arguments at small frequency use different field constraints. A strict bound on the centered Rayleigh quotient must fail near $\sqrt{A(R)}$, as shown in Proposition~\ref{obstruction}. In that region we retain a second scalar equation. Once the centered estimate becomes strict we can use it alone. This switch is particularly useful because it precedes the second exceptional frequency, where the change of unknown along $B_\omega=(A-\omega^2)r$ would be singular.
+
+\begin{center}
+\input{paper/bounds.tex}
+\end{center}
+\noindent\textbf{Figure 1.} Each step gives the sufficient bound for one frequency cell. The dashed line is the exclusion threshold. The dotted lines mark changes of estimate within each panel. The two scales meet at $9/16$. The left endpoint denotes the limit from positive frequencies. Jumps reflect changes of estimates and available trace constraints.
+
+The largest finite upper bounds occur on $[252,254]/2048$ for $k=3/2$ and on $[242,244]/2048$ for $k=2$. For the second star the separate infinite tail estimate is slightly larger at its starting point. The strict margin rules out a solution of the eigenmode equations even inside the continuous spectrum.
+
+\section{Orbits and response}
+Put $h=-E$, $\lambda=L^2$ with $L$ the angular momentum magnitude, $s=r^2$, $W(s)=-2s y(\sqrt s)$. Functions of radius are also used as functions of $s$ when a subscript $s$ is present. Direct differentiation gives
+\[
+ y_s=-A/2,\quad A(s)=\int_0^1 t^2\rho(st^2)\dd t,\quad
+ W'=sA-2y,\quad H=W''=(A+\rho)/2.
+\]
+Here $H>0$, $H'<0$, $H''>0$ and $H'''\le0$ in the interior by successive differentiation. The roots of $W+2hs+\lambda=0$ are $X=a^2$, $B=b^2$, with $0<a<b<R$. Write $C$ for the radius where $W'(C^2)=0$. For a fixed $a<C$ the outer radius runs from $a$ to $b_*(a)$ at $h=0$. Let
+\[
+ D_s^*=W[X,s,B],\quad D_0^*=W[0,X,B],\quad
+ P=W[X,X,B],\quad U=W[X,B,B],\quad g_s^*=(D_s^*)^{-1/2}.
+\]
+Brackets denote divided differences with confluent values. In subsequent orbit formulae set $g_*=g_s^*$ and $g_0=(D_0^*)^{-1/2}$. We have
+\begin{align}
+ h&=-W[X,B]/2,\quad \lambda=XB D_0^*,\quad h_B=-U/2,\quad\lambda_B=XU,\nonumber\\
+ \dd h\,\dd\lambda&=2ab(B-X)PU\,\dd a\,\dd b .\label{jac}
+\end{align}
+The variable $x\in[0,\pi/2]$ defined by $s=X+(B-X)\sin^2 x$ removes both turning singularities. Indeed $\dot s^2=4(s-X)(B-s)D_s^*$. Denote uniform averaging in $x$ by $\av$, and set
+\[
+ T=\pi\av g_*,\quad \Om=2\pi/T,\quad
+ \theta(x)=\Om\int_0^x g_*\,\dd x,\quad
+ \ph(x)=\int_0^x L g_*/s\,\dd x,\quad \kappa=\ph(\pi/2)/\pi.
+\]
+Thus the full apsidal advance is $\Delta=2\pi\kappa$. Writing $m=-W[0,X,s,B]$ yields two useful angle formulae
+\begin{align}
+ u&=\arctan((b/a)\tan x),\qquad
+ \ph=u+ab\int_0^x F\,\dd x,\quad
+ F=\frac{m g_*^2}{1+g_*\sqrt{D_0^*}},\qquad 2\kappa-1=ab\av F,\label{reg}\\
+ \ph&=\int_0^u \sqrt{D_0^*/D_s^*}\,\dd u,\qquad
+ s^{-1}=X^{-1}\cos^2u+B^{-1}\sin^2u .\label{polar}
+\end{align}
+The first follows by subtracting $g_0$ before division by $s$. The second follows from $\dd u/\dd x=ab/s$.
+
+\paragraph{Geometry used below.}
+The local all-degree study \cite{all} proves, with interval hypotheses replayed here, that $T_h<0$, $T_L<0$ for $L>0$, $\Delta_h=T_L$ and $\Delta_L>0$ in $(h,L)$. The determinant of the two frequencies in $(E,L)$ is $-2\pi(T_E\Delta_L+T_L^2)/T^3$. In particular every nontrivial orbital frequency has null level sets in action area. One has $1/2<\kappa<1$, $w_0\le\Om\le2/\sqrt3$ and
+\begin{equation}\label{onset}
+ (1-\kappa)\Om\ge w_1,\quad
+ w_0=\Om(0,0),\quad w_1=\sqrt{A(C)+\rho(C)}-\sqrt{A(C)}.
+\end{equation}
+Here $\Om(0,0)$ uses the coordinates $(h,L)$. In the two stars $w_0>0.2126,0.1286$ and $w_1>0.03846,0.01095$ respectively. The first positive dipole transport band starts at $w_1$. Appendix~\ref{interval} details the checks, including those from \cite{all}.
+
+\paragraph{Harmonics and phase norm.}
+With $w(x)\dd x=\dd\theta/\pi$, $d=n+j\kappa$, $\nu=d\Om$, define
+\[
+ f(\psi)=f_{nj}(\psi)=\int_0^{\pi/2}w(x)\cos(d\theta-j\ph)\psi(\sqrt{s})\dd x .
+\]
+The outgoing integral gives the full coefficient by reflection of the two half periods. Pair opposite frequencies. The representatives are $(n,1)$ for $n\ge0$ and $(n,-1)$ for $n\ge1$, both with weight $\gamma_j=1/2$.
+Set $q=k-1$ and $\dd\mu=c T h^q\dd h\,\dd\lambda$, where $c=p/(2\sqrt2\,{\rm B}(k,3/2))$ with Euler's beta function. The field scalar product comes from
+\[
+ \D_\ell[\psi]=\int_0^R(r^2|\psi'|^2+\ell(\ell+1)|\psi|^2)\dd r+
+ (\ell+1)R|\psi(R)|^2 .
+\]
+We write $\nn{\cdot}$ for its norm. The response identity of any eigenfield reads
+\begin{equation}\label{resp}
+ \langle \chi,\psi\rangle=K_\omega[\chi,\psi]
+ =\sum_{n,j}\gamma_j\int
+ \frac{\nu^2}{\nu^2-\omega^2}\overline{f(\chi)}f(\psi)\dd\mu .
+\end{equation}
+To see the normalization, the angular average over orbital frames gives $4\pi|Y_{\ell j}(\pi/2,0)|^2/(2\ell+1)$ by rotation orthogonality. The phase volume is $8\pi^2 LT\,\dd E\,\dd L$ times probability in radial angle and frame. Combining the transport multipliers $\nu/(\nu-\omega)$ and $\nu/(\nu+\omega)$ and using $8\pi^2 k c_*=c$ gives \eqref{resp}. The omitted invariant harmonic has zero response. Null level sets exclude independent homogeneous phase modes at nonzero frequency.
+
+Finiteness of the phase norm requires local integrability of $\nu^2|f(\psi)|^2/(\nu-\omega)^2$ in $\mu$. The field is continuous on positive compact radii, so at each interior resonance $f(\psi)=0$ by a local frequency coordinate. This argument places no condition at a surface just touched. The estimates apply to phase-admissible fields with these traces, and \eqref{resp} with one such input is absolutely convergent by Cauchy--Schwarz. We use the following two Parseval bounds
+\begin{equation}\label{static}
+ K_0[\psi]\le\int_0^R r^2 p y^{p-1}|\psi|^2\dd r,\qquad
+ \sum\gamma_j\int\nu^2|f(\psi)|^2\dd\mu\le\nn{\psi}^2 .
+\end{equation}
+The first is equality for the dipole. For the second, integrate $|D\Psi|^2$ in velocity using $4\pi\int \wt v_i v_j\dd v=\rho\delta_{ij}$ and $\rho\le1$. The field evaluation kernel is
+$r_<^\ell/((2\ell+1)r_>^{\ell+1})$ by the radial Green equation. For unit fields,
+\begin{equation}\label{hardy}
+ |\psi(r)|^2\le\frac1{(2\ell+1)r},\qquad
+ |\psi(r)-\psi(s)|^2\le |1/r-1/s|
+\end{equation}
+by evaluation and by integrating $\psi'$.
+
+
+\section{A centered root and the missing Poisson test}
+Write $r$ also for the dipole field equal to the radius on the star and extended harmonically, and put $t=Ar$, $A_R=A(R)$, $e=r/\nn{r}$. Then
+\[
+ \nn r^2=3R^3,\quad\langle r,\psi\rangle=3R^2\psi(R),\quad
+ \langle r,t\rangle=A_R\nn r^2 .
+\]
+The exterior field of a centered mode vanishes. This follows from the zero first moment by the dipole Green function, or directly from the following test. Field orthogonality to $t$ is a different hyperplane. The distinction matters when representing the centered phase slice $X_1$.
+
+Since $D^2 x_i=-Ax_i$, one has $f(t)=\nu^2 f(r)$ on each coupled orbit. Differentiating the equilibrium equation gives $K_0 t=t$ in field coordinates. For $B_\omega=t-\omega^2r$ and $Q_\omega=I-K_\omega$ it follows that
+\begin{equation}\label{B}
+ f(B_\omega)=(\nu^2-\omega^2)f(r),\qquad
+ K_\omega B_\omega=t,\qquad Q_\omega B_\omega=-\omega^2 r .
+\end{equation}
+Here and below vector identities with a form mean equality against every test. Cancellation also gives finite phase norm by \eqref{static} and Parseval applied to $t$. Thus every positive-frequency eigenfield satisfies $\langle r,\psi\rangle=0$.
+
+\begin{prop}[Failure of strict centered compression]\label{obstruction}
+At $\omega_c=\sqrt{A_R}$ the centered response compressed further by all resonant traces has a weak root at one. Its Rayleigh supremum exceeds one for all $\omega$ in a nonempty open right neighborhood of $\omega_c$. The explicit root at $\omega_c$ fails the full equation.
+\end{prop}
+\begin{proof}
+At $\omega_c$ the vector $B_\omega$ belongs to $r^\perp$ and \eqref{B} proves the compressed identity. Thus $\psi(R)=0$ alone does not reject this field. Testing against $e$ gives residual $-A_R\nn r$, the missing exterior derivative match. In each star $w_1<\omega_c<w_0/2$. In a closed neighborhood inside this interval only $(1,-1)$ can resonate. No such orbit has $a=0$, since there $\kappa=1/2$. By compactness all its apocentres lie uniformly below $R$, since $b=R$ requires $a=0$. Choose a smooth interior radial factor $z$ supported near the surface beyond these apocentres, with $z(R)=R$ and harmonic continuation. The response on $z$ is uniformly bounded there by separation of the active supports from all poles. With $\xi=\omega^2-A_R$ one has $B_\omega+\xi z\in r^\perp$, with all traces zero, and
+\[
+ Q_\omega[B_\omega+\xi z]=-\xi\omega^2\nn r^2+\xi^2 Q_\omega[z].
+\]
+This is negative for sufficiently small positive $\xi$.
+\end{proof}
+
+\paragraph{Two projection functionals.}
+For $0<\omega\le\omega_s$ choose $\alpha$ so $v=\psi-\alpha B_\omega\perp t$. Indeed $\nn t^2>0.47$, $\langle r,t\rangle<6.3$ and $\omega_s<0.14$. The field $v$ is nonzero for a nonzero eigenfield by \eqref{B}. It keeps every resonant trace. In particular
+\[
+ (I-K_\omega)v=\alpha\omega^2r.
+\]
+\begin{align}
+ Q_\omega[v]&=|\alpha|^2\omega^2(\omega^2-A_R)\nn r^2,\nonumber\\
+ \langle e,v\rangle &=\alpha(\omega^2-A_R)\nn r,\qquad
+ K_\omega[e,v]=-\alpha A_R\nn r .\label{tests}
+\end{align}
+With $m_*=p y_+^{p-1}$ set $J(x)=\int_0^x u^4 m_*(u)\dd u$ and $N_r=3R^3$. We verify $K_0[e]=J(R)/N_r<0.117,0.058$, respectively, and $K_0[v]\le 0.4\nn v^2$ on $t^\perp$. Let $D_+$ bound the positive part of the dynamic correction $K_\omega-K_0$ on unit vectors there satisfying the traces. Let $M$ bound $|(K_\omega-0.1I)[e,v]|/\nn v$ on the same domain. The last two identities in \eqref{tests} give
+\[
+ |\alpha|\sqrt{N_r}(0.9 A_R+0.1\omega^2)\le M\nn v .
+\]
+Thus the first identity is impossible if, with $u=\omega^2/A_R$,
+\begin{equation}\label{test}
+ 0.4+D_++\frac{u(u-1)_+}{(0.9+0.1u)^2}M^2<1.
+\end{equation}
+The rational factor is nondecreasing. At zero the inference $\psi\perp e$ fails and we make no such test.
+
+Above $\omega_s$ we use $e$ as the projection functional. Now $\langle e,B_\omega\rangle=(A_R-\omega^2)\sqrt{N_r}\ne0$, so $\alpha=0$ and $v=\psi$. This covers the zero of $\langle B_\omega,t\rangle$ at $\omega=\nn t/\sqrt{\langle r,t\rangle}$, near $0.307$ and $0.292$, without dividing by a small number. The sufficient test is $K_\omega[\psi]<1$ for unit centered fields with the required traces.
+
+\section{Response comparison at fixed pericentre}\label{per}
+A subscript $B$ now denotes differentiation at fixed $a$. Put $p_T=T_B/T$ and $p_K=\kappa_B/\kappa$. In the open triangle $p_T>0$ by the divided differences and $p_K>0$ by \eqref{jac} and the action derivatives. The tables give $p_K<0.45p_T$. Thus for the two dipole signs
+\begin{equation}\label{mon}
+ -(\log\nu)_B=p_T-j\kappa_B/d\ge
+ \begin{cases}p_T-p_K&j=1,\\p_T&j=-1.\end{cases}
+\end{equation}
+For each $a$ a resonance is unique if present. We retain $p_T-\kappa p_K/(n+\kappa)$ for $j=1$ where helpful. Denote its squared apocentre by $Z$ and write $\delta=|B-Z|$. A uniform lower bound $p_*$ on the right side along the segment gives
+\begin{equation}\label{mult}
+ \left|\frac{\omega^2}{\nu^2-\omega^2}\right|
+ \le \mathbf{1}_{B>Z}+\frac{1}{2p_*\delta}.
+\end{equation}
+We may replace $Z$ by $X$ when $\omega$ exceeds the circular frequency and $n\ne0$. The circular Fourier coefficient vanishes for $n\ne0$, and the same negative-side estimate holds. The $n=0$ maximum at fixed $a$ is $\sqrt{A(a)}\ge\sqrt{A(C)}$, above the low calculation.
+
+\paragraph{Comparing two orbits.}
+Let $B_-=\min(B,Z)$, $B_+=\max(B,Z)$. Write $c_x=\cos(d\theta-j\ph)$, and use subscripts $-$ and $+$ to indicate the smaller and larger orbit. For a unit field and a vanishing trace,
+\begin{equation}\label{disp}
+ \sqrt a\,|f_B(v)|\le Q\sqrt\delta+C_1\delta .
+\end{equation}
+Here the subscript on $f_B$ designates the orbit. To obtain the first term hold $w_-c_-$ fixed and change the radius. The squared Cauchy--Schwarz estimate is
+\[
+ Q^2\ =\mathcal P
+ \int w_- c_-^2\frac{a}{r_-}\frac{\sin^2x}{2r_-^2}\dd x,\qquad
+ \mathcal P=\min\left(1,\frac{\max g_{*,-}}{\av g_{*,-}}
+                \sqrt{\frac{\delta}{B_--X}}\right).
+\]
+Indeed $\Delta(1/r)$ is bounded by $\delta\sin^2x/(2r_-^3)$ in absolute value. Each point of the radial derivative energy is used only when between $r_-$ and $r_+$. The corresponding values of $\sin^2x$ occupy an interval of length at most $\delta/(B_--X)$. Its fraction of the angular interval is at most the square root of this length, by the endpoint maximum of the arcsine measure. Take $\mathcal P=1$ at a circle.
+
+For the second term hold the larger radius fixed and integrate the absolute derivative of the weight and phase along the segment. With $m_\ell=2\ell+1$, a valid $C_1$ is the supremum there of
+\begin{equation}\label{smooth}
+ \int w\,\sqrt{\frac{a}{m_\ell r}}\,
+ \left| c_x((\log g_*)_B-p_T)
+ -\sin(d\theta-j\ph)\big[d\theta_B-j(\ph_B-\theta\kappa_B)\big]\right|\dd x .
+\end{equation}
+The bound follows from \eqref{hardy} and $r\le r_+$. The program integrates the derivatives at fixed $x$ using
+\[
+ \theta_B=\pi\int_0^x w((\log g_*)_B-p_T)\dd x,\qquad
+ \ph_B=\int_0^x\frac{L g_*}{s}
+ \left(\frac{U}{2B D_0^*}+(\log g_*)_B-\frac{\sin^2x}{s}\right)\dd x .
+\]
+The endpoint gives $\pi\kappa_B$. When the inner grid touches zero we use the following nonsingular alternative.
+
+
+Let $G_1$ bound the oscillation over $x$ of $(\log g_*)_B$, and $G_2$ the absolute value of $\pa_B\log(g_*/g_0)$ at fixed $u$. In \eqref{polar} the latter derivative uses $s_B=(s/B)\sin^2x$ whereas at fixed $x$ one has $s_B=\sin^2x$. The derivative at fixed $u$ is bounded in modulus by the larger of the endpoint moduli obtained by subtracting $(\log g_0)_B$ from the interval $[0,\sup_x(\log g_*)_B]$. We have
+\[
+ |\theta_B|\le\pi G_1/4,\qquad
+ |\ph_B-\theta\kappa_B|
+ \le (\sup g_*/g_0)/(4B)+\pi\kappa G_2 .
+\]
+The first follows by splitting the normalized integral at $x$ into masses $p,1-p$ and using $p(1-p)\le1/4$. For the second use $|u_B|\le1/(4B)$ and integrate the derivative of the polar weight against $\mathbf{1}_{[0,u]}-\theta/\pi$. Thus a second valid coefficient in \eqref{disp} is the path supremum of
+\begin{equation}\label{C}
+ \sqrt{\frac{\int w\, a/r\,\dd x}{m_\ell}}
+ \left[(1+\pi d/4)G_1+|j|
+ \left(\pi\kappa G_2+\frac{\sup g_*/g_0}{4B}\right)\right].
+\end{equation}
+In the low-frequency code we take separate suprema of the factors with $d\le n+1$ and may drop $c_-^2$ in $Q^2$. The two estimates can be minimized independently.
+
+\paragraph{A strip with no pole.}
+If $\omega\le\nu(a,b_*)$, let $p_0$ be a lower bound for $(-\pa_B\log\nu)/U$ between $B$ and the surface. Integration of $h_B=-U/2$ gives
+\begin{equation}\label{surf}
+ \omega^2/(\nu^2-\omega^2)\le 1/(4p_0 h).
+\end{equation}
+The right side receives the factor $h^q$ from the measure. If $k=3/2$ a box touching $h=0$ uses the mean bound $2/\sqrt{\Delta b\,b_{\min} U_{\min}}$ for $h^{-1/2}$ on its active part, with the mean taken over the whole box and zero outside. This follows by integrating $-h_b=bU$. The estimate handles exact onset without a trace assumption.
+
+
+\section{Signed Green representatives}\label{green}
+For the dipole define
+\[
+ H_\psi(r)=\psi(r)-r\psi'(r),\quad z_\psi=\langle e,\psi\rangle.
+\]
+An integration by parts and the fundamental theorem give
+\begin{equation}\label{iso}
+ \nn\psi^2=\int_0^R |H_\psi|^2\dd r+|z_\psi|^2,\qquad
+ \psi(r)=r\left(\frac{z_\psi}{\sqrt{N_r}}+
+                 \int_r^R\frac{H_\psi(u)}{u^2}\dd u\right).
+\end{equation}
+These formulas first hold for regular fields and extend by density. In particular centering removes just the last scalar coordinate. Define the signed primitive
+\[
+ C_f(u)=\int_{r(x)\le u} w(x)\cos(d\theta-j\ph)\,r(x)\dd x.
+\]
+The Green representative of $f$ is $(C_f(u)/u^2,f(r)/\sqrt{N_r})$ in \eqref{iso}. It is zero in its first coordinate below $a$, and $C_f=f(r)$ above $b$. Hence
+\begin{equation}\label{wave}
+ \nn f^2=\int_a^b C_f(u)^2\frac{\dd u}{u^4}+\frac{f(r)^2}{3b^3}.
+\end{equation}
+In this section $\nn f$ is a field dual norm. We check the running integral by a second identity. In physical time let $\chi=\nu t_{\rm orb}-j\ph$ with time measured from pericentre. The quantity
+\[
+ V=(\nu r+jr\dot\ph)\sin\chi+\dot r\cos\chi
+\]
+vanishes at both ends and has derivative $(\nu^2-A)r\cos\chi$ by the orbit equation. Thus at any outgoing point,
+\[
+ \nu^2 C_f(r(x))=\Om V(x)/\pi+\int_0^x A r w\cos\chi\dd x'.
+\]
+The program intersects these enclosures. For the first pericentre strip we can use either of the elementary bounds
+\[
+ a\nn f^2\le \tfrac13\min\left(\int w a/r\dd x,\left(\int w|\cos\chi|\dd x\right)^2\right).
+\]
+In other strips we also use \eqref{wave}. To obtain an upper bound $E$ on $a\nn{f|_{t^\perp}}^2$ or $a\nn{f|_{e^\perp}}^2$, subtract a lower bound for $a\nu^4 f(r)^2/\nn t^2$ or $a f(r)^2/N_r$, respectively. We use $\nn t^2<0.576,0.488$.
+
+\paragraph{Radial intervals.}
+For $I_i=[u_i,u_{i+1}]$ with $u_i>0$ put $\delta_i=\int_{I_i}u^{-4}\dd u$. Record an interval for $\sqrt{\delta_i}C_f(u)$ on the entire shell. Take the hull of the cumulative integrals on every angular panel whose radius range intersects it. Include $f(r)$ if a possible apocentre precedes the shell end. The zero at the start is included through the first angular panel. For two annuli in the same strip the first shell can be shortened at the common lower bound for $a$. For a linear combination of representatives the sum over shells of the squared maximum absolute coefficient bounds the interior squared norm. This is a pointwise range calculation and includes the variation within each shell.
+
+For a centered field with vanishing trace $f_Z$ at the same $a$, we may therefore use the additional bound
+\begin{equation}\label{pair}
+ a|f_B(\psi)|^2\le a\int_a^R|C_{f_B}-C_{f_Z}|^2 u^{-4}\dd u
+\end{equation}
+on unit fields. This captures cancellations over the region where the two primitives are close. Beyond both outer cells the primitive difference is constant. Near the pole \eqref{disp} still gives the decisive factor of $\delta$ in the squared norm.
+
+\subsection{The mixed Poisson equation}
+Let $D_\omega=\omega^2/(\nu^2-\omega^2)$ and put $\dd\mu'=\dd\mu/a$. We explicitly sum $(0,1),(1,-1),(1,1),(2,-1)$. On each action box and frequency band let $Y$ enclose $1/D_\omega=\nu^2/\omega^2-1$. Choose a real scalar $\lambda_0$ and split
+\[
+ D_\omega=\lambda_0+D_\omega(1-\lambda_0 Y_{\rm true}).
+\]
+Where $Y$ is strictly one-signed we may take the reciprocal of its midpoint clipped to $[-12,12]$. We take zero on the first pericentre strip and on intervals meeting the pole. We also use zero throughout the initial bands with lower endpoint below $216/2048$ or $152/2048$, respectively. The split is exact for any proposed binary number.
+
+Using shell width $1/128$, form the following vector with interval coefficients and scalar endpoint,
+\begin{equation}\label{signed}
+ Z_0=\left(\frac{J(u)}{\sqrt{N_r}\,u^2},\frac{J(R)}{N_r}-0.1\right)
+   +\frac12\sum_{n,j}\int\lambda_0\,\frac{f(r)}{\sqrt{N_r}}
+       \left(\frac{C_f(u)}{u^2},\frac{f(r)}{\sqrt{N_r}}\right)\dd\mu .
+\end{equation}
+The first term is exactly $(K_0-0.1I)e$. For the signed sum we bound the density from both sides by \eqref{jac}, using zero below on cut boxes. Only after adding all terms do we project out translation. Its coordinates are
+\[
+ t=\big(u(3A-\rho),A_R\sqrt{N_r}\big).
+\]
+The numerator $u^3(3A-\rho)$ is nondecreasing, with derivative $-u^3\rho'$. The same is true of $J$. The program proposes a scalar $c_0$ by least squares and encloses $\nn{Z_0-c_0t}$, an upper bound on $\nn{P_{t^\perp} Z_0}$. On the first shell $[0,h_0]$ the integral vector vanishes because nonzero coefficients start at $a\ge 1/64$. Use $J(u)\le u^5$, $3A-\rho\le1$ to bound the squared contribution by $(|c_0|+h_0^2/\sqrt{N_r})^2h_0^3/3$. Extend the last shell to its right node in the vacuum for an upper bound.
+
+For the dynamic quadratic form on $t^\perp$ the positive bound in $\mu'$ is the smaller of $D_\omega E$ on the positive side and
+\[
+ (Q+C_1\sqrt{\delta_{\max}})^2/(2p_*).
+\]
+Here $Q,C_1$ are uniform on a possible pair of cells as in \eqref{disp}. For the unresolved mixed term use the factor
+$\sup|1-\lambda_0Y|\,\sqrt a\,|f(r)|/\sqrt{N_r}$ times the lesser of $|D_\omega|\sqrt E$ and
+\begin{equation}\label{mixed}
+ \mathbf{1}_{B>Z}\sqrt E+\frac{Q/\sqrt{\delta}+C_1}{2p_*}.
+\end{equation}
+When $z=\sqrt Z$, the integral of $|b-z|^{-1/2}$ on a cell of length $h_b$ is at most $2\sqrt{h_b}$ for $z$ outside and $3\sqrt{h_b}$ in general. Divide the resulting mean by a lower bound for $\sqrt{b+z}$. All other factors have uniform bounds, so the minimum can be taken after integrating. A zero lower radius here requires a separated-frequency estimate. For the surface alternative use \eqref{surf} with no subtraction of a trace.
+
+For each fixed strip the solver sums over $b$ for each possible pole box, takes the maximum including the terminal alternative, and then adds the strips. If $\omega$ can exceed a circular value with $n\ne0$, the mixed estimate includes \emph{every} cell meeting $b=a$ from above. With pericentre spacing twice the apocentre spacing these are the first two cells. On the positive side alone an orbit above its circular maximum in frequency contributes nothing. In the low calculation the $n=0$ circle is always higher than the entire band.
+
+All omitted frequencies exceed $2w_0$. For $q_*=\omega^2/(4w_0^2-\omega^2)$ add $0.4q_*$ to $D_+$ and $0.217q_*$ or $0.153q_*$ to $M$ by Cauchy--Schwarz, using $\sqrt{0.4K_0[e]}$. In the last mixed band the ingredients of \eqref{test} are as follows, rounded up before display. The first two numerical columns after the band include the factor $1/2$.
+\begin{center}
+\begin{tabular}{@{}lcrrrr@{}}
+\toprule
+$k$ & band in units $2^{-11}$ & positive & mixed remainder & projected & total test\\
+\midrule
+$3/2$ & $[246,250]$ & 0.27405 & 0.06979 & 0.15464 & 0.86717\\
+$2$ & $[177,180]$ & 0.20443 & 0.03631 & 0.12719 & 0.85064\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column includes the omitted harmonics. This closes the first row of the theorem's table. The verifier repeats the complete low calculation, including the gap and its edge.
+
+
+\section{Centered static response and the middle intervals}\label{center}
+Once $v=\psi\perp e$, discarding all negative multipliers is safe for an upper bound. It is expensive to take the trace of the whole positive response. We instead bound a multiple of $K_0$ on the constrained space and sum only the excess of each positive multiplier. The static estimate uses a single finite rank approximation for each star, checked on the whole energy space.
+
+\subsection{Circular and interior tests}
+Fix a closed frequency cell. At fixed positive $a$ the program brackets $b$ by two points of strictly positive $h$, with frequency at the first strictly above the cell and at the second strictly below. Only a verified pair gives a row. This supplies a trace functional annihilating the field at each frequency of the cell, with the actual functional allowed to depend on frequency. The bracket is tightened by bisection on the radial mesh. It need not locate the root more accurately than the interval containing the row. The traces use the first four harmonics and pericentres at positive multiples of $384/4096$ or $512/4096$ below $C$.
+
+There is another row for $n=0$ when
+$\sqrt{A(C)}<\omega<1/\sqrt3$. Then $A(r_\omega)=\omega^2$ has a unique solution in $(0,C)$ since $A$ is strictly decreasing. We claim
+\begin{equation}\label{circle}
+ \psi(r_\omega)=0 .
+\end{equation}
+Take pericentres increasing to $r_\omega$ from below. The circular frequencies exceed $\omega$. At fixed outer radius slightly larger than $r_\omega$ the frequency is strictly smaller for all sufficiently close pericentres by \eqref{mon} and continuity. These are interior orbits since $r_\omega<C$. Hence interior resonances converge to the circle, where $\ph=\kappa\theta$ and $f_{0,1}(\psi)=\psi(r_\omega)$. This proves \eqref{circle}. We use the row only when strict inequalities bracket the entire frequency cell inside the circular range. Its primitive is $r_\omega\mathbf1_{u\ge r_\omega}$. No vanishing trace at a merely touched energy surface or at a zero-radius circle is needed.
+
+\subsection{An operator upper bound from a kernel residual}
+On $e^\perp$ the coordinate $H_\psi$ has norm one for a unit field. Extend it by zero to the first mesh point past $R$. Formula \eqref{iso} and Fubini give the static kernel
+\[
+ L(u,v)=\frac{J(\min(u,v))}{u^2 v^2}.
+\]
+Use the intervals $I_i=[i h_0,(i+1)h_0]$, $h_0=1/128$, $i=1,\ldots,N$, $N=\lfloor R/h_0\rfloor$. The functions $\mathbf1_{I_i}u^{-2}/\sqrt{\delta_i}$ are orthonormal. For each of 16 real vectors of coefficients let $U_j$ be the corresponding function. A numerical eigendecomposition proposes the vectors. All entries are treated as arbitrary exact binary numbers when checking
+\[
+ \left\|L-\sum_{j=1}^{16}U_j\otimes U_j\right\|_{\rm HS} \le \epsilon_0 .
+\]
+On a pair of shells $i\le k$ we bound the squared integral of the kernel error by the squared maximum of
+\[
+ \sqrt{\delta_i\delta_k}\,[J(ih_0),J((i+1)h_0)]-\sum_j U_{ij} U_{kj}
+\]
+with interval endpoints rounded out. Count off-diagonal squares twice. On the omitted region $\min(u,v)<h_0$, use $J(u)\le 4u^5/5$ and integrate first in the larger variable up to infinity. The contribution is at most $16h_0^4/150$. The resulting $\epsilon_0$ are below $0.02557$ and $0.02827$. The grid never imposes a radial regularity assumption on a trial field.
+
+Let $Y_d$ be the exact interior representatives of the verified rows. For an arbitrary real square matrix $O$ and coefficients $b_{id}$ put
+\[
+ X_i=\sum_{j=1}^{16}O_{ij}U_j-\sum_d b_{id}Y_d .
+\]
+All $Y_d$ vanish below $h_0$ in the derivative coordinate. Let $\eta$ bound the maximum absolute row sum of $O^\top O-I$, with $\eta<1$. For a nonnegative matrix $G$ dominating $|\langle X_i,X_j\rangle|$ entrywise and any strictly positive vector $p_0$ we have the rigorous estimate
+\begin{equation}\label{gram}
+ K_0[\psi]\le S=\epsilon_0+
+ \frac{1}{1-\eta}\max_i\frac{(Gp_0)_i}{(p_0)_i}.
+\end{equation}
+Indeed $Y_d(H_\psi)=0$, hence the squared norm of the vector of $X_i$ tests dominates $1-\eta$ times the squared norm of the $U_j$ tests. The Gram matrix norm of the former is controlled by a diagonally weighted row sum. To bound each Gram entry, multiply the interval coefficients on each shell, then sum with signs before taking the absolute value. This works also for representatives varying within a shell, by integration against $u^{-4}\dd u/\delta_i$.
+
+Ridge regression proposes the subtractions on the first seven columns, with penalties proportional to sums of squared interval radii. Plane rotations of the nominal Gram matrix propose $O$. Power iteration proposes $p_0$. None of these algorithms must converge for the bound to hold. The verifier checks the proposed numbers afresh, including orthogonality loss, positivity of weights and every entry of the interval Gram matrix.
+
+\subsection{Positive excess}
+Normalize $\nn\psi=1$. For $\omega_s\le\omega\le9/16$ use, with $\beta>0$ and $y_*=\nu^2/\omega^2-1$,
+\begin{equation}\label{split}
+ K_\omega[\psi]\le(1+\beta)S+
+ \frac12\sum_{n,j}\int_{\nu>\omega}(1-\beta y_*)_+\,\frac{a|f(\psi)|^2}{y_*}\dd\mu'.
+\end{equation}
+On $[\omega_s,b_0]$ we try $\beta=1/8,1/4,1/2$. On $[b_0,9/16]$ we try $1,3/4,1/2$. The minimum is taken after all strips and harmonics have been summed, separately for each frequency cell. The integrand vanishes if $\nu\ge\omega\sqrt{1+1/\beta}$. After $m$ pairs $(n,1),(n+1,-1)$ starting at $n=0$, all remaining frequencies exceed $m w_0$. Taking $m=4$ in the first range and $m=5,8$ for the respective stars in the second suffices. We use $\nu\le3\omega$ and $\nu\le1.75\omega$ as conservative tests for retaining boxes.
+
+For $9/16\le\omega\le2$, kinetic Parseval in \eqref{static} instead gives
+\begin{equation}\label{kin}
+ K_\omega[\psi]\le\tfrac18+
+ \tfrac12\sum_{n,j}\int_{\nu>\omega}
+ (1+1/y_*-\nu^2/8)_+\,a|f(\psi)|^2\dd\mu' .
+\end{equation}
+The integrand vanishes when $\nu^2\ge\omega^2+8$. The first $17,27$ pairs suffice respectively. The implementation skips boxes with lower frequency above $3.5$.
+
+For clarity, let $E$ now denote the centered dual bound and $D$ a pointwise upper bound for $1/y_*$ on the positive part of a box. Use exact interval separation when available, or $1/(2p_* \delta_{\min})$. Bound $a|f|^2/y_*$ by the minimum of $DE$, the displacement bound in the previous section and $D$ times \eqref{pair} when available. Call this upper bound $B_1$. For \eqref{split} multiply $B_1$ by $(1-\beta/D)_+$, interpreted as one when $D$ is infinite. For \eqref{kin}, with $b_1=1-\nu_{\min}^2/8$, use the lesser of
+\[
+ B_1+(b_1)_+ E,\qquad (D+b_1)_+ E .
+\]
+Only the first bound is used when $D$ is infinite. In the surface alternative we can replace $B_1$ in these rules by a weighted integral bound from \eqref{surf}, using the corresponding measure factor on the additive terms. We still require a pointwise bound for $D$ in the subtractions. The code uses the surface frequency upper bound to restrict the frequency of a possible terminal case. In strips with $\omega$ above the circular maximum there is no positive integral.
+
+If the innermost box has $b_{\min}=0$, use the cancellation of $B$ in the Jacobian. In fact \eqref{disp} and $\sqrt a|f|\le\sqrt E$ imply
+\begin{equation}\label{absorb}
+ a|f|^2\le(2Q^2+2C_1\sqrt E)\delta .
+\end{equation}
+This follows by multiplying \eqref{disp} by $\sqrt a|f|$ and absorbing half the square. In $2Q^2(B-X)$ one can use the upper bound $\int w(a/r) B\sin^2x/r^2\dd x$ since $(B-X)/B\le1$. Similarly $(B-X)C_1$ is bounded by \eqref{C} with the factor $1/B$ canceled and the other terms multiplied by an upper bound on $B-X$. This argument also works with an unrestricted dual bound. We use $P,U\le1/3$ and $h\le1$ in this special box.
+
+\section{Changing variables above frequency two}\label{finitehigh}
+For $2\le\omega\le24$ we retain \eqref{kin} but integrate the singular multiplier more accurately. For fixed $a,n,j$ put $p_\nu=-(\log\nu)_B$. By \eqref{mon}, $y_*$ decreases at rate $2(1+y_*)p_\nu$. Write
+\[
+ G_*=cTh^q(B-X)PU,\qquad \dd\mu'=G_*\dd a\,\dd B.
+\]
+For a frequency interval $[l,h_1]$, after extracting $1/8$ the price of this harmonic is bounded by
+\begin{equation}\label{co}
+ \frac14\int\dd a\int_0^{1/\tau}
+ \frac{G_*}{p_\nu}a|f|^2(1/y_*-\tau)\dd y_*,
+ \qquad 0<\tau\le l^2/8 .
+\end{equation}
+Take the integrand zero outside the realized range. The code rounds $\tau$ down. Once an entire strip has lower frequency above 26 for a negative azimuthal representative, that representative and all subsequent pairs are free, since $26^2>24^2+8$.
+
+Choose $\epsilon$ near $0.067/l^2$ as a binary number. On $[u,v]\subset[\epsilon,1/\tau]$ use the supremum of $G_* E/p_\nu$ over boxes meeting $[l\sqrt{1+u}, h_1\sqrt{1+v}]$, multiplied by
+$\log(v/u)-\tau(v-u)$. Successive endpoints grow by a factor near $9/8$. The logarithm is rounded upwards by reducing its argument to $[1,2]$, adding $0.693147180559946$ per removed factor of two, and using
+\[
+ \log x\le2z\left(1+\frac{z^2}{3}+\frac{z^4}{5}+
+                       \frac{z^6}{7(1-z^2)}\right),\qquad z=(x-1)/(x+1).
+\]
+
+For $0<y_*\le\epsilon$, a true pole gives $\delta\le y_* /(2p_*)$. Bound $a|f|^2/y_*$ as in \eqref{disp} with $\delta_{\max}=\epsilon/(2p_*)$, or use \eqref{absorb}. The path to the pole stays in boxes meeting $[l,h_1\sqrt{1+\epsilon}]$. For a terminal orbit put $p_0=\min p_\nu/U$ along the path to the surface. By \eqref{surf},
+\[
+ h^q/y_*\le(4p_0)^{-q}y_*^{q-1}.
+\]
+If $L_1$ dominates the resonant integrand before the factor $1/4$, and $L_2$ the coefficient of $y_*^{q-1}$ in the terminal bound, use the largest of $L_1\epsilon+L_2\epsilon^q/q$ over the possible boxes for that strip. For each fixed $a,\omega$ the alternative is constant along the path. This justifies the maximum even with different powers in the two estimates.
+
+We use \eqref{wave} for the first 16 pairs. For the others the estimates in the next section apply. More precisely, at $a>0$ one available alternative is
+\[
+ d\sqrt E\le
+ \frac1\pi\sqrt{1-a/b+\frac{1-(a/b)^3}{3a^2}
+ \left(\frac{2j_+L}{\nu}+\frac2{\nu^2}\right)}
+ +\frac{1}{3\nu\Om}\sqrt{\int w a/r\dd x\,/3}
+\]
+where the left hand side refers to the actual dual norm times $\sqrt a\,d$. Indeed $V^2\le\nu^2r^2+2j_+\nu L+2$ by the speed bound. Integrate the identity for $\dot V$ by parts against $\psi/r$, apply \eqref{iso} and integrate $V^2/r^4$ in radius. This also explains why the acceleration identity is useful at high harmonics.
+
+\section{The infinite tail}\label{high}
+We include the high-frequency dipole argument from \cite{nr} with locally recomputed bounds. Fix $\omega\ge24$ and a unit eigenfield. Negative terms in \eqref{resp} can be discarded. At each orbit and each $j$ put
+\[
+ x_*=\omega/\Om-j\kappa,\qquad n=\lfloor x_*\rfloor+1,\qquad
+ t_*=n-x_*\in(0,1] .
+\]
+All later harmonics together cost at most $1/(2\omega w_0)$ by \eqref{static}. For the first let $E_f=a|f|^2$. Since $d=\omega/\Om+t_*$,
+\begin{equation}\label{first}
+ \frac{E_f}{1-\omega^2/\nu^2}\le E_f+\frac{d E_f}{2t_*},
+ \qquad E_f\le C_j/d^2 .
+\end{equation}
+One can take
+\[
+ C_j=\left(\frac{\sqrt{1-a/b}}{\pi}
+       +\frac{|j|\kappa}{\sqrt{2\ell+1}}\right)^2 .
+\]
+Indeed integrate the $d\theta$ oscillation by parts. The endpoint sine is zero and one uses $\sqrt a\int_a^b|\psi'|\dd r\le\sqrt{1-a/b}$ and \eqref{hardy} for the azimuthal term.
+
+\paragraph{Dipole refinement.}
+For $\ell=1$ we may take the minimum with
+\[
+ \left[\frac{\sqrt{1-a/b}}{\pi}\left(1+\frac{\sqrt2}{16a}\right)
+ +\frac{\sqrt{\int w a/r\,\dd x\,/3}}{48\Om}\right]^2 .
+\]
+To verify this use $\chi=d\theta-j\ph$, primes now denoting $\theta$ derivatives. The function
+$S=d r\sin\chi+r'\cos\chi+j r\ph'\sin\chi$
+vanishes at the ends and $S'=(d^2-A/\Om^2)r\cos\chi$ by the orbit equation. Integrate against $\psi/r$, using
+$\int r^4|(\psi/r)'|^2\dd r\le1$ on the star by the field norm, $A\le1/3$ and $|S|\le dr+\sqrt2/\Om$ by the speed bound. Division by $\pi d^2$ gives the claim.
+
+\paragraph{The terminal and resonant cases.}
+At fixed $a$ put $\sigma=115/128$, $\sigma'=141/128$. The verified $p_K/p_T\le0.45$ and $\Om\le2/\sqrt3$ give
+\begin{equation}\label{coarea}
+ \sigma \omega p_T/\Om \le (x_*)_B\le \sigma'\omega p_T/\Om.
+\end{equation}
+Until $x_*$ reaches $n$, or until the surface if earlier, $\Om$ stays above $\Om(B)/1.125$. Indeed the change in $1/\Om$ is at most $1/(\sigma\omega)$ by \eqref{coarea}. In the terminal case $t_*\ge 2\sigma\omega h \min(p_T/U)/\Om(B)$. Thus the singular term of \eqref{first} costs at most $C_j\Om^2/(4\sigma\omega^2 h\min(p_T/U))$. We may take the minimum over the whole remaining strip.
+
+For a true resonance let $Z>B$ be its squared apocentre. Along this path $B'G_1(B'), B'G_2(B')\le 1/2$ by interval checks. We claim that, for $s_*=(Z-B)/B$,
+\[
+ \sqrt{E_f}\le\sqrt{s_*/2}+0.6d\,s_* .
+\]
+Indeed the displacement part of \eqref{disp} is bounded by the first term. In \eqref{C} use $d>13$, $d(B')\le d+1$ since $\kappa\in[1/2,1]$, $|j|\le2$ and $\sup g_*/g_0\le3.2$. The dimensionless coefficient after multiplying by $B/d$ is at most
+\[
+ \frac{(1+\pi(d+1)/4)/2+2(\pi/2+0.8)}{d\sqrt3}<0.6 .
+\]
+Combining the claim with $\sqrt{E_f}\le\sqrt{C_j}/d$, multiply by $\sqrt{E_f}$ and absorb half of $E_f$. This gives $E_f\le(1+1.2\sqrt{C_j})s_*\le3s_*$ using the original bound for $C_j$. By \eqref{coarea}, with $\underline p$ a lower bound on the path for $p_T$,
+\begin{equation}\label{piece}
+ \frac{d E_f}{2t_*}\le
+ \min\left(\frac{C_j\Om}{2\omega t_*},\frac{2}{B\underline p}\right).
+\end{equation}
+Here $d\Om/\omega\le1+(2/\sqrt3)/16$.
+
+\paragraph{Periodic integration.}
+For a nonnegative step function $f$ on an interval let $V_+(f)$ be the sum of its positive jumps including the initial jump from zero. If $q_1$ is a nonnegative one-periodic integrable function,
+\[
+ \int f q_1\le \left(\int f+V_+(f)\right)\int_0^1 q_1 .
+\]
+For each superlevel interval this follows by taking whole periods and at most one extra period. Integration in the level gives the stated variation. This estimate retains the frequency dependence of the location of the pole without a sum over independent pole positions.
+
+Write $G=cTh^q(B-X)PU$ so $\dd\mu'=G\dd a\,\dd B$. Cut \eqref{piece} at $t_*=1/(z\omega)$ with $z=192$. Above the cut the periodic kernel in $x_*$ is $1/t_*$ restricted to that part, of mass $\log(z\omega)$. Below it the indicator has mass $1/(z\omega)$. For fixed $a$ choose the following step majorants, constant on each $b$ cell, read in the increasing coordinate $x_*$,
+\[
+ f_j\ge\frac{G C_j\Om^2}{\sigma p_T},\qquad
+ f_N\ge\frac{cTh^q PU\Om}{\sigma p_T\underline p}.
+\]
+The second uses $(B-X)/B\le1$. To bound $\underline p$ take the minimum of the cell lower bounds until the first cell with upper $\Om$ strictly below the starting lower $\Om$ divided by $1.125$. The density change in \eqref{coarea} costs at most $\Om/(\sigma\omega p_T)$. Let $V,P_+$ be bounds on the $a$ integrals of $\int f_j\,\dd x_*/\omega$ and $V_+(f_j)$, averaged with $\gamma_j$. Use $V_N,P_N$ for $f_N$. For volume use the upper derivative in \eqref{coarea}. For variation take positive differences of the actual step heights. Both signs use the same step heights. Restriction to an initial or terminal subinterval cannot increase the positive variation including its first jump.
+
+Let $R_*$ denote the integral of $C_j\Om^2$ in $\mu'$ and $S_*$ the analogous terminal bound with the extra factor $1/(4\sigma h\min(p_T/U))$, both with angular weights. Adding the estimates yields
+\begin{equation}\label{cut}
+ K_\omega[\psi]\le
+ \frac1{2\omega w_0}+\frac{R_*+S_*}{\omega^2}
+ +\frac{(V+P_+/\omega)\log(z\omega)}{2\omega}
+ +\frac{2(V_N+P_N/\omega)}{z\omega}.
+\end{equation}
+All terms decrease from 24 onwards. The implementation checks $\log(4608)<8.436$ and uses the following upper sums, rounded up here.
+\begin{center}
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+$k$ & $\ell$ & $R_*$ & $S_*$ & $V$ & $P_+$ & $V_N$ & $P_N$ & bound at cutoff\\
+\midrule
+$3/2$ & 1 & 1.721 & 1.960 & 3.786 & 2.660 & 174.81 & 221.87 & 0.870\\
+$2$ & 1 & 1.779 & 1.381 & 3.908 & 2.894 & 191.03 & 255.81 & 0.964\\
+\bottomrule
+\end{tabular}
+\end{center}
+This finishes the proof of Theorem~\ref{main}.
+
+
+\section{Diagnostics and controls}\label{diagnostics}
+Before the interval calculation we ran 952 and 1098 cases. We tested the full residual with unrestricted field tests, retaining the translation and moment directions in the basis. The trial vector was centered and constrained by up to six independent trace combinations. A distinct computation centered it against $t$ instead. The mixed test used a signed radial Green vector, with a subtraction on the input side at the two adjacent orbit nodes. We also evaluated the scalar sufficient expression with zero shift and the unprojected trace directions left in its mixed norm.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$k$ & cases & centered top & minimum residual & maximum residual & scalar maximum\\
+\midrule
+$3/2$ & 960 & 1.00697 & 0.23689 & 1.00000055 & 11.84577\\
+$2$ & 1106 & 1.00227 & 0.15265 & 1.00000012 & 30.44629\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table includes eight additional probes per star at and near the zero of the continuous translation pairing. The zeros are within $10^{-8}$ of $0.3070725452$ and $0.2915129144$. At the corresponding numerical points the sampled full residuals were $0.94455,0.93271$, with scalar tests $7.569,15.553$ rounded up. The interval proof uses only the much coarser separation needed at $\omega_s$.
+
+The centered tops include frequencies near $\sqrt{A_R}$, below the former open intervals. In the respective scans from $0.12$ and $0.086$ to 24 the minimum full residuals were $0.61914$ and $0.54216$. Here residual means the smallest singular value of the full test matrix restricted on the trial side. Values slightly above one at high frequency correspond to a response close to zero. A mode would require a vanishing residual. The scalar sufficient test fails strongly near $0.3741,0.3774$. Only the analytic construction in Proposition~\ref{obstruction} proves a compressed obstruction.
+
+The scan used $22\times24$ interior orbit nodes, 448 angular samples, 120 radial shells and 20 basis vectors. Orbit construction took midpoints at 160 bits. Matrix operations used binary64. Harmonics ran to $\lfloor24/w_0\rfloor+4$ pairs. We included sampled band endpoints, $\sqrt{A(C)}$, $1/\sqrt3$, the compressed crossing and the discretized zero of the translation pairing with nearby points. Interpolated trace rows were corrected on the trial space by the exact identity for $B_\omega$. The finite ranks, interpolation and midpoint approximations limit this diagnostic. It is independent of the exclusion inequalities.
+
+A resolution check kept the same frequency sampling rule and increased the orbit grid to $28\times30$, field rank to 28, shell count to 160 and outgoing sample count to 576. With orbit midpoints at 224 bits and the same binary64 matrix operations the minimum full residuals on $[0.12,24]$ and $[0.086,24]$ respectively were $0.62800$ and $0.54702$. The maximum centered quotients over all positive probes were $1.00474$ and $1.00203$. The unshifted scalar maxima were $11.04319$ and $30.27631$. At the two continuous pairing markers the full residuals were $0.94704$ and $0.92722$.
+
+\paragraph{Controls with modes.}
+At zero the attractive translation solves the static equation exactly. Its residual in the basis $(t,r)$ at signed strength $\epsilon\alpha$ for the field $B_\omega$ is $(1-\epsilon\alpha,-\omega^2)$. Strength or sign changes therefore break this test. At strength $9999/10000$ the unrestricted static top is below one, while the translation quotient at $0.01<w_1$ exceeds one. Indeed the increase before rescaling is at least $\omega^2\langle r,t\rangle/\nn t^2$ by $f(t)=\nu^2 f(r)$. Compactness and continuity inside the gap give an actual crossing for changed attraction. Centering need not be preserved at that strength.
+
+For a separate embedded-mode test let $x\in[1,2]$ with Lebesgue measure, $w=5/4$, $u_1=(x^2-w^2)/2$, $u_2=x-3/2$. The operator
+\[
+ x^2 I-\frac{192}{37}\sum_{i=1}^2 u_i\langle u_i,\cdot\rangle
+\]
+has essential spectrum $[1,4]$ and eigenfunction $1/2$ at $w^2$. Indeed the two inner products are $37/192$ and zero. The first coupling vanishes at $x=w$ and the second field equation is essential. Changing the centering of $u_2$ preserves the first compressed equality and destroys the full eigenidentity. The verifier checks the residual and rejects leakage, the wrong sign and a blanket rejection of embedded modes.
+
+Tensor the operator with the identity in the degree-one representation of rotations. The eigenfunction then gives a genuine three-component dipole multiplet in this synthetic continuum. The verifier tests each coordinate and a mixed direction. For the stellar compressed root the actual moment residual against the unit test is $-A_R\sqrt{N_r}$, enclosed near $-0.1930,-0.1112$ respectively.
+
+\paragraph{A continuum with the dipole identity.}
+A second control enforces the analogue of \eqref{B} within a single model. On $[1,2]$ use the field basis $(r,t,v)$ with Gram matrix $G$ and orbit row $f$ given by
+\[
+ G=\begin{pmatrix}2&7/3&0\\7/3&31/5&15/28\\0&15/28&1709/12544\end{pmatrix},
+ \quad f=(1,x^2,(x^2-w^2)(x-45/28)),\qquad w=5/4 .
+\]
+With $Wc=x f c$ take $x^2-WG^{-1}W^*$ on $L^2[1,2]$, tensored with the dipole representation. The determinant of $G$ is $30131/80640$ with positive leading minors. Moreover $G-\int f^\top f\dd x$ is positive semidefinite with kernel $t$. Direct polynomial integration gives
+\[
+ W^*x=Gt,\qquad W^*\big(x(x-45/28)\big)=Gv .
+\]
+Thus $x$ is a zero mode and $x(x-45/28)$ is an embedded mode of squared frequency $25/16$ and squared norm $97/560$. At squared frequency $7/6$ the centered vector $t-(7/6)r$ satisfies only the compressed equation, with missing moment residual $-7/3$. Changing $G_{rv}=G_{vr}$ to $1/10000$ destroys the full test for the embedded candidate and leaves its other two rows unchanged.
+
+The result concerns degree one. In particular the quadrupole window and the effective control of all remaining degrees required for the nonspherical damping application are outside this theorem.
+\appendix
+\section{Validated inputs and interval algorithm}\label{interval}
+The replay is local. It uses Arb twice for the ordinary differential equation, profile inequalities, static indices, angular knots and final inequalities. The bulk orbit calculation uses the resulting outward dyadic inputs with strict binary64 intervals. A second summation uses integers only. The two Arb precisions check the same mathematical algorithm.
+
+\subsection{Profile, period and apsidal advance}
+Here are details of the inherited tests from \cite{all}. With $w_r^*=ry$ and $v=(ry)'$ the profile equation becomes $(w_r^*)'=v$, $v'=-ry^p$ inside. Start at $r=2^{-18}$ with
+$w_r^*=r(1-r^2/6\pm r^4)$ and $v=1-r^2/2\pm r^4$ by integrating $1-r^2/6\le y\le1$. Use Taylor degree 16 with a degree-17 term evaluated on the entire tube, and the differentiated expansion for $v$. For a step $d$ the tube permits a unit change in $v$ and the corresponding displacement in $w_r^*$. The checked strict bound on $d\sup r y^p$ excludes first exit. The coefficient recurrences use $ry=w_r^*$ and $y(y^p)'=py^p y'$. When $y\le2^{-18}$ the zero lies no later than $r-w_r^*/v<12$. Through this zero the lower velocity is bounded by $v-12y^p(-w_r^*/v)$ and in vacuum the velocity is constant. These affine bounds enclose $R$, the surface layer and the short vacuum continuation. The entire verified region has decreasing $y,v,A$. The first two derivatives of $A$ use the integral against $\rho$ near zero and $2sA_s=\rho-3A$ away from it. This also proves the confluent limit checks. An additional 4096 radial cells bound $J(R)$ and $\nn t^2$ by endpoint products.
+
+For the period test let $c_0$ be the squared circular radius, $W'(c_0)=-2h$, and $B_c=-W(c_0)-2hc_0$. Set
+\[
+ V=W+2hs+B_c,\quad d_0=V',\quad
+ \xi=\operatorname{sgn}(s-c_0)\sqrt V,\quad
+ N=V/d_0^2,\quad G=N_s,\quad g_c=\dd s/\dd\xi .
+\]
+Then $g_c'=2G$ with prime in $\xi$. The period integrates $g_c$ over $-\pi/2<\vartheta<\pi/2$ at $\xi=\sqrt{B_c-\lambda}\sin\vartheta$. Opposite angles give $T_\lambda<0$ if $G$ is larger at the larger of each paired set of roots. Direct differentiation gives
+\[
+ \left(\frac{d_0^4G_s}{H^{5/3}}\right)_s
+ =\frac{2Vd_0}{3H^{8/3}}\big[5(H')^2-3HH''\big].
+\]
+The bracket changes sign once, from positive to negative, beyond $C$, expressed in radius. The bracketed zero in radius is between $4.7$ and $5.1$ or between $5.55$ and $5.8$, respectively. Thus $G$ increases to the centre and to the change, then can only turn down. At the centre $G=-H'/(3H^2)$. The program compares $G(R^2)>G(c_0)$ for the first star and through $\sqrt{c_0}=4.45$ for the second. Above that split, a right root beyond the change has a left partner below $4.23^2$, since $r^2 y(r)$ at $4.23$ exceeds its value at $5.55$ and subtracting $h$ preserves the comparison. The check then uses $G(R^2)>G(4.23^2)$. This proves the paired criterion. Decimal subdivision locations in these tests are Arb midpoints.
+
+At fixed $\xi$, $-(\log g_c)_h=2(d_0-(s-c_0)H)/d_0^2$, positive by strict decrease of $H$ and its confluent limit. The variation of $B_c-\lambda$ at fixed $L$ decreases $T$ further since $(B_c)_h=-2c_0$. This yields the period estimate at fixed $L$. The radial integral at $(0,0)$ uses 32768 monotone rectangles in $x$. The circular values are $\Om=\sqrt{A+\rho}$ and $\kappa\Om=\sqrt A$ by the double-root limit.
+
+For completeness, the action $2\int_a^b\sqrt{2(y-h)-L^2/r^2}\dd r$ has derivatives $T,-\Delta$ in $E,L$, hence $\Delta_h=T_L$. Put $F_c=2(y-h)g_c$. Changing the angle by $\tan u=(L/\sqrt{B_c})\tan\vartheta$ in the integral of $L F_c/(B_c-\xi^2)$, differentiating and changing back gives
+\[
+ \Delta_L=-\int\frac{\xi F_c'(\xi)}{B_c-\lambda}\dd\vartheta,\qquad
+ T_L=-L\int\frac{\xi g_c'(\xi)}{B_c-\lambda}\dd\vartheta .
+\]
+The function $F_c+z g_c$ is strictly concave when
+\[
+ -2A_s N-3AG+(2(y-h)+z)G_s<0.
+\]
+The verifier checks this for $z=0$ and additionally for $h=0$ up to $z=\sqrt{B_c}\sqrt{A(C)+\rho(C)}/2$. To avoid cancellation it uses six moments of $H(c_0+t(s-c_0))$ and its first two derivatives with weights $1,1-t$, $t,t(1-t)$ and $t^2,t^2(1-t)$. In particular $N$ is the second moment divided by the square of the first, and the other pairs are their derivatives. Monotonicity in both nodes follows from the alternating signs through $H'''$. Pairing proves $\Delta_L>0$ and, at $h=0$, $\Delta_L+(\Om-\kappa\Om) T_L>0$ since $L(\Om-\kappa\Om)$ is within the checked range. Consequently the minimum of $(1-\kappa)\Om$ at $h=0$ is at $C$. Integration of the period estimate, using $\Delta_h\le0$, proves \eqref{onset}. The strict upper bound on $\kappa$ is checked on the turning boxes. The upper endpoint after intersection with $[1/2,1]$ must be strictly less than one, and $\kappa>1/2$ follows from \eqref{reg}. The arguments at circles follow by the confluent limit, and \eqref{reg} handles $L=0$.
+
+\subsection{Static indices}
+In $u=\log r$, the transformed function $\sqrt r\,\psi$ has energy $\int(|f'|^2+(\ell+1/2)^2|f|^2)\dd u$ with vacuum continuation. For a test level $\tau$ compare with the operator
+$-\pa_u^2+(\ell+1/2)^2-r^2m_*/\tau$. On each step of log length $1/512$ the code overestimates $r^2m_*$ by taking $r^2$ at the right end and $m_*$ at the left. Below $r=1/16$ take the upper product $(1/16)^2p$. Starting with the left decaying solution, exact constant-potential transfer counts zeros. The step bound prevents two zeros in one step and the terminal derivative test excludes a further zero in vacuum. Sturm oscillation gives one negative eigenvalue for $(\ell,\tau)=(1,0.4)$ in the comparison. Differentiation of the profile gives eigenvalue one for $t$, so the dipole conclusion on $t^\perp$ follows. On the fine static mesh, enclose $J$ by integrating $r^4$ exactly on radial steps of $1/4096$ and bounding $m_*$ by its endpoint values.
+
+\paragraph{Exceptional frequencies.}
+For the diagnostic pairing zero we independently integrate $\nn t^2=\int_0^{10}r^2\rho^2\dd r$. Indeed the alternative norm coordinate $r\psi'+2\psi$ has full squared norm $\D_1[\psi]$ on the star and equals $r\rho$ for $t$. In squared radius $s$, the first four derivatives of $y$ are bounded by $j!/3^j$ in modulus. To see this, use $y_s=-A/2$ and the integral for $A$ inductively. The derivative of order $j-1$ of $\rho$ is at most $(4)_{j-1}/3^{j-1}$ for $1\le j\le4$, by comparison of the chain rule with $(1-z/3)^{-4}$, where $(a)_i$ denotes the rising factorial. Integration in $A$ divides by $2j+1$ and differentiation of $y$ adds a factor $1/2$, giving the stated bounds. Use one-sided derivatives at $R$. Similarly for $F=y_+^{2p}$ we have $|F^{(j)}|\le M_j=(2p)_j/3^j$ through order four. In radius, $r^2 F(r^2)$ thus has fourth derivative bounded by $24M_1+15600M_2+112\cdot10^4 M_3+16\cdot10^6 M_4$. Composite Simpson integration on $[0,10]$ with step $1/8192$ and error at most $10$ times this bound divided by $180\cdot8192^4$ verifies the markers using $\langle t,r\rangle=3R^3 A_R$.
+
+\subsection{Turning boxes and interval operations}
+The table contains $W,W',H,-H'$ on the radial mesh of spacing $2^{-12}$ to radius 10 and $\sin(\pi i/2^{17})$ on a quarter wave. The boxes in $a,b$ have the following sides in radial mesh units.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Calculation & sides & boxes for $3/2$ & boxes for $2$\\
+\midrule
+Mixed & $64,32$ & 111135 & 201242\\
+First static range and kinetic & $32,32$ & 221827 & 401878\\
+Second static range and both upper estimates & $64,64$ & 55634 & 100695\\
+\bottomrule
+\end{tabular}
+\end{center}
+A strip starts at its lower $a$ endpoint. Intersect the upper corner with $a\le b$. A negative upper bound on $h$ ends the strip. Since $h_X=-P/2$ and $h_B=-U/2$, later boxes are then empty.
+A divided difference is a simplex integral of the corresponding derivative. Thus $D_s^*$, $-\pa_B D_s^*$ with $s$ fixed, $-\pa_s D_s^*$ and $m$ decrease in each node. The code evaluates bounding corners and uses recurrences for third differences with repeated nodes. For instance $-\pa_B D_s^*=(D_s^*-U)/(B-s)$ at fixed $s$. If nodes are too close it uses enclosing repeated-endpoint values and the derivative range divided by the factorial. Intermediate $W,W'$ values use Taylor enclosures with the local range of $H$.
+
+The angular grid uses 512 panels except for the first static trace rows (1024) and the infinite tail (128). The logarithmic derivatives of $T,\kappa$ follow by integration of the weight derivatives. For the latter the 32 panels in $u$ use
+\[
+ \pa_B\log(g_*/g_0)\big|_u=
+ \tfrac12\left(\frac{-\pa_B D_s^*-(s/B)\sin^2x\,\pa_s D_s^*}{D_s^*}
+             -\frac{-\pa_B D_0^*}{D_0^*}\right)
+\]
+with partial derivatives on the right holding the intermediate node fixed. Near $a=0$ another upper bound follows by logarithmic differentiation of \eqref{reg}, dropping the nonpositive derivative of $m$. Time primitives use both prefix and suffix sums. In \file{orbital.h} a numerical arctangent proposes a polar grid point. Products of enclosed sines verify the bracket, independently of the proposal. Cosine enclosures check for interior extrema. The emitted upper sums use ceilings in units $2^{-36}$. The verifier checks strict arithmetic, dimensions, cover counts, nonempty intersections and exceptional floating-point flags with runtime branches. The local audit describes the replay and the independent arithmetic.
+
+\paragraph{Roundoff in the shell differences.}
+For \eqref{pair} the shell widths are $1/64$ on the static ranges and $1/32$ on the kinetic range. Only the first two, respectively six, representatives use it. The inner loop sums squares of absolute midpoint differences plus radii, with coefficient one on each vector. There are fewer than 700 terms. Under round-to-nearest the products, positive sums and differences of stored midpoints have relative summation error below $10^{-12}$ with an immaterial absolute underflow allowance. On shells lying past just the smaller orbit the upper endpoint of $\sqrt{\delta_i}$ scales its constant primitive. The verified relative width is below $10^{-10}$. Since $|f(r)|\le b$ and $a\le b$, the induced error in the norm scaled by $\sqrt a$ is at most $10^{-10}/\sqrt3$. Young's inequality with parameter $10^{-9}$ covers this by the program's final factor $1+10^{-8}$ and addition $10^{-9}$ to the squared bound. Elsewhere scalar interval operations widen each endpoint by a relative $2^{-51}$ plus $2^{-280}$, except exact dyadic operations. Binary64 proposals, including the least-squares coefficients, need only be finite and pass the subsequent interval checks.
+
+\paragraph{Frequency ledger.}
+Each final line records two integers in units of $1/2048$, a test, its choice index and an upper numerator in units of $2^{-36}$. The mixed calculation ends at $250,180$ in frequency units. The centered sweeps also evaluate the overlapping bins down to $246,176$ and use mesh $1/1024$ followed by $1/512$. The kinetic bins have width $1/256$. Above 2 we advance in units $1/128$ by the integer part of the current index divided by 96, clipping at 24. Closed cells share endpoints. The last upper bound decreases to zero on the half-line. A separate integer program forms every final numerator again from the rounded component bounds and adds the tail strips. It checks equality with the Arb ledger, continuity at every endpoint and the strict inequalities under optimized execution. The two precisions produced identical final ledgers.
+
+\begin{thebibliography}{9}
+\bibitem{all} \emph{Mode exclusion for two compact Lane--Emden stars}. Local study, \file{mode_stability_all_degrees/}.
+\bibitem{nr} \emph{Nonradial resonances in two compact stars}. Local study, \file{nonradial_embedded_exclusion/}. We adapt its orbit formulas, compressed-root construction, comparison inequalities and high-frequency proof. All numerical inputs used here have local verification code.
+\end{thebibliography}
+\end{document}

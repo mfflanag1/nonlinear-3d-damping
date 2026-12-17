@@ -1,0 +1,11 @@
+# Forward decision and tests for the next argument
+
+14 December 2026, New York. Preserve the previous material-level packet at source digest 08321b164966d43f8e8241ed3c5c8de47e7707e9e1eb3141d11299c388747e4c.
+
+The original question is the fate of one compact gravitational star with no point mass at a fixed small amplitude, near each Lane–Emden exponent 1 < k < 7/2. A negative witness needs arbitrarily small initial phase C¹ errors, exact mass, center and momentum, a connected positive set, a common compact phase box at all times across the family and two late sequences with a fixed positive force gap on each selected solution after fresh translations and rotations. A positive theorem needs an open initial class, convergence and identification of an equilibrium. A rate or a finite time scale is a separate result.
+
+1. Move the reference clock by the stationary first variation selected at launch. Calibrate with the exact mass-preserving dilation. Plain linear prediction for the whole energy ball fails at a positive multiple of inverse amplitude by Theorem 14 in the preceding packet.
+2. Use the inverse height of a transported comparison law as an energy test. Its graph might cease to be invertible. Determine the maximum safe range, check the field subtraction by an independent dual calculation and test whether the restriction itself has a mathematical obstruction.
+3. For true confinement, test signed work on nonresonant energy bands. Existing bounds sum absolute errors over successive blocks and leave positive drift at fixed amplitude. Look for a stronger cancellation or an invariant barrier. No conclusion by repeated restarts alone.
+4. Check the negative route against the earlier harmonic motions. The compact interior construction excises fast central particles and loses phase supremum. The distant construction loses uniform spatial support. A mass-preserving scaling that changes the reference star does not overcome both restrictions.
+5. A finite-pulse example with a different datum for each time, or a strong phase limit at one visit, cannot by itself decide the question. Keep new manuscripts independent of changes to any pinned proof. Include numerical controls, explicit proof dependencies, and a reproducible archive. No submission or registry update.

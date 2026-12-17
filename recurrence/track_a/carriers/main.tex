@@ -1,0 +1,852 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.96in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{145566}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Force oscillations near a stellar surface}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\color{ink}Force oscillations near a stellar surface}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\,d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\pa}{\partial}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\SO}{\mathrm{SO}(3)}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\osc}{\operatorname{osc}}
+\DeclareMathOperator*{\esssup}{ess\,sup}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\divv}{\operatorname{div}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dt}{\partial_t}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\av}{\mathop{\ooalign{$\int$\cr\hidewidth$-$\hidewidth\cr}}}
+\newcommand{\smashint}{\int_{\R^3}}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\newcommand{\DP}{\mathcal D}
+\newcommand{\flow}{\Phi}
+\newcommand{\PB}[2]{\{#1,#2\}}
+\newcommand{\rad}{\mathrm{rad}}
+\newcommand{\TT}{\mathbb T}
+\begin{document}
+\thispagestyle{plain}
+{\noindent\color{ink}\sffamily\small TRACK A \hfill LONG INTERVALS \quad / \quad FOR REVIEW}
+\begin{center}
+{\LARGE\bfseries Force oscillations near a stellar surface}
+\end{center}
+
+\noindent
+Can a weak oscillation near the surface cause persistent changes of
+particle energy? In Section~\ref{sec:filter} we use the interacting
+equations to bound the integrated amplitude of a whole temporal band
+by an arbitrarily small fraction of the integrated full force error
+plus a boundary cost. The observation takes place in a thin annulus,
+at fixed angular cutoff and away from the radial orbit's resonances.
+A carrier there of amplitude $t^{-p}$, $0<p\le1$, cannot be the
+leading force up to a summable error. The estimate itself requires
+no ansatz for the force and holds up to a possible first loss of a
+negative energy bound.
+
+The proof uses only finitely many Cartesian flights, regular including
+at zero angular momentum. We also give two conditional particle
+estimates. Section~1 tests signed chains in successive frozen
+potentials, with no predetermined limit. Sections~2--4 construct
+a corrected energy for a prescribed oscillatory history. The
+self-consistency restriction in Section~\ref{sec:filter} needs
+the flight formula of Section~3 but no higher order expansion.
+Deriving the confinement tests for an open set of launches remains
+unresolved.
+
+\section{A test using long frozen trajectories}
+
+Consider the isolated gravitational Vlasov--Poisson system
+\[
+ \pa_t f+v\cdot\nabla_x f+F_t\cdot\nabla_v f=0,\qquad
+ U_t=-|\cdot|^{-1}*\rho_t,\quad \rho_t=\int f_t\dd v,\quad F_t=-\nabla U_t .
+\]
+Assume a nonnegative classical solution of positive finite mass $M$
+compactly supported on each bounded time interval. Put $z=(x,v)$,
+$E_W(z)=|v|^2/2+W(x)$ and
+$\|W\|_\HH^2=(4\pi)^{-1}\|\nabla W\|_2^2$.
+Use a fixed compact launch box, zero first spatial moment, zero
+momentum and a uniform height bound. Our reference is
+$f_*=c_*(e_0-E_{U_*})_+^k$, an isotropic Lane--Emden star of mass $M$,
+$1<k<7/2$, $e_0<0$, radius $R_*$.
+Take $\|f_0-f_*\|_\infty$ sufficiently small.
+There is no point mass.
+
+Fix $0<2d<|e_0|$ and assume $E_{U_0}\le-2d$ on the launch support.
+Let $\tau$ be the first time that $E_{U_t}$ reaches $-d$ on the
+advected support, or infinity. Let $N$ run over powers of two starting
+at a fixed $K$ itself a power of two. On each nonempty
+$J_N=[N,2N]\cap[0,\tau)$ freeze $W=U_N$ and put
+\[
+ b(t,x)=F_t(x)+\nabla W(x),\qquad
+ g(t,z)=v\cdot b(t,x),\qquad
+ A_N=\int_{J_N}\|b(t)\|_\infty\dd t .
+\]
+Choose a common closed phase ball $\mathcal B$ large enough to
+contain all pre-stop supports in its interior with a fixed margin.
+The proof below supplies such a ball from the launch bounds.
+
+A chain in $J_N\times\mathcal B$ consists of finitely many pieces of
+the frozen dynamics $\dot x=v$, $\dot v=-\nabla W$, and changes of
+velocity at fixed position and time. Travel in either time direction is
+allowed, with endpoints joined exactly. Write $G$ for the sum of the
+oriented integrals of $g\,dt$ on the frozen pieces, and $P$ for the
+sum of lengths of the velocity changes.
+
+\begin{theorem}[Signed chain condition]\label{th:chain}
+Suppose for all chains on $J_N$ one has
+\begin{equation}\label{eq:chain}
+ |G|\le 2a_N+c_N P,\qquad a_N,c_N\ge0 .
+\end{equation}
+There is a fixed $\eta>0$ such that, for sufficiently small launch
+tolerance depending also on $K$,
+\begin{equation}\label{eq:dyadic}
+ \sum_{N\ge K,\ N<\tau}(2a_N+c_N A_N)^{2/5}\le\eta
+\end{equation}
+over these dyadic starts implies $\tau=\infty$. All particles remain
+in a common compact phase box. The forces converge uniformly and in
+$L^2$ to a stationary force. Energies in the instantaneous and limiting
+potentials converge uniformly over the initial support.
+
+For example, $a_N+c_N\le C N^{-p}$ and
+$A_N\le C N^{1-p}$ with $p>1/2$ suffice, with $C,p$ fixed before
+choosing $K$ and the launch tolerance. More generally only a summable
+power of the product, together with the amplitude cost, is needed.
+\end{theorem}
+
+\begin{lemma}[Checking the chain condition]\label{lem:chain}
+Condition \eqref{eq:chain} is equivalent to existence of a function
+$u(t,x,v)$ of absolute value at most $a_N$, Lipschitz in velocity
+with constant $c_N$, whose increment on every frozen segment equals
+the oriented integral of $g$. A sufficient test is a $C^1$ solution of
+\[
+ (\pa_t+v\cdot\nabla_x-\nabla W\cdot\nabla_v)u=g
+\]
+with those two bounds. There is no requirement of differentiability
+of a minimizing function.
+\end{lemma}
+
+\begin{proof}
+Sum the increments to get necessity. For sufficiency assign cost
+$\int g\,dt$ on a frozen piece and $c_N|\Delta v|$ on a jump.
+Adjoin one extra point with an edge in each direction to each
+state of cost $a_N$. There are no negative cycles through that point
+by \eqref{eq:chain}. For a closed chain avoiding it repeat the chain
+arbitrarily many times to see that its cost is nonnegative too.
+The infimum of the costs from the extra point to any state is finite,
+between $-a_N$ and $a_N$, by direct travel and return. Appending one
+edge in either direction proves the two increment assertions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:chain}]
+We first obtain the pre-stop bounds, also used in the next section.
+Up to $\tau$ the occupied speeds are bounded by
+$(2\|U_t\|_\infty)^{1/2}$. Transport of height and splitting the
+Newton integral at radius $(M/\|\rho_t\|_\infty)^{1/3}$ give
+\[
+ \|\rho_t\|_\infty\le C\|U_t\|_\infty^{3/2},\qquad
+ \|U_t\|_\infty\le C M^{2/3}\|\rho_t\|_\infty^{1/3}.
+\]
+This bounds speeds and densities uniformly. By Theorem~1.2 of
+\cite{LMR}, the population is $o(1)$ in $L^1$ from a translate of
+the star, uniformly as launch tolerance decreases. In that theorem
+use $4\pi f$. The compact launch box and small sup error give its
+required mass-norm proximity, height and energy tolerances, and the
+stellar law is continuous and strictly decreasing below cutoff.
+Splitting the Newton kernels at small radius gives uniform potential
+and force proximity to the same translate. Outside a fixed radius
+about its center the potential exceeds $-d$. Thus the support lies
+inside that radius. The first moment bounds the translation, then
+makes it $o(1)$ by $L^1$ proximity. This proves the box assertion up
+to first loss and gives uniform proximity in the original frame.
+On any fixed initial interval the energy changes by $o(1)$ uniformly,
+since $\dot E_{U_*}=v\cdot(F_t+\nabla U_*)$ on the particles. The
+same estimate stopped before a possible earlier loss gives $\tau>K$.
+
+For $t\in J_N$ let $z_s$ follow the actual equations from time $N$
+to $t$. Then
+\begin{equation}\label{eq:free}
+ |E_{U_N}(z_t)-E_{U_N}(z_N)|
+ =\left|\int_N^t g(s,z_s)\dd s\right|
+ \le q_N,\qquad q_N=2a_N+c_N A_N.
+\end{equation}
+To prove the inequality, advance on a fine partition by frozen motion
+for one subinterval, then add its length times $b$ at its final
+time and position to velocity. On this fixed compact time interval
+the fields are continuous and spatially Lipschitz on bounded sets.
+The one-step error from an exact start is at most the step times a
+modulus tending to zero, by the integral equations. Each step has
+Lipschitz constant at most $1+C\Delta t$ for small steps by Gronwall,
+with $C$ allowed to depend on this interval. Thus the approximations
+converge uniformly and stay in $\mathcal B$ by its margin. Their
+integrals converge to the displayed work. The limsup of jump cost
+$P$ is at most $A_N$ by upper sums. Use \eqref{eq:chain}. No
+Lipschitz constant of the true field enters \eqref{eq:free}.
+
+Energy conservation and Poisson pairing now give
+\begin{equation}\label{eq:mean}
+ \tfrac12\|U_t-U_N\|_\HH^2
+ =\int f_N(z_N)\big[E_{U_N}(z_t)-E_{U_N}(z_N)\big]\dd z_N
+ \le M q_N .
+\end{equation}
+Indeed total energy is kinetic energy minus $\|U\|_\HH^2/2$ and
+the second potential pairing contributes $-(U_N,U_t-U_N)_\HH$.
+For $w=U_t-U_N$, its average on a ball about any point differs
+from the central value by at most $C r^2$ by integrating the
+spherical mean derivative and using the density bound.
+The average is bounded by $C r^{-1/2}\|w\|_\HH$ by Sobolev.
+Optimize to get
+\begin{equation}\label{eq:interp}
+ \|w\|_\infty\le C\|w\|_\HH^{4/5}\le C q_N^{2/5}.
+\end{equation}
+Consequently all instantaneous energy increments from $N$ to any
+point of the block are at most $q_N+Cq_N^{2/5}$ in absolute value.
+This includes the last incomplete block. Take $\eta<1$ small enough
+that the sum is less than $d/2$ and then take the launch tolerance
+small. The initial comparison and continuity of the maximum over the
+transported support exclude first loss.
+
+Summing \eqref{eq:free}--\eqref{eq:interp} on dyadic blocks, including
+partial blocks, gives the Cauchy property for the field in $\HH$,
+the potential uniformly and all instantaneous energies uniformly.
+The limiting potential can replace the instantaneous one with
+vanishing error. The forces are uniformly precompact by compact
+support, bounded densities, local integrability of the Newton force
+kernel and the uniform far-field bound. Thus they converge uniformly
+as well. A weak star limit of time averages on $[T,2T]$ is a
+nonnegative bounded stationary population for this field. In the
+weak equation the boundary term costs $O(T^{-1})$, replacing the
+force by its limit costs $o(1)$ and Poisson passes by linearity.
+Finally the example follows by summing the dyadic powers as $K$
+increases.
+\end{proof}
+
+The same proof works on the smaller family of chains approximating
+true motions. The larger test in \eqref{eq:chain} can be falsified
+without recovering those motions. In particular, any one closed chain
+with $|G|>c_NP$ rules it out for that $c_N$, independently of $a_N$.
+An unweighted long frozen integral on a single trajectory checks
+only the case with no jumps.
+
+\section{Oscillations near the stellar surface}
+
+We give a second test with explicit frequencies. It uses a single
+radial reference $W$, possibly the star itself. It imposes no angular
+symmetry on the oscillations or on the phase population. The proof
+works directly on a band of energies and uses higher order corrections
+in place of paying the first order product in Theorem~\ref{th:chain}.
+
+Fix integers $m,D\ge1$ and $r\ge3$. A real-valued $V(x,\theta)$ is
+$2\pi$-periodic with zero mean in $\theta$, temporal harmonics of
+order at most $m$ and spatial spherical harmonics of degrees at most
+$D$. Require bounded $C^{r+1}$ norms and compact spatial support
+in the annulus specified below. Let $W$ be a radial $C^{r+1}$ well vanishing at infinity,
+uniformly close to $U_*$ in $C^2$, with a fixed $C^{r+1}$ bound.
+For $U_*$ this is
+possible when
+\begin{equation}\label{eq:smooth}
+ r\ge3,\qquad r<k+5/2 .
+\end{equation}
+Indeed $\rho_*=C(e_0-U_*)_+^{k+3/2}$, the surface zero of $e_0-U_*$
+is simple, and the radial Poisson equation gains two derivatives
+there. There is smoothness elsewhere, including at zero by the regular
+central equation. In particular $r=3$ works at every index considered.
+
+Let $T_0$ be the time between successive center passages of the radial
+stellar orbit at energy $e_0$. It equals
+$2\int_0^{R_*}[2(e_0-U_*(r'))]^{-1/2}\dd r'$. Choose a compact
+frequency interval of positive length satisfying
+\begin{equation}\label{eq:freq}
+ \min_{\lambda,\ 1\le |j|\le rm}
+ \dist(j\lambda T_0,\pi\mathbb Z)>0 .
+\end{equation}
+For example, take a sufficiently small closed interval about
+$\pi/((rm+1)T_0)$. Constants may depend on all these choices.
+
+\begin{theorem}[A nonresonant annulus]\label{th:band}
+There are an energy width $\delta>0$, a nonempty open annulus with
+closure strictly inside and sufficiently near $R_*$, and a tolerance
+for $W$ as above with the following property. Start with the small
+launches of Section~1, replacing the energy condition by
+$E_{U_0}\le e_0+\delta/8$ on the support. Now stop at the first
+$\tau$ at which $E_W=e_0+\delta$ on any occupied label, with
+$\tau=\infty$ allowed. On each dyadic $J_N$ before this stop suppose
+the actual force admits the representation
+\begin{equation}\label{eq:forcing}
+ F_t(x)=-\nabla W(x)-a(t)\nabla_x V(x,\lambda t)+R_t(x)
+\end{equation}
+for $\lambda$ in \eqref{eq:freq}, with the stated bounds on $V$.
+For fixed $C,p,\sigma$ with $p>1/(r+1)$, $\sigma>0$, assume
+\begin{equation}\label{eq:amplitude}
+ \sup_{J_N}|a|+\int_{J_N}|a'|\dd t\le C N^{-p},
+ \qquad
+ \int_{J_N}\|R_t\|_\infty\dd t\le C N^{-\sigma} .
+\end{equation}
+Here $a$ is absolutely continuous on each closed subinterval of
+the block, including its left end. The carrier $V$, frequency and
+envelope may be reselected from block to block. Use a common $W$.
+Take $K$ sufficiently large given the bounds, then the launch
+tolerance sufficiently small. Then $\tau=\infty$. All occupied
+particles stay in one compact phase box. Their $E_W$ converge
+uniformly over the labels, with tail error
+\begin{equation}\label{eq:power}
+ O\big(t^{-\min(p,(r+1)p-1,\sigma)}\big).
+\end{equation}
+The actual force converges uniformly and in $L^2$ to $-\nabla W$,
+which has a bounded stationary realization. Individual instantaneous
+energies converge uniformly as well.
+\end{theorem}
+
+This is a sufficient condition on a self-consistent field. In this
+second test the difficult inference is the prevention of escape,
+including for an arbitrarily small part of the mass. Force convergence
+would be straightforward from \eqref{eq:forcing}--\eqref{eq:amplitude}
+if these bounds were already available on the whole future with a
+common box. An arbitrary prescribed force need not be a Vlasov solution.
+For $W=U_*$, $r=3$ allows $p>1/4$. For $k>3/2$ one can use $r=4$,
+and for $k>5/2$ one can use $r=5$. For a sufficiently smooth $W$
+one may choose any fixed finite order, changing the frequency and
+annulus restrictions. There is no infinite-order claim.
+
+\section{A finite flight formula regular at zero angular momentum}
+
+Use the Cartesian flow $\Phi^s$ generated by $E_W$, and let
+$\DP_W=v\cdot\nabla_x-\nabla W\cdot\nabla_v$. Write
+\[
+ \mathcal L=\lambda\pa_\theta+\DP_W,\qquad
+ \mathcal E_\delta=\{E_W<e_0+2\delta\}.
+\]
+Choose $\delta$ with $e_0+3\delta<0$. For $W$ sufficiently close the
+closure of $\mathcal E_\delta$ lies in a fixed compact ball.
+Say that $S(z)$ has rotation degree at most $d$ if
+$Q\mapsto S(Qx,Qv)$ on $\SO$ is a polynomial of degree at most $d$
+in the matrix entries. This includes ordinary spherical harmonics of
+degree at most $d$ multiplied by radial functions.
+The phase Poisson bracket adds degrees at most. Indeed choose a basis
+of restrictions of these polynomials and recover the coefficient
+functions of $z$ by evaluation on finitely many rotations. They have
+the same regularity as $S$. Rotations acting on both variables
+preserve the Poisson bracket. Expand the two functions in those bases
+and take their phase bracket for fixed $Q$.
+
+\begin{lemma}[Finite inverse]\label{lem:flight}
+For the choices in Theorem~\ref{th:band}, if $S$ is supported in
+the annulus in $x$, of rotation degree at most $d=rD$, and
+$1\le |j|\le rm$, there is an explicit solution
+\[
+ (ij\lambda+\DP_W)H=S\quad\hbox{on }\mathcal E_\delta .
+\]
+For each $1\le l\le r$ it is bounded in $C^l$ by $C_l\|S\|_{C^l}$.
+It preserves the actual rotation degree. The constants do not require
+a lower bound on angular momentum.
+\end{lemma}
+
+\begin{proof}
+Use the section $|x|=R_*/2$ with outward radial velocity. On the
+compact family of radial stellar paths at energy $e_0$ the next
+outgoing crossing is transverse and occurs at $T_0$, with the
+opposite direction. There is also one transverse inward crossing.
+Between crossing neighborhoods the squared radius stays separated
+from the squared section radius. These assertions follow directly
+from the one-dimensional radial orbit, continued through zero in
+Cartesian coordinates.
+
+Consequently there is a fixed open neighborhood of
+$(E_W,|x\times v|^2)=(e_0,0)$, relative to nonnegative squared
+angular momentum, on which the time $T(z)$ between successive outgoing
+crossings and the scalar
+\[
+ c(z)=(x_{\rm first}\cdot x_{\rm next})/(R_*/2)^2
+\]
+are defined, invariant along the flow and rotation invariant.
+Here the positions are taken at two successive outgoing crossings.
+For detail, take an open time interval of length $4T_0$ about the
+observation time for each reference state. Two successive outgoing
+crossings can be chosen in its interior. On a neighborhood of that
+state use the implicit function theorem on the squared radius at the
+two crossings. The separation and transversality just described
+exclude any intervening outgoing crossing. Classical finite-time
+flow differentiation gives uniform $C^r$ bounds in $z$: the first
+variation has bounded coefficient $\nabla^2 W$, and at each higher
+order the new inhomogeneity is a sum of products of lower variations
+and derivatives of $W$ of order at most $r+1$. The implicit
+denominators stay away from zero. A finite subcover suffices.
+All states with the indicated nearby invariants are covered after
+shrinking the neighborhood and the $C^2$ tolerance, by compactness
+and convergence to the radial family. At a section the two radii,
+radial speeds and tangential speeds at successive outgoing crossings
+match, by energy and angular momentum. When angular momentum is
+nonzero, the planar rotation between positions carries the entire
+first state to the second. Uniqueness and rotation covariance repeat
+this same step on the whole orbit. For zero angular momentum the
+step is $(x,v)\mapsto(-x,-v)$, a rotation by $\pi$ in any plane
+containing the line. This proves consistency on the local charts,
+without differentiating a normalized angular momentum. Uniformly,
+$T$ and $c$ can be made arbitrarily close to $T_0$ and $-1$.
+
+Choose two nested smaller invariant neighborhoods with closures in
+the previous one. First reduce $\delta$, the tolerance for $W$ and
+the distance of the annulus to $R_*$. At every point of
+$\mathcal E_\delta$ over the annulus, $E_W$ is close to $e_0$ and
+$|v|^2\le2(e_0+2\delta-W)$ is small, so its two invariants lie in
+the smallest neighborhood. Use a smooth cutoff in the invariants
+equal to one there and supported in the larger one.
+
+Write $C_l(c)=\cos(l\arccos c)$, a polynomial, and put
+\begin{equation}\label{eq:poly}
+ P_z(w)=(w-1)\prod_{l=1}^{d}(w^2-2C_l(c(z))w+1)
+        =\sum_{n=0}^{2d+1}p_n(z)w^n .
+\end{equation}
+For every such $S$,
+$\sum_n p_n(z) S(\Phi^{nT(z)}z)=0$.
+In fact the sequence is evaluation along successive powers of a fixed
+rotation of angle $\Delta$ with $\cos\Delta=c$. The entries of each
+power are linear combinations of $1,e^{in\Delta},e^{-in\Delta}$.
+The polynomial annihilates all the resulting modes, including
+coincident ones. At $c=-1$ the roots are among $\{1,-1\}$.
+By \eqref{eq:freq}, after the choices above are sufficiently small,
+$|P_z(w)|$ has a strictly positive lower bound for
+$w=e^{-ij\lambda T(z)}$. Define, before multiplying by the cutoff,
+\begin{equation}\label{eq:inverse}
+ H(z)=-\frac{1}{P_z(w)}\sum_n p_n(z)w^n
+              \int_0^{nT(z)} e^{ij\lambda s}S(\Phi^s z)\dd s .
+\end{equation}
+Applying $ij\lambda+\DP_W$ to the integral gives
+$w^{-n}S(\Phi^{nT}z)-S(z)$ by translation of the time origin.
+All coefficients are invariant, so the annihilation gives exactly
+$S(z)$ after summation. Multiply by the invariant cutoff and extend
+by zero. All flight times are bounded by a fixed constant. The
+preceding derivative bounds prove the claim by the product rule.
+Equivariance of the flow and invariance of the coefficients preserve
+rotation degree. Conjugate data at opposite frequencies give conjugate
+solutions.
+\end{proof}
+
+\section{Why the zero temporal modes do not require an inverse}
+
+We construct a real function
+\begin{equation}\label{eq:I}
+ I(z,\theta,a)=E_W(z)+\sum_{j=1}^r a^j I_j(z,\theta)
+\end{equation}
+on $\mathcal E_\delta\times\TT$ with uniformly bounded $C^1$
+coefficients such that, for constant $|a|\le1$,
+\begin{equation}\label{eq:hom}
+ \big(\lambda\pa_\theta+\DP_W-a\nabla_x V\cdot\nabla_v\big)I
+             =-a^{r+1}\nabla_x V\cdot\nabla_v I_r .
+\end{equation}
+In particular we never divide by a zero temporal frequency.
+
+\paragraph{The second order calculation.}
+Use the Poisson bracket
+$\PB{A}{B}=\nabla_x A\cdot\nabla_v B-\nabla_v A\cdot\nabla_x B$
+and write a subscript $\theta$ for differentiation.
+Solve $\mathcal L S=V$ by Lemma~\ref{lem:flight}.
+Then $I_1=V-\lambda S_\theta=\DP_W S$ satisfies
+$\mathcal L I_1=-\PB{E_W}{V}$. We need
+$\mathcal L I_2=-\PB{I_1}{V}=\lambda\PB{S_\theta}{V}$.
+The product rule gives
+\[
+ \mathcal L\PB{S_\theta}{S}
+       =\partial_\theta\PB{V}{S}+2\PB{S_\theta}{V}.
+\]
+Thus take
+\[
+ I_2=\frac\lambda2\PB{S_\theta}{S}
+          -\frac\lambda2\mathcal L^{-1}\partial_\theta\PB{V}{S}.
+\]
+The inverse sees only nonzero harmonics and a source supported on
+the annulus. For a single frequency $V=V_c\cos\theta+V_s\sin\theta$,
+$\PB{I_2}{V}$ has only odd temporal harmonics. Its negative can be
+inverted directly to obtain $I_3$. This already proves \eqref{eq:hom}
+through degree three in the single-frequency case.
+
+\paragraph{Any fixed finite order.}
+Adjoin $(\theta,J)$ with the extra bracket
+$A_\theta B_J-A_J B_\theta$. Put
+$H_0=E_W+\lambda J$ and $H=H_0+aV$. Work with finite polynomials
+in $a$, dropping all terms of degree above $r$. Use successive bracket
+operators
+\[
+ B_j f=\PB{f}{S_j},\quad
+ \mathcal T_j=\exp(a^j B_j)\mathcal T_{j-1},\quad \mathcal T_0=\mathrm{Id}.
+\]
+Each exponential is its finite Taylor sum to the required degree.
+All $S_j$ are independent of $J$. At step $j$ let $R_j$ be the
+coefficient of degree $j$ of $\mathcal T_{j-1}H$. Choose
+\begin{equation}\label{eq:split}
+ \mathcal L S_j=R_j-\overline R_j ,
+\end{equation}
+where the bar denotes the temporal mean. This works since
+$B_j H_0=-\mathcal L S_j$. The new coefficient is $\overline R_j$,
+and earlier ones do not change.
+
+To verify all the inverse hypotheses, induct on the steps. Every
+positive-order coefficient of degree $i$ in the transformed Hamiltonian
+is independent of $J$, supported on the annulus in $x$, has rotation
+degree at most $iD$, temporal degrees at most $im$ and bounded
+$C^{r+1-i}$ norm in $z$. This holds initially. Lemma~\ref{lem:flight}
+supplies $S_j$ with the same bounds as $R_j$, though its support can
+extend along the trajectories. The first bracket with $H_0$ is the
+negative of the localized right side of \eqref{eq:split}. Every
+subsequent bracket with an already localized coefficient remains
+localized. Degrees add and the bracket of coefficients of positive
+orders $i,j$ retains at least $r+1-i-j$ derivatives. This proves the
+induction. In particular no assumption that the annular particles
+stay away from the center between measurements was used.
+
+The finite transformation preserves brackets through degree $r$ by
+the Jacobi identity and the binomial rule for iterating a derivation.
+In detail,
+$B^n\PB{f}{g}=\sum_{i=0}^n\binom ni\PB{B^i f}{B^{n-i}g}$.
+Multiply by the exponential coefficients and truncate. Each factor
+has inverse given by the exponential with opposite sign. For
+finite regularity these identities hold coefficient by coefficient.
+In a bracket of total positive degree at most $r$, a highest-order
+generator differentiated in a bracket with $H_0$ requires at most
+one spatial derivative plus the number of further positive-order
+brackets, hence at most $r+1-j$ derivatives of $S_j$. Equivalently
+one can apply the polynomial bracket identities first to smooth
+functions on compact interior charts and then approximate the
+coefficients in these norms. For clarity, we give the derivative
+count for this last passage below.
+
+As $\mathcal T_rH$ is independent of $\theta$ through degree $r$, the bracket
+$\PB{\lambda J}{\mathcal T_rH}$ vanishes to this order. Hence the polynomial
+\[
+ I=H-\mathcal T_r^{-1}(\lambda J)\pmod{a^{r+1}}
+\]
+commutes with $H$ through order $r$. The $J$ terms cancel. In
+$\mathcal T_r^{-1}(\lambda J)$ the first bracket with $\lambda J$ only takes
+a $\theta$ derivative, costing no spatial regularity. Thus its
+positive-order coefficients of degree $i$ are $C^{r+1-i}$. This
+gives \eqref{eq:I}; the only unaccounted coefficient in the bracket
+with $H$ is the one displayed in \eqref{eq:hom}.
+
+For the approximation justification use specifically
+\[
+ \PB{\mathcal T_r^{-1}(\lambda J)}{H}=\mathcal T_r^{-1}\PB{\lambda J}{\mathcal T_rH}
+ \pmod{a^{r+1}} .
+\]
+On the left the initial bracket of a generator with $\lambda J$
+and one final bracket with $H_0$ require at most $r+1-j$ spatial
+derivatives of $S_j$ in total, counting intervening positive
+orders. On the right the middle bracket with $\lambda J$ also costs
+no spatial derivative, so there are at most $r-j$ other bracket
+operations in addition to the one introducing $S_j$. At most $r$
+spatial derivatives of $H_0$ or $V$ are needed. All coefficients
+other than $\lambda J$ and the integrable part of $H_0$ are finite
+trigonometric sums, so no spatial derivatives are spent to take
+any number of $\theta$ derivatives. The smooth identities therefore
+pass with the stated regularity.
+
+\begin{proof}[Proof of Theorem~\ref{th:band}]
+Until the proposed first loss the phase box follows from
+$E_W\le e_0+\delta$, negative and uniformly separated from zero,
+and uniform closeness of $W$ to the stellar well. Choose its tolerance
+so the launch lies strictly inside the band. On any fixed initial
+time interval, $E_{U_*}$ changes by $o(1)$ before the stop by the
+same stability argument as in Section~1, now with the box already
+available. Choose $\|W-U_*\|_\infty<\delta/16$. With sufficiently
+small launch tolerance this gives $\tau>K$ and energies $E_W$ at
+$K$ below $e_0+\delta/2$.
+
+Along each actual particle set $\theta=\lambda t$ and use the current
+$a(t)$ in \eqref{eq:I}. The energy correction is bounded by $C'|a|$
+and the derivative of $I$ by
+\[
+ C'(|a|^{r+1}+|a'|+\|R_t\|_\infty)
+\]
+by \eqref{eq:hom}, bounded derivatives, and $|a|\le1$ for large $K$.
+The signed comparison of $E_W$ between the two ends of \emph{any}
+subinterval of $J_N$ therefore costs at most
+\[
+ C''(N^{-p}+N^{1-(r+1)p}+N^{-\sigma}).
+\]
+The endpoint corrections are paid afresh on each block. The dyadic
+sum from $K$ can be made less than $\delta/4$, independently of
+first loss. Continuity excludes that loss. This proves
+\eqref{eq:power} by summing the tail.
+
+The integral of $\|F_t+\nabla W\|_\infty$ on every late unit
+interval tends to zero, by \eqref{eq:forcing}--\eqref{eq:amplitude},
+using at most two blocks. The forces have the common spatial modulus
+$C h(1+|\log h|)$ for $h\le1/2$ by the inner kernel bound $O(h)$
+and integration of the kernel derivative outside distance $2h$.
+The same estimate for time increments holds by bounded speeds:
+pair the same particles, whose positions move by at most speed
+times elapsed time. This upgrades the mean convergence to uniform
+convergence. The common far-field bounds give $L^2$ convergence
+and uniform potential convergence, with $W$ normalized to vanish
+at infinity. Stationary realization follows by the averaging proof
+of Section~1.
+\end{proof}
+
+\section{A stronger restriction from Poisson feedback}\label{sec:filter}
+
+Here we use self-consistency to test the premise of
+Theorem~\ref{th:band}. Prescribed waves and actual leading forces
+have different possibilities. In fact a fixed nonzero carrier of
+that type with a nonintegrable, slowly varying amplitude cannot be
+the leading force up to a summable error. We prove a bound for
+arbitrary temporal signals. Only the \emph{test} has a frequency
+cutoff.
+
+Here $W$ needs only a uniform $C^2$ bound and $C^2$ proximity. Fix $D$ and a real even Schwartz kernel $\kappa$ whose transform
+$\hat\kappa(\omega)=\int e^{-i\omega t}\kappa(t)\dd t$ is smooth,
+compactly supported and avoids $\{\omega:\omega T_0\in\pi\mathbb Z\}$.
+Use the same radial $W$ and energy stop as in
+Theorem~\ref{th:band}. The tolerance for $W$ and the energy width
+may be reduced depending on $D,\kappa$. Write
+\[
+ A_s=\{R_*-2s<|x|<R_*-s\},\qquad B(t,x)=F_t(x)+\nabla W(x) .
+\]
+For real orthonormal spherical harmonics $Y_l$ through degree $D$
+(the single index includes all orders), measure
+\begin{equation}\label{eq:obs}
+ \mathcal M_s(B)=\max_l\osc_{r'\in(R_*-2s,R_*-s)}
+ \int_{\mathbb S^2}(r')^2 Y_l(\omega)\,
+          \omega\cdot B(r'\omega)\dd\omega .
+\end{equation}
+It is bounded by $C_D\|B\|_\infty$.
+Conversely if $B$ is the gradient of a potential of these angular
+degrees compactly supported in $A_s$, then
+\begin{equation}\label{eq:seen}
+ \|B\|_\infty\le C_D\mathcal M_s(B) .
+\end{equation}
+Indeed each radial derivative vanishes at the endpoints and is
+controlled by the oscillation after division by $(r')^2$. Integrating
+controls the coefficients of the potential, hence also the tangential
+force by finite dimensionality. Constants are uniform for small $s$.
+
+\begin{theorem}[Suppression of a temporal band]\label{th:sieve}
+For sufficiently small $\delta,s>0$ and $\|W-U_*\|_{C^2}\le\delta/16$,
+every bounded interval $I$ before first loss satisfies
+\begin{equation}\label{eq:filter}
+ \int_{\R}\mathcal M_s\big(\kappa*(\ind_I B)(t)\big)\dd t
+ \le C s+C\big(s+(\delta+s)^{3/2}\big)\int_I\|B(t)\|_\infty\dd t .
+\end{equation}
+Convolution is in time. Constants depend on the fixed star, angular
+cutoff, filter, height and a fixed regularity bound for $W$, independently
+of $s,\delta,I$. In particular this holds before knowing that any
+particular decomposition or decay law is valid.
+\end{theorem}
+
+\begin{proof}
+Write $\mathcal E_\delta$ as in the flight lemma. A test $S(t,x)$
+will be real, smooth, compactly supported in time and in $A_s$, with
+angular degrees at most $D$. Assume
+\begin{equation}\label{eq:testsize}
+ \sup_t\|\nabla S(t)\|_{L^1_x}\le C_D,\qquad
+ \sup_t\|S(t)\|_{L^1_x}\le C_D s .
+\end{equation}
+We first solve on $\mathcal E_\delta$
+\[
+ (\pa_t+\DP_W)H=(\kappa*S)(t,x)
+\]
+with the estimates
+\begin{equation}\label{eq:l1}
+ \sup_t\|H(t)\|_{L^1(\mathcal E_\delta)}\le C s(\delta+s)^{3/2},
+ \qquad
+ \sup_t\|\nabla_v H(t)\|_{L^1(\mathcal E_\delta)}
+                \le C(\delta+s)^{3/2}.
+\end{equation}
+The norms on the left use phase volume. Formula~\eqref{eq:inverse}
+applies at every $\omega$ in the filter support in place of $j\lambda$,
+using degree $D$ in \eqref{eq:poly}. All its orbital coefficients
+and their first derivatives are uniformly bounded. Here one fixes
+the two invariant neighborhoods and cutoff \emph{before} reducing
+$s,\delta$. The denominator is bounded below by compactness and
+the frequency restriction, uniformly on the larger neighborhood.
+
+More explicitly write $\zeta$ for the invariant cutoff. Let
+$K_n(z,\cdot)$ be the inverse temporal Fourier transform of
+\[
+ -\hat\kappa(\omega)\,\zeta(z)\,p_n(z)
+        e^{-in\omega T(z)}/P_z(e^{-i\omega T(z)}).
+\]
+These kernels and their first $z$ derivatives are bounded by
+$C(1+|u|)^{-3}$ in the time variable $u$, by integration by parts.
+The inverse is the finite sum
+\[
+ H(t,z)=\sum_n\int_{\R}K_n(z,u)\int_0^{nT(z)}
+       S(t-u+w,X^w(z))\dd w\dd u ,
+\]
+on the chart, zero off it. Here $X^w$ is the position component
+of $\Phi^w$. Differentiation or temporal Fourier inversion and
+Lemma~\ref{lem:flight} prove the equation.
+
+For fixed $u,w$ change variables by the volume preserving $\Phi^w$
+in the invariant domain, dropping the indicator $w\le nT(z)$
+for an upper bound. Over the annulus every velocity ball in this
+domain has volume at most $C(\delta+s)^{3/2}$, since
+$|v|^2/2\le e_0+2\delta-W(x)\le C(\delta+s)$ there.
+This proves the first estimate. Differentiating $K_n$ or the integrand
+is handled identically with \eqref{eq:testsize} and finite flight
+bounds. For the upper limit term there is a variable time shift.
+For each $z$ change $u$ to $u-nT(z)$ in that term, using boundedness
+of $nT$ to retain an integrable envelope independent of $z$. Then
+$z\mapsto\Phi^{nT(z)}z$ preserves volume on the invariant neighborhood:
+the inverse uses $-nT(z)$ and the extra determinant factor is
+$1+n\DP_W T=1$ by the rank one determinant formula. The same velocity
+volume estimate applies. This proves the second bound, including
+the endpoint contribution.
+
+Test the actual Vlasov equation on $I$ with $H$. An energy cutoff
+equal to one near the occupied range and zero before the boundary
+of $\mathcal E_\delta$ is harmless since its derivatives vanish
+on the support. The true force differs from the frozen one by $B$.
+Thus by transport of the height and \eqref{eq:l1},
+\begin{equation}\label{eq:filterweak}
+ \left|\int_I\int\rho_t(\kappa*S)(t)\dd x\dd t\right|
+ \le C(\delta+s)^{3/2}
+       \left(s+\int_I\|B(t)\|_\infty\dd t\right).
+\end{equation}
+This uses the two endpoint pairings with $f_t$ and the integral of
+$f_t B\cdot\nabla_v H$. Half-open intervals follow by limits.
+Subtract the static density $\Delta W/(4\pi)$ at cost $Cs$.
+Indeed $\kappa$ has a Schwartz primitive since it has zero mean,
+so the time integral of $\kappa*S$ on $I$ has $L^1_x$ norm at
+most $Cs$ by \eqref{eq:testsize}. Poisson pairing and evenness of
+$\kappa$ give, with $Z=\kappa*(\ind_I B)$,
+\[
+ \left|\int_{\R}\int Z(t,x)\cdot\nabla S(t,x)\dd x\dd t\right|
+ \le Cs+C(\delta+s)^{3/2}\int_I\|B(t)\|_\infty\dd t .
+\]
+
+Finally take spatial tests $Y_l(\omega)\psi(r')$, where $\psi'$
+is the difference of two unit mollifiers centered at interior
+radii, both supported in the radial interval, and $\psi$ vanishes
+outside. They satisfy \eqref{eq:testsize}. Their tangential gradient
+has $L^1_x$ norm $O(s)$, costing at most
+$Cs\int_I\|B\|_\infty$ in the time integral. The radial part tests
+exactly the difference of mollified coefficients in \eqref{eq:obs}.
+For precision, use a countable list of such tests with rational
+centers and widths, both signs and the zero test. At each time in a
+compact interval choose a maximizing radial pairing among the first
+$k'$ tests, breaking ties by index. These choices are measurable.
+Set the test to zero off the interval, mollify in time and pass to the
+limit in the pairing. Convex averages retain \eqref{eq:testsize}.
+For fixed $k'$ this limit follows by dominated convergence of the
+time coefficients a.e. against the integrable $\|Z(t)\|_\infty$.
+Increase $k'$ and exhaust time. Continuity in space and monotone
+convergence give \eqref{eq:filter}. The order of these choices is
+what allows the best radius and harmonic to change with time.
+\end{proof}
+
+\begin{corollary}[A first loss controlled by relative size]\label{cor:frac}
+Fix $\beta>0$. Choose $\delta$ small, then $s$ small and
+$\eta>0$ small. For $K$ fixed and launch tolerance sufficiently
+small in the setting of Theorem~\ref{th:band}, replace
+\eqref{eq:forcing}--\eqref{eq:amplitude} by
+\begin{equation}\label{eq:frac}
+ \beta\int_I\|B\|_\infty\dd t
+ \le \eta+\int_{\R}\mathcal M_s(\kappa*(\ind_I B))\dd t
+ \qquad (I=[K,T],\ K<T<\tau).
+\end{equation}
+Then $\tau=\infty$ and $\int_K^\infty\|F_t+\nabla W\|_\infty\dd t$
+is finite. All the convergence and confinement conclusions hold,
+without the power rate. More generally on a solution already
+satisfying the same energy ceiling, divergence of that time integral
+forces the limsup fraction of the observed signal in
+\eqref{eq:frac} to be at most $C(s+(\delta+s)^{3/2})$.
+\end{corollary}
+
+\begin{proof}
+Choose the coefficient of the time integral on the right of
+\eqref{eq:filter} smaller than $\beta/2$. Then
+$\int_I\|B\|_\infty\le2(\eta+Cs)/\beta$. Select $s,\eta$ so this
+bound times the common speed bound is below $\delta/4$. The fixed
+prefix argument in Theorem~\ref{th:band} gives $E_W<e_0+\delta/2$
+at $K$. Integrate $\dot E_W=v\cdot B$ to exclude a first loss and
+to obtain uniform particle energy convergence. The common time
+modulus and averaging argument of that theorem give the remaining
+claims. Divide \eqref{eq:filter} by the divergent integral for the
+last assertion.
+\end{proof}
+
+\paragraph{Consequences for slowly modulated waves.}
+Choose $\hat\kappa=1$ on all the nonzero carrier frequencies in
+\eqref{eq:forcing}, possible by \eqref{eq:freq}. For $I=[K,T]$
+truncate to each intersected dyadic block and extend its scalar
+envelope by zero. Its total variation is $O(N^{-p})$ including
+the endpoint jumps. For a single frequency $\omega_0$ and this
+extended envelope $\alpha$,
+\[
+ \|\kappa*(\alpha e^{i\omega_0 t})-\alpha e^{i\omega_0 t}\|_{L^1_t}
+ \le \Var_1(\alpha)\int |u\kappa(u)|\dd u
+\]
+by integrating the translation error. Sum over blocks and harmonics,
+using the uniform spatial bounds. The $L^1_t L^\infty_x$ cost of
+the remainder and of its convolution is $O(K^{-\sigma})$. Thus for
+$B_c$ the carrier part cut to $I$,
+\[
+ \|B_c-\kappa*(\ind_I B)\|_{L^1_t L^\infty_x}
+ \le C'(K^{-p}+K^{-\sigma}).
+\]
+Use \eqref{eq:seen} on $B_c$ and the upper bound for $\mathcal M_s$
+on the difference. This proves \eqref{eq:frac} with fixed positive
+$\beta$ and an error tending to zero for \emph{every} $p>0$.
+Require the carrier potentials to be compactly supported in $A_s$.
+Choose $s$, the annulus within the flight region, and the tolerances
+for this $\beta$ before fixing
+$K$. In particular under these stricter geometric choices a
+self-consistent history with one fixed nonzero force carrier,
+$a(t)=t^{-p}$, $0<p\le1$, and the stated summable remainder is
+impossible. Such a carrier alone has divergent integrated sup norm
+by periodicity, contradicting Corollary~\ref{cor:frac}.
+This excludes a proposed leading behavior. It does not construct
+a solution displaying any of the other behaviors.
+\section{Tests and limitations}
+
+The nonresonance restriction has content even on the single limiting
+radial path. For a frequency satisfying $j\lambda T_0=2\pi$,
+the integral of $e^{ij\lambda t}S(\Phi^t z)$ over its full Cartesian
+period $2T_0$ must vanish if a single-valued inverse exists. A radial
+nonnegative bump sufficiently near the outer turns violates this:
+the two passages near each turn have phase close to the same value
+and the next turn is one radial period later. This is an obstruction
+to that inversion procedure. It gives no nonlinear instability result.
+
+The sources allowed by the algebra need not have an exterior field
+or a dipole moment. For example take a smooth compact radial cutoff
+within the annulus times two distinct real tesseral harmonics and
+a periodic factor. Its Laplacian divided by $4\pi$ has zero mass
+and first moments by integration by parts. Sufficiently small multiples
+can be added to the stellar spatial density with either sign while
+retaining positivity there. For an imposed carrier of this kind
+with $a(t)=t^{-p}$, $1/(r+1)<p\le1$, the integrated absolute
+supremum of its force diverges, yet the corrected work on every
+particle below the stop has a summable dyadic bound. These observations
+check the mechanism on prescribed inputs. They do not produce a
+phase population solving the interacting problem for that history.
+
+A shrinking annulus, a large angular cutoff and a carrier close to
+resonance can all degrade constants. The argument requires a common
+well in Theorem~\ref{th:band}. It neither derives the decomposition
+from launch data nor addresses general resonant perturbations.
+Theorem~\ref{th:chain} does not assume this decomposition. Its own
+unproved input for a general launch is the small signed chain budget.
+
+\begin{thebibliography}{9}
+\bibitem{LMR} M.~Lemou, F.~M\'ehats and P.~Rapha\"el,
+\emph{Orbital stability of spherical galactic models},
+Invent. Math. \textbf{187} (2012), 145--194.
+Numbering as in \href{https://arxiv.org/abs/1007.4095}{arXiv:1007.4095}.
+\end{thebibliography}
+\end{document}

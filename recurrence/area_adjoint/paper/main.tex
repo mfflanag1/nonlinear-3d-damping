@@ -1,0 +1,1006 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.96in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{155260}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Action shear and exact returns of stellar orbital planes}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Stellar orbital planes}
+\fancyhead[R]{\small\color{ink}Action shear and exact returns}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\,d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\pa}{\partial}
+\newcommand{\sg}{\sigma}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\SO}{\mathrm{SO}(3)}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\ip}{\mathrm i}
+\newcommand{\vv}{\mathcal V}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\cQ}{\mathcal Q}
+\setlength{\emergencystretch}{1.8em}\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\noindent\color{ink}\sffamily\small RESEARCH NOTE \hfill 16 DECEMBER 2026 \quad / \quad FOR REVIEW}
+\begin{center}
+{\LARGE\bfseries Action shear and exact returns\\[3pt] of stellar orbital planes}
+\end{center}
+
+\noindent
+Consider a population of orbital planes in an isotropic stellar potential.
+Even when the population returns to its starting shape, particles can
+slide along its level sets. We show that for central populations with
+positive field energy, this sliding or some other dependence of the flow
+on the orbit label is compulsory. A signed dilation identity forces the
+derivative in the two turning radii to grow at least linearly on every
+time interval. It includes the gravitational polarization of the star.
+
+For launches invariant under one mirror, we then exclude exact returns
+up to rotation at any positive time for a residual set of smooth
+launches. In a polynomial family one real angular harmonic with an
+adjustable coefficient on the inner actions suffices, even with its
+two averages prescribed. A separate argument gives explicit examples
+of class $C^1$ in the actions. Finally a computer-assisted estimate
+excludes \emph{every} launch in specified neighborhoods for a finite
+interval, allowing any time and mirror plane. The equation here is the
+autonomous orbital-plane equation. Approximate recurrence, convergence
+of the force and the six-dimensional initial-value problem remain open.
+
+\section{Setting and statements}\label{setup}
+Use a compact isotropic Lane--Emden star without a point mass, with
+potential $U$ and distribution $G(E)=c_*(e_0-E)_+^k$, $1<k<7/2$,
+$c_*>0$, $e_0<0$. Write $p_*=-G'$, $P=4\pi\int p_*(E)\dd v$.
+Use the whole occupied action domain $\A$ for the response.
+An action $I=(E,j)$ with $j=|x\times v|$ has turning radii $a<d$,
+and
+\[
+ v_r^2=2(E-U(r))-j^2/r^2,\quad
+ T_r=2\int_a^d\frac{\dd r}{v_r},\quad
+ Tf(I)=\frac{2}{T_r}\int_a^d f(r)\frac{\dd r}{v_r},\quad
+ \dd\nu=8\pi^2 j T_r\dd E\dd j .
+\]
+All launches have support in compact regular actions, $j>0$, $E<e_0$,
+$a>0$ and simple distinct turns. Put $n=(x\times v)/j$, with probability
+area $\sg$ on $S^2$ and $\dd\mu=\dd\nu\dd\sg$. The signed population
+$q$ has zero angular mean at each action. Our conventions are those
+of the fixed-angle paper \cite{fixed}.
+
+For even $l\ge2$ put $p_l=P_l(0)$, with $P_l$ the Legendre polynomial.
+The form on radial functions is
+\begin{equation}\label{form}
+ B_l(f,f)=p_l^{-2}\!\int_0^\infty
+ \big[r^2|f'|^2+(l(l+1)-r^2P)|f|^2\big]\dd r+
+ \int_{\A}p_* |Tf|^2\dd\nu .
+\end{equation}
+Take the energy completion of smooth functions compactly supported
+away from zero. Set $K_l=TT_l^*$ with the form adjoint and angular
+multiplier $K_l=0$ on the other degrees. Denote the full operator by
+$K$. Use scaled time $t=\lambda s$, $\lambda>0$. In the longitude
+and height coordinates $(p,z)$ the evolution is
+\begin{equation}\label{eq}
+ q_t+\{q,H\}=0,\qquad H=-Kq/(j\lambda),\qquad
+ \{f,h\}=f_p h_z-f_z h_p .
+\end{equation}
+Here $q_t$ is the time derivative. The area-preserving flow of
+$v_H=(H_z,-H_p)$ on each sphere is $C_{s,t}(I)$ from scaled time $s$
+to scaled time $t$. Write $C_t=C_{0,t}$. The notation
+$g_*q(I,n)=q(I,g^{-1}n)$ for $g\in O(3)$ acts on all labels together.
+Rotations commute with the evolution. Improper orthogonal maps reverse
+time, by the sign of the area form. Throughout, $H_0$ is the
+reflection $(p,z)\mapsto(-p,z)$.
+
+\paragraph{Central patches.}
+Let $D$ be large, then $R$ small, then choose three disjoint regular
+patches of positive width about the circular actions of radii $R,2R,DR$
+on their occupied sides. Both turns of each orbit must be sufficiently
+close to its stated radius in units of $R$. Take smooth nonnegative
+bumps $\rho_i$ of unit $\nu$-integral, compactly supported inside the
+patches. Set
+\begin{equation}\label{patch}
+ J=j_c(R),\quad j_c(r)^2=r^3U'(r),\quad
+ c=(1,8,D^{-2}),\qquad q=J\sum_{i=1}^3 c_i\rho_i u_i.
+\end{equation}
+Each $u_i$ is transported on its own labels. Require $|u_1|,|u_2|\le3$,
+$|u_3|\le100$ and write $\bar u_i=\int u_i\rho_i\dd\nu$.
+We use $\lambda=\omega_*/R$, $\omega_*=\sqrt{31/32}/20$.
+All arguments allow $\lambda R\to\omega_*$ in the specified successive
+limits. Thresholds can depend on the star. Take launches smooth in
+angle and smooth in the labels unless another class is specified.
+
+\begin{theorem}[Signed shear on every time interval]\label{shear}
+Assume $\|\Pi_{l=2}\bar u_1(0)\|_{L^2(\sg)}\ge .1$. For sufficiently
+central patches as above, put $X=a\pa_a+d\pa_d$ and let $B$ be the union
+of the two inner positivity sets $\{\rho_i>0\}$. There is a constant
+$b>0$ independent of the time interval such that, for every $s$ and $h>0$,
+\begin{align}
+ &\int_s^{s+h}\!\int_{B\times S^2}j\,q(t)\,XH(t)\dd\mu\dd t
+ \ \ge\ b J^2 h, \label{work}\\
+ &\sup_{I\in B,n\in S^2}|X C_{s,s+h}(I,n)|\ \ge\ b' h .\label{shearout}
+\end{align}
+In $XH$ one varies only the observed orbit with the self-consistent
+field held fixed. In particular there is no common rigid motion of the
+particle maps on the two inner patches at any positive duration.
+The same holds for continuous label dependence of the launch with
+continuous angular derivatives of every order.
+\end{theorem}
+
+An exact relative period means $q(P_0)=g_* q(0)$ for some $P_0>0$
+and $g\in\SO$. With the launch mirror, allowing $O(3)$ gives the same
+definition. Say that a property is generic if it holds on a countable
+intersection of open dense sets in the specified space.
+
+\begin{theorem}[Exact returns for reversible launches]\label{generic}
+Assume the setup of Theorem~\ref{shear} with strict inequalities on
+the launch heights and the quadrupole, and $(H_0)_*q(0)=q(0)$.
+\begin{enumerate}
+\item Generically in the smooth reversible launches there is no
+$t>0$ at which $q(t)$ has an improper orthogonal symmetry. Hence there
+is no exact relative period. This holds also with the outer launch
+fixed and all angular degrees through any fixed $L\ge2$ prescribed
+pointwise at the inner labels, on any nonempty such slice.
+\item A smaller space suffices. On the two inner patches take
+\begin{equation}\label{control}
+ u_i(0,I,n)=U_i(n)+b_i(I)Y(n),\qquad
+ Y(n)=\Re(n_1+\ip n_2)^6 .
+\end{equation}
+Here $U_i$ are fixed real $H_0$-even, mean-free angular polynomials.
+Assume $dU_i\wedge dY$ is not identically zero on either sphere.
+The same generic conclusion holds varying only the two scalar functions
+$b_i$, with each $\int b_i\rho_i\dd\nu$ prescribed. The outer launch
+is fixed.
+\item In \eqref{control} one can instead take each $b_i$ of class $C^1$,
+nowhere $C^2$ on any nonempty open part of $\{\rho_i>0\}$.
+Every such admissible launch has the stated absence of symmetries and periods.
+\end{enumerate}
+\end{theorem}
+
+Use the usual $C^\infty$ topology on the closures of fixed smooth
+patch domains with the bumps in their interiors. Strict bounds are
+taken on the compact domains. The affine moment slices are closed
+before imposing the strict inequalities. Fixing the dipoles preserves
+any zero total spin constraint. Theorem~\ref{generic} leaves open
+exceptional smooth launches. Section~\ref{uniform} gives an independent
+finite-time result for \emph{all} launches in a neighborhood.
+
+
+\section{Kernel bounds and the angular flow}\label{regularity}
+
+Write $S=L^2((0,R_*),r^2\dd r)$ on the star. Constants below
+can depend on the star. The positive solution $U'$ of the differentiated
+radial Poisson equation gives
+\[
+ \int [r^2|f'|^2+(2-r^2P)|f|^2]\dd r
+ =\int r^2(U')^2 |(f/U')'|^2\dd r
+\]
+for compact tests. Since $r^2P$ is bounded, $l\ge2$ gives uniform
+coercivity relative to the form $B_l^0$ obtained by dropping both
+population terms in \eqref{form}. Jensen and phase integration give
+$\|Tf\|_{L^2(\nu)}\le C\|f\|_S$, and $|p_l|\asymp (1+l)^{-1/2}$.
+Consequently
+\[
+ \|f\|_S\le C(1+l)^{-3/2}\|f\|_{B_l},\qquad
+ |\Delta B_l(f,g)|\le C(1+l)\|f\|_S\|g\|_S,\quad \Delta B_l=B_l-B_l^0.
+\]
+
+\begin{lemma}[Simultaneous dilation of the polarized kernel]\label{kernel}
+Let $G_l(x,y)$ be the radial evaluation kernel of $B_l$. Then
+\begin{align}
+ G_l^0(x,y)&=\frac{p_l^2}{2l+1}\frac{x_<^l}{x_>^{l+1}},
+ \quad x_<=\min(x,y),\quad x_>=\max(x,y),\label{bare}\\
+ |G_l-G_l^0|&\le C\sqrt{xy}(1+l)^{-4},\qquad
+ |x\pa_x(G_l-G_l^0)|\le C\sqrt{xy}(1+l)^{-3}.\label{pol}
+\end{align}
+For fixed $D$, uniformly for all pairs of the three patches,
+\begin{equation}\label{joint}
+ |K_l(I,I')|\le C_D R^{-1}(1+l)^{-2},\qquad
+ |(X_I+X_{I'}+1)K_l(I,I')|\le C_D R(1+l)^{-2}.
+\end{equation}
+Also $X\log j=2+O_D(R^2)$.
+\end{lemma}
+\begin{proof}
+The flux jump gives \eqref{bare}. Its column at $x$ has $S$ norm
+at most $C\sqrt{x}(1+l)^{-5/2}$ by integrating the two powers
+on either side of $x$, extending the right integral to infinity.
+Its $x\pa_x$ derivative in $S$ costs at most $l+1$ times this
+bound. There is no jump in the column itself. Subtracting the
+representer equations gives
+$\|G_l(x,\cdot)-G_l^0(x,\cdot)\|_{B_l}
+ \le C(1+l)^{-1/2}\|G_l^0(x,\cdot)\|_S$.
+Thus the full column obeys the same $S$ bound as the bare one.
+Use the resolvent identity
+\[
+ G_l(x,y)-G_l^0(x,y)=-\Delta B_l(G_l^0(x,\cdot),G_l(y,\cdot)).
+\]
+Differentiate the bare argument in $S$ to get \eqref{pol}.
+
+Set $A=a^2$, $B_0=d^2$, $u=r^2$, $V(u)=U(\sqrt u)$ and
+$F(u)=2uV(u)$. The star is smooth and even at the center,
+$V'(0)>0$, by the radial equation and the strictly positive
+central density. Interpolation at $A,B_0$ gives
+\[
+ j^2=2AB_0\frac{V(B_0)-V(A)}{B_0-A},\qquad
+ u v_r^2=(u-A)(B_0-u)F[A,u,B_0],
+\]
+where brackets denote the second divided difference. The latter
+is positive and smooth up to coalescence, with limit $2V'(0)$.
+This follows also by integrating $F''$ over the two-simplex of
+convex weights. It gives the claimed logarithmic derivative.
+In $u=A+(B_0-A)y$ the orbit probability is the arcsine
+probability on $(0,1)$ reweighted by $F[A,u,B_0]^{-1/2}$ and
+renormalized. The logarithmic derivative of this weight under $X$
+is $O_D(R^2)$. In these coordinates $Xr=r$ exactly.
+The kernel $K_l$ is the double orbit average of $G_l$. Dilation
+of the two orbits together multiplies \eqref{bare} by the inverse
+scale, including on the diagonal. Formula \eqref{pol} now gives
+\eqref{joint}. Individual first derivatives can also be taken
+under the averages by dominated convergence, since the two
+independent radii agree on a null set. No estimate divides by
+the width of a patch.
+\end{proof}
+
+\paragraph{Well-posedness on fixed patches.}
+We include details to record the regularity used below. At fixed
+positive radii the bare angular kernel, multiplied by $x_>$ and
+up to a constant, is
+\[
+ \mathbb E(1-2Y_0\cos\psi+Y_0^2)^{-1/2},\qquad
+ Y_0=(x_</x_>)\cos\beta\cos\gamma ,
+\]
+where $\psi$ is spherical distance and $\beta,\gamma$ are
+independent uniform angles. This follows by the Legendre generating
+function, first with an Abel factor, since the even moments of
+each cosine are $|p_l|$. The event $1-|Y_0|\le s$ has probability
+at most $Cs$ for $0<s<1$. For $|Y_0|>1/2$ the expression under
+the square root dominates $(1-|Y_0|)^2+\sin^2\psi/2$. Integrating
+the first and second derivative bounds gives respectively
+$C/\sin\psi$ and $C/\sin^2\psi$. Indeed with $b=\sin\psi$ these
+follow by integrating $b(s^2+b^2/2)^{-3/2}$ and
+$(s^2+b^2/2)^{-3/2}$ over $s>0$. This controls derivatives in
+either angular argument and justifies passage to the limit for
+the first derivative in angular $L^1$. By \eqref{pol} the correction
+has a bounded second derivative as an operator from angular $L^2$
+to $L^\infty$, by the addition formula and
+$\sum_l(2l+1)l^4(1+l)^{-8}<\infty$.
+
+In particular the velocity is bounded linearly by the height on
+fixed patches. For a smooth angular input of height at most $A_0$
+and gradient at most $M$, its angular Lipschitz constant is bounded
+by $C(1+A_0)(1+\log(2+M))$. To see this, differentiate the
+velocity along a rotation. On caps of radius $h=(4+M)^{-1}$
+about the pole of evaluation and its antipode, transfer the
+derivative to the input by rotational covariance, with a cutoff
+depending on angular distance. This costs $C Mh$ and a bounded
+rotation of the vector. On the complement use the second derivative
+bound, at cost $CA_0(1+|\log h|)$. The differentiated cutoff
+on the transition annuli costs $CA_0$. Equivalently one can split
+the convolution into two covariant operators before differentiating.
+
+For clarity, iteration by transport with the previous velocity
+preserves height, and the gradient estimate gives a common short
+interval of bounded angular gradients. Differences in uniform
+norm contract on a shorter interval by the velocity bound applied
+to the difference and the gradient bound of the preceding iterate.
+Higher rotation derivatives commute with the scalar operator $H$.
+In the transported equation for order $r\ge2$ the top derivatives
+are multiplied by first derivatives of the velocity, or enter through
+$r$ derivatives of the velocity against one derivative of $q$.
+The latter velocity costs at most $C_r\|q\|_{C^r_n}$ by covariance
+and the integrable first derivative kernel. The remaining terms
+involve only lower orders. These linear bounds give uniform
+higher estimates on the iterates by time integration and induction
+(the preceding iterate appears under a time integral). Interpolation
+then gives angularly smooth convergence. The scalar differential
+inequality for the gradient, $M'\le C(1+A_0)(1+\log(2+M))M$
+in upper derivatives, gives continuation in both time directions.
+All bounds here can depend on the fixed patches. For a finite smooth
+family of launch parameters the flow is $C^1$ in the parameters.
+Indeed subtracting two transports and estimating by angular
+differentiation gives $O(|\delta|)$ differences in each fixed
+angular order on compact time intervals. After subtracting the
+linearized transport the source is the product of the velocity
+difference and the angular gradient difference, hence $O(|\delta|^2)$.
+The same bounds with two backgrounds give continuity of the derivative.
+
+\paragraph{Two derivatives in the observed label.}
+For continuous labels and smooth angles the field and $C_t$ are
+$C^2$ in the observed label on regular actions. Here is a direct
+justification. For one coefficient put $f=T_l^*q_{lm}$.
+By the form equation $\|f\|_{B_l}\le C(1+l)^{-3/2}\|q_{lm}\|_2$,
+and evaluation gives $|f(r)|\le C(1+l)^{-1}r^{-1/2}\|f\|_{B_l}$
+by comparison with \eqref{bare}. Write $T^\dagger$ for the adjoint
+using radial measure $r^2\dd r$. It is $4\pi$ times integration
+over the occupied velocities at fixed radius, by changing variables
+to $E,j$. In the interior,
+\[
+ -(r^2 f')'+(l(l+1)-r^2P)f
+ =p_l^2 T^\dagger(q_{lm}-p_*Tf).
+\]
+The right side is continuous away from zero. Indeed $Tf$ is
+continuous on regular orbits, and $a\ge j/\sup |v|$ gives an
+integrable majorant $Cj^{-1/2}$ for it on every fixed observed
+annulus. The exceptional velocities (radial, circular or at cutoff)
+are null. The equation gives two continuous radial derivatives
+with at most polynomial losses in $l$ on smaller annuli, by
+integrating the flux and using the energy bound for $f'$.
+Averaging once more on compact regular actions preserves these
+two derivatives by the fixed-interval turning substitution.
+Angular coefficients decay faster than every power, uniformly
+on compact time intervals, so the assertions follow by summation
+and differentiation of the flow. This argument never differentiates
+the launch in the action variable.
+
+
+\section{Accumulation of signed work}\label{accum}
+
+\begin{proof}[Proof of Theorem~\ref{shear}]
+Use the real pairing over actions and angles and put
+$\EE=\ang{q,Kq}$. This is conserved. Indeed $\dot\EE=
+2\lambda\int j H\{q,H\}\dd\mu=0$. Positivity holds degree by
+degree by \eqref{form}. We claim
+\begin{equation}\label{en}
+ \EE\ge c_0 J^2/R
+\end{equation}
+for an absolute $c_0>0$ once the central choices have been made.
+Use just degree two at launch. Ignoring the third patch temporarily,
+the limit of the quadratic form $R\EE_2/J^2$ on the two averages
+in this degree has matrix
+\[
+ \frac1{20}\begin{pmatrix}1&1\\1&32\end{pmatrix}.
+\]
+Indeed the raw radial ratios for the three entries are $1,1/8,1/2$
+before multiplication by the two weights. The smallest eigenvalue
+is positive. The input hypothesis bounds the first norm below.
+The limiting entries follow uniformly from \eqref{bare}--\eqref{pol}
+as the turns approach their target radii. Contributions involving
+the third patch are small by its weight and separation. The following
+estimate details this last assertion and also applies at later times.
+
+Let $q_B$ be $q$ restricted to the first two patches. In the
+normalization $R/J^2$, dropping terms with the third patch in
+$\EE$ incurs $O(D^{-3})+O_D(R^2)$ uniformly in time. The same
+bound holds for terms with one inner observation, one outer
+source, and either $K$ or $X_I K$ in the pairing. For the bare
+kernel a mixed pair has $x_>\asymp DR$, ratio at most $3/D$
+and at worst a factor $l+1$ from a single dilation. An outer
+pair has the prefactor $O((DR)^{-1})$. Multiply by the weights
+in \eqref{patch}, use \eqref{pol} for the correction and the orbit
+weight estimate in Lemma~\ref{kernel}. All such estimates on
+multipliers pass to the pairing by angular Parseval and
+$\int \|q(I,\cdot)\|_2\dd\nu\le C J$, with the additional
+$D^{-2}$ for the outer patch. The inner bound uses the conserved
+heights only. This proves \eqref{en} and controls the omission
+also after transport.
+
+Now differentiate the observed action alone. The denominator in
+$H$ contributes $X\log j$. For the two inner variables symmetrize
+the other derivative by exchanging the labels. At each time,
+\begin{align}
+ \lambda\!\int_{B\times S^2} j q XH\dd\mu
+ &=\ang{q_B,(X\log j)Kq}-\ang{q_B,(X_I K)q}\notag\\
+ &=\tfrac52\EE+ \frac{J^2}{R}\big[O(D^{-3})+O_D(R^2)\big].
+ \label{signed}
+\end{align}
+Here $(X_I K)q$ differentiates the row, leaving the integration
+measure and $q$ unchanged. The coefficient $1/2$ comes from
+$-\tfrac12(X_I+X_{I'})K$ by \eqref{joint}, and $2$ comes from
+angular momentum. Equations \eqref{en} and \eqref{signed} give
+\eqref{work}, uniformly on every window. No error from the flow
+is integrated into the lower bound on the energy.
+
+For fixed $I$ write $F_r=C_{s,r}$ and set
+\[
+ L(x)=\int_s^{s+h}(XH)(r,I,F_r x)\dd r .
+\]
+Variation of constants for Hamilton's equation gives
+\begin{equation}\label{gener}
+ (D_x F_{s+h})^{-1}X F_{s+h}(x)=v_L(x),\qquad
+ (X F_{s+h})\circ F_{s+h}^{-1}=v_{L\circ F_{s+h}^{-1}} .
+\end{equation}
+Indeed the time derivative of the pulled-back variation is
+$(D_x F_r)^{-1}v_{XH}(r,F_r x)=v_{(XH)(r,F_r x)}$, by area
+preservation. The second formula is its pushforward.
+The left side of \eqref{work} equals
+$\int_{B\times S^2} j q(s+h)\,(L\circ F_{s+h}^{-1})\dd\mu$.
+Subtract a constant on each sphere by the zero mean. The oscillation
+of the potential is at most $\pi\sup|X F_{s+h}|$ by \eqref{gener}.
+As $\int_B j\|q(s+h,I)\|_1\dd\nu\le C J^2$, this gives
+\eqref{shearout}. The use of the pushed-forward generator avoids
+any bound on $D_xF_{s+h}$.
+\end{proof}
+
+\section{From particle maps to population symmetries}\label{return}
+\begin{lemma}[How a return repeats]\label{repeat}
+Suppose $P_0=2t>0$ and $P\in O(3)$ is improper with
+$P_*q(t)=q(t)$. Set $g=P H_0$ and
+\[
+ M=H_0 C_t^{-1} P^{-1} C_t .
+\]
+Then $q(0)\circ M=q(0)$ label by label, and
+\begin{equation}\label{powers}
+ q(r+2t)=g_*q(r),\qquad C_{2mt}=g^m M^m,\quad m\ge1 .
+\end{equation}
+Conversely, if $q(2t)=g_*q(0)$ for a rotation $g$, then $gH_0$
+fixes $q(t)$.
+\end{lemma}
+\begin{proof}
+Time reversal and uniqueness give $q(t+r)=P_*q(t-r)$ and
+$q(-r)=(H_0)_*q(r)$. Thus the forward flow from $t$ to $2t$ is
+$P C_t^{-1}P^{-1}$. The asserted invariance also follows directly
+from transport at time $t$ and the launch mirror. The first full
+map is $gM$ and the subsequent ones are conjugated by powers of $g$,
+giving \eqref{powers}. Conversely $q(2t-r)=(gH_0)_*q(r)$ by
+uniqueness. For any exact relative period the starting time may
+be moved to zero by autonomy and invertibility.
+\end{proof}
+
+\begin{lemma}[Two angular observables]\label{levels}
+Let $U,Y$ be polynomials on the sphere with $dU\wedge dY$ nonzero
+somewhere. There is an integer $N$ depending only on their degrees
+such that every sphere homeomorphism preserving both functions has
+$N$th power equal to the identity.
+\end{lemma}
+\begin{proof}
+In a stereographic chart with coordinates $x,y$, both observables
+are rational with common denominator $(1+x^2+y^2)^d$, for a fixed
+degree bound $d$. There is a nontrivial polynomial relation
+$A(x,U,Y)=0$ of bounded degree. Indeed the monomials of total
+degree $\le m$ in three arguments number on the order of $m^3$,
+whereas clearing the denominator to power $m$ places their
+numerators among two-variable polynomials of degree at most
+$(2d+1)m$. Choose $m$ depending only on $d$.
+The relation must involve $x$ since the image of $(U,Y)$ contains
+an open set. Its leading coefficient in $x$, evaluated at $(U,Y)$,
+is nonzero on a dense open set by rationality. Do the same for $y$.
+On the common dense open set the entire fiber has at most
+$m^2+1$ points, including the chart pole. The map permutes each
+such fiber. Take $N=(m^2+1)!$ and pass to the closure by continuity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{generic}]
+At a putative second symmetry the map $M$ in Lemma~\ref{repeat}
+cannot have a common finite order on the two inner patches. Otherwise
+\eqref{powers} contradicts \eqref{shearout}. It follows in the
+polynomial family that
+\begin{equation}\label{mismatch}
+ Y(M(I,x))\ne Y(x)
+\end{equation}
+somewhere on the inner positivity sets. Indeed if equality held
+throughout, invariance of \eqref{control} would give invariance
+of $U_i$ as well, and Lemma~\ref{levels} would apply on both
+patches with the same $N$.
+
+This already proves the $C^1$ assertion. At a point of
+\eqref{mismatch} keep $x$ fixed and solve on a label neighborhood,
+\[
+ b_i(I)=\frac{U_i(x)-U_i(M(I,x))}{Y(M(I,x))-Y(x)} .
+\]
+The right side is $C^2$ by Section~\ref{regularity}. For explicit
+admissible choices take a dense sequence of distinct first-turn
+coordinates $r_k$ in the projection of a patch. The primitive
+in $a$ of $\sum_{k\ge1}2^{-k}|a-r_k|$ is $C^1$ and fails to
+be $C^2$ at every $r_k$, by dominated convergence for its
+one-sided second derivatives. Subtract its patch average, multiply
+by an arbitrarily small nonzero constant and add to a smooth
+admissible coefficient. This keeps the prescribed average and
+works independently on each of the two inner patches.
+
+We prove the two smooth assertions by finite-dimensional perturbations.
+Fix a launch, a compact time interval in $(0,\infty)$ and an improper
+symmetry at a time in it. The possible pairs $(t,P)$ lie in a
+four-dimensional manifold. At the pair test the output difference
+$q(t,I,n)-q(t,I,P^{-1}n)$ at $n=C_t(I,x)$. For an even launch
+variation $h$, its differential at fixed observation points is
+\begin{equation}\label{direct}
+ h(I,x)-h(I,M(I,x))+\mathcal R,\qquad
+ |\mathcal R|\le C\|h\|_{L^2(\mu)}.
+\end{equation}
+To justify the uniform remainder, evaluation in $B_l$ has norm
+$\le C(1+l)^{-1}$ on the fixed annulus by \eqref{bare} and form
+comparison. Composing with the $T_l^*$ bound gives a radial row
+of norm $\le C(1+l)^{-5/2}$. By the differentiated addition formula
+$\sum_l(2l+1)l(l+1)(1+l)^{-5}<\infty$ gives
+$\|v_{H(f)}\|_\infty\le C\|f\|_2$. The linearized equation for
+$u$ is transport with source $-v_{H(u)}\cdot\nabla q$, $u(0)=h$.
+Its $L^2$ norm on the compact interval is bounded by $C\|h\|_2$
+by Gronwall. Integrating the source along characteristics gives
+\eqref{direct}, using $h\circ H_0=h$. No norm of an action
+derivative of $h$ enters.
+
+In \eqref{control}, choose five distinct labels in an open set
+of \eqref{mismatch} with suitable starting points. At each use a
+smooth bump in $b_i$ of value one at its label and shrinking support
+disjoint from the other labels. Correct its average by a bump of
+vanishing amplitude away from all five. In \eqref{direct} the
+variation $h$ includes the factor $Jc_i\rho_i$. The direct matrix
+is diagonal with nonzero entries, whereas the remainders go to
+zero. Thus five fixed variations give rank five.
+
+In the unrestricted smooth slice use that $M(I)$ cannot be the
+identity everywhere. At some inner label there is an $x$ such
+that $Mx\notin\{x,H_0x\}$. Otherwise away from the mirror the
+choice is locally constant, and $M$ preserves orientation so it
+cannot equal $H_0$ on an open set. The required separation persists
+nearby. At five such labels choose smooth $H_0$-even angular
+bumps separating the two orbits under $H_0$. Removing degrees
+through $L$ preserves a nonzero difference if their angular
+supports were sufficiently small, since the removed finite projection
+tends uniformly to zero. Localize in the labels as before. The rank
+conclusion holds on this slice too.
+
+Finally the zero set of the full symmetry condition in the compact
+parameter slab is closed. Cover it by finitely many neighborhoods
+where the respective five fixed tests and variations retain rank,
+using continuity in launch, time and orientation. Use all the
+variations together with parameters in a small ball in $\R^m$.
+The compact complement of these neighborhoods has no zeros for
+small parameters by continuity of the full defect. In each
+neighborhood the five simultaneous test zeros form a $C^1$
+submanifold of dimension $m-1$ in the product with time and
+orientation (extend time a little at the endpoints). Its projection
+to $\R^m$ has measure zero, by countably many locally Lipschitz
+charts. Hence arbitrary neighborhoods of the original launch
+contain launches with no symmetry in the slab. This is also an
+open condition by compactness. Intersect over $[1/k,k]$,
+$k=1,2,\ldots$, and apply Baire's theorem. Lemma~\ref{repeat}
+gives the conclusion about relative periods.
+\end{proof}
+
+
+\section{A uniform result for the first four intervals}\label{uniform}
+
+This part uses interval arithmetic. It does not use genericity or
+the signed shear estimate. We give the data and the reduction in
+detail so the finite computation can be challenged independently.
+The reference launches come from \cite{fixed}, with the range of the
+sixth coefficient enlarged here. Put $\tau=\pi/4$, $w=.12$. Use
+complex angular harmonics of unit norm for probability area. At even
+$m\ge0$ they are
+\[
+ Y_{lm}(p,z)=e^{\ip mp}\sqrt{(2l+1)(l-m)!/(l+m)!}\,
+ (1-z^2)^{m/2}P_l^{(m)}(z).
+\]
+Use conjugate harmonics at negative order. Define $U_i^\theta$ by
+the following real coefficients and their conjugates, zero elsewhere.
+\begin{center}
+\begin{tabular}{ccrr}
+\toprule
+$l$&$m$&first patch&second patch\\ \midrule
+1&0&$-0.38325316793149$&$0.76585158927798$\\
+2&2&$-0.09353614486348$&$0.02326540902778$\\
+3&0&$-0.00211646877789$&$0.00006613965037$\\
+4&2&$0.00038958918374$&$-0.00000126872668$\\
+5&4&$-0.00009230513986$&$-0.00000042074282$\\
+6&2&$-0.00011460213620$&$0.00000003538046$\\
+6&6&$b_\theta$&$-0.00000041630391$\\ \bottomrule
+\end{tabular}
+\end{center}
+\[
+ b_\theta=(1-\theta)\,0.00020205620781-\theta\,0.00010000000000,
+ \qquad -1\le\theta\le2.
+\]
+These decimals are exact. Let $\Pi_N$ denote projection through degree
+$N$ and set
+\[
+ X_0=\max_{i=1,2} w^{1-i}\|\Pi_N(\bar u_i(0)-U_i^\theta)\|_2,\quad
+ \mathcal D(t)=
+ \min_{S\ {\rm mirror}}\max_{i=1,2}
+ \|\Pi_{10}(\bar u_i(t)-S_*\bar u_i(t))\|_2 .
+\]
+A mirror is reflection in any plane through the origin in $\R^3$.
+
+\begin{theorem}[Every orientation and intermediate time, computer assisted]\label{cap}
+There is a finite $N_0\ge 10$ such that for $N\ge N_0$ and sufficiently
+central and narrow regular patches as in Section~\ref{setup}, the following
+holds for every reversible launch with the specified height bounds.
+Take any row with $X_0\le r_j$ for some $\theta\in[-1,2]$.
+Then
+\begin{equation}\label{conclusion}
+ \mathcal D(t)>\min\{10^{-3}t,4\cdot10^{-6}\}
+ \quad(0<t\le j\tau).
+\end{equation}
+There is no exact relative period in $(0,2j\tau]$.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$j$ & $r_j$ & last tested symmetry time & excluded periods through & $E_j$\\ \midrule
+1&$2\cdot10^{-5}$&$\pi/4$&$\pi/2$&$50\cdot10^{-6}$\\
+2&$8\cdot10^{-6}$&$\pi/2$&$\pi$&$53\cdot10^{-6}$\\
+3&$3\cdot10^{-6}$&$3\pi/4$&$3\pi/2$&$59\cdot10^{-6}$\\
+4&$10^{-6}$&$\pi$&$2\pi$&$75\cdot10^{-6}$\\ \bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The numbers $E_j$ budget the population errors on successive
+time intervals. Neither $N_0$ nor a physical patch width is made effective.
+\end{theorem}
+
+The restrictions involve only averages. Input oscillations above
+degree $N$ and redistributions of patch average zero need only
+respect the other launch assumptions. These classes include zero-spin
+launches. Take the table itself on the inner patches and $u_3(0)=v z$
+with $v$ determined by $\int jnq\dd\mu=0$. Its absolute value tends
+to $\sqrt3\,|-.38325316793149+32(.76585158927798)|<42$.
+The quadrupole norm of the first launch exceeds $.1$. The table
+also meets the independence hypothesis of Theorem~\ref{generic}.
+Indeed on the twelve meridians $\cos(6p)=0$, $Y_z=0$ and $Y_p\ne0$
+off the poles. The mean of the twelve restrictions of each table
+is its nonconstant zonal part. One restriction therefore has
+nonzero height derivative somewhere. This continues to hold after
+adding multiples of $Y$.
+
+\subsection{Reduction to two comparison functions}
+In the following argument the approximation tolerance $\zeta$ can
+be made arbitrarily small before the numerical bounds are applied.
+For each even $l\ge2$ define two angular Hamiltonians by the matrix
+\begin{equation}\label{mat}
+ \HH_l=-\frac{p_l^2}{(2l+1)\omega_*}
+ \begin{pmatrix}1&8/2^{l+1}\\1/(4\cdot2^{l+1})&1\end{pmatrix},
+\end{equation}
+zero otherwise. Write $W_i(f)=v_{\HH_i(f)}$.
+On the inner patches denote the actual velocities by $V_{i,I}$.
+There exist two height-three bounded populations $m_i$ on the sphere,
+each transported by the actual velocity at one fixed inner label,
+such that uniformly through time $4\tau$,
+\begin{align}
+ \|m_i(0)-U_i^\theta\|_2&\le w^{i-1}X_0+\zeta,\label{m0}\\
+ \|\bar u_i-m_i\|_{\rm BL^*}&\le\zeta,\qquad
+ \sup_{I}\|V_{i,I}-W_i(m)\|_\infty\le\zeta .\label{weak}
+\end{align}
+Here the test norm uses the unit ball of supremum plus Lipschitz norm.
+Moreover for any \emph{fixed finite} angular projection the projected
+time derivatives of $\bar u_i$ differ from those of transport of
+$m_i$ by $W_i(m)$ by arbitrarily little, uniformly on this interval.
+
+Here are details of the comparison, extending \cite[Lemma 4]{fixed}.
+First compare $V_{i,I}$ with $W_i(\bar u)$. The factors in
+\eqref{mat} follow from $j/J\to1,4$, \eqref{patch} and
+\eqref{bare}. The bare velocities converge in angular kernel $L^1$
+by the integrable gradient bound of Section~\ref{regularity} and
+pointwise convergence away from the two poles, uniform in the
+shrinking sets of radii. The outer contribution is $O(D^{-3})$
+and the polarization correction is $O_D(R^2)$ by \eqref{pol}
+and angular summation. Thus the uniform velocity difference can be
+made $\le\eps$. The limiting velocities on the height ball have
+a common modulus $C h(1+|\log h|)$ for distance $h$ small. Integrate
+the gradient kernel bound on caps of radius $2h$ about the two poles
+and the second derivative bound off the caps. The map to velocity
+is also uniformly continuous from the test norm on this ball,
+by cutting off the two caps and testing with the remaining bounded
+Lipschitz kernels.
+
+Two particles in the same patch have separation bounded, in chordal
+distance, by the scalar comparison with initial separation increased
+by $8\tau\eps$ and derivative $C h(1-\log h)$ for $h$ small.
+The solution is $e^{1-e^{-Ct}}h(0)^{e^{-Ct}}$. Hence same-start
+maps are uniformly close, and small initial separations give small
+final separations in the joint limit. Use the positive probability
+kernel $(N+1)((1+n\cdot n')/2)^N$ to smooth $\bar u_i(0)$
+before transport at one fixed label. It annihilates degrees above
+$N$, is an $L^2$ contraction, and tends to the identity uniformly
+on our compact table segment. This gives \eqref{m0}. To test
+\eqref{weak}, pull a Lipschitz function back by the actual maps.
+Replacing them by the single map costs arbitrarily little by the
+same-start estimate. Moving the smoothing to the pulled-back test
+costs arbitrarily little by the separation bound and decay of the
+kernel mass outside every fixed cap. Uniform continuity of the
+velocity map gives the last estimate in \eqref{weak}.
+Finally for a smooth test $f$ the derivative of the patch pairing
+is the average of $\int u_i V_{i,I}\cdot\nabla f\dd\sg$.
+Replace $V_{i,I}$ by $W_i(m)$ and then $\bar u_i$ by $m_i$.
+The latter tests are uniformly bounded and equicontinuous by
+the common modulus, hence uniformly approximable by bounded
+Lipschitz tests. This proves the derivative assertion without a
+uniform derivative bound on the populations.
+
+\subsection{Accumulated error of the comparison}
+Use the four intervals of length $\tau$ with local coordinate
+$x=2(t-(j-1)\tau)/\tau-1$. For each we specify two pairs of
+polynomials $Q^0,Q^1$ of angular degree at most 28 and time degree
+at most 23. Put $Q=(1-\theta)Q^0+\theta Q^1$ on each interval.
+These are single comparison paths with small jumps at the joins.
+Define $X_m=\max_i w^{1-i}\|m_i-Q_i\|_2$.
+Write $g_i,g_i^e,g_i^o$ for supremum angular gradient bounds on
+$Q_i$, its even degrees, and its odd degrees above one. Its dipole
+is zonal. Set
+\[
+ \gamma_i=2.49\,[g_i^e/2+g_i^o+g_i d_i],\qquad
+ (d_1,d_2)=(w,1/(32w)).
+\]
+Let $F_i(Q)=\pa_tQ_i+\{Q_i,\HH_i(Q)\}$ and let $\|\,\cdot\,\|_{\rm rms}$
+use $\dd\sg\dd t/\tau$ on one interval. The certified bounds are
+\begin{equation}\label{budget}
+\begin{array}{c|rrrr}
+ j&1&2&3&4\\ \hline
+ \max_i\gamma_i\ \text{at most } A_j&1.14&1.16&1.20&1.23\\
+ 10^6\sum_i w^{1-i}\|F_i(Q)\|_{\rm rms}\ \text{at most }10^6 B_j&
+ .41&.86&1.02&1.80
+\end{array}
+\end{equation}
+Also $g_i<2$, $\|Q_i\|_2<.42,.77$ respectively, and
+\begin{equation}\label{tilt}
+ \left(\sum_{l=2}^{10}l^4\|\Pi_{=l}Q_i\|_2^2\right)^{1/2}<.54 ,
+\end{equation}
+where the projection in the summand selects degree $l$ alone.
+At each endpoint parameter $\theta=0,1$ each initial mismatch
+or join has norm below $10^{-15}$ per component.
+
+To verify stability, subtract along the true velocity transporting
+$m_i$. This advection drops out of the energy. Besides $F_i(Q)$
+and a velocity error bounded by $\zeta g_i$, the source is
+$-W_i(m-Q)\cdot\nabla Q_i$. On each diagonal the zonal dipole
+contributes zero, since its bracket is proportional to $\pa_p$
+of a self-adjoint multiplier commuting with $\pa_p$. The even
+part pairs an even error with an odd one by antipodal parity, giving
+the factor $1/2$ by the product inequality. Odd degrees above one
+cost the full bound. The diagonal gradient multiplier has norm
+$\le\sqrt6/(20\omega_*)<2.49$, maximized at $l=2$ by
+$|p_{l+2}/p_l|=(l+1)/(l+2)$. The off-diagonals have bounds $2.49$
+and $2.49/32$. Taking the active component of the weighted maximum
+gives the stated $\gamma_i$, with the norm inequality at zero.
+Thus through interval $j$ a valid recursion is
+\begin{equation}\label{recur}
+ e_0=X_0,\qquad e_j=e^{A_j\tau}(e_{j-1}+10^{-11}+\tau B_j),
+ \qquad X_m\le e_j .
+\end{equation}
+Here $10^{-11}$ absorbs \eqref{m0}, joins, and integrated velocity
+errors for sufficiently small $\zeta$. Cauchy--Schwarz gives the
+factor $\tau$ for RMS residuals even on partial intervals.
+Starting with $r_j$ and iterating through $j$ gives respectively
+$10^6 e_j<49.76,52.36,58.28,74.73$. The radii decrease.
+Hence on each interval reached in Theorem~\ref{cap}, by \eqref{weak},
+\begin{equation}\label{actual}
+ \|\Pi_{10}(\bar u_i-Q_i)\|_2<w^{i-1} E_j .
+\end{equation}
+
+
+\subsection{A signed scalar at the initial mirror}
+Use $d$ for the first dipole vector and $A,B$ for the two quadrupole
+matrices of the actual averages in this subsection. The isometric
+identifications are $\sqrt3\,d\cdot n$ and
+$\sqrt{15/2}\,n^T A n$ for a symmetric trace-free matrix, with
+Frobenius norm. Define
+\[
+ \mathfrak p=d\cdot\operatorname{ax}(AB-BA),
+ \qquad [\operatorname{ax}(Z)]_\times=Z ,
+\]
+where the cross product matrix sends $v$ to
+$\operatorname{ax}(Z)\times v$. The scalar changes sign under
+every improper map. Its trilinear norm is at most one by diagonalizing
+$A$ and using $|\lambda_i-\lambda_k|\le\sqrt2\|A\|_F$ on the
+three independent entries of $B$. In particular $\mathfrak p(0)=0$.
+
+Write $c=Q_{1,10}$ for the coefficient of $(l,m)=(1,0)$, and
+$a=Q_{1,22}, b=Q_{2,22}$ for the two $(2,2)$ coefficients.
+For the polynomial reference the scalar is
+$2c\Im(\overline a b)$. In fact the upper $2$ by $2$ block of
+the first matrix has rows $(\Re a,-\Im a)$ and $(-\Im a,-\Re a)$.
+On $0\le t\le\tau/50$ interval evaluation gives
+\[
+ (2c\Im(\overline a b))'<-.004,\qquad
+ .35<|c|<.4,\quad \sqrt2|a|<.14,\quad\sqrt2|b|<.04 ,
+\]
+and the three reference derivative norms are below one.
+For each moment the error in its derivative is below $.0013$.
+Indeed a unit test in either degree has gradient below four
+by the differentiated addition formula. In the weak transport
+pairing use $\|W_i(Q)\|_2<3$, $\|m_i\|_2<.8$,
+$\|W_i(m-Q)\|_2\le2.49(1+w)E_1$ and \eqref{weak}, including
+its derivative assertion. The time supremum of the spatial
+residual norm costs at most $47 B_1$ by expanding a degree-46
+polynomial in normalized Legendre polynomials and summing
+$\sum_{k=0}^{46}(2k+1)=47^2$. Thus a bound is
+\[
+ 4(3E_1+.8\cdot2.49(1+w)E_1)+47B_1+10^{-8}<.0013 .
+\]
+For $p_i=.4,.14,.04$ and $u=51\cdot10^{-6}$ the error in the
+scalar derivative is at most
+$\sum_{i<k}[.0013(p_i+u)(p_k+u)+u(p_i+p_k+u)]<.0005$
+by telescoping. Therefore $\mathfrak p(t)<-.0035t$ for positive
+times here. Since all three actual norms are below one, comparison
+with any mirror gives $2|\mathfrak p|\le3\mathcal D$. This proves
+\eqref{conclusion} on the initial interval, including times
+arbitrarily close to zero.
+
+\subsection{Eliminating the mirror orientation}\label{orient}
+Suppose $\mathcal D(t)\le4\cdot10^{-6}$ at any remaining time.
+The projection to the odd subspace of that mirror costs at most
+half the defect. On the reference it therefore has norm at most
+$w^{i-1}E_j+2\cdot10^{-6}$ through degree ten, by \eqref{actual}.
+The interval cover below gives $|c|>.35$ and $|a|>.07$.
+The dipole forces the normal's elevation $\delta$ from horizontal
+to satisfy
+\[
+ |\delta|\le\arcsin((E_j+2\cdot10^{-6})/.35).
+\]
+Compare with the mirror of horizontal normal having the same
+azimuth. The two reflections differ by rotation through $2\delta$
+about a horizontal axis. On degree $l$ the skew generator of that
+rotation has norm $l$ by conjugating to a vertical axis. Its first
+power takes even orders to odd orders, since the half-turn about
+the vertical conjugates it to its negative. Thus on projecting
+back to even orders the first-order term vanishes. Taylor's
+formula with orthogonal remainder bound, and division by two
+for the odd projection, costs at most $.54\delta^2<10^{-7}$
+in degrees two through ten by \eqref{tilt}. This uses only the
+even orders of the \emph{reference}.
+
+The vertical mirror acts by $p\mapsto2\beta-p$. For positive
+orders its odd projection has squared norm
+$2\sum_{l,m>0}\Im(e^{\ip m\beta}Q_{i,lm})^2$. Put
+\[
+ u=(E_j+2.1\cdot10^{-6})/\sqrt2,\quad
+ v=(wE_j+2.1\cdot10^{-6})/\sqrt2 .
+\]
+Two necessary inequalities are
+\begin{align}
+ |\Im(\overline a b)|&\le |a|v+|b|u ,\label{det}\\
+ \left(\sum_{l,m}\Im\big[Q_{1,lm}(\overline a/|a|)^{m/2}\big]^2\right)^{1/2}
+ &\le u+\arcsin(u/|a|)
+ \left(\sum_{l,m}(m/2)^2|Q_{1,lm}|^2\right)^{1/2} .\label{higher}
+\end{align}
+Use $3\le l\le10$, $m>0$ present in the reference in the second
+inequality. For \eqref{det} multiply both quadrupoles by
+$e^{2\ip\beta}$ and use their imaginary bounds. This multiplier
+lies within angular distance $\arcsin(u/|a|)$ of one of
+$\pm\bar a/|a|$. Raising it to the integer power $m/2$ costs
+at most $m/2$ times that distance, and the signs disappear
+in the norm. This proves \eqref{higher}.
+
+The finite certificate rules out the conjunction everywhere.
+This proves \eqref{conclusion}. If a relative period existed,
+Lemma~\ref{repeat} would give an improper symmetry at its midpoint.
+The first averaged dipole there is nonzero by \eqref{actual}
+and the lower bound on $|c|$ (also immediate from the initial
+interval evaluation there). An improper orthogonal map fixing
+a nonzero vector in three dimensions is a mirror, since on the
+orthogonal complement it has determinant $-1$. This contradicts
+\eqref{conclusion} and completes the proof of Theorem~\ref{cap}
+subject to the arithmetic below.
+
+\subsection{Finite certificate and controls}\label{arithmetic}
+All inputs are finite decimals or specified constants. The verifier
+is \texttt{verify/mirror.py} with \texttt{balls.py} and the pinned
+arithmetic library \texttt{certify.py} from \cite{fixed}. The
+two first-interval files are the latter packet's
+\texttt{population.json} files in \texttt{data} and \texttt{second}.
+The six further files are \texttt{piece}$j$\texttt{-}$k$\texttt{.json}
+for $j=2,3,4$, $k=0,1$. In each mode the columns for the two
+patches list complex Chebyshev coefficients in increasing order
+from zero, without endpoint weights. Negative orders have conjugate
+coefficients. Order zero is real. The code checks the common mode
+set, initial table, initial and join discrepancies and the height
+bound of the table. The ODE solver used in discovery does not
+enter the certificate.
+
+\paragraph{Norm inequalities.}
+On each interval bound the time supremum of a mode by the sum
+of absolute coefficients. In degrees one and two use instead the
+maximum at $x=r/128$, $-128\le r\le128$, plus
+$\sum k^2|c_k|/256$ by $|T_k'|\le k^2$. A mode bound $h$ at
+$(l,m)$ costs $h\sqrt{l(l+1)(2l+1)(2-\mathbf1_{m=0})/2}$
+in the gradient, by the directional addition identity. For
+$(2,2)$ use $4\sqrt{15/8}\,h$ from its explicit polynomial.
+Use Parseval with multiplicities for the mass and \eqref{tilt}.
+These estimates at $\theta=-1,2$ suffice by convexity.
+
+For the full equation residual, take the two endpoint residuals
+at $\theta=0,1$ and the purely quadratic bracket of their
+difference. Their coefficients are $1-\theta,\theta,-\theta(1-\theta)$,
+so three times the larger endpoint bound plus twice the cross bound
+suffices for \eqref{budget}. The routine \texttt{mean\_square}
+uses convolution in $e^{2\ip p}$ with both signs and no output
+cutoff. The latitude factors are polynomials because the orders
+are even. For the squared residual the degrees in $z,x$ are at
+most $112,92$. A $57$ by $47$ Gauss--Legendre rule is exact,
+with interval nodes and weights. Apply Parseval in longitude and
+divide the weighted sum by four for the two probability measures.
+The verifier checks \eqref{budget} and \eqref{recur} for each
+requested horizon.
+
+\paragraph{Cover.}
+On the first box $[-1,-24/25]\times[-1,2]$ evaluate the scalar
+derivative directly with $\pa_t=(2/\tau)\pa_x$. For the remainder
+bisect closed rectangles in $(x,\theta)$ with exact rational
+endpoints. Stop only if the dipole and quadrupole lower bounds
+hold and either \eqref{det} or \eqref{higher} is strictly violated.
+Use lower bounds of the absolute imaginary parts before squaring
+on the left of \eqref{higher}. At both 172 and 244 bits the
+terminal counts are
+\[
+\begin{array}{c|rrrr}
+ j &1&2&3&4\\ \hline
+ \text{violating \eqref{det}}&14&19&19&22\\
+ \text{violating \eqref{higher} after the first test}&2&8&8&20\\
+ \text{total rectangle area}&147/25&6&6&6
+\end{array}
+\]
+The splitting tree covers the rectangles by construction.
+As controls the launch at $\theta=0$ passes neither separation
+test, and the determinant alone is inconclusive at all four
+right endpoints for that parameter. The logs record all
+accumulated bounds.
+
+\section{Interpretation}
+The signed estimate concerns differentiation of an orbit map in
+its label. A steady transported density can coexist with growing
+derivatives of this kind. The generic argument concerns exact
+symmetry of the entire population at a common time. It allows
+limits of close returns, and it does not address whether an
+exceptional smooth launch can be chosen to return exactly.
+The uniform estimate is local in the specified patch averages
+and finite in time. In particular no deduction of damping or
+of its failure for a single classical gravitational star is made.
+
+\clearpage
+\section{Numerical diagnostics at finite radius}
+These tests suggested the proof strategy. None enters the preceding
+theorems. Here $k=3/2$, $U(0)=0$, $e_0=1$, $4\pi\rho=(1-U)^3$
+in the occupied ball after a change of gauge and units.
+Use the distinct launch of the finite-radius experiment in \cite{fixed}
+with the signed two-mode tuning recomputed. Fix $\alpha=\pi/3$
+and $\tau=\pi/4$. At each sampled action use
+$M=H_0 C_\tau^{-1}H_\alpha C_\tau$, with $H_\alpha$ the vertical
+mirror at azimuth $\alpha$. Solve $M^3(p,z)=(p-2\pi,Z)$ for $z$.
+One scalar observation is the signed area
+$\int_0^{\pi/2}(Z-z)\dd p$. The action formulation and adjoint
+are in \cite{area}. In particular a variation of the area is minus
+the difference of the field variations integrated on the two
+bounding paths, with all six legs written in forward time.
+
+Use independent real shifts of the two conjugate $(6,\pm6)$
+coefficients together at each first-patch label. The common
+background evolves by angular Galerkin transport. We computed
+the derivative of the observations with one backward adjoint
+per linear combination, including the variation of the polarized
+field. For the opposite-corner contrast in the $3$ by $3$ grid
+with 384 local radial cells per band, the integrated norm allowing
+a new perturbation at each time was $.21558$ at angular cutoff 12.
+The backward calculation gave $.19491$ on arbitrary launches,
+$.17367$ on mirror-even spin-free launches, and $.015208$ on the
+restricted first-patch sixth harmonic. These are the weighted
+quadrature norms of \texttt{verify/check.py}. Direct centered
+differences on the tested directions agree to $5\cdot10^{-10}$.
+Omitting the field variation gives an error above $.01$.
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Same nine active labels & largest tested area & population defect\\
+\midrule
+Common shift $.0000928$ & $2.64\cdot10^{-6}$ & $.00116135$\\
+Fit the nine areas & $<2\cdot10^{-14}$ & $.00807516$\\
+Fit the terminal population & $4.54\cdot10^{-5}$ & $.00115984$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+After the area fit, sixteen passive labels in the same field had
+maximum absolute area $3.34\cdot10^{-7}$. The terminal fit used
+all retained modes at all three patches. Its singular values were
+between $.91$ and $1.05$ at these nine labels. It left most of the
+defect in the quadrupole. Both fits are local numerical diagnostics.
+The finite-radius star has no certified membership in the narrow
+patch regime of Theorem~\ref{cap}.
+
+\begin{thebibliography}{2}
+\raggedright
+\bibitem{fixed}
+\emph{A fixed-angle test for stellar returns}, companion research
+packet, December 2026, \texttt{recurrence/fixed\_angle/}.
+See the response form, the two-patch comparison and the arithmetic
+of the population polynomials in Sections 1--5.
+\bibitem{area}
+\emph{A signed-area test for the next correction}, equations (1)--(4),
+companion note, December 2026, \texttt{recurrence/area\_test/DECISION.md}.
+\end{thebibliography}
+\end{document}

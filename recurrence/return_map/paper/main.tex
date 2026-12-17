@@ -1,0 +1,1240 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.98in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{165B6A}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\color{ink}Repeated observations of a stellar orbit}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\,d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Om}{\Omega}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\sg}{\sigma}
+\newcommand{\av}[1]{\langle #1\rangle}
+\setlength{\emergencystretch}{1.6em}\raggedbottom
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\dt}{\partial_t}
+\newcommand{\rad}{\mathrm{rad}}
+\newcommand{\dmu}{\,d\mu}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\eS}{e_*}
+\newcommand{\abs}[1]{\left|#1\right|}
+\hypersetup{pdftitle={Spatial frequency in causal stellar response}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Spatial frequency in causal stellar response\par}
+\vspace{6pt}
+{\large A turning-point coordinate and a sharp many-step estimate\par}
+\vspace{5pt}
+{\small Manuscript for verification \quad $\cdot$ \quad December 2026\par}
+\end{center}
+
+\begin{abstract}
+In a compact spherical star, composing observations of radius with
+independently integrated velocities produces a spatial frequency
+transfer. How large can it be after many encounters? With prescribed
+delays we construct a four-arc critical path whose repetitions change
+frequency exponentially. With the intermediate times integrated and
+total duration $t$ fixed, the ratio in an explicit coordinate lies
+between $(1+Ct)^{-1}$ and $1+Ct$ at every stationary point, sharply
+and uniformly in the number of encounters. We also bound the departure
+from this law by the derivatives of the phase in the integrated
+variables. The argument includes circular and center-crossing orbits
+and the tangent directions at the energy cutoff. A related change from
+delay to phase advance gives frequency estimates for the exact
+nonlinear radial field equation, term by term, with one estimate
+covering the full velocity disk. Summation gives finite-window results.
+We do not prove large-time damping or recurrence.
+\end{abstract}
+
+\paragraph{Motivation.}
+One forward problem is to decide whether small perturbations of a
+self-gravitating star that stay in a common bounded region must approach
+an equilibrium force. Already in the spherical problem the field
+iterates couple spatial observations on different orbits. The
+derivative of one radius with respect to another can grow linearly in
+the intervening time. Multiplication of those bounds does not reflect
+the geometry of time integration. We isolate that issue from the
+size and stability of the iterates. The analysis is for spherical
+forces in three spatial dimensions with no central point mass.
+
+For context, nonlinear plasma echoes in a spatially homogeneous setting
+are studied in \cite{MV,BMM,Bed}. Finite-time nonlinear estimates in a
+central Kepler field and in a different inhomogeneous kinetic problem
+appear in \cite{CL,FRS}. The spectral problem for radial stellar
+oscillations is studied in \cite{HRS}. Our result is a statement about
+critical paths and response integrals. It imposes no condition on
+stellar eigenvalues or on precession. No earlier project manuscript
+is needed for its proofs.
+
+
+\section{A spatial coordinate for the whole star}\label{sec:variables}
+
+Consider the gravitational system
+\[
+ \partial_t f+v\cdot\nabla_x f-\nabla U_f\cdot\nabla_v f=0,\qquad
+ \Delta U_f=4\pi\int f\dd v,\qquad U_f(\infty)=0 .
+\]
+Freeze the flow at a spherical polytrope $f_*=c_k(\eS-E)_+^k$, $1<k<7/2$,
+$E=|v|^2/2+U(r)$, $r=|x|$. In units of central enthalpy and a corresponding
+length unit, $n=k+3/2$, $U=\eS-y$ and
+\[
+ y''+2y'/r=-y_+^n,\qquad y(0)=1,\quad y'(0)=0.
+\]
+We use the compact star, with first zero $R$ of $y$, mass
+$m(r)=r^2 U'(r)$ inside $r$, and $\eS=-m(R)/R$. In particular
+$m'=r^2y^n$ on the star. Write
+\[
+ s=r^2,\quad B(s)=2s U(\sqrt s),\quad F(s)=2\eS s-B(s),\quad
+ V(r)=\sqrt{2(\eS-U(r))}.
+\]
+Thus $F=r^2V^2$. The function $B$ is smooth at zero and $C^4$ up to
+$R^2$ from inside. Indeed $\partial_s y(\sqrt s)=-\tfrac12\int_0^1
+t^2 y(t\sqrt s)^n\dd t$ near zero bootstraps all derivatives, and
+$y_+^n$ is $C^2$ at the surface. We have
+\begin{equation}\label{convex}
+ B''(s)=\tfrac12\big\{m(r)/r^3+y(r)^n\big\}>0,\qquad B'''(s)<0 .
+\end{equation}
+The average density and point density both decrease strictly in the
+interior. At the surface the derivative of the average is strictly negative,
+and $y=1-s/6+O(s^2)$ gives strictness at zero.
+Only the sign of $B''$ is needed for the main estimate.
+
+The strictly concave $F$ vanishes at $0,R^2$. Put $M^2=\max F=F(s_c)$.
+Use the following two coordinates, with $S$ the inverse of $X$,
+\begin{equation}\label{coord}
+ X(s)=\operatorname{sgn}(s-s_c)\sqrt{M^2-F(s)},\qquad
+ z(r)=\arcsin\frac{X(r^2)}{M},\qquad q(X)=S'(X).
+\end{equation}
+$X$ is a regular increasing coordinate on the closed interval, by Taylor
+expansion at the interior maximum, and $q$ is bounded above and below by
+positive constants. Thus $dz/dr=2/(qV)$ on $0<r<R$. The coordinate $z$
+has finite range even at the vacuum edge.
+
+\paragraph{Observed variables.}
+At each observation with $0<r<R$ let $w$ be radial velocity and $b_\perp$
+a signed transverse velocity. The actual transverse measure in three
+dimensions after angular integration is $\pi|b_\perp|\dd b_\perp$ on the
+whole line. Set
+\[
+ p=rw,\quad j=r b_\perp,\quad L=j^2,\quad
+ \chi^2=2(\eS-E),\qquad \eta=(w,b_\perp,\chi)/V(r)\in\mathbb S^2 .
+\]
+Both signs of $\chi$ give the same orbit. This is a smooth coordinate
+description of the velocity disk with its two sheets joined at $E=\eS$.
+It retains the tangent directions to the cutoff there. Axial symmetry of
+the observation permits one signed transverse coordinate even when
+$j=0$. In particular no meridional restriction is made on the stellar
+velocity integral.
+The radial equations have the regular squared-radius form
+\begin{equation}\label{sqsys}
+ \dot s=2p,\qquad \dot p=F'(s)-\chi^2,\qquad
+ p^2=F(s)-\chi^2s-j^2,\qquad \dot j=\dot\chi=0 .
+\end{equation}
+This follows from $p=x\cdot v$ and continues through a radial passage at
+the center. The whole arc stays in the star by energy conservation.
+
+Write $Z_\tau(z,\eta)$ for the new $z$ after time $\tau$. We only evaluate
+this map when both observations have radii strictly between $0$ and $R$.
+The intervening trajectory may touch either endpoint. For a derivative
+on the sphere we use its round metric.
+A chain of $N$ observations is the composition
+\begin{equation}\label{chain}
+ z_i=Z_{\tau_i}(z_{i-1},\eta_i),\qquad
+ \eta_i\in\mathbb S^2,\qquad \tau_i>0,\qquad
+ t=\sum_{i=1}^N\tau_i .
+\end{equation}
+The initial velocity of each arc is a fresh integration variable. For
+$1\le i<N$ let $t_i=\sum_{h\le i}\tau_h$ with $t_0=0$, $t_N=t$. In
+particular the derivative in $t_i$ changes two successive delays with
+opposite signs. Call the chain \emph{stationary} if
+\[
+ \nabla_{\eta_i} z_N=0\quad (1\le i\le N),\qquad
+ \partial_{t_i}z_N=0\quad (1\le i<N).
+\]
+This is the critical point condition for a spatial phase of nonzero final
+frequency with all velocities and all interior times integrated.
+
+
+\begin{theorem}[Spatial frequency with free intermediate times]\label{main}
+There is a constant $C$ of the star with the following property. At
+every stationary chain,
+\begin{equation}\label{mainbound}
+ (1+Ct)^{-1}\le |\partial_{z_0}z_N|\le 1+Ct .
+\end{equation}
+These constants are independent of the number of observations, all
+positive delays, angular momenta and distances of the observed radii to
+the center and surface. Both orders in $t$ are attained up to constants
+even with one arc and observations in a fixed compact interior annulus.
+
+There is also a quantitative statement off the stationary set.
+Fix an arbitrary closed annulus $I\Subset(0,R)$ containing the observed
+radii. Multiply the phase $z_N$ by any $\xi_N\in\R$. Use the covectors
+and defects
+\[
+ \xi_{i-1}=\xi_i Z_{i,z},\quad
+ \omega_i=\xi_i\partial_{\tau_i}Z_i,\quad
+ d_i=\xi_N\nabla_{\eta_i} z_N,\quad h_i=\xi_N\partial_{t_i}z_N ,
+ \qquad Z_i=Z_{\tau_i}(z_{i-1},\eta_i)
+\]
+where derivatives of $Z_i$ are local. Then
+\begin{align}
+ \big|\,|\xi_i|-|\xi_{i-1}|\,\big|
+ &\le C\tau_i|\omega_i|+C_I|d_i|,\qquad
+ \omega_i-\omega_{i+1}=h_i ,\label{onestep}\\
+ \sum_{i=1}^N\big|\,|\xi_i|-|\xi_{i-1}|\,\big|
+ &\le Ct\left(\min\{|\xi_N|,|\xi_0|\}+\sum_{i<N}|h_i|\right)
+     + C_I\left(\sum_{i=1}^N |d_i|+t |d_1|\right).\label{off}
+\end{align}
+Here and below star constants may be increased in successive formulas.
+In particular there is no factor exponential in $N$ on the right.
+The $C_I$ terms in \eqref{off} may be replaced by $C_I\sum_i|d_i|$
+when using $|\xi_N|$ in place of the minimum.
+\end{theorem}
+
+\section{Two variations and a phase shift}\label{sec:frame}
+
+We prove \eqref{onestep} by constructing variations whose spatial
+projections have Euclidean length one at every point of an orbit, before a
+correction parallel to time translation. Normalizing the variation
+separately at every encounter without this unit coefficient could cost a
+fixed factor at each step.
+
+Take first a noncircular interior orbit with $j,\chi>0$. Denote the roots
+in $s$ of $F(s)-\chi^2s-j^2=0$ by $u<v$, and put
+\[
+ x_-=X(u)=\rho-\beta,\qquad x_+=X(v)=\rho+\beta .
+\]
+In what follows $x$ in the orbital formulas denotes the scalar
+$X(s)$. Root subtraction gives
+\begin{equation}\label{actions}
+ \chi^2=-2\rho/S[x_-,x_+],\qquad j^2=M^2-x_-^2-\chi^2 u,
+\end{equation}
+where brackets denote divided differences, extended at coincident nodes.
+In particular $\rho,\beta$ are local action coordinates, since conversely
+the roots are smooth functions of $\chi^2,j^2$ for $\beta>0$.
+For $x=\rho+\beta\cos\phi$ take the increasing phase given by
+\begin{align}
+ p&=-\beta\sin\phi\,W,\qquad
+ W^2=B[u,v,S(x)] S[x_-,x]S[x,x_+],\label{polar}\\
+ \frac{dt}{d\phi}&=g(\rho,\beta,\phi)=\frac{q(x)}{2W}.\label{clock}
+\end{align}
+Indeed, the square of $p$ is the error of the chord above the convex
+function $B$, hence $(s-u)(v-s)B[u,v,s]$. The signs and the clock follow
+from $\dot s=2p$, also by continuation at a turn. These formulas express
+$W$ and $g$ as functions of $(\rho,\beta,x)$ bounded above and below by
+positive constants, with bounded first derivatives on the closed parameter
+range. This follows by averaging derivatives over simplices
+in the divided differences. In particular $g_\phi=O(\beta)$.
+
+\begin{lemma}[Projection of Jacobi fields]\label{jac}
+Let $z_i,z_f$ be the two observations of one arc of duration $\tau$,
+with $r_i\in I$. There are three infinitesimal variations of the initial
+point, collected into a row vector $\mathbf a=\delta z_i$ and a matrix
+$\mathbf H=\delta\eta_i$, for which
+\begin{equation}\label{jacobi}
+ |\mathbf a|=1,\qquad \|\mathbf H\|\le C_I,\qquad
+ \delta z_f=\mathbf b+\dot z_f\mathbf e,\qquad
+ |\mathbf b|=1,\qquad |\mathbf e|\le C\tau .
+\end{equation}
+The endpoint variation here keeps the duration fixed. The assertion
+also holds at the cutoff and at degenerate actions.
+\end{lemma}
+
+
+\begin{proof}
+For $j,\chi>0$, $\beta>0$, take three row vectors
+\begin{align*}
+ \mathbf A&=\big(0,\chi(\sqrt v-\sqrt u)/2,0\big),\\
+ \mathbf D&=\big(j,\chi(\sqrt v+\sqrt u)/2,0\big),\qquad
+ \mathbf C=\big(0,0,\sqrt{|\mathbf D|^2+\beta^2}\big).
+\end{align*}
+Let $\delta\rho=\mathbf A$, $\delta\beta=\mathbf D$,
+$\beta\delta\phi_i=\mathbf C$. The variation of $x$ at phase $\phi$
+with this same angle increment is
+\[
+ \mathbf P(\phi)=\mathbf A+\mathbf D\cos\phi-\mathbf C\sin\phi .
+\]
+The identity
+\begin{equation}\label{unit}
+ |\mathbf P(\phi)|^2=M^2-(\rho+\beta\cos\phi)^2
+\end{equation}
+is exact. In fact the two sides are quadratics in $\cos\phi$ with
+coefficient $-\beta^2$ and agree at both endpoints, since
+$|\mathbf A-\mathbf D|^2=j^2+\chi^2u$ and
+$|\mathbf A+\mathbf D|^2=j^2+\chi^2v$.
+Dividing by $\sqrt{F}$ therefore gives a unit row at both observations.
+
+The phase increment actually changes over the flight. Differentiate the
+fixed time equation $\tau=\int_{\phi_i}^{\phi_f} g\dd\phi$ to get
+\[
+ g_f(\delta\phi_f-\delta\phi_i)
+ =(g_i-g_f)\mathbf C/\beta
+ -\int_{\phi_i}^{\phi_f}(g_\rho\mathbf A+g_\beta\mathbf D)\dd\phi .
+\]
+Here the partials hold $\phi$ fixed. The first term is bounded by $C\tau$
+because $|g_\phi|\le C\beta$ and $\phi_f-\phi_i\le C\tau$.
+The integral has the same bound. Since $z_\phi=g\dot z$, this proves
+the endpoint formula with $\mathbf e=g_f(\delta\phi_f-\delta\phi_i)$.
+
+We verify the initial cost, including the degeneracies in \eqref{actions}.
+The initial $s$ varies by $q\mathbf P$ and $p$ by a bounded row, using
+\eqref{polar} and the factor $\beta$ on $\sin\phi$. The first formula in
+\eqref{actions} gives $|\delta(\chi^2)|\le C\chi$, since
+$|\mathbf A|\le C\chi$, $|\rho|\le C\chi^2$ and $S[x_-,x_+]$ has a
+positive lower bound and bounded derivatives. Thus $|\delta\chi|\le C$.
+As $v\ge\min(I)^2$, taking the chord of $B$ also at zero gives
+\[
+ j^2=uv\,B[0,u,v],\qquad u\le C_I j^2 .
+\]
+Now $|\delta x_-|=|\mathbf A-\mathbf D|\le C_I j$, and differentiating
+the second equation of \eqref{actions} gives
+$|\delta(j^2)|\le C_I j$. Hence $|\delta j|\le C_I$. The map from
+$(s,p,j,\chi)$ to $\eta$ has bounded derivative for $r_i\in I$.
+This proves the asserted cost without any small denominator in $\beta$,
+$j$ or $\chi$.
+
+Reflections of signs give the same conclusion on the other sheets.
+The endpoint map for a fixed duration is $C^1$ by \eqref{sqsys} and the
+strictly interior radii of observation. Approximate any remaining orbit
+by the preceding ones, enlarging $I$ slightly, and pass to a convergent
+subsequence of the bounded initial variations, unit rows and time
+coefficients. The limit is tangent to the initial sphere, so
+\eqref{jacobi} persists. No differentiation in a missing normal to the
+cutoff has been used.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} apart from sharpness]
+Apply Lemma~\ref{jac} to each arc. Since $d_i=\xi_i\nabla_{\eta_i}Z_i$,
+the chain rule gives the row identity
+\begin{equation}\label{row}
+ \xi_{i-1}\mathbf a_i+d_i^{\mathsf T}\mathbf H_i
+    =\xi_i\mathbf b_i+\omega_i\mathbf e_i .
+\end{equation}
+The reverse triangle inequality gives \eqref{onestep}, with the second
+identity there following by varying the junction time. Now
+$|\dot z|=2|p|/(q\sqrt F)\le C$, hence $|\omega_N|\le C|\xi_N|$.
+Time translation of the initial point along the frozen orbit gives
+\begin{equation}\label{shift}
+ \omega_i=\xi_{i-1}\dot z_{\rm in}+d_i\cdot\dot\eta_{\rm in}.
+\end{equation}
+This follows by differentiating the flow property for the lifted
+variables, in which the sign of $j$ and the value of $\chi$ stay fixed.
+At the observation $|\dot\eta_{\rm in}|\le C_I$ by \eqref{sqsys}.
+We can therefore estimate $|\omega_1|$ by
+$C|\xi_0|+C_I|d_1|$. Propagating either endpoint estimate by the second
+identity in \eqref{onestep} and summing the first proves \eqref{off}.
+For a stationary chain take $\xi_N=1$. The terms with $C_I$ vanish,
+yielding \eqref{mainbound}. Every finite chain is covered by some $I$.
+\end{proof}
+
+\begin{corollary}[Velocity matching]\label{matched}
+For a stationary chain every arc separately is critical in its velocity
+variables and has $Z_{i,z}\ne0$. At a junction the two radial velocities
+coincide. Conversely, a chain of individually critical arcs with
+matching radial velocities is stationary. If one observed radial velocity
+vanishes on a stationary chain, so do all the others and every
+$|Z_{i,z}|=1$.
+\end{corollary}
+\begin{proof}
+The product of the spatial derivatives is nonzero by \eqref{mainbound},
+so none of the frequencies $\xi_i$ vanish for $\xi_N=1$.
+At each junction use \eqref{shift} and $\omega_i=\omega_{i+1}$
+to cancel the common frequency. Equality of $\dot z$ amounts to
+equality of $w$ there. The same equations prove the converse.
+If any observed speed vanishes, the common $\omega$ is zero and
+\eqref{onestep} gives the last claim.
+\end{proof}
+
+
+\section{Classification at positive angular momentum}\label{sec:class}
+
+The bound on a causal chain applies on the closed energy disk. We next
+resolve the stronger sign constraint in its interior. The period in radial
+position is
+\begin{equation}\label{period}
+ T=T(u,v)=\int_u^v\frac{\dd s}{\sqrt{(s-u)(v-s)B[u,v,s]}}
+ =\int_0^\pi\frac{\dd\theta}{\sqrt{B[u,v,u+(v-u)\sin^2(\theta/2)]}} .
+\end{equation}
+We use squared turning radii throughout. All derivatives below with
+subscript $u$ or $v$ fix the other turn.
+By \eqref{convex}, $T,T_u,T_v$ are bounded above and below by positive
+constants. In fact
+$B[u,v,s]=\int_{\lambda,\mu\ge0,\ \lambda+\mu\le1}
+ B''((1-\lambda-\mu)u+\lambda v+\mu s)\dd\lambda\dd\mu$.
+Both endpoint derivatives of the integrand in the last expression
+of \eqref{period} are positive, with a uniform positive lower bound
+after this averaging. Also
+\[
+ 2E=B[u,v],\qquad L=2Eu-B(u)=2Ev-B(v),\qquad
+ L_u=2v E_u,\quad L_v=2u E_v .
+\]
+$E_u,E_v$ are bounded above and below by positive constants by
+\eqref{convex}. In particular the determinant for the actions is nonzero
+off $u=v$.
+
+Take $E<\eS,\ L>0,\ u<v$. For a nonturning radius $r$ write
+\begin{align*}
+ W_r&=\sqrt{2(E-U(r))-L/r^2},\\
+ G_-(r)&=\int_{\sqrt u}^r\frac{\dd a}{W_a},\qquad
+ G_+(r)=\int_r^{\sqrt v}\frac{\dd a}{W_a},\\
+ P(r)&=\frac{\partial_u G_+(r)}{T_u}
+ =\frac{E_u}{T_u}\int_r^{\sqrt v}\frac{v/a^2-1}{W_a^3}\dd a,\\
+ Q(r)&=-\frac{\partial_v G_-(r)}{T_v}
+ =\frac{E_v}{T_v}\int_{\sqrt u}^r\frac{1-u/a^2}{W_a^3}\dd a .
+\end{align*}
+Each derivative here keeps the singular endpoint fixed. The differentiated
+integrand has at worst an inverse square root there by simple turning,
+justifying differentiation. $G_-+G_+=T/2$.
+
+\begin{theorem}[Interior critical arcs]\label{orient}
+Let an arc be critical in $\eta$ at fixed starting $r$ and duration.
+Suppose $E<\eS$ and $L>0$.
+\begin{enumerate}
+\item On a circle or with one zero endpoint velocity $w$, the arc has
+a whole number of periods and equal endpoint radii, with spatial
+derivative one. The period on a circle is the small oscillation period.
+\item Otherwise the arc starts inward and ends outward. Writing the
+two radii as $r,y$, there is an integer $m\ge1$ with
+\begin{equation}\label{pair}
+ \tau=mT+G_-(r)+G_-(y),\quad
+ P(r)+P(y)=m+1,\quad Q(r)+Q(y)=m .
+\end{equation}
+Conversely \eqref{pair} gives critical arcs with the indicated signs.
+For given actions and $m$ there is exactly one unordered pair if
+$2P(Q^{-1}(m/2))\le m+1$, and none otherwise. For large $m$ with
+actions fixed there are two distinct radii.
+\item In this second case the interior arc also satisfies
+\begin{equation}\label{reset}
+ \min\{r|w_{\rm in}|,y|w_{\rm out}|\}\ge c/(1+\tau)
+\end{equation}
+with a positive constant of the star.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The single-arc case of Corollary~\ref{matched} gives simultaneous
+vanishing of $w$. With distinct turns, arrival at the opposite turn from
+rest fails criticality. Indeed varying $L$ with the starting radius
+and $w=0$ fixed varies the other turn with nonzero derivative by the
+action formulas. The induced infinitesimal change in arrival time has
+zero effect on radius at rest. Arrival at the same turn after complete
+periods gives derivative one in initial radius and zero in velocities by
+differentiating the identity of return, using again the zero speed.
+On a circle of radius $a$, the radial variational equation at fixed
+initial radius is
+\[
+ \delta\ddot r+\kappa^2\delta r=\delta L/a^3,\qquad
+ \kappa^2=U''(a)+3U'(a)/a=2B''(a^2)>0 .
+\]
+The two coefficients $\sin(\kappa\tau)/\kappa$ and
+$(1-\cos(\kappa\tau))/(a^3\kappa^2)$ vanish simultaneously exactly
+at complete periods, when the spatial derivative is one.
+This agrees with \eqref{period} at $u=v$.
+
+For nonzero speeds, at fixed starting radius the velocity parameters
+locally vary both $E,L$ freely. Since the arrival speed is nonzero, the
+two critical equations say that the flight time at prescribed endpoints
+has both action derivatives zero. If both signs agree, write that time
+as a nonnegative whole multiple of $T$ plus a signed direct integral
+between the radii, choosing the direct integral positive in the direction
+of motion. For a positive direct part the $u$ derivative is strictly
+positive, by $\partial_u W_a^2=2E_u(1-v/a^2)<0$.
+For a negative direct part the $v$ derivative is strictly positive by
+$\partial_v W_a^2=2E_v(1-u/a^2)>0$. A zero direct part leaves a
+positive multiple of $T$. With signs outward then inward the time is a
+nonnegative multiple of $T$ plus $G_+(r)+G_+(y)$, again with positive
+$u$ derivative. The only remaining possibility gives \eqref{pair} by
+differentiation. Its $v$ equation forces $m\ge1$.
+
+$Q$ increases from zero to infinity and $P$ decreases from infinity to
+zero. The function $P\circ Q^{-1}$ is strictly convex, since its derivative
+is a negative constant times $(v-r^2)/(r^2-u)$. Thus the sum at arguments
+$h,m-h$ has a unique minimum at $m/2$ and diverges at either end.
+This proves the count and the assertion for large $m$.
+
+Finally for $s=r^2$, changing variable in $P,Q$ and using the uniform
+bounds on the divided differences gives
+\[
+ P(r)\asymp \int_s^v\frac{\dd a}{(a-u)^{3/2}(v-a)^{1/2}}
+ =\frac{2}{v-u}\sqrt{\frac{v-s}{s-u}},\qquad
+ Q(r)\asymp\frac{1}{v-u}\sqrt{\frac{s-u}{v-s}} .
+\]
+Their sum is comparable to $1/(rW_r)$. Apply \eqref{pair} to both
+endpoints and use $m\le C\tau$.
+\end{proof}
+
+
+\section{Central passages and sharpness}\label{sec:central}
+
+For $j=0$, $U(0)<E<\eS$, set $b$ by $U(b)=E$ and write
+\[
+ G(r,E)=\int_0^r\frac{\dd a}{\sqrt{2(E-U(a))}},\qquad
+ H(r,E)=\int_0^r\frac{\dd a}{[2(E-U(a))]^{3/2}} .
+\]
+The radial position has period $T(0,b^2)=2G(b,E)$, with strictly
+positive $T_E$ by \eqref{period}. Each passage through the origin is a
+straight passage in Cartesian space. At positive observations with
+nonzero speeds, the time and critical equation are
+\begin{align}
+ \tau&=m T+\epsilon_f G(y,E)-\epsilon_i G(r,E),\notag\\
+ mT_E&=\epsilon_f H(y,E)-\epsilon_i H(r,E),\qquad
+ \epsilon_i=\operatorname{sgn} w_{\rm in},\quad
+ \epsilon_f=\operatorname{sgn} w_{\rm out} .\label{radcrit}
+\end{align}
+Here $m\ge0$ is an integer, since the two signed offsets have difference
+of magnitude less than $T$. At $j=0$ the transverse derivative is
+automatically zero by evenness in $j$ in the regular system
+\eqref{sqsys}. The derivative with respect to initial radial velocity
+gives precisely \eqref{radcrit} as $G_E=-H$ at fixed interior radius.
+In particular outward to inward is again impossible. For zero speeds the
+only possible return to a positive radius with zero speed is after full
+periods.
+
+\begin{proof}[Sharpness in Theorem~\ref{main}]
+Fix $E$ and $0<r<b$. For each integer $m\ge1$ choose $y_m\in(r,b)$
+by $H(y_m,E)=H(r,E)+mT_E$. Both signs are positive and the arc is
+critical. As $y_m\uparrow b$,
+\[
+ H(y_m,E)\sqrt{2(E-U(y_m))}\longrightarrow 1/U'(b)
+\]
+by differentiating the reciprocal speed. Thus $\tau\asymp m$ and
+$|w_{\rm out}|\asymp 1/m$.
+By \eqref{shift} the spatial derivative in $z$ is exactly the quotient
+of the two $\dot z$ values, of order $1/m$.
+For the reversed arc the same \eqref{radcrit} holds with both signs
+negative and endpoints exchanged. Its derivative is of order $m$.
+\end{proof}
+
+\begin{corollary}[No second oblique passage in the interior]\label{once}
+On a stationary chain with all $E_i<\eS$ and nonzero observed speeds,
+at most one arc has $L_i>0$. If all $L_i>0$ and $N\ge2$, the only
+stationary chains are at a common radius with zero observed speeds and
+whole-period delays.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{orient} requires an inward to outward switch on each
+positive-$L$ arc with nonzero speeds. By \eqref{radcrit} radial arcs
+cannot reverse that switch. Apply Corollary~\ref{matched}.
+\end{proof}
+
+The sign assertion requires the strict energy inequality. At
+$E=\eS$ the velocity disk has just a tangent direction in the physical
+variables and an energy derivative is unavailable.
+For example, on its radial diameter the endpoints can have either sign.
+The estimate \eqref{mainbound} includes this case. For the radial cutoff
+orbit $\dot z=\pm 2/q$, which also verifies the bounded ratio directly
+along an arbitrary unbroken radial segment at this energy.
+
+
+\section{What changes if the delays are prescribed}\label{sec:loop}
+
+Drop only the $t_i$ derivatives in stationarity. For this section call
+the remaining condition velocity criticality. In one Kepler potential
+$-\mu/r$ this weaker condition still gives unit spatial derivative in
+ordinary radius for every critical arc of positive angular momentum on
+an eccentric ellipse. Indeed take semimajor axis $a$, eccentricity $e$,
+eccentric anomaly $\psi$ and mean anomaly $\theta$,
+\[
+ r=a(1-e\cos\psi),\quad \theta=\psi-e\sin\psi,\quad
+ \dot\theta=\sqrt{\mu/a^3}.
+\]
+These equations solve the radial equation by substitution. At fixed $a$,
+\[
+ r_e=a\frac{e-\cos\psi}{1-e\cos\psi},\qquad
+ r_\theta=a\frac{e\sin\psi}{1-e\cos\psi},\qquad
+ r_e^2+\frac{1-e^2}{e^2}r_\theta^2=a^2.
+\]
+The pair of variations in $e,\theta$ transports unchanged at fixed
+delay. At velocity criticality the two rows of radial derivatives are
+proportional, with multiplier the spatial derivative. The identity forces
+its magnitude to be one. This check concerns only a comparison potential.
+
+\begin{theorem}[Closed sequence with nonunit spatial derivative]\label{loop}
+For each of the Lane--Emden stars here, there are four strictly interior
+radii and four fixed positive delays such that a velocity-critical
+chain returns to the initial radius, with all arcs at positive angular
+momentum, strictly interior energy and nonzero observed speeds. Its
+spatial derivative is some $0<G<1$. Another choice has derivative
+strictly greater than one. The critical points are nondegenerate in
+the two reduced velocities per arc. Repetition $l$ times has derivative
+$G^l$ and elapsed time proportional to $l$.
+\end{theorem}
+
+The result concerns wavelength changes at critical points.
+A localized oscillatory integral also has a size factor at each
+critical point. The theorem gives no growth of physical amplitude.
+
+\begin{lemma}[A critical arc between prescribed radii]\label{join}
+Let $s_0,s_1$ be two distinct positive squared radii whose use as
+turns gives $E<\eS$. Let $T_0,T_1$ denote derivatives of the period
+in these two squared turns, in the order of the desired observations.
+For each sufficiently large integer $m$ there is a velocity-critical
+arc between the prescribed observations, with duration
+$(m+\tfrac12)T(s_0,s_1)+o(1)$, where $T$ is extended symmetrically.
+In the squared coordinate its spatial derivative $\lambda_m$ tends
+to $-T_0/T_1$. The velocity Hessian has one sign of each kind.
+\end{lemma}
+\begin{proof}
+Use period $P_0$ and the first turn $a$ as local coordinates, writing
+the opposite turn as $b=b(P_0,a)$. At the designated turns
+$b_{P_0}=1/T_1$ and $b_a=-T_0/T_1$. Write $A(P_0,a,h)$,
+$D(P_0,a,h)$ for squared radius at signed time $h$ from the first
+and opposite turn, respectively. Thus $A(P_0,a,0)=a$,
+$D(P_0,a,0)=b$, $A_h=D_h=0$ at zero, and their two second time
+derivatives are nonzero with opposite signs. The two offsets obey
+\[
+ h_f=h_i+\tau-KP_0,\qquad K=m+\tfrac12.
+\]
+At fixed delay, criticality is exactly $dD=\lambda\,dA$ on orbital
+space. Indeed $(s,w,L)$ are coordinates there, and $(P_0,a,h_i)$
+are also coordinates, by the action determinant and the nonzero
+acceleration at the turn. Thus with $A$ evaluated at $h_i$ and $D$
+at $h_f$ solve the five equations
+\begin{align*}
+ A=s_0,\qquad D=s_1,\qquad D_a=\lambda A_a,\qquad
+ D_h=\lambda A_h,\qquad D_h=K^{-1}(D_{P_0}-\lambda A_{P_0})
+\end{align*}
+for $(a,P_0,\lambda,h_i,h_f)$, recovering $\tau$ afterwards.
+At $K^{-1}=0$ take the prescribed turns, $\lambda=-T_0/T_1$
+and zero offsets. The first two equations have invertible derivative
+in $(a,P_0)$ with zero offset columns. The next equation fixes
+$\lambda$, and the last two have invertible offset block with factors
+$\lambda A_{hh}$ and $D_{hh}$. The implicit function theorem applies.
+The offsets are $O(K^{-1})$, and the turn changes $O(K^{-2})$ by the
+first two equations. This proves the duration and derivative assertions.
+More precisely $K D_h\to 1/T_1$ and $K A_h\to -1/T_0$, consistent
+with the orientation in Theorem~\ref{orient}.
+
+At the resulting fixed $\tau,s_0$, coordinates on the initial velocity
+fiber are $h_i,h_f$ since $P_0=(\tau+h_i-h_f)/K$ and $A_a\ne0$.
+In these coordinates the Hessian of the final squared radius tends to
+\[
+ \operatorname{diag}(-\lambda_\infty A_{hh},D_{hh}),\qquad
+ \lambda_\infty=-T_0/T_1 .
+\]
+Indeed on differentiating $A=s_0$, both first derivatives of $a$
+vanish in the limit and only $a_{h_i h_i}\to-A_{hh}$ remains in its
+second derivatives. The diagonal entries have opposite signs. At a
+critical point the inertia is unchanged on returning to the velocity
+coordinates.
+\end{proof}
+
+
+\begin{lemma}[A mixed period derivative]\label{coefficient}
+Near $0\le u<v$ the period satisfies
+\begin{align}
+ \partial_{uv}\log(T_u/T_v)
+ &=(u-v)\big(c(n)+O(u+v)\big),\label{mixed}\\
+ c(n)&=\frac{12716009 n^3+41438000 n^2-187716000 n+205760000}
+                  {1877686272000}>0 .\notag
+\end{align}
+\end{lemma}
+\begin{proof}
+Here are finite coefficient formulas for checking the arithmetic.
+Let $y(\sqrt s)=\sum h_i s^i$, $y(\sqrt s)^n=\sum b_i s^i$ denote
+Taylor expansions, with $h_0=b_0=1$. The equation and the derivative
+of a power give
+\[
+ h_i=-\frac{b_{i-1}}{2i(2i+1)},\qquad
+ i b_i=\sum_{l=1}^i ((n+1)l-i)h_l b_{i-l}.
+\]
+Through $i=5$ the next $h_i$ are
+\begin{align*}
+ &-\tfrac16,\quad \tfrac n{120},\quad -\tfrac{n(8n-5)}{15120},\quad
+ \tfrac{n(122n^2-183n+70)}{3265920},\\
+ &-\tfrac{n(5032n^3-12642n^2+10805n-3150)}{1796256000}.
+\end{align*}
+Use the homogeneous pieces
+\[
+ D_i=\frac{h_{i+1}}{h_1}\sum_{a+b+d=i}u^a v^b s^d,\quad
+ K_0=1,\qquad iK_i=\sum_{l=1}^i(l/2-i)D_l K_{i-l}.
+\]
+These give $3B[u,v,s]=\sum D_i$ and its inverse square root
+$\sum K_i$. To obtain $H_i$ replace each $s^d$ in $K_i$ by
+\[
+ \sum_{j=0}^d \binom dj u^{d-j}(v-u)^j\binom{2j}j 4^{-j}.
+\]
+This is exactly the average in \eqref{period}, so that
+$T/(\pi\sqrt3)$ has homogeneous pieces $H_i$. For example
+\[
+ H_1=3n(u+v)/80,\qquad
+ H_2=(u^2+v^2)\left(\tfrac{5n}{2688}-\tfrac{403n^2}{537600}\right)
+   +uv\left(\tfrac n{448}+\tfrac{37n^2}{89600}\right).
+\]
+Put $D'_i=\partial_u H_{i+1}$ for $0\le i\le3$.
+The cubic part of $\log T_u$ is
+\[
+ J_3=D'_3/D'_0-D'_1D'_2/(D'_0)^2+(D'_1/D'_0)^3/3 .
+\]
+Substitution gives
+$([u^2v]-[uv^2])J_3=c(n)/2$, with brackets now denoting coefficients.
+Exchanging $u,v$ and subtracting kills the lower mixed terms and
+gives \eqref{mixed} on differentiation. Smooth antisymmetry factors out
+$u-v$ also in the remainder. The numerator of $c$ has all positive
+coefficients in $n-5/2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{loop}]
+Choose $0<u_1<u_2<v_1<v_2$ small enough for all four pairs of turns
+to be strictly inside the energy cutoff and for \eqref{mixed} to be
+negative throughout the rectangle. Follow
+\[
+ u_1\longrightarrow v_1\longrightarrow u_2\longrightarrow v_2
+   \longrightarrow u_1 .
+\]
+For the four delays use Lemma~\ref{join} with a common large integer.
+With $D=T_u/T_v$ the product of spatial derivatives tends to
+\[
+ \frac{D(u_1,v_1)D(u_2,v_2)}{D(u_2,v_1)D(u_1,v_2)}<1 .
+\]
+The logarithm is the integral of \eqref{mixed} over the rectangle.
+The product is positive and the strict inequality holds at some finite
+integer. Reversing the order and constructing fresh arcs gives limiting
+product the reciprocal. At a closed path the product is unchanged by
+any regular change of spatial coordinate. For repeated arcs, first
+derivatives in each velocity vanish separately. Cross blocks of the
+velocity Hessian vanish by the chain rule, since the derivative of the
+intermediate radius in each preceding velocity is zero. Each diagonal
+block is a nonsingular saddle multiplied by a nonzero downstream
+derivative. Repetition therefore proves the theorem. At every junction
+the incoming and outgoing velocities have opposite signs, so the time
+derivatives required in Theorem~\ref{main} cannot vanish.
+\end{proof}
+
+
+\section{The exact nonlinear field equation}\label{sec:volterra}
+
+We now estimate terms in the field equation itself. The observation
+coordinate will be defined using a \emph{larger} disk of velocities.
+Fix
+\[
+ \eS<e_b<0,\qquad U(R_b)=e_b ,
+\]
+choosing $e_b$ close enough to $\eS$ that the maximum of $2e_b s-B(s)$
+is strictly inside the original star. This is possible since
+$F'(R^2)<0$. In Sections~\ref{sec:volterra}--\ref{sec:patch} all
+orbital coordinates use $e_b,R_b$ in place of $\eS,R$.
+The potential and the equilibrium distribution are unchanged.
+The preceding convexity and regularity bounds extend to $R_b$ by the
+exterior Kepler formula. This extension prevents the original vacuum
+edge from acting as a wall for the perturbation.
+
+Let $f$ be a classical spherically symmetric solution on $[0,T_0]$,
+with support there contained in $E\le e_b$. We impose this only
+on the interval under consideration. Future confinement remains open. Set
+$A(t,r)=U_f'(t,r)-U'(r)$. For a frozen radial orbit write
+$Y_\tau(r,w,L)$ for its radius after $\tau$ and
+$D_\tau=\partial_wY_\tau$ at fixed $r,L,\tau$. For any bounded radial
+phase coefficient $b$ supported in this energy range define
+\begin{equation}\label{transfer}
+ \big(K_\tau[b]^*h\big)(r)=4\pi\int b(r,w,L)\,
+                   D_\tau(r,w,L)\,h(Y_\tau(r,w,L))\dd v .
+\end{equation}
+The pairing is in $r^2\dd r$. In particular the star itself supplies
+a positive mass weight in this representation, although $D_\tau$
+can change sign. The transfer obeys
+\begin{equation}\label{Kbound}
+ \|K_\tau[b]\|_{L^p\to L^p}\le C \tau\|b\|_\infty,\qquad
+                  1\le p\le\infty,\quad \tau\ge0.
+\end{equation}
+Indeed $|D_\tau|\le C\tau$. For short times use the Cartesian
+variational equation, starting with zero position increment. For long
+times reduce by an integer multiple of the radial period, holding the
+integer fixed in differentiation. The remaining time is bounded and
+the additional term is a bounded radial speed times the integer times
+$T_w$. The period has bounded first derivatives in $E,L$. To see this,
+the midpoint and squared half difference of the two roots $u,v$ are
+smooth in these parameters near a double root, by a regular quadratic
+coordinate at the maximum of $2Es-B(s)$ and symmetric averaging.
+More explicitly, the maximizer $s_E$ is smooth there and
+\[
+ h_E(s)=(s-s_E)\sqrt{B[s_E,s_E,s]}
+\]
+has a smooth inverse near zero. The two turns are its inverse at
+$\pm\sqrt{2Es_E-B(s_E)-L}$. They are in the smooth interior, including
+the smooth extension at $s=0$. The period \eqref{period} is symmetric
+and smooth in the turns there, so is a smooth function of the midpoint
+and squared half difference. At simple roots use the usual implicit
+derivative. This proves the bound on $D_\tau$ almost everywhere, which
+suffices. Frozen transport preserves
+\[
+ r^2\dd r\dd v=\pi\dd r\dd w\dd L
+\]
+on this energy disk, and its velocity sections have bounded volume.
+Hölder's inequality and transport give \eqref{Kbound}.
+
+\begin{proposition}[Duhamel equation]\label{duhamel}
+Let $A^0$ denote the radial potential derivative of the signed density
+obtained by transporting $f(0)-f_*$ with the frozen flow. Then
+\begin{equation}\label{duh}
+ A(t)=A^0(t)+\int_0^t K_{t-a}[f(a)]A(a)\dd a .
+\end{equation}
+For a given coefficient history $f$ the iteration converges on every
+such interval in $L^\infty_t L^p_{r^2\dd r}$, $1\le p\le\infty$.
+\end{proposition}
+\begin{proof}
+The frozen streaming derivative of $f-f_*$ is $A\partial_w f$.
+A phase point of radius $Y$ contributes the indicator
+$\mathbf 1_{Y\le y}$ to enclosed mass at $y$. Testing that mass
+against $h(y)\dd y$ gives $\int_Y^\infty h(y)\dd y$.
+In Duhamel's integral integrate the derivative in $w$ onto this
+primitive, obtaining $D_\tau h(Y_\tau)$ with a plus sign. The radial
+Poisson formula supplies $4\pi$ in \eqref{transfer}.
+The computation is legitimate for compact smooth tests by the
+Lipschitz bound on the radius, then by density or duality. By
+\eqref{Kbound} the $N$-fold operator has norm at most
+$(C\sup_a\|f(a)\|_\infty)^N t^{2N}/(2N)!$, by integration on the
+ordered time simplex. This also controls the remainder.
+\end{proof}
+
+At a critical velocity in the open physical energy disk one has
+$D_\tau=0$. Thus the first variation of enclosed mass has a zero at
+the same critical point that can concentrate a density kernel.
+The diagram with constant frozen weights $f_*$ is the linear response.
+For the nonlinear equation the weights depend on the solution.
+The iteration in Proposition~\ref{duhamel} is an exact representation
+given these weights, and gives no independent construction of them.
+
+
+\section{An estimate independent of the number of turns}\label{sec:many}
+
+Fix an initial time $a\ge0$ and a length $T>0$, $a+T\le T_0$.
+Use $s_i^t=a+\sum_{l\le i}\tau_l$ for the physical times in this
+section, with $s_0^t=a$. For a $C^1$ coefficient $b(t)$ supported on
+$E\le e_b$ set
+\[
+ B_0=\sup|b|,\qquad
+ B_1=\sup\big\{|\nabla_{x,v} b|+(t-a)|\partial_t b|\big\}
+ \qquad (a\le t\le a+T).
+\]
+We may take $b=f$, $b=f_*$ or $b=f-f_*$. For $\psi\in C^1([0,\infty))$
+supported in $[0,1]$ define the matrix element
+\begin{align}
+ \mathcal I_N(\lambda,\mu)
+ &=\int_{\tau_i>0}\psi\Big(\frac{\sum_i\tau_i}{T}\Big)
+ \int e^{-i\mu z(r)}\big[
+ K_{\tau_N}[b(s_{N-1}^t)]\cdots K_{\tau_1}[b(a)]e^{i\lambda z}
+ \big](r) r^2\dd r\prod_i\dd\tau_i .\label{matrix}
+\end{align}
+All radii in this formula are in $(0,R_b)$. The common input and
+output use the same coordinate $z$. This is a time-windowed response
+to an impulse. Integrating over $a$ against an input history gives
+the corresponding term for distributed forcing. The time integration
+in \eqref{matrix} includes the \emph{last} delay.
+
+\begin{theorem}[Off-diagonal transfer]\label{matrixth}
+For $N\ge1$ and $\Lambda=\max(|\lambda|,|\mu|)>
+\min(|\lambda|,|\mu|)$ put $\Delta=\big||\lambda|-|\mu|\big|$.
+Then
+\begin{align}
+ |\mathcal I_N(\lambda,\mu)|
+ &\le C^N\|\psi\|_{C^1}\frac{T^{2N}}{(2N)!}
+ \min\left\{ B_0^N,\quad
+ \frac{N\Lambda}{\Delta^2}\,B_0^{N-1}(B_0+B_1)\right\}.
+ \label{nonstat}
+\end{align}
+There is no spatial, angular momentum or eccentricity cutoff. The
+constant in $C^N$ depends only on the star and $e_b$. In particular
+there is no time power per differentiation of a long flight. For
+fixed relative frequency separation the second entry gains one
+inverse frequency.
+\end{theorem}
+
+This bound distinguishes the duration of a flight from the derivative
+cost of its coefficient. It is not a uniform bound on the resolvent as
+$T\to\infty$. Even the absolute series for constant $B_0>0$ carries
+a factor comparable at large times to $\exp(C\sqrt{B_0}\,T)$.
+Also $B_1$ need not stay bounded. The theorem will follow by a single
+integration by parts that moves all the observed positions together.
+
+
+\subsection{Fixing the phase advance}
+
+It suffices to work in the full-measure set $j>0$, $\chi>0$, $\beta>0$.
+Write $d=\beta^2$, $x=X(s)$, $H=\sqrt{M^2-x^2}=rV(r)$ and use
+subscripts $i,f$ for the two ends of a single flight. In this proof
+$\chi^2=2(e_b-E)$. Put
+\[
+ c_i=x_i-\rho,\qquad \sigma_i=-p_i/W_i.
+\]
+Use $\alpha=\phi_f-\phi_i>0$ as an independent variable instead of
+$\tau$. For $0\le\theta\le\alpha$,
+\begin{align}
+ (c_\theta,\sigma_\theta)&=
+ (c_i\cos\theta-\sigma_i\sin\theta,\ c_i\sin\theta+\sigma_i\cos\theta),
+ \qquad x_\theta=\rho+c_\theta,\notag\\
+ \tau&=\int_0^\alpha g(\rho,d,x_\theta)\dd\theta,\qquad
+ \dd\tau=g_f\dd\alpha .\label{retime}
+\end{align}
+Here $W,g$ in \eqref{polar}--\eqref{clock} are written as functions
+of $\rho,d,x$. These functions and $\rho,d$ as functions of $E,L$
+have bounded derivatives through order two on the orbital range.
+For simple roots this follows from $B\in C^4$ and positive divided
+differences. At double roots it follows by the symmetric argument
+after \eqref{Kbound}, using interior smoothness. In particular one can
+evaluate $\rho,d$ at the initial data $(s,p,E)$ by
+$L=2Es-B(s)-p^2$ without differentiating a square root.
+
+\begin{lemma}[Retimed variation]\label{retimed}
+There is a vector field $\mathcal V$ on initial $(r,w,L)$ independent of
+$\alpha$, such that at fixed $\alpha$
+\begin{align}
+ &\mathcal V z_i=1,\qquad |\nu|=|\mathcal V z_f|\le1,\qquad
+ |\mathcal V\tau|\le C\tau,\qquad |\mathcal V\log g_f|\le C,\label{V1}\\
+ &|\operatorname{div}_{r,w,L}\mathcal V|\le C/H_i,\qquad
+ |\mathcal V\nu|\le C/(H_i H_f),\qquad
+ |\mathcal V D_\tau|\le C\tau/(H_iH_f).\label{V2}
+\end{align}
+In the last expression the derivative defining $D_\tau$ is still at
+fixed physical delay, but its value is then varied with \eqref{retime}.
+At either observation, for the radius, radial velocity and transverse
+speed one has
+\begin{equation}\label{obs}
+ |\mathcal V r|\le C,\quad |\mathcal V w|\le C/H,\quad
+ |\mathcal V b_\perp|\le C(1/H+1/j).
+\end{equation}
+The estimates with $H$ refer to the corresponding observation.
+\end{lemma}
+
+\begin{proof}
+We modify slightly the rows in Lemma~\ref{jac} to remove an absolute
+value at zero angular momentum. Set
+\[
+ A_2=\frac{\chi^2(v-u)^2}{4(u+v)},\qquad
+ C_2=M^2-\rho^2-A_2,\qquad D_2=C_2-d.
+\]
+Use rows $\mathbf A,\mathbf D,\mathbf C$ with these squared norms,
+$\mathbf A\cdot\mathbf D=-\rho\beta$ and $\mathbf C$ perpendicular
+to both. To check existence, prescribe for
+$\mathbf A+\mathbf D,\mathbf D-\mathbf A$ the squared norms
+$j^2+\chi^2 v,j^2+\chi^2 u$ and mutual product
+$j^2+\chi^2\,2uv/(u+v)$. Cauchy--Schwarz holds since the harmonic
+mean is at most the geometric mean. These data give the specified
+rows by polarization. In particular \eqref{unit} still holds.
+
+Use the three variations of Lemma~\ref{jac} with these rows and take
+their linear combination against the unit row $\mathbf P(\phi_i)/H_i$.
+At fixed phase advance the same $\delta\phi_i$ applies everywhere.
+Writing $\delta=\mathcal V$, this gives explicitly
+\begin{align}
+ \delta\rho&=(A_2-\rho c_i)/H_i,\qquad
+ \delta d=2(D_2 c_i-\rho d)/H_i,\notag\\
+ \delta x_\theta
+ &=\big(A_2-\rho(c_i+c_\theta)+D_2\cos\theta+
+                        \sigma_i\sigma_\theta\big)/H_i,\notag\\
+ \delta\sigma_\theta
+ &=\big(-\rho\sigma_\theta+D_2\sin\theta-\sigma_i c_\theta\big)/H_i .
+ \label{vector}
+\end{align}
+The contraction of two unit rows gives $|\delta x_\theta|\le H_\theta$
+with equality and positive sign at $\theta=0$. The rows also give
+$|\delta\rho|+|\delta d|/\beta+|\delta\sigma_\theta|\le C$ since
+the row for $\sigma$ is $\mathbf D\sin\phi+\mathbf C\cos\phi$.
+Consequently $|\delta p_\theta|\le C$, and the estimates for the clock
+and Jacobian in \eqref{V1} follow by \eqref{retime}.
+As $|\delta s|\le CH$ and $H=rV$, this proves the first two bounds
+of \eqref{obs}. We have $|\delta E|\le C$ by \eqref{actions}.
+From $L=2Es-B(s)-p^2$ at either end it follows that
+$|\delta L|\le C(r^2+H)\le Cr$. Differentiating $b_\perp=j/r$
+gives the last estimate in \eqref{obs}.
+
+Here are the potentially singular terms in differentiating
+\eqref{vector}. Set $l=u+v$. The numerator $(v-u)^2$ in $A_2$
+is $4d S[x_-,x_+]^2$, with $d\le C l^2$. The symmetric functions
+$l,S[x_-,x_+]$ have bounded derivatives in $(\rho,d)$.
+Thus $|\partial_\rho A_2|\le C$ and $|\partial_d A_2|\le C/l$,
+giving $|\delta A_2|\le C$ as $\beta\le Cl$.
+Differentiation of the second line of \eqref{vector} at $\theta=\alpha$
+now gives $|\delta^2 x_f|\le C/H_i$, since
+$|\delta H|\le C$ and $|\delta x_f|\le H_f$. Division by $H_f$
+proves the middle estimate of \eqref{V2}.
+
+For the divergence, use $s=s_i$, $p=p_i$, $H=H_i$ temporarily.
+At the initial end \eqref{vector} gives
+\begin{align}
+ \delta r&=qV/2,\qquad
+ \delta w=w(-x/H+\delta\log W-qH/(2s)),\notag\\
+ \delta L&=2s\delta E+(2E-B'(s))qH-2p^2(-x/H+\delta\log W).
+ \label{divform}
+\end{align}
+First $|\partial_r(qV)|\le C/H$. To bound the other two diagonal
+derivatives, at fixed $r$ use
+$|\partial_w E|\le C$, $\partial_L E=1/(2s)$ and
+\[
+ |\partial_w(\rho,d)|\le C,\quad
+ |\partial_L(\rho,d)|\le C/s,\quad
+ |\partial_w A_2|\le C,\quad |\partial_L A_2|\le C/s .
+\]
+For clarity, the last two bounds use $|\partial_E d|\le Cl$
+at fixed $L$, since $d$ is smooth, $d(E,0)=O((E-U(0))^2)$ at the
+central corner and $|E-U(0)|+L\le Cl$ there. Taylor expansion in
+$L$ gives the stated bound. Thus the factor $1/l$ in
+$\partial_d A_2$ costs at most $C/s$ for $\partial_L$ and a constant
+for $\partial_w$. It follows directly from \eqref{vector} and
+\eqref{actions} that $\delta E,\delta\log W$ have $w$ derivatives
+at most $C/H$ and $L$ derivatives at most $C/(sH)$. In
+\eqref{divform} use $H^2\le Cs$ and $p^2\le Cs$. This proves the
+divergence bound.
+
+Finally let $\partial_w^\alpha$ denote a derivative at fixed phase
+advance. Then
+\[
+ 2r_f D_\tau=\partial_w^\alpha S(x_f)-2p_f\partial_w^\alpha\tau .
+\]
+The first term and its $\delta$ derivative are bounded by
+$C\min(1,\alpha)(1+1/H_i)$. Indeed in the variables $(s,p,E)$
+the initial $w$ direction is $(0,r,w)$, which varies by at most
+$C(1+1/H_i)$ by \eqref{obs}. The map to $S(x_f)$ has two bounded
+derivatives there by \eqref{retime}. The same derivatives of
+$S(x_f)-s$ are $O(\alpha)$ for $\alpha\le1$, directly by the rotation
+formula. The initial $s$ has zero $w$ derivative. The integral formula
+for $\tau$ gives $C\alpha(1+1/H_i)$ for the corresponding clock
+terms, and $p_f,\delta p_f$ are bounded. Since $\alpha\asymp\tau$,
+$|D_\tau|\le C\tau$ and $|\delta r_f|\le C$, division by $2r_f$
+gives the remaining bound of \eqref{V2}.
+\end{proof}
+
+
+\subsection{One derivative on the entire path}
+
+\begin{proof}[Proof of Theorem~\ref{matrixth}]
+Use \eqref{transfer} in the forward direction, with initial measure
+$r_0^2\dd r_0$, independent $\dd v_i$ at the initial radius $r_{i-1}$
+of each arc and phase increments $\alpha_i>0$. Denote by $r_i$
+the resulting radii, and set $H_i=r_iV(r_i)$ in this proof.
+The triangular change of the delays has Jacobian $\prod_i g_{i,f}$.
+All other factors of the amplitude are
+\[
+ \psi\Big(\frac{\sum_i\tau_i}{T}\Big)
+ (4\pi)^N\prod_{i=1}^N b(s_{i-1}^t,r_{i-1},w_i,L_i)D_{\tau_i}.
+\]
+The phase is $\lambda z_0-\mu z_N$. The absolute estimate in
+\eqref{nonstat} follows from \eqref{Kbound} and
+\begin{equation}\label{simplex}
+ \int_{\tau_i>0,\ \sum\tau_i\le T}\prod_{i=1}^N\tau_i\dd\tau_i
+     =\frac{T^{2N}}{(2N)!}.
+\end{equation}
+
+First suppose $|\lambda|>|\mu|$. In variables
+$(z_0,w_i,L_i,\alpha_i)$ form a vector field $\mathbb V$ fixing all
+$\alpha_i$. It varies $z_0$ by one. For arc $i$ use the velocity
+components of Lemma~\ref{retimed} multiplied by
+$b_{i-1}^\circ=\mathbb V z_{i-1}$. By triangularity
+\[
+ b_0^\circ=1,\qquad b_i^\circ=\prod_{h\le i}\nu_h,\qquad
+ |b_i^\circ|\le1,\qquad
+ |\mathbb V b_N^\circ|\le C\sum_{i=1}^N(H_{i-1}H_i)^{-1}.
+\]
+The last bound follows by differentiating the product, since
+$\mathbb V\nu_i=b_{i-1}^\circ\mathcal V_i\nu_i$.
+The phase derivative $P=\lambda-\mu b_N^\circ$ has $|P|\ge\Delta$.
+For the time variables,
+\[
+ |\mathbb V\tau_i|\le C\tau_i,\quad
+ |\mathbb V s_i^t|\le C(s_i^t-a),\quad
+ \left|\mathbb V\log\prod_i g_{i,f}\right|\le CN .
+\]
+In particular no coefficient time derivative is multiplied by a later
+arrival time.
+
+For the integration volume before the factors $g_{i,f}$ the
+divergence is bounded by $C\sum_{i=0}^{N-1}H_i^{-1}$.
+Indeed up to constants that volume is
+$\dd r_0\prod_i\dd w_i\dd L_i\dd\alpha_i
+\prod_{i=1}^{N-1}r_i^{-2}$. Each diagonal velocity derivative keeps
+the previous factors $b_{i-1}^\circ$ fixed. Apply the estimates for
+the separate diagonal terms in \eqref{divform}, and use
+$|\mathbb V\log r_i|\le C/r_i$.
+
+All required singular weights are integrable with a bound $C^N$
+at fixed physical delays. To see this, undo the change of time
+variables with its Jacobian, and use the underlying measure
+$r_0^2\dd r_0\prod_i\dd v_i$. Its marginal at any observation is
+dominated by $C^N r^2\dd r$ by phase volume preservation and bounded
+velocity volume, applied successively. At an arc endpoint with velocity
+included the corresponding bound is $C^N r^2\dd r\dd v$ on $E\le e_b$.
+For the weight $H^{-2}$ retain at least one adjacent velocity volume,
+so its full integral is bounded by
+\[
+ C^N\int_0^{R_b}\frac{r^2 V^3}{r^2 V^2}\dd r\le C^{N+1}.
+\]
+The factor $1/j$ is integrable in the volume with velocity included,
+using $j=r b_\perp$ and the transverse polar measure for $b_\perp>0$.
+Use $2/(H_i H_{i-1})\le H_i^{-2}+H_{i-1}^{-2}$.
+These estimates require $N\ge1$.
+
+Integrate by parts once with $\mathbb V/(iP)$. Differentiating $P^{-1}$ costs at most
+$C|\mu|\Delta^{-2}\sum_i(H_i H_{i-1})^{-1}$.
+The derivative of each $D_{\tau_i}$ costs
+$C\tau_i/(H_{i-1}H_i)$, retaining the full time factor. Each derivative
+of $b$ costs at most $CB_1(1+H_{i-1}^{-1}+j_i^{-1})$ by
+\eqref{obs}. The window, Jacobian and divergence costs were just
+bounded. The terms other than differentiation of $P^{-1}$ all have
+the factor $\Delta^{-1}$. Undo the time change, apply the marginal
+bounds and \eqref{simplex}, and use $\Delta^{-1}\le\Lambda/\Delta^2$.
+This proves the desired bound.
+
+For rigor one can first restrict all observations by smooth cutoffs
+zero near $H_i=0$, equal to one for $H_i\ge2\epsilon$, transitioning
+where $\epsilon<H_i<2\epsilon$. Their differentiated factors are
+bounded by $C/H_i$ and vanish pointwise in the limit. With these
+cutoffs fixed the velocity-vector components in \eqref{divform}
+are smooth through $L=0$ and the circular locus to the required first
+order. The hypersurfaces $L=0$ and $E=e_b$ are tangent to the vector
+field. Indeed at $u=0$ the varying inner turn has zero increment
+since $|\mathbf A-\mathbf D|=0$, so $\delta L=0$ there. At
+$\chi=0$ we have $\rho=A_2=0$ and $\delta E=0$. These assertions
+extend by continuity. The circular set needs no cutoff by
+\eqref{vector}. The faces $\alpha_i=0$ are fixed, with the upper
+range bounded on the support of the window. Thus the integration by
+parts has no flux terms. The preceding integrable bounds justify
+removing the spatial cutoffs.
+
+For $|\mu|>|\lambda|$ reverse the chain first at fixed physical
+delays. Each arc uses the frozen map
+$(r,w,L)\mapsto(Y_\tau,-w_f,L)$, preserving absolute phase volume
+and inverting itself by reversibility. At fixed $L$ the Jacobian of
+$(r,w)\mapsto(Y_\tau,w_f)$ has determinant one, so the
+initial-velocity derivative of the reversed radius is the same
+$D_\tau$ by the inverse matrix formula and reversal of velocity.
+The transfer now has $b$ evaluated at the other endpoint with
+radial velocity sign reversed. For a product this change is made
+successively by the adjoint identity for each factor in
+$r^2\dd r$. Perform the same phase change in reverse order. The time
+argument of $b$ is still $a$ plus the sum of its original preceding
+delays. The bound for each $\mathbb V\tau_i$ therefore gives the
+same cost even though that set of delays now forms a suffix.
+The endpoint estimates in \eqref{obs} and the marginal argument
+apply unchanged. The initial frequency in the new order has larger
+magnitude, giving \eqref{nonstat}.
+\end{proof}
+
+
+\section{Consequences on regular subsets}\label{sec:patch}
+
+Two refinements clarify the role of the time variables. The first
+removes the upper bound of one on the number of integrations by parts
+when all coefficients are smooth on a compact orbit patch.
+The second keeps the final time fixed.
+
+\begin{corollary}[Smooth interior coefficient]\label{rapid}
+Assume that $b$ in \eqref{matrix} has support on a fixed compact
+interior set of actions with $L>0$, $u<v$, $E<\eS$ and
+\[
+ \sup_{a\le t\le a+T}\max_{h+|\gamma|\le m}
+ (t-a)^h\|\partial_t^h\partial_{x,v}^\gamma b(t)\|_\infty\le B_m.
+\]
+Take $\psi\in C^m$ as in that formula. For any fixed $\theta>0$,
+$\Delta\ge\theta\Lambda>0$ implies
+\begin{equation}\label{rapidbound}
+ |\mathcal I_N|\le
+ (C_{m,\theta} B_m)^N\|\psi\|_{C^m}
+ \frac{T^{2N}}{(2N)!}(1+\Lambda)^{-m}.
+\end{equation}
+Constants may depend on the patch. At each fixed window the series
+with such a coefficient obeys the same frequency decay.
+\end{corollary}
+\begin{proof}
+All local maps in \eqref{retime} at fixed $\alpha$ have bounded
+derivatives through any fixed order on a slightly larger regular
+patch, except the duration and $D_\tau$ whose corresponding bounds
+are $C_m\tau$. For the latter use the fixed-advance derivative
+formula in Lemma~\ref{retimed}, with subtraction at $\alpha=0$.
+For higher derivatives of a chain it suffices to lose a factor
+$C_m^N$. Indeed use as local coordinates the initial $z$ and the
+independent $w_i,L_i$ at fixed increments. For a composition of $j$
+position maps, its derivatives of order $h\ge1$ have bound
+$C_h^j$. Induct first on $h$. In the chain rule only the transported
+order-$h$ derivative occurs linearly with bounded coefficient, and
+all products of lower derivatives are bounded by a constant to the
+power $j$ by induction. The identical argument bounds derivatives of
+the components of $\mathbb V$ from their product formulas, also
+allowing a power of $N$ for each differentiated sum. In particular
+the derivatives of each duration are bounded by $C_m^N\tau_i$, and
+those of any partial elapsed time by $C_m^N$ times that elapsed time.
+In differentiating products only $m$ factors can be differentiated
+at a time, so all these losses together cost at most $C_m^N$ after
+enlargement, with the undifferentiated factors estimated separately.
+Derivatives of $1/P$ through the needed order are bounded by
+$C_{m,\theta}^N/\Lambda$. Apply the same integration by parts $m$
+times and use the absolute estimate for small $\Lambda$. This proves
+\eqref{rapidbound}. There is no claim of uniformity in $m$.
+\end{proof}
+
+\begin{corollary}[Fixed final time on an open simplex]\label{smooth}
+Let $N\ge2$. Localize the velocity and delay integral for the
+$N$-arc transfer to a smooth compactly supported amplitude in the
+regular interior $L_i>0$, $E_i<\eS$, $\tau_i>0$, with
+$\sum_i\tau_i=t$ fixed. Its kernel in the two observed radii is
+smooth off the diagonal. If observed speeds are kept away from zero
+it is smooth everywhere.
+\end{corollary}
+\begin{proof}
+In the forward test representation the outgoing argument is $z_N$.
+At fixed $z_0,t$ the failure of submersion in the remaining variables
+is exactly stationarity. Corollary~\ref{once} puts it on the diagonal
+at zero observed speeds. Where a derivative is nonzero, use $z_N$
+as that coordinate and integrate a smooth compactly supported
+density over the others. A finite partition on each compact set
+proves the assertion. The conclusion is local, with no estimate as
+a cutoff approaches a boundary face.
+\end{proof}
+
+
+\paragraph{Scope.}
+At prescribed delays the path in Theorem~\ref{loop} changes the spatial
+derivative by a fixed factor on each traversal. A free intermediate
+time detects the mismatch of the radial velocities exactly. This is
+what prevents that construction from saturating a causal integral.
+Theorem~\ref{matrixth} also involves averaging over the final time and
+estimates the response to a specified input. The coefficient in the
+nonlinear equation carries its own phase oscillations. To prove
+relaxation by this route one would need estimates on their feedback,
+on the large-time sum of the response, and on the possible stationary
+part. None of these follows from absence of stationary paths on a
+patch. Nor do the critical paths of Theorem~\ref{loop} construct
+recurrent fields on one nonlinear orbit.
+
+
+\begin{thebibliography}{9}
+\bibitem{Bed} J. Bedrossian, \emph{Nonlinear echoes and Landau damping
+with insufficient regularity}, \href{https://arxiv.org/abs/1605.06841}{arXiv:1605.06841}.
+\bibitem{BMM} J. Bedrossian, N. Masmoudi and C. Mouhot, \emph{Landau
+damping: paraproducts and Gevrey regularity},
+\href{https://arxiv.org/abs/1311.2870}{arXiv:1311.2870}.
+\bibitem{CL} S. Chaturvedi and J. Luk, \emph{Linear and nonlinear phase
+mixing for the gravitational Vlasov--Poisson system under an external
+Kepler potential}, \href{https://arxiv.org/abs/2409.14626}{arXiv:2409.14626}.
+\bibitem{FRS} E. Faou, F. Rousset and T. Seetohul, \emph{Large time
+nonlinear dynamics close to inhomogeneous stationary states of the
+Vlasov--HMF model}, \href{https://arxiv.org/abs/2609.16998}{arXiv:2609.16998}.
+\bibitem{HRS} M. Had\v zi\'c, G. Rein and C. Straub,
+\emph{On the existence of linearly oscillating galaxies},
+\href{https://arxiv.org/abs/2102.11672}{arXiv:2102.11672}.
+\bibitem{MV} C. Mouhot and C. Villani, \emph{On Landau damping},
+\href{https://arxiv.org/abs/0904.2760}{arXiv:0904.2760}.
+\end{thebibliography}
+
+\end{document}

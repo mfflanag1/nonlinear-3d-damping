@@ -1,0 +1,363 @@
+--- a/passage/paper/main.tex
++++ b/passage/paper/main.tex
+@@ -50,7 +50,7 @@
+ \newcommand{\cJ}{\mathcal J}
+ \begin{document}
+ \begin{center}
+-{\small\color{ink}\textsc{Forward problem XVII \quad / \quad 13 December 2026}}\\[7pt]
++{\small\color{ink}\textsc{Forward problem XVII \quad / \quad Revised 13 December 2026}}\\[7pt]
+ {\LARGE\bfseries Long passages near a counterrotating star}\\[6pt]
+ {\large Independent entrance and exit, exact returns of shape, and a limit on recurrence}
+ \end{center}
+@@ -77,7 +77,9 @@
+ preserve the underlying star, both central actions and the
+ streaming magnitude as a function of those actions.
+ This gives individual work constraints on any sufficiently
+-rapid connection. Even without decay assumptions, we construct
++rapid connection. We extend this constraint to a finite first
++time moment of the $C^1$ force error and subsequential phase
++$L^1$ visits at both ends. Even without decay assumptions, we construct
+ smooth families of any finite dimension of equimeasurable
+ equilibria with identical fields and a quantitative obstruction
+ to visiting two distinct members in phase $C^1$.
+@@ -470,9 +472,14 @@
+  A(Z_h(0;t,z))-A(z)
+       =-\int_0^t (F_{h(s)}\cdot\partial_v A)(Z_h(s;t,z))\dd s .
+ \]
+-The right side has $C^1$ norm $O_M(b(t))$ by \eqref{flow}.
+-Composition with $G$ uses $G\in C^{1,\theta}$ on the relevant
+-range. The transported $d_y$ costs $C_M b(0)e^{\eta|t|}$.
++Its derivative costs at most
++$C_M b(t)\int_0^\infty e^{-(\beta-\eta)u}\dd u$
++by \eqref{flow}, and the same supremum bound uses $\eta=0$.
++With these two invariant differences, the composition
++estimate in Section~6 of \cite{XVI} for the cutoff $G$
++gives $C_M(b(t)+b(t)^\theta)$ even across the surface.
++The transported $d_y$ costs
++$C_M b(0)e^{\eta|t|}\le C_M b(t)$.
+ For the two estimates on $N$, differentiating the intermediate
+ composition $\Phi_{s-u} Z_h(u;t,z)$ gives
+ \[
+@@ -483,7 +490,10 @@
+ $O_M(b(0))$ and $O_M(b(s))$. This gives the supremum estimate.
+ Both $H,R_0$ have $C^\theta$ norm $O_M(b(t))$ by direct
+ integration in \eqref{pres} with \eqref{flow}, since
+-$\theta\eta<\beta$. Interpolation proves \eqref{small}.
++$\theta\eta<\beta$. The geometric mean of the two
++increment bounds, $2\|N\|_\infty$ and
++$[N]_\theta|z-z'|^\theta$, gives exponent
++$(1+\theta+1)/2=1+\alpha$ on $b(t)$ in \eqref{small}.
+ 
+ For \eqref{lip} let $g=h_1-h_2$ and $Z_1=Z_{h_1}$.
+ Transport the second prescribed solution along the first flow.
+@@ -498,7 +508,16 @@
+ The first line uses the Lipschitz section into $C^1$ and the
+ displacement estimate, the second uses
+ $\|\BB g(s)\|_{C^\alpha}\le C d r(s)$, and the third uses
+-\eqref{small}. This proves \eqref{lip} without derivatives of $g$.
++\eqref{small}. More precisely, after factoring out $C_M d r(t)$,
++the three bounds are respectively
++\[
++ \begin{gathered}
++ (1+|t|)e^{-\beta|t|}b(t),\qquad
++ b(t)^\alpha\int_0^\infty e^{-\beta u}(1+u)^\alpha\dd u,\qquad
++ b(t)^\theta\int_0^\infty e^{-(1+\theta)\beta u}\dd u .
++ \end{gathered}
++\]
++This proves \eqref{lip} without derivatives of $g$.
+ 
+ \subsection*{The two end conditions}
+ Use $N$ from the input $(h,y)$. Write $G_N=\BB N$ and set
+@@ -1144,6 +1163,11 @@
+ trajectory. This is stronger than conservation of integrated
+ moments.
+ \end{theorem}
++
++Theorem~\ref{first} below proves the same work tests under
++weaker tail hypotheses by a different argument. It only
++requires differentiability on selected sets for the limiting
++correspondence.
+ 
+ For two scalar weights times the same axial vector, equality of
+ magnitudes means equality up to one sign on each connected
+@@ -1447,15 +1471,27 @@
+ the proof of Theorem~\ref{beats}, the transformed vector
+ field has $C^1$ norm bounded by
+ $C(1+s-t_0)^5\|F_{f(s)}-F_{f_+}\|_{C^1}$.
+-The argument uses only the stellar first and second derivative
+-bounds, for the corresponding star. By \eqref{short} the
+-integral is small for large $t_0$. This proves $C^1$
++Indeed differentiating the inverse flow derivative produces
++a quartic factor times the linear derivative of the forward
++flow by \eqref{flow}. Differentiating the perturbation gives
++at most a quadratic factor. Use the positive half of
++\eqref{short} here and its negative half for the other label.
++The integral is small for large $t_0$. This proves $C^1$
+ convergence, closeness to the identity and injectivity
+ on an inner collar by the cutoff extension. The image contains
+ $\overline\OO_+$ by the same extension and a fixed margin.
+ Each approximating map is symplectic, hence so is the
+ limit on the collar.
+ 
++One can already replace the fifth power by the second in
++this $C^1$ construction. The transformed field is Hamiltonian
++with Hamiltonian $(U_{f(s)}-U_{f_+})\circ\pi_x\Phi^+_{s-t_0}$
++by symplecticity, where $\pi_x$ takes position. Its Hessian
++is bounded by $C(1+s-t_0)^2\|F_{f(s)}-F_{f_+}\|_{C^1}$
++by the linear and improved quadratic bounds of Section~6
++of \cite{XVI}. The gradient costs only one power. Integrate
++on each half as above.
++
+ On this collar $f(t_0)=f_+\circ\Psi_+$. Indeed use transport,
+ invariance of $f_+$ under $\Phi^+$ and volume preservation
+ to bound the integrated difference before taking the limit
+@@ -1864,7 +1900,235 @@
+ is identical. This exclusion gives no separation of their
+ force neighborhoods. It does not prohibit two visits to a
+ single equilibrium.
++
++\section{A first time moment suffices for the work tests}\label{moment}
++This section is a new extension. Its proof does not assume that
++the limiting particle labels have a full derivative. We use the
++derivatives of energy and angular momentum and differentiate
++inverse labels only along compact stellar orbits of fixed $E,j$.
+ 
++\begin{theorem}[Two visits at infinity]\label{first}
++Let $f$ be a nonnegative global classical solution with compact
++phase support on bounded time intervals. Take $f_\pm$ as in
++\eqref{two}, including positivity there and at least one nonzero
++weight. Suppose there are sequences $s_n^\pm\to\pm\infty$ with
++$\|f(s_n^\pm)-f_\pm\|_1\to0$ and
++\begin{equation}\label{firstmoment}
++ \int_0^\infty(1+t)
++ \left(\|F_{f(t)}-F_{f_+}\|_{C^1}
++       +\|F_{f(-t)}-F_{f_-}\|_{C^1}\right)\dd t <\infty .
++\end{equation}
++Then the solution is uniformly confined, $f(t)\to f_\pm$ in
++phase $C^1$ at the respective ends, and the two stars coincide.
++The particle correspondence is a homeomorphism between the
++occupied sets, satisfies \eqref{preserve} and preserves the
++oriented projection on active actions. In particular both
++integrals in \eqref{work} vanish on every occupied trajectory.
++\end{theorem}
++
++The new force condition includes $C^1$ tails of order
++$(1+|t|)^{-2-\sigma}$ for any $\sigma>0$. No conclusion at a
++bare inverse square follows from this inclusion. The visits
++may equivalently be replaced by weak $L^2$ visits with the
++full initial $L^2$ norm and mass at the target. Indeed weak
++convergence plus equality of norms gives strong $L^2$
++convergence, hence $L^1$ on the target support, and the remaining
++mass tends to zero by nonnegativity. In particular, if the past
++limit is strong and the proposed future weak limit is a rotation
++of it, these two scalar equalities are automatic.
++
++\begin{proof}
++Work first at the positive end, suppress the plus signs and put
++$D(s)=\|F_{f(s)}-F_{f_+}\|_{C^1}$, $A=(E,L)$.
++Use nested compact negative energy sublevels with fixed margins
++around the occupied closure. Take $a$ large with
++$m_a=\int_a^\infty(1+s-a)D(s)\dd s$ small.
++Trajectories starting in any inner collar at $a$ stay in the
++next larger one, by $\dot E=v\cdot(F_f-F_*)$ up to first
++exit. This works also on finite intervals backwards from
++any later endpoint with the same margins. In this proof $F_*$
++denotes the field of the end under consideration.
++
++\paragraph{Two trajectories and a common clock.}
++For two such trajectories write $d(s)=|z_1(s)-z_2(s)|$,
++$h(s)=|A(z_1(s))-A(z_2(s))|$. Differentiating the invariants
++under the perturbation gives
++\[
++ |h(v)-h(u)|\le C\int_u^v D(s)d(s)\dd s,\qquad u\le v .
++\]
++On a bounded time block with one endpoint $u$, either sign of
++time, the true map differs from the stellar one in $C^1$
++by $C\int_{\rm block}D$. For positions this is finite-time
++Gronwall. For derivatives first bound the linear propagator by
++$\exp(C|{\rm block}|+C\int D)$, then subtract the variational
++equations using the Lipschitz stellar derivative. One can use
++a convex ball of initial points in this comparison, since the
++stellar vector field has bounded first and second derivatives
++on bounded sets and the times are bounded.
++
++Choose the block length $2\TT(A(z_1(u)))$, bounded above and
++bounded away from zero. Compare the two stellar motions by
++first making their own double returns and then correcting
++the second time. In either direction the first rotation is
++an isometry. The rotations differ by at most $Ch(u)$ since
++their axial vectors are $\pm2HL$ and both $H,\TT$ are
++Lipschitz in $(E,L)$ by Section~6 of \cite{XVI}. The time
++correction also costs $Ch(u)$. For the other endpoint $v$
++we have proved
++\begin{equation}\label{blockineq}
++ d(v)\le (1+C\textstyle\int_{\rm block}D)d(u)+Ch(u).
++\end{equation}
++On a partial block use $d(v)\le C d(u)$. It is essential that
++the coefficient on full blocks tends to one with their
++integrated error.
++
++Iterating forward, the products are bounded by $e^{C m_a}$
++and there are at most $C(1+s-a)$ blocks to time $s$. Since
++$h(a)\le C d(a)$, we obtain
++\[
++ \sup_{a\le s\le b}\frac{d(s)}{1+s-a}
++ \le C d(a)+C m_a\sup_{a\le s\le b}\frac{d(s)}{1+s-a}.
++\]
++Absorb and differentiate by difference quotients. For
++$Z_s=Z(s;a,\cdot)$ this yields $\|DZ_s\|\le C(1+s-a)$.
++The time derivative of $A\circ Z_s$ is the composition of
++$(v\cdot(F_f-F_*),x\times(F_f-F_*))$ with $Z_s$. Therefore
++\begin{equation}\label{alim}
++ A\circ Z_s\to A_\infty\ \text{in }C^1,\qquad
++             \|A_\infty-A\|_{C^1}\le C m_a .
++\end{equation}
++
++\paragraph{Labels and injectivity.}
++Set $Y_s=\Phi_{a-s}Z_s$. The linear first flow bound gives
++uniform convergence to $Y$ with
++$\|Y-\Id\|_\infty\le C m_a$ by integration of
++$C(1+s-a)D(s)$. Thus $A_\infty=A\circ Y$. If two limits
++agree, then for fixed $u\ge a$ the limits of
++$\Phi_{u-s}z_i(s)$ agree by the group law. Consequently
++$d(u)\le C\int_u^\infty(1+s-u)D(s)\dd s\to0$.
++Also $h(u)\le C\int_u^\infty D(s)d(s)\dd s$. Starting at
++$b>u$ apply \eqref{blockineq} backwards with a final partial
++block. Each tail integral at a block start counts a time
++$s$ at most $C(1+s-u)$ times by the minimum block length.
++This gives
++\[
++ d(u)\le C d(b)+C\int_u^\infty(1+s-u)D(s)d(s)\dd s .
++\]
++Let $b\to\infty$, take the supremum over $u\ge a$ and absorb.
++Thus $Y$ is injective. Its restriction to a compact collar
++is a homeomorphism onto its image. Every strictly inner collar
++is covered for small $m_a$, by applying the fixed point
++theorem on a small closed ball about each desired $y$ to
++$z\mapsto y-(Y(z)-z)$. The same holds uniformly for $Y_s$.
++Their inverses converge uniformly there by compactness and
++uniqueness of the limiting preimage.
++
++Use the positive visit sequence as in the proof following
++\eqref{short}. On the collar, $f(a)=f_+\circ Y$ by transport,
++volume and uniform convergence of labels. Integrals of continuous
++functions supported strictly inside the covered collar are
++preserved in the limit by uniform convergence and the finite
++maps' volume identity. Apply this to $f_+$ to account for the
++full mass. Continuity and the strict margin imply zero elsewhere.
++Since $f_+$ is a $C^1$ function of $(E,L)$, \eqref{alim} gives
++$\|f(a)-f_+\|_{C^1}\to0$ as $a\to\infty$. This also gives a
++common support bound. At the negative end repeat with the
++other star and reversed time. Compose each label with true
++transport from the common physical time zero, and denote
++the resulting homeomorphisms by $Y_\pm$. Their composition
++$S=Y_+Y_-^{-1}$ matches distribution values. We next show
++precisely which parts of the symplectic proof survive.
++
++\paragraph{Differentiation along fixed-energy and fixed-$j$ sets.}
++For either star and one physical slice let $B$ be its limiting
++label, $B_s$ the corresponding finite symplectic labels.
++For each $P=E,L_1,L_2,L_3$, $P\circ B_s\to P\circ B$ in
++$C^1$ on the required compact sets, by \eqref{alim} and
++finite transport. Write $X_P$ for its Hamiltonian vector
++field. On target compact sets in the covered interior,
++\[
++ D B_s^{-1}(y) X_P(y)
++        =X_{P\circ B_s}(B_s^{-1}y)
++           \longrightarrow X_{P\circ B}(B^{-1}y)
++\]
++uniformly. This formula concerns only four directions.
++
++At fixed admissible $E,j$ the entire set $\mathcal M$ of
++states is a compact smooth manifold spanned tangentially by
++these fields. For regular turns, rotations move each frame
++and stellar time moves the radial phase, with nonzero radial
++acceleration at the turns. For a diameter of positive amplitude
++use a direction and signed oscillator phase modulo simultaneous
++reversal and half-period shift. At $x=0$ rotations move the
++nonzero velocity direction and stellar time changes position.
++For a circle rotations act transitively on the frame. The
++central rest point needs no directions. Equivalently these
++are the orbits of commuting stellar time and spatial rotations,
++with a compact parametrization by one radial cycle and rotations
++(the return is a rotation). Thus in local charts the coordinate
++vectors are smooth linear combinations of a locally independent
++subset of the indicated fields. The displayed convergence gives
++$C^1$ convergence of $B_s^{-1}$ restricted to each $\mathcal M$.
++
++The limiting restriction is an immersion. To check the rank
++for one fixed $\mathcal M$, move the reference slice sufficiently
++far into its end. On that slice the right sides in the limit
++are uniformly close to $X_P(y)$ by \eqref{alim} and uniform
++closeness of inverse labels. A finite cover by independent
++frames gives the full tangential rank. This proves the same
++on the original slice because changing the label time composes
++with stellar transport on $\mathcal M$ and changing physical
++time composes with a true finite diffeomorphism. Hence each
++restriction is a $C^1$ embedding by compactness and injectivity.
++No rank bound uniform in the choice of $\mathcal M$ is needed.
++
++\paragraph{Auxiliary orbits and periods.}
++Write $f^0=f(0)$. By the chain rule and the four-direction
++identity, $B^{-1}$ carries the auxiliary vector field of its
++target $f_i$ into $X_{f^0}$, since $f_i$ is a function of
++$(E_i,L)$. Every integral curve of $X_{f^0}$ stays on one
++embedded $\mathcal M$ for each end. Indeed the brackets of
++$E_i\circ B$ and $j^2\circ B$ with $f^0$ vanish by $C^1$
++passage from the finite symplectic labels, using
++$f_i\circ B_s\to f^0$ in $C^1$. This also proves uniqueness
++of those curves. In the embedded manifold pull them back by
++the $C^1$ inverse of the restricted embedding. They solve
++the smooth interior auxiliary equation on $\mathcal M$.
++Thus $S$ conjugates the two auxiliary flows even though
++ambient differentiability of $S$ has not been assumed.
++
++For every $C^1$ loop on a fixed $\mathcal M$ the integral
++of $v\cdot\dd x$ is unchanged by $B^{-1}$. This holds for
++each finite inverse by Hamiltonian transport on phase space,
++and convergence on the loop is $C^1$. Whenever $S$ sends a
++torus onto a torus as in Theorem~\ref{rigidity}, its restriction
++is $C^1$ in both directions by the two embeddings. Apply the
++period identity on both sides of the common physical loop.
++It gives exactly \eqref{integral} and its two-dimensional
++counterpart, with no limiting line integral along an
++uncontrolled family of curves.
++
++\paragraph{Completion of the rigidity argument.}
++Conjugacy and the homeomorphism give the same dense orbit
++closures, Hausdorff limits and face correspondence as before.
++The period identities therefore give the same integer matrices.
++The active-component argument from \eqref{integral} through
++the exclusion of shear uses only these properties and matching
++of distribution values. In the inactive argument take detours
++in the target open set and pull them back by the homeomorphism.
++At the boundary of an inactive component compare derivatives
++on the common physical slice. Both action pairs pulled to that
++slice are $C^1$ at regular points by \eqref{alim}. The source
++pair has rank two there by moving the slice far into the source
++end as above, using independence of $\dd E,\dd j$ at regular
++points and $I_E>0$. The derivatives agree at the boundary by
++continuity from active points. Thus again $M_2=\Id$. Continuity
++over the excluded loci proves \eqref{preserve} everywhere.
++The physical invariants limit to those of the labels. Integrating
++their derivatives now gives \eqref{work} with absolute convergence.
++\end{proof}
++
++
+ \section{Remaining distinction}
+ In \eqref{collision} the unscaled separation from the
+ intermediate shape stays bounded below for arbitrarily
+@@ -1886,9 +2150,10 @@
+ \begin{thebibliography}{9}\raggedright
+ \bibitem{XVI} Project manuscript, \emph{Instability of
+ counterrotating stellar equilibria}, Forward XVI,
+-13 December 2026, \texttt{tumbling/paper/main.tex}.
+-The file digest and use of this unrefereed input are
+-recorded in the accompanying audit.
++revised 13 December 2026, \texttt{tumbling/paper/main.tex}
++in the same revision package. The independent review covered
++the earlier version. The revised bounds and new endpoint
++extension await review.
+ \bibitem{Pf} K. Pfaffelmoser,
+ \href{https://doi.org/10.1016/0022-0396(92)90033-J}{Global classical
+ solutions of the Vlasov--Poisson system in three dimensions for

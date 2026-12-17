@@ -1,0 +1,7 @@
+# Review order for Spatial moments
+
+1. Check Proposition 4 on its own. Rotational averaging must preserve stationarity, both signs of radial speed must give the same value, and the energy derivative is used only on the open allowed set. The factor of w from translating the interval of low speeds is important.
+2. Check the choice of maximizing radius. Only the exterior mass enters the estimates. The normalized upper bound on density is allowed to diverge there. Check the endpoint by keeping the annular width independent of this mass until the final split in Lemma 5.
+3. In the stationary transmitting construction check the radial velocity volume factor, the energy parametrization and the order in which the bridge and scale are chosen. Take both Cartesian derivatives of the angular strip in the true potential. This is a sharpness example for the stationary trace alone.
+4. Audit the periodic and multiple-frequency papers before accepting the dynamical assertions. Check the size of the signed correction after a derivative, then the dependence of the inner matching on D. All additional perturbations can be selected after fixing the geometry.
+5. To proceed beyond this result, consider time-dependent concentrated data without a stationary separating background. A transporting orbit may pass across a harmonic region. A bound for the stationary derivative of q in energy does not automatically apply to an initial velocity derivative in that setting.

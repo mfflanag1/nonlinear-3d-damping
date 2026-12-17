@@ -1,0 +1,14 @@
+# Independent review of the proposed Rung 7 counterexample
+
+Please work from these two pinned inputs only, plus the cited external literature.
+
+- `recurrence/stability/rung-7-complete.zip` has SHA-256 `5b5623cc8ec2bef5c6d2a55cfa57cdfa7c92c92115ecbb313f40bee7969dcccd`.
+- `recurrence/stability/LIMIT_SET.md` has SHA-256 `70713722202c8b2a259c32720fa5fa9ad43496fe90eaaa73200136c389e60174`. This is a separate proof note written after the archive was sealed.
+
+Keep the inputs and all other research trees read-only. Use one fresh isolated audit folder under recurrence and put all extracts, scripts, logs and your report there. Check hashes at start and finish, including CONTENTS.sha256 inside the ZIP. Use nice -n 10, one worker, single-thread BLAS and OMP, PYTHONDONTWRITEBYTECODE=1 and /Users/maxf/miniforge3/bin/python3 -B. No external model routing, registry updates, pushes or release activity.
+
+**Audit the 13-page periodic proof first, even if this leaves no time for the others.** Read recurrence/periodic/paper/main.tex blind to author notes and tests. Try to disprove Theorem 1 near any one star. Reconstruct the inverse using the original velocities, including the Green boundary sign, normalization, support and scale. Check both continuations using the true Poisson potential, the regular inner match and positivity of the connector. Test the moving formula directly against both PDEs. Track the positive reserve, motion of both velocity cutoffs, spin, connectedness and regularity through every join. Optimize over all rigid motions and arbitrarily close phases. Distinguish the qualitative fixed-datum gap from its asymptotic coefficient. State exactly where the support bound depends on the prescribed tolerance.
+
+For the second pass read recurrence/casimirs/paper/main.tex and recurrence/stability/paper/main.tex. Recheck the external results, the low-level phase-volume inverse, uniformity of the finite solve, energy row, high values and the cone optimization. Attack the far-field capping, the amplified signed potential, actual Newton feedback and sharpness at prescribed times. Examine LIMIT_SET.md separately. Check whether the finite spectral tests legitimately control small or zero modes and whether the realizability argument spans the whole proposed ellipsoid. If time remains, read recurrence/inward/paper/main.tex independently for the alternative common-support statement.
+
+Before looking at the authors’ scripts, perform independent tests with deliberately failing controls. After your proof pass run sh review.sh on a fresh extraction with the specified interpreter first on PATH. Report theorem-by-theorem verdicts, exact lines, quantitative counterexamples or minimal repairs, what was unchecked and the strongest surviving result. Distinguish a single fixed orbit with a nonvanishing late gap from examples chosen separately for each observation time. Give the final report path and SHA-256.

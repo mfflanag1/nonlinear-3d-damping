@@ -1,0 +1,50 @@
+physical_echo App. B exponent checks; numpy 2.2.6
+
+== size bound ||v_m||_X <= C a^{-1/4}/|m|
+   max_m |m| a^{1/4} ||v_m||: [0.1964 0.2201 0.2235 0.1672 0.104 ]
+PASS size bound uniform as a -> 0
+
+== (turnH): ||Delta_h(d v_m)||_X <= C_tau a^{-3/4} h^tau for every tau<1
+   m=1: fitted h-exponent 0.970 (sin);  control cos: 0.506
+PASS turnH m=1: exponent >= 0.9 (h|log h|^{1/2} behaviour) :: 0.970
+PASS turnH control m=1: cos (no zero at the turn) gives only h^(1/2) :: 0.506
+   m=4: fitted h-exponent 0.949 (sin);  control cos: 0.509
+PASS turnH m=4: exponent >= 0.9 (h|log h|^{1/2} behaviour) :: 0.949
+PASS turnH control m=4: cos (no zero at the turn) gives only h^(1/2) :: 0.509
+PASS turnH a-scaling no worse than a^{-3/4} :: fitted a-exponent -0.020 (bound -0.75)
+
+== interpolation and product exponents (sympy)
+PASS interpolation: a-exponent = -1/4 - u1/2 :: -u1/2 - 1/4
+PASS interpolation: h-exponent = s1
+PASS product rule: Hoelder constant a^{-(1+u1)/2} :: -u1/2 - 1/2
+
+== vacuum power (x)_+^{k-1} chi(x): ||Delta_h f||_2^2 ~ h^{min(2k-1,2)}; H^s iff s<k-1/2
+   k=1.0: fitted exponent 1.000, expected 1.000
+PASS vacuum power k=1.0: ||Delta_h f||^2 exponent
+   k=1.1: fitted exponent 1.199, expected 1.200
+PASS vacuum power k=1.1: ||Delta_h f||^2 exponent
+   k=1.5: fitted exponent 1.897, expected 2.000 (log at k=3/2)
+PASS vacuum power k=1.5: ||Delta_h f||^2 exponent
+   k=2.5: fitted exponent 2.000, expected 2.000
+PASS vacuum power k=2.5: ||Delta_h f||^2 exponent
+   k=3.4: fitted exponent 2.000, expected 2.000
+PASS vacuum power k=3.4: ||Delta_h f||^2 exponent
+   k=1.1: s=0.55: [4.2261 5.4942 6.2941];  s=0.65: [11.7809 24.4688 44.5792]
+PASS k=1.1: H^s finite for s=0.55 < min(k-1/2,1) (increments shrink geometrically) :: increment ratio 0.631
+PASS k=1.1: control s=0.65 > threshold diverges (increments grow) :: increment ratio 1.585
+   k=1.5: s=0.9: [3.1217 4.4094 5.1405];  s=1.05: [ 18.7514  60.357  153.1175]
+PASS k=1.5: H^s finite for s=0.9 < min(k-1/2,1) (increments shrink geometrically) :: increment ratio 0.568
+PASS k=1.5: control s=1.05 > threshold diverges (increments grow) :: increment ratio 2.230
+PASS control k=1 (jump): H^s diverges for s=0.55>1/2 (so k>1 is needed) :: [14.046 28.739 52.026], increment ratio 1.585
+
+== summations for K_+ in L^1
+PASS sum_m (m^-2 + m^-2s) converges for s=0.55>1/2
+PASS sum_m (m^-2 + m^-2s) converges for s=0.75>1/2
+PASS control s=1/2: harmonic-type divergence :: increment 4.61
+PASS int_0^1 a^{-(1+u1)/2} da finite for u1=0.8 :: 10.0000
+PASS int_0^1 a^{-(1+u1)/2} da finite for u1=0.95 :: 40.0000
+PASS control u1=1: logarithmic divergence
+PASS Cauchy-Schwarz time weight: int (1+|t|)^-2s < inf for s=0.55
+PASS Cauchy-Schwarz time weight: int (1+|t|)^-2s < inf for s=0.8
+
+SUMMARY: all checks passed (controls behave as predicted)

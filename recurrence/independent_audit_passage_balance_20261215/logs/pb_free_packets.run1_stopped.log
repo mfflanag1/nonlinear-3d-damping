@@ -1,0 +1,25 @@
+passage_balance Theorem 8 free-packet checks; numpy 2.2.6
+== (A) two-root kernel (7) and radial law (8) vs direct work integration
+PASS A kernel (7) equals direct work on straight paths, a in {0,0.25}; radial (8) at a=0; sign of B :: max rel err 2.03e-04 over 80 sources (80 with D1>0)
+PASS A control: reversed root order disagrees with direct work :: min rel err of flipped formula 0.121
+   Lane-Emden n=3.0: xi1=6.896849 M=2.018236 e0=-0.292632 Uc=-1.292632
+PASS Lane-Emden n=3 first zero :: 6.896848619
+== (B) (45) signcoef: c_d for odd packets at the inner turn (Lane-Emden n=3.0)
+   d=0.0025  c_d=0.000044   packet at theta=1: -4.736e-10   orbit missing centre (r_min~20d): 1.332e-07
+   d=0.0050  c_d=0.000044   packet at theta=1: -1.894e-09   orbit missing centre (r_min~20d): 1.311e-07
+   d=0.0100  c_d=0.000044   packet at theta=1: -7.574e-09   orbit missing centre (r_min~20d): 1.229e-07
+   d=0.0200  c_d=0.000044   packet at theta=1: -3.027e-08   orbit missing centre (r_min~20d): 9.070e-08
+   d=0.0400  c_d=0.000044   packet at theta=1: -1.206e-07   orbit missing centre (r_min~20d): nan
+PASS B c_d > 0 for all d (one-sign integrand) :: [4.4e-05 4.4e-05 4.4e-05 4.4e-05 4.4e-05]
+PASS B c_d converges as d -> 0 (comparable to one, 0<c<=c_d<=C) :: successive rel. changes [3.00e-05 1.40e-04 5.50e-04 2.21e-03]
+PASS B control: packet away from the inner turn gives a vanishing coefficient (slope >= 1.5 in d) :: ratios [1.07e-05 4.28e-05 1.71e-04 6.84e-04 2.73e-03], slope 2.00
+FAIL B control: orbits with ell = 400 d^2 Z (pericentre ~20d) give c_d reduced ~ (d/r_min)^2 :: ratios [0.003  0.003  0.0028 0.002     nan]
+== (C) free packets: enclosed mass <= C d^3, ||F(t)||_X <= C d^{5/2}, D^2 ~ n d^6 (32), Cor 11
+   test period P=38.6532, mean |x_E| on packet range 0.9122
+   d=0.040 nE=4017  max|m|/d^3=0.0001  max||F||/d^2.5=0.0000  min over visit window ||F||/d^2.5=0.0000
+   d=0.020 nE=7984  max|m|/d^3=0.0001  max||F||/d^2.5=0.0000  min over visit window ||F||/d^2.5=0.0000
+   d=0.010 nE=15918  max|m|/d^3=0.0001  max||F||/d^2.5=0.0000  min over visit window ||F||/d^2.5=0.0000
+PASS C enclosed signed mass max|m|/d^3 bounded uniformly in d :: [7.1557e-05 7.1557e-05 7.1560e-05]
+PASS C ||F(t)||_X / d^{5/2} bounded above and below at the visits (Cor 11 size) :: [2.6626e-05 2.6619e-05 2.6594e-05]
+exit=143
+run1 stopped by auditor at 2026-12-16T02:11:31Z (memory 10.9GB RSS in part C; B-control nan = test design)

@@ -1,0 +1,10 @@
+# Proof inputs
+
+The [source](paper/main.tex) uses two project manuscripts. Copies of the exact sources and PDFs are included in the review package. [Input hashes](verify/inputs.sha256) pin both. The proofs here are subject to verification of these inputs.
+
+* [Force relaxation and linear growth of phase variation](inputs/winding/main.pdf) ([source](inputs/winding/main.tex)), §2, supplies the velocity and stability estimates without a future box, classical continuation for the spherical example and comparison of centered and optimally aligned spherical fields. The stability proof there cites Lemou, Méhats and Raphaël, Proposition 3.6. Section 2 of the new paper explains how to use the stronger slice constraints with the included orbital variance proof instead. Sections 4–5 of the input give background on periods. Its integrable error theorem is unnecessary here.
+* [Force relaxation requires linear growth of velocity folds](inputs/braids/main.pdf) ([source](inputs/braids/main.tex)), Appendix A, proves the stellar variance gap and the period sign used here. The proof of its Lemma 8 supplies the two compact comparisons after the density estimate. The integrated central singularity permits any fixed exponent less than one. In the new paper this is 19/20. The arguments for fixed time blocks, moving strips and the three angular comparisons in §§3 and 10 of that input are adapted in §§4–5 here. The confined conclusion and later terminal examples of the input are unused.
+
+The current manuscript develops the long exterior period range, mechanical action identity, separation of the high ranks, accounting for mass loss, derivative across angular momenta, selection of a scale and signed work on growing intervals. No external forward theorem, period-chart cutoff or nonlinear outgoing solution is assumed.
+
+The only imported diagnostic source is [star.py](verify/star.py), byte-identical to the Lane–Emden helper from the second input. The twelve tests use no external fields or data. All prior sources are research manuscripts. Inclusion and reproducibility do not certify correctness.

@@ -1,0 +1,11 @@
+# Mathematical inputs and conventions
+
+The upper results apply directly to the classical solutions specified in the statements. They use no project theorem as an unproved hypothesis. The earlier project paper *Twist of the stellar frequency map for isotropic Lane–Emden equilibria*, §§2–5, is the source of the interior comparisons and notation developed further in §2. That paper's sign result stopped at the occupied energy cutoff. The present paper repeats the needed calculations, replaces the energy restriction at the critical crossing, and treats grazing and Kepler actions. Companion source SHA-256 at recurrence/square/stellar_twist/paper/main.tex is e28a66caa1f2084066bcdb0101fea3c5360b8c5dae20842e87ef556db5b42d6f. The work argument in §8 uses the transported-star energy method of recurrence/spectrum with a time-dependent reference source. No previous proof review is transferred.
+
+## External references checked on 14 December 2026
+
+* [Rioseco and Sarbach, Theorem 3](https://arxiv.org/pdf/2005.05988) uses the Hessian of the radial phase area for mixing in a prescribed central field. It gives context. The nonlinear comparison here uses true particle labels and a separate proof.
+* [Bohun, Bouchut and Crippa, Theorem 1.1 and (1.1)–(1.5)](https://cvgmt.sns.it/media/doc/paper/2591/vlasov-poisson.pdf) states the classical result of [Pfaffelmoser](https://doi.org/10.1016/0022-0396(92)90033-J) for compact nonnegative C¹ data. Use three dimensions, the gravitational sign, zero background and their distribution equal to 4π times ours. The paper's weak-solution results are not needed.
+* [Lemou, Méhats and Raphaël, Theorem 1.2 hypotheses, (3.7)–(3.8) and Proposition 3.6](https://arxiv.org/pdf/1007.4095) supply the energy-shell projector and the Hessian estimate. Their model has phase density 4π times ours, with unshifted energy and a negative cutoff. The even potential subspace is orthogonal to all three translation derivatives. This input is only for the construction. The obstruction arguments apply to solutions through the specified horizon.
+
+The two construction inputs concern global existence and a quadratic inequality. The additional support and signal bounds are proved through the finite observation. There are no numerical assumptions. No priority claim is intended.

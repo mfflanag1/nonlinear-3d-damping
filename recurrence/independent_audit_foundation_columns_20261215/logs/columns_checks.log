@@ -1,0 +1,125 @@
+columns independent checks; numpy 2.2.6
+
+== orthogonal Rudin-Shapiro recursion P_2n = xi P_n + eta z^n Q_n, Q_2n = eta P_n - xi z^n Q_n
+PASS j=1: |P|^2+|Q|^2 = 2 on the circle :: max dev 8.9e-16
+PASS j=1: unit coefficient norms
+PASS j=1: max |p_n| <= sqrt2 :: 1.366025
+PASS j=1, P: |c| = xi^l eta^(j-l) with multiplicity binom(j,l); max |c| = xi^j
+PASS j=1, Q: |c| = xi^l eta^(j-l) with multiplicity binom(j,l); max |c| = xi^j
+PASS j=4: |P|^2+|Q|^2 = 2 on the circle :: max dev 1.8e-15
+PASS j=4: unit coefficient norms
+PASS j=4: max |p_n| <= sqrt2 :: 1.409386
+PASS j=4, P: |c| = xi^l eta^(j-l) with multiplicity binom(j,l); max |c| = xi^j
+PASS j=4, Q: |c| = xi^l eta^(j-l) with multiplicity binom(j,l); max |c| = xi^j
+PASS j=9: |P|^2+|Q|^2 = 2 on the circle :: max dev 2.7e-15
+PASS j=9: unit coefficient norms
+PASS j=9: max |p_n| <= sqrt2 :: 1.413207
+PASS j=9, P: |c| = xi^l eta^(j-l) with multiplicity binom(j,l); max |c| = xi^j
+PASS j=9, Q: |c| = xi^l eta^(j-l) with multiplicity binom(j,l); max |c| = xi^j
+PASS j=14: |P|^2+|Q|^2 = 2 on the circle :: max dev 4.2e-15
+PASS j=14: unit coefficient norms
+PASS j=14: max |p_n| <= sqrt2 :: 1.414198
+PASS j=14, P: |c| = xi^l eta^(j-l) with multiplicity binom(j,l); max |c| = xi^j
+PASS j=14, Q: |c| = xi^l eta^(j-l) with multiplicity binom(j,l); max |c| = xi^j
+PASS control xi=eta=1/sqrt2 (classical RS): flat coefficients 2^{-j/2}, still complementary
+
+== Cor 7: weak l^2 size of the coefficients
+PASS j=6: ||c||_(2,inf)^2 = max_l (3/4)^l (1/4)^(j-l) sum_(r>=l) binom(j,r) :: 0.435059
+PASS j=10: ||c||_(2,inf)^2 = max_l (3/4)^l (1/4)^(j-l) sum_(r>=l) binom(j,r) :: 0.367081
+PASS j=14: ||c||_(2,inf)^2 = max_l (3/4)^l (1/4)^(j-l) sum_(r>=l) binom(j,r) :: 0.323583
+PASS weak-l^2 squared ~ j^{-1/2} (so ||c||_(2,inf) ~ j^{-1/4}) :: slope -0.4970
+PASS 2 (3/4)^{3/5} (1/4)^{2/5} < 1 (exponentially small range l < 3j/5) :: 0.96659
+PASS control xi=eta: weak-l^2 norm does not decay (= 1), so no L^{2,q} divergence for q<2
+
+== gamma_n(y) = sum_h c_h gamma(y - 2h): size bounds (size)
+   j=6: sup/xi^j=1.0106  ||g_n||_2/||g||_2=1.0050  ||g_n||_(2,inf) j^(1/4)=0.9578
+PASS j=6: ||gamma_n||_inf <= C xi^j
+PASS j=6: ||gamma_n||_2 <= sqrt2 ||gamma||_2
+PASS j=6: ||gamma_n||_(2,inf) <= C j^(-1/4)
+   j=10: sup/xi^j=1.0106  ||g_n||_2/||g||_2=1.0010  ||g_n||_(2,inf) j^(1/4)=1.0585
+PASS j=10: ||gamma_n||_inf <= C xi^j
+PASS j=10: ||gamma_n||_2 <= sqrt2 ||gamma||_2
+PASS j=10: ||gamma_n||_(2,inf) <= C j^(-1/4)
+   j=14: sup/xi^j=1.0106  ||g_n||_2/||g||_2=1.0003  ||g_n||_(2,inf) j^(1/4)=1.0158
+PASS j=14: ||gamma_n||_inf <= C xi^j
+PASS j=14: ||gamma_n||_2 <= sqrt2 ||gamma||_2
+PASS j=14: ||gamma_n||_(2,inf) <= C j^(-1/4)
+
+== L^p (p<2) and L^{2,q} (q<2) divergence rates for the readings
+PASS p=1.0: lower bound delta_n xi^(-j(1-2/p')) -> infinity with delta_n = 1/log(3+j) :: log lower bound at j=1e4: 1436.2
+PASS p=1.5: lower bound delta_n xi^(-j(1-2/p')) -> infinity with delta_n = 1/log(3+j) :: log lower bound at j=1e4: 477.2
+PASS p=1.9: lower bound delta_n xi^(-j(1-2/p')) -> infinity with delta_n = 1/log(3+j) :: log lower bound at j=1e4: 73.5
+PASS q=1.0: delta_n j^((1-2/q')/4) -> infinity (eventually increasing, unbounded) :: exponent 0.2500; log value at ln j=1e6: 249986.2
+PASS q=1.5: delta_n j^((1-2/q')/4) -> infinity (eventually increasing, unbounded) :: exponent 0.0833; log value at ln j=1e6: 83319.5
+PASS q=1.95: delta_n j^((1-2/q')/4) -> infinity (eventually increasing, unbounded) :: exponent 0.0064; log value at ln j=1e6: 6396.4
+PASS control q=2: exponent 0 and delta_n -> 0 (L^2 reading tends to zero, consistent with Thm 10)
+
+== Plancherel choice between P_n and Q_n on time signals (golay)
+PASS trial 0: ||P^t Y||^2 + ||Q^t Y||^2 = 2||Y||^2 so one of them is >= ||Y||^2 :: 0.7223 + 1.2777
+PASS trial 1: ||P^t Y||^2 + ||Q^t Y||^2 = 2||Y||^2 so one of them is >= ||Y||^2 :: 0.8794 + 1.1206
+PASS trial 2: ||P^t Y||^2 + ||Q^t Y||^2 = 2||Y||^2 so one of them is >= ||Y||^2 :: 1.1765 + 0.8235
+PASS control: a single non-complementary polynomial can annihilate the band (here 1+z at frequency pi) :: ratio 3.1e-06
+
+== Prop 8: reset identity in a time-dependent orthogonal transport model
+PASS int_l^v K_f(t,s) J(s) ds = L S_f(t,v) r_v - L S_f(t,l) r_l :: max err 9.77e-09
+PASS control: replacing the true transport by the stellar one breaks the identity :: err 7.62e-01
+PASS signed integral stays <= 2|L| sup|r| while the absolute integral grows linearly :: signed [ 2.9115  7.393  10.3777], abs [ 75.873 191.472 381.237], bound 77.182
+PASS BV multiplier 0: |int psi K J| <= (sup|psi| + Var psi) sup|G| :: 6.0694 <= 59.6896
+PASS BV multiplier 1: |int psi K J| <= (sup|psi| + Var psi) sup|G| :: 1.7149 <= 48.3930
+PASS BV multiplier 2: |int psi K J| <= (sup|psi| + Var psi) sup|G| :: 21.3099 <= 71.2873
+PASS BV multiplier 3: |int psi K J| <= (sup|psi| + Var psi) sup|G| :: 2.5313 <= 48.7437
+PASS BV multiplier 4: |int psi K J| <= (sup|psi| + Var psi) sup|G| :: 7.6615 <= 62.9170
+
+== Thm 10 (push): ||x^{k-1} - (x o T)^{k-1}||_1 <= (2/k + sqrt2) eps^{2k/(2k+1)}
+PASS k=1.1: block swap of [0,h],[h,2h] attains cost ~ eps^sigma0 (sigma0=0.6875) :: fitted 0.6875
+PASS k=1.1: swap family obeys the explicit bound
+PASS k=1.1: control: a Lipschitz-type exponent 1 is violated (cost/eps -> infinity)
+PASS k=1.1: 40 random rearrangements obey cost <= (2/k+sqrt2) eps^sigma0 :: max cost/bound 0.059
+PASS k=1.5: block swap of [0,h],[h,2h] attains cost ~ eps^sigma0 (sigma0=0.7500) :: fitted 0.7500
+PASS k=1.5: swap family obeys the explicit bound
+PASS k=1.5: control: a Lipschitz-type exponent 1 is violated (cost/eps -> infinity)
+PASS k=1.5: 40 random rearrangements obey cost <= (2/k+sqrt2) eps^sigma0 :: max cost/bound 0.230
+PASS k=2.5: block swap of [0,h],[h,2h] attains cost ~ eps^sigma0 (sigma0=0.8333) :: fitted 0.8333
+PASS k=2.5: swap family obeys the explicit bound
+PASS k=2.5: control: a Lipschitz-type exponent 1 is violated (cost/eps -> infinity)
+PASS k=2.5: 40 random rearrangements obey cost <= (2/k+sqrt2) eps^sigma0 :: max cost/bound 0.406
+PASS k=3.4: block swap of [0,h],[h,2h] attains cost ~ eps^sigma0 (sigma0=0.8718) :: fitted 0.8718
+PASS k=3.4: swap family obeys the explicit bound
+PASS k=3.4: control: a Lipschitz-type exponent 1 is violated (cost/eps -> infinity)
+PASS k=3.4: 40 random rearrangements obey cost <= (2/k+sqrt2) eps^sigma0 :: max cost/bound 0.456
+PASS k=1.01: (1 - t^(k-1)) <= (1 - t^k) on [0,1) (the D^{-1} comparison with constant 1)
+PASS k=1.5: (1 - t^(k-1)) <= (1 - t^k) on [0,1) (the D^{-1} comparison with constant 1)
+PASS k=3.4: (1 - t^(k-1)) <= (1 - t^k) on [0,1) (the D^{-1} comparison with constant 1)
+PASS k=1.1: x^(k-1)|x - x'| <= |x^k - x'^k| (energy difference to height mismatch)
+PASS k=2.5: x^(k-1)|x - x'| <= |x^k - x'^k| (energy difference to height mismatch)
+PASS control k<1: the height-mismatch inequality fails
+PASS k=1.1: P^2/W <= x^k and P/sqrt(W) bounded on (0,1] (weighted (Rbound) and free term)
+PASS k=1.5: P^2/W <= x^k and P/sqrt(W) bounded on (0,1] (weighted (Rbound) and free term)
+PASS k=1.9: P^2/W <= x^k and P/sqrt(W) bounded on (0,1] (weighted (Rbound) and free term)
+PASS k=2.5: P^2/W <= x^k and P/sqrt(W) bounded on (0,1] (weighted (Rbound) and free term)
+PASS k=3.4: P^2/W <= x^k and P/sqrt(W) bounded on (0,1] (weighted (Rbound) and free term)
+PASS control k<2 without the weight: P^2/x^k = x^{k-2} is unbounded at the vacuum
+PASS k=1.05: int_0^1 x^(k-2) dx finite (coarea weight integrable) :: [ 7.3809 12.0379 14.9762 20.    ]
+PASS k=1.5: int_0^1 x^(k-2) dx finite (coarea weight integrable) :: [1.98   1.9998 2.     2.    ]
+PASS control k=1: x^{-1} is not integrable
+
+== coarea through the corner sign: pushforward of W dz by Omega
+PASS density bounded under refinement: Omega_l >= c > 0 (Lemma 11) :: [20477.203 21841.127 21844.124]
+PASS control: Omega_l = 0 at the edge gives an unbounded density at the vacuum frequency :: [ 546834.17  2186738.929 8745105.737]
+
+== Thm 10 alltimes partition and Cor 12 exponent
+PASS k=1.01: sigma0 > 1/2 so pieces of length 1/eps cost O(1)
+PASS k=1.5: sigma0 > 1/2 so pieces of length 1/eps cost O(1)
+PASS k=3.4: sigma0 > 1/2 so pieces of length 1/eps cost O(1)
+PASS eps=0.001, H=100: sqrt(sum of squared piece norms) <= 2 sqrt(2) sqrt(1 + eps H)
+PASS eps=0.001, H=100000: sqrt(sum of squared piece norms) <= 2 sqrt(2) sqrt(1 + eps H)
+PASS eps=0.001, H=1e+08: sqrt(sum of squared piece norms) <= 2 sqrt(2) sqrt(1 + eps H)
+PASS eps=1e-06, H=100: sqrt(sum of squared piece norms) <= 2 sqrt(2) sqrt(1 + eps H)
+PASS eps=1e-06, H=100000: sqrt(sum of squared piece norms) <= 2 sqrt(2) sqrt(1 + eps H)
+PASS eps=1e-06, H=1e+08: sqrt(sum of squared piece norms) <= 2 sqrt(2) sqrt(1 + eps H)
+PASS Cor 12: min_h (h^{-1/2} X^{1/2} + h^{5/2}) ~ X^{5/12} with h = X^{1/6} :: slope 0.4167
+PASS Cor 12: inner primitive phase mass int_0^h r^{-1/2} r^2 dr = (2/5) h^{5/2}
+PASS angle average of r^{-1} <= C beta^{-1/2}(1+|log(alpha/beta)|) :: max ratio 0.497
+PASS control: the r^{-2} average is not logarithmic (ratio blows up like (beta/alpha)^{1/2}) :: 4.16e+03 vs 9.58e-01
+
+SUMMARY: all checks passed (controls behave as predicted)

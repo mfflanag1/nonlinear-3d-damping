@@ -1,0 +1,7 @@
+# The cost of recurrent motion
+
+16 December 2026. Three-hour campaign starting 20:01:39 UTC. Single-orbit ZIP 2fa4e6573b3dab75aafd45463cf1894e2690a777e6bbf5616fb7582366b89487 and all earlier work remain read-only. Start pin matches 29 releases, two freezes and 8a08350edbb137d532c1f3ef08351d71f1d4c939.
+
+Fix a compact isotropic Lane–Emden star, no point mass, $1<k<7/2$. Work with nonnegative classical gravitational Vlasov–Poisson, stellar mass and zero center and momentum. For a negative answer aim for one datum per arbitrarily small Cartesian phase-$C^1$ tolerance, connected positivity and one compact box common to every future time and tolerance. For that solution require $t_n,s_n\to\infty$ with a positive infimum of spatial $L^2$ force distance modulo translations and rotations. A positive answer requires relaxation to an identified stationary field modulo those motions on an open class with the topology stated. Sharp rates are separate.
+
+Test late material crossings against the thin-spiral example and jumps of minimizing branches. Check possible marginal escape against Kepler and treat sparse visits. Investigate synchronized motion while keeping transiting particles. A rigidly rotating shape, disconnected secondary, growing radius, nonvanishing phase error or different launch per delay misses the target. Seek proofs or falsifiers at checkpoints. Preserve honest negative results, fresh verification and explicit open steps.

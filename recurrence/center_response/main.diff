@@ -1,0 +1,157 @@
+--- a/paper/main.tex
++++ b/paper/main.tex
+@@ -12,6 +12,7 @@
+ \renewcommand{\headrulewidth}{0.25pt}
+ \newtheorem{theorem}{Theorem}
+ \newtheorem{lemma}[theorem]{Lemma}
++\newtheorem*{escapetrace}{Lemma (Radial trace up to escape)}
+ \newtheorem{proposition}[theorem]{Proposition}
+ \newtheorem{corollary}[theorem]{Corollary}
+ \newcommand{\R}{\mathbb R}
+@@ -197,7 +198,8 @@
+                       =o(\eta d^2),\qquad \psi\in C_c^\infty(\R^3),
+ \end{equation}
+ where $g$ is the indicated comparison. We also obtain
+-$\rrms_I\|\rho_h\|_{L^2(B_d)}\le C\eta\sqrt d$ for $|I|\ge1$.
++$\rrms_I\|\rho_h\|_{L^2(B_d)}\le C\eta\sqrt d$ for $|I|\ge1$,
++with $d\ge\eta^{2/3}$ required in three dimensions.
+ The power in \eqref{force} is attained by the response in
+ Theorem~\ref{poly}. A constant acceleration from distant
+ sources is left free in the general result.
+@@ -333,8 +335,15 @@
+ into $L^{6/5}$ and Sobolev duality. Thus the initial field
+ distance is $O(\eta)$.
+ 
+-If this field bound fails at later times, take first crossings
+-with $\lambda=\|D\|_2/\sqrt{4\pi}\to0$ and $\eta=o(\lambda)$.
++If the estimate fails, take a sequence with
++$R_n=\|D(t_n)\|_2/(\eta_n\sqrt{4\pi})\to\infty$.
++The uniform mass and density bounds bound the numerator
++by Sobolev duality, so $\eta_n\to0$. Put
++$M_n=\min(\sqrt{R_n},\eta_n^{-1/2})$. By continuity of the
++field in $L^2$ and the initial estimate there is a first crossing
++of $\|D\|_2/\sqrt{4\pi}=M_n\eta_n$ before $t_n$ for all large
++$n$. At these crossings $\lambda=M_n\eta_n\to0$ and
++$\eta_n=o(\lambda)$.
+ Then $\Dcal(f)=\lambda^2/2+o(\lambda^2)$. After extraction
+ $h/\lambda\rightharpoonup u$ in phase $L^2$. The limit
+ vanishes off the stellar region by the exterior penalty,
+@@ -667,41 +676,87 @@
+ indicator times a constant by the position comparison.
+ The rms cost is $C S^{-1/2}\eta d^2$.
+ 
+-For $E<0$ we need the radial version of Lemma~\ref{trace}
+-up to escape, with constants independent of an upper
+-energy cutoff. For a radial spatial test supported in
+-$B_s$, the lemma's first two estimates hold on this
+-entire set. To prove this, only small $j\le Cs$ matter.
+-Near $E=0-$ split the period at a fixed radius larger
+-than the stellar radius. The part inside that radius,
+-including a simple inner root in squared radius, is bounded
+-with bounded $E$ derivative, by substituting the square
+-root of distance from that root. The exterior part is
+-Keplerian. For the Kepler potential $-M/r$ the full radial
+-period is $2\pi M(-2E)^{-3/2}$, by integrating
+-$2r/\sqrt{2Er^2+2Mr-\ell}$ between its roots.
+-The part of this integral below the splitting radius
+-is also bounded with bounded $E$ derivative, by the same
+-simple-root substitution now in $r$. Hence
++We next give the required uniform bound at the open end of the bound
++energy interval. Only radial spatial tests will be used.
++
++\begin{escapetrace}
++Let $b=b(|x|)$ satisfy $|b|\le\mathbf1_{B_s}$ for sufficiently
++small $s$. With $K$ replaced by $\{E<0\}$, both \eqref{pb} and
++\eqref{tracebound} hold, with the same powers and constants
++independent of truncation at any negative upper energy.
++\end{escapetrace}
++\begin{proof}
++On every fixed interval $E\le -a<0$ the proofs of
++Lemmas~\ref{geo} and~\ref{trace} apply with the enlarged cutoff.
++We choose $a$ small once. A contributing trajectory has
++$\ell\le2s^2(E-\Uo)\le C s^2$. Let $r_c$ strictly exceed
++the stellar radius and let $M$ be the stellar mass.
++For $-a\le E<0$ and all these $\ell$, the outer turn is beyond
++$r_c$ and is the same as for the potential $-M/r$.
++Writing $b_c=r_c^2$ and now using $z$ for a squared radius, we get
+ \[
+- T\asymp |E|^{-3/2},\quad T_E\asymp |E|^{-5/2},
+- \qquad |\nu_E|\asymp |E|^{1/2}.
++ T=2\pi M(-2E)^{-3/2}
++ +\int_{b_-}^{b_c}\frac{\dd z}{\sqrt{D_0(z)}}
++ -\int_{r_-^K}^{r_c}\frac{2r\dd r}{\sqrt{2Er^2+2Mr-\ell}} .
+ \]
+-The time in the small ball is $O(s)$ by convexity of
+-$r^2$ there. Each circle coefficient is at most $Cs/T$
+-and is supported in $\ell\le Cs^2$. Thus its squared
+-integral on a frequency slice is bounded by
+-$Cs^4/(T|\nu_E|)\le Cs^4\omega^{2/3}$, with the supremum
+-over that slice understood. The energy-slice bound remains
+-$Cs^4$. The frequency argument now uses
++The first term follows by the elementary integral between the two
++Kepler roots. At $(E,\ell)=(0,0)$ the inner roots of both
++denominators are simple zeros of their radicands, with derivatives
++$-2\Uo$ and $2M$. Both radicands are strictly positive from those
++zeros to the respective fixed endpoints. Thus their quotients
++by distance from the inner root extend across the root with a
++uniform positive lower bound and bounded first derivatives
++on this compact range, also for small $a,s$. Substituting the
++root plus a square in each integral proves that the two
++corrections and their $E$ derivatives are uniformly bounded.
++Shrinking $a$ first and then $s$ gives
+ \[
+- \sup_{\xi\ne0}\sum_{|n|\ge\max(1,|\xi|/C)}
+-              |n|^{-1}|\xi/n|^{2/3}<\infty
++ T\asymp |E|^{-3/2},\qquad T_E\asymp |E|^{-5/2},\qquad
++ \nu\asymp |E|^{3/2},\qquad -\nu_E\asymp |E|^{1/2}.
+ \]
+-in place of the finite band harmonic sum. Explicitly use
+-these weights in Cauchy--Schwarz and integrate
+-$|a_n(\omega)|^2/|\omega|^{2/3}$. This proves the extension
+-by exhaustion. No action derivatives near escape are used.
++In particular for each $\ell$ the change of energy to frequency
++on this last interval is injective.
++
++The time per radial period inside $B_s$ is $O(s)$ by the same
++simple-root estimate with upper endpoint $s^2$. Thus every
++coefficient $b_n$ is at most $Cs/T$ in absolute value. Use
++$\dd\mu_\omega$ for disintegration of phase volume relative to
++$\dd\omega$ at $\nu=\omega$. On the tail the energy slice of
++$|b_n|^2$ costs at most $Cs^4/T$. For the frequency slice, letting
++$E=E(\omega,\ell)$ where it exists, we have
++\[
++ \int_{-a<E<0}|b_n|^2\dd\mu_\omega
++   \le C s^2\int_{\{\ell\le Cs^2:\,E(\omega,\ell)\ {\rm exists}\}}
++          \frac{\dd\ell}{T|\nu_E|}
++   \le C s^4\omega^{2/3}.
++\]
++Here $1/(T|\nu_E|)\le C|E|\le C\omega^{2/3}$ throughout that
++slice, independently of angular momentum. On the compact part
++Lemma~\ref{trace}'s slice bound implies the same estimate since
++$\nu$ is bounded below there. Integration gives \eqref{pb}.
++For $a_n$ as in Lemma~\ref{trace}, conditional Cauchy--Schwarz
++and orthogonality give
++\[
++ \sum_n\int_0^{C}|a_n(\omega)|^2\omega^{-2/3}\dd\omega
++                  \le C s^4\|g\|_2^2.
++\]
++Indeed the squared norm of $b_n$ contributes the slice bound
++and only $g_{-n}$ is paired with it. The harmonic weights satisfy
++\[
++ \sum_{|n|\ge\max(1,|\xi|/C)}
++         \frac{|\xi/n|^{2/3}}{|n|}\le C'
++ \qquad(\xi\ne0)
++\]
++by summing $|n|^{-5/3}$. In the temporal Fourier sum use these
++weights in Cauchy--Schwarz. The remaining integral for each
++$n\ne0$ is bounded by the corresponding weighted integral of
++$|a_n|^2$ after $\xi=n\omega$. Plancherel gives \eqref{tracebound}
++uniformly for truncations. Removing the truncations is legitimate
++since $b$ belongs to phase $L^2$ on $\{E<0\}$, the shifts are
++isometries and the truncated pairings converge at each time.
++Fatou's lemma finishes the proof. No action derivative at escape
++is required.
++\end{proof}
+ 
+ Now on $E<0$, $u\ge\lambda$, replace true positions by
+ stellar ones at cost $o_{S,\lambda}(\eta d^2)$ in rms,

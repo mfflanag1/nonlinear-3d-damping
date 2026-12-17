@@ -1,0 +1,1908 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{184D60}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\color{ink}Radial averages and resonant returns}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\,d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}
+\newcommand{\K}{\mathcal K}
+\newcommand{\sg}{\sigma}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pa}{\partial}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\SO}{\mathrm{SO}(3)}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\setlength{\emergencystretch}{1.8em}\raggedbottom
+\hypersetup{pdftitle={Radial averages and resonant returns}}
+\begin{document}
+\newcommand{\ip}{\mathrm i}
+\newcommand{\A}{\mathcal A}
+\newcommand{\T}{\mathcal T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Ran}{\operatorname{ran}}
+\newcommand{\av}{\operatorname{av}}
+\begin{center}
+{\LARGE\bfseries\color{ink}Radial averages and resonant returns\par}
+\vspace{6pt}
+{\large A fourth-order obstruction in the equation of orbital planes\\
+and finite returns of a classical star\par}
+\vspace{6pt}
+{\small Research manuscript \enspace $\cdot$ \enspace December 2026}
+\end{center}
+\begin{abstract}
+At a compact isotropic stellar model we study two order-two
+quadrupoles with equal and opposite pattern speeds. A potential
+correction that cancels their fourth-order resonance with two
+discrete populations generically fails on smooth populations of fixed
+positive width. The proof perturbs the stream in the two turning
+radii and uses the full stellar polarization. At the rational
+reflection angle $\pi/4$ the obstruction survives nonzonal odd
+corrections at second order. If the angle may change by a sufficiently
+large fixed multiple of the squared wave amplitude, we construct a
+branch satisfying all formal compatibility equations and bound the
+error of a finite truncation on actual transported populations.
+Using the prepared limit and force estimates of two earlier
+manuscripts, we obtain for each large $N$ a single classical
+star with $N$ consecutive changes of force shape of size at least
+$c\eps/\sqrt N$, alternating with returns up to rotations within
+$C\eps e^{-c\sqrt N}$. Every particle remains confined throughout
+this interval. The direction and admissible physical amplitude
+$\eps$ depend on $N$. Infinite recurrence stays open.
+\end{abstract}
+
+\section{Which return problem?}
+
+Let $U$ be the potential of a compact isotropic Lane--Emden star
+$f_*=G(E)=c_*(e_0-E)_+^k$, $c_*>0$, $e_0<0$, $1<k<7/2$, without a point mass,
+$E=|v|^2/2+U(|x|)$, $p_*=-G'(E)$. Use the orbital actions
+$I=(E,j)$, $j=|x\times v|>0$, and the pole $n=(x\times v)/j$
+with coordinates $(\phi,z)$, $z=n_3$. The unknown below is a
+signed population of planes, with probability area $\sg$ on the
+sphere. Its equation and bracket are
+\begin{equation}\label{eq}
+ q_s+[q,A(q)]_j=0,\qquad
+ [f,h]_j=(f_\phi h_z-f_z h_\phi)/j .
+\end{equation}
+The bracket at the poles is interpreted as
+$n\cdot(\nabla f\times\nabla h)/j$. This is the model in
+\cite{planes,chains}, with the stellar response defined below.
+Through Section~\ref{stability} the results concern
+\eqref{eq} itself. Section~\ref{physical} gives the separate
+transfer using a physical averaging theorem. Every constant can depend on the
+fixed star and stream.
+
+For radial speed $v_r(r;I)=\sqrt{2(E-U(r))-j^2/r^2}$ between the
+turns $a<d$, set
+\[
+ \T=2\int_a^d\frac{\dd r}{v_r},\quad
+ Tf(I)=\frac2{\T}\int_a^d\frac{f(r)\dd r}{v_r},\quad
+ \dd\nu=8\pi^2 j\T\dd E\dd j,\qquad \dd\mu=\dd\nu\dd\sg .
+\]
+Use the entire occupied action domain in the response form. For
+even $l\ge2$ put $p_l=P_l(0)$, the Legendre multiplier, and
+\begin{equation}\label{form}
+ B_l(f,f)=p_l^{-2}\int_0^\infty
+ [r^2 f'^2+(l(l+1)-r^2 P) f^2]\dd r+
+ \int p_* |Tf|^2\dd\nu,\qquad P=4\pi\int p_*(E)\dd v.
+\end{equation}
+Write $\HH_l$ for the radial energy space with this form, the
+completion of compact smooth functions away from zero. The local
+numerator for $l=1$ is nonnegative, by testing against the positive
+solution $U'$ of the differentiated radial Poisson equation, or
+integrating $r^2(U')^2 |(f/U')'|^2$. Since $r^2P$ is bounded,
+the form is equivalent uniformly to the unscreened form divided
+by $p_l^2$, using the extra angular term and Jensen. In particular
+$T:\HH_l\to L^2(\nu)$ is compact. Indeed phase integration and
+Jensen reduce compactness to the local spatial $L^2$ embedding on
+the stellar ball. Let $T_l^*$ be its form adjoint. In degree $l$
+the response is $A_l=-K_l$, $K_l=TT_l^*$, and $A_l=0$ on odd
+degrees. We discard angular means, which are conserved at each
+action. This normalization keeps the last, nonlocal term of
+\eqref{form} throughout.
+
+\subsection{Streams and the question from the preceding paper}
+
+All streams $b$ are real smooth functions supported in a fixed
+compact regular region $K$ (allowing several patches) with
+$j$ bounded below and $E<e_0$. We use $C^\infty$ topology with
+this support, allowing arbitrary smooth changes in its interior.
+Set
+\[
+ C_l=K_l b,\quad L_l=bK_l,\quad D_l=T_l^* b T,\qquad
+ \int j^2 b\dd\nu=0,\qquad q_b=jbz .
+\]
+Products by action functions denote multiplication. Nonzero spectra
+agree by interchanging factors. We impose two simple extreme
+eigenvalues $\lambda,-\lambda$ of $D_2$, $\lambda>0$. Let
+$x=T u,\ y=T v$ for the corresponding nonzero real eigenvectors,
+with either nonzero normalization. Work on a relatively open family
+on which the spin and the sum of the two eigenvalues are independent
+constraints and the eigenfunctions overlap where $b\ne0$.
+By overlap we mean an open regular rectangle with $bxy\ne0$.
+We also use the strict gap
+\begin{equation}\label{gap}
+ \sup_{l\ge4,\ l\ {\rm even}} l\|D_l\| < 2\lambda .
+\end{equation}
+The first range theorem needs no gap beyond invertibility at
+$\pm\lambda$ in degree four.
+
+The existence of such families is recalled below. We use
+\[
+ g=1-z^2,\quad \omega=2\lambda,\quad
+ Y=b g\big(x\cos(2\phi-\omega s)+y\cos(2\phi+\omega s)\big),
+ \quad T_0=\pi/(2\omega),\quad\alpha_0=\pi/4 .
+\]
+Indeed $Y_s+\mathcal L Y=0$ where $\mathcal L f=[q_b,A(f)]_j
+=-b\pa_\phi A(f)$.
+The two waves have common time reflections at $(0,0)$ and
+$(T_0,\alpha_0)$, using $H_\alpha(\phi,z)=(2\alpha-\phi,z)$.
+Their interference is visible in the field. In particular on
+any patch where $xy\ne0$, the squared angular norm of $A(Y)$ is
+a positive constant times
+$\lambda^2(x^2+y^2-2xy\cos(2\omega s))$. A rotation cannot
+change this norm.
+
+The question in \cite[Proposition 14, (45)]{chains} is whether
+a zonal launch correction depending on the actions can cancel
+the first resonant defect. Write
+\[
+ D=\frac{6xy}{7j^2},\quad J_\pm=\lambda(C_4\pm\lambda)^{-1},\quad
+ R_0=-xJ_+(Dx)-yJ_-(Dy)+\tfrac12D(x^2-y^2).
+\]
+The equation on $\mathcal O=\{b\ne0\}$ is
+\begin{equation}\label{range}
+ R_0+\mathcal M H=0,\qquad \mathcal M H=2xJ_+(Hy)+2yJ_-(Hx).
+\end{equation}
+All angular or action norms below use $\sg,\nu$ unless specified.
+An identity on $\mathcal O$ uses restriction and zero extension
+before applying the adjoint. In particular $T$ applied to a radial
+function need not vanish off $\mathcal O$.
+
+\begin{theorem}[Failure on smooth streams]\label{generic}
+In the tuned family just described, for a residual set of streams,
+simultaneously for every pair of nonzero wave amplitudes,
+\eqref{range} has no solution even in $L^2(\mathcal O,\nu)$.
+More precisely, on such a stream one has
+\begin{equation}\label{weakrange}
+ \frac{xy(x^2-y^2)}{j^2}\ \notin\
+ x\,T\HH_4+y\,T\HH_4\quad\text{on }\mathcal O .
+\end{equation}
+Therefore the exact dual test for a bounded solution fails.
+In the convention that a nonzero numerator over zero gives infinity,
+\[
+ \sup_{w\in L^2(\mathcal O)}
+ \frac{|\langle R_0,w\rangle|}{\|\mathcal M^* w\|_1}
+   =\infty ,
+\]
+omitting $0/0$. This is genericity in the stream under both
+constraints. We make no assertion for every individual smooth
+stream or for variation of only finitely many parameters.
+\end{theorem}
+
+Indeed $J_+=1-C_4(C_4+\lambda)^{-1}$ and
+$J_-=-1+C_4(C_4-\lambda)^{-1}$. The multiplication terms
+in $\mathcal M$ cancel. Modulo the space on the right of
+\eqref{weakrange} the remaining forcing is $-D(x^2-y^2)/2$.
+The asserted quotient follows since a finite bound defines the
+bounded functional $\mathcal M^*w\mapsto-\langle R_0,w\rangle$
+on a subspace of $L^1$. Hahn--Banach extension and duality produce
+$H\in L^\infty$ solving \eqref{range}. The converse is immediate.
+The substantive issue is \eqref{weakrange}.
+
+
+\section{Radial response and local regularity}
+
+We record some details about the stellar input. They matter because
+a high-frequency test in one turning radius is sensitive to loss
+of regularity of the radial coefficients.
+
+\begin{lemma}\label{bounds}
+The spectral gaps and overlap above hold on nonempty families at
+each star. On $K$ the response satisfies
+\begin{equation}\label{high}
+ \|K_l\|_{L^\infty(K)\to L^\infty(K)}\le C(1+l)^{-3}.
+\end{equation}
+Also $K_l:L^2(\nu)\to L^\infty(K)$ has norm at most
+$C(1+l)^{-5/2}$. The same latter estimate holds for evaluating
+the radial solution on compact positive radial annuli.
+\end{lemma}
+
+\begin{proof}
+Evaluation on an annulus costs $O(l^{-1})$ in $\HH_l$ by comparison
+with the unscreened Green function
+$p_l^2 r_<^l/((2l+1)r_>^{l+1})$, where $r_<,r_>$ are the smaller
+and larger radii. Here $|p_l|\le C(l+1)^{-1/2}$ follows from
+the central binomial coefficient. Jensen and the angular energy
+give $\|T\|_{\HH_l\to L^2(\nu)}\le C l^{-3/2}$, proving the
+second bound. For \eqref{high} let $T^\flat$ denote the transpose
+to radial Lebesgue measure. For bounded action input $h$,
+$|T^\flat h(r)|\le C r^2\|h\|_\infty$ on the stellar ball and it
+vanishes outside, by phase integration. In the equation for
+$f=T_l^* h$, move the lower terms in \eqref{form} to the right
+of the unscreened equation. They are $r^2 P f$ and
+$-p_l^2 T^\flat(p_* T f)$. On bounded functions the Green
+inverse of the unscreened differential expression without $p_l^2$
+applied to a source bounded by $r^2$ on the ball costs
+$O(l^{-2})$ in supremum, by direct integration for $l\ge4$.
+This gives a contraction for large $l$ and a bounded solution
+of size $O(l^{-3})\|h\|_\infty$, since the direct source is
+$p_l^2 T^\flat h$. Each inversion of a bounded spatial source
+gives a finite-energy solution, so uniqueness identifies the
+fixed point with the form solution. The finitely many other
+degrees on $K$ follow from the second bound.
+
+For the family assertion we give the details of the gap enhancement
+to \cite[Lemma 11]{chains}. Take circular actions at radii
+$R,2R,LR$ and weights $-1,2a_0$ and the exact spin balance at
+the third action. The circular $j^2$ is $r^3 U'(r)$ and
+$U(r)=U(0)+\Omega^2 r^2/2+O(r^4)$ with $\Omega>0$.
+For fixed $L$ the last weight tends to $(1-32a_0)/L^4$.
+The matrix of radial evaluations times $R$ converges in each
+fixed degree to the unscreened one at the three scaled radii.
+Indeed the difference of the two forms is bounded for fixed
+degree by the product of spatial $L^2$ norms on the ball.
+An unscreened evaluation representer at $t$ has spatial $L^2$
+norm $O(\sqrt t)$, so the representer error in form norm is
+$O(\sqrt t)$ by testing with the difference. Evaluation at $r$
+costs $O(r^{-1/2})$. This proves the scaled limit.
+
+After removing $p_l^2/(2l+1)$, the limiting operator is
+$-P_1+a_0P_2+(1-32a_0)L^{-5}P_L$ with $P_t$ the projection onto
+the unit evaluation vector at $t$. The first two vectors have
+overlap $2^{-l-1/2}$. Dropping the distant term, the two roots
+sum to $a_0-1$ and at $a_0=1$ are
+$\pm\sqrt{1-2^{-2l-1}}$. In particular both eigenvectors have
+nonzero inner evaluation. Simplicity, overlap and the nonzero
+derivative of the sum persist for large $L$, small $R$ and then
+smooth unit bumps in sufficiently small compact regular neighborhoods
+just inside the circular actions. Keep the exact third weight
+by integrating $j^2$ over the three bumps. These convergences
+are in operator norm for the operators and their parameter
+derivatives, since evaluation is continuous in the radial dual
+on the annuli and the dependence on $a_0$ is affine. The simple
+root condition thus gives exact tuning by varying $a_0$.
+The spin direction is independent. In the two-point limit the
+scaled degree-two speed exceeds $0.049$, whereas
+$l p_l^2/(2l+1)$ is at most $1/16$ for even $l\ge4$ by its
+successive ratios. The estimates persist in every fixed finite
+list. For all remaining degrees the squared norm of evaluation
+at $r$ is at most $C/(r l^2)$ uniformly by form comparison.
+The weighted absolute masses stay bounded and the occupied radii
+are at least $R/2$. Thus $R l\|D_l\|\le C/l$ uniformly in
+these choices. Fix the finite list first. This proves \eqref{gap}
+and the relative openness, by the same tail bound.
+\end{proof}
+
+\subsection{Smoothness on the two turning intervals}
+
+Let $R_*$ be the spatial stellar radius. Exclude the single circular
+radius $r_c$ of energy $e_0$. The involution $r\mapsto r^\dagger$
+of $(0,R_*)$ exchanges roots of $2r^2(e_0-U(r))=J$,
+$J=j^2$, with fixed point $r_c$. This follows from the strict
+increase of $r^3 U'(r)$ by Poisson's equation, and strict increase
+of $U+r U'/2$. On the open regular domain the pair $a,d$ gives
+smooth coordinates with smooth positive measure density $m$,
+since the two simple equations for the turns have independent
+gradients in $(E,J)$. Shrink all local rectangles in the range
+proof to avoid $r_c$ at either endpoint.
+
+\begin{lemma}\label{smooth}
+For smooth $b$ of compact regular support, the radial eigenfunctions
+at nonzero eigenvalues are smooth locally in $(0,R_*)\setminus
+\{r_c\}$. Consequently their averages are smooth on the indicated
+rectangles. There is continuity in these local norms along smoothly
+convergent streams with a fixed simple eigenvalue branch.
+\end{lemma}
+
+\begin{proof}
+Use the one-dimensional radial equation. A radial function $f$
+in the form domain is continuous locally at positive radii.
+For a smooth compactly supported action weight $h$, and also
+for $h=p_*$, put $M_h f=T^\flat(h Tf)$. Up to a constant its
+kernel applied to $f(s)\dd s$ is
+\[
+ \int\frac{h(E,J)}{\T(E,J)}
+ \frac{\mathbf1_{Q_r>0}\mathbf1_{Q_s>0}}
+      {\sqrt{Q_r Q_s}}\dd E\dd J,\qquad
+ Q_r=E-U(r)-J/(2r^2),\quad J>0,\quad E<e_0 .
+\]
+We verify that this maps locally $C^k$ functions away from
+$0,r_c,R_*$ to the same local class, with additional dependence
+on their spatial $L^2$ and $\int_0^{R_*}|f(s)|\dd s$ norms.
+For the eigenvalue equation only $M_b$ and $M_{p_*}$ occur.
+The period is smooth locally for $J>0,E<e_0$ up to a double turn
+by the divided-difference substitution, and also across $J=0$
+on compact interior energy intervals away from the center by
+using squared radius. In the latter variable the time integral
+has analytic divided difference since $U(\sqrt u)$ is analytic
+at zero. At a double turn the analytic integral is even in
+the separation of the two roots, giving smoothness in $(E,J)$.
+For $E=e_0,J>0$ away from $J=0$ the outer turn is strictly
+inside the spatial surface, giving the same period regularity.
+The possible nonsmooth weight $p_*$ at $e_0$ will be left fixed.
+
+Here are local changes of variables for differentiating in $r$.
+Use a smooth partition on a neighborhood of a fixed $r$ and
+the compact integration region, with $r$ different from the
+three excluded radii. Where $Q_r$ is separated from zero on
+the positive side, all derivatives hit a smooth factor and
+cutoffs. Integrability there follows from phase integration and
+Jensen for $T|f|$ (equivalently use the uniform positive period
+lower bound on these compact energy levels). Wherever $Q_r$
+can vanish, the energy is separated from $U(0)$.
+\begin{itemize}
+\item At $Q_r=0$ with $Q_s>0$ separated from zero, translate
+$E$ to keep $Q_r$ fixed, or change $J$ instead near $E=e_0$,
+where $J$ is then positive. At two simultaneous simple zeros
+with $s\ne r$, use $(Q_r,Q_s)$ as coordinates in $(E,J)$ when
+interior. The factors with exponent $-1/2$ are then fixed.
+\item Near simultaneous zeros with $s=r$ or at the cutoff
+$E=e_0$ with $s=r^\dagger$, one may move $s$.
+When $\pa_s Q_s\ne0$, use $Q_r$ and $Q_s$ in place of $E,s$
+or, near $E=e_0$, in place of $J,s$. These changes respect
+$J=0$ or $E=e_0$ respectively. At $J=0$ simultaneous zeros
+at positive radii require $s=r$. Derivatives hitting $f$
+cost only its local $C^k$ norm near $r$ or $r^\dagger$.
+\item At a simultaneous double turn $s=r$ both $E,J$ are
+interior. Hold $s-r$, $Q_r$ and $(Q_s-Q_r)/(s-r)$ fixed.
+The last two coordinates have nonzero Jacobian in $(E,J)$,
+also at equality. The singular factors now have no parameter
+dependence. They are locally integrable jointly, since for
+fixed difference $h'=s-r$ and divided difference $v$ the
+integral in $Q_r$ of the two truncated inverse square roots
+costs $C(1+|\log|h'v||)$ on a bounded set.
+\item For $s$ near zero and $Q_r$ near zero, substitute
+$J=2s^2(E-U(s))w$, $0<w<1$. The energy stays strictly inside,
+$\pa_E Q_r=1-s^2 w/r^2$ is bounded below, and one integrates
+against $O(s^2)(1-w)^{-1/2}|f(s)|$ after changing $E$ to $Q_r$.
+Near $s=R_*$ no simultaneous limiting zero with this fixed $r$
+is possible.
+\end{itemize}
+In all cases with moving variables the remaining factors have
+uniformly bounded derivatives on the smaller coordinate sets
+apart from the indicated fixed weights. The phase integral with
+$Q_r$ away from zero requires no derivative of $\T$. This proves
+the mapping assertion by dominated convergence, including local
+continuity under convergence of the input norms. In the off-diagonal
+interior case no derivatives of $f$ are needed even if $s=r_c$.
+The radial equation now gives two additional local derivatives
+at a time, starting with the local $H^1$ embedding. Apply the
+argument on nested neighborhoods of each pair $r,r^\dagger$.
+Simple eigenvectors converge in form norm for smooth changes
+of the stream, so the same bootstrap gives convergence in the
+asserted local norms. For the averages, split the radial integral
+near the two simple endpoints and the interior. In the interior
+differentiate only the kernel. This proves the last claim.
+\end{proof}
+
+\section{High-frequency tests in one turn}\label{osc}
+
+Fix a small compactly contained rectangle $A\times B$ in the
+two turns with disjoint closures and $a<d$. Use the same notation
+for slightly smaller intervals as needed. On its closure write
+\[
+ Tf=\int_a^d\frac{W(r,a,d) f(r)}{\sqrt{(r-a)(d-r)}}\dd r,\qquad
+ k_-(a,d)=\frac{W(a,a,d)}{\sqrt{d-a}},\qquad
+ k_+(a,d)=\frac{W(d,a,d)}{\sqrt{d-a}} .
+\]
+All weights here are smooth and strictly positive. The measure
+is $\dd\nu=m(a,d)\dd a\dd d$. The following estimates apply
+with either turn. We give the lower-turn calculation.
+
+\begin{lemma}[Phase and amplitude]\label{oscresponse}
+For $\chi$ smooth and supported in the open rectangle,
+$T^\flat(e^{\ip N a}\chi)$ has, to any prescribed finite order,
+the uniform expansion
+\begin{equation}\label{endpoint}
+ e^{\ip Nr}\sum_{h=0}^{k-1}N^{-1/2-h} Q_h\chi(r)
+       +O(N^{-1/2-k}),\qquad
+ Q_0\chi(a)=\sqrt\pi e^{-\ip\pi/4}
+                   \int_B m k_-\chi(a,d)\dd d .
+\end{equation}
+The coefficients are smooth, supported inside $A$, and local in
+the $a$ coordinate including its derivatives.
+
+Let $x_i=Tu_i$ at either simple degree-two eigenvalue $\lambda_i$
+of the stream. Vary $b$ in the direction
+$\chi(a,d)\cos(Na)$. The derivative of the normalized $x_i$
+on the rectangle is, in $L^2$,
+\begin{equation}\label{wave}
+ N^{-3}\cos(Na)\frac{\pi p_2^2 k_-(a,d)}{a^2\lambda_i}
+ \int_B m(a,s) k_-(a,s) \chi(a,s)x_i(a,s)\dd s
+          +o(N^{-3}).
+\end{equation}
+For a phase in $d$ use the upper weight and the opposite endpoint
+phase in \eqref{endpoint}. In \eqref{wave} the phases again cancel.
+\end{lemma}
+
+\begin{proof}
+Near the lower endpoint put $h'=r-a$. Local integration of
+$e^{-\ip Nh'}(h')^{-1/2}$ against a smooth amplitude gives the
+expansion by Taylor's formula at zero. More explicitly, subtract
+a linear combination of $(h')^i e^{-h'}$ matching the first $k$
+coefficients, whose integrals are
+$\Gamma(i+1/2)(1+\ip N)^{-i-1/2}$. The remainder on
+$h'\le 2/N$ is $O(N^{-k-1/2})$. On the complement use a smooth
+cut and integrate by parts $k+1$ times for the same bound.
+All amplitude seminorms are uniform. Away from the lower endpoint,
+arbitrarily many integrations in $a$ are possible since the
+upper singularity is independent of $a$ and integrable in $d$.
+This proves \eqref{endpoint}. Conversely, on the rectangle
+$T(e^{\ip N r} f)$ for $f$ smooth supported in $A$ has leading
+term $\sqrt\pi e^{\ip\pi/4}N^{-1/2}e^{\ip N a}k_- f(a)$
+and error $O(N^{-3/2})$ by the same argument.
+
+We need a global auxiliary bound for the last term in
+\eqref{form}. For each fixed smooth $f$ supported in $A$,
+\[
+ N^{1/2} T(e^{\ip N r} f)
+       \ \text{is bounded and converges weakly to zero in } L^2(\nu).
+\]
+Indeed put $u=r^2$ and $\mathcal P(u)=u U(\sqrt u)$.
+The time density in $u$ is proportional to
+$[2Eu-2\mathcal P(u)-J]^{-1/2}$. The second derivative of
+$\mathcal P$ is strictly positive, with finite positive endpoint
+limits, since
+$4\mathcal P''=U''+3U'/r$. The third derivative is bounded
+by the stellar equation and the analytic center. Factoring the
+two roots gives an arcsine weight times a uniformly bounded
+$C^1$ amplitude, with the same control of the normalization,
+in the affine coordinate between squared turns. For separation
+$h'=d^2-a^2$ the integral costs $C(1+Nh')^{-1/2}$, by cutting
+at distance $1/(Nh')$ from the two endpoints of this coordinate
+when $Nh'>1$ and integrating by parts once on the rest. The phase
+$\sqrt u$ has nonzero derivative on the support, away from zero.
+The measure density in squared turns is $O(h')$, since $E$ is the
+secant slope of $\mathcal P$ and $J/2$ its negative intercept.
+For example the absolute Jacobian is the product of the two
+slope differences at the endpoints divided by $h'$.
+The period is uniformly bounded by the same factorization.
+This proves boundedness. Weak convergence follows first on compact
+regular rectangles by the two endpoint expansions and oscillatory
+integration, then by density.
+
+Use the complex perturbation for the linear calculation. Its
+degree-two radial right side is $T^\flat(\chi x_i e^{\ip Na})$.
+By \eqref{endpoint} a first approximation to
+$T_2^*(\chi x_i e^{\ip Na})$ is
+\[
+ f_N(r)=N^{-5/2}e^{\ip Nr}\frac{p_2^2}{r^2} Q_0(\chi x_i)(r).
+\]
+Applying the local differential part of \eqref{form} cancels
+the term of order $N^{-1/2}$. All residual local terms are
+$O(N^{-7/2})$ in the form dual by integrating by parts once
+against an $H^1$ test for the smooth oscillatory terms, using
+\eqref{endpoint} through $h=2$ for the remaining error.
+The nonlocal term is $o(N^{-3})$ there, since $N^3T f_N$
+is bounded and weakly null and $T_2^*$ is compact. Thus the
+form error of this approximation is $o(N^{-3})$.
+
+The simple normalized eigenvector derivative is obtained by
+applying the reduced inverse of $\lambda_i-D_2$ on the orthogonal
+complement of $u_i$ to this right side in the form space.
+The projection of the right side on $u_i$ is rapidly small by
+Lemma~\ref{smooth} and integration in $a$. Also
+$D_2 f_N=o_{\HH_2}(N^{-3})$ by the same compactness. Hence the
+derivative equals $\lambda_i^{-1} f_N+o_{\HH_2}(N^{-3})$.
+Applying $T$ on the rectangle, using the opposite phase above,
+and taking real parts proves \eqref{wave}. Without specifying
+the rectangle the form bound is $O(N^{-5/2})$.
+\end{proof}
+
+These derivatives give variations on the \emph{exact} constraint
+surface. Use two fixed smooth variations with invertible derivative
+of the spin and eigenvalue sum. For a sum of finitely many packets
+at distinct positive integer multiples of $N$, multiplied by
+$\epsilon_N=N^{-M}$, correction of these two constraints costs
+$O(\epsilon_N N^{-k}+\epsilon_N^2)$ for arbitrary fixed $k$.
+Indeed the first derivatives are integrals against $j^2,x^2,y^2$
+for unit modes and hence rapidly small. The Taylor remainder is
+uniformly quadratic in multiplier supremum by simple spectral
+perturbation. One direct proof uses the geometric resolvent series
+on small disjoint circles enclosing the simple eigenvalues and
+normalizes the spectral projections of the old vectors. Apply the
+ordinary implicit function theorem for the two corrections.
+Thus for $M>4$ the net change on the rectangle, divided by
+$\rho_N=\epsilon_N N^{-3}$, is the sum of the leading terms in
+\eqref{wave} at the respective frequencies with the appropriate
+inverse cubes, with error $o_{L^2}(1)$. We can always choose $M$
+large enough to remain in any prescribed open smooth neighborhood,
+since only finitely many seminorms define a basic neighborhood.
+All estimates are at a fixed smooth base. We never require the
+packets with one fixed $M$ to converge in every seminorm.
+
+\section{A generic range obstruction}
+
+\begin{proof}[Proof of Theorem~\ref{generic}]
+Use charts with unit eigenfunctions $x,y$ in the sense of
+normalized radial modes. After removing a common nonzero factor
+from the two wave amplitudes the necessary relation would be
+\begin{equation}\label{rel}
+ F_\theta:=\frac{xy(\theta x^2-(1-\theta)y^2)}{j^2}
+       =xTf+yTh,\qquad 0\le\theta\le1 .
+\end{equation}
+We include the endpoints of this parameter interval to get a
+compact test. For each integer $B_*>0$ consider the set where
+some such parameter and $\|f\|_{\HH_4}+\|h\|_{\HH_4}\le B_*$
+work on $\mathcal O$. This is relatively closed. Pass to weak
+limits in the radial spaces and a limit of the parameter. The
+identity passes on every compact subset where the limiting stream
+is nonzero by continuity of the normalized modes and compactness
+of averaging. The choice of local signs does not matter, and
+these charts give a Baire space locally by the two independent
+constraints (one can use the smooth complement of the two fixed
+variations and solve for their coefficients).
+
+Suppose one such set contains a relatively open family. Fix an
+open rectangle with $bxy\ne0$ and keep a margin on its closure
+after shrinking the family. We may arrange on a smaller rectangle
+and relatively open family that
+\begin{equation}\label{vary}
+ \pa_a(x/y)\ne0,\qquad\pa_d(x/y)\ne0 .
+\end{equation}
+For example if throughout the family the lower derivative
+vanishes on the rectangle, use one nonnegative nontrivial packet
+there in the lower turn. The expression $y\Delta x-x\Delta y$,
+divided by $\rho_N$, has a nonzero leading coefficient of
+$\cos(Na)$ on a subrectangle by \eqref{wave}, since the two
+eigenvalues have opposite signs and the modes have fixed
+nonzero signs. On the other hand
+\[
+ \frac{y\Delta x-x\Delta y}{y(y+\Delta y)}
+    =\frac{x+\Delta x}{y+\Delta y}-\frac xy
+\]
+would be independent of $a$. The denominator converges uniformly
+to $y^2$ by the form estimate and local evaluation. Testing
+against a compact smooth amplitude times $\cos(Na)$ gives a
+contradiction by integration by parts and boundedness in $L^2$
+after scaling. Shrink at a point of nonzero derivative and
+repeat in the upper turn, using Lemma~\ref{smooth} for openness.
+
+\paragraph{Lower-turn perturbations.}
+At every stream in this last family take two packets with phases
+$Na,2Na$ whose coefficient vectors $(\Delta x,\Delta y)$ in
+\eqref{wave}, after removing the common factor $k_-$ and the
+phase, are linearly independent for $a$ in a smaller interval.
+Nonnegative cutoffs near two distinct upper turns work by
+\eqref{vary}. Use the same intervals for the whole family after
+shrinking. For the perturbed streams let
+$\theta_N,f^{(N)},h^{(N)}$ be witnesses for \eqref{rel}. Pass
+to a subsequence with limiting witnesses $\theta,f,h$.
+In particular $Tf^{(N)},Th^{(N)}$ converge uniformly on the
+rectangle by compact radial embedding on its annulus.
+
+Here is how to test the high-frequency change while allowing the
+unknown radial profiles to vary arbitrarily in their bounded ball.
+For every smooth compact test $\chi_0$ satisfying
+\[
+ \int_B m k_- x\chi_0\dd d=\int_B m k_- y\chi_0\dd d=0
+      \quad\text{at each }a
+\]
+in the smaller interval and $n=N$ or $2N$, construct
+$w_n=e^{-\ip n a}\sum_{i=0}^{k-1}n^{-i}\chi_i$ with
+\[
+ \|T^\flat(xw_n)\|_\infty+\|T^\flat(yw_n)\|_\infty
+     \le C_k n^{-k-1/2}.
+\]
+Use \eqref{endpoint} with conjugate phase. At each step the
+next two leading moments can be prescribed by a smooth linear
+combination, depending on $a$, of the same two upper-turn cutoffs.
+The moment matrix has determinant bounded away from zero on
+the lower support. All later amplitudes stay on a common compact
+rectangle, by locality of the coefficient operators in $a$.
+Take $k>M+4$. Test the perturbed identity with $w_n$ using the
+bilinear pairing and divide by $\rho_N$. The unperturbed
+$F_{\theta_N}$ term decays faster than every power by smoothness,
+uniformly in the scalar. The terms $xTf^{(N)},yTh^{(N)}$
+vanish in the limit by the corrected tests. Quadratic Taylor
+errors in the modes cost $O(\rho_N^2)$ in $L^1$ by the two
+$L^2$ estimates. The leading oscillations paired with the
+corresponding phases survive with factor $1/2$. Thus for both
+independent coefficient vectors $(c_1(a),c_2(a))$,
+\[
+ \int m k_-\chi_0\big\{
+ c_1(\pa_x F_\theta-Tf)+c_2(\pa_y F_\theta-Th)\big\}\dd a\dd d=0.
+\]
+The derivatives treat $j$ as fixed. The passage uses only the
+uniform limits of the unperturbed radial averages of the witnesses.
+Since the test moment conditions are preserved by multiplication
+by smooth lower-turn functions, both differences belong pointwise
+in $a$ to the span of $x,y$ as functions of $d$. Indeed subtract
+the two fixed cutoffs from an arbitrary test to annul its two
+moments, then use continuity. Euler's identity for the homogeneous
+quartic and \eqref{rel} imply
+\begin{equation}\label{quadratic}
+ F_\theta=A_1(a)x^2+A_2(a)xy+A_3(a)y^2 .
+\end{equation}
+The factor three from Euler's identity has been absorbed in the
+coefficients. This conclusion holds for at least one $\theta$
+at \emph{each} stream in a relatively open family.
+
+\paragraph{Upper-turn perturbations.}
+Now perturb in $d$ at frequencies $N,2N$ with two independent
+coefficient vectors, using two distinct lower turns and \eqref{vary}.
+For every perturbed stream \eqref{quadratic} holds for some
+$\theta_N$ and functions $A_{i,N}(a)$. The coefficients are
+determined by evaluating at three fixed upper turns, since the
+three ratios $x/y$ are distinct. On smaller closed intervals
+these matrices have uniformly bounded inverses. Along a subsequence
+the scalar converges, and so do all three functions uniformly.
+Test by $e^{-\ip n d}$ times an arbitrary compact smooth amplitude,
+divide by $\rho_N$, and use \eqref{wave} in the upper variable.
+The baseline terms, even with $A_{i,N}(a)$, disappear by
+integration in $d$. No smoothness in $a$ of these coefficients
+is needed. The two independent tests force
+\[
+ \pa_x F_\theta=2A_1 x+A_2 y,\qquad
+ \pa_y F_\theta=A_2 x+2A_3 y .
+\]
+Consequently $4F_\theta=2F_\theta$ by \eqref{quadratic}.
+But $F_\theta$ cannot vanish on this rectangle, by nonvanishing
+of the two modes and variation of their ratio. This contradiction
+proves that each closed set has empty interior. Their countable
+union misses a residual set, proving the theorem.
+\end{proof}
+
+\section{What a free fourth harmonic can change}
+
+Write $R_F f=[f,F]_j$, $\mathcal L f=[q_b,A(f)]_j$, and set
+\begin{align*}
+ C_\pm&=\cos(2\phi\mp\omega s),\qquad S_\pm=\sin(2\phi\mp\omega s),\\
+ F&=A(Y)=-\lambda g(xC_+-yC_-),\quad
+ \Psi=\tfrac12 g(x S_++y S_-),\quad \partial_s \Psi=F,\\
+ \mathcal D&=R_F,\qquad \mathcal G=-R_{\Psi},\qquad
+ h=gg',\qquad B=\frac{bxy}j h\cos(2\omega s).
+\end{align*}
+Here $\Psi$ denotes a time primitive and $B$ is a population,
+distinct from the radial forms. Denote averaging over a full
+$2\pi/\omega$ period by an overline. Direct differentiation gives
+\begin{equation}\label{drift}
+ B_s=-[Y,F]_j,\qquad
+ -\overline{\mathcal G\mathcal D}
+ =\tfrac12[\mathcal D,\mathcal G]
+ =\frac{\lambda(x^2-y^2)}{2j^2}h'(z)\pa_\phi .
+\end{equation}
+The middle bracket is an operator commutator. Indeed
+$\mathcal G'=-\mathcal D$ in time, the derivative of
+$\mathcal G^2$ has zero mean, and the commutator is
+$R_{[F,\Psi]_j}$ by Jacobi. The cross terms vanish and the
+commutator is constant in time. The zeros
+$z=\pm1/\sqrt3$ of $h'=-2+6z^2$ are independent of the actions.
+
+Use solutions supported in the fixed regular compact region $K$,
+bounded in height and transported by the angular flow. For bounded populations the velocity is uniformly Lipschitz
+in angle on $K$ by the two-circle estimate of \cite[Lemma 6]{chains}.
+In this section only the transport identities and the $L^2$
+velocity estimate are needed for rough solutions. The latter
+estimate follows from Lemma~\ref{bounds} by orthogonality.
+We justify existence for the smooth-angular launches of the
+next section in Section~\ref{stability}.
+
+\begin{theorem}[Fixed rational plane]\label{fixed}
+Take a stream satisfying \eqref{weakrange} and \eqref{gap}.
+Fix any real population $U_2$ on $K$ with bounded angular
+derivatives of every order, antipodally odd and even under
+$H_0,H_{\alpha_0}$. In particular it may have arbitrary cosine
+components of azimuthal orders $4,8,\ldots$ as well as its
+zonal term. For fixed height bound and fixed $M>0$, there are
+$c,\eta_0>0$ such that for $0<\eta<\eta_0$ an initially
+$H_0$-even solution with
+\begin{equation}\label{fixedlaunch}
+ \|q(0)-q_b-\eta Y(0)-\eta^2(B(0)+U_2)\|_2\le c\eta^2
+\end{equation}
+satisfies
+\[
+ \|q(\tau)-q(\tau)\circ H_\alpha\|_2\ge c\eta^4
+\]
+if $|\tau-T_0|\le M\eta^2$ and
+$|\alpha-\alpha_0|\le c\eta^2$. Constants may depend on the
+entire chosen profile. No uniform assertion over $U_2$ is made.
+\end{theorem}
+
+\begin{proof}
+Suppose the conclusion fails and take a sequence with
+$\eta\downarrow0$, $o(\eta^2)$ launch and angle errors and
+$o(\eta^4)$ terminal defect. The quadratic polynomial in
+\eqref{fixedlaunch} with $Y,B$ evaluated at time $s$ has
+$L^2$ equation residual $O(\eta^3)$ on fixed time intervals,
+by \eqref{drift} and vanishing of the response on odd degrees.
+Thus
+\[
+ w=q-q_b-\eta Y-\eta^2(B+U_2)=o_{L^2}(\eta^2)
+\]
+uniformly there. Indeed transport the difference with the
+actual velocity and bound the source by the polynomial's
+angular gradient divided by $j$ times $\|\nabla_n A(w)\|_2$,
+then apply Gronwall. Subscripts $e,o$ denote antipodal
+even and odd parts. The exact equations are
+\begin{equation}\label{parity}
+ q_{o,s}=-[q_e,A(q_e)]_j,\qquad
+ (\pa_s+\mathcal L)q_e=-[q_o-q_b,A(q_e)]_j.
+\end{equation}
+In particular on each fixed spherical harmonic
+\begin{equation}\label{rough}
+ (\pa_s+\mathcal L)w_e=-\eta^3\mathcal D(B+U_2)+o_{L^1(\nu)}(\eta^3).
+\end{equation}
+The error estimate is uniform in time. In the term with $w_o$
+move the angular derivative to the fixed test and use
+$\|w_o\|_2\|\nabla_n A(q_e)\|_2=o(\eta^3)$. The other error
+has a known smooth factor of size $\eta^2$.
+
+We extract the sine of order four from the first equation in
+\eqref{parity}. The quadratic term is zonal and the term quadratic
+in $w_e$ is $o(\eta^4)$ on fixed tests by the same estimate.
+The sine readings at zero vanish. At $\tau$ each such reading in
+a fixed degree is $o(\eta^4)$ against bounded action tests, since
+$H_{\alpha_0}$ reverses this sine and the actual plane differs
+by $o(\eta^2)$ acting on a component of size $O(\eta^2)$.
+The cross term involves only orders $p=2,6$ of $w_e$. The
+degree-two contribution vanishes, since two order-two terms
+with the same latitude factor have zero bracket at order four.
+
+Let $v$ be a particular solution of
+\[
+ (\pa_s+\mathcal L)v=-\mathcal D(B+U_2)
+\]
+projected onto even degrees $l\ge4$ and orders $2,6$. Use modes
+$e^{\ip(p\phi-n\omega s)}$ with $n=\pm1,\pm3$ and $p>0$, adding
+conjugates. Both the coefficient of the right side divided by
+$\ip$ and the inverse of $pL_l-n\omega$ are real. The latter
+is bounded uniformly on action $L^\infty$ by \eqref{gap},
+compactness on $K$, and \eqref{high} at large $l$. Thus $v$
+is smooth in angle with uniformly bounded derivatives. It has
+both specified reflections, since $p\alpha_0-n\omega T_0$ is
+a multiple of $\pi$ and its coefficients are real.
+For each of these degrees and orders let $W(s)$ be the complex
+coefficient of $w_e-\eta^3 v$. Then $W(0)$ is real and
+$\Im(e^{\pm\ip\omega\tau} W(\tau))=o_{L^2(\nu)}(\eta^3)$.
+In fact the endpoint reflection acts separately in each degree,
+the projected $w_e$ is $o(\eta^2)$, and the time error is
+$O(\eta^2)$. Integrating \eqref{rough} gives
+\[
+ (pL_l\mp\omega)\int_0^\tau\Re(e^{\pm\ip\omega s}W(s))\dd s
+          =o_{L^1(\nu)}(\eta^3).
+\]
+Pair against a bounded test after applying the adjoint inverse,
+which is bounded on $L^\infty(K)$ by the same compact kernel
+argument with $C_l$. The two signs extract all real combinations
+appearing in the order-four sine of the cross bracket with $Y,F$.
+Indeed differentiation in $\phi$ supplies $\ip$ and the product
+uses either the sum or the difference of phases. Each fixed
+harmonic test needs only finitely many degrees by angular
+integration by parts against the polynomial wave. This justifies
+replacing $w_e$ by $\eta^3 v$ in the integrated cross reading
+up to $o(\eta^4)$ without a cubic expansion of the unknown.
+
+It follows that the order-four sine of
+$\overline{\mathcal D v+[Y,A(v)]_j}$ vanishes. To see the averaging,
+replace $\tau$ by $T_0$ after the preceding substitution. The
+sine coefficient is even in time, with only even multiples of
+$\omega$ present, so its average on $[0,T_0]$ equals the period
+average. Completeness and the smooth angular bounds give the
+identity at every latitude for almost every action. Integrating
+by parts in time, this expression in order four is
+\begin{equation}\label{order4}
+ -\overline{\mathcal G\mathcal D} U_2
+ -\overline{\mathcal G\mathcal D B}
+ -\overline{\mathcal G\mathcal L v}
+ +\overline{[Y,A(v)]_j}.
+\end{equation}
+The omitted projections in the equation for $v$ do not contribute
+by the same order and equal-latitude rules.
+
+At $z=1/\sqrt3$ the first term is zero. The sine coefficient
+of the second term at general $z$ is
+\begin{equation}\label{localforce}
+ \frac{\lambda bxy(x^2-y^2)}{2j^3}\,h''(z)g^2 .
+\end{equation}
+Indeed $\mathcal D B=-2\lambda bxy\,h'g(x S_+-y S_-)
+\cos(2\omega s)/j^2$. In the sine of the sum bracket the
+latitude factor for $h'g,g$ is $-h''g^2$ and the surviving
+time average is $1/2$. In particular $h''=12z$ is nonzero at
+the chosen latitude.
+
+Each of the last two terms of \eqref{order4}, at that latitude
+and in the fourth sine, belongs to
+$(b/j)(x T\HH_4+y T\HH_4)$.
+Indeed $\mathcal L v=-b\pa_\phi A(v)$, and the remaining factors
+multiplying the response are $x,y$ and angular functions.
+For each degree $A_l(v)=-T T_l^* v_l$.
+All radial form spaces in positive even degrees coincide as sets,
+and $\|T_l^* v_l\|_{\HH_4}\le C\|v_l\|_2$ uniformly by form
+comparison. The sums with angular derivatives converge absolutely
+in this radial space by uniform angular smoothness and the
+polynomial derivative bounds of harmonics. Divide by $b/j$ on
+$\mathcal O$. Equation \eqref{localforce} then contradicts
+\eqref{weakrange}. This proves the theorem.
+\end{proof}
+
+\section{Moving the reflection plane}
+
+Changing the angle changes the averaged transport at its zeros.
+We now construct exponentially accurate returns. The estimates
+will concern the exact evolution of a chosen launch in \eqref{eq},
+over a finite interval that grows as the amplitude decreases.
+
+\begin{theorem}[Detuned returns]\label{detuned}
+Take any stream in the family with \eqref{gap} and any two fixed
+nonzero normalizations of $x,y$. For every sufficiently large
+fixed $|\delta|$ put
+\[
+ \alpha_\eta=\alpha_0+\delta T_0\eta^2 .
+\]
+There exist $c,c_0,C>0$ such that, for every sufficiently small
+$\eta>0$, one has an $H_0$-even, zero-spin launch supported in
+$K$, analytic in angle, and a comparison population $f(s)$ in
+the frame $\phi_{\rm lab}=\phi+\delta\eta^2 s$. In that frame
+$f$ is periodic of period $4T_0$, analytic in time and angle,
+and
+\begin{equation}\label{near}
+ f=q_b+\eta Y+\eta^2(B+Z_0)+O(\eta^3),\qquad
+ \|f_s-\delta\eta^2 f_\phi+[f,A(f)]_j\|_2
+                  \le C e^{-c/\eta}.
+\end{equation}
+Here $Z_0$ is fixed, static and antipodally odd. The expansion
+is uniform in actions and time with any fixed number of angular
+derivatives. There is a formal solution to every order with
+these leading terms. For the \emph{exact} transported solution
+$q$ with $q(0)=f(0)$, after decreasing $c$,
+\begin{align}
+ \sup_{|s|\le c_0\eta^{-2}}\|q(s,\phi+\delta\eta^2s,z)
+          - f(s,\phi,z)\|_2 &\le C e^{-c/\eta},\label{track}\\
+ \|q(mT_0)-q(mT_0)\circ H_{m\alpha_\eta}\|_2
+                    &\le C e^{-c/\eta}
+      \qquad (|mT_0|\le c_0\eta^{-2},\ m\in\mathbb Z).\label{multi}
+\end{align}
+Throughout these visits the fields at consecutive times
+$mT_0,(m+1)T_0$ differ by at least $c\eta$ in $L^2(K\times S^2)$
+modulo arbitrary rotations. The field here is $A(q)$.
+If \eqref{weakrange} holds, $Z_0$ necessarily has a nonzero
+azimuthal order-four component.
+\end{theorem}
+
+The construction requires no analyticity in the actions. It
+gives a specific sequence of truncations depending on $\eta$.
+Neither a convergent series nor a zero return defect at fixed
+$\eta$ follows. We first solve the leading system, then give
+the loss estimates and time comparison.
+
+\subsection{Symmetries and a change of coordinates}
+
+Use modes with azimuthal order $m$ and time index $n$ proportional
+to $e^{\ip(m\phi-n\omega s)}$, with real normalized latitude
+factors (choose the same ones for opposite orders).
+Keep real coefficients, equal in opposite modes. Require
+\begin{equation}\label{lattice}
+ m\in 2\mathbb Z,\qquad n\equiv m/2\pmod 2,\qquad
+ l\equiv n+1\pmod 2,\qquad l\ge1 .
+\end{equation}
+The residual has imaginary coefficients with opposite signs
+in opposite modes. The Poisson bracket reverses the product
+parity on the sphere and has zero mean. Thus the restrictions
+are consistent, and the residual has no $(m,n)=(0,0)$ term.
+At each $s=kT_0$ the retained population has reflection
+$H_{k\alpha_0}$ since $m\alpha_0-n\omega T_0\in\pi\mathbb Z$.
+A pullback by the time-dependent angular Hamiltonian flow
+\[
+ P_\eta(s)=\exp(\eta\mathcal G(s))
+\]
+preserves these population and residual symmetries. Indeed
+$\Psi$ in the definition of $\mathcal G$ is odd under simultaneous
+reversal of longitude and time, and its two modes change the
+parities of $l,n$ together under a bracket.
+
+Write $E_\eta$ for the equation residual in \eqref{near}.
+Set
+\[
+ Q=q_b+\eta Y+\eta^2 B,\qquad
+ \Xi=[B,F]_j-\delta\partial_\phi Y,\qquad
+ f=Q+\eta^2 P_\eta u .
+\]
+By \eqref{drift}, $E_\eta(Q)=\eta^3 \Xi$ exactly. Conjugating the
+first-order transport gives
+\begin{align}
+ P_\eta^{-1}(\pa_s+\eta\mathcal D-\delta\eta^2\pa_\phi)P_\eta
+   &=\pa_s+\sum_{k\ge2}\eta^k \mathcal V_k,\label{conj}\\
+ \mathcal V_2&=\left(\frac{\lambda(x^2-y^2)}{2j^2}h'-\delta\right)\pa_\phi .
+ \nonumber
+\end{align}
+Indeed the linear term cancels by $\pa_s\mathcal G=-\mathcal D$.
+The quadratic term before drift is
+$[\mathcal D,\mathcal G]/2$. Each $\mathcal V_k$ is a Hamiltonian
+derivation. Explicitly the added transport on the right is
+\[
+ -\int_0^\eta R_{P_{-t}F}\dd t
+       +\eta R_{P_{-\eta}F}-\delta\eta^2 R_{P_{-\eta}(jz)} .
+\]
+This follows by differentiating the exponential and preservation
+of brackets. In particular it is first order even at high
+orders of the series. The full identity is
+\begin{align}
+ \eta^{-2}P_\eta^{-1} E_\eta(f)
+ &=\eta P_\eta^{-1} \Xi+\pa_s u+\sum_{k\ge2}\eta^k \mathcal V_k u
+   +P_\eta^{-1}[Q,A(P_\eta u)]_j\notag\\
+ &\hspace{12mm}+\eta^2[u,P_\eta^{-1} A(P_\eta u)]_j .\label{trans}
+\end{align}
+
+We solve using power series in $t=\eta^2$ for
+\[
+ u= Z+\eta V+\eta^2 W,\qquad Z=U+j d z .
+\]
+Here $U$ is static with all nonzero orders allowed by
+\eqref{lattice}, $V$ has even degrees, and $W$ odd degrees with
+$n\ne0$. The function $d=d(I)$ lies in a fixed three-dimensional
+space described below. We remove the two resonant kernel
+coordinates of $V$ to fix the wave amplitudes.
+In \eqref{trans} divide the even part by $\eta$ and the odd
+part by $\eta^2$. The result is a system in $t$ without negative
+powers because $A(Z)=0$ and $\pa_s Z=0$. The remaining scalar
+equation is
+\begin{equation}\label{spin}
+ \int jz (P_\eta u)(0)\dd\mu=0 .
+\end{equation}
+This also has only even powers. Indeed $m$ is even, giving
+zero horizontal spin, and $Q$ has zero vertical spin since
+$\int bxy\dd\nu=0$ by orthogonality in the degree-two form.
+Thus \eqref{spin} sets $\int jn f(0)\dd\mu=0$ with $n$ here
+the pole vector. This vector is conserved in the lab frame
+by cyclic integration and rotation invariance of $A$.
+
+\subsection{Inversion of the leading system}
+
+At $t=0$ the equations reduce to
+\begin{align}
+ (\pa_s+\mathcal L)V+\mathcal L\mathcal G Z+\Xi&=0,\label{even0}\\
+ \pa_s W+\mathcal V_2 Z-\mathcal G\mathcal L(V+\mathcal G Z)
+       +[Y,A(V+\mathcal G Z)]_j-\mathcal G \Xi&=0,\label{odd0}\\
+ \tfrac13\int j^2 d\dd\nu&=0 .\label{spin0}
+\end{align}
+In particular the quadratic term in $u$ makes no contribution at
+$t=0$. We prove invertibility also for arbitrary additive right
+sides in these equations with the indicated symmetries and a
+scalar spin row. All operators below use the norm
+\begin{equation}\label{norm}
+ |a|_\rho=\sum_{l,m,n}e^{\rho(l+|n|)}(1+l)^p
+                       \|a_{lmn}\|_{L^\infty(K)},\qquad
+             1\le \rho\le2,\quad p=8 .
+\end{equation}
+Use the sum norm on the unknowns with the usual Euclidean
+norm for the three coordinates. For the static nonzonal
+residual use $\pa_\phi^{-1}$ before measuring.
+
+For $m>0$ the even operator has symbol $\ip(m L_l-n\omega)$.
+Here $n$ is odd. For $l\ge4$ invertibility follows from
+\eqref{gap}, with uniform bounds in \eqref{norm}. Indeed at
+high degree use \eqref{high} and at high time frequency a
+geometric series. Each remaining operator is a scalar plus a
+compact operator on action $L^\infty(K)$, by radial compact
+embedding on the annulus. Its nonzero spectral issue reduces
+to the form operator by interchanging factors. For $l=2$
+the only resonances are $(m,n)=(2,\pm1)$ and conjugates.
+Their real kernel vectors in action are $bx,by$, dual to
+$x,y$, respectively, with nonzero pairings
+$\int bx^2,\int by^2$ by the eigenvalue equations.
+Projection along these vectors leaves a bounded inverse since
+the eigenvalues are simple. We set the corresponding coordinates
+of $V$ to zero. Solve this complementary equation for $V$
+as a bounded affine function of $Z$ and the even data.
+
+Take the static part of \eqref{odd0} with $m\ne0$ and divide by
+$\pa_\phi$. It is independent of $d$ even after substitution
+for $V$. Indeed
+\[
+ \mathcal G(j d z)=d g(x C_++y C_-)
+\]
+and the associated $V$ has the same degree and orders. Applying
+either bracket with a degree-two wave in \eqref{odd0} can only
+give order zero, because the factors at like signs have identical
+latitude profiles. This also removes the direct contribution
+of $-\delta\pa_\phi Y$ in $-\mathcal G \Xi$. Since $\mathcal V_2$ is
+static, the equation for $U$ has the form
+\[
+ (-\delta\,{\rm Id}+\mathcal H) U=\text{known data}.
+\]
+Here $\mathcal H$ is independent of $\delta$ and bounded uniformly
+in \eqref{norm}. In fact the multipliers $h',g$ are fixed
+polynomials, $\mathcal L$ gains two angular powers by
+\eqref{high}, and $\mathcal G$ costs one. The operator
+$[Y,A(\,\cdot\,)]_j$ gains two. Compositions
+$\mathcal G\mathcal L\mathcal G$ and
+$[Y,A(\mathcal G\,\cdot\,)]_j$ are bounded. The harmonic
+estimates justifying these statements are given below.
+The inverse thus exists by a geometric series for $|\delta|$
+larger than a fixed constant. This is a simultaneous solution
+in the full static angular space.
+
+It remains to meet the two resonant projections in
+\eqref{even0} and \eqref{spin0}. The dependence of these rows on
+$d$ is, up to nonzero scalar factors,
+\[
+ \int d x^2\dd\nu,\qquad \int d y^2\dd\nu,\qquad
+ \int j^2 d\dd\nu .
+\]
+For the first two use the displayed formula for
+$\mathcal G(jdz)$ and the left eigenvectors of $L_2$.
+With unit radial modes the sum of the first two functionals
+is the derivative of the tuning constraint. It is independent
+of the third functional, and the direction $d=b$ kills both
+the sum and the third functional but gives opposite nonzero
+values in the first two. Rescaling the modes preserves rank.
+Choose three fixed smooth directions giving an invertible
+matrix. This solves for $d$, then $V$, and finally $W$ by
+$\pa_s^{-1}$ on nonzero time frequencies. The only potentially
+unbounded term $\mathcal V_2 Z$ has no such frequencies. This proves
+a uniform bound for the leading inverse on the scale
+\eqref{norm}, with $\delta$ now fixed.
+
+\subsection{Cost of the higher equations}
+
+We detail the analytic estimates. In the following bounds a
+power gain $a$ raises $p$ in \eqref{norm} to $p+a$. We also
+use $1/2\le\rho\le2$ for evaluating residuals. For two normalized
+spherical harmonics of degrees $l,k$, the product or bracket
+has one azimuthal order and at most $2\min(l,k)+1$ possible
+degrees between $|l-k|$ and $l+k$. The upper bound follows
+from polynomial restriction to the sphere including the
+cross product in the bracket. The lower follows by cyclic
+integration against a harmonic of smaller degree. The sum
+of absolute output coefficients is at most
+$C(1+\min(l,k))$ for products and
+$C(1+\min(l,k))(1+l)(1+k)$ for brackets on $K$.
+Indeed use Cauchy--Schwarz in the output degrees, supremum
+on the lower input and $L^2$ on the other. The supremum of a
+degree-$k$ harmonic and its gradient cost $C(1+k)^{1/2}$ and
+$C(1+k)^{3/2}$ by the addition identity and its differentiated
+version. Since time indices add, these estimates give a Banach
+algebra bound up to a constant, and for the bracket a loss of
+one angular power on the larger input, the lower polynomial
+cost being absorbed by $p$. In particular
+\[
+ |[a,b]_j|_{\rho'}\le C(\rho-\rho')^{-1}|a|_\rho |b|_\rho
+ \quad (1/2\le\rho'<\rho\le2).
+\]
+With one fixed low-degree factor the degree shifts are bounded
+and each bracket costs at most $C(1+l)$ on the other degree.
+These facts prove the fixed-factor estimates above, including
+the case of a loss followed by a gain.
+
+For clarity we bound the power series operators before truncation.
+For $k$ copies of $\mathcal G$ acting on one harmonic of degree
+$l$, the total weighted cost at equal radius is at most
+$C^k(1+l+2k)^k$, by iterating the fixed-factor estimate.
+Consequently $P_\eta$ acts between radii $\rho,\rho'$ by a
+convergent series for $|\eta|<c(\rho-\rho')$. In \eqref{conj}
+only fixed polynomials are pulled back. Their order-$k$
+coefficients have norm $O(C^{k+1})$ even with two extra angular
+powers, by the factorial in the exponential. Thus $\mathcal V_k$ costs
+at most $C^{k+1}/(\rho-\rho')$.
+
+For each fixed coefficient $Q_i$ of $Q$, the coefficient of
+$\eta^k$ in
+\[
+ P_\eta^{-1}[Q_i,A(P_\eta\,\cdot\,)]_j
+\]
+has operator norm, between these radii, bounded by
+\begin{equation}\label{loss}
+ C^{k+1}(\rho-\rho')^{-(k-2)_+} .
+\end{equation}
+For $P_\eta^{-1} A P_\eta$ the exponent is $(k-3)_+$.
+To see this, with $a+b=k$ applications of $\mathcal G$
+on the two sides, use the bound above with an additional
+$1/(a!b!)$. For $l>4k+10$ the intermediate degrees stay
+comparable to $l$, so the middle operator gains the stated
+two or three powers of $1+l$. For $l\le 4k+10$ discard the
+gain and absorb $(C(1+k))^k$ by $k!$ up to an exponential.
+In both cases sum using $\sum_{a+b=k}1/(a!b!)=2^k/k!$ and
+$\sup_{u\ge0}u^h e^{-\gamma u}\le h!\gamma^{-h}$ for integer
+$h\ge0$. This proves the bounds and convergence on fixed
+smaller radii at sufficiently small complex $\eta$.
+
+Let $\mathcal X=(U,d,V,W)$. The coefficient operators of $t^r$,
+$r\ge1$, of the divided equations \eqref{trans}, \eqref{spin}
+with $\mathcal X$ kept fixed are sums of constant, linear and
+bilinear maps of norms at most
+\begin{equation}\label{cost}
+ C^{r+1}(\rho-\rho')^{-2r}.
+\end{equation}
+Indeed in the linear response $k\le 2r+2$ in \eqref{loss}.
+Every transport has just one derivative and no positive-order
+coefficient involves $\pa_s u$. For the quadratic term
+$k\le 2r$ inside the conjugated response. Split the radius
+loss equally for it and the bracket, giving total exponent
+at most $1+(2r-3)_+\le 2r$. In the spin equation use
+$k\le 2r$, and evaluation in time is bounded by the norm.
+All remaining terms are fixed polynomial inputs. This proves
+\eqref{cost}. In particular repeated differentiation of two
+uncontrolled angular derivatives at each \emph{linear} transport
+step has been avoided by \eqref{conj}.
+
+\subsection{Truncation}
+
+The inverse above determines unique formal coefficients
+$\mathcal X_j$ with these choices of complements, by recursion
+in $t$. At each finite order we can start at radius two and use
+a strictly decreasing finite list ending at one. The coefficients
+agree on all common spaces by uniqueness. More quantitatively,
+for $N\ge1$ take $\rho_j=2-j/N$, $0\le j\le N$. We claim
+\begin{equation}\label{factorial}
+ |\mathcal X_j|_{\rho_j}\le C_1^{j+1} N^{2j}.
+\end{equation}
+A contribution from operator $r\ge1$ at step $j$ uses input
+indices summing to $j-r$. All inputs are available at radius
+$\rho_{j-r}$. By \eqref{cost} and the inverse, its operator
+cost is bounded by $C^{r+1}N^{2r}$. Divide the unknown bounds
+by $N^{2j}$. The resulting recursion is majorized coefficient
+by coefficient by the analytic scalar solution near zero of
+\[
+ a(z)=a_0+\frac{C^2 z}{1-Cz}(1+a(z)+a(z)^2)
+\]
+with $a_0$ a bound for the initial inverse. The scalar implicit
+function theorem proves \eqref{factorial}. Taking $N=j$ also
+gives $C_1^{j+1}j^{2j}$ at radius one for $j\ge1$.
+
+Use the polynomials through order $N$ in \eqref{trans}, leaving
+the pullbacks exact. They are bounded at radius one for
+$|\eta|\le c_1/N$ with fixed small $c_1>0$.
+The undivided conjugated residual and the spin error are analytic
+and uniformly bounded on this disk at radius $3/4$, by the
+preceding estimates with fixed radius losses (a time derivative
+also costs a fixed radius loss). All powers through $2N$ vanish.
+By the maximum principle after dividing out the zero, on the
+half disk the errors are bounded by $C 2^{-2N}$. Undoing the
+conjugation costs a bounded factor at radius $1/2$. Choose
+$N=\lfloor c_1/(2\eta)\rfloor$ for small positive real $\eta$.
+Correct any remaining spin at launch by adding a static zonal
+dipole in a fixed direction of nonzero spin to $f$, with
+coefficient of size $O(e^{-c/\eta})$. Its effect on the residual
+has the same bound. The leading expansion in \eqref{near}
+follows from the individual $j^{2j}$ bounds, since for
+$1\le j\le N$ the terms after factoring out $\eta^2$ from
+$\eta^{2j}$ are bounded by $C j^2 (C c_1^2)^{j-1}$ at radius one.
+This proves the formal and approximation assertions.
+
+The static part of \eqref{odd0} in order four has the same
+identity as \eqref{order4}, with the extra term
+$-\delta\pa_\phi Z_0$. Indeed the physical cubic coefficient
+is $V_0+\mathcal G Z_0$, satisfying
+$(\pa_s+\mathcal L)(V_0+\mathcal G Z_0)
+=-\Xi-\mathcal D Z_0$ by \eqref{even0}. Its degree-two terms
+again have no effect in the fourth sine, including those
+arising from the frame speed. If the fourth order of $Z_0$
+were zero then evaluation at $1/\sqrt3$ would again contradict
+\eqref{weakrange}. Thus at such a stream the detuning and the
+additional nonzonal freedom really are both used.
+
+\section{Following the exact transport}\label{stability}
+
+We prove \eqref{track} without requiring a bound on the derivatives
+of the actual population over the comparison interval. Work on
+$K$ throughout. We use the angular Sobolev spaces
+$\mathcal H^r=L^2(K,\dd\nu;H^r(S^2))$ (unrelated to the radial
+spaces $\HH_l$). Define $A$ by zero extension and restriction on
+the action variable. Then
+\begin{align}
+ \|A v\|_{\mathcal H^{r+3}}&\le C\|v\|_{\mathcal H^r},&
+ \|\nabla_n A v\|_\infty&\le C\|v\|_2,\label{energy1}\\
+ \mathcal B(v)&=\langle v,-Av\rangle^{1/2},&
+ \mathcal B(v)&\le C\|v\|_{\mathcal H^{-1}},\qquad
+ \|A v\|_{\mathcal H^1}\le C \mathcal B(v).\label{energy2}
+\end{align}
+In this section $\mathcal B(v)$ denotes a seminorm. The $L^2$ angular
+gain follows from $\|T\|_{\HH_l\to L^2}\le Cl^{-3/2}$.
+For the supremum estimate sum the degree estimates of
+Lemma~\ref{bounds} with the gradient addition bound. The
+per-degree factor is $O(l^{-1})$ against the Euclidean $L^2$
+coefficient norms. Positivity of $-A$ and its degree bounds
+give \eqref{energy2}.
+
+For existence one can use successive transports with the
+preceding population's velocities. Heights stay bounded.
+The angular Lipschitz constant of the velocity is bounded
+on $K$ by the two-circle estimate of \cite[Lemma 6]{chains},
+applied to a finite $L^p$ norm with $p>3$. Thus on each finite
+interval angular gradients of the iterates are bounded by
+the initial bound times a common exponential. The $L^2$
+difference of successive transports is bounded by a fixed
+constant on that interval times the time integral of the
+preceding difference by \eqref{energy1}. Iteration gives
+convergence in continuous time with values in $L^2$.
+The velocities converge uniformly by \eqref{energy1}, hence
+so do the characteristic maps. This gives a transported solution
+with the same finite-interval gradient estimate, unique by
+the difference argument. Higher angular derivatives propagate on every finite interval
+by commuting rotations with $A$ and applying the same two-circle
+estimate to differentiated populations. In the differentiated
+transport at order $a\ge2$ the velocity derivatives through
+order $a$ use population derivatives only through $a-1$.
+Thus the iteration bounds at order $a$ follow by induction and
+Gronwall. The time comparison below is independent of the size
+of these derivative bounds. The estimates can be applied
+directly to these angularly Lipschitz solutions by the
+area-preserving flow identity or by integration by parts.
+
+\subsection{An energy estimate after the pullback}
+
+Denote the exact population expressed in the rotating frame by
+$q^{\rm rot}$. Set
+\[
+ e=P_\eta^{-1}(q^{\rm rot}-f),\qquad
+ A^\eta=P_\eta^{-1} A P_\eta,\quad
+ X=\|e\|_2,\quad O=\|e_o\|_{\mathcal H^{-1}},\quad B_e=\mathcal B(e).
+\]
+The error equation is
+\begin{equation}\label{error}
+ e_s+T_\eta e + L^\eta e+[e,A^\eta e]_j =r,\qquad
+ L^\eta e=P_\eta^{-1}[f,A(P_\eta e)]_j ,
+\end{equation}
+where $\|r\|_2\le C e^{-c/\eta}$, and $T_\eta$ is
+divergence-free transport with coefficients $O(\eta^2)$ in
+angular $C^1$. Indeed use \eqref{conj} and add
+$R_{P_\eta^{-1}(A(f)-\eta F)}$. The latter potential is
+$O(\eta^3)$ in angular $C^2$ by \eqref{near}, \eqref{high}
+and oddness of the second-order terms. The following expansion
+is in operator norm from $L^2$ to $L^2$:
+\begin{equation}\label{linearerr}
+ L^\eta=\mathcal L+\eta
+   \big(\mathcal L\mathcal G-\mathcal G\mathcal L
+               +[Y,A(\,\cdot\,)]_j\big)+O(\eta^2).
+\end{equation}
+In fact $P_t$ is uniformly bounded for small real $t$ on
+$\mathcal H^i$, $|i|\le 3$, by smoothness of its angular flow
+and duality. Each parameter derivative consumes one angular
+derivative. The middle map $[Q_i,A(\,\cdot\,)]_j$ gains two,
+also on inputs in $\mathcal H^{-2},\mathcal H^{-1}$.
+Taylor's integral formula with these estimates on smooth inputs
+and density give the claimed operator remainder. This argument
+does not differentiate the error in the resulting bound.
+Also \eqref{energy1} and the bounded flow derivatives give
+\[
+ \|[e,A^\eta e]_j\|_{\mathcal H^{-1}}\le C X^2,\qquad
+ \|T_\eta e\|_{\mathcal H^{-1}}\le C\eta^2 X .
+\]
+
+With $R=C e^{-c/\eta}$ the comparison inequalities are
+\begin{align}
+ X' &\le C(B_e+\eta X)+R,\label{X}\\
+ O' &\le C(\eta B_e+\eta^2 X+X^2)+R,\label{O}\\
+ B_e' &\le C(\eta O+\eta^2 X+X^2)+R.\label{Be}
+\end{align}
+They hold in the upper derivative or integrated sense in either
+direction of time. For \eqref{X} both transports in \eqref{error}
+drop out and $\|\mathcal L e\|_2\le C B_e$.
+For \eqref{O} the leading operator and $\mathcal L\mathcal G$
+are even-valued. The two remaining linear terms of first order
+have $\mathcal H^{-1}$ norm at most $C B_e$ by
+\eqref{energy2}, including $\mathcal G\mathcal L e$.
+For \eqref{Be} the leading term drops out by
+$\langle A e,\mathcal L e\rangle=0$ since
+$\mathcal L e=-b\pa_\phi A e$. At first order only
+$\mathcal L\mathcal G e_o$ can have nonzero field seminorm.
+Its $L^2$ norm is bounded by $C O$ since $\mathcal G$ maps
+$\mathcal H^{-1}$ to $\mathcal H^{-2}$ and $\mathcal L$
+gains two. Use \eqref{energy2} on the transport and quadratic
+errors. One can differentiate $(B_e^2+\epsilon^2)^{1/2}$ and
+then decrease $\epsilon$ to zero to include the kernel.
+
+Consequently $D=B_e+O+\eta X$, initially zero, satisfies
+\[
+ D'\le C\eta D+C\eta^{-2}D^2+3R .
+\]
+On the interval $D\le\eta^3$ the quadratic term is at most
+$C\eta D$. Gronwall up to $c_0\eta^{-2}$ gives a bound
+$3c_0\eta^{-2}R\exp(C'c_0/\eta)$, strictly improving the
+bootstrap for $c_0$ sufficiently small. This proves
+\eqref{track} since $P_\eta$ is isometric in $L^2$. The
+reflections \eqref{multi} follow from \eqref{lattice}. At
+consecutive visits the leading angular field norms are a
+common positive multiple of $\eta |x-y|$ and $\eta |x+y|$
+on each action, in either order. Their difference in absolute
+value is bounded below by a positive multiple of $\eta$ on
+a smaller overlap patch. Rotations preserve these angular
+norms. Apply the reverse triangle inequality and
+\eqref{near}, \eqref{track}, \eqref{energy1}. This finishes
+the proof of Theorem~\ref{detuned}.
+
+
+\section{Finite visits by a classical star}\label{physical}
+
+We now state separately the physical consequence. In addition to
+the model analysis it uses two local manuscript inputs. We spell
+them out so that the dependence of this result on the earlier
+proofs, especially the singular force estimate, can be checked
+independently. Consider
+\[
+ h_t+v\cdot\nabla_x h+F_h\cdot\nabla_v h=0,\qquad
+ F_h=-\nabla U_h,\qquad U_h=-|x|^{-1}*\int h\,\dd v.
+\]
+Use $\mathfrak r_\alpha(x,v)=(O_\alpha x,-O_\alpha v)$ with
+$O_\alpha=-H_\alpha\in\SO(3)$, where $H_\alpha$ denotes the
+orthogonal reflection in the vertical plane of longitude $\alpha$.
+Thus the pole transforms by $H_\alpha$. Rotations $R$ act on
+populations by simultaneous rotation of position and velocity
+and on forces by $R F(R^{-1}x)$. Write
+\[
+ d(F,G)=\inf_{R\in\SO(3),\,a\in\R^3}
+            \|F-R G(R^{-1}(\,\cdot\,-a))\|_{L^2_x}.
+\]
+Denote the rotation by longitude $\beta$ about the polar axis
+by $R_\beta$. The phase norm is unweighted $L^2_{x,v}$.
+
+\begin{theorem}[Finite physical returns under the two inputs]\label{real}
+Fix the data of Theorem~\ref{detuned} and any negative ceiling
+$e_2>e_0$. There are $c,C,c_0>0$ such that for every small
+fixed $\eta>0$ there is a smooth direction $d_\eta$ supported
+compactly inside the star, with the following property for
+all sufficiently small $\eps>0$ depending on $\eta$.
+The classical solution launched at $h_{\rm in}=f_*+\eps d_\eta$
+has the original connected positive set at launch, the stellar
+mass, zero first moments and spin, and exact initial symmetry
+$\mathfrak r_0$. It can be taken arbitrarily close in $C^1$
+at launch. Throughout $[0,c_0\eta^{-2}/\eps]$ every occupied
+particle stays in $\{E\le e_2\}$. Write $h_m,F_m$ for the
+population and force at $mT_0/\eps$ in this interval. Then
+\begin{align}
+ \|h_m-h_m\circ\mathfrak r_{m\alpha_\eta}\|_2
+      &\le C\eps e^{-c/\eta},\label{physref}\\
+ \|h_{2k}-R_{2k\alpha_\eta}h_0\|_2
+       +\|F_{2k}-R_{2k\alpha_\eta} F_0\|_2
+      &\le C\eps e^{-c/\eta},\label{physreturn}\\
+ d(F_{m+1},F_m)&\ge c\eps\eta .\label{physsep}
+\end{align}
+Indices are restricted to times in the stated interval. In
+particular, for any sufficiently large prescribed integer $N$
+one can require $N$ consecutive changes with separation
+$c\eps/\sqrt N$ and errors in \eqref{physref}--\eqref{physreturn}
+at most $C\eps e^{-c\sqrt N}$, by taking
+$\eta$ a suitable constant times $N^{-1/2}$.
+\end{theorem}
+
+\subsection{The prepared limit and its strong phase version}
+
+Let $\Pi$ be conditional averaging onto the invariants of the
+stellar transport, $\mathcal E=L^2(E<e_0,\dd x\dd v/p_*)$,
+and write
+\[
+ S(q)=q-p_*(1-\Pi)W(q),\qquad W(q)=U_{S(q)},\qquad
+ \Pi W(q)=A(q).
+\]
+The solution here is the one with even spatial potential,
+extended in the phase variable by zero outside the star for
+$S(q)$. These linear maps are bounded into $\mathcal E$ for
+$S$ and $\dot H^1$ for $W$ for mean-free $q$ supported on
+$K$, with input norm $L^2(\mu)$. Indeed the angular average
+of a spatial harmonic on the orbital plane multiplies its
+radial average by $p_l$. The weak potential form is
+$\|\nabla W\|_2^2/(4\pi)-\int p_* |(1-\Pi)W|^2\dd x\dd v$,
+with source $-\int q W\dd x\dd v$. Inserting the radial
+coefficient divided by $p_l$ gives precisely \eqref{form}
+on the even degrees, and the odd populations have zero
+potential. Boundedness follows by the form estimates and
+the spatial Sobolev inequality. The lift commutes with rotations,
+and transforms an $H_\alpha$ reflection on poles to
+$\mathfrak r_\alpha$ on phase space. This follows from the
+definitions, since both transformations preserve invariant
+averaging, with the latter reversing the stellar flow.
+
+Set
+\[
+ C(y)=\int_0^y(e_0-G^{-1}(u))\dd u,\qquad
+ \mathcal P(h)=\int(C(h)-C(f_*)+(E-e_0)(h-f_*))\dd x\dd v .
+\]
+Here $G^{-1}(0)=e_0$ by convention. We use the following
+consequences of the prepared limit of
+\cite[Theorem 3, Sections 4--5 and Proposition 5]{planes}.
+For fixed $M$ take compact classical data of common bounded
+height supported in $\{E\le e_0\}$, with stellar mass, zero
+first moments and simultaneous inversion symmetry, satisfying
+\begin{equation}\label{prepared}
+ (h_{\rm in}-f_*)/\eps\to S(q_0)\ \text{in }\mathcal E,
+ \qquad 2\mathcal P(h_{\rm in})/\eps^2\to\|S(q_0)\|_{\mathcal E}^2,
+ \qquad |q_0|\le C p_* .
+\end{equation}
+Inversion fixes the center of \cite{planes} at zero by local
+uniqueness, taking its center test odd. On $0\le s\le M$
+for $u_\eps(s)=(h(s/\eps)-f_*)/\eps$, the input gives
+uniform phase and field $L^2$ bounds. Every sequence has
+a subsequence with the slow limit $q$ solving \eqref{eq},
+$q(0)=q_0$, and uniform strong field convergence to
+$-\nabla W(q(s))$. At arbitrary $s_i\to s$ on that subsequence
+every weak phase limit is $S(q(s))$. The last assertion is
+the energy equality step in the proof of that proposition.
+In particular the conserved combination
+$2\mathcal P(h)-\|\nabla(U_h-U)\|_2^2/(4\pi)$ and conservation
+of the limiting quadratic form there give
+\begin{equation}\label{saturation}
+ 2\mathcal P(h(s_i/\eps_i))/\eps_i^2
+               \longrightarrow\|S(q(s))\|_{\mathcal E}^2 .
+\end{equation}
+We use this input for $q_0=f(0)$ of Theorem~\ref{detuned}.
+On the regular action patch there is uniqueness by the
+transport argument of Section~\ref{stability}. In detail,
+the bounded weak limit preserves the zero population outside
+$K$ by renormalization in \cite[Section 5]{planes}. Its
+velocity is uniformly Lipschitz in angle on $K$ by
+\cite[Lemma 6]{chains}. Testing against the backward angular
+flow, or disintegrating the weak equation using a countable
+dense family of angular tests, gives the transported solution
+on almost every sphere. Comparing to the angularly Lipschitz
+solution from the chosen launch gives equality by the $L^2$
+difference estimate. Thus the limits are independent of subsequence.
+
+We need the additional assertion
+\begin{equation}\label{strongphase}
+ \sup_{0\le s\le M}\|u_\eps(s)-S(q(s))\|_{L^2_{x,v}}\to0 .
+\end{equation}
+In fact $C''(y)=c_*^{-1/k}y^{1/k-1}/k$ has a strictly positive
+lower bound $\kappa$ on the common height range, enlarged by
+one, by $k>1$ and transport. At any sequence of times as in
+\eqref{saturation}, put $u=S(q(s))$ and take a smooth test
+$w$ compactly supported in $\{E<e_0\}$. Use the convex tangent
+at $f_*+\eps_i w$ with its quadratic lower remainder.
+Outside the star the extra linear term $(E-e_0)h$ is
+nonnegative. Taylor expansion on the test support and weak
+phase convergence give
+\[
+ \kappa\limsup_i\|u_{\eps_i}(s_i)-w\|_2^2
+ \le \|u\|_{\mathcal E}^2-2\langle w,u\rangle_{\mathcal E}
+                      +\|w\|_{\mathcal E}^2 .
+\]
+Approximate $u$ in $\mathcal E$, which controls unweighted
+$L^2$, and use continuity of $S(q(s))$ there. The arbitrary
+sequence argument proves \eqref{strongphase}.
+
+\subsection{A fixed ceiling on any fixed slow interval}
+
+The second input is the dyadic estimate in the proof of
+\cite[Theorem 14, three-dimensional work estimate]{work},
+including the stellar flow bound of \cite[Lemma 19]{windows}.
+We record precisely where the restriction to small multiples of
+$1/\eps$ is removed. Stop at $M/\eps$ or the first contact
+with a fixed intermediate sublevel boundary $E=e_1$,
+$e_0<e_1<e_2$, chosen in the collar in \cite{work}.
+Before stopping, for $g=h-f_*$, we have uniformly
+\[
+ \|g\|_2+\|F_g\|_2\le C\eps,\quad
+ \|\rho_g\|_2+\|F_g\|_{H^1}\le C\eps,\quad
+ \|F_g\|_\infty\le C\eps^{2/3},\quad \|\rho_h\|_\infty\le C .
+\]
+The first two norms follow from the prepared input, the next
+two from bounded support and the Newton multiplier, the last
+two from bounded height and splitting the kernel at
+$\eps^{2/3}$. No conclusion of confinement beyond the stopping
+time has been used.
+
+For any target characteristic $(X,V)$ in the support, and
+dyadic $\eps\le R\le R_0$, the cited shell bound on a block
+$I$ of length at most $L=R^{-1/16}$ is
+\begin{equation}\label{shell}
+ \int_I |V(t)| R^{-2}\int_{|x-X(t)|\le R}
+           |g(t,x,v)|\dd x\dd v\dd t
+       \le C\eps L R^\gamma,\qquad \gamma>0 .
+\end{equation}
+It extends with the same constant to $a\eps\le R\le R_0$
+for any fixed $0<a<1$ once $\eps$ is small depending on $a$.
+Here are the relevant checks on this use of the input. The
+source $p_* v\cdot F_g$ transported on the block costs
+$C\eps |I| L R^{1/2}$ by the $L^6$ force estimate. The
+remaining positive kernel is paired with $|g|$ at block
+start, using its $L^2$ norm. The proof of \eqref{shell} in
+\cite{work} uses bounded densities, the fixed sublevels, and
+closeness to the stellar evolution over a block at scale
+$S_0=R^{1/4}$. The comparison error divided by this scale is
+bounded by $C\eps^{2/3}R^{-3/8}=o(1)$ even at $a\eps$.
+The extra collar for auxiliary trajectories is available since
+$C\eps^{2/3}L=o(1)$. The short and separated encounter bounds
+there use no further relation between $R$ and $\eps$, and no
+absolute starting time. Thus the block proof applies on the
+whole stopped interval. The restriction on the total time
+used in \cite{work} to bound the center displacement is
+unnecessary here by inversion. Its small multiple for final
+absorption is also unnecessary in the argument that follows.
+
+Fix a small distance $\rho>0$. Split the Newton force with
+a smooth radial cutoff leaving the outer kernel zero below
+$\rho$ and unchanged above $2\rho$. The total absolute work of
+the inner part up to any stopped time is at most
+\[
+ C M a + C\eps\sum_{a\eps\lesssim R\lesssim\rho}
+                   (M/\eps+R^{-1/16})R^\gamma .
+\]
+Indeed the ball below $a\eps$ costs $C a\eps$ per unit time
+by the density bound, and complete and incomplete blocks on
+each shell give the sum by \eqref{shell}. Factors of two in
+the dyadic cutoffs are immaterial by using $a/2$ in the
+block argument. Its limsup is bounded by
+$C M(a+\rho^\gamma)$ (increase the constant for the fixed
+$M$ if needed).
+
+The outer kernel is the gradient of a smooth radial potential.
+By \eqref{strongphase}, on this fixed cut its field is
+$\eps$ times a continuous curve of smooth fields from
+$S(q(s))$, plus $o(\eps)$ in supremum. Indeed on the stopped
+support the cutoff force map is bounded from phase $L^2$ to
+spatial supremum. Freeze the curve on each of $J$ equal
+slow subintervals. On a complete or partial subinterval
+the signed work for the frozen field is a potential difference
+of size at most $C_\rho\eps$. The freezing error totals at most
+$CM\omega_\rho(M/J)$ with $\omega_\rho$ a modulus of continuity
+in supremum. First let $\eps\to0$ and then $J\to\infty$ for
+fixed $\rho$. Finally let $a,\rho\to0$. We have proved
+\begin{equation}\label{allparticle}
+ \sup_{(X,V),\,t\ {\rm stopped}}
+ \left|\int_0^t V(u)\cdot F_g(u,X(u))\dd u\right|=o(1).
+\end{equation}
+This is exactly the change in stellar energy. Compactness and
+continuity allow the support closure in this estimate. Since
+$e_1-e_0>0$ there can be no contact, and the estimate holds
+up to $M/\eps$. This step applies to the entire prepared
+sequence, with $M$ fixed before $\eps\to0$.
+
+\subsection{Selection of a smooth launch and comparison of shapes}
+
+\begin{proof}[Proof of Theorem~\ref{real}]
+Fix $\eta$ and set $M=c_0\eta^{-2}$. Approximate $S(f(0))$
+in $\mathcal E$ by smooth interior directions with zero mass,
+first moments and spin. The target has those moments since
+the lift correction is orthogonal to invariants, inversion
+gives the first moments and $f(0)$ has zero spin and angular
+mean. Smooth compact approximation follows by exhaustion.
+Correct the moments with fixed compact interior functions
+since the ten scalar moment polynomials are linearly independent
+on the occupied interior. The corrections tend to zero since
+these linear functionals are continuous in $\mathcal E$.
+Average over simultaneous inversion and $\mathfrak r_0$,
+which commute and preserve the zero moment conditions and
+the target. Write these directions as $d_i$.
+
+For each $d_i$, sufficiently small $\eps$ gives nonnegative
+classical data with exactly the original positive set, both
+symmetries and a common height bound. Classical existence
+follows from \cite{Pf}. We claim that for every $\xi>0$,
+for all large $i$ and then all sufficiently small $\eps$
+depending on $i$, the support stays below $e_2$ and
+\begin{equation}\label{tube}
+ \sup_{0\le s\le M}
+ \big(\|u_\eps(s)-S(q(s))\|_2+
+       \|F_{u_\eps(s)}+\nabla W(q(s))\|_2\big)\le\xi .
+\end{equation}
+Otherwise select indices tending to infinity and arbitrarily
+small violating amplitudes, decreasing to zero and chosen so
+that
+$|2\mathcal P(f_*+\eps d_i)/\eps^2-\|d_i\|_{\mathcal E}^2|\le 1/i$.
+This is possible by Taylor expansion on each fixed interior
+support. The resulting sequence satisfies \eqref{prepared}.
+The prepared field limit, \eqref{strongphase} and
+\eqref{allparticle} contradict the violation. Use
+$\xi=e^{-c/\eta}$ with the exponent in \eqref{track} and
+choose one such $d_i$ for $d_\eta$. There is no claim on its
+derivatives uniform in $\eta$.
+
+The angular approximation in the lab frame has the required
+reflections by \eqref{lattice}, and at $2kT_0$ equals its
+initial value rotated by $2k\alpha_\eta$ by the same lattice
+identity. Apply equivariance, the lift bounds, \eqref{track}
+and \eqref{tube} to get \eqref{physref} and \eqref{physreturn}.
+For adjacent visits, the model gap gives
+\[
+ \inf_{R\in\SO(3)}\|\nabla W(q((m+1)T_0))
+                     -R\nabla W(q(mT_0))\|_2\ge c\eta ,
+\]
+where rotations act on vector fields as defined above.
+Indeed $\|\Pi V\|_{L^2(K\times S^2)}\le C\|\nabla V\|_2$
+by conditional averaging, bounded velocity support and the
+local spatial Sobolev inequality.
+
+It remains to allow translations. The perturbing fields from
+the lift are odd vector fields, as is $F_*$. A potential
+competitor of distance $O(\eps)$ must have $|a|=O(\eps)$
+since the translation difference of $F_*$ is bounded below
+linearly near zero and away from zero elsewhere. For this,
+$F_*\in H^1$ and the Gram matrix of its first derivatives is
+positive definite by radial symmetry and nonconstancy.
+Outside a neighborhood of zero use continuity, absence of a
+nonzero period and decay of correlations at infinity.
+The first variation of the translated $F_*$ is even as a
+vector field, so projecting on odd vector fields leaves only
+$o(\eps)$ from the translation difference. Translating the
+lifted perturbations also costs $o(\eps)$ after their $\eps$
+factor by compactness of the rotation group and the finite list
+of visits for fixed $\eta$. The two errors in \eqref{tube}
+cost at most $2\eps\xi$. Absorb them and the $o(\eps)$
+term into the adjacent gap for sufficiently small $\eta$,
+then sufficiently small $\eps$. This proves \eqref{physsep}.
+\end{proof}
+
+\section{An exponentially small test for exact closure}\label{res}
+
+There is an additional scale for testing exactness. It arises
+even for a prescribed time-dependent Hamiltonian. Take one
+action with $b\ne0$ and $x^2\ne y^2$ (such actions exist under
+\eqref{weakrange}). Fix $z_*\in(0,1)$ in the interior and set
+\[
+ P=8T_0,\qquad
+ a(z)=P\left(\frac{\lambda(x^2-y^2)}{2j^2}h'(z)-\delta\right),
+ \quad \iota=\operatorname{sign} a(z_*),\qquad
+ r=\operatorname{round}\frac{2\pi}{\eta^2|a(z_*)|}.
+\]
+Use $|\delta|$ large enough that $a$ has no zero.
+Here $a'(z_*)\ne0$. Work in the rotating frame.
+Let $M_\eta$ be the angular particle map over $P$ for the comparison
+population in \eqref{near}, using its actual Hamiltonian
+$A(f)-j\delta\eta^2 z$ on the sphere. The comparison population
+need not be transported exactly by this Hamiltonian.
+Angles on the annulus are lifted by following the paths.
+
+\begin{proposition}[One winding]\label{onewind}
+Write $M_\eta^r=(\Theta,Z)$ on this annulus. There is a
+unique nearby periodic graph $z=u(\phi)$ on which
+$\Theta-\phi=2\pi\iota$. Its residual
+\[
+ E(\phi)=Z(\phi,u(\phi))-u(\phi)
+\]
+has mean zero and satisfies
+\begin{equation}\label{tiny}
+ \|E\|_{C^1}\le C e^{-c/\eta^2},\qquad
+ \operatorname{tr}D M_\eta^r(\phi,u(\phi))-2
+                    =\Theta_z(\phi,u(\phi))E'(\phi).
+\end{equation}
+The same result holds for any smooth time-dependent Hamiltonian
+with the same expansion $\eta F-j\delta\eta^2 z+O(\eta^3)$
+on $[0,P]$ in a common complex neighborhood of the real annulus,
+with the maps defined globally on the real sphere. If two
+reflections at $0,T_0$ with planes $0,\alpha_\eta$ hold for
+an exact solution with such a field, and the initial population
+has nonvanishing latitude derivative there, $E$ must vanish
+identically. Thus a periodic point on this graph whose return
+derivative has trace different from two rules out that exact
+solution.
+\end{proposition}
+
+\begin{proof}
+Equation \eqref{conj} gives on a fixed complex neighborhood
+\[
+ M_\eta(\phi,z)=(\phi+\eta^2 a(z),z)+O(\eta^3).
+\]
+Indeed the flow in the transformed coordinates has this
+time-$P$ expansion, and the same near-identity coordinate
+change at both ends leaves the quadratic term unchanged.
+The remaining Hamiltonian term is uniformly $O(\eta^3)$
+with derivatives on smaller neighborhoods. The comparison
+field has this analyticity by the exponential harmonic weights
+and \eqref{high}. For a direct justification, harmonics at
+complex angles near a real latitude can be evaluated by
+two complex rotations of a fixed pole. Each infinitesimal
+unit rotation in degree $l$ has operator norm at most $l$
+by conjugacy to the longitude generator. Thus complex rotation
+through a small imaginary angle $h$ costs at most $e^{l|h|}$,
+in addition to the real evaluation bound.
+
+For $i\le r$, the iterates differ from
+$(\phi+i\eta^2 a(z),z)$ by $O(\eta)$ on a smaller fixed
+complex strip and disk about $z_*$. Indeed the model iterates
+remain in the original neighborhood by shrinking the imaginary
+widths, since $r\eta^2$ is bounded and $a$ is real on the
+real axis. At each step the error grows by a factor at most
+$1+C\eta^2$ plus an additive $C\eta^3$. Induction with
+a fixed margin gives the claim, also with first derivatives
+on smaller sets by Cauchy's estimate. For $i=r$ the angle
+increment at $z_*$ is $2\pi\iota+O(\eta)$, and its latitude
+derivative is bounded away from zero. Solving the angular
+equation gives a holomorphic graph $u=z_*+O(\eta)$ on a
+fixed strip. For instance iterate the equation using the
+constant inverse derivative $1/(r\eta^2 a'(z_*))$ on a
+sufficiently small disk. Contraction and uniqueness give
+periodicity and reality.
+
+The map sends this graph onto the graph of $u+E$.
+It preserves area, and sends the lower cap to the lower
+cap of the image since its derivative in the oriented graph
+parameter maps to the increasing graph direction. Equality
+of cap areas gives $\int E\dd\phi=0$. If $E$ is nonzero it
+has at least one zero, hence a periodic point. The $r$ points
+of that orbit are distinct since the lifted winding is
+$\iota=\pm1$. They remain in the real annulus by the iterated
+estimate, and all lie on the same graph by commutation of
+the lifted iterates and uniqueness of the angular equation.
+Their longitudes are therefore $r$ distinct zeros of $E$.
+
+A holomorphic function bounded by $C$ in $|\Im\phi|<s$
+with these zeros $p_i$ in $[0,2\pi)$ is bounded at any point
+of $0\le\Re\phi\le2\pi$, $|\Im\phi|\le s/2$ by
+\[
+ C\prod_{i=1}^r
+ \left|\tanh\left(\frac{\pi(\phi-p_i)}{4s}\right)\right|
+ \le C\theta^r,\qquad 0<\theta<1 .
+\]
+In fact each factor maps the strip to the disk and removes
+one zero by Schwarz's lemma without increasing the bound
+on the quotient. The uniform strict bound follows on this
+compact rectangle. A smaller strip and Cauchy's inequality
+prove the norm estimate in \eqref{tiny}. Differentiating the
+angular equation gives $u'=(1-\Theta_\phi)/\Theta_z$.
+Substitute in $E'$ and use $\Theta_\phi Z_z-\Theta_z Z_\phi=1$
+to obtain the trace formula, even off the periodic points.
+
+Finally two exact reflections imply relative rotation by
+$2\alpha_\eta$ after $2T_0$ by time reversal and uniqueness.
+After $P$ the net rotation in the rotating frame is
+$8\alpha_0=2\pi$. Thus the initial population is invariant
+under $M_\eta$ and its iterates. On the angular graph the
+endpoints have equal longitude, so strict latitude monotonicity
+forces equal latitude. This proves the last assertion.
+\end{proof}
+
+
+\begin{corollary}[Sensitivity in an analytic neighborhood]\label{sens}
+For two such Hamiltonians with supremum difference
+$0<\Delta\le\eta^3$ on the common complex domain, uniformly
+over the time interval, the two residuals satisfy
+\[
+ \|E_1-E_0\|_{C^1}\le C\eta^{-3}\Delta\, e^{-c/\eta^2},
+\]
+with possibly smaller $c>0$ determined by the common bounds.
+\end{corollary}
+
+\begin{proof}
+Interpolate by $H_\tau=H_0+\tau\eta^3(H_1-H_0)/\Delta$,
+$|\tau|\le 2$. For real $\tau$ the preceding proof gives the
+uniform exponential estimate, including on a smaller complex
+longitude strip. For complex $\tau$ the flow and graph estimates
+through the contraction step apply unchanged and give bounded
+holomorphic dependence there, without using the cap argument.
+Hence there is a uniform second derivative bound in $\tau$
+on $|\tau|\le 3/2$. For $0\le\tau\le1$ estimate the first
+derivative by a forward difference with step
+$\exp(-c/(2\eta^2))$ and use the second derivative bound for
+the remainder. This gives the exponential estimate with half
+the exponent, also in $C^1$ by shrinking the longitude strip.
+Integrate up to $\Delta/\eta^3$.
+\end{proof}
+
+The scale in \eqref{tiny} is smaller than the truncation
+accuracy in \eqref{near}. In particular a measured nonzero
+splitting of the comparison map alone does not exclude a
+corrected solution. Conversely finding individual periodic
+points is automatic and does not verify exact closure.
+
+\section{Checks on the calculation}
+
+No numerical limit is used to infer a theorem. The accompanying
+scripts test intermediate identities and a finite angular model.
+We include the control in which the cubic compatibility conditions
+are solved again after suppressing the nonzonal static term.
+
+\paragraph{Radial and algebraic checks.}
+For $k=3/2$, \texttt{turns.py} uses the two turning coordinates
+on a numerical Lane--Emden solution. With the action amplitude
+chosen to normalize the leading endpoint moment, it applies the
+unscreened degree-two Green kernel to the adjoint average and
+averages the result over a test orbit. At frequency 320 the
+ratios to the predicted leading terms are $1.0099-0.0109\ip$
+and $1.0101-0.0047\ip$. This checks the principal term of
+\eqref{wave}, omitting the reduced spectral inverse and the
+lower-order stellar response. With three sampled upper turns,
+\texttt{moments.py} tests the simultaneous moment subtraction
+using $T1$ and $T(r^2)$. The last frequency doubling gives
+powers $0.50,1.51,2.54$ before cancellation, after imposing
+the two leading moments and after the first correction. With
+the sign reversed the last power stays at $1.51$.
+The Laurent polynomial calculation in \texttt{zero.py} takes
+the unaveraged brackets through the projection in
+\eqref{localforce}. It gives coefficient $8\sqrt3/9$ after
+factoring out $\lambda bxy(x^2-y^2)/j^3$ at the positive node.
+
+\paragraph{A return in the truncated equation.}
+On each of two radial meshes, \texttt{detune.py} builds the
+polarized form, tunes three patches with four nodes apiece
+and projects the rotating equation \emph{before} applying
+$P_\eta$. It solves the two resonant projections, spin and
+static quartic equations simultaneously. At $\delta=6\lambda$
+the norm of the next two rows in degree drops from about
+$8.4\cdot10^{-7}$ at odd cutoff 5 to $1.3\cdot10^{-11}$ at
+cutoff 13. Reversing the drift sign in the residual leaves
+more than $5\cdot10^{-5}$. No finite choice of $\delta$
+is certified for the continuous operator by this experiment.
+
+Using the launch through cubic order, \texttt{shot.py}
+integrates the projected nonlinear transport in the original
+longitude. The table gives the defect at $T_0$ on the
+260-cell mesh with odd degrees through 9 and even through 10.
+The last column drops $U$ while solving again for $d$ and the
+cubic term. All values are coefficient norms in the finite
+model, with action weights included in the populations.
+\begin{center}
+\small
+\begin{tabular}{rccc}
+\hline
+$\eta$ & All orders, corrected & Fourth order, corrected
+ & Fourth order, zonal only\\
+\hline
+$0.04$ & $4.86\cdot10^{-9}$ & $3.71\cdot10^{-11}$ & $4.28\cdot10^{-9}$\\
+$0.02$ & $1.52\cdot10^{-10}$ & $5.76\cdot10^{-13}$ & $2.66\cdot10^{-10}$\\
+$0.01$ & $4.74\cdot10^{-12}$ & $8.99\cdot10^{-15}$ & $1.66\cdot10^{-11}$\\
+\hline
+\end{tabular}
+\end{center}
+The observed powers near five for the total defect and six
+for its fourth harmonic check the first solved coefficients.
+This integration does not test the exponential estimate, the
+continuum genericity theorem, or the physical limit in
+Section~\ref{physical}.
+
+
+\paragraph{Precision control.}
+In \texttt{winding.py} the cylinder map is
+$\phi'=\phi+(2\pi+z)/r$, $z'=z+\kappa\sin\phi'$ with
+$\kappa=1/(2r^{3/2})$. A second test first subtracts
+$\kappa\sin\phi$ from $z$, giving an integrable conjugate
+of a twist. With 146 decimal digits the first map at $r=28$
+gives a trace difference about $4.2\cdot10^{-84}$ at the
+periodic orbit starting on longitude zero. The second has
+graph residual below $10^{-128}$ at the sampled phase.
+These are controls on the test in Proposition~\ref{onewind}.
+Neither map represents the stellar field.
+
+\section{Limits of the result}
+
+The obstruction concerns a rational angle and a specified
+quadratic launch expansion. It allows a fixed smooth-angular
+odd second coefficient, with no compactness conclusion for
+sequences of increasingly rough coefficients. At a detuned
+angle we have no lower bound on the remaining defect. A
+single one of the constructed launches is controlled only up
+to a finite time. Sending $\eta$ to zero increases the number
+of visits while shrinking the field gap. It cannot give one
+orbit with a fixed gap along an unbounded sequence of times.
+
+An exact second reflection in this model would still require
+a separate argument to lift it to a recurrent classical solution
+in six-dimensional phase space. The equation of orbital planes
+is a secular model (see also \cite{KT} for related orbit
+averaging). The physical comparison fixes $\eta$ and the entire list
+of visits before choosing the smooth direction and reducing
+$\eps$. It has no quantitative lower bound on the permitted
+$\eps$. The forward relaxation problem for one uniformly confined classical
+star remains open.
+
+\begin{thebibliography}{9}
+\bibitem{Pf}
+K. Pfaffelmoser, \emph{Global classical solutions of the
+Vlasov--Poisson system in three dimensions for general initial data},
+J. Differential Equations 95 (1992), 281--303.
+\href{https://doi.org/10.1016/0022-0396(92)90033-J}{doi:10.1016/0022-0396(92)90033-J}.
+\bibitem{windows}
+Forward XII, \emph{Damping on all time intervals near a compact
+star}, local manuscript, December 2026, Lemma 19.
+\bibitem{work}
+Forward XIII, \emph{Beyond inverse amplitude in a gravitating star},
+local manuscript, December 2026, proof of Theorem 14.
+\bibitem{planes}
+Forward XIV, \emph{Secular evolution of orbital planes in a self-gravitating star},
+local manuscript, December 2026, Theorem 3 and Proposition 5.
+\bibitem{chains}
+\emph{Particle chains and orbital planes},
+local manuscript, December 2026, Lemmas 6 and 11,
+Theorem 13 and Proposition 14. The source accompanies this paper.
+\bibitem{KT}
+B. Kocsis and S. Tremaine,
+\emph{A numerical study of vector resonant relaxation},
+\href{https://arxiv.org/abs/1406.1178}{arXiv:1406.1178}.
+\end{thebibliography}
+
+\end{document}

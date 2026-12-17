@@ -1,0 +1,563 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.96in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{145566}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Low temporal frequencies of the nonlinear gravitational field}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\color{ink}Low frequencies throughout the star}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\,d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\pa}{\partial}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\SO}{\mathrm{SO}(3)}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\osc}{\operatorname{osc}}
+\DeclareMathOperator*{\esssup}{ess\,sup}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\divv}{\operatorname{div}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dt}{\partial_t}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\av}{\mathop{\ooalign{$\int$\cr\hidewidth$-$\hidewidth\cr}}}
+\newcommand{\smashint}{\int_{\R^3}}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\newcommand{\flow}{\Phi}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\wt}{\mathfrak w}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\proj}{\mathsf P}
+\newcommand{\LJ}{\mathsf J}
+\newcommand{\EE}{\mathfrak D}
+\begin{document}
+\thispagestyle{plain}
+{\noindent\color{ink}\sffamily\small TRACK A \hfill FULL THREE DIMENSIONS \quad / \quad FOR REVIEW}
+\begin{center}
+{\LARGE\bfseries Low temporal frequencies of the nonlinear\\[2pt] gravitational field}
+\end{center}
+
+\noindent
+A slowly moving dipole can resemble a translation. After fixing the
+center, we show that sufficiently low temporal frequencies of the
+dipole take at most an $O(\eps^{1/6})$ fraction of the integrated field error for
+small near-stellar solutions, up to a vanishing endpoint cost.
+This holds in the force $L^2$ norm on the entire space, with no
+restriction to a shell or to a finite number of radial profiles.
+For the spherical part we obtain the same estimate for filters
+vanishing at frequency zero. The equations and populations are fully
+three-dimensional. The result concerns an interval on which a stated
+energy ceiling holds. We also give a sufficient observation before
+first loss that implies this ceiling for all time.
+
+\section{Estimate and consequences}
+
+Let $f_*=G(E_*)=c_*(e_0-E_*)_+^k$, $1<k<7/2$, be an isotropic
+Lane--Emden star without a point mass. Its particle energy is
+$E_*=|v|^2/2+U_*(x)$. The potential vanishes
+at infinity, $e_0<0$, and the surface has radius $R_*$.
+Fix
+\begin{equation}\label{eq:cap}
+ e_0<e_a<e_b<e_0/2.
+\end{equation}
+Take a nonnegative classical solution of
+\[
+ \pa_t f+v\cdot\nabla_x f+F_t\cdot\nabla_v f=0,\qquad
+ F_t=-\nabla U_t,\quad \Delta U_t=4\pi\rho_t,\quad
+ \rho_t=\int f_t\dd v,\quad U_t(\infty)=0.
+\]
+Use a fixed compact launch box, stellar mass, zero first spatial
+moment and zero total momentum. Let $\|f_0-f_*\|_\infty\le\eps$.
+We consider bounded intervals $I$ on which $E_*\le e_a$ on the
+support. No hypothesis on growing derivatives of $f_t$ will be made.
+Write $u(t)=U_t-U_*$, $b(t)=-\nabla u(t)$, $g_t=f_t-f_*$ and
+$\|u\|_\HH=\|\nabla u\|_2/\sqrt{4\pi}$ on $\HH=\dot H^1(\R^3)$.
+Write $\proj_j$ for spatial angular projection of a potential to
+degree $j$ and use $\widehat h(\omega)=\int e^{-i\omega t}h(t)\dd t$.
+
+\begin{theorem}\label{th:main}
+There is $\omega_c>0$, depending on the star and ceilings, with
+the following property. Fix real even Schwartz filters $\kappa_j$
+whose transforms are smooth and supported in $(-\omega_c,\omega_c)$,
+with $\widehat\kappa_0(0)=0$. There is no condition at zero
+for the dipole filter $\kappa_1$. Then
+\begin{equation}\label{eq:main}
+ \sum_{j=0}^1\int_\R
+   \|\kappa_j*(\ind_I\proj_j u)(t)\|_\HH\dd t
+ \le C\eps^{1/2}+C\eps^{1/6}\int_I\|u(t)\|_\HH\dd t .
+\end{equation}
+Constants are independent of the location and duration of $I$.
+There is also a time-local form. For $I=[p,q]$, any fixed $m>1$,
+$w_m(t)=(1+|t|)^{-m}$ and either degree,
+\begin{align}
+ \|\kappa_j*(\ind_I\proj_j u)(t)\|_\HH
+ &\le C_m\eps^{1/2}(w_m(t-p)+w_m(t-q))\nonumber\\
+ &\quad+C_m\eps^{1/6}\int_I w_m(t-s)\|u(s)\|_\HH\dd s .
+ \label{eq:point}
+\end{align}
+All angular orders and temporal frequencies are allowed on the right.
+\end{theorem}
+
+\begin{corollary}\label{co:imp}
+Denote the left side by $A(I)$. For a fixed $\beta>0$ and sufficiently
+small launches the following implications hold.
+\begin{enumerate}
+\item On a solution satisfying the ceiling for all future times,
+if $\beta\int_0^T\|u\|_\HH\dd t\le C+A([0,T])$ for every $T$,
+with $C$ finite, then the force converges to the original star
+in $L^2$ and uniformly. In particular a nonzero periodic field
+error supported only on these two angular degrees and temporal
+frequencies where the corresponding filter transform equals one
+is impossible.
+\item Suppose $E_*\le e_a-\Delta$ on the initial support for fixed
+$\Delta>0$. Let $\tau$ be first attainment of $e_a$ there along
+the particles. For global classical solutions compact on finite
+intervals, it suffices to have
+\[
+ \beta\int_K^T\|b(t)\|_\infty\dd t\le\eta+A([K,T])
+ \qquad(K<T<\tau)
+\]
+with $\eta$ sufficiently small, $K$ fixed before choosing the launch
+tolerance. Then $\tau=\infty$, all particles stay in a fixed box,
+the force converges as above and individual stellar and instantaneous
+energies converge uniformly over the launch support.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}[Deduction]
+In the first case absorb the integral on the right of
+\eqref{eq:main}. Time integrability of $\|u\|_\HH$ implies convergence
+since the compact bounded current gives a bounded time derivative
+of the force in $L^2$ by the continuity equation and Poisson.
+Bounded compact densities give uniform precompactness of forces
+by splitting the kernel at small radius and using the common
+$O(|x|^{-2})$ tail, hence uniform convergence. For the periodic
+case convolution on the full line reproduces each component.
+Truncation loses at most a constant in the integrated norm on
+$[0,T]$ by the finite first absolute moments of the kernels and
+boundedness of the periodic signal.
+
+In the second case $\|u\|_\HH\le C\|b\|_\infty$ on this class.
+Indeed Poisson bounds the exterior by the interior in energy, as
+made precise just below. Hence the second test gives an arbitrarily
+small bound on $\int_K^T\|b\|_\infty$ by absorption. On the fixed
+prefix $\|b\|_\infty=o_\eps(1)$ before loss by Section~2. Thus
+$\dot E_*=v\cdot b$ and bounded speeds up to loss first give
+$\tau>K$ and then exclude a finite $\tau$ by continuity. This
+also gives uniform convergence of individual $E_*$. Force convergence
+implies uniform potential convergence by the common spatial bounds
+and compactness, proving the remaining claim.
+
+For the exterior estimate choose a ball of fixed radius containing
+both supports. Each component of $b$ is harmonic outside, with zero
+mean on enclosing spheres by the exterior expansion and decay
+$O(|x|^{-2})$. Equivalently each exterior spherical harmonic
+coefficient of degree $l$ decays from the boundary by the factor
+$(R/|x|)^{l+1}$, and $l=0$ is absent by the decay. Parseval and
+radial integration bound the exterior squared norm by
+$C R^3\|b\|_\infty^2$.
+\end{proof}
+
+\section{Phase proximity and orbital geometry}
+
+\paragraph{A fixed slice.}
+On the stated energy ceiling the physical and stellar supports
+lie in one fixed compact box. By Lemou, M\'ehats and Rapha\"el
+\cite[Theorem 1.2]{LMR}, $\|g_t\|_1=o_\eps(1)$ there. In detail
+apply their normalization to $4\pi f$. The compact launch box
+and uniform smallness give their required $L^1$ proximity,
+upper energy tolerance and height bound. The equilibrium is
+continuous, strictly decreasing in energy below its negative
+cutoff and $C^1$ there. Their conclusion allows a translation.
+Overlap bounds the translation, and testing first moments on the
+resulting common box makes it $o_\eps(1)$. The transported height
+and the velocity bound give uniform density bounds. Kernel
+splitting gives $\|b(t)\|_\infty=o_\eps(1)$.
+
+We record the quantitative version needed here:
+\begin{equation}\label{eq:phase}
+ \|u(t)\|_\HH+\|g_t\|_2\le C\sqrt\eps .
+\end{equation}
+Indeed the preceding proximity also gives $\|u(t)\|_\HH=o(1)$
+by Poisson pairing against the density difference. Thus (3.2) of
+\cite{LMR} holds. Their inequality (4.4) bounds the squared field
+distance to a translate by $C\eps$: the conserved energy error
+is $O(\eps)$ by the launch box, and the $L^1$ distance between
+decreasing rearrangements is at most the initial $L^1$ error by
+volume transport and layer cake. The potential sup norm is bounded.
+The selected translates are bounded by proximity to the nonzero
+stellar field and decay of correlations at infinity. Testing the
+density difference against a cutoff of $x$ containing both supports
+now bounds displacement by $C\sqrt\eps$ by Poisson duality. Removing
+this translation costs $O(\sqrt\eps)$ in field norm since the
+stellar Hessian belongs to $L^2$.
+
+For the phase estimate add the Casimir
+$\int Q(f)\dd z$ to the energy and subtract $e_0$ times the mass,
+where $Q(0)=0$ and $Q'(u')=(u'/c_*)^{1/k}$. The change from the
+stellar value is still $O(\eps)$ by conservation and the initial
+height and support bounds. Its expansion at $f_*$ is
+\[
+ \int(E_*-e_0+Q'(f_*))g_t\dd z
+ +\int[Q(f_t)-Q(f_*)-Q'(f_*)g_t]\dd z
+ -\tfrac12\|u(t)\|_\HH^2 .
+\]
+The first integral is nonnegative by the cutoff law. The second
+controls $\|g_t\|_2^2$ since $Q''$ has a positive lower bound
+on the positive bounded height range. This proves \eqref{eq:phase}
+without late pointwise phase proximity.
+
+Take a smooth radial compact cutoff $\chi$ equal to one near the
+spatial box and define
+\[
+ X_j=\{h\in\proj_j\HH:\ \ang{\Delta h,\chi x_i}=0,\ i=1,2,3\}.
+\]
+Then $\proj_j u(t)\in X_j$ since the three cutoffs have degree one.
+Let $\wt=-G'(E_*)$, and denote the phase average of $h(x)$ at fixed
+energy by $M_h(E_*)$. It uses spatial weight $\sqrt{(E_*-U_*(x))_+}$
+with the energy parameter held fixed. The projected Hessian of
+\cite[Proposition 3.6 and (3.29)]{LMR} gives
+\begin{equation}\label{eq:gap}
+ \|h\|_\HH^2-\int \wt\,|h-M_h|^2\dd z\ge c\|h\|_\HH^2
+             \qquad(h\in X_j),\qquad z=(x,v).
+\end{equation}
+Indeed divide that quadratic form by $4\pi$. Its kernel consists
+of translations, with a gap on their orthogonal complement in
+$\HH$. The three continuous defining functionals divided by $4\pi$
+take values $-M_*\delta_{il}$ on $\pa_l U_*$, with $M_*$ stellar mass.
+Thus the norm of the orthogonal component is at least a fixed
+multiple of the whole norm on the slice.
+
+\paragraph{Uniform frequencies.}
+Use the stellar flow $\flow^s$ on the compact invariant set
+$\EE=\{E_*\le e_b\}$ with generator
+$D=v\cdot\nabla_x-\nabla U_*\cdot\nabla_v$.
+Write $r=|x|$, $J=|x\times v|$, $M(r)=r^2 U_*'(r)$ and
+$E_c(r)=U_*(r)+rU_*'(r)/2$. For $r>0$,
+\[
+ E_c'(r)=(M+rM')/(2r^2)>0,\qquad E_c(R_*)=e_0/2.
+\]
+Consider first noncircular trajectories with $J>0$.
+For $y=r^2$ the radial equation is
+\[
+ \dot y^2=4g(y),\quad
+ g(y)=2y(E-U_*(\sqrt y))-J^2,\quad
+ g''(y)=-\frac{M+rM'}{2r^3}.
+\]
+Here $E$ is the stellar energy and $g$ is local notation.
+The last derivative extends to zero and is strictly negative with
+uniform bounds on our compact range. With roots $a<b$ write
+$g(y)=(y-a)(b-y)C(y)$ and extend $C$ to $y=0$.
+It is minus the second divided difference of $g$ at $a,b,y$,
+continuous also at repeated nodes by integrating $g''$ over a
+simplex, and bounded above and below by positive constants.
+In particular $J^2=abC(0)$. The radial period and angle advanced
+over it are
+\[
+ T=\int_a^b\frac{\dd y}{\sqrt{g(y)}},\qquad
+ \Delta=J\int_a^b\frac{\dd y}{y\sqrt{g(y)}} .
+\]
+Thus $T$ stays between positive constants. Also $\Delta\to\pi$
+when $a\to0$. Indeed the measure
+\[
+ \frac{\sqrt{ab}\dd y}{\pi y\sqrt{(y-a)(b-y)}}
+\]
+is a probability by the elementary cosine substitution and
+concentrates at zero (its mass on $y\ge\eta$ is at most
+$\sqrt{ab}/\eta$).
+Average $\sqrt{C(0)/C(y)}$ against it and use uniform continuity.
+
+For $J>0$ the Binet equation in the planar azimuth $\theta$ is
+$(1/r)''+1/r=M(r)/J^2$. The derivative of $1/r$ solves the linear
+equation with coefficient $1+r^2 M'(r)/J^2\ge1$, strictly larger
+on part of every half oscillation since the inner turn lies below
+the circular radius at this energy and hence below $R_*$. Consecutive
+zeros are less than $\pi$ apart. For instance the angle of
+$(w',w)$ for this derivative $w$ increases at speed
+$1+(r^2 M'/J^2)w^2/(w'^2+w^2)$. Hence $\Delta<2\pi$.
+When $a,b$ merge at positive radius the integral above tends
+to $2\pi/\sqrt{1+rM'/M}<2\pi$ by the value of $g''$ and
+$J^2=rM$. These limits, strict positivity of the advance and
+compactness give
+\begin{equation}\label{eq:omega}
+ 0<c_0\le\Delta\le 2\pi-c_0 .
+\end{equation}
+No uniformity in the stellar index is asserted.
+
+\begin{lemma}\label{lm:poly}
+$\sup_{\EE}\|D_z\flow^s\|\le C(1+|s|)^5$.
+\end{lemma}
+\begin{proof}
+At an ordinary orbit as above let $Q$ rotate around its angular
+momentum by $\Delta$, acting on both $x,v$. Then $\flow^T z=Qz$.
+Let $P=Q^{-1}D_z\flow^T$ at this point, with time held fixed in
+the derivative. The map $z\mapsto(E_*,x\times v)$ has rank four:
+the last three rows are independent when $x,v$ are independent,
+and the first is in their span only for circular motion, by
+$\nabla U_*=v\times a$, $v=a\times x$ for some $a$.
+On the quotient by the kernel of this differential, $P$ acts as
+$(1,Q^{-1})$ by conservation. The two-dimensional kernel is spanned
+by the flow direction and the infinitesimal rotation around angular
+momentum. These are independent off circularity and both are fixed
+by $P$. Thus all eigenvalues have modulus one. The norm of $P$ and
+its inverse are uniformly bounded by the finite time variation
+equation. Triangularize unitarily over the complex numbers. A product
+of triangular factors uses at most five strictly upper moves per
+entry, giving $\|P^n\|\le C(1+|n|)^5$ also for negative $n$.
+Equivariance gives $D_z\flow^{nT}=Q^nP^n$ at this point, with no
+derivatives of $T$ or $Q$. The bounded remainder time and the period
+bounds finish the estimate. For fixed $s$ extend to all states by
+density and continuity.
+\end{proof}
+
+\section{A free inverse and its velocity derivative}
+
+Use the restriction $\LJ h(z)=h(x)$ into $L^2(\EE)$, bounded by
+Sobolev on the common ball. Along each ordinary orbit, $\LJ h$
+of degree zero is periodic with period $T$.
+For degree one write $h=\sum a_i(r)x_i/r$. In a fixed orbital plane
+the azimuth is $\Delta s/T$ plus a $T$-periodic function of time.
+Hence the only possible frequencies for degree one are
+$(2\pi n\pm\Delta)/T$, for $n\in\mathbb Z$. First use smooth spatial
+tests, so the decompositions also follow by periodic approximation.
+The ordinary trajectories have full phase measure, since $J=0$
+and the circular locus have measure zero.
+By \eqref{eq:omega} and the period bounds, for both degrees all
+nonzero frequencies have magnitude at least $4d$ for some $d>0$,
+and degree one has no zero frequency.
+
+Choose a real smooth even cutoff $p$ equal to one on $[-2d,2d]$
+and supported in $(-3d,3d)$. Use flow convolution
+$h\mapsto\int k(s)(\LJ h)(\flow^s z)\dd s$, with the symbol
+$\int k(s)e^{i\nu s}\dd s$ in the following two cases:
+\begin{equation}\label{eq:mult}
+ p(\nu)\quad\text{for }\PP h,\qquad
+ \frac{1-p(\nu)}{i(\nu+\omega)}\quad\text{for }R_\omega h,
+ \qquad |\omega|\le d .
+\end{equation}
+Use the zero extension near the would-be pole. The kernels and all
+their $\omega$ derivatives are integrable with every polynomial
+weight, uniformly. Indeed each symbol and all its frequency
+derivatives are in $L^2_\nu$ with uniform bounds, so use Plancherel
+and Cauchy--Schwarz. Thus $\PP h$ is the invariant part on these
+degrees, zero for degree one. In particular
+\begin{equation}\label{eq:solve}
+ D\PP h=0,\qquad (i\omega+D)R_\omega h=\LJ h-\PP h .
+\end{equation}
+The assertion about the invariant part follows also by taking the
+long time mean on each orbit. The second identity follows directly
+by integration against the symbol, or by distributional differentiation
+of the convolution in $s$. Flow invariance of phase volume, the
+spatial $H^1$ bound on the box and Lemma~\ref{lm:poly} give bounded
+maps into $H^1(\EE^\circ)$, smooth in operator norm in $\omega$.
+The identities extend by density. The invariant part acts as an
+orthogonal projection on these inputs with the weight $\wt$:
+convolution by the real even kernel is self-adjoint on the weighted
+space and fixes invariants. In particular
+\begin{equation}\label{eq:proj}
+ \int\wt |\LJ h-\PP h|^2\dd z
+       \le \int\wt|\LJ h-M_h|^2\dd z
+\end{equation}
+since $M_h$ is invariant.
+
+\begin{lemma}[Velocity derivative on a small phase population]\label{lm:compact}
+Let $G_1$ be bounded by a fixed constant on $\EE$, with
+$\|G_1\|_2\le C\sqrt\eps$. For $A=\PP,R_\omega$ and each fixed
+frequency derivative of these operators,
+\begin{equation}\label{eq:prod}
+ \|G_1\nabla_v Ah\|_{L^2(\EE)}
+       \le C\eps^{1/6}\|h\|_\HH .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Partition the flight times into intervals $J$ of fixed small length
+$h_0$. Each differentiated integral on $J$ is a sum of terms
+\[
+ \int_J k(s)c(s,z)q(X^s(z))\dd s,\qquad
+ X^s=\pi_x\flow^s,\quad |c|\le C(1+\sup_J|s|)^5
+\]
+with $q$ a component of $\nabla h$, by Lemma~\ref{lm:poly}.
+Square the weighted norm. For $|s-t|<\eta$ the spatial and velocity
+integral of $|G_1|^2|q(X^s)q(X^t)|$ is bounded by $C\|q\|_2^2$ by
+volume preservation, bounded velocities and Cauchy--Schwarz.
+For distinct times in $J$, the map
+$z\mapsto(X^s(z),X^t(z))$ is injective with absolute Jacobian at
+least $c|s-t|^3$. Indeed change state at $s$ and fix its position.
+For $h'=t-s$ the velocity derivative of $X^{h'}(x,v)$ is
+$h'\mathrm{Id}+O(|h'|^3)$ uniformly by the variation equation and
+bounded stellar Hessian. Integrating along velocity segments gives
+injectivity. Therefore the same integral is also bounded by
+\[
+ \|G_1\|_4^2\left(\int_\EE|q(X^s)q(X^t)|^2\dd z\right)^{1/2}
+ \le C\sqrt\eps\, |s-t|^{-3/2}\|q\|_2^2 .
+\]
+We used $\|G_1\|_4^2\le\|G_1\|_\infty\|G_1\|_2$.
+Integrating the two bounds with $|k(s)k(t)|$, using
+$\int_J|k(s)k(s+u)|\ind_J(s+u)\dd s\le\|k\|_{L^2(J)}^2$,
+costs at most
+$C(\eta+\sqrt\eps\,\eta^{-1/2})\|q\|_2^2\|k\|_{L^2(J)}^2$
+before the squared coefficient bound.
+Take $\eta=\eps^{1/3}$, take square roots and sum over $J$.
+The sum with the fifth-power weight converges by the weighted
+$L^2$ kernel estimates after \eqref{eq:mult}.
+\end{proof}
+
+\section{Inverting the response}
+
+Use complexification and \emph{bilinear} extensions of the real
+pairings in temporal Fourier calculations. Define on $X_j$
+\begin{equation}\label{eq:form}
+ B_\omega(w,h)=(w,h)_\HH-
+   \int_\EE\wt\,\LJ w\,(\LJ h-\PP h-i\omega R_\omega h)\dd z .
+\end{equation}
+At $\omega=0$ this real symmetric form is coercive by
+\eqref{eq:gap} and \eqref{eq:proj}. Its operator differs from that
+at zero by $O(|\omega|)$ uniformly. Thus for sufficiently small
+$\omega_c\le d$ the inverse in the second entry exists and is
+smooth by the Neumann series. Denote it by $L_\omega$, so that
+\begin{equation}\label{eq:dual}
+ B_\omega(w,L_\omega a)=(w,a)_\HH\qquad(w,a\in X_j).
+\end{equation}
+The same formula holds for a centered physical potential difference
+$w$ in the first entry, using its angular projection in both terms.
+Indeed integration in velocity of the weighted response preserves
+degree by rotation covariance. For degree one this is elementary:
+the response to the three functions $a(r)x_i/r$ forms a vector
+equivariant under rotations, necessarily radial as a vector field.
+Degree zero stays radial. The projected physical field lies in
+$X_j$ by Section~2.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Fix a degree $j$, an observation time $t$ and a real unit test
+$a\in X_j$. With Fourier variable dual to the integration time $s$
+define spatial and phase tests by
+\begin{align}
+ \widehat\phi(\omega)&=e^{-it\omega}\widehat\kappa_j(\omega)L_\omega a,
+ \nonumber\\
+ \widehat H(\omega)&=e^{-it\omega}\left[
+ \widehat\kappa_j(\omega)R_\omega+
+          \frac{\widehat\kappa_j(\omega)}{i\omega}\PP
+             \right] L_\omega a .
+ \label{eq:adj}
+\end{align}
+For the dipole omit the $\PP$ term. For degree zero the quotient
+extends smoothly across zero. The tests are real by conjugate
+symmetry. Thus $(\pa_s+D)H=\LJ\phi$ on $\EE$. Smoothness and compact
+frequency support after removing the translation factor give
+\[
+ \|H(s)\|_{H^1(\EE^\circ)}\le C_m w_m(s-t),\qquad
+ \|g_s\nabla_v H(s)\|_2\le C_m\eps^{1/6}w_m(s-t),\quad s\in I.
+\]
+For the second bound apply Lemma~\ref{lm:compact} with $G_1=g_s$
+held fixed, using \eqref{eq:phase}. Integrate by parts in $\omega$
+as often as required, using the same lemma for each derivative.
+There is no time differentiation of $g_s$.
+
+Test the difference of the two Vlasov equations on $I=[p,q]$
+against $H$. Multiply the test by a smooth cutoff in $E_*$
+equal to one near $E_*\le e_a$ and supported below $e_b$.
+Its derivatives vanish on the relevant populations. Approximate
+by smooth tests there, using continuous time dependence in
+$H^1$ also for $\pa_s H$. The result is
+\begin{equation}\label{eq:weak}
+ \int_I\int g_s\LJ\phi\dd z\dd s
+ =\left[\int g_s H\dd z\right]_p^q
+ -\int_I\int f_* b\cdot\nabla_v H\dd z\dd s
+ -\int_I\int g_s b\cdot\nabla_v H\dd z\dd s .
+\end{equation}
+The left side is $-\int_I(u,\phi)_\HH\dd s$. Integrating the
+stellar term, including its minus sign, by parts first in velocity
+and then along the invariant stellar flow gives
+\[
+ -\int f_* b\cdot\nabla_v H\dd z
+ =\int\wt\, D(\LJ u)\,H\dd z
+ =-\int\wt\,\LJ u\,D H\dd z .
+\]
+Here $b=-\nabla u$ and $\wt=-G'(E_*)$. By \eqref{eq:solve}
+$D\widehat H=(\LJ-\PP-i\omega R_\omega)\widehat\phi$.
+Consequently moving the stellar term to the left in \eqref{eq:weak}
+gives precisely
+\[
+ -\int_I\kappa_j(s-t)(u(s),a)_\HH\dd s
+ =-\big((\kappa_j*(\ind_I\proj_j u))(t),a\big)_\HH .
+\]
+Indeed apply \eqref{eq:dual} inside the inverse transform with
+$w=u(s)$ fixed at each time. The last equality uses evenness.
+
+The boundary term costs at most
+$C_m\sqrt\eps\,(w_m(t-p)+w_m(t-q))$ by \eqref{eq:phase}.
+Cauchy--Schwarz and bounded velocity volume bound the last
+integrand after phase integration by
+$C_m\eps^{1/6}w_m(s-t)\|b(s)\|_2$.
+Taking the supremum in $a$ proves \eqref{eq:point}, since the
+filtered field belongs to the closed slice. Integrating proves
+\eqref{eq:main}.
+\end{proof}
+
+\section{A restriction on quiet windows and slow dipoles}
+
+Take $\widehat\kappa_1=1$ near zero. If $U_t$ approaches a fixed
+$W$ uniformly in field norm on a sequence of intervals whose lengths
+go to infinity under the ceiling, then
+\begin{equation}\label{eq:quiet}
+ \|\proj_1(W-U_*)\|_\HH\le C\eps^{1/6}\|W-U_*\|_\HH .
+\end{equation}
+Apply \eqref{eq:point} at the midpoints with those very intervals.
+The two endpoint weights vanish. Integrability of the filter and of
+$w_m$ gives \eqref{eq:quiet}. This also applies to a stationary
+population, including one carrying currents, under the same height,
+support and launch assumptions. In particular a nearby centered
+equilibrium cannot differ from the star only by a nonzero dipole.
+
+More generally on a whole future satisfying the ceiling put
+$L=\limsup_{t\to\infty}\|u(t)\|_\HH$. Use $I=[0,2t]$ in
+\eqref{eq:point} and bound the error of replacing the filtered dipole
+by the instantaneous one. This gives
+\[
+ \limsup_{t\to\infty}\|\proj_1 u(t)\|_\HH\le
+ C\eps^{1/6} L+
+ \limsup_{t\to\infty}
+ \int_0^{2t}|\kappa_1(t-s)|
+      \|\proj_1(u(t)-u(s))\|_\HH\dd s .
+\]
+Indeed the omitted tails have vanishing mass and $w_m$ is integrable.
+A substantial late dipole therefore requires motion on the time scales
+tested by the filter or a much larger component elsewhere. The
+observation need not be periodic and the other angular degrees may
+vary arbitrarily.
+
+\paragraph{Limitations.}
+
+For the spherical component alone $e_b$ can be any fixed negative
+energy above $e_a$. Only the radial period bounds are then used.
+In the dipole argument an exterior Kepler circle can close the
+frequency gap if the ceiling is raised too far. For degree two,
+$2\Delta-2\pi$ already approaches zero at the radial edge. The
+argument cannot discard those channels or their collective response.
+The estimate controls a fixed filter. It gives no uniform conclusion
+for pass bands depending on launch size. The first implication of
+Corollary~\ref{co:imp} measures the total error in field norm. The
+second uses its spatial supremum to include every potentially escaping
+particle. Neither relative bound follows here just from smallness of
+initial data.
+
+\begin{thebibliography}{9}
+\bibitem{LMR} M.~Lemou, F.~M\'ehats and P.~Rapha\"el,
+\emph{Orbital stability of spherical galactic models},
+Invent. Math. \textbf{187} (2012), 145--194.
+Numbering as in \href{https://arxiv.org/abs/1007.4095}{arXiv:1007.4095}.
+\end{thebibliography}
+\end{document}

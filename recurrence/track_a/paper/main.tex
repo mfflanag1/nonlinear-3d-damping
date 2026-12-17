@@ -1,0 +1,1248 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.96in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{145566}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Signed work and selection of a limiting stellar field}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\color{ink}Signed work and field selection}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\,d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\pa}{\partial}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\SO}{\mathrm{SO}(3)}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\osc}{\operatorname{osc}}
+\DeclareMathOperator*{\esssup}{ess\,sup}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\divv}{\operatorname{div}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dt}{\partial_t}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\av}{\mathop{\ooalign{$\int$\cr\hidewidth$-$\hidewidth\cr}}}
+\newcommand{\smashint}{\int_{\R^3}}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\noindent\color{ink}\sffamily\small TRACK A \hfill CONDITIONAL RESULTS \quad / \quad FOR REVIEW}
+\begin{center}
+{\LARGE\bfseries Signed work and selection of a limiting stellar field}
+\end{center}
+
+\noindent
+A self-gravitating star can change its force through the redistribution of
+particles at a given instantaneous energy and through changes in the
+distribution of energies themselves. We separate the two effects exactly.
+For a confined classical solution near a compact polytrope we bound the
+squared force displacement, above and below, by a signed integral of changes
+in the spatial populations of energy shells against the actual changing
+potential. A time-independent shell pattern cancels, even if nonspherical.
+A small loop in this observable can accumulate work, so the way in which the
+pattern settles matters.
+
+Two sufficient conditions for convergence are finite $p$-variation for
+$p<2$, or an integrable $7/4$ power of the deviation from a fixed pattern
+in a different spatial norm. The conclusions include selection of one
+stationary force in the physical frame. With a stronger spatial test,
+Sections~\ref{sec:frozen}--\ref{sec:box} derive confinement from a bound
+up to first possible loss and give uniform convergence of individual
+particle energies. For example, mean $L^4_x$ oscillation
+$O(T^{-p})$ on $[T,2T]$ of one spatial density suffices for $p>1$. The proofs use no uniform phase derivative bounds.
+Deriving the tests from an open set of launches remains a separate problem.
+
+\section{The observable and the results}\label{sec:intro}
+
+Write $f_t=f(t)$, $U_t=U(t)$ and use a dot for time differentiation. Consider
+\begin{equation}\label{eq:vp}
+ \dt f+v\cdot\nabla_x f+F\cdot\nabla_v f=0,\qquad
+ F=-\nabla U,\quad \Delta U=4\pi\rho,\quad
+ \rho=\int f\dd v,\quad U(\infty)=0 .
+\end{equation}
+There is no point mass or external field.
+Let $f_*=G(E_*)$ be an isotropic Lane--Emden star, where
+$E_W=|v|^2/2+W(x)$, $E_*=E_{U_*}$,
+$G(e)=c_*(e_0-e)_+^k$, $e_0<0$, $c_*>0$, $1<k<7/2$.
+Fix a phase box $|x|,|v|\le B$ containing the star. Throughout we consider a
+nonnegative classical solution for $t\ge0$ supported in this same box for
+all times, of stellar mass, zero first spatial moment and zero total momentum.
+Take $\|f_0-f_*\|_\infty\le\eps$ sufficiently small depending on the box and
+star. In particular the results apply with Cartesian $C^1$ smallness. In Sections~\ref{sec:frozen}--\ref{sec:box} we also work up to a first
+stop, with only a launch box and an initial energy margin. No
+angular symmetry, spin condition or connectedness hypothesis is needed.
+
+Use the field space $\HH=\dot H^1(\R^3)$ with norm
+$\|h\|_\HH=\|\nabla h\|_2/\sqrt{4\pi}$. For a negative energy set
+\begin{equation}\label{eq:A}
+ A_W(e)=\iint_{E_W<e}\dd x\dd v=
+ \tfrac{4\pi}3 2^{3/2}\int(e-W)_+^{3/2}\dd x,\quad
+ L_W(q)=A_W^{-1}(q^3),\qquad l_W(q)=L_W'(q).
+\end{equation}
+Here $L_W(0)=\min W$. The rank variable $q=A_W(e)^{1/3}$ labels equal
+phase volumes across different potentials. There is a fixed $Q$ with all
+occupied ranks strictly below $Q$ and $L_W(Q)$ bounded strictly below zero,
+also for intermediate potentials on segments between states. We prove this
+and $0<l_W(q)\le C$ for $0<q\le Q$ below.
+
+For $W=U_t$ write $L_t=L_{U_t}$ and similarly for $A_t,l_t$.
+Let $a_t(s)\dd s$ be the image of $f_t\dd x\dd v$ under $s=A_t(E_{U_t})$,
+and $C_t(q)$ its mass below $q^3$. Define
+\begin{align}
+ k_W(e,x)&=4\pi\sqrt{2(e-W(x))_+},\qquad \int k_W(e,x)\dd x=A'_W(e),\nonumber\\
+ m_t(e,x)&=u\int_{\mathbb S^2} f_t(x,u\omega)\dd\omega,\qquad
+ u=\sqrt{2(e-U_t(x))_+},\nonumber\\
+ H_t(q,x)&=m_t(L_t(q),x)-a_t(q^3) k_{U_t}(L_t(q),x).\label{eq:H}
+\end{align}
+Thus $H_t$ is the spatial mass excess on a shell, per unit \emph{energy},
+evaluated at a common rank. It has zero spatial integral at each rank.
+The definition discards directional information in velocity. Everything in
+it is measured at a single time.
+
+For a spatial space $Y$ use the norm
+\begin{equation}\label{eq:norm}
+ \|H\|_{\XX(Y)}=
+ \sup_{\|\psi\|_{L^\infty(0,Q)}\le1}
+       \left\|\int_0^Q\psi(q) H(q,\cdot)\dd q\right\|_Y .
+\end{equation}
+One may use the larger $\int_0^Q\|H(q,\cdot)\|_Y\dd q$ in all sufficient
+conditions. We use $Y=\HH^*$ or $Y=H^{-\sigma}(\R^3)$ with the latter
+inhomogeneous. The duality brackets below are spatial. For $s,t$ define
+\begin{equation}\label{eq:work}
+ \mathcal W(s,t)=\int_s^t
+ \left\langle\int_0^Q l_t(q)\big(H_s-H_r\big)(q)\dd q,\dot U_r\right\rangle
+ \dd r .
+\end{equation}
+The test $l_t$ is fixed at the terminal time throughout the integral.
+
+\begin{theorem}[Two-sided work law]\label{th:work}
+With common constants $c,C>0$ and either time order,
+\begin{equation}\label{eq:main}
+ c\|U_t-U_s\|_\HH^2\le\mathcal W(s,t)\le C\|U_t-U_s\|_\HH^2 .
+\end{equation}
+The constants are independent of the length and location of the
+observing interval.
+\end{theorem}
+
+\begin{theorem}[Selection and a cost for excursions]\label{th:select}
+Each of the following hypotheses suffices for convergence of $F_t$ in
+$L^2_x$ and uniformly in $x$ to the force of one compactly supported
+bounded nonnegative stationary weak solution, with stellar mass and
+center. Convergence holds without choosing time-dependent rigid motions.
+\begin{enumerate}
+\item The path $H$ has finite $p$-variation in $\XX(\HH^*)$ on the
+half-line for some $1\le p<2$. For any interval $I$ one has
+\begin{equation}\label{eq:pvar}
+ \Var_p(U;\HH,I)\le C_p\Var_p(H;\XX(\HH^*),I).
+\end{equation}
+We use the $p$th root of the supremum of sums of $p$th powers of increments
+over finite ordered partitions.
+\item For some fixed pattern $P$ and $0\le\sigma<1/4$,
+$b_P(t)=\|H_t-P\|_{\XX(H^{-\sigma})}$ belongs to $L^{7/4}(0,\infty)$.
+On every interval $I$ of length at least one,
+\begin{equation}\label{eq:cost}
+ \diam_\HH(U(I))^2+\int_I\|\dot U_r\|_{H^\sigma}^{7/3}\dd r
+ \le C_\sigma\inf_P\int_I b_P(r)^{7/4}\dd r .
+\end{equation}
+The infimum allows a fresh time-independent pattern on each interval.
+\end{enumerate}
+The distribution of ranks converges in both cases. In case 2, if
+$(T^{-1}\int_T^{2T} b_P^2)^{1/2}=O(T^{-p})$ for $p>4/7$, then
+$\|F_t-F_\infty\|_2=O(t^{-(7p/4-1)/2})$.
+A zero limiting pattern gives a spherical limiting field. In general the
+stationary realization need not be specified in advance.
+\end{theorem}
+
+In \eqref{eq:cost} one can take $P$ in the norm completion of bounded
+compactly supported patterns, or simply test actual snapshots. No threshold
+exponent here is claimed sharp. A sequence of disjoint intervals of length
+at least one exhibiting a fixed positive gap even modulo rigid motions
+requires a fixed positive cost on \emph{each} interval. This is a necessary
+condition on a single recurrent orbit. It makes no assertion that such
+an orbit exists.
+
+\section{Uniform geometry and a fixed frame}\label{sec:geo}
+
+The only stability inputs are Theorem 1.2 and Proposition 3.6 of
+Lemou, M\'ehats and Rapha\"el (LMR) \cite{LMR}. In their normalization
+use $4\pi f$ and divide their energy and quadratic forms by $4\pi$.
+The stated polytrope is compact, nonzero, continuous and strictly decreasing
+in energy below $e_0$, with $G$ of class $C^1$ there. Initial smallness in
+the box gives $L^1$ smallness, the required height bound and continuity of
+the Hamiltonian
+\[
+ \mathcal E(f)=\iint \tfrac12 |v|^2 f\dd x\dd v-\tfrac12\|U\|_\HH^2 .
+\]
+LMR Theorem 1.2 gives uniform $L^1$ proximity to a translate. The
+translates are bounded by overlap and their first moments are then small
+by the box and the center constraint. Thus $\sup_t\|f_t-f_*\|_1=o(1)$ as
+$\eps\to0$ in the original frame.
+
+The densities have common support and a uniform height bound by transport.
+Splitting the Newton kernels at small radius gives uniform proximity of
+$U_t,\nabla U_t$ to the stellar quantities. The same split gives local
+equicontinuity, since the kernels are locally integrable and the density
+is bounded. The common far-field estimates $O(|x|^{-1}),O(|x|^{-2})$
+give precompactness in the uniform norms and in $\HH$. The weak limits of
+densities satisfy the same bounds, Poisson law and moment constraints.
+
+\paragraph{A negative energy margin.}
+Every stellar trajectory from the box with $E_*\ge0$ exits the spatial
+box in finite forward time. Indeed for nonzero angular momentum $j$
+the derivative of the effective potential has the sign of
+$rM_*(r)-j^2$, where $M_*$ is enclosed mass. There is one minimum and
+the potential increases from there to zero. The only turn at nonnegative
+energy is a simple inner turn. Radial trajectories pass through the
+regular center if incoming. Compactness gives a finite collection of
+finite test times with strict exit covering these initial points,
+hence also all points in the box with $E_*\ge-2d$ for sufficiently small
+$d>0$. The conclusion holds for every translated time interval of our
+solution by finite-time comparison using the Lipschitz stellar field and
+the uniform force proximity. An occupied point stays occupied by
+transport. This contradicts confinement for any such point. Shrinking the
+smallness threshold gives $E_{U_t}\le-d$ on the support. Take $d<|e_0|$.
+
+\paragraph{Ranks and the lower endpoint.}
+Use throughout the potentials just described, their rotations, limits and
+convex combinations. They are Newton potentials of uniformly bounded
+nonnegative densities in the same spatial ball, with common mass and
+center. Write $m=\min W$, $z=e-m$. The function $A_W$ increases from zero
+to infinity on $[m,0)$ by the Newton tail. The inverse at fixed phase
+volume is 1-Lipschitz for the sup norm of differences of potentials by
+inclusion of sublevel sets. Choose $S=Q^3=A_{U_*}(-d/2)$. Uniform proximity
+gives the claims about $Q$ after \eqref{eq:A}. The corresponding spatial
+and velocity regions lie in fixed balls, possibly larger than the
+confinement box.
+
+At a minimum $x_m$ the spherical average of $W-m$ over radius $r$ is
+at most $Cr^2$ by the divergence theorem and the density bound.
+Equivalently one can first smooth and pass to the limit. On a fixed
+fraction of the ball of radius $c\sqrt z$ we have $W-m\le z/2$. Consequently
+for all relevant $e>m$,
+\begin{equation}\label{eq:bottom}
+ A_W(e)\ge c z^3,\qquad c z^2\le A'_W(e)\le C\sqrt z,\qquad
+ \frac{A_W(e)}{A'_W(e)}\le \tfrac23 z .
+\end{equation}
+It follows that $l_W(q)=3 A_W(e)^{2/3}/A'_W(e)\le C$ and $q\ge c z$
+at $e=L_W(q)$. No extra hypothesis on minima or on topology of sublevel
+sets is used.
+
+The pushforward of phase volume to $s=A_W(E_W)$ below $S$ is Lebesgue
+measure. Thus $0\le a_t\le\sup f_0$ and, at positive ranks,
+\begin{equation}\label{eq:av}
+ a_t(q^3)=\int m_t(L_t(q),x)\dd x\,/\,A_t'(L_t(q)).
+\end{equation}
+Formula \eqref{eq:av} chooses continuous representatives for $q>0$.
+With $a_*(s)=G(L_{U_*}(s^{1/3}))$,
+\begin{equation}\label{eq:small}
+ \sup_t\|a_t-a_*\|_{L^1(0,S)}=o(1),\qquad
+ \sup_t\int_0^Q\|H_t(q)\|_{6/5}\dd q=o(1),\qquad
+ \|H_t(q)\|_{6/5}\le C\sqrt q .
+\end{equation}
+For the first assertion compare $f_t$ on $s\le S$ with $a_*(s)$.
+The latter differs uniformly from $G(E_{U_t})$ by $o(1)$ by continuity
+and the inverse estimate. Use the $L^1$ proximity already proved and
+contract under pushforward. For the second assertion,
+$\int\!\!\int|H_t(q,x)|\dd x\,l_t(q)\dd q=o(1)$ by the same comparison,
+the first assertion and polar integration in velocity. For $q$ bounded
+away from zero, $l_t$ is bounded below by \eqref{eq:bottom}. The uniform
+pointwise bound $|H_t(q,x)|\le C\sqrt{L_t(q)-\min U_t}\le C\sqrt q$
+and compact support give the result by interpolation and truncation.
+All time paths in \eqref{eq:norm} used below are continuous on compact
+time intervals by these bounds and \eqref{eq:av}.
+
+\paragraph{Removing translations without moving coordinates.}
+Fix a smooth cutoff $\chi$ equal to one on a neighborhood of the spatial
+support ball, with compact support. For $h\in\HH$ set
+\[
+ \Lambda_i(h)=(4\pi)^{-1}\ang{\Delta h,\chi x_i},\qquad
+ \mathcal S=\bigcap_{i=1}^3\ker\Lambda_i .
+\]
+These functionals are continuous. Every difference of our potentials
+belongs to $\mathcal S$. The matrix
+$\Lambda_i(\pa_j U_*)=-M_*\delta_{ij}$ is invertible, with $M_*$ here
+the total mass. Hence for $h\in\mathcal S$ the $\HH$-orthogonal projection
+onto the complement of the translation span has norm at least
+$c\|h\|_\HH$ by boundedness of the $\Lambda_i$. In particular the
+coercivity in LMR (3.29) holds on this fixed slice. This avoids a
+time derivative of an optimizing translation.
+
+\section{Convexity for rough shell laws}\label{sec:rough}
+
+For $0\le a\le C$ on $[0,S]$, extended by zero, put
+\begin{align*}
+ J_a(W)&=\int_0^S L_W(s^{1/3})a(s)\dd s+\tfrac12\|W\|_\HH^2,\\
+ R_{a,W}(x)&=\int_{E_W\le L_W(Q)}a(A_W(E_W))\dd v .
+\end{align*}
+This is the energy rearrangement functional with the rank density of
+the \emph{actual} state. Such densities need not decrease.
+
+\begin{lemma}[A uniform segment estimate]\label{lem:conv}
+For $W,V$ as in Section~\ref{sec:geo}, $h=V-W$, and $a$ with the bounds
+and proximity of $a_t$ in \eqref{eq:small}, there is a common $\gamma>0$
+such that
+\begin{equation}\label{eq:taylor}
+ \gamma\|h\|_\HH^2
+ \le J_a(V)-J_a(W)-(W,h)_\HH-\int R_{a,W}h\dd x
+ \le\tfrac12\|h\|_\HH^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use $W$ also for an intermediate point on the segment.
+For $e>m$ define the shell mean and variance
+\[
+ M_h(e)=\frac{\int k_W(e,x) h(x)\dd x}{A'_W(e)},\qquad
+ V_h(e)=\int k_W(e,x)(h(x)-M_h(e))^2\dd x .
+\]
+Implicit differentiation gives $D L_W(q)[h]=M_h(L_W(q))$.
+Thus the linear term of $J_a$ is as in \eqref{eq:taylor}.
+First let $a$ be smooth with support interior to $(0,S)$.
+Differentiating that linear term by the chain rule gives
+\begin{align}
+ D^2 J_a(W)[h,h]
+ &=\|h\|_\HH^2+\int a'(A_W(e))A'_W(e)V_h(e)\dd e\nonumber\\
+ &=\|h\|_\HH^2-\int_m^{L_W(Q)} a(A_W(e))V'_h(e)\dd e ,
+ \label{eq:hessian}\\
+ V_h'(e)&=\int k'_W(e,x)(h(x)-M_h(e))^2\dd x,\quad
+ k'_W=\frac{4\pi}{\sqrt2}\ind_{\{W<e\}}(e-W)^{-1/2}.\nonumber
+\end{align}
+Indeed $D[A_W(E_W)][h]=A'_W(E_W)(h-M_h(E_W))$.
+All singular kernels here are zero on the excluded region. The
+numerator and denominator of $M_h$ are absolutely continuous in energy
+on compact interior intervals by Fubini. The mean term in $V'_h$
+cancels. The variance extends to zero at the minimum, by
+$\int k_W h^2\le C\sqrt z\,\|h\|_\HH^2$ by local Sobolev embedding.
+This also justifies integration by parts down to the endpoint.
+The last term of \eqref{eq:hessian} is nonpositive.
+
+We prove convergence of the quadratic form to the stellar form
+uniformly for $\|h\|_\HH=1$. Let $b(e)=|a(A_W(e))-G(e)|$ on the
+integration range. It is bounded. For $z\ge\delta>0$ its $L^1$ norm tends
+to zero by change of variables, \eqref{eq:bottom}, inverse continuity
+and \eqref{eq:small}. At the bottom,
+\[
+ \int_m^{m+\delta} b V'_h\dd e\le C V_h(m+\delta)\le C\sqrt\delta .
+\]
+On the rest, $|M_h|\le C_\delta$ by the denominator bound. For any bounded
+nonnegative $b_1$ supported there,
+\begin{equation}\label{eq:root}
+ \sup_x\int b_1(e) k'_W(e,x)\dd e
+ \le C\|b_1\|_\infty^{1/2}\|b_1\|_1^{1/2}.
+\end{equation}
+Split at $e-W(x)=\|b_1\|_1/\|b_1\|_\infty$ for the nonzero case.
+Apply this with the truncated $b$, integrate $2(h^2+C_\delta^2)$
+on the fixed ball, then let $\delta$ decrease. This proves that one
+can replace $a(A_W(e))$ by $G(e)$ up to $o(1)$.
+
+After this replacement the subtracted term is
+$\int -G'(e)V_h(e)\dd e$. At each fixed energy strictly above the
+stellar minimum, uniform convergence of $k_W$ and convergence of its
+positive integral give convergence of $V_h$ uniformly on the unit ball,
+using $V_h=\int k_W h^2-(\int k_W h)^2/A'_W$. Extend by zero below
+the minimum and use domination on the common energy range. The limiting
+Hessian is exactly the LMR quadratic form (3.7), (3.28) after normalization.
+Its gap on $\mathcal S$ was proved above from (3.29).
+Integrate along the segment, and approximate rough $a$ in $L^1$ by
+smooth interior densities preserving nonnegativity and the height bound.
+The estimates are uniform for sufficiently close densities. The functional
+and first variation pass to the limit by boundedness of $L_W$ and $h$
+and the phase volume identity. This proves \eqref{eq:taylor}.
+\end{proof}
+
+\section{The terminal weight and the signed identity}
+
+\begin{lemma}[Varying the weight]\label{lem:weight}
+For any time $s$, and any pair $W,V$ of the allowed potentials, uniformly
+as the launch tolerance tends to zero,
+\begin{equation}\label{eq:smalltest}
+ \int_0^Q\|H_s(q)\|_{6/5}\,|l_V(q)-l_W(q)|\dd q
+       \le o(1)\|V-W\|_\HH .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $h=V-W$ and use $W$ also for points of the segment. We estimate the
+weighted total variation in $q$ of $M_h(L_W(q))$. On $a\le q\le 2a$
+near zero, $A'\ge c q^2$ by the upper bound on $l_W$, $z\le Cq$,
+and H\"older gives
+\[
+ M_{|h|}\le \|h\|_6\left(\frac{\|k_W\|_\infty}{A'}\right)^{1/6}
+ \le C a^{-1/4}\|h\|_\HH .
+\]
+Writing $D=A'_W$, we have almost everywhere in energy
+\[
+ |M_h'|\le D^{-1}\int k'_W |h|\dd x + M_{|h|}D'/D
+          = M_{|h|}'+2M_{|h|}D'/D .
+\]
+On this interval $\int D'/D\dd e\le C(1+|\log a|)$ by monotonicity and the
+bounds on $D$. The weighted variation is at most
+$C a^{1/4}(1+|\log a|)\|h\|_\HH$ using \eqref{eq:small}. This sums to a
+quantity tending to zero as the upper cutoff at the bottom goes to zero.
+
+Away from zero $l_W,D$ are bounded above and below and
+$M_{|h|}\le C_\delta\|h\|_\HH$. Use \eqref{eq:root} with
+$b_1(e)=\|H_s(A_W(e)^{1/3})\|_{6/5}$ restricted to this region.
+Its $L^1$ norm tends to zero by \eqref{eq:small}. The first inequality for
+$|M_h'|$ now gives the desired small bound by Fubini, including the
+$D'=\int k'_W$ part. Finally integrate the formula for $D L_W[h]$
+along the segment and differentiate in $q$ on compact positive-rank
+intervals. Unweighted variation there is uniformly bounded by the same
+argument with weight one, justifying Fubini and weak differentiation.
+Then exhaust the interval. This proves \eqref{eq:smalltest}.
+\end{proof}
+
+\paragraph{Two exact identities.}
+Write $D_s=\rho_s-R_{a_s,U_s}=\int l_s H_s\dd q$.
+By the Poisson law and the definition of rank,
+\begin{equation}\label{eq:energy}
+ J_{a_s}(U_s)=\mathcal E(f_s),\qquad
+ D J_{a_s}(U_s)[h]=-\ang{D_s,h}.
+\end{equation}
+The first expression is conserved. For $h=U_t-U_s$ the quantity in
+the middle of \eqref{eq:taylor} is therefore
+\begin{equation}\label{eq:pair}
+ \ang{D_s,h}+\int_0^Q l_t(q)\big(C_t(q)-C_s(q)\big)\dd q .
+\end{equation}
+The sign follows by integrating $\int L_t\,d(C_s-C_t)$ by parts.
+Mass equality cancels the upper endpoint. Second, for $0<q<Q$,
+\begin{equation}\label{eq:flux}
+ \dot C_r(q)=-\ang{H_r(q),\dot U_r}.
+\end{equation}
+Indeed the instantaneous energy of every particle changes at exactly
+$\dot U_r(x(r))$. The energy boundary $L_r(q)$ moves at
+$M_{\dot U_r}(L_r(q))$. Differentiating the mass of the sublevel gives
+\[
+ \dot C_r(q)=\int m_r(L_r(q),x)
+       \big(M_{\dot U_r}(L_r(q))-\dot U_r(x)\big)\dd x .
+\]
+One rigorous differentiation is to smooth the sublevel indicator in
+energy, apply the transport equation and integrate in time. The polar
+formulas \eqref{eq:H} and \eqref{eq:av} are continuous for positive
+ranks and the shell integrals are bounded on finite time intervals,
+including at zero speed. Passage to the limit gives the formula and
+\eqref{eq:flux}. There is no boundary term from the moving edge of the
+particle support.
+
+\begin{proof}[Proof of Theorem~\ref{th:work}]
+Insert \eqref{eq:flux} in \eqref{eq:pair}. Its difference from
+$\mathcal W(s,t)$ is
+$\ang{\int (l_s-l_t)H_s\dd q,h}$, which by Lemma~\ref{lem:weight} and
+Sobolev is at most $o(1)\|h\|_\HH^2$ in absolute value. Absorb this into
+Lemma~\ref{lem:conv}. The argument allows either time order.
+\end{proof}
+
+\paragraph{Why a fixed nonzero pattern is possible.}
+For any fixed $P$ define the corrected cumulative mass by
+\begin{equation}\label{eq:corr}
+ Z_t(q)= C_t(q)+\ang{P(q),U_t},\qquad
+ \dot Z_t(q)=-\ang{H_t(q)-P(q),\dot U_t}.
+\end{equation}
+The correction need not be a distribution function. These formulas
+also hold as $L^1_q$ identities for completed patterns by
+\eqref{eq:norm} and duality. Here the potential is in $H^\sigma$
+\emph{modulo a fixed potential of the same mass}; in that setting use
+$U_t-U_0$ in the correction. The only part visible to the work law is a
+change of pattern. For example, whenever $H$ is constant on an interval
+the force is exactly constant there.
+
+\section{Variation and convergence}\label{sec:var}
+
+For finite $p$-variation, the estimate
+\[
+ \left|\int_s^t\ang{X_r-X_s,\dot U_r}\dd r\right|
+ \le C_p\Var_p(X;\HH^*,[s,t])\Var_p(U;\HH,[s,t]),\qquad p<2 ,
+\]
+holds for a continuous path $X$ and locally $C^1$ field path $U$.
+Here is a direct proof. In a left endpoint sum on $n$ subintervals,
+deleting one interior point changes the sum by the pairing of the
+preceding increment of $X$ with the following increment of $U$.
+For some point this is bounded in absolute value by the product of
+the two variations times $(n-1)^{-2/p}$, by Cauchy--Schwarz on the
+$p/2$ powers of the products. Delete down to one interval and sum.
+The bound is independent of the mesh, and the original sums converge
+to the integral. Local $C^1$ in $\HH$ here follows from the continuity
+equation and time continuity of the compactly supported current in $L^2$.
+
+Apply this to $X_r=\int l_t H_r\dd q$. Theorem~\ref{th:work} gives
+\[
+ \|U_t-U_s\|_\HH^2\le C_p
+ \Var_p(H;\XX(\HH^*),[s,t])\Var_p(U;\HH,[s,t]).
+\]
+Raise to the power $p/2$, sum on a partition, and use Cauchy--Schwarz
+and superadditivity of variation to the $p$th power. Taking suprema
+on bounded intervals proves \eqref{eq:pvar} by division unless the
+field is constant, in which case it is automatic. Exhaustion gives
+the general bound. Finite variation implies vanishing tail variation
+by concatenation of disjoint partitions. This proves convergence of
+the field in $\HH$. The same argument as for the pairing, with $H$
+in place of $X$ and \eqref{eq:norm}, gives
+\begin{equation}\label{eq:rankp}
+ \|C_t-C_s\|_1\le C\|H_s\|_{\XX(\HH^*)}\|U_t-U_s\|_\HH+
+ C_p\Var_p(H;[s,t])\Var_p(U;[s,t]).
+\end{equation}
+Indeed test against arbitrary bounded functions of $q$ in \eqref{eq:flux}.
+This proves convergence of the rank law in the one-dimensional
+Wasserstein distance of order one, equivalently $L^1$ of cumulative
+functions of equal mass. We identify the limiting force in
+Section~\ref{sec:limit}.
+
+\section{Time regularity seen by the potential}\label{sec:four}
+
+We now prove \eqref{eq:cost}. The argument needs a bound uniform in
+the observing interval. Dyadic spatial projections $P_N$ are the
+orthogonal Fourier cutoffs to $|\xi|<2$ for $N=1$ and
+$N\le|\xi|<2N$ for $N=2,4,\ldots$. Use the Fourier phase $-ix\cdot\xi$.
+
+\begin{lemma}[Four time derivatives on a band]\label{lem:four}
+Uniformly on the whole orbit, with time derivatives in distributions,
+\begin{equation}\label{eq:bands}
+ \|P_N(U_t-U_s)\|_2\le C N^{-1}\|U_t-U_s\|_\HH,\quad
+ \|P_N\dot U_t\|_2\le C N^{-1},\quad
+ \|P_N\pa_t^4 U_t\|_2\le C N^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At frequency below two, pair $\rho_t-\rho_s$ against
+$\chi(e^{-ix\cdot\xi}-1)$ using equal mass and the common support.
+This gives a bound $C|\xi|\|U_t-U_s\|_\HH$ for its Fourier transform.
+The multiplier $|\xi|^{-1}$ is square integrable on this ball. This
+proves the first estimate there, and the other bands are immediate.
+The continuity equation $\dot\rho=-\divv J$ for $J=\int v f\dd v$
+gives the second estimate by the $L^1$ and $L^2$ bounds on $J$.
+
+Write $T^{(j)}=\int v^{\otimes j} f\dd v$ and $\Pi=T^{(2)}$.
+Moments through order four are uniformly bounded in $L^1,L^2,L^\infty$.
+With $F=K\rho$ the symbol of $K$ is $4\pi i\xi/|\xi|^2$.
+We have uniform bounds on $F$ in $L^\infty$ and on $\nabla F,\dot F$
+in $L^2$ by the Newton kernel and the continuity equation. In index
+notation with repeated spatial indices summed,
+\begin{align}
+ \ddot\rho&=\pa_i\pa_j\Pi_{ij}-\divv(\rho F),\nonumber\\
+ \dot\Pi_{ij}&=-\pa_k T^{(3)}_{ijk}+F_i J_j+F_j J_i,\nonumber\\
+ \dot T^{(3)}_{ijk}&=-\pa_l T^{(4)}_{ijkl}
+       +F_i\Pi_{jk}+F_j\Pi_{ik}+F_k\Pi_{ij} .\label{eq:mom}
+\end{align}
+It follows that $\ddot\Pi$ is a sum of spatial derivatives of orders
+zero to two of uniformly $L^2$ tensors. For example use
+$F_i\dot J_j=-\pa_k(F_i\Pi_{jk})+(\pa_kF_i)\Pi_{jk}+\rho F_i F_j$.
+In $\pa_t^4 U=4\pi\Delta^{-1}[\pa_i\pa_j\ddot\Pi_{ij}
+-\divv\pa_t^2(\rho F)]$, the first term thus has the required bound.
+
+For the product in the second term, expand
+\[
+ \pa_t^2(\rho F)=\ddot\rho F+\rho K\ddot\rho+2\dot\rho K\dot\rho .
+\]
+The parts of $\ddot\rho$ involving $-\divv(\rho F)$ yield derivatives
+of order at most one of bounded $L^2$ functions. In the first product
+move the divergence out and use $\nabla F\in L^2$. In the second,
+$K\divv$ is bounded on $L^2$. These functions may all be taken compactly
+supported, hence also in $L^1$. Expanding
+\begin{align*}
+ (\pa_i\pa_j\Pi_{ij})F
+ &=\pa_i\pa_j(\Pi_{ij}F)-\pa_i(\Pi_{ij}\pa_j F)
+      -\pa_j(\Pi_{ij}\pa_i F)+\Pi_{ij}\pa_i\pa_j F
+\end{align*}
+leaves three harmless derivatives of $L^2$ functions and the last
+product. Pair this last product with the corresponding part of
+$\rho K\ddot\rho$, obtaining
+\begin{equation}\label{eq:odd}
+ \Pi_{ij} B_{ij}\rho+\rho B_{ij}\Pi_{ij},\qquad B_{ij}=\pa_i\pa_j K .
+\end{equation}
+Each symbol of $B_{ij}$ is odd and Lipschitz, since it is smooth away
+from zero and homogeneous of degree one with bounded angular derivatives.
+For input frequencies $p+r=\xi$ the sum of its two symbol values is
+bounded by $C|\xi|$. Thus \eqref{eq:odd} has Fourier transform bounded
+by $C|\xi|$ by Cauchy--Schwarz and Plancherel. For $2\dot\rho K\dot\rho$
+symmetrize the convolution and use $\dot\rho=-\divv J$. Off the two
+null sets the needed cancellation is exactly
+\begin{equation}\label{eq:inversion}
+ |p|\,|r|\,\left|\frac{p}{|p|^2}+\frac{r}{|r|^2}\right|=|p+r|.
+\end{equation}
+This yields the same Fourier bound. Applying $\Delta^{-1}\divv$ to
+these two remainders costs at most $C N^{3/2}$ in band $L^2$, including
+at low frequency. All earlier lower-order terms satisfy the required
+bound, using $L^1$ at the bottom for an undifferentiated source.
+
+These expansions require no uniform bound on derivatives of $f$.
+For precision, mollify spatially the moments in \eqref{eq:mom} and
+the accompanying sources on a finite time interval. For the differentiated
+product use $\rho^\delta K\rho^\delta$ and
+$\ddot\rho^\delta=\pa_i\pa_j\Pi_{ij}^\delta-\divv(\rho F)^\delta$,
+where superscript $\delta$ denotes mollification. Time differentiation
+then follows from the moment equations. The two cancellations hold for
+these same mollified inputs, and the bounds persist uniformly.
+Pass to distributions in time and space, using convergence of the
+products on the left and weak star bounds for the projected derivatives.
+For $\ddot\Pi$ the displayed product rule already holds for classical
+first derivatives. This proves \eqref{eq:bands}.
+\end{proof}
+
+\section{A uniform estimate on every long interval}\label{sec:interval}
+
+Set $v_N(t)=\|P_N\dot U_t\|_2$ and $v(t)=\|\dot U_t\|_{H^\sigma}$.
+The first band estimate gives
+$\|U_t-U_s\|_{H^\sigma}\le C\|U_t-U_s\|_\HH$ for $\sigma<1$
+by dyadic summation. For a fixed $P$ write $b=b_P$. Splitting the work
+in \eqref{eq:work} at $P$ and integrating the constant part exactly gives
+\begin{equation}\label{eq:osc}
+ \|U_t-U_s\|_\HH
+ \le C\left[b(s)+\left(\int_{[s,t]} b(r)v(r)\dd r\right)^{1/2}\right],
+\end{equation}
+where $[s,t]$ denotes the unoriented interval. Indeed the first term in
+the work is at most $Cb(s)\|U_t-U_s\|_\HH$. The second is at most
+$C\int_{[s,t]} b v$. This use of the primitive avoids any accumulation
+of a constant pattern over a long time.
+
+\begin{lemma}[Time interpolation with work]\label{lem:interp}
+For every finite interval $I$ of length at least one,
+\begin{equation}\label{eq:interp}
+ \int_I v_N^{7/3}\dd t\le C N^{-7/12}\int_I b^{7/4}\dd t
+                         +C N^{-4/3}\int_I b v\dd t .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $t$ with $a=v_N(t)>0$ choose a forward or backward interval $J_t$
+of length $h=\delta(a/N^2)^{1/3}$ inside $I$ with endpoint $t$.
+Fix $\delta>0$ sufficiently small, so $h\le1/2$ by \eqref{eq:bands}.
+The polynomial $w$ of degree at most three satisfying
+$\int_0^1 w(y)y^j\dd y=\ind_{\{j=1\}}$ for $0\le j\le3$ exists by the
+positive definite Gram matrix. Apply Taylor's theorem on the interval
+with this kernel, dividing by the signed step. For every $s\in J_t$,
+\[
+ a\le C h^{-1}\sup_{r\in J_t}\|P_N(U_r-U_s)\|_2+C h^3 N^2 .
+\]
+The subtraction is legal since $\int w=0$. We apply Taylor to the
+band of $U_r-U_s$, which has bounded fourth derivative in $L^2$ by
+Lemma~\ref{lem:four}. Equivalently one can integrate its fourth derivative
+four times, with a cubic polynomial remainder. Absorb the last term by
+the fixed choice of $\delta$. Using \eqref{eq:bands} and \eqref{eq:osc},
+then averaging over $s$, gives the alternatives
+\[
+ h^{-1}\int_{J_t} b\dd r\ge cNha
+ \qquad\text{or}\qquad
+ \int_{J_t} bv\dd r\ge c(Nha)^2 .
+\]
+In the first case Jensen gives
+$h a^{7/3}\le C N^{-7/12}\int_{J_t} b^{7/4}$.
+In the second case
+$h a^{7/3}\le C N^{-4/3}\int_{J_t} b v$.
+Both follow by substituting the chosen $h$.
+
+Select disjoint intervals in decreasing dyadic length classes,
+taking a maximal disjoint subfamily at each class among those still
+eligible. Each class takes only finitely many choices in bounded $I$.
+Every rejected interval meets a selected interval of at least half
+its length. The rejected endpoint lies in the concentric fivefold
+enlargement of that selected interval, and its $v_N$ is at most eight
+times the selected value, by the length rule. Thus pointwise $v_N^{7/3}$
+is bounded by the sum over selected intervals of the enlarged indicators
+times $8^{7/3}$ times the selected amplitudes to the power $7/3$.
+Integrate and use disjointness on the original intervals. This proves
+\eqref{eq:interp}.
+\end{proof}
+
+Taking $3/7$ powers, summing with weights $N^\sigma$ and using Minkowski,
+the first series has ratio $2^{\sigma-1/4}$ and the second
+$2^{\sigma-4/7}$. For $\sigma<1/4$ we get
+\[
+ \int_I v^{7/3}\le C_\sigma\left(\int_I b^{7/4}+\int_I b v\right).
+\]
+Young's inequality with conjugate exponents $7/4,7/3$ gives
+\begin{equation}\label{eq:absorb}
+ \int_I v^{7/3}+\int_I b v\le C_\sigma\int_I b^{7/4}.
+\end{equation}
+To bound the diameter choose $s$ with $b(s)\le 2(\int_I b^{7/4})^{4/7}$.
+For $\int_I b^{7/4}\le1$, $b(s)^2\le4\int_I b^{7/4}$, so \eqref{eq:osc}
+and the triangle inequality suffice. For larger cost use uniform field
+boundedness. This proves \eqref{eq:cost}, also on a half-line by exhaustion.
+Vanishing tail cost gives field convergence. In fact an infimum cost
+tending to zero on tails suffices. For a fixed $P$ as in case 2,
+\eqref{eq:corr} and \eqref{eq:absorb} give finite $L^1_q$ variation
+of $Z$ and convergence of $C$ since $U_t-U_0$ converges in $H^\sigma$.
+For the stated rate, H\"older bounds the cost on a dyadic interval
+by $O(T^{1-7p/4})$. Sum over the tail and take a square root.
+
+\section{Identifying the limit and testing the shape}\label{sec:limit}
+
+Precompactness from Section~\ref{sec:geo} upgrades field convergence in
+$\HH$ to uniform convergence of the potentials and forces. For a limiting
+potential $W$ take a weak star limit of
+$T^{-1}\int_T^{2T} f_t\dd t$ on the common box. Poisson's equation passes
+to this limit. Testing \eqref{eq:vp} against compactly supported $C^1$
+phase functions and averaging gives a boundary term of order $T^{-1}$.
+Replacing $F_t$ by $-\nabla W$ costs $o(1)$ by uniform convergence.
+Thus the limiting population is stationary in the weak sense. Positivity,
+mass, center, momentum and angular momentum pass to the limit.
+The same reasoning applies on any sequence of intervals of lengths
+tending to infinity on which the mean squared $\HH$ distance to $W$
+vanishes. Indeed compactness turns this into vanishing mean uniform
+force error by splitting into small and large distances.
+
+For use with subsequences, if $U_{t_j}\to W$ and $a_{t_j}$ tends weak
+star to $a$, the densities $R_{a_{t_j},U_{t_j}}$ converge weakly to
+$R_{a,W}$. For a continuous test $h$ on the common ball, write the
+pairing as $\int_0^S a_{t_j}(s)M_h(L_{t_j}(s^{1/3}))\dd s$ with the
+corresponding shell mean. It is bounded in the integrand by
+$C\|h\|_\infty$ and the means converge at every positive rank by uniform
+convergence of the potentials and the inverse estimate. Also
+$J_a(W)=\mathcal E(f_0)$ by the same limits, and the bounds on $a$,
+including $L^1$ proximity, pass by lower semicontinuity.
+If $H_{t_j}\to0$ in the respective pattern norm, the residual
+$D=\Delta W/(4\pi)-R_{a,W}$ is zero by testing against smooth
+functions, since $l_{t_j}$ is uniformly bounded. In case 1 with
+zero limiting pattern take any sequence tending to infinity, and in
+case 2 with $P=0$ choose a sequence with $b_0(t_j)\to0$.
+Then $J_a$ has zero first variation at $W$. Comparing with any rotation
+of $W$ in \eqref{eq:taylor} proves that $W$ is spherical.
+In this case the population $a(A_W(E_W))$ on $E_W\le L_W(Q)$,
+zero elsewhere, is itself stationary. This follows by approximation in
+rank by smooth functions of energy and the volume identity. This finishes
+the proof of Theorem~\ref{th:select}.
+
+\paragraph{An exact scalar test modulo fresh rigid motions.}
+For $g\in\SO$ put $gW(x)=W(g^{-1}x)$. Let
+$d(s,t)=\inf_{y,g}\|(gU_t)(\cdot-y)-U_s\|_\HH$.
+Under the standing assumptions we have
+\begin{equation}\label{eq:rigid}
+ d(s,t)\asymp\min_{g\in\SO}\|gU_t-U_s\|_\HH .
+\end{equation}
+For translations of bounded size use a cutoff containing both supports
+in the first-moment test. This bounds $M_*|y|$ by a constant times the
+translated difference norm. The cost to remove $y$ is at most $C|y|$
+by the $L^2$ Hessian bound from Poisson and bounded densities.
+For unbounded translations the field inner products tend to zero
+uniformly on the compact family, by approximation by compactly supported
+gradients. Field norms are bounded below near the nontrivial star.
+These facts prove \eqref{eq:rigid}.
+
+\begin{theorem}[Work after optimizing the frame]\label{th:rigid}
+Put $D_{s,t}=\int_0^Q l_t(q)H_s(q)\dd q$. There are uniform bounds
+\begin{equation}\label{eq:rigidwork}
+ c d(s,t)^2\le
+ \mathcal W(s,t)+\min_{g\in\SO}\ang{D_{s,t},gU_t-U_t}
+ \le C d(s,t)^2 .
+\end{equation}
+Thus the middle expression tends to zero jointly at late pairs of times
+if and only if the field selects a single limiting shape. A strictly
+positive limsup is equivalent to a positive force gap on two sequences
+on this orbit.
+\end{theorem}
+\begin{proof}
+Apply \eqref{eq:pair} with $gU_t$ as the terminal field. Both the rank
+law and $l_t$ are unchanged under rotation. The replacement of $D_s$
+by $D_{s,t}$ costs at most $o(1)\|gU_t-U_s\|_\HH^2$ for \emph{each}
+rotation by \eqref{eq:smalltest}. Use \eqref{eq:flux}, minimize and apply
+\eqref{eq:rigid}. The equivalences follow by precompactness and the
+triangle inequality for distances between orbits of isometries.
+\end{proof}
+
+The endpoint term is essential. Even exact rotation of a fixed shape can
+cost work in the fixed frame. Selection of a shape alone does not
+identify a stationary realization. A long interval sequence with vanishing
+mean squared distance to one fixed representative, in addition to shape
+selection, gives such a realization by the averaging proof above.
+
+\begin{corollary}[One late population as a reference]\label{cor:one}
+Suppose a sequence $s_j\to\infty$ gives $U_{s_j}\to W$ and
+$a_{s_j}\rightharpoonup^* a$. Write $C(q)=\int_0^{q^3}a(u)\dd u$,
+$D=\Delta W/(4\pi)-R_{a,W}$ and
+$P_W(t)=\min_g\ang{D,gU_t-W}$. Then
+\begin{equation}\label{eq:one}
+ P_W(t)+\int_0^Q l_t(q)(C_t-C)(q)\dd q
+ \asymp\min_g\|gU_t-W\|_\HH^2 .
+\end{equation}
+In particular, if the rank law converges, the condition
+$\limsup_{t\to\infty} P_W(t)\le0$ is necessary and sufficient for
+selection of the shape of $W$. It remains sufficient with only
+$\int(C_t-C)_+\dd q\to0$, and then the rank law converges too.
+If $D=0$ this one-sided rank condition alone gives convergence in the
+physical frame to a spherical stationary field.
+\end{corollary}
+\begin{proof}
+Use \eqref{eq:taylor} at $W$ with law $a$ and $J_a(W)=\mathcal E(f_0)$.
+Minimize over the terminal rotation. The one-sided bound uses $0<l_t\le C$.
+If the resulting distance tends to zero, then $P_W(t)\to0$ under the
+one-sided condition by nonnegativity of the sum and the assumed limsup.
+The integral of $l_t(C_t-C)_-$ tends to zero as well. Use the uniform
+lower bound on $l_t$ away from $q=0$, and bounded mass at the bottom.
+For $D=0$ compare $W$ to its own rotations as above.
+\end{proof}
+
+\section{A stress test on a quiet sequence}\label{sec:stress}
+
+The zero-residual hypothesis of Corollary~\ref{cor:one} need not be
+imposed directly on a limiting distribution. Write
+$\mathcal T(v)=v\otimes v-|v|^2{\rm Id}/3$. Say that fields are quiet
+at $W$ on intervals $I_j$ escaping to infinity if $|I_j|\to\infty$
+and $|I_j|^{-1}\int_{I_j}\|U_t-W\|_\HH^2\dd t\to0$.
+
+\begin{proposition}\label{prop:stress}
+Suppose the fields are quiet at $W$, the rank law converges, and on
+these intervals the energy-resolved traceless stress satisfies
+\begin{equation}\label{eq:stress}
+ \frac{1}{|I_j|}\int_{I_j}\iint
+ f_t\,\eta(E_{U_t})\,\mathcal T(v):\nabla\varphi(x)
+ \dd x\dd v\dd t\longrightarrow0
+\end{equation}
+for every smooth compactly supported scalar $\eta$ and vector field
+$\varphi$. Then the forces converge in the physical frame to a spherical
+stationary force. This test only needs vanishing divergence of the
+averaged stress at each energy.
+\end{proposition}
+
+\begin{proof}
+Take a stationary weak average $\bar f$ as in Section~\ref{sec:limit}.
+The same replacement by $W$ inside continuous tests of $E_{U_t}$
+passes \eqref{eq:stress} to $\bar f$. The rank law of $\bar f$ is the
+common limit by uniform continuity of the rank map on the occupied
+range and quietness. For almost every $e$, let $m(e,x)$ be its polar
+density as in \eqref{eq:H}. Test the stationary equation by
+$\eta(E_W)v\cdot\varphi(x)$ with an irrelevant velocity cutoff equal
+to one on the support. The derivative of energy along the stationary
+transport vanishes. Disintegrate in $e$ and use \eqref{eq:stress} to get
+\[
+ \nabla_x\big[\tfrac23(e-W)m(e,x)\big]=-m(e,x)\nabla W
+\]
+in distributions for almost every $e$ (use a countable dense family
+of spatial tests). Thus $m(e,x)/\sqrt{e-W(x)}$ is constant on each
+connected component of $\{W<e\}$, by the product rule locally there.
+These constants are bounded by the height bound and polar integration.
+
+We justify that no component ambiguity persists here. Initially $W$ is
+uniformly Lipschitz. For almost every pair $x,y$, whenever $e$ exceeds
+the maximum of $W$ on the segment between them, both densities use
+the same constant, for almost every such $e$. This follows by Fubini
+from the preceding component statement (an open set has countably many
+components). For the other contributing energies the interval from
+$\min(W(x),W(y))$ up to that maximum has length at most $C|x-y|$.
+Its contribution to the difference of spatial densities is $O(|x-y|)$
+by boundedness. On the common component integrate the difference of
+the square roots in $e$. The integral is at most
+$C|W(x)-W(y)|$ since the inverse square root is integrable.
+Hence $\bar\rho=\int m\dd e$ has a uniformly Lipschitz representative
+(for instance use the bound at Lebesgue points).
+
+The potentials of such densities are $C^2$ close to $U_*$ on the common
+ball as $\eps\to0$. Indeed $\|\bar\rho-\rho_*\|_1=o(1)$ by stability
+and averaging, so uniform Lipschitz bounds give uniform convergence.
+For second derivatives of the Newton kernel subtract the value of the
+density at the evaluation point in the small ball, using the zero
+spherical mean of the ordinary second derivative kernel. This costs
+$O(r)$ at radius $r$. The local delta term is bounded by the sup
+difference, and the rest tends to zero at fixed $r$ by $L^1$ convergence.
+The stellar Hessian at the origin is a positive multiple of the identity.
+Thus $W$ is strictly convex in a fixed central ball, and its radial
+derivative is positive on the remaining compact annulus containing all
+relevant sublevels. Each nonempty sublevel is connected, since an
+exterior point can be moved radially inward to the ball while lowering
+$W$, and the inner sublevel is convex.
+
+Consequently $m(e,x)$ is a single multiple of $k_W(e,x)$ on each
+contributing energy shell, and the rank law fixes that multiple.
+This gives $D=0$ for $W$ and the limiting law. Choose instantaneous
+times inside the quiet intervals approaching $W$ and apply
+Corollary~\ref{cor:one}.
+\end{proof}
+
+
+
+\section{The density after redistribution on energy shells}\label{sec:frozen}
+
+We now use a coarser, purely spatial observable. At each time redistribute
+the particles uniformly in phase volume on their instantaneous energy
+shells, keeping the energy histogram. Subtract the resulting spatial density
+from the true density. This gives just $D_t=\rho_t-R_{a_t,U_t}$ from
+\eqref{eq:energy}. It can be measured without time derivatives. It may
+vanish even with $H_t\ne0$. Write
+\[
+ \mathcal N d=\nabla(|\cdot|^{-1}*d),\qquad B_t=\mathcal N D_t,
+ \qquad Y_2=L^2_x,\quad Y_\infty=L^2_x\cap L^\infty_x
+\]
+with the sum norm on the intersection. For an interval $J$ put
+\[
+ O_Y(X,J)=\int_J\int_J\|X_t-X_s\|_Y\dd s\dd t .
+\]
+The following equivalence of \emph{local changes} uses the signed
+transport of particles in a frozen potential. The comparison constants
+are uniform on windows of bounded length.
+
+\begin{theorem}[Local observation]\label{th:local}
+For either $Y=Y_2$ or $Y_\infty$, for $|t-s|\le 3$,
+\begin{align}
+ \|F_t-F_s\|_Y
+ &\le C\left(\|B_t-B_s\|_Y+
+              \int_{[s,t]}\|B_u-B_s\|_Y\dd u\right), \label{eq:local}\\
+ \|B_t-B_s\|_Y
+ &\le C\left(\|F_t-F_s\|_Y+
+              \int_{[s,t]}\|F_u-F_s\|_Y\dd u\right).\nonumber
+\end{align}
+In particular $O_Y(F,J)\asymp O_Y(B,J)$ for $|J|\le3$.
+\end{theorem}
+
+The two fields can have different permanent parts. The theorem does
+not make a summability assumption on one of them into a free consequence
+of orbital stability. Its use is to express the required local control
+through a density that discards the entire instantaneous energy law.
+
+\subsection*{Two bounds for the redistribution}
+
+For a population $f$ from the orbit and an allowed well $W$ write
+$a(W,f)$ for its rank density in that well and
+$\mathcal R(W,f)=R_{a(W,f),W}$. All mixed pairs used below have the
+same negative margin up to a fixed reduction, and ranks below $Q$.
+Indeed the wells are uniformly close to each other and
+$L_W(Q)$ is close to $-d/2$. The smallness estimates
+\eqref{eq:small} hold also for $a(W,f)$ and the corresponding excess
+$H(W,f)$, by precisely the same comparison. Denote by $\mathcal B$
+a fixed ball containing all sublevel regions under consideration.
+
+\begin{lemma}[Change the well or move the particles]\label{lem:schur}
+Uniformly for $1\le r\le\infty$,
+\begin{align}
+ \|\mathcal R(V,f)-\mathcal R(W,f)\|_r
+    &\le C\|V-W\|_{L^r(\mathcal B)}, \label{eq:changeW}\\
+ \|\mathcal R(W,f_t)-\mathcal R(W,f_s)\|_r
+    &\le C\int_{[s,t]}\|F_u+\nabla W\|_{L^r(\mathcal B)}\dd u .
+ \label{eq:move}
+\end{align}
+For \eqref{eq:move} the energy shell is defined by $W$ throughout,
+and the particles follow their actual trajectories.
+\end{lemma}
+
+\begin{proof}
+Locally abbreviate $k=k_W(e,x)$, $D=A'_W(e)$, $q=A_W(e)^{1/3}$,
+with primes in $e$ and $m<e<L_W(Q)$. Here $D$ without a time subscript
+denotes the density of states. We will use
+\begin{equation}\label{eq:row}
+ \sup_x\int (k'+kD'/D)\dd e\le C,\qquad
+ \int\sqrt{e-m}\,D'/D\dd e\le C .
+\end{equation}
+For the latter, sum the log ratios on dyadic $e-m$ intervals using
+\eqref{eq:bottom}. The former follows from this, the bound on $k$
+and the fundamental theorem for the square root.
+
+For a smooth compact spatial test $\phi$ the redistribution pairing is
+\begin{equation}\label{eq:testR}
+ \int\mathcal R(W,f)\phi\dd x
+ =\iint f(x,v) M_\phi(E_W(x,v))\dd x\dd v.
+\end{equation}
+Differentiate in the well along the segment, with $h=V-W$ and the
+intermediate well still called $W$. The derivative is
+\begin{align}
+ &-\int a(W,f)(A_W(e))\int k'(e,x)\,
+         (h(x)-M_h(e))(\phi(x)-M_\phi(e))\dd x\dd e \nonumber\\
+ &\hspace{12mm}+\int M_\phi'(e)\ang{H(W,f)(q),h}\dd e .
+ \label{eq:schurder}
+\end{align}
+The first term varies the well at fixed law by \eqref{eq:hessian}
+and polarization. The second varies the law. In fact the derivative
+of its cumulative mass is $-\ang{H(W,f)(q),h}$ by differentiating
+the boundary at fixed $f$, just as in \eqref{eq:flux}.
+
+We give details for possibly rough laws. In a difference quotient first
+change the potential at fixed law, then the law in the new well. The
+integrated Hessian formula at fixed law passes by approximation using
+the $V'$ bounds in Lemma~\ref{lem:conv}. It is continuous as the segment
+shrinks. Indeed approximate the fixed law in $L^1$, first discarding
+a small bottom interval at cost $O(\sqrt\delta)$ on unit balls and
+using \eqref{eq:root} and \eqref{eq:bottom} elsewhere, uniformly on
+the segment. For a smooth law use the first line of \eqref{eq:hessian}.
+For the second step integrate by parts against the new shell mean.
+On compact positive ranks the difference quotient of cumulative mass
+converges uniformly to the displayed derivative by the continuous polar
+integrals. The new means converge uniformly there with uniformly bounded
+variation, so their derivative measures converge weakly, including at
+the upper endpoint. The omitted tail is uniformly small by the dyadic
+variation estimate in Lemma~\ref{lem:weight} and the $C\sqrt q$ bound on
+the cumulative derivative for bounded $h$. This justifies
+\eqref{eq:schurder}.
+
+To bound the first term in \eqref{eq:schurder} replace $h-M_h$ by
+$|h|+M_{|h|}$ and likewise for $\phi$. The resulting positive bilinear
+forms have bounded row and column integrals by \eqref{eq:row}, as seen
+by setting one test equal to one on $\mathcal B$. This includes the
+diagonal multiplication term. For the second use the positive kernel
+\begin{equation}\label{eq:schurK}
+ \int\left(\frac{k'(e,x)}{D}+
+         \frac{k(e,x)D'}{D^2}\right)|H(W,f)(q,y)|\dd e .
+\end{equation}
+Its integral in $y$ is bounded by \eqref{eq:row} since
+$\|H(W,f)(q)\|_1\le CD$. Its integral in $x$ is bounded by the same
+estimate since $|H(W,f)(q,y)|\le C\sqrt{e-m}$. H\"older against the
+positive kernels and Fubini give all the asserted $L^r$ bounds.
+This proves \eqref{eq:changeW} by integration along the segment or the
+mean value theorem on each pairing.
+
+For \eqref{eq:move} fix $W$ in \eqref{eq:testR}. The material derivative
+of $E_W$ is exactly $v\cdot(F_u+\nabla W)$. Thus the derivative of the
+pairing is
+\begin{equation}\label{eq:actual}
+ \iint f_u M_\phi'(E_W)\,v\cdot(F_u+\nabla W)\dd x\dd v .
+\end{equation}
+In the bound by \eqref{eq:schurK}, replace $|H|$ there by $C k(e,y)$,
+using bounded height and speed. Both integral estimates persist. To
+justify \eqref{eq:actual} in integrated form, flatten the shell mean
+below $m+\delta$ and smooth on the remaining energy range. There
+$M_\phi$ is absolutely continuous, so approximation in $W^{1,1}$
+and uniform convergence suffice, using $D\le C$. At the bottom
+$|M_\phi'|\le 2\|\phi\|_\infty D'/D$ and the integral of $D|M_\phi'|$
+up to $m+\delta$ is $O(\sqrt\delta)$. The omitted endpoint masses
+are also vanishing. This proves the lemma.
+\end{proof}
+
+\subsection*{Inverting the comparison}
+
+\begin{proof}[Proof of Theorem~\ref{th:local}]
+Set $W=U_s$, $h=U_t-W$. Apply \eqref{eq:taylor} in both directions
+with the \emph{same} law $a_t$ and add. This gives
+\begin{equation}\label{eq:strong}
+ 2\gamma\|h\|_\HH^2\le\ang{D_s-D_t,h}
+          +\ang{R_{a_s,W}-R_{a_t,W},h}.
+\end{equation}
+In the last term insert $\mathcal R(W,f_t)$.
+The transport difference is bounded in $L^2$ by \eqref{eq:move}.
+For the remaining difference keep the measuring well $W$ fixed and
+change the \emph{rank law only} from $a(W,f_t)$ to $a(U_t,f_t)$.
+Testing against $h$, the absolute change is bounded by
+\[
+ \int_0^1\int_0^Q
+  |\ang{H(W+\theta h,f_t)(q),h}|\,
+      |\pa_q[M_h(L_W(q))]|\dd q\dd\theta .
+\]
+Here the shell mean uses $W$. This follows by integration by parts and
+the cumulative derivative used in \eqref{eq:schurder}. The weighted
+variation bound inside the proof of Lemma~\ref{lem:weight}, with
+the mixed pairs allowed above, gives $o(1)\|h\|_\HH^2$.
+Thus Poisson duality on the first term, local Sobolev and absorption give
+\[
+ \|F_t-F_s\|_2\le C\left(\|B_t-B_s\|_2+
+                \int_{[s,t]}\|F_u-F_s\|_2\dd u\right).
+\]
+Gronwall yields \eqref{eq:local} in $Y_2$. For the converse, split
+$\mathcal R(U_t,f_t)-\mathcal R(W,f_s)$ at $\mathcal R(W,f_t)$.
+Its $L^2$ norm is bounded by
+$C(\|h\|_\HH+\int_{[s,t]}\|F_u-F_s\|_2\dd u)$ by
+Lemma~\ref{lem:schur}. For densities supported on $\mathcal B$,
+$\mathcal N$ takes $L^2$ to $L^2$ by Sobolev duality, proving the reverse
+estimate.
+
+For $Y_\infty$ use the same split in $L^4$. On the common ball the
+$L^4$ norm of $h$ is bounded by $C\|h\|_\HH$.
+The map $\mathcal N$ takes $L^4$ densities in the ball to $Y_\infty$
+by local integrability of $|x|^{-2}$ to the power $4/3$ and the same
+duality. Hence
+\[
+ \|(F_t-F_s)-(B_t-B_s)\|_{Y_\infty}
+ \le C\left(\|F_t-F_s\|_2+
+             \int_{[s,t]}\|F_u-F_s\|_{Y_\infty}\dd u\right).
+\]
+Use the $Y_2$ estimate and Gronwall once more, or the right hand side
+directly for the reverse. The arguments work in reversed time.
+Integrating in both endpoints proves the last assertion.
+\end{proof}
+
+\section{A first-exit test and all occupied particles}\label{sec:box}
+
+For integers $j\ge0$ let $J_j=[j,j+2]$. Define
+\[
+ b_Y(j)=\inf_P\int_{J_j}\|B_t-P\|_Y\dd t .
+\]
+This is comparable to $O_Y(B,J_j)$ by averaging and the triangle
+inequality. The reference can change on every window, and the time mean
+works within a factor of two. These costs are insensitive to a permanent
+part of the observation.
+
+\begin{theorem}[Confinement tested before first loss]\label{th:first}
+Replace the all-time box hypothesis by an initial box and an initial
+energy buffer $E_{U_0}\le-2d$ on the support, with $0<2d<|e_0|$.
+Retain the other launch conditions and consider a global classical
+solution compact on each finite time interval. Let $\tau$ be the first
+time that the maximum of $E_{U_t}$ on the transported support reaches
+$-d$, or infinity if there is no such time. Use $Q$ constructed with
+this $d$. There is $\eta>0$ depending on the star, $d$ and initial box
+such that for any \emph{fixed} nonnegative integer $K$, for sufficiently
+small launch tolerance depending also on $K$, the condition
+\begin{equation}\label{eq:before}
+ \sum_{j\ge K,\ j+2<\tau} b_{Y_\infty}(j)\le\eta
+\end{equation}
+implies $\tau=\infty$. All particles stay in one common compact box
+depending only on the star, $d$ and initial box. The potential and force
+converge uniformly and in field norm to a stationary field as in
+Theorem~\ref{th:select}. The instantaneous energies along \emph{all}
+characteristics starting on the support converge uniformly in their
+starting points. So do their energies evaluated in the limiting potential.
+
+For solutions already confined as in Section~\ref{sec:intro}, only
+finiteness of the sum on the whole tail is needed. For such solutions
+even $\sum_{j\ge K} b_{Y_2}(j)<\infty$ suffices for the field conclusions
+and energy convergence almost everywhere in launch mass.
+\end{theorem}
+
+\begin{proof}
+First justify the preceding estimates before the proposed first loss.
+Occupied speeds there are bounded by $(2\|U_t\|_\infty)^{1/2}$.
+The transported height gives
+$\|\rho_t\|_\infty\le C\|U_t\|_\infty^{3/2}$, whereas splitting the Newton
+kernel gives
+$\|U_t\|_\infty\le C M_*^{2/3}\|\rho_t\|_\infty^{1/3}$.
+Thus the velocity and density bounds are uniform. LMR stability uses
+only the launch hypotheses. The uniform density bound gives uniform
+potential proximity to the translated star by splitting the kernel.
+Outside a fixed radius about its center the potential then exceeds
+$-d$. Thus all spatial support is in a common radius about that
+translate. The center constraint first bounds the translate and then
+makes it $o(1)$ by the argument of Section~\ref{sec:geo}. All uniform
+estimates now apply, with the energy margin already given.
+On any fixed initial interval before $\tau$, each instantaneous energy
+differs from its initial value by $o(1)$ uniformly over the support.
+Indeed the derivative of $E_*$ along a particle is $v\cdot(F_t-F_*)$,
+and $\|U_t-U_*\|_\infty=o(1)$. This gives $\tau>K+2$ for sufficiently
+small launches.
+
+On the unit block $[j,j+1]$ let $W_j$ be the mean potential and
+$G_j=-\nabla W_j$. Theorem~\ref{th:local} and averaging give
+\begin{equation}\label{eq:blocks}
+ \int_j^{j+1}\|F_t-G_j\|_Y\dd t + \|G_j-G_{j+1}\|_Y\le C b_Y(j)
+\end{equation}
+whenever $j+2<\tau$. For $Y_\infty$ we also have
+$\|W_j-W_{j+1}\|_\infty\le C b_Y(j)$. Indeed on a unit ball about
+any point the mean of the absolute difference is bounded by its
+$L^6$ norm, and the variation from the mean by the sup norm of the
+gradient. Use the Sobolev inequality.
+
+Along every characteristic compare the energy on each full block with
+$|v|^2/2+W_j(x)$. The change in this frozen energy is at most the speed
+bound times the first term of \eqref{eq:blocks} for $Y_\infty$.
+At each switch pay the difference of the two mean potentials.
+Both endpoint substitutions of instantaneous for frozen potentials
+cost $o(1)$ uniformly before first loss by stability. For any $T<\tau$
+stop this comparison at the last integer reached by blocks whose
+two-unit windows end at or before $T$. The uncovered part has length
+at most two, including the case of no such block. Use the comparison
+to $E_*$ directly there, at cost $o(1)$ independent of the starting
+time. Thus all changes from launch are bounded by $C\eta+o(1)$,
+including the initial interval up to $K$. Fix $\eta$ with $C\eta<d/3$
+and then choose the launch tolerance to make all other errors less
+than $d/3$. This contradicts a first loss by continuity of the maximum
+on the transported compact set. Hence $\tau=\infty$.
+
+For either space with a finite sum, \eqref{eq:blocks} makes the block
+fields Cauchy and controls integrated deviations from them. The field
+is uniformly Lipschitz in time in $L^2$ since $\partial_t F$ is an
+order-zero Fourier multiplier of the bounded compact current.
+Consequently convergence holds in $L^2$ over each full late block,
+uniformly in time. Uniform spatial convergence and stationary realization
+follow as in Section~\ref{sec:limit}. Frozen energies are uniformly
+Cauchy along all the particles for $Y_\infty$ by the summable bounds,
+also within blocks. Replacing the frozen potential by the instantaneous
+or limiting one costs a vanishing uniform error.
+
+For $Y_2$ integrate the absolute work on each block against the launch
+mass. Transport and the speed and density bounds give a cost
+$C\int_j^{j+1}\|F_t-G_j\|_2\dd t$. The integrated cost of a switch is
+bounded by $\|\rho_{j+1}\|_{6/5}\|W_{j+1}-W_j\|_6\le C b_{Y_2}(j)$.
+Tonelli gives finite total cost almost everywhere, proving the last
+claim. No spatial ceiling is deduced from the $Y_2$ test alone.
+\end{proof}
+
+\begin{corollary}[Decay of one spatial density]\label{cor:power}
+In the setting of Theorem~\ref{th:first}, it suffices that for every
+real $T\ge1$ with $2T<\tau$,
+\begin{equation}\label{eq:dyadic}
+ \inf_P T^{-1}\int_T^{2T}\|D_t-P\|_r\dd t\le A T^{-p},
+ \qquad
+ \begin{cases}
+ p>1 &\text{if }r\ge3,\\
+ p>3/r &\text{if } 1<r<3 .
+ \end{cases}
+\end{equation}
+Choose $A,p,r$ before the launch tolerance. The threshold statement
+is sufficient only. For the already confined case take $\tau=\infty$.
+When $r>3$ set $\beta=p-1$, when $1<r<3$ set $\beta=pr/3-1$, and for
+$r=3$ take any $0<\beta<p-1$. With $W$ the limiting potential one has
+\begin{align}
+ \int_t^{t+1}\|F_s-F_\infty\|_\infty\dd s+
+ \sup_{\text{occupied labels}} |E_W(X_t,V_t)-E_\infty|
+      &=O(t^{-\beta}),\label{eq:drate}\\
+ \|F_t-F_\infty\|_2+
+ \sup_{\text{occupied labels}} |E_{U_t}(X_t,V_t)-E_\infty|
+      &=O(t^{-\beta/2}).\nonumber
+\end{align}
+Here $E_\infty$ denotes the individual limiting energy for that label.
+\end{corollary}
+
+\begin{proof}
+Take the temporal mean as reference, at cost at most twice the infimum.
+The differences from this mean are uniformly bounded in height and
+supported in a fixed ball. For such a difference $d_1$, when $r>3$,
+$\|\mathcal N d_1\|_{Y_\infty}\le C\|d_1\|_r$. For $1<r<3$ the bound
+is $C\|d_1\|_r^{r/3}$. Indeed split the Newton gradient at radius $a$.
+The inner part costs $Ca$ and the outer part $Ca^{1-3/r}\|d_1\|_r$
+by H\"older. Optimize. For the $L^2$ field part use $L^{6/5}$ of the
+source by Sobolev, interpolating with its height bound if $r<6/5$.
+For $r=3$ use an exponent slightly below three. Jensen gives the estimate
+for the mean $Y_\infty$ deviation with power $1+\beta$ in $T$.
+
+For integers $L\ge4$ group starts $j$ in $[L,2L)$. Those with $j+2\le2L$
+are covered by $[L,2L]$ if $2L<\tau$. The remaining start, if admissible,
+is covered by $[L+1/2,2L+1]$. If $2L\ge\tau$, take just one interval
+$[b/2,b]$ with $b$ the largest admissible endpoint in this group when
+one exists. Since $b\le2L$, it covers all relevant windows. Use the same
+reference on each covering interval, with overlap multiplicity at most
+two among the unit-spaced windows. This gives $C_{A,p,r,\beta} L^{-\beta}$
+for the group, uniformly in possible stopping time. Sum over dyadic $L$
+starting at a sufficiently large $K$, then invoke Theorem~\ref{th:first}.
+
+After confinement the same summation bounds the tail by $O(t^{-\beta})$.
+It controls the errors of the block means from their limits in both
+norms, including the potential sup norm, and the integrated force errors
+in \eqref{eq:blocks}. The frozen comparison, also inside a partial block,
+gives \eqref{eq:drate} in the limiting potential. Finally both $F_t$ in
+$L^2$ and $U_t$ in the uniform norm are Lipschitz in time with common
+constants. For the latter use the continuity equation and integrate the
+Newton gradient against bounded compact current. The integral of each
+error over a unit interval is $O(t^{-\beta})$. A one-sided interval at
+any point of a unit block therefore gives a bound $O(t^{-\beta/2})$
+by the Lipschitz estimate. This proves the second line.
+\end{proof}
+\section{Scope}
+
+The estimates concern the full self-consistent dynamics in six-dimensional
+phase space. No assertion from a reduced orbital-plane model, an isolated
+spectral branch or an earlier recurrence argument is used. The external
+input is orbital stability and the Hessian gap of \cite{LMR}. The work law
+uses the original force and the original particle population throughout.
+It controls a change between endpoints, so summing endpoint distances
+alone misses cancellation between consecutive excursions.
+
+The assumptions leave real work for a launch theorem. Neither conservation
+of the phase histogram nor uniform smallness of the shell excess gives
+finite variation or the integrability in Theorem~\ref{th:select}. A
+direction of launch varying with a prescribed number of visits supplies
+no single infinite sequence. Also, weak stationary realization of the
+force does not assert strong phase convergence or regularity of the
+limiting distribution. No uniformity in $k$, in the confinement radius,
+or at the endpoint $\sigma=1/4$ is used.
+
+\begin{thebibliography}{9}
+\bibitem{LMR}
+M.~Lemou, F.~M\'ehats and P.~Rapha\"el,
+\emph{Orbital stability of spherical galactic models},
+Invent. Math. \textbf{187} (2012), 145--194.
+Numbering as in \href{https://arxiv.org/abs/1007.4095}{arXiv:1007.4095}.
+\end{thebibliography}
+\end{document}

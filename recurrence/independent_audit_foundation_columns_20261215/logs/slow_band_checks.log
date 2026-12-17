@@ -1,0 +1,117 @@
+slow_band independent checks; numpy 2.2.6
+
+== Lemma 4: frozen ramp response and the cutoff psi
+PASS ramp response at harmonic frequency 1.0 (outside supp psi_hat) gives 1 - Pi = 1 :: 0.99974+0.00000j
+PASS ramp response at harmonic frequency 2.3 (outside supp psi_hat) gives 1 - Pi = 1 :: 0.99973+0.00000j
+PASS ramp response on the orbital mean (w=0) is 0, so the operator is P(1-Pi)V
+PASS control: harmonic 0.6 inside supp psi_hat leaks (1 - psi_hat(w) != 1) :: 0.4998+0.0000j vs 1-psi_hat=0.5000
+PASS free term: -int psi'(s) e^{i w s} ds = 0 for |w| beyond the band (truncated-grid accuracy 1e-5) :: 1.95e-06
+
+== Lemma 5 (central passage): int_S r^{-1/2} <= C sigma^{-1/2} |S|^{1/2}
+PASS ratio int_S r^{-1/2} / (sigma^{-1/2}|S|^{1/2}) uniformly bounded over 300 random passages :: max ratio 2.317
+PASS control: a path into the central phase point (sigma=0) has int r^{-1/2} unbounded (log) :: [ 6.91 13.82 20.72]
+PASS central cutoff: min_b (b + b^{-1/4} d) ~ d^{4/5} :: slope 0.8000
+
+== measurement multiplier m = (1 - chi_hat(lam/h))/(1 - rho_hat(lam))
+PASS smooth even positive-near-zero rho: 1 - rho_hat(lam) > 0 off zero :: min over [0.05,60] 1.976e-04
+PASS 1 - rho_hat ~ lam^2 * (second moment)/2 near zero
+PASS control: two-point rho has 1 - rho_hat = 0 at lam = 2 pi, the multiplier is unbounded and QB=0 admits the nonconstant bounded solution cos(2 pi t)
+PASS   (control verified directly: Q cos(2 pi t) = 0)
+PASS smooth rho: Q cos(2 pi t) = (1 - rho_hat(2pi)) cos != 0, so bounded QB=0 forces B const :: 1 - rho_hat(2 pi) = 1.0965
+
+== Thm 6: Lambda(m) = [m log(e/m)]^{2/3}
+PASS Lambda increasing on (0,1]
+PASS Lambda concave on (0,1] (second differences, log grid)
+PASS Lambda subadditive for sums <= 1
+PASS Lambda(a x) <= Lambda(a) Lambda(x) on [0,1]^2
+PASS m <= Lambda(m)^{3/2} on [0,1] (so sum m_j <= (sum Lambda)^{3/2})
+PASS convolution sum_j Lambda(c(1+|j|)^-N) converges for N=2 (>3/2): decade increments shrink :: [5.029  5.2944 5.4331], increment ratio 0.523 (predicted ~10^(1-2N/3))
+PASS convolution sum_j Lambda(c(1+|j|)^-N) converges for N=4 (>3/2): decade increments shrink :: [0.9467 0.9467 0.9467], increment ratio 0.025 (predicted ~10^(1-2N/3))
+PASS control: N=1.2 < 3/2 makes the convolved Lambda-sum diverge (decade increments grow) :: [ 54.12 104.26 192.71], increment ratio 1.764
+PASS work bound y^2 + m^{2/3}(1+|log y|)^{2/3} at y=m^{1/3} is O(Lambda(m)) :: max ratio 1.110
+
+== Thm 6 logarithm is attained by the synthetic test field (height=width=d^2/r_t on an outward leg)
+   d=1e-02: L2_tX^2/(d^6 log)=1.0001  work/Lambda(m)=0.5293  work/m^(2/3)=3.1455
+   d=3e-03: L2_tX^2/(d^6 log)=1.0001  work/Lambda(m)=0.5484  work/m^(2/3)=3.7616
+   d=1e-03: L2_tX^2/(d^6 log)=1.0001  work/Lambda(m)=0.5597  work/m^(2/3)=4.2825
+   d=3e-04: L2_tX^2/(d^6 log)=1.0001  work/Lambda(m)=0.5684  work/m^(2/3)=4.8191
+   d=1e-04: L2_tX^2/(d^6 log)=1.0001  work/Lambda(m)=0.5742  work/m^(2/3)=5.2838
+   d=3e-05: L2_tX^2/(d^6 log)=1.0001  work/Lambda(m)=0.5790  work/m^(2/3)=5.7707
+PASS squared L^2_t X norm ~ d^6 log(1/d)
+PASS work / Lambda(m) stays bounded above and below (log order attained) :: range [0.529,0.579]
+PASS control: work / m^{2/3} grows (Lambda cannot drop its logarithm) :: 3.145 -> 5.771
+
+== rigid alignment: angular average of the translated cross term
+PASS sin(s)/s >= -1/pi :: min -0.21723 vs -1/pi=-0.31831
+PASS ||f1 - tau_y f2||^2 >= (1-1/pi)/2 ||f1-f2||^2 for centred radial fields (random) :: min ratio 0.5023 >= 0.3408
+PASS control: the constant cannot be 1 (translation can reduce the distance) :: min ratio 0.5023
+
+== Cor 7: block cost N Lambda(C0 N^-p) summable iff p>3/2; log endpoint b0>5/2
+PASS p=1.6: dyadic terms decay geometrically (ratio 2^(1-2p/3)) :: last ratio 0.95590, 2^(1-2p/3)=0.95484
+PASS p=1.5: dyadic terms do not decay (control) :: last ratio 1.00111, 2^(1-2p/3)=1.00000
+PASS p=1.4: dyadic terms do not decay (control) :: last ratio 1.04846, 2^(1-2p/3)=1.04729
+PASS p=3/2, b0=3.0: dyadic terms ~ i^-1.333 (summable) :: fitted -1.3341
+PASS p=3/2, b0=2.5: dyadic terms ~ i^-1.000 (not summable, control) :: fitted -1.0007
+PASS p=3/2, b0=2.0: dyadic terms ~ i^-0.667 (not summable, control) :: fitted -0.6672
+
+== Thm 8: the sqrt(beta) density difference at the resonant radial apocenter
+PASS int_0^inf x^{1/2}(1/(x+i) - 1/(x+2i)) dx = pi(sqrt2-1)e^{i pi/4} :: num 0.92015118+0.92015118j
+PASS real part of the integrand 3x^{3/2}/((x^2+1)(x^2+4)) > 0
+PASS control: equal shifts give zero
+   Delta/sqrt(beta): [-3.02738-0.66008j -3.30324-1.19179j -3.38414-1.37721j -3.409  -1.43763j
+ -3.41678-1.45692j]  predicted limit (-3.42037-1.46587j)
+PASS |Delta| ~ beta^{1/2} (nonzero N at the apocenter) :: slope 0.4820
+PASS Delta/sqrt(beta) -> -pi N int d^{-3/2} * pi(sqrt2-1)e^{i pi/4} :: rel err 2.59e-03
+PASS control: numerator vanishing at the apocenter (N ~ u) gives o(sqrt beta), no obstruction :: slope 0.9707
+
+== Lemma 10: sublevel sets of the vacuum mismatch D_m(mu)
+PASS tangency A0+A1=0: D = A1 mu^2 (worst case of the lemma): |{|D|<y}| <= C sqrt(y) :: exponent 0.500
+PASS transversal zero: |{|D|<y}| <= C sqrt(y) :: exponent 0.999
+PASS control: flat zero D = mu^4 (second derivative vanishes): exponent < 1/2 :: exponent 0.250
+
+== Thm 8, m>n vacuum harmonics: modulus of int (x - D(mu))_+^{k-1} dmu is |x|^nu with nu>1/2
+PASS k=1.1: modulus exponent 0.600 >= min(1, alpha+1/2)-eps > 1/2 :: predicted 0.60
+PASS k=1.5: modulus exponent 1.000 >= min(1, alpha+1/2)-eps > 1/2 :: predicted 1.00
+PASS k=2.5: modulus exponent 2.000 >= min(1, alpha+1/2)-eps > 1/2 :: predicted 1.00
+PASS control k=1.1 with a flat vacuum contact D=mu^4: modulus exponent < 1/2 (Lemma 10 is needed) :: exponent 0.350 (predicted k-1+1/4 = 0.35)
+
+== Thm 14 (diag) and Thm 15 (filter): angle/phase averaging identities and signs
+PASS I'(0) = (1/4) Omega_E sum m V_m A_m A_2m D_phi(2 m Omega) :: 1.835089e-02 vs 1.835089e-02
+PASS control: even pulse profile gives I'(0)=0 (the oddness of phi is used) :: 3.3e-18
+PASS single m=1 term with A1,A2>0, D_phi>0, Omega_E<0 is strictly positive
+PASS (filter) averaging sign/factor, m=1 :: 7.888e-02 vs 7.888e-02
+PASS (filter) averaging sign/factor, m=2 :: 1.804e-02 vs 1.804e-02
+PASS (filter) averaging sign/factor, m=3 :: 2.431e-03 vs 2.431e-03
+
+== Thm 15 exponent bookkeeping (exact rationals)
+PASS sigma = 5 theta0/4 > 1/2 (needed for int (1+x^2)^-sigma < inf) :: sigma=41/80
+PASS T y^{1/2} sqrt T  and  T^{1+theta0} y^{-1} both equal T^{147/100} :: 147/100, 147/100
+PASS sqrt T * sqrt T = T is dominated
+PASS relative cost eps T^{197/100} = T^{97/100 - q} :: exponent before q: 97/100
+PASS y = T^{-3/50} is the balancing cut (1-2 theta0)/3
+PASS Hoelder in time: weights (1-th0)/2 + th0/2 + 1/2 = 1
+PASS optimising theta0 -> 2/5 only improves the threshold to 29/30 (no optimal claim made) :: best on grid 0.96700
+PASS k-range where lost powers coexist with (kernelL2): min(1,k-1/2) > 97/100 iff k > 147/100
+PASS int_0^inf (1+x^2)^{-41/80} dx = sqrt(pi)Gamma(sigma-1/2)/(2Gamma(sigma)) finite :: closed 40.689, partial to 1e8 40.689
+PASS control sigma=1/2: int_0^X (1+x^2)^{-1/2} = asinh X diverges
+PASS (narrow): int_0^1 min(1,y^2/a) a^{-1/2} da = 4y - 2y^2 <= 4y (current gains y^{1/2}) :: slope 0.9973
+PASS control: without the small-angular-momentum constraint (c<=1 only) there is no gain in y
+
+== Thm 16: delayed discrepancy and the dyadic consequence
+PASS p=1.51: lower bound c' delta1 N^-3/2 exceeds C0 N^-p beyond a finite dyadic scale :: log2 N* = 1561.0 for C0/(c' delta1) = 5e4
+PASS p=1.6: lower bound c' delta1 N^-3/2 exceeds C0 N^-p beyond a finite dyadic scale :: log2 N* = 156.1 for C0/(c' delta1) = 5e4
+PASS p=2.0: lower bound c' delta1 N^-3/2 exceeds C0 N^-p beyond a finite dyadic scale :: log2 N* = 31.2 for C0/(c' delta1) = 5e4
+PASS control p=3/2: N^-3/2 vs C0 N^-3/2 never crosses when C0 >= c' delta1 (only the log refinement matters)
+PASS w sin(theta) > 0 on the open outward leg (and by symmetry on the inward leg) :: min 2.389e-09
+PASS control: w cos(theta) changes sign on the leg (a cos-test can make L h cancel)
+
+== App A: static inequality ingredients
+PASS -D^2 p1 = (4 pi rho + U'/r) p1 (symbolic, generic radial U)
+PASS control: the coefficient (4 pi rho + 2U'/r) is rejected
+PASS k=1.1: 4 pi rho/(4 pi rho + U'/r) <= 3/4 (max 0.750000 at centre)
+PASS k=1.5: 4 pi rho/(4 pi rho + U'/r) <= 3/4 (max 0.750000 at centre)
+PASS k=2.5: 4 pi rho/(4 pi rho + U'/r) <= 3/4 (max 0.750000 at centre)
+PASS k=3.4: 4 pi rho/(4 pi rho + U'/r) <= 3/4 (max 0.750000 at centre)
+PASS control: an outward-increasing shell density violates the 3/4 bound :: max 1.000
+
+SUMMARY: all checks passed (controls behave as predicted)

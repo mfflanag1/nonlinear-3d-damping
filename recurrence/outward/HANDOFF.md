@@ -1,0 +1,18 @@
+# Reentry after the circular and branch calculations
+
+Use the [project remit](../../handoff/CODEX.md). Keep previous packets and the separate audit directories intact. Scratch belongs under ../work/. Run `sh verify/reproduce.sh` here before extending the work. The receipt is a pending local proposal using the same lane ID as the predecessor receipts. This lane has no accepted entry in the available registry. No external reviewer was invoked.
+
+## Check the proof in order of risk
+
+1. [Main §3](paper/main.tex), especially the tube test on parallel characters. The input is XXV Proposition 3. Use the weighted phase norm all the way to the vacuum cutoff. Apply angular Parseval only after factoring out each common coordinate derivative. Verify the transverse mollification before the displacement of the frequency coordinate. Check the normalized contact argument separately.
+2. Main §§4–5. First obtain the wide estimate with fixed bandwidth exponent 1/4. Freeze the dissipative Schur matrix twice with a real scalar shift, then use the resulting total length in the ordinary source term. The improved estimate is never used to obtain that length.
+3. Main §§6–7. The weak radial evaluation estimate is of order ε^(3/2) with logarithms. It does not improve to ε² on a first harmonic. The new regular source estimate absorbs this loss. The small-contact term is sent to zero only after fixing the comparable region. Do not use a diagonal estimate in a basis as a bound on an arbitrary mixed mode.
+4. [Branch §§2–3](paper/branch.tex). Verify the conjugation and free angular phase, the incoming coefficient normalization and the order of limits. There is no estimate uniform along an infinite family of eigenvalues. The second cost in (4) uses actual phase gradients on the strip.
+
+## Where to attack next
+
+**Circular result.** Start at one stationary point on the open vacuum edge, away from the diameter and circle. In local coordinates with inward distance b and tangential coordinate u, try a normal form for the signed gap comparable to ±b plus a power of u. Use the nonzero normal derivative from XXVI and the first nonzero tangential jet. For a one-sided extremum of tangential order m the weighted density of a bounded coefficient has scale t^(k−1+1/m) by integrating b^(k−1) on the level. Test first whether the divided kernel lies in L². The integral of that model density divided by t² needs k+1/m>2 unless the trace vanishes. For a sign-changing level this simple one-sided model is inadequate. In particular, the circular velocity-gradient gain is unavailable at a general vacuum contact. Do not apply the circular proof unchanged.
+
+**Global crossing.** The cost inequality alone can be saturated by early exponential growth. Use the complex Duhamel equation preceding it and subtract the continuing linear branch before bounding the remainder. A useful goal is to control the angular phase of the forcing after the initial exponential epoch, keeping the two tested times s and 2T−s distinct. Another target is a certified violation of the two-action criterion at a proposed nonlinear turn using actual backward characteristics with controlled tail and trajectory errors. A free quadrupole calibration cannot establish that violation.
+
+**Decision problem.** A crossing would still require a second global return and a mechanism for infinitely many passages with earlier absolute gaps retained on one confined orbit. Conversely the exclusion of power for solutions satisfying a two-sided envelope does not imply that forward data enter such an envelope or that strong phase visits occur.

@@ -1,0 +1,1271 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{184D60}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\color{ink}A fixed-angle test for stellar returns}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\,d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}
+\newcommand{\K}{\mathcal K}
+\newcommand{\sg}{\sigma}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pa}{\partial}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\SO}{\mathrm{SO}(3)}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\setlength{\emergencystretch}{1.8em}\raggedbottom
+\hypersetup{pdftitle={A fixed-angle test for stellar returns}}
+\begin{document}
+\newcommand{\ip}{\mathrm i}
+\newcommand{\A}{\mathcal A}
+\newcommand{\T}{\mathcal T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Ran}{\operatorname{ran}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ShotDef}{\mathfrak R}
+\newcommand{\V}{\mathcal V}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\begin{center}
+{\LARGE\bfseries\color{ink}A fixed-angle test for stellar returns\par}
+\vspace{6pt}
+{\large A quantitative exclusion for transported orbital planes\\
+and a range obstruction at a rational circle\par}
+\vspace{7pt}
+{\small Research draft \enspace $\cdot$ \enspace December 2026}
+\end{center}
+
+\begin{abstract}
+At a fixed detuning we test whether a population of orbital planes
+symmetric at launch acquires a second reflection symmetry.
+For each compact isotropic Lane--Emden star with $1<k<7/2$ we exhibit
+smooth positive-width action patches and an explicit interval of
+launches with terminal reflection defect greater than $2\cdot10^{-5}$
+in degrees through 28 of the first patch average. Only finitely
+many angular moments of the initial patch averages need to be
+close. Order-one variations invisible to these moments are
+permitted within fixed height bounds. At opposite ends we
+certify opposite signs of a lifted three-cycle latitude displacement.
+The proof uses polynomial witnesses, interval arithmetic and a
+stability estimate for the full polarized transport. Separately,
+at any smooth exact shot carrying a regular rational circle family,
+a mixed oscillation of the two turning radii obstructs a general
+linear inverse in angular Gevrey classes. A general local nonlinear
+inverse with a finite derivative estimate and exponent greater than
+one half also fails under the stated hypotheses. Neither result
+excludes a specially corrected exact shot. The question of a single
+recurrent six-dimensional star remains open.
+\end{abstract}
+
+\section{The equation and its two return tests}
+
+
+Let $U$ be the potential of a compact isotropic Lane--Emden star
+$f_*=G(E)=c_*(e_0-E)_+^k$, $c_*>0$, $e_0<0$, $1<k<7/2$, without a point mass,
+$E=|v|^2/2+U(|x|)$, $p_*=-G'(E)$. Use the orbital actions
+$I=(E,j)$, $j=|x\times v|>0$, and the pole $n=(x\times v)/j$
+with coordinates $(\phi,z)$, $z=n_3$. The unknown below is a
+signed population of planes, with probability area $\sg$ on the
+sphere. Its equation and bracket are
+\begin{equation}\label{eq}
+ \pa_s q+[q,A(q)]_j=0,\qquad
+ [f,h]_j=(f_\phi h_z-f_z h_\phi)/j .
+\end{equation}
+The bracket at the poles is interpreted as
+$n\cdot(\nabla f\times\nabla h)/j$. We work with the plane equation of \cite{chains,range}.
+The physical distribution on six-dimensional phase space does not
+enter the return claims below.
+
+For radial speed $v_r(r;I)=\sqrt{2(E-U(r))-j^2/r^2}$ between the
+turns $a<d$, set
+\[
+ \T=2\int_a^d\frac{\dd r}{v_r},\quad
+ Tf(I)=\frac2{\T}\int_a^d\frac{f(r)\dd r}{v_r},\quad
+ \dd\nu=8\pi^2 j\T\dd E\dd j,\qquad \dd\mu=\dd\nu\dd\sg .
+\]
+Use the entire occupied action domain in the response form. For
+even $l\ge2$ put $p_l=P_l(0)$, the Legendre multiplier, and
+\begin{equation}\label{form}
+ B_l(f,f)=p_l^{-2}\int_0^\infty
+ [r^2 f'^2+(l(l+1)-r^2 P) f^2]\dd r+
+ \int p_* |Tf|^2\dd\nu,\qquad P=4\pi\int p_*(E)\dd v.
+\end{equation}
+Write $\HH_l$ for the radial energy space with this form, the
+completion of compact smooth functions away from zero. The local
+numerator for $l=1$ is nonnegative, by testing against the positive
+solution $U'$ of the differentiated radial Poisson equation, or
+integrating $r^2(U')^2 |(f/U')'|^2$. Since $r^2P$ is bounded,
+the form is equivalent uniformly to the unscreened form divided
+by $p_l^2$, using the extra angular term and Jensen. In particular
+$T:\HH_l\to L^2(\nu)$ is compact. Indeed phase integration and
+Jensen reduce compactness to the local spatial $L^2$ embedding on
+the stellar ball. Let $T_l^*$ be its form adjoint. In degree $l$
+the response is $A_l=-K_l$, $K_l=TT_l^*$, and $A_l=0$ on odd
+degrees. We discard angular means, which are conserved at each
+action. This normalization keeps the last, nonlocal term of
+\eqref{form} throughout.
+
+
+Take smooth data on a compact regular set of actions $K$ with
+$j>0$, $E<e_0$ and distinct positive turns. In scaled time
+$t=\lambda s$ write $\tau=\pi/4$ and use the Hamiltonian
+$A(q)/(j\lambda)$ with the unit bracket $\{f,h\}=f_\phi h_z-f_z h_\phi$.
+Let $C_t$ be its forward characteristic map, $C=C_\tau$, and
+$H_\beta(\phi,z)=(2\beta-\phi,z)$. Composition acts from the right.
+We use
+\[
+ B=C^{-1}H_\alpha C,\qquad M=H_0 B,\qquad
+ \ShotDef(q_0)=q_\tau-q_\tau\circ H_\alpha,\qquad q_0=q_0\circ H_0 .
+\]
+Here $q_t$ with a numeric or endpoint subscript denotes the value at that time.
+The basic identity is
+\begin{equation}\label{shoot}
+ \ShotDef(q_0)\circ C=q_0-q_0\circ M .
+\end{equation}
+The maps are defined separately at each action, with one common
+self-consistent field. All longitude lifts below follow the
+characteristic paths where they avoid the poles. We use
+$\dot\phi=h_z,\ \dot z=-h_\phi$.
+
+If the defect vanishes, reflection reverses transport at $\tau$
+because it reverses the area form and commutes with the response.
+Thus $C_{2\tau}=H_\alpha C^{-1}H_\alpha C=R_{2\alpha}M$, where
+$R_\gamma$ adds $\gamma$ to longitude. The population at $2\tau$
+is the rotation by $2\alpha$ of the initial one. By equivariance
+and uniqueness $C_{2b\tau}=R_{2b\alpha}M^b$ for positive integers
+$b$. If the defect is nonzero we must distinguish the following tests.
+\begin{itemize}
+\item Iterate the paired map $M$ three times. For $\alpha=\pi/3$
+test the longitude lift $-2\pi$. This only uses the solution up to
+$\tau$. It tests a necessary condition for the second reflection.
+\item Evolve up to $8\tau$, rotate back by $8(\alpha-\pi/4)$
+and iterate this map three times. Test the lift $-2\pi$ again.
+For an exact shot the eight-step map equals $M^4$ on the sphere,
+with an additional $2\pi$ in the indicated lift. Otherwise each
+iteration reuses the same eight-step field history. Such iteration
+need not equal the subsequent evolution of the population.
+\end{itemize}
+For either map after iteration, denote the lifted outputs by
+$(P,Z)$. On a branch $z=z(\phi)$ solving $P=\phi-2\pi$ with
+$P_z\ne0$, write $E(\phi)=Z-z(\phi)$. Area preservation gives
+\begin{equation}\label{trace}
+ P_z E'=\tr D(P,Z)-2 .
+\end{equation}
+Indeed $z'=(1-P_\phi)/P_z$ and $P_\phi Z_z-P_zZ_\phi=1$.
+At a fixed point this is a trace test. If a preserved population
+is strictly monotone in $z$ between input and output, $E$ must
+vanish there. A single zero does not suffice.
+
+For existence on a fixed $K$ one may use the two-circle estimate
+\cite[Lemma 6]{chains}, included in the packet. It bounds the
+angular $C^2$ norm of $A(q)$ uniformly by $C_p\|q\|_{L^p(\mu)}$
+for $p>3$. The two circle averages have kernel
+$2/(\pi\sqrt{1-(n\cdot n')^2})$. Their gain in angular
+H\"older exponent permits subtraction of an angularly constant
+source in the Newton Hessian integral. On $K$ division by $j$
+costs a fixed constant. Sending a trial population to the initial
+data carried by its inverse flow is a contraction in supremum
+norm for short time on the height ball, by the inverse flow
+estimate $Ct e^{Ct}\|\nabla_n q_0\|_\infty$ for the Lipschitz
+constant of this operation. Height is conserved and angular first
+derivatives grow at most exponentially, so continuation is global.
+Higher angular regularity follows by commuting rotations and
+induction using the same estimate. No uniform bound of this kind
+as the patches shrink is used below.
+
+\section{A quantitative exclusion at one fixed angle}\label{construction}
+
+Throughout the computational part
+\[
+ \eta=1/\sqrt{18},\qquad \delta=6\lambda,\qquad
+ \alpha=\pi/4+\delta\eta^2\tau/\lambda=\pi/3 .
+\]
+This labels the detuning and the seed used in discovery. There
+is no smallness assumption on $\eta$ here. The launch is specified
+by a finite table, independent of any formal interpolation in
+$\eta$. We do not assume the asymptotic regime in \cite[Theorem 6]{range}
+includes this value.
+
+Let $D$ be large, $R>0$ small and $J=j_c(R)$, where
+$j_c(r)^2=r^3 U'(r)$. On the occupied side of the circular
+actions at $R,2R,DR$ choose three disjoint smooth nonnegative
+bumps $\rho_i$ of unit $\nu$-integral in sufficiently small regular
+patches. Each has positive width and support compactly inside the
+regular set. In order, choose $D$ large, then $R$ small depending on
+$D$, then the neighborhoods small depending on both. Write
+\[
+ \omega_*=\sqrt{31/32}/20,\quad c=(1,8,D^{-2}),\quad
+ q=J\sum_{i=1}^3 c_i\rho_i u_i,\qquad
+ \|h\|_i^2=\int |h|^2\rho_i\dd\nu\dd\sg .
+\]
+Take $\lambda=\omega_*/R$ or the exactly tuned positive frequency
+of Lemma~\ref{central} below. The normalized $u_i$ are transported
+with the same angular velocity as $q$ at their actions.
+Take smooth real launches, $H_0$-even, of zero angular mean, with
+$|u_i|\le 3$ on the first two patches and $|u_3|\le 100$ on the last.
+
+Define $U_i^\theta$ for $i=1,2$, $0\le\theta\le1$, by the following
+real coefficients, with conjugates at negative $m$, and zero elsewhere.
+The basis for $m\ge0$ even is
+\[
+ Y_{lm}(z)e^{\ip m\phi},\quad
+ Y_{lm}=\sqrt{(2l+1)(l-m)!/(l+m)!}\,(1-z^2)^{m/2}
+          \frac{d^m}{dz^m}P_l(z).
+\]
+This normalization has unit $L^2(\sg)$ norm. All table entries
+are exact terminating decimals.
+\begin{center}
+\begin{tabular}{ccrr}
+\hline
+$l$&$m$&first patch&second patch\\ \hline
+1&0&$-0.38325316793149$&$0.76585158927798$\\
+2&2&$-0.09353614486348$&$0.02326540902778$\\
+3&0&$-0.00211646877789$&$0.00006613965037$\\
+4&2&$0.00038958918374$&$-0.00000126872668$\\
+5&4&$-0.00009230513986$&$-0.00000042074282$\\
+6&2&$-0.00011460213620$&$0.00000003538046$\\
+6&6&$b_\theta$&$-0.00000041630391$\\ \hline
+\end{tabular}
+\end{center}
+\[
+ b_\theta=(1-\theta)\,0.00020205620781-\theta\,0.00010000000000 .
+\]
+Write $\bar u_i=\int u_i\rho_i\dd\nu$ and let $\Pi_N$ project
+onto spherical harmonics through degree $N$. Put $w=.12$ and
+\[
+ X_0=\max\{\|\Pi_N(\bar u_1(0)-U_1^\theta)\|_1,\
+       w^{-1}\|\Pi_N(\bar u_2(0)-U_2^\theta)\|_2\}.
+\]
+On functions of angle alone both norms are $L^2(\sg)$.
+
+\begin{theorem}[Fixed-angle exclusion, computer assisted]\label{excl}
+There is a finite $N_0\ge6$ such that for $N\ge N_0$,
+each star above and sufficiently separated choices as specified,
+the following hold for the full response \eqref{form}.
+\begin{enumerate}
+\item For $X_0\le 2\cdot10^{-5}$,
+\[
+ \|\Pi_{28}(\bar u_1(\tau)-\bar u_1(\tau)\circ H_\alpha)\|_1>2\cdot10^{-5}.
+\]
+In particular the second reflection fails. Higher input degrees and
+variations within a patch need only respect the stated height,
+symmetry, mean and smoothness conditions.
+\item For $\theta=0,1$ and $X_0\le10^{-12}$, at every first-patch
+action start at $\phi=\pi/12$, and use $M^3$ with reflections
+lifted literally. On the interval
+\[
+ |z-z_\theta|\le 6\cdot10^{-6},\qquad
+ z_0=.37336048,\quad z_1=.37303238 ,
+\]
+the longitude residual $P-\phi+2\pi$ is positive at the lower end
+and negative at the upper end. At every zero in the interval the
+height residual satisfies
+\[
+ .00034 < (-1)^{1-\theta}(Z-z)<.001 .
+\]
+\end{enumerate}
+Both conclusions admit launches of exactly zero spin
+$\int jnq\dd\mu=0$.
+\end{theorem}
+
+For example, $\theta$ in the input table may be chosen separately
+at every first-patch action, since its average gives the single
+parameter used in $X_0$. Arbitrary bounded changes of patch mean
+zero are also invisible to $X_0$. For the spin assertion take $u_i(0)=U_i^\theta$ on the
+two patches and $u_3(0)=v\cdot n$. Since
+$\int n\otimes n\dd\sg=\operatorname{Id}/3$, the required $v$
+is parallel to the polar axis. Its magnitude tends to
+$\sqrt3\,|-.38325316793149+32(.76585158927798)|<42$ as the
+scaled patches approach their centers. The outer dipole does
+evolve. We use only its conserved height. For the unperturbed table
+$\pa_z U_1^\theta<-.4$ on $.34\le z\le.41$, as verified below.
+For rougher changes in angular derivatives the first conclusion
+uses the transported population directly.
+
+\section{From the stellar response to two reference populations}
+
+Let $G_l(x,y)$ represent radial evaluation in the form
+\eqref{form}, so $K_l(I,I')$ is its double orbit average.
+Let $G_l^0$ denote the corresponding kernel with both lower
+terms deleted. Write $x_<,x_>$ for the lesser and greater of
+$x,y$. On the stellar ball,
+\begin{equation}\label{green}
+ G_l^0(x,y)=\frac{p_l^2}{2l+1}\frac{x_<^l}{x_>^{l+1}},\qquad
+ |G_l-G_l^0|(x,y)\le C\sqrt{xy}(1+l)^{-4}.
+\end{equation}
+Indeed, the first formula follows by matching the flux jump.
+Use $\|f\|_S^2=\int_0^{R_*}r^2|f|^2\dd r$ on the ball of radius
+$R_*$. The form difference costs at most
+$C p_l^{-2}\|f\|_S\|g\|_S$ by Jensen and phase integration,
+and $\|f\|_S\le C(1+l)^{-3/2}\|f\|_{\HH_l}$ by coercivity and
+$|p_l|\asymp(1+l)^{-1/2}$ from the central binomial formula.
+Squaring the first kernel and integrating to infinity gives
+\[
+ \|G_l^0(x,\cdot)\|_S^2\le
+ \frac{p_l^4 x}{(2l+1)^2}\left(\frac1{2l+3}+\frac1{2l-1}\right).
+\]
+Testing the difference equation against the difference of the
+representers bounds its $\HH_l$ norm by
+$C(1+l)^{-1/2}\|G_l^0(x,\cdot)\|_S$. Thus the full representer
+has the same spatial bound up to a constant. Pairing the form
+difference with one full and one bare representer proves
+\eqref{green}.
+
+\begin{lemma}[Choice of time unit]\label{central}
+There is a real stream $b=-\rho_1+2a_*\rho_2+b_3\rho_3$
+satisfying $\int j^2 b\dd\nu=0$ for which the largest and smallest
+eigenvalues of $T_2^* bT$ are simple and equal to $\lambda,-\lambda$.
+The successive central limit gives $R\lambda\to\omega_*$.
+\end{lemma}
+
+\begin{proof}
+Set $b_3$ by the spin equation. At fixed $D$ it approaches
+$(1-32a_*)/D^4$, since $j_c(r)\sim\sqrt{U''(0)}r^2$.
+At fixed $D,R$ an arbitrarily narrow regular patch approximates
+the circular evaluation in form-dual norm, by continuity of the
+evaluation vectors (or by the one-dimensional energy estimate on
+an annulus). This applies in operator norm to their integrated
+rank-one products, also to the derivative in $a_*$. By \eqref{green},
+after multiplication by $R$, their limiting Gram matrix is that
+of the bare evaluations at $1,2,D$. The third rank-one term has
+norm $O(D^{-5})$ including its coefficient. For the two remaining
+vectors the normalized overlap is $2^{-5/2}$. In units $1/20$
+the two nonzero eigenvalues have sum $a_*-1$ and product
+$-a_*(1-1/32)$. They are simple near $a_*=1$ and the derivative
+of their sum is one. Norm perturbation of the two isolated
+eigenvalues and the intermediate value theorem give the claim.
+Here and below a limiting inequality with slack is obtained first
+by choosing $D$ large in the central model, then $R$ small,
+then narrowing the regular patches.
+\end{proof}
+
+The scaled reference Hamiltonians $\mathcal H_i$ act on the
+two inner populations by the following matrix on
+$(\bar u_1,\bar u_2)$ in each even degree $l\ge2$, zero otherwise,
+\begin{equation}\label{matrix}
+ -\frac{p_l^2}{(2l+1)\omega_*}
+ \begin{pmatrix}
+  1&8/2^{l+1}\\[1pt]
+  1/(4\cdot2^{l+1})&1
+ \end{pmatrix}.
+\end{equation}
+Indeed the true entries in the scaled field are
+$-Jc_j K_l(I,I')/(j(I)\lambda)$ against the patch probabilities,
+where the subscript $j$ on $c$ is a patch index. Now apply
+\eqref{green} and $j(I)/J\to1,4$ for the two rows.
+
+\begin{lemma}[Bare field on a pair of radii]\label{cap}
+After multiplication by $x_>$, the angular kernel for $G_l^0$
+has gradient at angular distance $\psi$ bounded by $6/\sin\psi$.
+An irrelevant degree zero term is permitted.
+\end{lemma}
+\begin{proof}
+For independent uniform angles $\beta,\gamma$ put
+$Y=(x_</x_>)\cos\beta\cos\gamma$. By the Legendre generating
+function and addition formula the kernel is
+$\mathbb E (1-2Y\cos\psi+Y^2)^{-1/2}$, since the even moments
+of each cosine are $|p_l|$ and odd moments vanish. One can
+first multiply $Y$ by a factor below one. For $0\le s\le1$,
+\[
+ \Pr(1-|Y|\le s)\le (2\arccos(1-s)/\pi)^2\le s ,
+\]
+using $1-\cos t\ge 4t^2/\pi^2$ on $[0,\pi/2]$.
+The part $|Y|\le1/2$ costs at most $4\sin\psi$ in the
+derivative. Otherwise the denominator before taking the
+$3/2$ power is at least
+$(1-|Y|)^2+\sin^2\psi/2$. For a decreasing positive function
+of $1-|Y|$ the probability bound permits integration against
+Lebesgue measure on $[0,1]$. Extending the integral to infinity
+costs at most
+$\int_0^\infty\sin\psi\,(s^2+\sin^2\psi/2)^{-3/2}\dd s=2/\sin\psi$.
+The bound is integrable on the sphere and independent of the
+auxiliary factor, so Abel passage gives the gradient bound
+also for coincident radii.
+\end{proof}
+
+We next show why a finite number of angular moments suffices,
+even when the individual actions have very different populations.
+Let $V_{i,I}$ denote the true angular velocity on the $i$th
+patch and $W_i$ the velocity corresponding to $\HH_i$ in
+\eqref{matrix}. A velocity is a tangent vector in $\R^3$.
+For an angular function $h$ write
+\[
+ \|h\|_{\rm test}=\sup_{\|f\|_\infty+\operatorname{Lip}(f)\le1}
+                         \left|\int f h\dd\sg\right|.
+\]
+
+\begin{lemma}[Uniform comparison of patch averages]\label{patches}
+Given any $\zeta>0$, one can choose $N_0$ large and the patch
+parameters as in Section~2 such that for every $N\ge N_0$ there
+are two functions $m_i(t,n)$, $i=1,2$, of height at most three,
+each transported by a true velocity $V_{i,I_i}$ at one fixed
+action of its patch, with
+\begin{align}
+ \|m_i(0)-U_i^\theta\|_i
+ &\le \|\Pi_N(\bar u_i(0)-U_i^\theta)\|_i+\zeta,\label{smoothing}\\
+ \sup_{t\le\tau}\|\bar u_i(t)-m_i(t)\|_{\rm test}
+ &\le \zeta,\qquad
+ \sup_{t\le\tau,I}\|V_{i,I}(t)-W_i(m(t))\|_\infty\le\zeta .
+ \label{collapse}
+\end{align}
+The choices work uniformly over the bounded launches. In the
+last supremum $I$ runs over the $i$th patch.
+\end{lemma}
+
+\begin{proof}
+We use three facts about the velocity kernels.
+
+First, for every $\epsilon>0$ the patches can be chosen to give
+\begin{equation}\label{collapse1}
+ \sup_{t\le\tau,I}\|V_{i,I}(t)-W_i(\bar u(t))\|_\infty<\epsilon .
+\end{equation}
+For the bare kernel in Lemma~\ref{cap} the gradient depends
+continuously on the ratio $x_</x_>$ away from the two poles, up
+to ratio one. This follows from the expectation formula, with
+a uniform bound on the differentiated denominator off the poles.
+The integrable domination in that lemma gives convergence in
+angular $L^1$ as the ratio converges. Rotations give uniformity
+in the observation pole. Thus the scaled inner orbit averages
+converge in this norm to the kernels in \eqref{matrix} uniformly
+in both actions, by squeezing the turns around their scaled
+circular radii. The outer bare contribution is uniformly
+$O(D^{-3})$ by Lemma~\ref{cap}, the radius and the coefficient
+$D^{-2}$. At fixed $D$ the scaled corrections in \eqref{green}
+cost $O_D(R^2)(1+l)^{-4}$ per degree before angular differentiation.
+This sums against the $O((1+l)^{3/2})$ gradient evaluation norm
+by the addition formula. Since all inputs have fixed heights
+against probability measures, these estimates prove
+\eqref{collapse1} even with no uniform angular regularity.
+
+Second, for inputs of height at most three the $W_i$ have a
+common log-Lipschitz modulus in the observation point. To see
+this, the derivative of the velocity kernel, in either angular
+argument away from the poles, costs at most $C/\sin^2\psi$.
+In the expectation proof, writing $F=1-2Y\cos\psi+Y^2$, the
+second derivatives cost $C(F^{-3/2}+\sin^2\psi\, F^{-5/2})$.
+For $|Y|>1/2$ use the same distribution bound, integrating
+$(s^2+\sin^2\psi/2)^{-3/2}$, and for $|Y|\le1/2$ use a constant.
+The tangent rotation contributes at most a first derivative term.
+For two observation points at distance $h<1/8$, integrate the
+gradient bound of Lemma~\ref{cap} on caps of radius $2h$
+about both points and their antipodes. This costs $O(h)$.
+The derivative bound on the complement costs $O(h\log(1/h))$.
+We can therefore use the increasing modulus $C\mu(h)$ with
+$\mu(h)=h(1+\log(1/h))$ for small $h$, also in chordal distance.
+
+Third, on the same height ball the map from the test norm to
+supremum velocity is uniformly continuous. Cut off the kernel
+smoothly on caps of radius $s$ at both poles. The error costs
+$Cs$ by Lemma~\ref{cap}. The retained kernel has bounded
+Lipschitz norm at most $Cs^{-2}$ in the integration variable.
+Thus on two such inputs the velocity difference is at most
+$C(s+s^{-2}\max_i\|h_i-\tilde h_i\|_{\rm test})$.
+
+Choose a fiducial action $I_i$ in each patch. Write $\Phi_I(t,n)$
+for the true flow and $\Phi_i^*$ for the one at $I_i$. Chordal
+distance $b(t)$ of two trajectories on any two actions of the
+same patch satisfies, until it leaves a fixed small interval,
+\[
+ b(t)\le b(0)+2\tau\epsilon+C\int_0^t\mu(b(s))\dd s .
+\]
+This uses \eqref{collapse1} and the second fact at the same
+time. Comparison with the scalar equation gives the bound
+$e^{1-e^{-Ct}}(b(0)+2\tau\epsilon)^{e^{-Ct}}$ when its right
+side stays small. Hence same-start trajectories are uniformly
+close as $\epsilon\to0$, and small changes of start give small
+displacements in the joint limit. No derivative of $V_{i,I}$
+uniform in patch width is required.
+
+Use the positive averaging operator with probability kernel
+\[
+ D_N(n,n')=(N+1)((1+n\cdot n')/2)^N
+\]
+against $\sg$, and set $m_i(0)=D_N\bar u_i(0)$. It is a
+self-adjoint $L^2$ contraction annihilating degrees above $N$.
+It approximates the identity uniformly on the two finite
+segments $U_i^\theta$, giving \eqref{smoothing}. Transport this
+initial value by $\Phi_i^*$. To test $\bar u_i(t)$ against $f$,
+pull $f$ back by $\Phi_I$ and integrate against the initial
+values. Replacing $\Phi_I$ by $\Phi_i^*$ costs at most three
+times the maximum same-start separation in spherical distance.
+The remaining replacement is to apply $D_N$ to $f\circ\Phi_i^*$.
+For chordal separations at most $h$ the preceding modulus bounds
+the error by a constant times $(h+2\tau\epsilon)^{e^{-C\tau}}$.
+Beyond $h$ the kernel mass is $(1-h^2/4)^{N+1}$. This proves
+arbitrarily small test error by taking $h$ small, $N_0$ large
+and $\epsilon$ small. The third fact and \eqref{collapse1} then
+give the desired velocity tolerance as well. All choices use
+only heights and the scaled limiting kernel until the final
+choice of stellar patches. This proves the lemma.
+\end{proof}
+
+We do not obtain a useful numerical value of $N_0$, a stellar
+radius for the construction, or a width threshold. The only
+smallness condition that will be imposed on launch moments is
+the stated bound on $X_0$. In particular even the stronger
+hypothesis with the unprojected patch averages in $X_0$ allows
+large variations among the actions.
+
+\section{Stability of the population test}\label{stab}
+
+We state the finite calculations precisely. Section~\ref{arith}
+gives the arithmetic proof and file conventions. In
+\texttt{verify/data} and \texttt{verify/second} the two
+\texttt{population.json} files specify polynomial pairs $Q^0,Q^1$
+in $x=2t/\tau-1$ and spherical harmonics. Use
+$Q=Q^\theta=(1-\theta)Q^0+\theta Q^1$. For $S=(S_1,S_2)$ put
+\[
+ \mathcal E_i(S)=\pa_t S_i+\{S_i,\HH_i(S)\},\qquad
+ \mathcal N_i(S)=\{S_i,\HH_i(S)\}.
+\]
+Denote by RMS the norm in probability area and $\dd t/\tau$.
+The polynomials are constant in action within each patch.
+
+\begin{lemma}[Polynomial bounds]\label{poly}
+The following are upper bounds, componentwise.
+\begin{center}
+\begin{tabular}{lrr}
+\hline
+Quantity & first & second\\ \hline
+$\sup |Q_i|$ &3&3\\
+$\sup|\nabla_n Q_i|$ &1.28&1.48\\
+same, even degrees only &.55&.14\\
+same, odd degrees above one &.04&.002\\
+$\|Q_i(0)-U_i^\theta\|_i$ &$10^{-16}$&$10^{-16}$\\
+$\operatorname{RMS}\mathcal E_i(Q^a)$, $a=0,1$ &$10^{-14}$&$10^{-14}$\\
+$\operatorname{RMS}\mathcal N_i(Q^0-Q^1)$ &$2\cdot10^{-7}$&$2\cdot10^{-12}$\\ \hline
+\end{tabular}
+\end{center}
+The dipoles are zonal. The first reference velocity has symmetric
+covariant derivative of operator norm below $.77$, and
+\begin{equation}\label{lower}
+ \|Q_1(\tau)-Q_1(\tau)\circ H_\alpha\|_1>.000132
+\end{equation}
+on the whole segment.
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{excl}, part 1, given Lemma~\ref{poly}]
+Take $\zeta\le10^{-17}$ in Lemma~\ref{patches}, decreasing it
+further below. Write $e_i=m_i-Q_i$ and
+$X=\max(\|e_1\|_1,\|e_2\|_2/w)$. Subtract along the true
+fiducial transport. Its angular advection drops out of the
+$L^2$ energy, leaving the residual, the velocity error of
+\eqref{collapse} applied to $Q_i$ and $-\{Q_i,\HH_i(e)\}$. We detail a cancellation in the last term
+because a bound using the full gradient on both diagonal blocks
+would lose much of the margin.
+
+On each diagonal block the field is a real multiplier.
+It is self-adjoint for probability area, kills odd degrees and commutes with $\pa_\phi$.
+Thus the contribution of the zonal dipole, proportional to
+$\avg{e_i,\pa_\phi\HH_{ii}(e_i)}_i$, is zero. The bracket of
+two even functions is odd under the antipodal map. The even part
+of $Q_i$ therefore pairs one even error with one odd error,
+costing at most $\|e_i\|_i^2/2$ times the gradient and multiplier
+bounds. The remaining odd part costs the full product.
+The gradient norm of the diagonal multiplier is bounded by
+$\sqrt6/(20\omega_*)<2.49$, maximized at $l=2$ by
+$|p_{l+2}/p_l|=(l+1)/(l+2)$. The off-diagonal bounds are
+$2.49$ and $2.49/32$ respectively.
+
+At the active component of the weighted maximum, the coefficients
+of $X$ in its upper derivative from the reference matrix are
+bounded respectively by
+\[
+ 2.49(.55/2+.04+1.28w),\qquad
+ 2.49(.14/2+.002+1.48/(32w)),
+\]
+both less than $1.2$. We round up to $1.22$ and allow
+$10^{-15}$ in \eqref{collapse}. These inequalities extend
+across zero by the norm inequality or regularization.
+Use
+\[
+ \mathcal E_i(Q)=(1-\theta)\mathcal E_i(Q^0)+
+ \theta\mathcal E_i(Q^1)-\theta(1-\theta)\mathcal N_i(Q^0-Q^1).
+\]
+The time integral of each spatial norm is bounded by $\tau$
+times its RMS. Adding both residual bounds when taking the
+maximum and using $(10^{-16}+\zeta)/w<10^{-15}$ for
+the initial rounding and smoothing errors gives, for $0\le t\le\tau$,
+\begin{align}
+ X(t)&\le e^{1.22\tau}\left[X_0+10^{-15}+\tau F(\theta)\right],
+ \label{prop}\\
+ F(\theta)&=(1+1/w)10^{-14}+(1.28+1.48/w)10^{-15}
+       +\theta(1-\theta)(2\cdot10^{-7}+2\cdot10^{-12}/w).
+ \nonumber
+\end{align}
+In the large neighborhood this is below $5.23\cdot10^{-5}$.
+To transfer the defect, test against the unit normalization of
+$Q_1(\tau)-Q_1(\tau)\circ H_\alpha$, an odd polynomial of
+degree at most 28 under the reflection. All such unit tests have
+a common finite bounded Lipschitz norm $C_{28}$ by finite
+dimensionality. Thus \eqref{lower} loses at most $2X(\tau)$
+from $m_1-Q_1$ and $2C_{28}\zeta$ from \eqref{collapse}.
+Choose $2C_{28}\zeta<10^{-6}$. The projected defect exceeds
+$2\cdot10^{-5}$. If $\ShotDef(q_0)$ vanished, the normalized
+defect would vanish wherever $\rho_1>0$, which is incompatible
+with this estimate.
+\end{proof}
+
+\section{From population error to a signed displacement}\label{path}
+
+For the endpoint experiments \eqref{prop} gives
+$X<2.84\cdot10^{-12}$. Small $L^2$ error alone does not in general
+imply small velocity in supremum norm by a two-derivative
+spherical multiplier estimate. Here one can use a bound that
+also sees the launch height.
+
+Apply Lemma~\ref{cap} to $W_1(m)-W_1(Q)$. The bare coefficient
+factors for sources one and two are $(1,4)/\omega_*$ including
+the radius and time scaling. Allow a factor $1.1$ of slack. On the two caps
+$\sin\psi\le \xi=10^{-16}$ the $L^1(\sg)$ norm of the reciprocal
+sine is $\arcsin\xi\le 2\xi$. On the complement the squared
+$L^2$ norm is at most $\log(2/\xi)$. Use $|e_i|\le6$ on the
+caps, Cauchy--Schwarz elsewhere including in the patch measures,
+and $1+4w<1.8$. Including \eqref{collapse}, on every first-patch action the
+true velocity differs uniformly from the first reference velocity by
+\begin{equation}\label{speed}
+ v_*\le10^{-15}+\frac{6.6}{\omega_*}
+ \left(5\cdot6\cdot2\xi+1.8X\sqrt{\log(2/\xi)}\right)
+ <1.2\cdot10^{-8}.
+\end{equation}
+
+\begin{lemma}[Path witnesses]\label{pw}
+For each endpoint experiment and each of the two starting
+latitudes in Theorem~\ref{excl}, the polynomials in
+\texttt{paths.json} stay within $|z|<.90$. The sum of integrated
+spherical speed defects against the first reference field and of
+spherical jump errors is below $4.5\cdot10^{-8}$. With the stated
+reflections applied, the final lifted longitude residuals have
+opposite signs, positive first, with magnitudes in
+$(4,4.2)\cdot10^{-6}$. The final height residuals lie in
+$(-.00070,-.00068)$ for $\theta=0$ and $(.00061,.00063)$ for
+$\theta=1$.
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{excl}, part 2, given the polynomial and path bounds]
+For an angular vector field with symmetric covariant derivative
+bounded in operator norm by $S$, its contribution to the growth
+rate of distance is at most $S$ times distance. Integrate the
+tangential component of its covariant derivative along a minimizing
+geodesic and use first variation. This holds also for the reversed
+field. Use the reference field in this argument and add the
+pointwise speed error of the true flow. The reflections are
+isometries. Over the six traversals of the interval, stretch is
+at most $e^{.77\cdot6\tau}<38$. The total distance to either
+witness along the corresponding true path is therefore below
+\[
+ 38(4.5\cdot10^{-8}+1.2\cdot10^{-8}/.77)<2.5\cdot10^{-6}.
+\]
+This comparison, including the jumps, keeps the paths away
+from both poles. At the end $|z|<.38$ so a factor $1.2$ suffices
+to convert spherical distance to longitude error. The lift agrees
+by continuation on each segment and the prescribed affine
+reflections. The signs persist.
+
+For any start inside the bracket use the nearer endpoint witness.
+The initial spherical distance adds at most $1.1(6\cdot10^{-6})$,
+so the resulting path distance is below $.00026$ throughout.
+This proves continuity of the lift across the bracket. At least
+one zero exists. Since height is $1$-Lipschitz, including the
+initial offset changes the height residual by less than
+$.00026+6\cdot10^{-6}$. The stated signed bounds follow.
+\end{proof}
+
+\section{Finite arithmetic proof}\label{arith}
+
+Use \texttt{verify/controls.py} for the exact input tables,
+\texttt{certify.py} for each endpoint and \texttt{bridge.py}
+for interpolation. The last two use Arb real and complex balls
+through python-flint \cite{arb}. They read decimal strings without
+passing through binary floating point. The generator and the
+Galerkin routines play no part in their inequalities. Run the
+scripts as in \texttt{verify/reproduce.sh} with assertions enabled.
+All strict bounds were checked at both 172 and 244 bits. Rounded
+readings below are for identification, not inputs to comparisons.
+
+\begin{proof}[Proof of Lemma~\ref{poly}]
+The entries of \texttt{modes} give $l,m$ and one row per patch of
+complex Chebyshev coefficients, in increasing order $0$ through
+$23$. The initial data include the zero row $(5,0)$ explicitly.
+Include the conjugate waves. The angular cutoff is $28$.
+The parity $2l-m\equiv2\bmod4$ implies only $(l,m)=(2,2)$
+occurs at degree two for nonnegative $m$. Formula \eqref{matrix}
+acts on every polynomial coefficient. The routine \texttt{prep}
+uses the three-term Chebyshev recurrence, so derivatives, sums
+and products in the power basis are polynomial operations.
+
+For a wave pair at degree $l$, set $d_m=2$ for $m>0$ and $1$
+otherwise, and $L_l=l(l+1)$. A coefficient of modulus $a$
+costs at most
+$\sqrt{d_m(2l+1)L_l/2}\,a$ in gradient by the directional
+addition formula. For the Hamiltonian coefficient use
+$\sqrt{d_m(2l+1)L_l(L_l-1)}\,a$ in strain. Indeed rotation
+by $\pi/2$ on tangent spaces is parallel and the norm of the
+symmetric derivative is bounded by the Hessian norm. The sum
+of squared Hessian norms over a degree is constant by rotations.
+Its integral is $(2l+1)L_l(L_l-1)$ by integration by parts with
+Ricci curvature one. Both estimates follow by Cauchy--Schwarz
+on the wave or pair.
+
+For degree two the real wave is
+$2\sqrt{15/8}\operatorname{Re}(a(n_1+\ip n_2)^2)$.
+Its gradient and its Hamiltonian strain both cost at most
+$4\sqrt{15/8}|a|$. For the latter, the spherical Hessian is
+the restriction of the ambient Hessian plus a scalar matrix.
+The scalar part contributes zero strain. Supremum in time uses
+the absolute coefficient sum, except for the degree-two
+population where the maximum on the 257 equispaced points
+of $[-1,1]$ is increased by $\sum k^2|a_k|/256$, since
+$\|T_k'\|_\infty=k^2$ for the Chebyshev polynomial $T_k$.
+The remaining height and initial checks use the addition formula
+and Parseval. The input slope check uses the signed dipole and
+the absolute values of all other derivatives on the whole
+latitude interval. Convexity gives the bounds between endpoints.
+
+For the residual, azimuthal multiplication is convolution in
+$e^{2\ip\phi}$. In \texttt{mean\_square}, the single array has
+its zero mode at index $14$ and the product at $28$.
+The time derivative is shifted by $14$ before addition.
+No output mode is projected away. The latitude factors are
+polynomials because $m$ is even. The squared residual has
+degrees at most $4\cdot28$ and $4\cdot23$ in latitude and
+time, respectively. The $57$ by $47$ Gauss--Legendre rule is
+therefore exact, with nodes and weights enclosed by
+\texttt{legendre\_p\_root}. Sum the squared complex moduli
+by Parseval, and divide the product quadrature by four for
+the two probability measures. The same routine, omitting the
+time derivative and using the difference of the two paths,
+bounds the cross term.
+
+Finally the squared norm in \eqref{lower} is
+\[
+ 8\sum_{l,m>0}
+ \left[\operatorname{Im}\{e^{\ip m\alpha}Q_{1,lm}^\theta(\tau)\}\right]^2
+ =a-2b\theta+c\theta^2 .
+\]
+Use interval squares for a lower bound, $c>0$, and $a-b^2/c$
+even if the minimum is sought on the full real line. The
+square root is enclosed near $.00013262759884$ and $b/c$ near
+$.00434468$. The two RMS cross terms are bounded above by
+$1.958\cdot10^{-7}$ and $1.274\cdot10^{-12}$. The strict tests
+in the scripts prove the claimed bounds.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{pw}]
+Each trial in \texttt{paths.json} starts with a height and gives
+18 pairs of polynomials $(P,Z)$ of degree at most eleven in the
+local variable $y\in[-1,1]$, in increasing powers. Each traversal
+has three pieces. For the piece from time index $f$ to $g$
+among $0,1,2,3$ the Chebyshev argument is
+$(f+g)/3-1+(g-f)y/3$ and $dt/dy=\tau(g-f)/6$. Use the indices in
+ascending then descending order, repeated three times, with
+$P\mapsto2\pi/3-P$ at $3$ and $P\mapsto-P$ at zero after
+the backward traversal. The signed lifts at the joins are checked
+directly.
+
+Write $|\,\cdot\,|_1$ here for the sum of absolute power
+coefficients. The routine \texttt{piece} checks $|Z|_1<.90$ and
+$s=|P-P(0)|_1<.33$. Expand $\exp(\ip(P-P(0)))$ through order
+16. The uniform disk remainder is $r=s^{17}/17!$ by the real
+path Taylor formula. For power $m$ the disk costs at most
+$mr(1+r)^{m-1}$ by telescoping, after multiplication by the
+constant phase. Substitute $Z$ into the Legendre polynomials,
+use twice the real part for paired waves, and compute
+\[
+ P'-(dt/dy)\pa_z\HH_1(Q),\qquad Z'+(dt/dy)\pa_\phi\HH_1(Q).
+\]
+Their polynomial coefficient sums plus propagated disk radii
+bound the two coordinate errors everywhere. The metric is
+$(1-Z^2)\dd P^2+\dd Z^2/(1-Z^2)$. Consequently twice the sum
+of the first bound and three times the second controls the
+integrated speed error. The join errors use the same coordinate
+factors without the factor two. At each endpoint the check
+includes the initial mismatch. The largest combined bound is
+below $4.39\cdot10^{-8}$. The following are rounded values of
+the witness displacements, before the distance estimate.
+\begin{center}
+\begin{tabular}{ccrr}
+\hline
+$\theta$&input&$10^6(P-\phi+2\pi)$&$10^4(Z-z)$\\ \hline
+0&lower&$4.04937$&$-6.87747$\\
+0&upper&$-4.04462$&$-6.91348$\\
+1&lower&$4.04898$&$6.21767$\\
+1&upper&$-4.04487$&$6.18138$\\ \hline
+\end{tabular}
+\end{center}
+The interval tests of \texttt{path\_checks} and \texttt{prove}
+complete the proof.
+\end{proof}
+
+\section{An obstruction to a general inverse at an exact return}\label{inverse}
+
+This result is independent of the arithmetic and the choice of
+angle. It concerns the choice of target space in a correction
+argument. The angular regularity of the controls can be very high,
+while their dependence on actions may be as rough as $L^2$.
+The targets used here are smooth in actions and polynomial in
+angles. We take the full odd target space for the second reflection.
+
+Fix a regular compact $K$ as before. Let
+$\mathcal X_b=L^2(K,\nu;H^b(S^2))$. Suppose $q$ is a solution
+with $H_0$-even launch and $\ShotDef(q_0)=0$. Assume that $q$ and
+its flow are smooth in angles with uniform bounds on the time
+interval and on $K$, and jointly smooth in actions and angles
+on an open regular patch $V\subset K$. All local bounds are on
+compact subsets and include the endpoints in time. Assume the
+following circle hypothesis on $V$.
+\begin{quote}
+For each action there is a smooth embedded circle on the launch
+sphere, depending smoothly on the action, invariant under
+$H_0$ and $B$. The restriction of $M$ to it is conjugate to
+a rotation of fixed primitive order $r$, and $B$ reverses its
+orientation.
+\end{quote}
+For example, suppose the levels of $q_0$ in an invariant annulus
+are regular graphs with $|\pa_z q_0|>0$ and the two involutions
+preserve the annulus. In the graph coordinates $(\phi,q_0)$ the
+conditional length element is proportional to
+$\dd\phi/|\pa_z q_0|$. Both involutions preserve this measure
+by area preservation in absolute value and invariance of $q_0$.
+They act as reflections in normalized length, and $M$ as a rotation.
+A rational rotation number with nonzero derivative in level gives
+the hypothesis locally in action by implicit solution for the
+level. One may shrink $V$. These assumptions do not follow from
+a small residual alone.
+
+\begin{theorem}[Mixed turning radii]\label{inv}
+Under these hypotheses let $\mathcal G$ denote the union of all
+finite-order angular Gevrey classes of $H_0$-even launches in
+$L^2$ actions. Concretely, allow
+$\|h\|_{\mathcal X_b}\le C A^b(b!)^s$ for every integer $b\ge0$
+and some finite $s,A,C\ge1$ using the spectral Sobolev norm.
+Use the linearization $L=D\ShotDef(q_0)$.
+\begin{enumerate}
+\item Among smooth $H_\alpha$-odd targets compactly supported in
+$V$ and polynomial in angles, the subspace lying in $L\mathcal G$
+has infinite algebraic codimension. Adding any fixed finite
+number of output directions does not restore surjectivity.
+\item There is a fixed odd angular polynomial $G$ and a compact
+rectangle inside $V$ on which the following local right inverse
+estimate is impossible. For all sufficiently small real smooth
+scalar $f$ supported there, solve
+\[
+ \ShotDef(q_0+h)=f(I)G(n),\qquad
+ \|h\|_{\mathcal X_b}\le C_b\|f\|_{C^m}^{\,\beta}
+ \quad\text{for every integer }b\ge0
+\]
+with $H_0$-even corrections, some fixed finite $m$, and
+$\beta>1/2$. Smallness may be required in any fixed finite
+number of smooth seminorms. No regular dependence of the
+selected correction on $f$ is required.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Linear estimates and a quadratic remainder}
+
+Put $v(h)=\nabla_n^\perp A(h)/(j\lambda)$ with the orientation
+in Section~1. For $b\ge0$,
+\begin{equation}\label{gain}
+ \|v(h)\|_{L^\infty(K;H^{b+3/2})}
+ \le C_b\|h\|_{\mathcal X_b}.
+\end{equation}
+In fact $\|T\|_{\HH_l\to L^2(\nu)}\le C(1+l)^{-3/2}$ by
+phase integration as in \eqref{green}, and evaluation on any
+fixed positive annulus has norm at most $C(1+l)^{-1}$ by the
+diagonal Green bound. Consequently the radial function
+$T_l^* h_{lm}$ is bounded on the annulus by
+$C(1+l)^{-5/2}\|h_{lm}\|_{L^2(\nu)}$. The same holds for
+$K_l h_{lm}$ on $K$. Square summation and one angular derivative
+give \eqref{gain}.
+
+Let $u$ solve
+\begin{equation}\label{lin}
+ \pa_t u+v(q)\cdot\nabla_n u=-v(u)\cdot\nabla_n q,\qquad u(0)=h.
+\end{equation}
+For integers $b\ge4$, $\sup_t\|u(t)\|_{\mathcal X_b}\le
+C_b\|h\|_{\mathcal X_b}$. One direct construction is Duhamel
+along the smooth background flow with the right side bounded
+on $\mathcal X_b$ by \eqref{gain} and angular multiplication.
+Time iteration has a factorial bound, yielding existence and
+uniqueness. Then $Lh=u(\tau)-u(\tau)\circ H_\alpha$.
+
+Here are details justifying this derivative in the topology
+needed below. Write $d$ for the solution increment. It satisfies
+the same equation as $u$ with advecting velocity $v(q+d)$ on the
+left. On a fixed interval and for small $\|h\|_{\mathcal X_5}$,
+\[
+ \sup_t\|d(t)\|_{\mathcal X_5}\le C\|h\|_{\mathcal X_5},\qquad
+ \sup_t\|d(t)-u(t)\|_{\mathcal X_4}\le C\|h\|_{\mathcal X_5}^2 .
+\]
+Indeed the $\mathcal X_5$ norm derivative is bounded by
+$C(\|d\|_{\mathcal X_5}+\|d\|_{\mathcal X_5}^2)$.
+In the differentiated transport the top advective term is skew.
+For the commutator the velocity has bounded angular derivatives
+through order five uniformly in actions by \eqref{gain} and
+$H^{6.5}(S^2)\subset C^5$. All remaining factors involving $d$
+are measured in the angular Sobolev norm and then in $L^2$ actions.
+This gives the first estimate by continuation. Equivalently iterate
+with the preceding velocity and preceding right side, use the
+same bound on short intervals and contract in $\mathcal X_4$
+by the source bound for a velocity difference multiplying one
+gradient. The first bound iterates over the fixed interval for
+small initial norm. The difference from \eqref{lin} has extra
+source $-v(d)\cdot\nabla_n d$ bounded quadratically in
+$\mathcal X_4$, giving the second estimate. Thus
+\begin{equation}\label{quad}
+ \|\ShotDef(q_0+h)-Lh\|_{\mathcal X_4}\le C\|h\|_{\mathcal X_5}^2 .
+\end{equation}
+All of these bounds use the fixed background and fixed $K$,
+independently of action derivatives of the correction.
+
+\subsection{A cycle sum and an oscillatory test}
+
+Choose locally a smooth point $x(I)$ on each circle whose
+$M$-orbit is disjoint from its $B$-image. At one action, each
+$M^j B$ is an orientation-reversing circle involution, hence
+has just two fixed points. Avoid their finite union and shrink
+$V$ by continuity. Write $P_j=M^j x$, $0\le j<r$, and
+\[
+ \Lambda g(I)=\sum_{j=0}^{r-1}g(I,CP_j).
+\]
+Take a fixed real polynomial on the sphere equal to one on
+the $CP_j$ and zero on the $H_\alpha CP_j$ at the chosen action,
+then subtract its reflection. Such interpolation follows, for
+example, by products of squared distances to all other points.
+The resulting odd $G$ satisfies $\Lambda G>0$ on a smaller
+open set. Point evaluation makes $\Lambda$ bounded from
+$\mathcal X_4$ to local $L^2(\nu)$.
+
+Apply \eqref{lin} along the two paths from $P_j$ and $BP_j$.
+The launch terms cancel since $h(BP_j)=h(H_0MP_j)=h(P_{j+1})$,
+with cyclic indexing. Thus, for $F=v(u)\cdot\nabla_n q$,
+\begin{equation}\label{cycle}
+ \Lambda Lh=-\int_0^\tau\sum_{j=0}^{r-1}
+ \big[F(I,C_tP_j)-F(I,C_tBP_j)\big]\dd t .
+\end{equation}
+Only field terms remain. Action derivatives of $h$ would be
+unavailable for an integration by parts directly on the original
+transported launch.
+
+Use the turning radii $a,d$ as local action coordinates. The
+two equations $E=U(y)+j^2/(2y^2)$ at $y=a,d$ give a smooth
+change of variables by the simple turns, $j>0$, and $a\ne d$.
+For every smooth cutoff $\chi$ inside this rectangle and every
+integer $b\ge0$,
+\begin{equation}\label{mixed}
+ \left|\int\chi\, e^{\ip N(a+d)}\Lambda Lh\dd\nu\right|
+ \le C_{b,\chi} N^{-b}\|h\|_{\mathcal X_{b+5}},\qquad N\ge1 .
+\end{equation}
+To prove this, expand $v(u)$ by harmonics before evaluating on
+the paths. The radial factor in degree $(l,m)$ is a time-dependent
+average of $f_{lm}=T_l^* u_{lm}$. On the small rectangle it reads
+\[
+ \int_a^d \frac{W(y,a,d) f_{lm}(t,y)}{\sqrt{(y-a)(d-y)}}\dd y ,
+\]
+where $W$ is smooth up to both ends. Indeed $v_r^2$ divided by
+$(y-a)(d-y)$ is smooth positive, and the cosine substitution
+removes both singularities in the period. The interior potential
+is smooth at positive radii below the stellar surface. The density
+of $\dd\nu$ is likewise smooth here. All turns lie in a common
+positive annulus with $d-a$ bounded below.
+
+Split near each endpoint with smooth cutoffs and include an
+interior piece. At fixed $y$ near $a$ integrate by parts $b$
+times in $d$, near $d$ in $a$, and in either variable on the
+interior. The endpoint in the differentiated variable stays
+outside the support, and the remaining square root is integrable.
+No derivative hits $f_{lm}(t,y)$. The differentiated angular
+weights in \eqref{cycle} cost at most $C_b(1+l)^{b+2}$ per
+mode, by the addition formula and the rotation generators of
+norm at most $l$ on degree $l$. Derivatives of the background
+and the paths are bounded on the compact patch. Using the
+annular estimate preceding \eqref{lin}, summing over $m,l$
+by Cauchy--Schwarz with the $\mathcal X_{b+5}$ weight and
+integrating in time proves \eqref{mixed}. The same estimates
+justify all interchanges by truncation. Oscillating in only one
+turning radius would leave a singular endpoint on which this
+argument fails.
+
+\subsection{What to measure on a candidate that fails reflection}\label{test}
+
+There is a danger in applying Theorem~\ref{inv} to an actual
+correction step. The residual generated by the dynamics has
+additional structure. We give a necessary test at an arbitrary
+smooth background shot, including one where reflection fails.
+
+Drop the exactness and circle assumptions, keeping the regularity
+and the even launch. Choose a smooth start $x(I)$ locally and
+a fixed positive integer $r$. Form $P_j=M^j x$, now including
+$P_r$, and $\Lambda$ as before, with maps of the background
+held fixed. Write
+\[
+ D_q=q_0(P_0)-q_0(P_r),\qquad
+ d_q=\dist_{S^2}(P_0,P_r).
+\]
+Let $F_qh$ denote the right hand side of \eqref{cycle} with
+$u$ from \eqref{lin} at this background. For a test $f$ on the
+action rectangle put
+\[
+ \gamma_q(f)=\sup_{\|h\|_{\mathcal X_5}\le1}
+         \left|\int f F_qh\dd\nu\right|,
+\]
+where launches are even under $H_0$.
+
+\begin{proposition}[A test on a nearly closed chain]\label{near}
+The actual summed residual satisfies $\Lambda\ShotDef(q_0)=D_q$.
+In particular it vanishes identically on closed chains, whether
+or not the shot is exact. For any nearby exact correction with
+$a_*=\|h\|_{\mathcal X_5}$ sufficiently small and every compactly
+supported smooth $f$,
+\begin{equation}\label{necessary}
+ \left|\int fD_q\dd\nu\right|
+ \le a_*\left(C\|f d_q\|_2+\gamma_q(f)\right)
+                +C\|f\|_2 a_*^2.
+\end{equation}
+The norms here are in actions. For fixed smooth compact $\chi$,
+$\gamma_q(\chi e^{\ip N(a+d)})\le C_{\chi,q}N^{-4}$ for $N\ge1$.
+\end{proposition}
+
+\begin{proof}
+Sum \eqref{shoot} without discarding the final point. More
+generally let $q'$ be the transport from $q_0+h$ and write
+$e=q'-q$. Integrating $q'$ on the background characteristics
+gives the exact identity
+\begin{align*}
+ \Lambda\ShotDef(q_0+h)
+ &=D_q+h(P_0)-h(P_r)\\
+ &\quad-\int_0^\tau\sum_{j=0}^{r-1}
+     \left[G_t(C_tP_j)-G_t(C_tBP_j)\right]\dd t,\qquad
+ G_t=v(e)\cdot\nabla_n q'(t).
+\end{align*}
+Indeed the background material derivative of $q'$ is $-G_t$,
+and the launch terms telescope by evenness. In particular an
+exact correction must satisfy this identity with left side zero,
+even though its own return map may differ from $M$.
+
+The estimates preceding \eqref{quad} do not use exactness.
+They give the expansion of the integral term with its sign
+as $F_qh+O(a_*^2)$ in $L^2$ actions by angular evaluation.
+The endpoint difference of $h$ costs at most
+$C d_q\|h(I,\cdot)\|_{H^5}$ pointwise. Pair and use
+Cauchy--Schwarz to obtain \eqref{necessary}. For the last bound
+repeat the integration by parts in \eqref{mixed} on the field
+term alone, now four times. Per mode the cost before the action
+norm of $u_{lm}$ is at most
+$C N^{-4}(1+l)^6(1+l)^{-5/2}$. Summation against
+$\mathcal X_5$ costs the square root of a constant times
+$\sum_l(2l+1)(1+l)^{7-10}<\infty$. This proves the claimed
+power with a fixed correction norm.
+\end{proof}
+
+The test allows several phases to be combined by linearity
+before taking the dual norm in $\gamma_q$. A nonzero left side
+larger than the full right side at a proposed radius excludes all
+corrections of that size. The high-frequency estimate alone
+does not imply such an inequality, since $D_q$ may also have
+very small mixed Fourier coefficients. On a closed chain the
+exact identity constrains the field change homogeneously.
+It would be incorrect to infer a splitting from the sum of
+the background residual there.
+
+\subsection{Two failures of inversion}
+
+\begin{proof}[Proof of Theorem~\ref{inv}]
+Take a nonzero real cutoff $\chi$ supported where $\Lambda G>0$,
+and set $a_0=\int\chi^2\Lambda G\dd\nu>0$. The functional
+on the left of \eqref{mixed} applied to
+$\chi\cos(N(a+d))G$ tends to $a_0/2$. The error decays faster
+than any power by integration by parts against a smooth compact
+weight. For the second assertion use $f_N=N^{-p}\chi\cos(N(a+d))$
+with $p$ larger than all finitely many smallness orders, $p>m$
+and $2\beta(p-m)>p$. The presumed estimate and
+\eqref{mixed}, \eqref{quad} with $b>p$ would imply
+\[
+ (a_0/2+o(1))N^{-p}\le
+ C_b N^{-b-\beta(p-m)}+C N^{-2\beta(p-m)}=o(N^{-p}),
+\]
+a contradiction.
+
+For the first assertion exhaust $\mathcal G$ by increasing
+sets $S_j$ by bounding $C,A,s$ by the integer $j$. Choose
+integers $N_j$ increasing sufficiently fast and take the target
+\[
+ g=\chi G\sum_{j\ge1} N_j^{-j}\cos(N_j(a+d)).
+\]
+Here are explicit selection rules, to avoid relying on any
+growth rates for the constants in \eqref{mixed}. Use $N_j\ge2^j$
+and $N_j^{-j}\le N_{j-1}^{-(j-1)}/100$ after the first step.
+For the functional at $N_j$, the $j$th summand contributes at
+least $3a_0N_j^{-j}/8$ in real part for large $N_j$. Make the
+sum from earlier terms smaller than $a_0N_j^{-j}/16$ by smooth
+Fourier decay. Make the functional on $L S_j$ smaller than the
+same threshold by \eqref{mixed} with $b=j+1$ and the uniform
+$\mathcal X_{j+6}$ bound on $S_j$. The future tail costs at most
+$a_0N_j^{-j}/99$. All requirements are compatible at each step.
+The target is smooth by termwise differentiation and cannot
+equal $Lh$ for any $h\in\mathcal G$. Repeating on disjoint
+rectangles gives independent classes modulo the range. Indeed
+any finite nontrivial combination could be tested on one of
+its rectangles after division by the nonzero coefficient.
+The dimension conclusion is unchanged by a finite-dimensional
+enlargement of the range.
+\end{proof}
+
+The proof needs no small-divisor estimate. It uses the freedom
+to vary the right side in both turning radii. In particular it
+does not rule out solving for a residual satisfying extra
+compatibilities, angular symmetries restricting the target, or a
+scheme with much stronger action regularity. Nor does the
+first assertion treat completely unrestricted smooth angular
+controls. Even the circle hypothesis must be checked for a
+proposed exact solution.
+
+\section{Numerical experiments at finite radius}\label{experiments}
+
+These calculations motivated the exclusion. They also show why
+a solver using only low angular projections can give a misleading
+answer. The results here are convergence tests, separate from
+the bounds in Theorem~\ref{excl}.
+
+\paragraph{Data.}
+Use $k=3/2$, $U(0)=0$ and cutoff one in a shifted gauge,
+$4\pi\rho=(1-U)^3$. In \texttt{stellar.py}, piecewise linear
+radial elements on $r_i=R_*(i/M)^{1.45}$ include the exterior
+Robin term. Use a tensor rule for the occupied-domain term in
+\eqref{form}. For the three active patches take circular radii
+$.265(1,2,6)$ with relative variation $.015u$, and angular
+momenta $(.997+.002v)j_c(E)$, with the circular momentum at
+the chosen energy. On $-1<u,v<1$ use independent weights
+proportional to $\exp(-1/(1-u^2))$ and the analogous expression
+in $v$. This is a finite-radius example with its own quadrature,
+outside the scope of any claimed explicit patch sizes.
+The spin row and the sum of the extreme eigenvalues are solved
+on the discrete model. Use the detuned launch through cubic
+order computed in \texttt{stellar.py}, following the rotating
+equations of \cite{range}. The table of Section~2 instead came
+from a projected correction with three central evaluations at
+$1,2,12$, rounded, restricted to the first two populations and
+then varied. It is not asserted to represent the sum of a
+formal series.
+
+\paragraph{Maps.}
+The code \texttt{maps.py} integrates the nonlinear Galerkin
+equations in the laboratory frame and separately integrates
+characteristics and their variational equations in the resulting
+time-dependent field. The parity $2l-m\equiv2\bmod4$ is closed
+because the potential has even degrees, the azimuthal indices
+add and a bracket reverses product parity under the antipodal
+map. For fixed cutoff, the azimuthal integral is a convolution,
+and latitude products are integrated by a 58-point Legendre
+rule. The reported graph solves use the longitude derivative
+from the tangent matrix. The two zero-longitude and right-angle
+paired probes have height residual below $10^{-7}$ in absolute
+value. The direct eight-step map need not fix these probes.
+In the table $E_3$ and $E_8$ mean respectively the height
+residual of $M^3$ and that of the third iterate of the rotated
+eight-step map, each on its own longitude graph at $\pi/12$.
+The trace column is for $M^3$ at zero longitude.
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\hline
+cutoff&cells&background&patch&$10^4 E_3$&$10^3(\tr-2)$&$10^3 E_8$\\
+\hline
+8&220&$18^2$&$3^2$&3.52961&$-2.26948$&$-1.54792$\\
+12&220&$18^2$&$3^2$&3.52925&$-2.26918$&$-1.14168$\\
+20&220&$18^2$&$3^2$&3.52925&$-2.26919$&$-1.14125$\\
+24&220&$18^2$&$3^2$&3.52925&$-2.26919$&$-1.14151$\\
+12&440&$18^2$&$3^2$&3.52534&$-2.26725$&$-1.16499$\\
+12&440&$32^2$&$3^2$&3.52534&$-2.26725$&$-1.16500$\\
+12&440&$32^2$&$5^2$&3.52613&$-2.26773$&$-1.16496$\\ \hline
+\end{tabular}
+\end{center}
+The large early shift in the last column survives time refinement
+and motivates using higher angular cutoffs. Radial resolution
+still affects this column. These are separate changes, with no
+extrapolation to a certified number at this radius.
+
+The independent time test in \texttt{precision.py} freezes the
+binary matrix and launch inputs at cutoff six, one node per patch,
+and rebuilds angular integrals from Legendre polynomials. At
+$(.2617993877991494,.375)$ the lifted eight-step test gives
+displacements near $(-.00011444466208,-.00104157080663)$.
+Power series of orders 17 and 21 with five and six pieces per
+step, respectively, at 146 and 188 bits agree to within
+$10^{-15}$ in both entries. This test uses midpoint restarts.
+It checks neither radial accuracy nor a rigorous remainder.
+\texttt{controls.py} checks reflected evolution and differentiates
+the paired map by finite differences. Substituting the unreflected
+target or transposing the tangent matrix fails those checks.
+
+\paragraph{Attempted closure.}
+The experiment in \texttt{adjust.py} frees all real nonzonal
+launch coefficients in the tested symmetry class and three dipole
+weights, subject to spin and two degree-two projection constraints.
+At cutoffs six and eight there are respectively 138 and 219
+unknowns. The projected terminal equations and constraints reach
+Euclidean residuals below $2\cdot10^{-15}$. On the same computed
+fields the paired height residuals are about $-.001065$ and
+$-.000981$. Re-evolving the fitted launches at cutoff twelve
+gives normalized odd coefficient norms $1.96\cdot10^{-4}$
+and $3.17\cdot10^{-4}$. A projected transport equation loses
+the exact identity \eqref{shoot} for its characteristic map.
+
+At cutoff twelve, varying the sixth azimuthal pair of the
+cutoff-six fit by a common factor near $.145704332$ makes
+$|E_3|<10^{-9}$ at the chosen longitude. The two other paired
+trace offsets are about $-7.09\cdot10^{-6}$ and
+$-2.19\cdot10^{-6}$. This is an example of the danger of
+targeting one scalar. No rigorous zero is inferred from it.
+
+\section{What the tests decide}
+
+Theorem~\ref{excl} excludes every shot in a neighborhood defined by patch moments,
+including a full coefficient interval. The small
+endpoint tests show a signed displacement in the continuum.
+Neither a sign change between experiments nor an isolated periodic
+point produces a circle of periodic points. Related questions for
+prescribed twist maps are studied in \cite{fs}. The issue here
+is that changing the population changes the map itself.
+
+Theorem~\ref{inv} gives a necessary restriction on a prospective
+inverse method. Proposition~\ref{near} gives a test for actual
+corrections. A next calculation is the dual field norm in
+\eqref{necessary} for combinations of phases on nearly closed
+chains. If the residual has extra radial structure, inversion on
+a restricted target could evade Theorem~\ref{inv}. A sequence of successful finite
+projections does not establish this structure. The present
+results settle neither the existence of a different exact
+reflection of orbital planes nor the all-time gravitational
+problem for one classical star.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{chains} Project manuscript, \emph{Particle chains and orbital
+planes}, December 2026. Pinned source in
+\texttt{notes/inputs/chains.tex}.
+\bibitem{range} Project manuscript, \emph{Radial averages and resonant
+returns}, December 2026. Pinned source in
+\texttt{notes/inputs/radial-range.tex}.
+\bibitem{arb} The FLINT developers, \emph{Python interface to FLINT
+and Arb}, real ball arithmetic, \href{https://python-flint.readthedocs.io/en/latest/arb.html}{python-flint documentation}.
+The checks use release 0.9.0.
+\bibitem{fs} C. Fierobe and A. Sorrentino, \emph{On the existence
+of periodic invariant curves for analytic families of twist maps and billiards},
+Rev. Mat. Iberoam. 42 (2026), 299--322.
+\href{https://doi.org/10.4171/RMI/1595}{doi:10.4171/RMI/1595}.
+\end{thebibliography}
+\end{document}

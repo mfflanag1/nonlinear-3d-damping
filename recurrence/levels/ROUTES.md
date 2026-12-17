@@ -1,0 +1,12 @@
+# The inverse-amplitude interval and the single-orbit question
+
+14 December 2026. Problem fixed by the local forward handoff. Keep the earlier packets intact. For any fixed isotropic compact star without a point mass and with \(1<k<7/2\), the negative test requires one arbitrarily small initial phase \(C^1\) perturbation per tolerance, common compact phase support bounds for all future times across the family, and two sequences on the same solution separated by a positive spatial force gap modulo translations and rotations. A positive answer needs an open class, convergence to one shape and identification with an equilibrium.
+
+## Approaches and falsifiers
+
+* The prior direct time derivative of a free test costs the amplitude times time squared after normalization. Replace the test with a primitive in the phase height so the frequency is fixed on each material level. Check the new derivative on the actual transport equation. The derivative on the lower endpoint must still be the true linearized feedback. A missed endpoint would invalidate the result.
+* Test whether the new formula controls the outgoing and incoming continuous spectra of an arbitrary time slice. Derive a uniform limit for an arbitrary set of mutually diverging observation times. Allow the time origin to move. A theorem about one fixed observation list from launch alone cannot bound global pulse counts.
+* Keep the point spectrum separate. Seek scattering on its whole orthogonal complement using monotone turning coordinates and a countable exceptional set on the boundary, without assuming a global edge derivative sign. Test against edge tangencies, embedded eigenfunctions and singular continuous measures.
+* For the shear verify the inverse-amplitude estimate and investigate extension through arbitrary fixed multiples. For a forward conclusion distinguish support, local mean velocity and force shape. A return of force does not imply a return of mean motion.
+* The previous compact periodic examples require a large phase height or a spatial radius diverging with tolerance. A radial time change of a static profile needs a constant background density on the active set. No periodic conclusion by scaling that setup. A localized nonradial moving population would also need a proof for the field felt by the rest of the star.
+* Keep conventional proofs and numerical diagnostics separate, with sign, measure and timing controls. Reproduce a portable packet on a new extraction, record a local milestone, and identify precisely which implications still need review.

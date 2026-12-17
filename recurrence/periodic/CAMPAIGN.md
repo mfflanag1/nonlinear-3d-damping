@@ -1,0 +1,11 @@
+# Quantitative single-paper revision of the outer recurrence example
+
+14 December 2026. Preserve the earlier annular manuscript and its archive. Write one self-contained review draft with explicit consequences in terms of a smallness tolerance. No dependence on the other papers for the proof. No public release.
+
+Targets to check before claiming them
+
+- Normalize the logarithm in the local circular-orbit inverse by the lift width b, adding a homogeneous solution and eliminating the logarithmic cost. Scale the two smooth turning partitions in the squared-radius window by δ and δ² before applying the flat cutoff. The derivative of the density transition of order j should be O(δ^−j), by a scaled harmonic velocity change.
+- For the stationary matched star choose the bridge small enough after all scales are fixed. Use a lift of width cδ so that its translates lie inside the flat plateau of the angular cutoff. Prove a fixed admissible η ≤ c_*δ by estimating the density derivative and the surviving positive reserve. Verify velocity overlap with scaled slack. All statements must hold through the entire orbit.
+- Resolve the two force pieces exactly. The interior radial excess force is compactly supported. The outer piece is affine on a neighborhood of its translates. In outer units the outer piece converges in H¹ to the force of a unit homogeneous ball. Its translation tangent has squared norm 4π. The interior piece has translation cost ≥ c sqrt(D) min(1,D|y|) by strong convergence on the physical scale. First localize the optimizing shift. Then prove the exact cross term cancels, and recover the uniform leading distance formula as a function of two orbit phases.
+- After restoring mass and energy bound the initial error in phase C¹, H¹, L¹ and force C², L². Put ν=min(1,k−1), D=δ^(−6−4ν). Target O(δ^ν) and a global gap of order δ/sqrt(D) in the large excursion case, δ/D^(3/2) in a second sequence uniformly near in fixed coordinates. State the periods, observed amplitudes, admissible support and time windows explicitly. Check the effect of the dilations at the phase edge.
+- Provide controlled diagnostics for the new estimates in addition to the original stellar tests. Prepare a clean isolated reproduction and review package.

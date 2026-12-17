@@ -1,0 +1,1012 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.94in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathrsfs,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15566B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\color{ink}A moving core in one star}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dz}{\dd z}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\Om}{\mathcal O}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\Fz}{F_*}
+\newcommand{\fb}{\bar f}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\CC}{\mathcal C}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\scal}{\mathfrak b}
+\newcommand{\del}{\delta}
+\newcommand{\nn}{\mathbf n}
+\newcommand{\HHs}{\mathsf H}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\rot}{\operatorname{Rot}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\Dt}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\bV}{\mathcal V}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\bb}{\mathfrak b}
+\begin{document}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\pr}{\mathfrak p}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\cl}{\mathcal L}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\sg}{\mathfrak s}
+\newcommand{\ssg}{\mathfrak S}
+\newcommand{\Zz}{\mathfrak z}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\hhh}{\mathsf h}
+\newcommand{\wt}{\widetilde}
+\newcommand{\hi}{\mathrm{hi}}
+\newcommand{\lo}{\mathrm{lo}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\osc}{\mathrm{osc}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\Sc}{\mathcal S}
+\newcommand{\wK}{\mathcal K}
+\newcommand{\DIV}{\operatorname{div}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\rad}{\mathrm{rad}}
+\newcommand{\FF}{\mathcal F}
+
+\newcommand{\hh}{\mathsf H}
+\newcommand{\jj}{\mathcal I}
+\newcommand{\Lh}{\mathcal L}
+\newcommand{\bbh}{b_{\rm h}}
+\newcommand{\bbl}{b_{\rm l}}
+\newcommand{\Bh}{B_{\rm h}}
+\newcommand{\Bl}{B_{\rm l}}
+\newcommand{\trm}{\mathsf T}
+\newcommand{\rd}{\rho_0}
+\newcommand{\Pe}{\Pi_E}
+\newcommand{\LLp}{\mathscr P}
+\newcommand{\vv}{v_\perp}
+\newcommand{\UV}{\mathscr V}
+\newcommand{\hc}{h_{\rm c}}
+\newcommand{\ho}{h_{\rm o}}
+\newcommand{\bga}{\mathscr A}
+\newcommand{\Dop}{\mathfrak D}
+\newcommand{\eg}{\mathcal E}
+\hypersetup{pdftitle={Periodic gravitational fields inside one compact star}, pdfsubject={Classical Vlasov-Poisson solutions close in phase H1 to isotropic polytropes}}
+\begin{center}
+{\color{ink}\LARGE\bfseries Periodic gravitational fields inside one compact star\par}
+\vspace{6pt}
+{\large Classical Vlasov--Poisson solutions near isotropic polytropes\par}
+\vspace{5pt}
+{\small Research manuscript for verification \quad $\cdot$ \quad December 2026\par}
+\end{center}
+\begin{abstract}
+We construct a localized periodic motion of the gravitational field near each
+compact isotropic polytrope of index $1<k<7/2$. The distribution is
+smooth and nonnegative. Its positive set is connected even in each
+nonempty velocity fiber. The position support is a fixed ball. Mass and
+energy agree with the reference star and the linear and angular momenta
+vanish. Approximation holds uniformly in time in phase $H^1$ and in
+each finite $L^p$, with forces converging in $C^2$. For each individual
+solution two recurrent forces have positive $L^2$ distance modulo all
+rigid motions. A signed distribution on almost circular harmonic orbits
+restores the background density displaced by an internal translation.
+A logarithmic average over angular momenta pays for one derivative.
+The phase densities become large in the uniform norm.
+\end{abstract}
+
+\section{The forward question}
+Use the attractive system on $\R^3_x\times\R^3_v$,
+\begin{equation}\label{vp}
+ (\partial_t+v\cdot\nabla_x+F\cdot\nabla_v)f=0,\qquad
+ F=-\nabla U,\qquad
+ \Delta U=4\pi\rho,\qquad \rho=\int f\dd v,\qquad U(\infty)=0.
+\end{equation}
+There is no point mass. Write $z=(x,v)$ and
+$\mathscr H(f)=\int |v|^2f\dd z/2-\int |F|^2\dd x/(8\pi)$.
+The distance used to compare two fields is
+\[
+ d(F_1,F_2)=\inf_{y\in\R^3,\,Q\in SO(3)}
+ \|F_1-QF_2(Q^{-1}(\cdot-y))\|_{L^2(\R^3)}.
+\]
+
+\begin{theorem}\label{main}
+Let $f_*=A_*(e_*-\frac12|v|^2-U_*(x))_+^k$ be a nonzero centered
+compact isotropic Lane--Emden star, $1<k<7/2$. There is a sequence
+of nonnegative $C^\infty$ solutions $f_n$ of \eqref{vp} on $\R$ with
+periods $T_n$ bounded above and away from zero. They have the following
+properties.
+\begin{enumerate}
+\item All phase supports lie in one compact set. For each $n$ and
+each $t$, $\{\rho_n(t)>0\}$ is the same open ball about zero.
+$\{f_n(t)>0\}$ is connected and so is each nonempty velocity fiber.
+\item Each solution has the mass and energy of $f_*$, zero first
+spatial moment, zero momentum and zero angular momentum.
+\item For each $1\le p<\infty$,
+\[
+ \sup_t\big(\|f_n(t)-f_*\|_{H^1(\R^6)}
+ +\|f_n(t)-f_*\|_{L^p(\R^6)}
+ +\|F_n(t)-F_*\|_{C^2_b(\R^3)}\big)\longrightarrow0 .
+\]
+\item For each $n$ there is $c_n>0$ such that, for all integers $j,m$,
+\[
+ d\big(F_n(jT_n),F_n((m+1/4)T_n)\big)=c_n.
+\]
+The fields have no common axis of rotational symmetry. At each instant
+the distribution itself has no continuous rotational symmetry.
+\end{enumerate}
+\end{theorem}
+
+Thus convergence of the field to a single limiting shape fails for
+arbitrarily small data in the indicated topology, even allowing a fresh
+choice of frame at every observation. The triangle inequality for $d$
+follows from the isometric group action. A limit to any fixed shape
+would force $c_n=0$ for that one solution. Proposition~\ref{endpoint} gives an additional gradient estimate. The constants $c_n$ tend to
+zero across the sequence. The construction leaves uniform smallness of
+the distribution and smallness in stronger smooth classes open.
+
+\paragraph{Mechanism.}
+Inside a small exactly harmonic part of the star, split the matter
+into a population confined there and a second one which misses a much
+smaller central ball. Change the confined population so that it generates
+a compactly supported additional potential $u$. In a harmonic trap the
+whole changed population can follow a free harmonic translation.
+Its original density profile, however, would travel with it. We give a
+local inverse for the density of harmonic orbits. Applied to the
+derivative of that profile it restores the lost density using particles
+which never meet the moving force. This separates exact periodicity from
+the smallness problem. The latter uses the small cost in $H^1$ of removing
+a thin tube about zero angular momentum with a logarithmic cutoff.
+
+\paragraph{Context.}
+Ramming and Rein investigated oscillations numerically \cite{RR}.
+Had\v zi\'c, Rein and Straub obtained criteria for linear oscillations
+\cite{HRS}. Kunze and Ortega constructed periodic weak motions near
+a continuum of states with the Kurth density \cite{KO}. Here a
+smooth solution moves only an internal part of the density and
+retains a stationary exterior. We work directly with the original
+system, without a linear spectral hypothesis or a time-asymptotic
+existence theorem. We do not address genericity or stability of the
+periodic motions.
+
+\paragraph{Units.}
+For $\mu,\nu>0$ the transformation
+\begin{equation}\label{scale}
+ f^{\mu,\nu}(t,x,v)=\mu^2\nu f(\mu t/\nu,\mu x,\nu v),
+ \qquad U^{\mu,\nu}(t,x)=\nu^{-2}U(\mu t/\nu,\mu x)
+\end{equation}
+preserves \eqref{vp}. It multiplies mass by $1/(\mu\nu^2)$ and
+energy by $1/(\mu\nu^4)$. Normalize the star to central density
+$\rd=3/(4\pi)$ and $e_*-U_*(0)=1$ by fixing $\nu$ and then $\mu$.
+Write $W_*=U_*-U_*(0)$, $E_*=|v|^2/2+W_*(r)$,
+$r=|x|$, $G(E)=A(1-E)_+^k$. In these units $\int G(|v|^2/2)\dd v=\rd$.
+All arguments below use only the given compact star, the regular radial
+Poisson equation and $G\in C^1([0,\infty))$.
+
+\section{A right inverse near circular harmonic orbits}
+Set $s=|x|^2$, $l=|x\times v|^2$ and $H=(s+|v|^2)/2$.
+The radial turning values of $s$ in the harmonic potential are
+$t\pm\lambda$, where $t=H$ and $\lambda=(H^2-l)^{1/2}$.
+In this section $t$ is an energy variable. For a law $q(H,l)$, at
+$s>0$ the density is
+\begin{equation}\label{ang}
+ \frac{2\pi}{\sqrt s}\int_{s/2}^\infty\int_0^{\Pe(s)}
+ \frac{q(E,l)}{\sqrt{\Pe(s)-l}}\dd l\dd E,\qquad
+ \Pe(s)=s(2E-s).
+\end{equation}
+Indeed $w=x\cdot v/r$, $\vv=v-wx/r$ give $\dd v=(\pi/s)\dd l\dd w$
+after azimuthal integration and both signs of $w$ contribute.
+
+\begin{lemma}[Local harmonic lift]\label{lift}
+Let $g\in C^\infty_c((0,\infty))$. Given any sufficiently small
+$\delta>0$, there is a smooth signed law $P(x,v)=P_0(H,l)$ of compact
+support with $\int P(x,v)\dd v=g(s)$. On its support
+$\delta/2\le\lambda\le\delta$ and
+$\operatorname{dist}(H,\supp g)\le\delta$.
+\end{lemma}
+\begin{proof}
+Let $d\omega=dy/(\pi\sqrt{1-y^2})$ on $-1<y<1$ and
+$M_\lambda a(t)=\int a(t+\lambda y)d\omega$.
+Changing $l=t^2-\lambda^2$ in \eqref{ang} and integrating first in
+$t$ gives the density
+\[
+ \frac{4\pi^2}{\sqrt s}\int_0^\infty\lambda
+ M_\lambda[p(\cdot,\lambda)](s)\dd\lambda,\qquad
+ p(t,\lambda)=P_0(t,t^2-\lambda^2).
+\]
+Here $t>\lambda$ on the proposed support. For these $t$ the allowed
+$s$ are exactly $|t-s|\le\lambda$. Extend
+$a(t)=\sqrt t\,g(t)/(4\pi^2)$ by zero. Define
+\[
+ L=\partial_\lambda^2+\lambda^{-1}\partial_\lambda-\partial_t^2,\qquad
+ V(t,\lambda)=\int a(t+\lambda y)
+     \big(\log\lambda+\log(1-y^2)\big)d\omega .
+\]
+For $\lambda>0$, $LM_\lambda a=LV=0$. To check the second identity,
+integrate by parts in $y$ for
+$M^\beta_\lambda a=\int a(t+\lambda y)(1-y^2)^\beta d\omega$.
+For $|\beta|<1/4$ the endpoint term vanishes and
+$(L+2\beta\lambda^{-1}\partial_\lambda)M^\beta_\lambda a=0$.
+Differentiate in $\beta$ at zero and use
+$L((\log\lambda)M_\lambda a)=2\lambda^{-1}\partial_\lambda M_\lambda a$.
+The logarithms are integrable and $\lambda V_\lambda\to a$ locally
+uniformly as $\lambda\downarrow0$.
+
+Take a smooth cutoff $\chi$ equal to one up to $\delta/2$, zero
+from $\delta$ on, and put $p=-L(\chi V)$ for $\lambda>0$.
+This has the asserted support. It vanishes near $\lambda=0$ and
+extends smoothly as a law of $(H,l)$. Against a test $\varphi(t)$,
+symmetry of $M_\lambda$ and integration by parts with
+$\psi=M_\lambda\varphi$ give
+\[
+ \int_0^\infty\!\!\int_{\R}\lambda p\psi\dd t\dd\lambda
+ =-\left[\int_{\R}\lambda
+       ((\chi V)_\lambda\psi-\chi V\psi_\lambda)\dd t
+          \right]_{0}^{\infty}=\int_{\R}a\varphi\dd t .
+\]
+The lower limit uses $V=O(1+|\log\lambda|)$ and bounded $\psi_\lambda$.
+All resulting densities are smooth, so the distributional equality
+is pointwise. Both sides vanish around $s=0$.
+\end{proof}
+
+\section{Moving a compact change in the force}\label{move}
+Here and below a function called smooth is $C^\infty$ unless another
+regularity is specified. A radial potential profile in the variable $s$
+is evaluated at $s=|x|^2$ when acted on by $\nabla$ or $\Delta$.
+
+\subsection{The stationary input}
+We first specify exactly what we need. Sections~\ref{build}--\ref{cost}
+construct it for all sufficiently small $R>0$. Put $S=R^2/4$ and
+let $0<a\ll R$. Use a spherical compact stationary state $b+h$ with
+potential $U_0$, $W=U_0-U_0(0)=s/2$ for $s\le R^2$. Thus its density
+there is $\rd$. The following are the input conditions.
+\begin{enumerate}
+\item $b$ is a smooth nonnegative harmonic invariant with support
+in $s\le S$. Its positive set is exactly
+\begin{equation}\label{ellip}
+ s<S,\qquad w^2/(S-s)+|\vv|^2/S<1
+\end{equation}
+(with $|v|^2<S$ at the origin). Its smooth density $B(s)$ equals
+$\rd$ on $[0,a^2]$. Near $s=0$ it is a smooth law $b_0(H,l)$, with
+the same representation for all $s<S$ on the physical domain.
+For precision we use the form
+\[
+ b_0(E,l)=g_0(1-2E/S+l/S^2)+\bbh(E,l),\qquad
+ g_0(y)=\begin{cases}e^{-1/y}&y>0,\\0&y\le0,\end{cases}
+\]
+where $\bbh\ge0$ is smooth and supported in $S/8<E<S/4$ in the sense
+of a compact subinterval. Set $b=0$ at $s\ge S$.
+\item $h$ is a nonnegative smooth phase distribution of compact support given by a law of
+$E=|v|^2/2+W(r)$ and $l$. Its positive set is
+\begin{equation}\label{highset}
+ S/8<E<1,\qquad l>a^2(2E-a^2).
+\end{equation}
+In particular $h$ vanishes on $s\le a^2$ since
+$l\le\Pe(s)\le\Pe(a^2)$ there for these energies.
+\end{enumerate}
+For the use of Lemma~\ref{lift}, the circular set
+$\{H=s,\ l=s^2,\ a^2\le s\le S\}$ lies entirely in
+$\{b+h>0\}$. For $s<S$ use \eqref{ellip} and at $s=S$ use
+\eqref{highset}. This compact inclusion will let us make a signed
+correction.
+
+\subsection{A compensated stationary change}
+Fix $d=a^2/64$. Choose a nonzero smooth real profile $u$ compactly
+supported in $(0,d)$, multiplied by a sufficiently small constant.
+Write $D(s)=\Delta u/(4\pi)$, with $\Delta u=6u'+4su''$.
+It has zero total mass by integration by parts. The map
+$Y(s)=s/2+u(s)$ is strictly increasing, with $Y(0)=0$.
+There is a smooth nonnegative distribution $\wt b$ stationary for
+the potential $Y$, supported in $s\le S$, with density $B+D$.
+It can be taken arbitrarily close to $b$ in $C^1$ at fixed geometry.
+
+Indeed first substitute $Y(s)+|v|^2/2$ for $H$ in $b_0$ on $s<S$.
+For $s\ge d$ this changes nothing and for $s\le d$ the velocities
+are uniformly bounded by the first term's ellipsoid and the second
+term's energy support. The residual to be added to the density is a
+smooth function $J(y)$ of $y=Y(s)$ vanishing near and beyond $d/2$.
+Smoothness at zero follows here even from vanishing in a neighborhood
+of zero. It tends to zero in each fixed smooth norm with the multiplier
+of $u$. Add the isotropic distribution
+\begin{equation}\label{abelcenter}
+ c(Y(s)+|v|^2/2),\qquad
+ c(q)=\frac{1}{\sqrt8\,\pi^2}\int_q^\infty\frac{J''(y)}{\sqrt{y-q}}\dd y
+ \quad(q\ge0).
+\end{equation}
+Substitution into $4\pi\sqrt2\int_y^\infty c(q)\sqrt{q-y}\dd q$
+gives $J(y)$ since the inner beta integral is $\pi(\cdot-y)/2$.
+Differentiation after translating the lower limit proves smoothness
+and smallness. This signed term is confined to $s\le d$,
+$|v|^2\le d$, a compact interior region of strict positivity.
+The high band $\bbh$ is also contained strictly within the positive
+ellipsoid since $2E<S/2$ there. Hence the positive set of $\wt b$
+at $s<S$ is the ellipsoid
+\begin{equation}\label{ellip2}
+ (1-s/S)(1-|\vv|^2/S)-w^2/S-2u(s)/S>0.
+\end{equation}
+For $s\ge S$ use zero. Stationarity follows from the invariants and
+the unchanged smooth join at $s=S$. In particular $h+\wt b$ has
+self-consistent potential $U_0+u$ because $h$ misses $\supp\nabla u$.
+
+\subsection{An exact solution}
+Write $C=C(t)=\eta(e_1\cos t+\kappa e_2\sin t)$ with
+$0<\kappa<1$ fixed and $\eta>0$ sufficiently small. Use
+$Z_\sigma=(x-\sigma C,v-\sigma\dot C)$ and
+$J_\sigma=C\cdot(x-\sigma C)+\dot C\cdot(v-\sigma\dot C)$.
+Take $P$ from Lemma~\ref{lift} with $g=2B'$ extended by zero.
+Define
+\begin{equation}\label{motion}
+ f(t,z)=h(z)+\wt b(Z_1)+\int_0^1 J_\sigma P(Z_\sigma)\dd\sigma .
+\end{equation}
+The density of the integral equals
+\[
+ \int_0^1 2C\cdot(x-\sigma C) B'(|x-\sigma C|^2)\dd\sigma
+      =B(|x|^2)-B(|x-C|^2)
+\]
+by velocity parity and the fundamental theorem of calculus. It follows
+that the exact potential is
+\begin{equation}\label{potential}
+ U(t,x)=U_0(x)+u(|x-C(t)|^2).
+\end{equation}
+
+Choose $\delta$ in Lemma~\ref{lift} sufficiently small at fixed
+$R,a$ that $\supp P$ lies in a compact subset of $\{b+h>0\}$,
+with $a/2<|x|<3R/4$ throughout. This follows by compactness from
+$\supp B'\subset[a^2,S]$ and the circular inclusion above.
+Here $b=\wt b$. For all sufficiently small $\eta<a/16$ the shifted
+supports for every $\sigma$ still lie in a common compact subset with
+$h+\wt b(Z_1)$ bounded below by a positive constant. The integral is
+$O(\eta)$ there, uniformly in time. Thus $f\ge0$ and
+\begin{equation}\label{union}
+ \{f>0\}=\{h>0\}\cup\{\wt b(Z_1)>0\}.
+\end{equation}
+There is no uniform lower bound in $R$ needed in this step.
+
+To verify transport, $h$ sees only its old force. Near the support of
+$\wt b(Z_1)$ the background force is $-x$, so $\ddot C=-C$
+gives precisely the stationary transport for $Y$ in frame $Z_1$.
+Near every shifted support of $P$ the force is $-x$ and the flow of
+$Z_\sigma$ is the harmonic flow. Both $P(Z_\sigma)$ and $J_\sigma$
+are constant under it, the latter by differentiating the scalar
+product of the two oscillator solutions. At support boundaries the
+identities hold by $C^1$ continuity. All integrations are over compact
+sets and commute with the transport derivative. This proves \eqref{vp}
+at every point, for all real times.
+
+\subsection{Connectedness and conserved quantities}
+Assume, as proved below, that $W$ increases through $1$ and
+$r^2 W'(r)=M(r)$ is the enclosed mass. At $s>a^2$, \eqref{highset}
+is equivalent to its two energy bounds and
+\[
+ |\vv|^2>\frac{a^2(2W-a^2+w^2)}{s-a^2}.
+\]
+The admissible $w$ form an open interval around zero whenever
+$2s(1-W)>a^2(2-a^2)$. Indeed the displayed lower bound must be
+less than $2(1-W)-w^2$, and the extra energy floor $S/8$
+only raises the inner radius of a tangential annulus, leaving the
+outer radius available. This proves fiber connectedness by the
+continuous radii and connected circles in the tangent plane.
+The derivative of $2s(1-W)$ in $s$ is $2(1-W)-rW'$.
+Its derivative in $r$ is $-W'-4\pi r\rho_{b+h}<0$ for $r>0$.
+The spatial interval for $h$ is therefore $a^2<s<s_{\max}$,
+where $s_{\max}>R^2$ is the second root.
+
+For $s\le a^2$ the ellipsoid of $\wt b(Z_1)$ is present and
+connected. Whenever both populations are present, the velocity sets
+overlap. For $a^2<s<S/4$ take $v$ perpendicular to $x$ of length
+$4\sqrt S/5$. It satisfies \eqref{highset} since $w=0$,
+$|v|^2>a^2$ and the energy is in range. At $\eta=0$ it lies
+strictly inside \eqref{ellip2} with a uniform margin, which persists
+for small $\eta$. For $s\ge S/4$ and $|x-C|^2<S$, take
+$v=\dot C+v_0$ with $v_0$ of the same length perpendicular to both
+$x$ and $C$. At $x-C$ it is exactly tangential in the shifted frame,
+and $u=0$ there. In the original frame \eqref{highset} holds with
+uniform slack for small $\eta$, since $s\ge S/4\gg a^2$.
+Thus the spatial positive set is the fixed ball $s<s_{\max}$.
+A separation of the open phase positive set would separate its open
+spatial projections since each fiber is connected. This proves the
+required phase assertion.
+
+The extra density $D(|x-C|^2)$ has mass and first moment zero. Hence
+the barycenter is fixed and momentum vanishes by the continuity
+equation. For spin, write $M_b=\int b\dd z$.
+The translated $\wt b$ contributes $M_b C\times\dot C$.
+By harmonic quarter-turn symmetry and integration by parts,
+\[
+ \int v_i v_j P\dd z=\int x_i x_j P\dd z
+   =\int x_i\partial_j B(|x|^2)\dd x=-\delta_{ij}M_b.
+\]
+Mixed moments vanish by velocity parity. Expanding $x\times v$ in
+the shifted coordinates gives spin $-2\sigma M_b C\times\dot C$
+for $J_\sigma P(Z_\sigma)$. Its integral cancels the translated spin.
+Mass and energy are constant by integration of \eqref{vp} against
+$1$ and $|v|^2/2+U$ with the symmetric Poisson kernel. The flow also
+preserves all phase volumes by its zero divergence.
+
+\subsection{The gap}
+If two fields in \eqref{potential} agree up to a rigid motion, their
+densities agree in those frames by Poisson's equation. The barycenter
+and positive total mass force the translation to vanish. Subtracting
+the common radial part leaves two translates of the same nonzero
+compactly supported $D$. Equality forces their centers to coincide,
+since a nonzero compact function has no nonzero period. Thus $|C|$
+is preserved. At times $0,\pi/2$ its values are $\eta,\kappa\eta$.
+The infimum distance is positive. Indeed unbounded translations
+along a subsequence make the inner products tend to zero uniformly
+in rotations, by approximation in $L^2$ by functions supported in
+a ball. For bounded translations compactness and strong continuity
+would give equality if the infimum were zero. Periodicity repeats
+this same gap indefinitely.
+
+One can also quantify how much an optimized translation buys.
+Keep $R$ and nonzero $u$ fixed before the final dilation and let
+$\eta\downarrow0$. Write $F_b=-\nabla U_0$, $F_d=-\nabla u$ and
+$A_i=\|\partial_1 F_i\|_2^2$ for $i=b,d$. Then
+\begin{equation}\label{optimized}
+ d(F(0),F(\pi/2))^2
+ =\frac{A_b A_d}{A_b+A_d}(1-\kappa)^2\eta^2+o(\eta^2).
+\end{equation}
+Indeed for $|y|<R/2$ the background difference is constant wherever
+either translated $F_d$ is supported. It pairs to zero with their
+difference by integration. The squared norm is therefore the sum
+of the two squared translation differences with displacements
+$y$ and $y+QC(\pi/2)-C(0)$. For either radial field a displacement
+$h$ costs $A_i|h|^2+o(|h|^2)$ by $L^2$ differentiability and
+rotation invariance. Both coefficients are strictly positive.
+Any sequence within $o(\eta^2)$ of the squared infimum has
+$y\to0$ by compactness as above, now applied to the common
+nonzero radial limit $F_b+F_d$. The trial $y=0$ and coercivity of
+the first difference then give $|y|=O(\eta)$. Minimize the resulting
+quadratic first in $y$ and then by aligning the two centers.
+
+At every time a rotation preserving $f$ must preserve the density
+and its time derivative, the latter by the continuity equation
+applied to its current. Thus it fixes $C$ and then $\dot C$, since
+a directional derivative of $D$ cannot vanish identically along any
+nonzero direction. These vectors are linearly independent. Although
+each spatial density has an instantaneous axis, the phase distribution
+has trivial stabilizer in $SO(3)$ and there is no common spatial axis.
+
+\section{Building the stationary star}\label{build}
+Constants below may depend on the normalized star and on fixed smooth
+cutoff shapes. We take $R\downarrow0$. Write $X\lesssim Y$ if
+$|X|\le C Y$ uniformly in the small scales unless indicated. Use
+\begin{equation}\label{scales}
+ S=R^2/4,\qquad b_+=R\exp(-1/R),\qquad N=\exp(1/R),
+ \quad a=b_+\exp(-N),\quad
+ \langle q_\alpha\rangle=\frac{1}{N}\int_a^{b_+}q_\alpha\frac{\dd\alpha}{\alpha}.
+\end{equation}
+The variable $\alpha$ is a radius. Cutoff profiles below are smooth
+with flat joins at intervals of constancy.
+
+\subsection{Angular inversion}
+For $0\le s<E$ the inverse of $P=\Pe(s)$ is
+$s_E(P)=E-\sqrt{E^2-P}$. Define on smooth inputs
+\begin{equation}\label{inv}
+ \jj A(l)=\frac{2}{\pi}\int_0^l\frac{(\sqrt P A(P))'}{\sqrt{l-P}}\dd P
+ =\int_0^1\big[A(lu)+2lu A'(lu)\big]\frac{\dd u}{\pi\sqrt{u(1-u)}}.
+\end{equation}
+It is smooth up to zero and preserves constants. By interchanging
+the two integrations and using the beta integral,
+\[
+ \int_0^P\frac{\jj A(l)}{\sqrt{P-l}}\dd l=2\sqrt P A(P).
+\]
+In particular the fixed energy contribution in \eqref{ang} of $\jj A$
+is $4\pi\sqrt{2E-s}\, A(\Pe(s))$ on the lower branch.
+All instances of $\jj$ below keep the energy parameter fixed.
+
+\subsection{Confined matter}
+First use $\bbl=g_0(1-2H/S+l/S^2)$ on $s<S$ and zero elsewhere.
+For $s\le S$ the argument of $g_0$ is the left side of
+\eqref{ellip2} with $u=0$. It is at most $1-s/S$, so all derivatives
+on bounded sets vanish at the join $s=S$ by flatness. The velocity
+support lies in $|v|^2\le S$. This is a smooth invariant since the
+transport derivative vanishes in both open pieces. Its density
+$\Bl(s)$ is positive and decreasing up to $S$ by integration in
+$(w,\vv)$ and is flat at $S$. By scaling $z=R\hat z$,
+\begin{equation}\label{Bl}
+ |\partial_s^i\Bl|\lesssim_i R^{3-2i},\qquad i\ge0.
+\end{equation}
+
+Take a smooth nonnegative $p$ compactly supported in $(1/32,1/16)$
+with integral one, and write $p_R(E)=R^{-2}p(E/R^2)$. On this band set
+\[
+ A_E(P)=\frac{\rd-\Bl(s_E(P))}{4\pi\sqrt{2E-s_E(P)}},
+ \quad q_E(l)=\jj A_E(l),\quad
+ b_\alpha(E,l)=p_R(E) q_E(l)
+              \chi_0\left(\frac{l}{\Pe(\alpha^2)}\right),
+\]
+where $\chi_0=1$ up to $1$, zero from $2$ on, with strictly negative
+derivative in between. Only $l\le2\Pe(b_+^2)\ll R^4$ is used.
+All laws with a vanishing cutoff are extended by zero. On this range
+$q_E\asymp R^{-1}$ and its derivatives in $E/R^2,l/R^4$ are
+$O_i(R^{-1})$ by \eqref{inv}, \eqref{Bl} and the scaled inverse
+$s_E(P)/R^2$. For the lower bound use $A_E>0$, $A_E'\ge0$.
+Set
+\[
+ \bbh=\langle b_\alpha\rangle,\qquad b=\bbl+\bbh(H,l),\qquad
+ B=\Bl+\langle B_\alpha\rangle ,
+\]
+where $B_\alpha$ denotes the density of $b_\alpha(H,l)$ alone.
+This band lies in \eqref{ellip}. In \eqref{ang} the cutoff
+is inactive for $s\le\alpha^2$. Inversion then gives
+$\Bl+B_\alpha=\rd$ there, including at zero by continuity.
+
+\begin{lemma}[Uniform control of the transition]\label{transition}
+There is a fixed $c_0>0$ such that $\Bl+B_\alpha$ is strictly
+decreasing on $(\alpha^2,c_0R^2]$. For $0<s\le 3R^2/2$ and
+$i=0,1,2$,
+\begin{align}
+ |(s\partial_s)^i B_\alpha(s)|
+    &\lesssim \min(1,\alpha^2/s),\label{Band}\\
+ |(s\partial_s)^i B_\alpha(s)|
+    &\lesssim \min(s/\alpha^2,\alpha^2/s)\quad (i=1,2).\label{Bandtwo}
+\end{align}
+Thus $\rd-B$ vanishes through $a^2$, is positive thereafter
+and is increasing up to $c_0R^2$. For $s\ge c_0R^2$ in this range,
+$|B|+s|B'|\lesssim R^3+b_+^2/R^2$.
+\end{lemma}
+
+\begin{proof}
+Take $c_0=1/128$. For $\alpha^2<s\le4\alpha^2$ measure the
+missing density compared with the uncut band. Resolve the removed
+fraction into step functions $\mathbf1_{l>L}$ with
+$L=\xi\Pe(\alpha^2)$ and weight $-\chi_0'(\xi)\dd\xi$, $1<\xi<2$.
+For $P=\Pe(s)>L$ its fixed $E,\xi$ contribution, apart from
+$4\pi p_R(E)$, is
+\[
+ \sqrt{2E-s}\,\sqrt{1-L/P}\,
+ \int_0^1 q_E(L+(P-L)y)\frac{\dd y}{2\sqrt{1-y}} .
+\]
+The first and last factors have absolute logarithmic derivative
+with respect to $s$ at most $C/R^2$ in sum. For the middle factor it is
+$LP'/(2P(P-L))\gtrsim 1/s$ with positive sign, since $L/P\ge1/4$
+and $P'/P\gtrsim 1/s$. Thus each active contribution is increasing.
+At each such $s>\alpha^2$ a positive measure set is active. This
+proves strict decrease of the total including $\Bl$, by comparison
+with the constant uncut density. For $4\alpha^2\le s\le c_0R^2$
+the entire support in $l$ is below $P$ with $P-l\gtrsim R^2s$.
+The kernel $s^{-1/2}(P-l)^{-1/2}$ strictly decreases since $P'>0$.
+
+For the bounds through $4\alpha^2$ put $l=P y$ in \eqref{ang}.
+The cutoff argument and its first two log derivatives in $s$ are
+bounded. Scaled smoothness of $q_E$, $P\lesssim R^2 s$ and the
+integrable weight $(1-y)^{-1/2}$ give bounded derivatives.
+For $s\le\alpha^2$ use $B_\alpha=\rd-\Bl$ and \eqref{Bl}
+to get \eqref{Bandtwo}. For $4\alpha^2\le s\le c_0R^2$
+differentiate the separated kernel at fixed $E,l$. Two log
+derivatives cost only a constant factor by $P-l\gtrsim R^2s$,
+and integration over $l\lesssim R^2\alpha^2$ gives
+$O(\alpha^2/s)$. Finally for $s\ge c_0R^2$ write
+\[
+ B_\alpha=\frac{\pi}{s}\int_{\R}\int_0^\infty
+ b_\alpha((w^2+s+l/s)/2,l)\dd l\dd w .
+\]
+Here $|w|\lesssim R$, $l\lesssim R^2\alpha^2$ and two log
+derivatives of the integrand in $s$ are $O(R^{-3})$ by the
+scaled energy derivatives, including those of the cutoff. This yields
+the same bound without a turning point singularity. The assertions
+about $B$ follow by averaging and \eqref{Bl}.
+\end{proof}
+
+\subsection{Matter missing the central ball}
+We fill $\rd-B$ by two laws. The first provides strict positivity
+across energies. Let $m(E)$ be smooth, supported on
+$[S/8,4R^2]$ and positive in its interior. Define
+\[
+ \hc(E,l)=\tau m(E)\theta(l-\Pe(a^2)),\qquad
+ \theta(t)=
+ \begin{cases}
+ \displaystyle\int_0^t(\rd-B(a^2+q/(10R^2)))\dd q,&t>0,\\
+ 0,&t\le0 .
+ \end{cases}
+\]
+Here $B=0$ beyond $S$ and $\tau>0$ may depend arbitrarily strongly
+on $R$. This smooth law has exactly the desired lower edge in $l$.
+Let $K(s)$ be its harmonic density. We can require
+\begin{align}
+ |K|+s|K'|&\le(\rd-B)/100\quad (s\le3R^2/2),\label{bridge}\\
+ \|K\|_{C^2([0,3R^2/2])}+
+ \|\hc\|_{C^1([0,2]\times[0,10])}&\le R^{10}.
+ \label{bridge2}
+\end{align}
+If necessary enlarge the rectangle to cover all physically used
+values on a fixed bounded region. To prove \eqref{bridge}, the
+only issue at fixed $R$ is the flat onset at $s=a^2$. At a contributing
+velocity $l-\Pe(a^2)\le (s-a^2)(2E-s-a^2)\le8R^2(s-a^2)$.
+For $a^2<s<c_0R^2$ Lemma~\ref{transition} therefore bounds
+$\theta$ and $\theta'$ by $C_R(\rd-B(s))$. Differentiate the
+velocity integral at fixed $w,\vv$ with $l=s|\vv|^2$,
+$E=(s+|v|^2)/2$. This gives the same bound times $\tau$ for both
+$K$ and $K'$. For $s\le a^2$ both vanish. On the rest use
+compactness and positivity of $\rd-B$, then shrink $\tau$ also for
+\eqref{bridge2}.
+
+Let $\zeta$ be zero up to $3$, strictly positive thereafter,
+equal to one from $4$ on, and nondecreasing. Use a second smooth
+cutoff $\xi$ with the same properties at $0,1$ in place of $3,4$.
+Define
+\[
+ G_R(E)=G(E)\zeta(E/R^2)\xi((1-E)/R^2),
+\qquad |G_R'|\lesssim 1+R^{-2}\mathbf 1_{\{3R^2<E<4R^2\}},
+\]
+\[
+ D_0(s)=4\pi\int_{3R^2}^1 G_R(E)\sqrt{2E-s}\dd E,\quad
+ A(s)=\frac{\rd-B(s)-K(s)}{D_0(s)} \quad (s\le 3R^2/2).
+\]
+Direct integration gives
+\begin{equation}\label{D0}
+ D_0=\rd+O(R^2),\qquad D_0'<0,\qquad
+ |D_0'|\lesssim1,\qquad |D_0''|\lesssim R^{-1}.
+\end{equation}
+Indeed the missing low energies cost $O(R^3)$ at zero, the upper collar costs $O(R^{2k+2})$, and the
+derivative bounds follow by integrating $E^{-1/2},E^{-3/2}$.
+For $E\ge3R^2$ put $m_E(l)=\jj[A(s_E(\cdot))](l)$
+through $l=\Pe(3R^2/2)$. Take a smooth $\beta$ equal to one up
+to $1$, zero from $3/2$ on, with values in $[0,1]$. Define
+\begin{equation}\label{out}
+ m_R(E,l)=1+\beta(s_E(l)/R^2)(m_E(l)-1),\qquad
+ \ho=G_R(E)m_R(E,l),\qquad h=\hc+\ho .
+\end{equation}
+Beyond the indicated $l$ interval set $m_R=1$ without using $s_E$.
+Extend $\ho$ by zero below the energy threshold.
+
+For $s\le 3R^2/2$ on this branch,
+\[
+ 1\le\frac{P s_E'(P)}{s_E(P)}
+       =\frac{2E-s}{2(E-s)}\le3/2,\qquad P=\Pe(s).
+\]
+On $a^2<s\le c_0R^2$, $-B'\ge0$ and $-D_0'>0$,
+so \eqref{bridge} gives $A(s)+2P s_E'(P) A'(s)>0$.
+On $c_0R^2\le s\le3R^2/2$ use Lemma~\ref{transition},
+\eqref{bridge2} and \eqref{D0} to get $1+O(R^2+b_+^2/R^2)$
+for the same expression. It vanishes through $a^2$. Thus
+\eqref{inv} gives $m_R>0$ precisely above $\Pe(a^2)$ and
+$m_R\lesssim1$ uniformly by \eqref{Band}. Since the energy
+intervals overlap, $h$ has exactly \eqref{highset}. The product with $\xi$ is smooth even at $E=1$ by flatness. The derivative bound there uses $k>1$. On $s\le R^2$
+the interpolation in \eqref{out} is inactive throughout the velocity
+integral for $\ho$. Equations \eqref{ang} and \eqref{inv} give
+$\rho_{\ho}=D_0 A$. Consequently $B+\rho_h=\rd$ on this whole ball.
+
+\subsection{Completing the radial potential}
+For $r\ge R$ solve
+\begin{equation}\label{outerODE}
+ (r^2 W')'=4\pi r^2\int h(W(r)+|v|^2/2,|x\times v|^2)\dd v,
+ \qquad W(R)=R^2/2,\qquad W'(R)=R .
+\end{equation}
+We write $h(E,l)$ also for the invariant law. For fixed $R$ its
+density is locally Lipschitz in $W\ge0$ on bounded radial intervals
+by $C^1$ regularity and the velocity cutoff. The solution increases
+and extends to every finite radius. On each fixed bounded interval
+the right side divided by $r^2$ is bounded independently of small
+$R$ by \eqref{out}, \eqref{bridge2} and $|v|\le\sqrt2$.
+For definiteness choose the rectangle in \eqref{bridge2} to cover
+$r\le L$ and $E\le1$, where $L$ is a fixed radius with $W_*(L)>1$.
+Existence beyond $L$ even before proving the cutoff follows from
+local boundedness for fixed $R$. The inner and outer solutions agree
+to second order at $R$ by density matching, and $b$ vanishes near this
+join. Consequently $b+h$ is stationary in the resulting force.
+
+On $[0,L]$, $W'=O(r)$ and $W''=O(1)$ uniformly. Every subsequential
+$C^1$ limit solves the reference radial equation with zero central
+value and derivative. Indeed at each fixed $r>0$ and almost every
+$v$, $l>0$ and the modified interval $l\le\Pe(3R^2/2)$ shrinks away.
+Then $\ho$ tends to the value of $G$ at the limiting energy and
+$\hc\to0$. Dominated convergence in the integrated equation applies
+also in $r$. Uniqueness at the origin follows by bounding the
+supremum difference up to $r$ by $C r^2$ times itself, using
+Lipschitz dependence of the reference density on $W$. Continue by
+ordinary uniqueness for $r>0$. Hence $W\to W_*$ in $C^1([0,L])$
+and $W(L)>1$ for small $R$. All matter has a common compact support,
+and $U_0=W-W(\infty)$ is the normalized Poisson potential. In fact the solution is smooth through the join by local smooth ODE uniqueness, since the harmonic profile solves the same equation on its left near $R$. At the origin it is quadratic.
+
+\section{The derivative cost}\label{cost}
+We prove convergence of the stationary profiles first. The only
+critical derivative is transverse to the set $x\times v=0$.
+A single angular scale in the preceding construction would give
+no decay in the corresponding logarithmic integral.
+
+\begin{lemma}[Outer angular estimate]\label{mult}
+Uniformly for $3R^2\le E\le1$ and $l>0$ we have
+\begin{align}
+ |m_R-1|&\lesssim R^2+\min(1,b_+\sqrt{E/l}),&
+ |E\partial_E m_R|&\lesssim1,\label{outeramp}\\
+ \int_0^\infty |l\partial_l m_R(E,l)|^2\frac{\dd l}{l}
+    &\lesssim R^4+N^{-1}.\label{outercost}
+\end{align}
+\end{lemma}
+\begin{proof}
+On the inversion range $s=s_E(P)\le3R^2/2$ we have $s\asymp P/E$.
+The factor $P\partial_P s\,/s$ and its first log derivatives in
+$P,E$ are bounded, as is $E\partial_E s\,/s=-E/(E-s)$.
+Write $A=A_0-\langle A_\alpha\rangle$ with
+$A_0=(\rd-\Bl-K)/D_0$ and $A_\alpha=B_\alpha/D_0$.
+For $i=1,2$,
+\begin{align*}
+ |A_0-1|&\lesssim R^2,& |(s\partial_s)^i A_0|&\lesssim s,\\
+ |A_\alpha|&\lesssim\min(1,\alpha^2/s),&
+ |(s\partial_s)^i A_\alpha|&\lesssim\min(s/\alpha^2,\alpha^2/s).
+\end{align*}
+These inequalities follow from \eqref{Bl}, \eqref{Band}--\eqref{Bandtwo},
+\eqref{bridge2} and \eqref{D0}, including the products with $D_0^{-1}$.
+The integrand in \eqref{inv} before its probability weight is
+$(1+2P\partial_P)A(s_E(P))$ at $P=lu$. All first log energy
+derivatives of this expression are bounded. For the $A_0$ part
+the difference from one is $O(R^2)$ and the log angular derivative
+is $O(l/E)$. For an $A_\alpha$ part put $z=l/(E\alpha^2)$.
+The absolute value and absolute log angular derivative after integration
+are bounded respectively by
+\[
+ C\min(1,z^{-1/2}),\qquad C\mathcal K(z),\qquad
+ \mathcal K(z)=\min(z,z^{-1/2}).
+\]
+Indeed integrate $\min(1,(zu)^{-1})$ or
+$\min(zu,(zu)^{-1})$ against the weight of \eqref{inv}, splitting
+at $1/z$ when $z>2$. Averaging gives the first estimate in
+\eqref{outeramp}. The log angular and log energy derivatives of
+the interpolation cutoff are bounded and supported on $l/E\asymp R^2$.
+There the amplitude bound on the $A_\alpha$ term is also
+$O(\mathcal K(z))$. The $A_0$ contribution to the log angular
+derivative including the cutoff is $O(l/E)$ on $l/E\lesssim R^2$
+and zero beyond. Its squared integral is $O(R^4)$. For the other
+part the average of $\mathcal K(l/(E\alpha^2))$ is a convolution
+in $\log(l/E)$ with a uniform probability on an interval of length
+$2N$. Since $\mathcal K(e^\cdot)\in L^1(\R)$, Young's inequality
+bounds its $L^2$ norm by $C N^{-1/2}$. This proves \eqref{outercost}. For use below we record the pointwise
+version
+\begin{equation}\label{both}
+ |l\partial_l m_R|+|E\partial_E m_R|
+ \lesssim R^2+\min(1,b_+\sqrt{E/l}).
+\end{equation}
+In fact the energy derivative at fixed $P$ of the integrand has the
+same bounds as the angular derivative after multiplying each by its
+variable. For the $A_0$ part every term contains a positive order
+log derivative of $A_0$, hence costs $O(s)$, and the $A_\alpha$
+terms cost $O(\min(s/\alpha^2,\alpha^2/s))$ by the same chain rule.
+\end{proof}
+
+\subsection{Phase volume}
+Uniformly on $r\le L$,
+\begin{equation}\label{coerc}
+ W'(r)\asymp r,\qquad W(r)\asymp r^2 .
+\end{equation}
+For the lower bound, \eqref{outeramp} shows that at $R\le r\le r_0$
+the density stays bounded below for a small fixed $r_0$.
+Indeed $W=O(r^2)$ and one can restrict to velocities with
+$1/2\le |v|\le3/4$ and $|\vv|>1/4$, so $l\ge R^2/16$.
+Inside $R$ the density is constant, and beyond $r_0$ use the
+enclosed mass. This proves \eqref{coerc}. In fact
+\[
+ \sup_{r\ge R}\left|\rho_h(r)-\int G(|v|^2/2+W(r))\dd v\right|
+ \lesssim R^2+b_+/R .
+\]
+For $r\le L$ integrate \eqref{outeramp} using
+$\int_{|v|\le\sqrt2}|\vv|^{-1}\dd v<\infty$ and bound the missing
+energy range by $O(R^3)$ including the upper collar. Beyond $L$ both sides vanish.
+Inside $R$ use $B+\rho_h=\rd$. This proves uniform density
+convergence. The formula $W'=M(r)/r^2$ and the radial Poisson
+equation then give uniform $C_b^1$ convergence of the force,
+including the tangential derivative $W'/r$ and the value at zero.
+
+We also have $\|\nabla(\rho_{b+h}-\rho_*)\|_\infty\to0$.
+Inside $R$ the reference derivative is $O(R)$. At $R\le r\le L$
+differentiate the law at fixed velocity components $(w,\vv)$.
+The angular term $2G_R l\partial_l m_R/r$ costs
+$O(R+b_+/R^2)$ in the integral by \eqref{both}. For the
+$G_R W'\partial_E m_R$ term use $E\gtrsim r^2+|v|^2$.
+The $R^2/E$ contribution is integrable with cost $O(R^2)$,
+and $b_+ |W'|/(\sqrt{E l})\lesssim
+b_+/(r|\vv|)$ is negligible. For the term $G_R' W'm_R$, the
+lower cutoff derivative has size $O(R^{-2})$ on velocity volume
+$O(R^3)$ and the upper cutoff error in $G_R'$ is $O(R^{2k-2})$.
+Use \eqref{outeramp} on the bounded $G'$ part, then uniform
+continuity of $G'$ and $C^1$ convergence of $W$.
+The bridge contribution is small by \eqref{bridge2}.
+Finally if $F=-x A(r)$ with $A=4\pi\int_0^1 t^2\rho(rt)\dd t$,
+then $r A'=4\pi\rho-3A$, $rA''=4\pi\rho'-4A'$.
+These formulas bound the force Hessian difference by a constant
+times the uniform density gradient difference, including at $r=0$
+by continuity.
+
+For every nonnegative function $\Phi(E,l)$ supported at $0<E\le1$,
+\begin{equation}\label{coarea}
+ \int\Phi(E,l)\dd z
+ =4\pi^2\int\Phi(E,l)
+ \left(\int_{\{Q>0\}}\frac{\dd s}{\sqrt{Q(s)}}\right)\dd l\dd E
+ \lesssim\int\Phi(E,l)\dd l\dd E ,
+ \qquad Q(s)=2s(E-W(\sqrt s))-l .
+\end{equation}
+Start with $4\pi^2\dd r\dd w\dd l$ and change both signs of $w$
+to energy. Here
+$Q''(s)=-W'(r)/(2r)-2\pi\rho_{b+h}(r)\le-c$ on $s\le L^2$.
+On the positive interval $(s_-,s_+)$ this gives
+$Q(s)\ge(c/2)(s-s_-)(s_+-s)$ by concavity after subtraction.
+This proves the bound by the beta integral even at the radial
+edge and uniformly as the two roots coalesce. The same formula
+holds for the harmonic potential with $Q''=-2$.
+
+\subsection{The confined band}
+By scaling, $\bbl$ tends to zero in $H^1$ and all finite $L^p$.
+The high confined band has amplitude $O(R^{-3})$, energy width
+$O(R^2)$ and $l\lesssim R^2 b_+^2$. Its $p$th integral is therefore
+$O_p(R^{4-3p}b_+^2)$ by \eqref{coarea} in the harmonic potential.
+For the gradient use $|\nabla_z H|\lesssim R$,
+$|\nabla_z l|\lesssim R\sqrt l$. Energy derivatives of the whole
+law are $O(R^{-5})$ and the $l$ derivative falling on the smooth
+uncut factors is $O(R^{-7})$. These two gradient contributions are
+$O(R^{-4})$ pointwise on the same support, hence cost
+$O(R^{-4}b_+^2)$ in squared norm. For the cutoff itself,
+\[
+ \left|l\partial_l\left\langle
+   \chi_0(l/\Pe(\alpha^2))\right\rangle\right|
+ \lesssim \frac{1}{N}\mathbf1_{\{cR^2a^2\le l\le C R^2 b_+^2\}} .
+\]
+At fixed $E,l$ the transition involves only a bounded length in
+$\log\alpha$ since $\Pe(\alpha^2)\asymp R^2\alpha^2$ on this band.
+Thus the remaining squared gradient integral is bounded by
+\[
+ C R^{-6}R^2 R^2 N^{-2}
+     \int_{cR^2 a^2}^{CR^2 b_+^2}\frac{\dd l}{l}
+ \lesssim R^{-2}/N .
+\]
+All these costs tend to zero by \eqref{scales}.
+
+\subsection{The outer population}
+The contribution of $\hc$ tends to zero even in $C^1$ by
+\eqref{bridge2} and boundedness of support and force. The law
+$\ho$ tends to $G(E_*)$ almost everywhere by the argument after
+\eqref{outerODE}. It is bounded with common compact support, giving
+every finite $L^p$ limit. Since $|\nabla_z l|\lesssim\sqrt{E l}$
+by \eqref{coerc}, \eqref{coarea} and \eqref{outercost} yield
+\[
+ \int |G_R(E)\partial_l m_R(E,l)\nabla_z l|^2\dd z
+ \lesssim\int_{3R^2}^1 E\int_0^\infty
+              |l\partial_l m_R|^2\frac{\dd l}{l}\dd E
+ \lesssim R^4+N^{-1}.
+\]
+The energy derivative part of $\nabla_z\ho$ converges almost
+everywhere to $G'(E_*)\nabla_z E_*$, since for fixed $l>0$ the
+multiplier is identically one in a neighborhood for small $R$.
+By \eqref{outeramp}, $|G_R'|\lesssim1/E$ on its active band,
+and $|\nabla_z E|\lesssim\sqrt E$, the whole energy derivative
+part is dominated by $C/\sqrt E\lesssim C/|z|$ on a common
+compact set. This is square integrable in dimension six. This
+completes the stationary $H^1$ limit.
+
+\subsection{Conclusion of the proof}
+Take a sequence $R\downarrow0$. At each fixed geometry first
+choose a nonzero $u$ so small that the $C^1$ difference of $\wt b$
+from $b$ and the $C^3$ norm of $u(|\cdot|^2)$ are less than $R$.
+Then choose $\eta>0$ as in Section~\ref{move}, also making the
+$C^1$ phase difference from $h+\wt b$ smaller than $R$ for all
+times. This is possible by smoothness of the compactly supported
+functions in \eqref{motion}. All convergence statements now hold
+for the periodic solutions. Their suprema in phase grow at least
+as $c R^{-3}$ by evaluating the unperturbed band at $x=0$
+and at an energy where $p>0$, using the uniform bounds on the changes.
+
+Let $M,\mathscr H$ be the mass and energy before the final scaling.
+Both converge to the stellar values $M_*,\mathscr H_*$ by compact
+support and the Newton tail $|F|=M/r^2$ outside a fixed ball.
+The reference energy is strictly negative. Indeed, integration of
+the stationary transport equation against $x\cdot v$ gives
+$2K_*+\mathscr W_*=0$, where $K_*$ is kinetic energy and
+$\mathscr W_*=-\iint\rho_*(x)\rho_*(y)/(2|x-y|)\dd x\dd y$
+by symmetrization of the force term. Hence $\mathscr H_*=-K_*<0$.
+Choose
+\[
+ \nu^2=\frac{\mathscr H/\mathscr H_*}{M/M_*},\qquad
+ \mu=\frac{M/M_*}{\nu^2}
+\]
+in \eqref{scale}. They tend to one, impose both invariants, and
+preserve connectedness, vanishing moments and the positive distance
+at the indicated fractions of the new period $2\pi\nu/\mu$.
+For example the distance is multiplied by $\mu^{-1/2}\nu^{-2}$.
+Strong continuity of dilation on the fixed reference profile and
+uniform boundedness of these near-identity dilations preserve the
+limits, also for the force by its continuous derivatives and decaying
+tail. Undo the fixed normalization of the star.
+This proves Theorem~\ref{main}. \qed
+
+\section{How close are the gradients?}\label{strong}
+The codimension of the removed radial set is two. One can locate
+the endpoint for this construction more precisely. For the decreasing
+rearrangement $g^\sharp$ of $|g|$, set
+\[
+ \|g\|_{2,q}^q=\int_0^\infty
+ (u^{1/2}g^\sharp(u))^q\,\frac{\dd u}{u},\qquad 1\le q<\infty.
+\]
+\begin{proposition}\label{endpoint}
+The same examples satisfy
+$\sup_t\|\nabla_z(f_n(t)-f_*)\|_{2,q}\to0$ for each $q>1$.
+For $q=1$ these norms stay bounded below by a positive constant
+at every time. This last assertion concerns this construction only.
+\end{proposition}
+\begin{proof}
+We use the elementary bound
+\[
+ \|g\|_{2,q}\lesssim_q A(1+\log(v/u_0))^{1/q}
+\]
+if $g$ has support of volume at most $v\ge u_0>0$,
+$g^\sharp(u)\le A/\sqrt u$ and $|g|\le A/\sqrt{u_0}$.
+This follows by splitting at $u_0$. Finite sums can be bounded
+by the sum of the estimates with fixed factors since
+$(g+h)^\sharp(2u)\le g^\sharp(u)+h^\sharp(u)$.
+For the confined cutoff derivative we have
+$|g|\lesssim R^{-2}/(N\sqrt l)$ on
+$E\asymp R^2$, $cR^2 a^2\le l\le C R^2 b_+^2$.
+By \eqref{coarea}, $|\{E\asymp R^2,\ l<y\}|\lesssim R^2y$
+in phase volume, so take $A=C/(RN)$,
+$u_0=cR^4 a^2$ and $v=CR^4 b_+^2$.
+The result is $O_q(R^{-1}N^{1/q-1})=o(1)$ by \eqref{scales}.
+All other confined derivatives vanish in this norm by their
+uniform size times the square root of their support volume.
+
+For the outer angular derivative the $A_0$ part of Lemma~\ref{mult}
+is bounded by $C\sqrt{l/E}\le CR$ on its support.
+The averaged $\mathcal K$ part is bounded by
+$C\sqrt{E/l}/N$ since the log kernel is integrable.
+The entire derivative vanishes below $\Pe(a^2)$.
+Thus we may estimate both parts on $l\ge\Pe(a^2)$ only.
+With $y=l/E$, \eqref{coarea} gives $|\{E\le1,l/E<y_0\}|\lesssim y_0$.
+Take $A=C/N$, $u_0=ca^2$, $v=C R^2$ in the elementary bound.
+The result is $O_q(N^{1/q-1})$. The energy part converges even
+in $L^3$ by the same majorant $C/|z|$, which suffices since on a
+fixed finite volume $g^\sharp(u)\le u^{-1/3}\|g\|_3$.
+The uniform $C^1$ changes and the dilations preserve these conclusions.
+
+For the lower bound, work on a fixed small radial interval with
+$r>0$ bounded away from zero, and a fixed interval of positive $w$,
+with $E_*<1$ by a uniform margin at $\vv=0$. For all large $n$,
+$f_n$ is identically zero there at $\vv=0$, by \eqref{highset}
+and support of the moving terms. This persists under the dilations.
+On this patch $f_*$ has a positive lower bound. For
+$g=f_n(t)-f_*$ integrate from $\vv=0$ along each transverse ray
+out to infinity and then average in direction. Integrating also
+over the patch gives
+\[
+ 0<c\le\int_{\rm patch}\frac{|\nabla_v g|}{|\vv|}\dd z
+     \lesssim\|\nabla_z g\|_{2,1}.
+\]
+Indeed the reciprocal transverse radius on the patch has distribution
+function bounded by $C/\lambda^2$ at height $\lambda$. The last
+inequality follows by rearrangement, or by integrating both functions
+in layers and bounding intersection volumes by their minimum.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{RR}
+T. Ramming and G. Rein,
+\emph{Oscillating solutions of the Vlasov--Poisson system: A numerical investigation},
+\href{https://arxiv.org/abs/1602.07989}{arXiv:1602.07989}.
+\bibitem{HRS}
+M. Had\v zi\'c, G. Rein and C. Straub,
+\emph{On the existence of linearly oscillating galaxies},
+\href{https://arxiv.org/abs/2102.11672}{arXiv:2102.11672}.
+\bibitem{KO}
+M. Kunze and R. Ortega,
+\emph{Bifurcation from the Kurth solution in galactic dynamics},
+\href{https://arxiv.org/abs/2512.07746}{arXiv:2512.07746}.
+\end{thebibliography}
+\end{document}

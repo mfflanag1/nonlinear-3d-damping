@@ -1,0 +1,19 @@
+# Independent reading and next question
+
+Start with [the PDF](paper/main.pdf) or [source](paper/main.tex). For a blind reading defer the author tests until after the analytical review. The definitions and all local arguments are in the paper. [Dependencies](DEPENDENCIES.md) lists the two outside inputs.
+
+## Checks most likely to change the conclusions
+
+1. For Theorem 1 read §§1–4. Recover the phase error on the entire low-angular-momentum tube from the rms field budget. Inspect the velocity integral at the origin and the logarithmic weight on the exterior. Recompute the dual kernel norm pushed from orbits to precession frequency, including the high plane indices. Test both the zero cell and the first nonzero cell of the return grid.
+2. Try an initial perturbation concentrating on a much thinner band than the trial construction. In §4.3 the shifted interval must remain within the allowed orbit domain and the low-momentum tube in (19). Check that the derivative holds at fixed frame with the physical normal varying across frames. Check the N and P factors after summing over intervals, and the absorption of the tube error at the smallest possible return cost.
+3. For Theorem 5 verify that the interval of time sampling stays away from zero. Recompute the pericenter line integral with both passages, its energy-dependent prefactor and the derivative of the remainder. Try a low-speed sequence and an index just above one. The proof must avoid high derivatives of the stellar force near the vacuum surface.
+4. For Theorem 6 differentiate the comparison map with current angular momentum and final frequencies, including axis changes through radial motion. Replace the star by a time-dependent source obeying (24) and check the cancellations that still survive. This argument makes no claim of an unweighted L² control on the whole phase evolution for that longer interval.
+5. For Theorem 2 read §§7–9, plus orbital geometry and the speed bootstrap. Calculate the phase correlation from the conditional angular measure and the L² mass of every band. Reconstruct the two velocity substitutions at a turning point and the observation-axis fold. Distinguish the two uses of spectral weights, linear for the shape pulse and quadratic for phase overlap. Check the second time integration in the bulk stability estimate, then minimize over rigid motions. Verify that a single choice of tests works for all sufficiently large P and all allowed widths.
+
+## Reentry for the fixed-star problem
+
+The near returns have a specific origin. They are encoded in the initial precession spectrum. Under the budget in §1 the nonlinear trajectory error in the windowed observable is o(1) even after taking the L² norm over the full interval. A force signal absent from the corresponding stellar observation cannot grow to order one in that measurement on the same interval. Exact phase return is also obstructed quantitatively. Continuing the frequency grid to infinitely many identical bursts at fixed b would require a new estimate or mechanism.
+
+A remaining route is a nonlocal torque, or an interval so long that the frozen-frequency comparison of §6 loses control. Disentangle bulk harmonics from the perturbing distribution on the crossing tube. For a proposed return, measure the change in the precession phases due to the true field after subtracting the integrable reference motion, and bound its correlation with the preceding pulse. Look for an actual feedback that restores a phase distribution, or a dynamical estimate preventing restoration. A construction must include the same particles, exact invariants and uniform future support. Phase filamentation alone cannot rule out a recurring force.
+
+Archive instructions are in the README of the zip. Verify using a fresh extraction and leave original pins unchanged.

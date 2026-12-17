@@ -1,0 +1,7 @@
+# Continuation after the area test
+
+16 December, before testing the continuous-time interval cover. The nine-point area fit failed on held-out labels and phases. The sixth-only least-squares fit left a terminal degree-two residual. The previously frozen Theorem 1 only tests a prescribed angle and time.
+
+**Target.** On the same small central patches used for the old fixed-angle interval calculation, try to exclude a second reflection at any positive time through four nominal half-periods. Test the full set of mirror planes in three dimensions, arbitrary permitted fine angular structure and action dependence, and the affine sixth coefficient at least on the old segment. Use nested radii when propagation requires it. A reflection at launch must remain possible. A positive-time gap must degenerate as time tends to zero.
+
+**Decision test.** A signed invariant for very small time, a two-patch quadrupole comparison away from alignments, and higher modes in a frame determined by the first quadrupole near alignments. Bound tilted axes using the first dipole. The segment polynomials and their unprojected equation residuals, orientation reduction, launch height, time coverage and tube errors must all pass separately. Reject any interval that cannot be proved. A success would restrict possible periods in the plane equation only. Finite-radius fits cannot certify true stellar reflection or its failure. No six-dimensional transfer is assumed.

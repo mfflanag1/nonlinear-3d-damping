@@ -1,0 +1,24 @@
+# Review and reentry
+
+Read [Theorem 10](paper/main.pdf) on page 12 and [the source](paper/main.tex). The proposed advance is rate-free necessity along a single orbit. A sublinear sequence for the phase variation is enough, even if the visits occupy zero asymptotic density. A convergent orbit can develop the requisite folds. Review this as a constraint on the forward problem.
+
+## Proof order
+
+1. Use Appendix A for the stellar radial variance inequality and period derivative. In §9 stop after (22) and its continuity argument. This first part is independent of the rest of the proof. It gives (3) for exact histograms. The field compactness it uses is an elementary kernel truncation in §8.
+2. Check the two limits in §2. First keep one strictly positive excess floor, let interval length tend to infinity, and obtain a stationary time average. Only then take the small-data limit across such averages. A compact phase box matters both for the kinetic energy limit and for discarding exceptional times at fixed momentum.
+3. In Lemma 3 check the relative radial velocity in the moving flux, and that it gives a bound for primitives on all subintervals. In Lemma 4 compare derivatives on each fixed block before summing. The estimate must hold for a selected point on a level with zero area probability. Verify the inverse Lipschitz lower bound even for pairs on the same oval. No derivative estimate is multiplied over the full interval.
+4. For Theorem 1 track the chord of two particles and the tangent at a third. The extension to auxiliary test particles is compact and Hamiltonian. Changes outside the occupied box do not modify material tangents. Derive the coefficients in Lemma 6 by integrating over the moving occupied and vacuum populations separately.
+5. In Lemmas 7–8 the stationary source can be rough. Verify the density estimate by an energy integral at fixed radius. Recenter the effective wells separately before comparing derivatives at small amplitude. Check the straight passage limit and the low momentum measure. The loss on very small orbits must be charged, even if the underlying density is everywhere positive.
+6. Theorem 10 uses §§2–3, the endpoint argument of §4, Lemma 6's sorting bound, §§6 and 8, and the appropriate parts of §9. Section 10 replaces the inversion identity and its absorption in §7. Check the choice of maximum radius at the final time, its fixed initial contour, and all three terms in (24). A selected point may depend on the terminal time. It carries no assumed action density. Evaluate the frequency first with a cutoff at small action. Then check (26) and the three positive interval counts. For the last one the two ordinary actions have the area marginal. For the first two use the large-rank gain separately.
+7. Check Lemma 11 even for singular conditional laws. In the second case of the proof, both the small label and the long empty strip matter. In the last case monotonicity is in the action cutoff. It is not an ordering assumption on the current ranks. Independently redo the powers at both momentum ends and the energy contradiction.
+8. The terminal examples in §11 are separate applications. Check each against its own manuscript. The ordinary crossing count is integrated over height. There is no pointwise upper estimate at critical fibers.
+
+## What would close the original question
+
+A negative answer still needs arbitrarily small genuine initial data with the required conservation laws, common support for all future times across the family, and a fixed absolute gap infinitely late on each orbit. Here a sequence of sublinear variation at times tending to infinity on each member would suffice. Exact phase returns are unnecessary. The uniform radial velocity shear is the simplest initial candidate, but the known observation windows are finite. The positive route still needs permanent control on an initial open class and identification of one limit. Neither follows from high crossing multiplicity.
+
+A useful next distinction is between sustained stretching and repeated changes of orientation in the strands. Ordinary counts need not decide this. For the shear test whether the conditional distribution of current action at each original rank can drift on successive long blocks. The proof keeps the moving actions and tolerates that drift. The controls in [drift.py](verify/drift.py) rule out simply replacing them by their initial values. A new dynamical constraint would have to use self-consistency beyond the two averaged rotation identities.
+
+## Reproduction
+
+From the directory containing this file run `sh verify/reproduce.sh` with the pinned local interpreter. On another machine follow the archive README. Inputs and their role are listed in [DEPENDENCIES.md](DEPENDENCIES.md). The [audit](verify/AUDIT.md) records controls and limitations. Keep this packet intact during review.

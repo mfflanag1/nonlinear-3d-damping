@@ -1,0 +1,547 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\N}{\mathbb N}\newcommand{\dd}{\,d}
+\newcommand{\norm}[1]{\lVert#1\rVert}\newcommand{\abs}[1]{\lvert#1\rvert}\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}\newcommand{\om}{\varpi}\newcommand{\BB}{\mathcal B}\newcommand{\Ub}{\bar U}
+\DeclareMathOperator{\supp}{supp}
+\title{Small time-periodic solutions near a star\\ in the gravitational Vlasov--Poisson system}
+\author{Draft, phase 3 (\texttt{fable\_phase3})}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study spherical solutions of the attractive Vlasov--Poisson system in three dimensions that are periodic in time and close to a static star in the Lipschitz norm, with supports in one compact set. Earlier work in this project gives such solutions near every isotropic polytrope. They consist of the star and a light shell outside, they are not $C^1$, and the oscillation of their force is exponentially small in terms of the Lipschitz norm $\eps$ of the perturbation. We show that this is necessary. If the period $T$ is at most $c/\eps$ and the solution is not stationary, then the force oscillates by at most $\exp(-c/((1+T)\eps))$, and the $C^{1,\beta}$ seminorm of the perturbation is at least $\eps\exp(c\beta/((1+T)\eps))$. We prove this for shells outside of an arbitrary static star, and for arbitrary spherical perturbations of an isotropic polytrope, which may move the star and may be connected with it, under two assumptions: the linearized equation has no oscillating modes with the relevant frequencies, and the density of the perturbation is small in $C^2$ at the center. Modes with high frequencies do not exist, so for short periods no assumption on the modes is needed. In the proof we use the two turning points of an orbit as coordinates. In a star whose density decreases outwards the radial period is strictly increasing in both of them. A source term that belongs to a bounded distribution function vanishes on every resonance, and the monotonicity of the period controls the neighborhood of the resonances.
+\end{abstract}
+
+\section{Results}
+We study the system
+\begin{equation}\label{VP}
+ \partial_tf+v\cdot\nabla_xf-\nabla U_f\cdot\nabla_vf=0,\qquad \Delta U_f=4\pi\int f\dd v,\qquad U_f(t,\infty)=0,
+\end{equation}
+on $\R\times\R^3\times\R^3$ and write $F_f=-\nabla U_f$. A function of $(x,v)$ is called spherical if it is invariant under simultaneous rotations of $x$ and $v$. We consider solutions that are Lipschitz functions on $\R\times\R^6$ with compact support in $(x,v)$ and satisfy \eqref{VP} almost everywhere.
+
+Let $f_*$ be a static spherical solution and $f=f_*+S$ a spherical solution with the period $T>0$. Let $\eps$ be a number such that $\abs{S(t,y)-S(t,y')}\le\eps\abs{y-y'}$ for all $t$ and $y,y'\in\R^6$, and let
+\[
+ \om(s)=\sup\bigl\{\abs{\nabla_vS(t,y)-\nabla_vS(t,y')}:\ t\in\R,\ \abs{y-y'}\le s,\ S(t,\cdot)\text{ is differentiable at $y$ and $y'$}\bigr\}.
+\]
+So $\om\le2\eps$. Let $\bar F$ be the mean of $F_f$ over a period and $a_F=\sup_{t,x}\abs{F_f(t,x)-\bar F(x)}$. We are interested in the inequality
+\begin{equation}\label{ineq}
+ 1\le C(1+T)\Bigl(\eps+\int_{a_F}^1\om(s)\,\frac{ds}s\Bigr).
+\end{equation}
+
+\subsection{Shells outside a star}
+Let $f_*$ have the mass $M>0$ and support in $\{\abs x\le R_0\}$, and let $R_0<r_1<r_2$ and $V>0$. We assume
+\begin{equation}\label{shell}
+ S(t,x,v)=0\quad\text{unless}\quad r_1\le\abs x\le r_2,\ \abs v\le V .
+\end{equation}
+By Newton's theorem the shell $S$ exerts no force on the star.
+
+\begin{theorem}\label{main}
+There are $C\ge1$ and $\eps_0\in(0,1)$, which depend only on $M,r_1,r_2,V$, such that for every $T>0$ and every $T$-periodic spherical solution $f=f_*+S$ with \eqref{shell} and $\eps\le\eps_0$ the following holds. Either $f$ is stationary, or $0<a_F<1$ and \eqref{ineq} holds.
+\end{theorem}
+
+The constants depend on $V$, and this is necessary for the method. A shell with mass of order $\eps^{-2}$ and velocities of order $\eps^{-1}$ can have the Lipschitz constant $\eps$, and it is not a small perturbation.
+
+\subsection{Perturbations that move the star}
+Let $f_0=\varphi(E_0)$ be an isotropic polytrope, where $\varphi(E)=a_0(E_{\mathrm c}-E)_+^k$, $1<k<7/2$, $a_0>0>E_{\mathrm c}$, $E_0=\frac12\abs v^2+U_0$ and $U_0=U_{f_0}$. It has compact support and is of class $C^{1,\min\{1,k-1\}}$. We say that $f_0$ has an \emph{oscillating mode} with the frequency $\lambda>0$ if there are $\gamma\in L^p(\R^6;\mathbb C)$, $p>1$, spherical and with compact support, and a H\"older continuous function $\zeta$ on $[0,\infty)$, $\zeta(0)=0$, not identically zero, such that
+\begin{equation}\label{mode}
+ i\lambda\gamma+v\cdot\nabla_x\gamma-\nabla U_0\cdot\nabla_v\gamma=\zeta(r)\,\frac xr\cdot\nabla_vf_0,\qquad r^2\zeta(r)=\int_{\abs x<r}\int\gamma\dd v\dd x ,
+\end{equation}
+in the sense of distributions, where $r=\abs x$. Then $e^{i\lambda t}\gamma$ solves the linearized equation, and its field is $-\zeta(r)\frac xre^{i\lambda t}$.
+
+\begin{theorem}\label{star}
+Let $B\subset\R^6$ be compact and $0<T_1\le\infty$. Assume that $f_0$ has no oscillating mode with a frequency $\lambda\ge2\pi/T_1$, which means no oscillating mode at all if $T_1=\infty$. Then there are $C\ge1$ and $\eps_0\in(0,1)$, which depend only on $f_0,B,T_1$, as follows. Let $0<T\le T_1$, $T<\infty$, and let $f=f_0+S$ be a $T$-periodic spherical solution with $\supp f(t)\subset B$ for all $t$. Let $\eps\le\eps_0$, and let the density $\rho(t,r)$ of $S$ satisfy
+\begin{equation}\label{center}
+ \abs{\partial_r\rho(t,r)}\le\eps_0\,r\qquad\text{for all }t\text{ and almost all }r\in(0,1).
+\end{equation}
+Either $f$ is stationary, or $0<a_F<1$ and \eqref{ineq} holds.
+\end{theorem}
+
+\begin{corollary}\label{cor}
+Let $f$ be a solution as in Theorem \ref{main} or as in Theorem \ref{star} that is not stationary. There is $c\in(0,1)$, which depends only on $M,r_1,r_2,V$ or only on $f_0,B,T_1$, such that $(1+T)\eps\le c$ implies the following.
+\begin{enumerate}
+\item[(i)] $a_F\le\exp\bigl(-\frac c{(1+T)\eps}\bigr)$.
+\item[(ii)] If $0<\beta\le1$, $(1+T)\eps\le c\beta$ and $\abs{\nabla_vS(t,y)-\nabla_vS(t,y')}\le\delta\abs{y-y'}^\beta$ for all $t,y,y'$, then
+\[
+ \delta\ge\eps\exp\Bigl(\frac{c\beta}{(1+T)\eps}\Bigr).
+\]
+\end{enumerate}
+So for all $T_2,K>0$ and $0<\beta\le1$ there is $\eps_1>0$ such that every solution as in Theorem \ref{main} or \ref{star} with $\eps\le\eps_1$ and period at most $T_2$, for which the seminorm of $\nabla_vS(t)$ in $C^\beta$ is at most $K$ for all $t$, is stationary.
+\end{corollary}
+\begin{proof}
+Let $C$ be as in the theorems and $c=\min\{\eps_0,\frac1{8C}\}$. Then $C(1+T)\eps\le\frac18$, so $C(1+T)\int_{a_F}^1\om\frac{ds}s\ge\frac78$. Since $\om\le2\eps$, this gives $2C(1+T)\eps\log(1/a_F)\ge\frac78$, hence (i). In (ii) we have $\om(s)\le\min\{2\eps,\delta s^\beta\}$. If $\delta<2\eps$, then $\frac78\le C(1+T)\delta/\beta\le\frac{2C(1+T)\eps}\beta\le\frac14$, which is impossible. So $\delta\ge2\eps$, and
+\[
+ \int_0^1\min\{2\eps,\delta s^\beta\}\frac{ds}s=\frac{2\eps}\beta\Bigl(1+\log\frac\delta{2\eps}\Bigr).
+\]
+With $\kappa=\frac{7\beta}{16C(1+T)\eps}\ge\frac72$ this gives $\delta\ge2\eps e^{\kappa-1}\ge\eps e^{2\kappa/7}$, and $\frac{2\kappa}7=\frac\beta{8C(1+T)\eps}$. The last statement follows, since the bound in (ii) tends to infinity for $\eps\to0$, uniformly for $T\le T_2$.
+\end{proof}
+
+\subsection{Remarks}
+\emph{Existence.} For every isotropic polytrope $f_*$ with exponent $1<k<7/2$ there are $T,r_1,r_2,V$ and nonstationary solutions as in Theorem \ref{main} with arbitrarily small $\eps$ \cite[Theorem 1]{P2}. Hence the integral in \eqref{ineq} cannot be omitted. The solutions of \cite{P2} are Lipschitz and not $C^1$, and $a_F$ is exponentially small in $1/\eps$. It was left open there whether this is necessary, and Corollary \ref{cor} (i) shows that it is. We have no lower bound of the same form for $a_F$ in \cite{P2}. We do not know solutions as in Theorem \ref{star} that move the star. Part (ii) does not exclude nonstationary solutions for which $S$ is of class $C^1$ or even $C^\infty$ and $\eps$ is small. It says that their norms in $C^{1,\beta}$ must be exponentially large.
+
+\emph{Modes.} By Proposition \ref{modes} the frequencies of the oscillating modes of $f_0$ are bounded. So the assumption of Theorem \ref{star} is true if $T_1$ is sufficiently small. For $k>2$ the modes in our sense are eigenfunctions of the linearized operator in the usual Hilbert space with the weight $1/\abs{\varphi'(E_0)}$. A criterion for the existence of such modes is proved in \cite{HRS}, where they are constructed for certain polytropic shells. As far as we know, neither the existence nor the absence of modes has been proved for isotropic polytropes. In numerical computations of Straub \cite[Observation 4.1]{St} the solutions of the linearized equation have undamped oscillations for $k\le1.2$, and they are damped for $1.3\le k\le3$. If $f_0$ has a mode, then the proof of Theorem \ref{star} shows the following. If \eqref{ineq} fails along a sequence of nonstationary solutions $f_j$ in a common compact support with $C\to\infty$ and $\eps,\eps_0\to0$, then a subsequence of $2\pi n_j/T_j$ with suitable $n_j\in\N$ converges to the frequency of a mode.
+
+\emph{The center.} Condition \eqref{center} holds if $S(t)$ is sufficiently small in $W^{2,\infty}$ for $\abs x\le r_0$ and sufficiently small in $W^{1,\infty}$ in terms of $r_0>0$, since $\partial_r\rho$ vanishes at $r=0$. It cannot simply be omitted in our proof. A perturbation that is bounded in $C^{1,1}$ and small in $W^{1,\infty}$ can make the potential exactly harmonic in a small ball around the center. The orbits in this ball have one common frequency, and an oscillation could concentrate there.
+
+\emph{The support.} Without a common bounded support there are smooth periodic solutions near every polytrope with a connected set $\{f>0\}$ that are arbitrarily close to $f_0$ in $C^1$ \cite{Per}. The radius of their support tends to infinity as the distance to $f_0$ tends to zero.
+
+\subsection{Earlier work}
+At the linear level the threshold in Corollary \ref{cor} is known for shells around a point mass. Had\v zi\'c, Rein, Schrecker and Straub \cite{HRSS} consider the steady states $\eps(E_{\mathrm c}-E)_+^k$ with one fixed value of the angular momentum and small $\eps$. The linearized equation has an oscillating mode if $\frac12<k\le1$. If $k>1$, that is, if the steady state is $C^1$, then there is none, and the solutions are damped in an averaged sense. Quantitative linear damping is proved in \cite{HS}, and \cite{CL} treats the nonlinear equation on long but finite time intervals.
+
+For the one-dimensional Vlasov--Poisson system of a plasma on a torus Lin and Zeng \cite{LZ} proved the corresponding nonlinear statements. Near every homogeneous state there are nonconstant travelling waves that are small in $W^{s,p}$, $s<1+\frac1p$. For $s>1+\frac1p$ there are none if the period in space is less than a critical number. The proof uses that $\partial_vf$ vanishes at the speed of the wave, where the electric field does not vanish, and absorbs the remaining terms. In the same situation a solution that stays close to the homogeneous state in $L^2_xH^s_v$, $s>\frac32$, for all $t\in\R$ has no electric field, which includes solutions that are periodic in time. Higher dimensions are treated in \cite{LZ2}. For a similar rigidity in $C^{1,\alpha}$ near the Couette flow of the Euler equations see \cite{GLQ}. Our proofs follow the same idea: the source vanishes on the resonances, and the remaining terms are absorbed or are compact. The differences are the gravitational problem with trapped orbits of all angular momenta around an inhomogeneous state, an unknown mean field, the condition in terms of the integral of $\om(s)/s$, and the bounds that are exponential in $1/\eps$. In contrast to \cite{LZ} we treat only solutions that are periodic in time. We did not find nonlinear results of this kind for gravitational systems.
+
+Gaps of the distribution function at the resonant orbits are known from the models of oscillating galaxies by Louis and Gerhard \cite{LG}. Kurth \cite{Ku} found explicit periodic solutions with a spatially constant density in a ball. There the radial period is the same for all orbits in the ball, and the solutions are far from the polytropes considered here.
+
+\section{Turning points as coordinates}\label{sec:orb}
+Let $\Ub$ be a static spherical potential. We write $r=\abs x$ and
+\[
+ q=\tfrac12r^2,\quad u=x\cdot v,\quad \ell=\tfrac12\abs{x\times v}^2,\quad E=\tfrac12\abs v^2+\Ub,\quad P(q)=2q\,\Ub(\sqrt{2q}).
+\]
+The variable $q$ goes back to H\'enon, who used it to describe the potentials for which the radial period depends only on the energy, see \cite{SPD}. The equations of motion $\dot x=v$, $\dot v=-\nabla\Ub$ give
+\begin{equation}\label{qu}
+ \dot q=u,\qquad \dot u=2E-P'(q),\qquad \tfrac12u^2=2Eq-P(q)-\ell .
+\end{equation}
+If $\rho(r)$ is the density and $\mu(r)$ the mass in the ball of radius $r$ that belong to $\Ub$, and $\rho_{av}=3\mu/(4\pi r^3)$, then
+\begin{equation}\label{P3}
+ P''(q)=\frac{\mu(r)}{r^3}+4\pi\rho(r),\qquad P'''(q)=-\frac{4\pi}{r^2}\bigl(\rho_{av}(r)-\rho(r)\bigr)+\frac{4\pi}r\rho'(r).
+\end{equation}
+So $P'''<0$ if the density decreases outwards. We fix $0\le q_0<q_1$ and $\kappa\ge1$ and assume that $P''$ is Lipschitz on $[q_0,q_1]$ and
+\begin{equation}\label{hyp}
+ \kappa^{-1}\le P''\le\kappa,\qquad \kappa^{-1}\le-P'''\le\kappa\quad\text{a.e. on }[q_0,q_1].
+\end{equation}
+We also assume $\Ub'\ge0$, and that $\Ub$ is bounded at $r=0$ if $q_0=0$. Let $D=\{(a,b):\ q_0\le a\le b\le q_1\}$. We use the divided differences $P[a,b]=\frac{P(b)-P(a)}{b-a}$, $P[a,a]=P'(a)$ and
+\begin{equation}\label{HG}
+ P[a,b,q]=\int_\Sigma P''(\sigma_0a+\sigma_1b+\sigma_2q)\dd\sigma,\qquad \Sigma=\{\sigma_i\ge0,\ \sigma_0+\sigma_1+\sigma_2=1\},\quad\abs\Sigma=\tfrac12 .
+\end{equation}
+With $W(q)=\Ub(\sqrt{2q})$ we have $P(q)=2qW(q)$ and $W'\ge0$, and therefore
+\begin{equation}\label{ell}
+ aP[a,b]-P(a)=2ab\,W[a,b]\ge0\qquad\text{for }(a,b)\in D .
+\end{equation}
+In this section $C$ and $c=1/C$ denote positive constants that depend only on $\kappa,q_0,q_1$.
+
+\begin{lemma}\label{orb}
+Let $(a,b)\in D$, $a<b$. There is exactly one solution of \eqref{qu} in $[q_0,q_1]$, up to translations in time, with the turning points $a$ and $b$, and it is periodic. It has $E=\frac12P[a,b]$, $\ell=aP[a,b]-P(a)$ and
+\begin{equation}\label{par}
+ q=\frac{a+b}2-\frac{b-a}2\cos\theta,\qquad u=\frac{b-a}2\sin\theta\,\dot\theta,\qquad \dot\theta=\sqrt{2P[a,b,q]} ,
+\end{equation}
+and its period is
+\begin{equation}\label{period}
+ \mathcal T(a,b)=\sqrt2\int_0^\pi\frac{d\theta}{\sqrt{P[a,b,q(\theta)]}} .
+\end{equation}
+For $a=b$ these formulas describe the circular orbit $q=a$. Let $\Omega=2\pi/\mathcal T$, let $\psi\in\R/2\pi\Z$ be $\Omega$ times the time after the pericenter $q=a$, and let $(Q,u)(\psi;a,b)$ be the point on the orbit.
+\begin{enumerate}
+\item[(a)] $\mathcal T$ is strictly increasing in $a$ and in $b$. We have $c\le\Omega\le C$, $\Omega$ is Lipschitz on $D$ with the constant $C$, and $\Omega(a,b)-\Omega(a,b')\ge c\,(b'-b)$ for $a\le b<b'\le q_1$.
+\item[(b)] $Q$ and $u$ are Lipschitz functions of $(\psi,a,b)$ with the constant $C$. $Q$ is even in $\psi$ and increasing on $[0,\pi]$, and $\abs{Q-a}+\abs u\le C(b-a)$.
+\item[(c)] For spherical functions $g\ge0$ on $\R^6$ that vanish outside of these orbits
+\[
+ \iint g\dd v\dd x=8\pi^2\iint_D\frac w\Omega\int_{-\pi}^\pi g\dd\psi\dd a\dd b,\qquad w=\tfrac12(b-a)P[a,a,b]\,P[a,b,b] .
+\]
+\item[(d)] Let $e_m(q;a,b)=\frac1{2\pi}\int_{-\pi}^\pi\one_{\{Q(\psi;a,b)<q\}}e^{-im\psi}\dd\psi$. Then $e_m=0$ for $q\le a$, and for $0\le\alpha\le\frac12$ and $q,q'\ge0$
+\[
+ \abs{e_m(q;a,b)-e_m(q';a,b)}\le C(1+\abs m)^{-1+2\alpha}(b-a)^{-\alpha}\abs{q-q'}^\alpha .
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+At a turning point $u=0$. So $\ell=2Ea-P(a)=2Eb-P(b)$, which gives $E$ and $\ell$, and $\ell\ge0$ by \eqref{ell}. Newton's formula $P(q)=P(a)+P[a,b](q-a)+P[a,b,q](q-a)(q-b)$ yields
+\[
+ \tfrac12u^2=2Eq-P(q)-\ell=(q-a)(b-q)P[a,b,q].
+\]
+With the first equation of \eqref{par} we have $(q-a)(b-q)=\frac14(b-a)^2\sin^2\theta$, and $\dot q=u$ gives the formula for $\dot\theta$ and \eqref{period}.
+
+(a) For fixed $\theta$ the point $q(\theta)$ is a convex combination of $a$ and $b$ with fixed coefficients. If we replace $b$ by $b'>b$, then the argument of $P''$ in \eqref{HG} increases by at least $\sigma_1(b'-b)$ and by at most $b'-b$. So by \eqref{hyp} $P[a,b,q(\theta)]$ decreases by at least $c(b'-b)$ and by at most $C(b'-b)$. The same is true for $a$, and $\frac1{2\kappa}\le P[a,b,q]\le\frac\kappa2$.
+
+(b) We have $\psi=\Omega\int_0^\theta(2P[a,b,q(\theta')])^{-1/2}\dd\theta'$. This is Lipschitz in $(\theta,a,b)$ with $\partial_\theta\psi\ge c$. So $\theta$ is Lipschitz in $(\psi,a,b)$, and so are $Q$ and $u$ by \eqref{par}. The other statements follow from \eqref{par}.
+
+(c) In the variables $r$, $p=u/r$ and $L=\abs{x\times v}$ we have $dx\,dv=8\pi^2L\,dL\,dr\,dp$ and $L\,dL=d\ell$. For fixed $\ell$ the motion of $(r,p)$ is Hamiltonian with the energy $E$, so $dr\,dp=dt\,dE=\Omega^{-1}d\psi\,dE$. Finally $\partial_aE=\frac12P[a,a,b]$, $\partial_bE=\frac12P[a,b,b]$, and
+\[
+ d\ell=2a\,dE+(2E-P'(a))\,da,\qquad 2E-P'(a)=(b-a)P[a,a,b].
+\]
+So the absolute value of the Jacobian of $(a,b)\mapsto(E,\ell)$ is $w$, and $(E,\ell)$ determines $(a,b)$.
+
+(d) By (b), $\{Q<q\}=(-\psi_q,\psi_q)$ with $0\le\psi_q\le\pi$, and $\psi_q=0$ for $q\le a$. So $e_0=\psi_q/\pi$ and $e_m=\frac{\sin m\psi_q}{\pi m}$ for $m\ne0$. Let $\theta_q\in[0,\pi]$ correspond to $\psi_q$. Since $\abs{\theta-\theta'}^2\le C\abs{\cos\theta-\cos\theta'}$ on $[0,\pi]$, we have $\abs{\psi_q-\psi_{q'}}\le C\abs{\theta_q-\theta_{q'}}\le C\bigl(\frac{\abs{q-q'}}{b-a}\bigr)^{1/2}$. The difference of the $e_m$ is at most $C\min\bigl\{\frac1{1+\abs m},\bigl(\frac{\abs{q-q'}}{b-a}\bigr)^{1/2}\bigr\}$, and $\min\{x,y\}\le x^{1-2\alpha}y^{2\alpha}$.
+\end{proof}
+
+In a star whose density decreases outwards the period therefore increases with both turning points. This does not say how it depends on $E$ for fixed $L$. That question is open even for isotropic polytropes, see \cite[Section 3]{St}.
+
+For functions $z$ on $[0,\infty)$ let $\norm z_{C^\alpha}=\sup\abs z+\sup_{r\ne r'}\frac{\abs{z(r)-z(r')}}{\abs{r-r'}^\alpha}$.
+
+\begin{lemma}\label{field}
+Let $\gamma\in L^1(\R^6;\mathbb C)$ be spherical and vanish outside of the orbits with $(a,b)\in D$. Let
+\[
+ r^2z(r)=\int_{\abs x<r}\int\gamma\dd v\dd x,\quad
+ s_m(a,b)=\frac1{2\pi}\int_{-\pi}^\pi\gamma\,e^{-im\psi}\dd\psi,\quad
+ J_m=\operatorname*{ess\,sup}_{q_0\le a\le q_1}\int_a^{q_1}\abs{s_m(a,b)}\dd b .
+\]
+Then for $0<\alpha<\frac12$ we have $\norm z_{C^\alpha}\le C_\alpha\sum_{m\in\Z}(1+\abs m)^{-1+2\alpha}J_m$ if the sum is finite, and then $z(r)\to0$ for $r\to0$.
+\end{lemma}
+\begin{proof}
+Let $A$ be the sum. The Fourier series in $\psi$ of the indicator function of $\{Q<q\}$ has uniformly bounded partial sums. So by Lemma \ref{orb} (c)
+\begin{equation}\label{fieldformula}
+ r^2z(r)=16\pi^3\iint_D\frac w\Omega\sum_{m\in\Z}s_m(a,b)\,\overline{e_m(q;a,b)}\dd a\dd b,\qquad q=\tfrac12r^2 .
+\end{equation}
+Let $r'<r$ and $q'=\frac12r'^2$. We have $w\le C(b-a)$, and only orbits with $a<q$ contribute to $z(r)$ and $z(r')$. Since $e_m(q;a,b)$ does not depend on $q$ for $q\ge q_1$, Lemma \ref{orb} (d) gives
+\begin{equation}\label{massdiff}
+ \abs{r^2z(r)-r'^2z(r')}\le C\,\bar q\,\abs{\bar q-\bar q'}^\alpha A,\qquad \bar q=\min\{q,q_1\},\ \bar q'=\min\{q',q_1\}.
+\end{equation}
+For $r'=0$ this is $\abs{z(r)}\le Cr^{2\alpha}A$ if $q\le q_1$, and $\abs{z(r)}\le Cr^{-2}A$ if $q\ge q_1$. Finally
+\[
+ z(r)-z(r')=\frac{r^2z(r)-r'^2z(r')}{r^2}-\frac{r^2-r'^2}{r^2}\,z(r') .
+\]
+The first term is at most $C\abs{r-r'}^\alpha A$ since $\bar q\le r^2$ and $\abs{\bar q-\bar q'}\le C\abs{r-r'}$. The second one is at most $2\bigl(\frac{r-r'}r\bigr)^\alpha\abs{z(r')}\le C\abs{r-r'}^\alpha A$ by the bounds for $z(r')$.
+\end{proof}
+
+\section{The main estimate}\label{sec:est}
+\subsection{The situation}\label{sit}
+Both theorems will be reduced to the following situation. There are a static spherical potential $\Ub$, a static function $f_0$ and a $T$-periodic spherical Lipschitz function $f=f_0+S$ with compact support such that almost everywhere
+\begin{equation}\label{feq}
+ \partial_tf+v\cdot\nabla_xf-\nabla\Ub\cdot\nabla_vf=z(t,r)\,\frac xr\cdot\nabla_vf,\qquad z(t,r)=\frac{\mu(t,r)-\bar\mu(r)}{r^2},
+\end{equation}
+where $\mu(t,r)$ is the mass of $S(t)$ in the ball of radius $r$ and $\bar\mu$ is its mean over a period. Let $\eps\in(0,1)$ and $\om$ belong to $S$ as in Section 1, and $a_F=\sup\abs z$. We assume the following.
+\begin{enumerate}
+\item[(A1)] $\Ub$ satisfies $\Ub'\ge0$ and \eqref{hyp} on $[q_0,q_1]$ with a constant $\kappa$, and $\abs{D^2\Ub}\le\kappa$ for $\frac12r^2\ge q_0$.
+\item[(A2)] $f(t)$ vanishes at all points that do not lie on orbits of $\Ub$ with $q_0\le a\le b\le\frac12q_1$.
+\item[(A3)] Either $q_0>0$ and $f_0=0$, or $q_0=0$ and $f_0=\varphi(E_0)$ is an isotropic polytrope as in Theorem \ref{star}. In the second case $\Ub$ is bounded at $r=0$.
+\item[(A4)] $\abs S+\abs z+\abs{\partial_tz}+\abs{\partial_rz}\le C_0\eps$, $z(t,0)=0$, and $z(t,r)=0$ for $r\ge C_0$.
+\end{enumerate}
+In this section $C$ and $c=1/C$ depend only on $\kappa,q_0,q_1,C_0$ and, in the second case of (A3), on $f_0$. We use the notation of Section \ref{sec:orb} for the orbits of $\Ub$. Let $\omega=2\pi/T$ and
+\[
+ z(t,r)=\sum_{n\ne0}z_n(r)e^{in\omega t},\qquad N_n=\norm{z_n}_{C^\alpha},\qquad N=\Bigl(\sum_{n\ne0}N_n^2\Bigr)^{1/2},
+\]
+where $\alpha=\frac1{16}$ in the first case of (A3) and $\alpha=\min\{\frac1{16},k-1\}$ in the second case. By (A4), $N_n\le C\eps(1+\abs n\omega)^{-1+\alpha}$, and so
+\begin{equation}\label{Nsmall}
+ N\le C\eps(1+T)^{1/2} .
+\end{equation}
+
+\begin{lemma}\label{aN}
+There is $c_0>0$, which depends only on $C_0$, such that $a_F^2\le N$ if $\eps\le c_0$ and $T\eps\le1$.
+\end{lemma}
+\begin{proof}
+There is $(t_0,r)$ with $\abs{z(t_0,r)}=a_F$, and $\abs{\partial_tz}\le C_0\eps$, so $\abs{z(t,r)}\ge\frac12a_F$ for $\abs{t-t_0}\le a_F/(2C_0\eps)$. Since $T\eps\le1$ and $a_F\le C_0\eps\le1$, the mean of $\abs{z(\cdot,r)}^2$ over a period is at least $ca_F^3$, where $c$ depends only on $C_0$. This mean is $\sum_n\abs{z_n(r)}^2\le N^2$. So $N^2\ge ca_F^3\ge a_F^4$ if $\eps$ is small.
+\end{proof}
+
+\subsection{The equation on the orbits}
+For $(a,b)\in D$ the speed in the pericenter is $v_0(a,b)=\sqrt{\ell/a}$, and by Lemma \ref{orb}
+\[
+ v_0(a,b)^2=P[a,b]-\frac{P(a)}a .
+\]
+If $q_0=0$, then $P(0)=0$ and the right side is $P[a,b]-P[0,a]=b\,P[0,a,b]$. So in both cases $v_0^2$ is a Lipschitz function on $D$, if we define it by continuity for $a=0$. Let $\Phi(\psi;a,b)\in\R^6$, $0\le\psi\le2\pi$, be the solution of $\dot x=v$, $\dot v=-\nabla\Ub(x)$ at the time $\psi/\Omega(a,b)$ that starts at the time $0$ from $x=\sqrt{2a}\,e_1$, $v=v_0(a,b)\,e_2$, where $e_1,e_2$ are orthonormal. For $a=0$ this is a radial orbit. We have $\abs{v_0(a,b)-v_0(a,b')}^2\le\abs{v_0(a,b)^2-v_0(a,b')^2}$. Since $\nabla\Ub$ is Lipschitz where $\frac12r^2\ge q_0$, and since $\Omega$ is Lipschitz and bounded below,
+\begin{equation}\label{Phi}
+ \abs{\Phi(\psi;a,b)-\Phi(\psi;a,b')}\le C\abs{b-b'}^{1/2},\qquad\abs{\Phi(\psi;a,b)-\Phi(\psi';a,b)}\le C\abs{\psi-\psi'} .
+\end{equation}
+If $g$ is a spherical function, then $g(\Phi(\psi;a,b))$ is $2\pi$-periodic in $\psi$. For $n\ne0$ let
+\begin{align*}
+ s_{mn}(a,b)&=\frac1{2\pi T}\int_0^T\!\!\int_0^{2\pi}f(t,\Phi(\psi;a,b))\,e^{-i(m\psi+n\omega t)}\dd\psi\dd t,\\
+ g_{mn}(a,b)&=\frac1{2\pi T}\int_0^T\!\!\int_0^{2\pi}\Bigl(z\,\frac xr\cdot\nabla_vf\Bigr)(t,\Phi(\psi;a,b))\,e^{-i(m\psi+n\omega t)}\dd\psi\dd t .
+\end{align*}
+By Lemma \ref{orb} (c) and Fubini's theorem, for almost every $(a,b)$ the function $f$ is differentiable at $(t,\Phi(\psi;a,b))$ for almost all $(t,\psi)$. So for almost every $(a,b)$ and all $m$ and $n\ne0$
+\begin{equation}\label{mn}
+ i\bigl(m\Omega(a,b)+n\omega\bigr)s_{mn}(a,b)=g_{mn}(a,b).
+\end{equation}
+Since $f_0$ does not depend on $t$, we can replace $f$ by $S$ in the definition of $s_{mn}$. With \eqref{Phi} we get
+\begin{equation}\label{strivial}
+ \abs{s_{mn}}\le\frac{C\eps}{1+\abs m}\qquad(n\ne0).
+\end{equation}
+
+If $a_F=0$, then $g_{mn}=0$. For $n\ne0$ and fixed $a$ the number $m\Omega(a,b)+n\omega$ vanishes for at most one $b$ by Lemma \ref{orb} (a). So $s_{mn}=0$ for $n\ne0$ almost everywhere, and $f$ is stationary. From now on let $a_F>0$.
+
+\subsection{The source vanishes on the resonances}
+We write $g_{mn}=g^0_{mn}+g^1_{mn}$, where $g^0_{mn}$ belongs to $\nabla_vf_0$ and $g^1_{mn}$ to $\nabla_vS$. In the first case of (A3) we have $g^0_{mn}=0$. We set
+\[
+ N_n^0=0\ \text{ if }f_0=0,\qquad N_n^0=N_n\ \text{ if }f_0\ne0 .
+\]
+
+\emph{Bounds for $g^0_{mn}$.} In the second case of (A3) the source $z\frac xr\cdot\nabla_vf_0=\varphi'(E_0)\,z\,\dot r$ has the Fourier coefficients $\varphi'(E_0)z_n(r)\frac{x\cdot v}r$ with respect to $t$. Since $z_n(0)=0$, the vector field $z_n(r)\frac xr$ has at most the norm $CN_n$ in $C^\alpha(\R^3)$, and $\nabla_vf_0\in C^\alpha$. So \eqref{Phi} gives
+\begin{equation}\label{g0}
+ \abs{g^0_{mn}(a,b)}\le C(1+\abs m)^{-\alpha}N_n^0,\qquad\abs{g^0_{mn}(a,b)-g^0_{mn}(a,b')}\le C\abs{b-b'}^{\alpha/2}N_n^0 .
+\end{equation}
+Moreover $g^0_{0n}=0$: on an orbit of $\Ub$ we have $E_0=E+U_0(r)-\Ub(r)$, so $\varphi'(E_0)z_n(r)\dot r$ is the derivative along the orbit of a function of $r$, and its integral over a period vanishes.
+
+\emph{Bounds for $g^1_{mn}$.} Let $Z(t,x)=z(t,r)\frac xr$. By Parseval's identity in $t$
+\[
+ \Bigl(\frac1T\int_0^T\abs{Z(t,x)}^2\dd t\Bigr)^{1/2}\le N,\qquad\Bigl(\frac1T\int_0^T\abs{Z(t,x)-Z(t,x')}^2\dd t\Bigr)^{1/2}\le C\abs{x-x'}^\alpha N .
+\]
+If $S(t,\cdot)$ is differentiable at $y=(x,v)$ and $y'=(x',v')$, then
+\[
+ \abs{Z(t,x)\cdot\nabla_vS(t,y)-Z(t,x')\cdot\nabla_vS(t,y')}\le\eps\abs{Z(t,x)-Z(t,x')}+\abs{Z(t,x')}\,\om(\abs{y-y'}) .
+\]
+With the Cauchy--Schwarz inequality in $t$ and \eqref{Phi} we get $\abs{g^1_{mn}}\le\eps N$ for almost every $(a,b)$, and for almost every $a$ and almost all $b,b'$
+\begin{equation}\label{g1}
+ \abs{g^1_{mn}(a,b)-g^1_{mn}(a,b')}\le C\bigl(\eps\abs{b-b'}^{\alpha/2}+\om(C\abs{b-b'}^{1/2})\bigr)N .
+\end{equation}
+
+\emph{Resonances.} Let $m\ne0$. For fixed $a$ the function $m\Omega(a,\cdot)+n\omega$ is strictly monotone on $[a,q_1]$. Let $b_*$ be the point of this interval at which its absolute value is minimal. By Lemma \ref{orb} (a)
+\begin{equation}\label{div}
+ \abs{m\Omega(a,b)+n\omega}\ge c\abs m\abs{b-b_*} .
+\end{equation}
+We claim that for almost every $a$ and $b$
+\begin{equation}\label{g3}
+ \abs{g_{mn}(a,b)}\le C\abs{b-b_*}^{\alpha/2}\bigl(N_n^0+\eps N\bigr)+C\,\om\bigl(C\abs{b-b_*}^{1/2}\bigr)N .
+\end{equation}
+If $m\Omega+n\omega=0$ at $b_*$, then \eqref{mn} shows that $g_{mn}(a,b')\to0$ for $b'\to b_*$, since $s_{mn}$ is bounded. For $\abs{b'-b_*}\le\abs{b-b_*}$ we have $\abs{b-b'}\le2\abs{b-b_*}$, and \eqref{g0} and \eqref{g1} imply \eqref{g3}. If $m\Omega+n\omega\ne0$ at $b_*$, then $b_*$ is an end point of the interval. In the case $b_*=q_1$ we have $g_{mn}(a,b')=0$ for $b'$ near $q_1$ by (A2), and we conclude in the same way. Let $b_*=a$. The orbit $(a,a)$ is circular, so for all $\psi,\psi'$ there is a rotation $\mathcal O$ with $\mathcal O\Phi(\psi';a,a)=\Phi(\psi;a,a)$, and \eqref{Phi} gives $\abs{\Phi(\psi;a,b)-\mathcal O\Phi(\psi';a,b)}\le C(b-a)^{1/2}$. Since $m\ne0$, the number $g_{mn}(a,b)$ does not change if we subtract from the source its mean with respect to $\psi$. So the arguments for \eqref{g0} and \eqref{g1}, applied to the points $\Phi(\psi;a,b)$ and $\mathcal O\Phi(\psi';a,b)$, give \eqref{g3}.
+
+\subsection{The estimate}
+For $0<s\le1$ let
+\[
+ \BB(s)=\eps s+\Bigl(\eps+\int_{\sqrt s}^1\om(\sigma)\frac{d\sigma}\sigma\Bigr)N .
+\]
+
+\begin{proposition}\label{est}
+Let $a_F>0$. For $n\ne0$, $\nu=\abs n\omega$ and $0<s\le1$
+\begin{equation}\label{gain}
+ \norm{z_n}_{C^{1/8}}\le C(1+\nu)^{-3/4}\bigl(N_n^0+\BB(s)\bigr)+C\nu^{-1}\eps N .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $\Omega_+=\max_D\Omega$, and let $J_{mn}$ be the essential supremum over $a$ of $\int_a^{q_1}\abs{s_{mn}(a,b)}\dd b$.
+
+Let $m\ne0$ and $\nu\le2\abs m\Omega_+$. By \eqref{strivial} the integral over $\abs{b-b_*}\le s$ is at most $C\eps s/\abs m$. For $\abs{b-b_*}\ge s$ we use \eqref{mn}, \eqref{div} and \eqref{g3}. This part is at most
+\begin{equation}\label{outer}
+ \frac C{\abs m}\int_s^C\Bigl(\sigma^{\alpha/2}\bigl(N_n^0+\eps N\bigr)+\om(C\sigma^{1/2})N\Bigr)\frac{d\sigma}\sigma\le\frac C{\abs m}\Bigl(N_n^0+\Bigl(\eps+\int_{\sqrt s}^1\om(\sigma)\frac{d\sigma}\sigma\Bigr)N\Bigr),
+\end{equation}
+where we used $\om\le2\eps$ for $\sigma\ge1$. So $J_{mn}\le\frac C{\abs m}(N_n^0+\BB(s))$.
+
+Let $m\ne0$ and $\nu>2\abs m\Omega_+$. Then $\abs{m\Omega+n\omega}\ge\frac12\nu$, and $\abs{g_{mn}}\le C(N_n^0+\eps N)$ gives $J_{mn}\le\frac C\nu(N_n^0+\BB(s))$. Here $\nu\ge c$. For $m=0$ we have $g^0_{0n}=0$ and $J_{0n}\le\frac C\nu\eps N$.
+
+Now Lemma \ref{field}, applied to the $n$-th Fourier coefficient of $f$ in $t$ and with $\frac18$ in place of $\alpha$, yields \eqref{gain}, since for $\nu\ge2\Omega_+$
+\[
+ \frac1\nu\sum_{0<\abs m<\nu/(2\Omega_+)}(1+\abs m)^{-3/4}+\sum_{\abs m\ge\nu/(2\Omega_+)}\abs m^{-7/4}\le C\nu^{-3/4},
+\]
+and for $\nu\le2\Omega_+$ the first sum is empty and the sum of $\abs m^{-7/4}$ over all $m\ne0$ is finite.
+\end{proof}
+
+We will use that
+\begin{equation}\label{MM}
+ \sum_{n\ne0}\bigl((1+\abs n\omega)^{-3/4}\BB(s)+(\abs n\omega)^{-1}\eps N\bigr)^2\le C(1+T)^2\BB(s)^2 ,
+\end{equation}
+since $\eps N\le\BB(s)$ and $\omega=2\pi/T$.
+
+\section{Proof of Theorem \ref{main}}\label{sec:shell}
+In this section $C$ and $c=1/C$ depend only on $M,r_1,r_2,V$, and we assume $\eps\le\eps_0$ with $\eps_0$ sufficiently small in terms of these numbers. Let $m(t,r)$ be the mass of $S(t)$ in the ball of radius $r$. For $r\ge r_1$ the force is $-(M+m(t,r))r^{-2}\frac xr$. Since $S$ vanishes for $\abs v>V$, we have $\abs S\le C\eps$ and $\abs m\le C\eps$, the density $\int S\dd v$ is Lipschitz in $x$ with the constant $C\eps$, and $\abs{\partial_tm}\le C\eps$ by the continuity equation.
+
+\begin{lemma}\label{supp}
+There are $0<L_0<L_1$, which depend only on $M,r_1,r_2,V$, such that $S(t,x,v)\ne0$ implies
+\[
+ L_0<\abs{x\times v}<L_1,\qquad \tfrac12\abs v^2-\frac Mr<-\frac M{4r_2}.
+\]
+\end{lemma}
+\begin{proof}
+$S$ is constant along the characteristics. So a characteristic that starts where $S\ne0$ satisfies $r_1\le r\le r_2$ and $\abs v\le V$ for all $t\in\R$, and $L=\abs{x\times v}\le r_2V$. If $L^2\le Mr_1^3/(2r_2^2)$, then
+\[
+ \ddot r=\frac{L^2}{r^3}-\frac{M+m}{r^2}\le\frac M{2r_2^2}-\frac{M-C\eps}{r_2^2}\le-\frac M{4r_2^2}
+\]
+for all $t$, which is impossible. Let $E_K=\frac12\abs v^2-\frac Mr$. Then $\abs{\dot E_K}=\abs{\dot rm}/r^2\le C\eps$ and
+\[
+ \frac d{dt}(x\cdot v)=\abs v^2-\frac{M+m}r=2E_K+\frac{M-m}r\ge2E_K+\frac M{r_2}-C\eps .
+\]
+If $E_K\ge-\frac M{4r_2}$ at some time, then for the following time interval of length $\tau=8r_2^2V/M$ we have $\frac d{dt}(x\cdot v)\ge\frac M{2r_2}-C\eps(1+\tau)\ge\frac M{3r_2}$, and $x\cdot v$ increases by more than $2r_2V$. This contradicts $\abs{x\cdot v}\le r_2V$. So we can take $L_0^2=Mr_1^3/(4r_2^2)$ and $L_1=L_0+2r_2V$.
+\end{proof}
+
+Let $\bar m(r)$ be the mean of $m(\cdot,r)$ over a period and
+\[
+ \Ub(r)=-\frac Mr-\int_r^\infty\frac{\bar m(s)}{s^2}\dd s .
+\]
+Here the star is replaced by a point mass, which changes nothing for $r\ge r_1$. Since $S=0$ for $r<r_1$, \eqref{feq} holds for $f=S$, $f_0=0$ and $z=(m-\bar m)/r^2$, and $\bar F-F_f=z\frac xr$. We have $z=0$ for $r\le r_1$ and for $r\ge r_2$, since the mass of $S$ is constant. So (A4) holds.
+
+For the Kepler potential $P=-M\sqrt{2q}$, $P''=Mr^{-3}$ and $P'''=-3Mr^{-5}$. By \eqref{P3} and the bounds above, $P''$ and $P'''$ differ from these functions by at most $C\eps$ for $r\ge c$. At the turning points of an orbit of $\Ub$ that meets $\{S\ne0\}$ we have $\frac{L^2}{2r^2}=E+\frac Mr+O(\eps)$ with $E<-\frac M{5r_2}$ and $L_0<L<L_1$. So there are $0<q_0<q_1$, which depend only on $M,r_1,r_2,V$, such that these turning points satisfy $q_0\le a\le b\le\frac12q_1$. We have $\Ub'=(M+\bar m)r^{-2}>0$. If $\eps_0$ is small, then (A1) holds with a number $\kappa$ that depends only on $M,r_1,r_2,V$. This proves (A1), (A2) and (A3).
+
+We can assume $(1+T)\eps\le1$, since \eqref{ineq} is trivial otherwise, if $0<a_F<1$. If $a_F=0$, then $f$ is stationary, as we saw in Section \ref{sec:est}. Let $a_F>0$. By \eqref{Nsmall} and Lemma \ref{aN} we have $a_F^2\le N<1$ if $\eps_0$ is small. The square of the norm $N_n$ is at most $C\norm{z_n}^2_{C^{1/8}}$. Since $N_n^0=0$, \eqref{gain} and \eqref{MM} give
+\[
+ N\le C(1+T)\BB(s)\qquad(0<s\le1).
+\]
+We choose $s=N$ and divide by $N$:
+\[
+ 1\le C(1+T)\Bigl(2\eps+\int_{\sqrt N}^1\om(\sigma)\frac{d\sigma}\sigma\Bigr)\le C(1+T)\Bigl(2\eps+\int_{a_F}^1\om(\sigma)\frac{d\sigma}\sigma\Bigr).
+\]
+This is \eqref{ineq}.\qed
+
+\section{Proof of Theorem \ref{star}}\label{sec:star}
+Let $(Q_0,u_0)(\psi;a,b)$, $\Omega_0(a,b)$ and $E_0(a,b)=\frac12P_0[a,b]$ be the quantities of Lemma \ref{orb} for the potential $U_0$, where $P_0(q)=2q\,U_0(\sqrt{2q})$. We first show that \eqref{hyp} holds for $U_0$ on $[0,q_1]$ for every $q_1>0$ with a suitable constant.
+
+Let $\rho_0$ be the density of $f_0$ and $\mu_0(r)$ the mass in the ball of radius $r$. We have $\rho_0=g(E_{\mathrm c}-U_0)$ with $g(\tau)=c_k\tau_+^{k+3/2}$, $c_k>0$, which is a $C^2$ function. So $\rho_0'(r)/r$ is continuous on $[0,\infty)$ and nonpositive, and at $r=0$ it equals $-\frac{4\pi}3\rho_0(0)g'(E_{\mathrm c}-U_0(0))<0$. For $r>0$ the mean density in the ball of radius $r$ is larger than $\rho_0(r)$. So by \eqref{P3} the functions $P_0''$ and $-P_0'''$ are continuous and positive on $[0,\infty)$.
+
+\subsection{There are no static modes}
+The following lemma is a consequence of Antonov's coercivity estimate for the linearized operator, see \cite[Proposition 7.1]{HRS}. We give a short proof in our notation. It uses the function $P_0''$ again.
+
+\begin{lemma}\label{static}
+Let $\gamma\in L^p(\R^6;\mathbb C)$, $p>1$, be spherical and $\gamma=0$ on $\{f_0=0\}$. Let $\zeta$ be a H\"older continuous function on $[0,\infty)$ with $\zeta(0)=0$, and let \eqref{mode} hold with $\lambda=0$. If the mean of $\gamma$ over almost every orbit of $U_0$ vanishes, then $\zeta=0$.
+\end{lemma}
+\begin{proof}
+We can assume that $\gamma$ and $\zeta$ are real. Let $Y(r)=\int_0^r\zeta$, and let $\langle Y\rangle$ be its mean over an orbit with respect to time. The source in \eqref{mode} is $\varphi'(E_0)\zeta(r)\dot r$, which is the derivative of $\varphi'(E_0)Y$ along the orbits. So $\gamma-\varphi'(E_0)Y$ is constant on almost every orbit, and
+\[
+ \gamma=\varphi'(E_0)\,(Y-\langle Y\rangle).
+\]
+The integral of $\gamma$ vanishes. So by the second equation in \eqref{mode} $Y'=\zeta$ vanishes for large $r$, and $Y$, as a function on $\R^3$, satisfies $\Delta Y=4\pi\int\gamma\dd v$. We multiply by $Y$ and integrate:
+\begin{equation}\label{Y1}
+ \frac1{4\pi}\int\abs{\nabla Y}^2\dd x=-\iint\gamma Y\dd v\dd x=\iint\abs{\varphi'(E_0)}\,(Y-\langle Y\rangle)^2\dd v\dd x .
+\end{equation}
+On each orbit with $0<a<b$ let $t$ be the time after a passage through the pericenter, $\mathcal T$ the period and $h=\int_0^t(Y-\langle Y\rangle)\dd t'$. Since $Y$ is an even function of $t$, $h$ vanishes at both turning points $t=0$ and $t=\frac12\mathcal T$. By \eqref{qu} the function $u=\dot q$ satisfies $\ddot u=-P_0''(q)u$. It vanishes to first order at the turning points and has no other zeros. So $h/u$ is bounded, and
+\[
+ \int_0^{\mathcal T}\dot h^2\dd t=\int_0^{\mathcal T}\Bigl(u^2\Bigl(\frac d{dt}\frac hu\Bigr)^2+P_0''(q)h^2\Bigr)\dd t\ge\int_0^{\mathcal T}P_0''(q)h^2\dd t .
+\]
+Here we integrated $\frac d{dt}(h^2\dot u/u)$, and $h^2\dot u/u$ vanishes at the turning points. We have $\dot h=Y-\langle Y\rangle$. With Lemma \ref{orb} (c) and \eqref{P3} this gives
+\begin{equation}\label{Y2}
+ \iint\abs{\varphi'(E_0)}\,(Y-\langle Y\rangle)^2\dd v\dd x\ge\iint\abs{\varphi'(E_0)}\Bigl(\frac{\mu_0(r)}{r^3}+4\pi\rho_0(r)\Bigr)h^2\dd v\dd x .
+\end{equation}
+On the other hand, $\gamma$ is the derivative of $\varphi'(E_0)h$ along the orbits, and $h$ is bounded. For Lipschitz functions $\eta(r)$ with compact support we get $\iint\gamma\,\eta=-\iint\varphi'(E_0)h\,\eta'(r)\,\dot r$. So the second equation in \eqref{mode} yields for almost every $r$
+\[
+ Y'(r)=4\pi\int\varphi'(E_0)\,h\,\dot r\dd v,\qquad \abs{Y'(r)}^2\le16\pi^2\int\abs{\varphi'(E_0)}\,\dot r^2\dd v\int\abs{\varphi'(E_0)}\,h^2\dd v .
+\]
+Here $\varphi'(E_0)\dot r=\frac xr\cdot\nabla_vf_0$, and an integration by parts shows $\int\abs{\varphi'(E_0)}\dot r^2\dd v=\rho_0(r)$. Therefore
+\[
+ \frac1{4\pi}\int\abs{\nabla Y}^2\dd x\le\iint\abs{\varphi'(E_0)}\,4\pi\rho_0\,h^2\dd v\dd x .
+\]
+Together with \eqref{Y1} and \eqref{Y2} this implies $\iint\abs{\varphi'(E_0)}\mu_0r^{-3}h^2\dd v\dd x=0$. So $h=0$ almost everywhere on $\{f_0>0\}$, and $Y-\langle Y\rangle=\dot h=0$ there. By \eqref{Y1} $\zeta=Y'=0$.
+\end{proof}
+
+\subsection{A sequence of solutions}
+Assume that Theorem \ref{star} is false for some $B$ and $T_1$. Then for every $j\in\N$ there is a $T_j$-periodic spherical solution $f_j=f_0+S_j$ with $T_j\le T_1$, $\supp f_j(t)\subset B$, the Lipschitz constant $\eps_j\le\frac1j$ of $S_j(t)$ and \eqref{center} with $\frac1j$ in place of $\eps_0$, which is not stationary and for which the second alternative in the theorem fails with $C=j$. Let $\om_j$ and $a_j=a_F$ belong to $f_j$. In the following $C$ and $c=1/C$ depend only on $f_0$ and $B$, and we consider only large $j$. Let $\supp f_0\cup B\subset\{\abs x\le R\}$. Since $S_j$ vanishes outside of a fixed compact set, $\abs{S_j}$, the density of $S_j$, its gradient and the mass are at most $C\eps_j$, and $\abs{F_{f_j}+\nabla U_0}\le C\eps_j$. In particular $a_j\le C\eps_j<1$.
+
+\paragraph{The orbits in the support.} We have
+\[
+ -2U_0(r)-rU_0'(r)=\frac{\mu_0(r)}r+8\pi\int_r^\infty\rho_0(s)s\dd s\ge2c_1>0\qquad(0\le r\le R).
+\]
+Consider a characteristic of $f_j$ that starts where $f_j\ne0$. It stays in $B$ for all times. Along the characteristic $\abs{\dot E_0}\le C\eps_j$ and
+\[
+ \frac d{dt}(x\cdot v)=\abs v^2+x\cdot F_{f_j}\ge2E_0-2U_0-rU_0'-C\eps_j\ge2E_0+2c_1-C\eps_j .
+\]
+If $E_0\ge-\frac12c_1$ at some time, then $\frac d{dt}(x\cdot v)\ge\frac12c_1$ on the following time interval of any given length, if $j$ is large. This is impossible, since $x\cdot v$ is bounded on $B$. So $E_0<-\frac12c_1$ where $f_j\ne0$. Let $\Ub_j$ be the mean of $U_{f_j}$ over a period. Then $\frac12\abs v^2+\Ub_j<-\frac14c_1$ where $f_j\ne0$. Since $\Ub_j\ge-C/r$, there is $q_1$, which depends only on $f_0$ and $B$, such that $f_j$ vanishes outside of the orbits of $\Ub_j$ with $b\le\frac12q_1$, and the same is true for $f_0$ and the orbits of $U_0$.
+
+\paragraph{The mean field.} Let $P_j=2q\Ub_j$ as a function of $q$. Let $\rho$ be the mean over a period of the density of $S_j$. By \eqref{center} we have $\abs{\rho'(r)}\le C(\eps_j+\frac1j)r$, and therefore $\abs{\rho_{av}-\rho}\le C(\eps_j+\frac1j)r^2$. So \eqref{P3} shows that $P_j''-P_0''$ and $P_j'''-P_0'''$ tend to zero uniformly on $[0,q_1]$. Since $f_0$ has no current, the continuity equation bounds the time derivative of the mass of $S_j$ in the ball of radius $r$ by $C\eps_jr^2$, and the total mass of $S_j$ is constant. This gives (A4). Hence the situation of Section \ref{sec:est} is given for $f_j$ and $\Ub_j$ with $q_0=0$ and with constants $\kappa$ and $C_0$ that depend only on $f_0$ and $B$. We denote the quantities of Section \ref{sec:est} that belong to $f_j$ by $z_{j,n}$, $N_{j,n}$, $N_j$, $\Omega_j$, $\BB_j$ and so on. By the formulas in Lemma \ref{orb}
+\begin{equation}\label{orbconv}
+ \Omega_j\to\Omega_0,\quad Q_j\to Q_0,\quad u_j\to u_0,\quad w_j\to w_0\qquad\text{uniformly on }[0,2\pi]\times D .
+\end{equation}
+
+\paragraph{The choice of the frequency.} We have $a_j>0$, since $f_j$ is not stationary. So the failure of the second alternative means
+\begin{equation}\label{fail}
+ (1+T_j)\Bigl(\eps_j+\int_{a_j}^1\om_j(\sigma)\frac{d\sigma}\sigma\Bigr)<\frac1j .
+\end{equation}
+In particular $(1+T_j)\eps_j\le\frac1j$, and $a_j^2\le N_j<1$ by \eqref{Nsmall} and Lemma \ref{aN}. We use \eqref{gain} with $s=N_j$. Let
+\[
+ M_{j,n}=(1+\abs n\omega_j)^{-3/4}\BB_j(N_j)+(\abs n\omega_j)^{-1}\eps_jN_j,\qquad \BB_j(N_j)=\Bigl(2\eps_j+\int_{\sqrt{N_j}}^1\om_j(\sigma)\frac{d\sigma}\sigma\Bigr)N_j .
+\]
+Since $\sqrt{N_j}\ge a_j$, \eqref{MM} and \eqref{fail} give $\sum_{n\ne0}M_{j,n}^2\le C(N_j/j)^2$. So for large $j$ there is $n_j\ge1$ with
+\begin{equation}\label{nj}
+ N_{j,n_j}\ge j^{1/2}M_{j,n_j}.
+\end{equation}
+Otherwise we would have $N_j^2\le j\sum_{n\ne0}M_{j,n}^2\le Cj^{-1}N_j^2$, since $N_{j,-n}=N_{j,n}$. Let $\nu_j=n_j\omega_j$. From \eqref{gain} and \eqref{nj}
+\[
+ N_{j,n_j}\le C\norm{z_{j,n_j}}_{C^{1/8}}\le C\bigl((1+\nu_j)^{-3/4}+j^{-1/2}\bigr)N_{j,n_j} .
+\]
+So $\nu_j\le C$. With \eqref{nj} this yields
+\begin{equation}\label{small}
+ \BB_j(N_j)+\eps_jN_j+\nu_j^{-1}\eps_jN_j\le Cj^{-1/2}N_{j,n_j} .
+\end{equation}
+
+\subsection{The limit}
+The functions $\hat z_j=z_{j,n_j}/N_{j,n_j}$ vanish for $r\ge R$ and for $r=0$, and they are bounded in $C^{1/8}$ by \eqref{gain} and \eqref{small}. So for a subsequence $\hat z_j\to\zeta$ in $C^\alpha$, and $\nu_j\to\lambda$. We have $\norm\zeta_{C^\alpha}=1$ and $\lambda\ge0$. If $T_1<\infty$, then $\lambda\ge2\pi/T_1$, since $\nu_j\ge2\pi/T_j$.
+
+For $(a,b)\in D$ let
+\[
+ \hat s_{j,m}=\frac{s_{mn_j}}{N_{j,n_j}},\qquad\hat g_{j,m}=\frac{g_{mn_j}}{N_{j,n_j}},\qquad
+ \hat g_m=\frac1{2\pi}\int_0^{2\pi}\varphi'(E_0)\,\zeta(r)\,\dot r\,e^{-im\psi}\dd\psi ,
+\]
+where the quantities in the last integral are taken on the orbits of $U_0$, that is $r=\sqrt{2Q_0}$ and $\dot r=u_0/r$. By \eqref{small} the part of $\hat g_{j,m}$ that belongs to $\nabla_vS_j$ tends to zero uniformly. On the orbits of $\Ub_j$ the energy $E_0$ converges uniformly to $E_0(a,b)$, and $\hat z_j(r)\dot r$ converges uniformly by \eqref{orbconv}, since $\abs{\hat z_j(r)\dot r}\le Cr^\alpha$ for small $r$. So $\hat g_{j,m}\to\hat g_m$ uniformly (almost everywhere on $D$).
+
+Let $m\ne0$, let $b_*^j$ and $b_*$ be the points in $[a,q_1]$ at which $\abs{m\Omega_j(a,\cdot)+\nu_j}$ and $\abs{m\Omega_0(a,\cdot)+\lambda}$ are minimal. Then $b_*^j\to b_*$ uniformly in $a$, by the strict monotonicity in Lemma \ref{orb} (a). We have $\om_j\le2\eps_j$. So \eqref{g3}, \eqref{small} and the bounds \eqref{g0} for $\hat g_m$ give
+\begin{equation}\label{ghat}
+ \abs{\hat g_m(a,b)}\le C\min\bigl\{\abs{b-b_*}^{\alpha/2},\ \abs m^{-\alpha}\bigr\}\qquad(m\ne0).
+\end{equation}
+Now let
+\[
+ \hat s_m=\frac{\hat g_m}{i(m\Omega_0+\lambda)}\quad(m\ne0),\qquad \hat s_0=0,\qquad \gamma=\sum_{m\in\Z}\hat s_me^{im\psi}
+\]
+on the orbits of $U_0$ with $(a,b)\in D$, and $\gamma=0$ elsewhere. By \eqref{ghat} and \eqref{div}, $\abs{\hat s_m}\le C\abs m^{-1-\alpha/2}\abs{b-b_*}^{-1+\alpha/4}$ for $m\ne0$. If $p>1$ and $p(1-\frac\alpha4)<1$, then the sum of the norms of the $\hat s_m$ in $L^p(D)$ is finite. So $\gamma\in L^p(\R^6)$ by Lemma \ref{orb} (c). Since $\varphi'(E_0)\zeta(r)\dot r$ is the derivative along the orbits of a function of $r$, we have $\hat g_0=0$. So $i(m\Omega_0+\lambda)\hat s_m=\hat g_m$ for all $m$. Since $\Omega_0\partial_\psi$ is the derivative along the orbits, Lemma \ref{orb} (c) shows that this is the first equation in \eqref{mode}, tested with spherical functions. For the spherical functions $\gamma$ and $\zeta\frac xr\cdot\nabla_vf_0$ this is sufficient. Since $\hat g_m=0$ where $E_0(a,b)\ge E_{\mathrm c}$, $\gamma$ vanishes on $\{f_0=0\}$.
+
+We show the second equation in \eqref{mode}. By \eqref{fieldformula}
+\[
+ r^2\hat z_j(r)=16\pi^3\iint_D\frac{w_j}{\Omega_j}\sum_{m\in\Z}\hat s_{j,m}\,\overline{e^j_m(q;a,b)}\dd a\dd b ,
+\]
+where $e^j_m$ belongs to the orbits of $\Ub_j$. The proof of Proposition \ref{est} and \eqref{small} show that $\int_a^{q_1}\abs{\hat s_{j,m}}\dd b\le C/\abs m$ for $m\ne0$ and almost every $a$, and that $\hat s_{j,0}\to0$ uniformly. Since $\abs{e_m^j}\le C/\abs m$, we can pass to the limit in each term of the sum. For $\tau>0$ and $\abs{b-b_*}\ge\tau$ the functions $\hat s_{j,m}$ converge uniformly to $\hat s_m$ by \eqref{mn}, since $\abs{m\Omega_j+\nu_j}\ge c\tau$ for large $j$. The integral of $\abs{\hat s_{j,m}}$ over $\abs{b-b_*}\le\tau$ is at most $C(\tau^{\alpha/2}+j^{-1/2})$ for large $j$, by the argument for \eqref{outer} with the upper limit $2\tau$. Finally $w_j/\Omega_j\to w_0/\Omega_0$ uniformly, and $e_m^j(q;a,b)\to e_m(q;a,b)$ for $a<b$. So we obtain \eqref{fieldformula} for $\gamma$ and $\zeta$, which is the second equation in \eqref{mode}.
+
+If $\lambda>0$, then $f_0$ has an oscillating mode with the frequency $\lambda$, and $\lambda\ge2\pi/T_1$ if $T_1<\infty$. This contradicts the assumption of the theorem. If $\lambda=0$, then Lemma \ref{static} shows $\zeta=0$, because $\hat s_0=0$. This contradicts $\norm\zeta_{C^\alpha}=1$. So Theorem \ref{star} is proved.\qed
+
+\section{Properties of the modes}
+\begin{proposition}\label{modes}
+Let $f_0$ be a polytrope as in Theorem \ref{star}.
+\begin{enumerate}
+\item[(i)] The frequencies of the oscillating modes of $f_0$ are bounded.
+\item[(ii)] Let $(\gamma,\zeta)$ be an oscillating mode. Then $\gamma=0$ almost everywhere on $\{f_0=0\}$, and $\gamma$ is square integrable on $\{E_0\le E_{\mathrm c}-\eta\}$ for every $\eta>0$. If $k>2$, then $\iint\frac{\abs\gamma^2}{\abs{\varphi'(E_0)}}\dd v\dd x<\infty$, where we integrate over $\{f_0>0\}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Let $(\gamma,\zeta)$ be a mode with the frequency $\lambda$. The source in \eqref{mode} is $G=\varphi'(E_0)\,\zeta(r)\,\dot r$. It vanishes where $E_0\ge E_{\mathrm c}$, and $G\in C^{\alpha_0}(\R^6)$ for some $\alpha_0>0$. Let $s_m$ and $g_m$ be the Fourier coefficients with respect to $\psi$ of $\gamma$ and $G$ on the orbits of $U_0$. Where $0<a<b$, the functions $a,b,\psi$ are locally Lipschitz in $(x,v)$, $a$ and $b$ are constant along the orbits, and $\dot\psi=\Omega$. So we can test \eqref{mode} with $\chi(a,b)e^{-im\psi}$, $\chi\in C_c^1(\{0<a<b\})$, and get
+\begin{equation}\label{sm}
+ i\bigl(m\Omega(a,b)+\lambda\bigr)s_m(a,b)=g_m(a,b)\qquad\text{for almost all }0<a<b.
+\end{equation}
+On the unbounded orbits with $E_0\ge E_{\mathrm c}$ the function $\abs\gamma$ is constant along the orbit, and so it vanishes, since $\gamma$ has compact support. On the bounded orbits with $E_0\ge E_{\mathrm c}$ we have $g_m=0$, and $s_m=0$ almost everywhere. So $\gamma=0$ where $E_0\ge E_{\mathrm c}$. The orbits with $E_0<E_{\mathrm c}$ lie in the support of $f_0$, and we can choose $q_1$ such that $b\le\frac12q_1$ for them.
+
+Let $m\ne0$ and let $b_*=b_*(a)$ be the point in $[a,q_1]$ at which $\abs{m\Omega(a,\cdot)+\lambda}$ is minimal. Then
+\begin{equation}\label{gzero}
+ g_m(a,b_*)=0\qquad\text{for almost every }a .
+\end{equation}
+This is clear if $b_*=q_1$, and also if $b_*=a$, since $G$ is constant on circular orbits. If $a<b_*<q_1$, then $m\Omega+\lambda$ vanishes at $b_*$, and its absolute value is at most $C\abs m\abs{b-b_*}$. For almost every $a$ the function $s_m(a,\cdot)$ is integrable near $b_*$, and by \eqref{sm} so is $g_m(a,b)/(b-b_*)$. Since $g_m$ is continuous, \eqref{gzero} follows.
+
+(i) By \eqref{gzero} and \eqref{g0}, with $\zeta$ in place of $z_n$, \eqref{g3} holds for $g_m$ with $N_n^0=\norm\zeta_{C^\alpha}$ and $\eps=0$, if $\zeta\in C^\alpha$. So the proof of Proposition \ref{est} with $s\to0$ gives
+\[
+ \norm\zeta_{C^{1/8}}\le C(1+\lambda)^{-3/4}\norm\zeta_{C^\alpha}\le C(1+\lambda)^{-3/4}\norm\zeta_{C^{1/8}},
+\]
+where $C$ depends only on $f_0$. If a priori $\zeta$ is only in a H\"older space with a smaller exponent, then the same argument for this exponent shows first that $\zeta\in C^{1/8}$. In fact Lemma \ref{field} yields $\zeta\in C^{\alpha'}$ for every $\alpha'<\frac12$. So $\lambda\le C$.
+
+(ii) Let $Y(r)=\int_0^r\zeta$ and $y_m(a,b)=\frac1{2\pi}\int_0^{2\pi}Y(r)e^{-im\psi}\dd\psi$, where $r=\sqrt{2Q(\psi;a,b)}$. Since $\dot r=\Omega\,\partial_\psi r$, an integration by parts gives
+\begin{equation}\label{ym}
+ g_m=im\,\Omega\,\varphi'(E)\,y_m,\qquad(m\Omega+\lambda)\,s_m=m\,\Omega\,\varphi'(E)\,y_m .
+\end{equation}
+We consider $(a,b)$ with $a>0$ and $E(a,b)<E_{\mathrm c}$. The numbers $m\Omega+\lambda$ have the distance $\Omega$ from each other. So $\abs{m\Omega+\lambda}\ge\frac12\Omega$ for all $m$ except at most one, and the sum of $\abs{s_m}^2$ over these $m$ is at most $C\sum_m\abs{g_m}^2\le C\varphi'(E)^2$. For the remaining $m$ we have $m\ne0$, or $s_m=0$.
+
+First let $b_*=a$ or $E(a,b_*)<E_{\mathrm c}$. In both cases $y_m(a,b_*)=0$ for almost every $a$, since $Y(r)$ is constant on circular orbits, and by \eqref{gzero} and \eqref{ym} if $\varphi'(E(a,b_*))\ne0$. The derivative of $Y(\sqrt{2Q})$ with respect to $Q$ is $\zeta(r)/r$ and is at most $Cr^{-3/4}\le Ca^{-3/8}$, since $\zeta(0)=0$ and $\zeta\in C^{1/4}$. So $\abs{y_m(a,b)}\le Ca^{-3/8}\abs{b-b_*}$ by Lemma \ref{orb} (b), and \eqref{ym} and \eqref{div} give $\abs{s_m}\le Ca^{-3/8}\abs{\varphi'(E)}$. Now let $E(a,b_*)\ge E_{\mathrm c}$. Then $E_{\mathrm c}-E(a,b)\le C(b_*-b)$, and since $y_m$ is bounded, $\abs{s_m}\le C\abs{\varphi'(E)}/(E_{\mathrm c}-E)$. Altogether
+\[
+ \sum_m\abs{s_m}^2\le C\bigl(1+a^{-3/4}\bigr)\varphi'(E)^2+C(E_{\mathrm c}-E)^{2k-4}\qquad\text{for almost every }(a,b)\text{ with }E(a,b)<E_{\mathrm c} .
+\]
+Since $\partial_bE\ge c$ and $\varphi'(E)=-a_0k(E_{\mathrm c}-E)^{k-1}$, the statements in (ii) follow from Lemma \ref{orb} (c).
+\end{proof}
+
+\section{Numerical checks}\label{num}
+The proofs do not use the following computations. The scripts are in the folder \path{verify}.
+
+\emph{Period formula} (\path{period_formula.py}). For the Plummer and the Kepler potential \eqref{period} agrees with the direct integration of randomly chosen orbits up to a relative error of $10^{-8}$, and the Jacobian $w$ with difference quotients up to $5\cdot10^{-9}$. As a control, in a ball whose density increases outwards the period decreases with $b$.
+
+\emph{Polytropes} (\path{star_coordinates.py}). For $k=1.1,\,1.5,\,2.5,\,3.2$ the functions $P_0''$ and $-P_0'''$ are positive on $[0,q_1]$, where $\sqrt{2q_1}$ is $\sqrt2$ times the radius of the star. The mass of the star computed with Lemma \ref{orb} (c), and the mass of $f_0h$ in three balls computed with \eqref{fieldformula} for a function $h$ that depends on $q$, $u$ and $\ell$, agree with direct integration up to relative errors of $10^{-3}$ or less. For $400$ random orbits for each $k$, among them orbits close to the center and nearly radial and nearly circular ones, the estimate in Lemma \ref{orb} (d) holds for $\alpha=\frac1{16},\frac18,\frac12$ and $\abs m\le60$ with $C=1$. Equality holds for $m=0$, $q=a$, $q'=b$.
+
+\emph{Static modes} (\path{static_modes.py}). For the same four polytropes and six functions $Y$ each, the quotient of the right side and the left side of \eqref{Y1} is at most $0.58$, and \eqref{Y2} and the formula for $\rho_0$ in the proof of Lemma \ref{static} are confirmed.
+
+\emph{Oscillating modes of light shells} (\path{neutral_mode_dini.py}). Let the law of the shell have the derivative $\kappa_0\,h(\Omega-\omega)$ with respect to the energy. We compute the smallest $\kappa_0$ for which the linearized equation has a solution with the frequency $\omega$. The computation uses Kepler orbits, three values of $L$, the coefficients $\abs m\le24$ and $n=\pm1$. For $h(x)=\min\{x/d,1\}$, $x>0$, cut off at a fixed distance, and $d$ from $3\cdot10^{-2}$ to $10^{-10}$, the number $\kappa_0$ decreases by a factor of $10$, while $\kappa_0\bigl(1+\int_0^1\om_h(s)\frac{ds}s\bigr)$ decreases only from $5.5$ to $2.4$, in units in which the first $\kappa_0$ is $1$. For $h(x)=x^\beta$, cut off in the same way, and $\beta$ from $1$ to $\frac1{20}$ the same quantity decreases from $8.8$ to $2.4$ while $\kappa_0$ decreases by a factor of $26$. This agrees with \eqref{ineq}. If the law is placed on the other side of the resonance, the largest eigenvalue of the corresponding operator is smaller by factors between $35$ and $330$.
+
+\section{What is not proved}
+\begin{enumerate}
+\item We do not know whether there are nonstationary periodic solutions with a common compact support that are arbitrarily close to $f_0$ in $C^1$, or arbitrarily close in $W^{1,\infty}$ and with a connected set $\{f>0\}$. If the linearized equation has no oscillating modes and \eqref{center} holds, then the oscillation of their force is exponentially small, and their norms in $C^{1,\beta}$ are not bounded.
+\item We do not know whether a polytrope has oscillating modes. If it has, then Theorem \ref{star} does not exclude other periodic solutions with periods near those of the modes, and we do not construct such solutions.
+\item The estimates are empty if $T\ge1/\eps$. Solutions that are defined for all times and are not periodic are not treated. For them a slow change of the averages over the orbits has to be controlled.
+\item Spherical symmetry is essential. It reduces the motion to one degree of freedom.
+\item The theorems are statements on solutions that are periodic, not on initial values. They do not say whether the force of a solution with a smooth initial value near a polytrope converges as $t\to\infty$. In particular they do not decide the question whether nonlinear Landau damping holds near isotropic polytropes.
+\item We have no lower bound for the oscillation of the force for the solutions in \cite{P2}, and so we do not know whether $\exp(-c/\eps)$ has the right order. The statement that Theorem \ref{main} cannot be replaced by a nonexistence theorem in $W^{1,\infty}$ rests on \cite{P2}, which is not published.
+\item The constants in Theorem \ref{star} come from an argument by contradiction and are not explicit.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+\bibitem{CL} S. Chaturvedi and J. Luk, Linear and nonlinear phase mixing for the gravitational Vlasov--Poisson system under an external Kepler potential, arXiv:2409.14626.
+\bibitem{GLQ} D. Guo, X. Luo and G. Qin, Flexibility and rigidity for the Couette flow in the infinite channel, arXiv:2605.19971.
+\bibitem{HRSS} M. Had\v zi\'c, G. Rein, M. Schrecker and C. Straub, Damping versus oscillations for a gravitational Vlasov--Poisson system, \emph{Arch. Ration. Mech. Anal.} 249 (2025), article 45.
+\bibitem{HRS} M. Had\v zi\'c, G. Rein and C. Straub, On the existence of linearly oscillating galaxies, \emph{Arch. Ration. Mech. Anal.} 243 (2022), 611--696.
+\bibitem{HS} M. Had\v zi\'c and M. Schrecker, On quantitative linear gravitational relaxation, arXiv:2505.14856.
+\bibitem{Ku} R. Kurth, A global particular solution to the initial-value problem of stellar dynamics, \emph{Quart. Appl. Math.} 36 (1978), 325--329.
+\bibitem{LZ} Z. Lin and C. Zeng, Small BGK waves and nonlinear Landau damping, \emph{Comm. Math. Phys.} (2011), arXiv:1003.3005.
+\bibitem{LZ2} Z. Lin and C. Zeng, Small BGK waves and nonlinear Landau damping (higher dimensions), arXiv:1106.4368.
+\bibitem{LG} P. D. Louis and O. E. Gerhard, Can galaxies oscillate? A self-consistent model of a non-stationary stellar system, \emph{Mon. Not. R. Astron. Soc.} 233 (1988), 337--365.
+\bibitem{Per} Companion manuscript, \emph{Periodic gravitational fields near isotropic polytropes}, file \path{recurrence/periodic_revision/paper/main.tex} of this project.
+\bibitem{P2} Companion manuscript, \emph{Time-periodic shells around a star in the gravitational Vlasov--Poisson system}, file \path{recurrence/fable_existence/phase2/periodic/main.tex} of this project.
+\bibitem{SPD} A. Simon-Petit, J. Perez and G. Duval, Isochrony in 3D radial potentials. From Michel H\'enon ideas to isochrone relativity: classification, interpretation and applications, arXiv:1804.11282.
+\bibitem{St} C. Straub, Numerical experiments on stationary, oscillating, and damped spherical galaxy models, \emph{Phys. D} 470 (2024), arXiv:2405.01235.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,24 @@
+# Proof review and reentry
+
+Read [the paper](paper/main.pdf) with [its source](paper/main.tex) and [the input ledger](DEPENDENCIES.md). The two unconditional time estimates are Theorems 1 and 13, with a separate signal calculation in Theorem 2. Theorem 13 uses a different preparation. Theorem 12 is optional. No assertion here has been independently checked for this version.
+
+## Where a proof could fail
+
+1. Check the change from angular momentum to the positive root q of the precession rate. At fixed q, differentiating the position in energy vanishes at contact and pericenter. At fixed angular momentum this would fail. Check the phase volume, sign of the frame change and use of the physical velocity in the work.
+2. In §§3–4 verify the rearrangement argument, especially linearization at the *original* star, the two-time impulse bound for all paths and the compact support bootstrap. Check separately the surface penalty, the dyadic Newton Hessian bound and the small component of the flux in energy. Keep the distributional diagonal part of the Hessian in the local estimate.
+3. Reconstruct the proof of Lemma 8 for an arbitrary truncated time interval. The extension after the endpoint is by free transport. Check the factor 1/H in Plancherel, the regular source cost log(2/μ)/T, the derivative of the frequency cutoff and summation over all nonzero harmonics. Both applications require the same uniform constant for small c. Test the moving forcing in Proposition 11 against any attempted general improvement.
+4. In §6 remove the averaged displacement before testing the square identity. Trace the energy coefficient b in the divergence, the near-layer term paired against the pointwise estimate and the independent small choices of c and b. The unit halo work must be multiplied by λ once more.
+5. In §§7–8 verify that the initial halo makes no interior quadrupole, that the streaming invariants are complete up to null sets and that the averaged Poisson equation has a unique even solution. Check the velocity parity in (32), the sign of q_j, the 35/32 in (35), and the passage from weak limits to all triangular time weights. The force gap must survive time-dependent realignment.
+6. In §12 first evolve the data with the core exactly stationary at time zero before adding the external population. Treat the energy change of coordinates as a pushforward of the signed remainder alone. Differentiate its test along actual paths. The new flux in the angular variable includes the frequency correction. No derivative of the new Jacobian is needed. Check the strict powers following (46), the core and halo cross term using the zero total core change, and the final exact scaling including the cutoff regularity.
+7. For §11 try to break the passage from positive exterior energy to a visible mode. The original phase change may fail to be in the energy space. The cut at E = e₀ − b, uniform weak convergence on fixed translated intervals and compactness of the exterior field map are needed. The empirical measure gives a covariance for the Antonov inner product. A static vector must also satisfy the zero orbit projection condition.
+8. Audit Corollary 3 separately against the included companion. Losing that input would remove the later rms conclusion only. Use [the checks](verify/AUDIT.md) after doing the analytic review.
+
+## Next mathematical test
+
+For the stationary-core preparation let Z be the signed halo remainder and use energy E + λ U_{h(0)}. Equation (45) controls the energy flux by the current core cost and the changed halo. After averaging, the large contribution comes from the energy derivative of the frequency divisor. On an interval of length T the estimate would cost T√(λd), d=b^ρ, which diverges. It also uses a displacement small compared with the strip width.
+
+A possible next step is to replace the initial potential in the energy variable by a time-smoothed potential of the evolving halo and determine the cost of its time derivative directly from the continuity equation. One must distinguish the slow angular torque, the radial harmonics close to resonance and the energy available in the star. Test against the trapped tube in §10. If the proposed derivative estimate also applied unchanged to that prescribed example, it would need a new ingredient. At the same time a full precession interval needs an evolving averaged profile in place of a first displacement. A result for a fixed fraction of T would still leave the infinite sequence and all-time confinement questions.
+
+## Reproduction and scope
+
+From the extracted packet use the commands in README.md. In the project run `sh verify/reproduce.sh` from this directory. Review results should be kept separately so all pins remain checkable. The local receipt records a pending milestone only. Earlier reviews do not certify these new proofs.

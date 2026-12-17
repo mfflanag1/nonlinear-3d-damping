@@ -1,0 +1,20 @@
+# Review and reentry
+
+Read [the 14-page paper](paper/main.pdf) first. The initial data and all project-specific local estimates are derived in the paper. The two external proof inputs are listed in [DEPENDENCIES.md](DEPENDENCIES.md). The proofs separate the limit under a budget from the short observation that supplies the unconditional conclusions.
+
+## Suggested adversarial reading
+
+1. In §2 check the sign of the action derivative and the regularity of the signed power coordinate. At the pericenter the velocity gradient of q can vanish. Verify both (4) and the unweighted volume bound used later. Check both frame identifications when the section changes and the factor in phase volume.
+2. In §3 try to concentrate the force simultaneously at the orbital frequency and near the pericenter. Check the moving frequency in the Fourier cutoff of (12), the divergence norm after division by b in J, and the extension from smooth spatial factors to an L¹ error using (4). Verify the treatment of the mass of the transported star outside any fixed buffer, including particles whose energies increase without bound. Check that the square norm is estimated relative to the incoming weight w before passing to the limit.
+3. In §§4–5 attack the angular L⁴ gain and the expansion with no field trace at time zero. The torque uses angular differentiation after a physical-time average. Test a forcing near the borderline of square integrability in time. Check the mass lost by cutting off J before differentiating and the rate used to replace H(s) by H₀.
+4. In §6 derive (17)–(19) independently, including the sign of Bβ and of the angular momentum equation. Try to reproduce the signal with an arbitrary exterior harmonic potential. The degree-four test must cancel degrees four and six simultaneously. Verify the change from two point energies to smooth densities before fixing the test. §7 uses only a finite list of time tests, without any uniform expansion remainder.
+5. In §8 check the moving core rearrangement inequality (21) even when no common phase support holds. In particular test the tail exponent 5/3 and the Newton compactness after truncation. Check every dyadic group in (23), including the bridge and labels leaving the chart.
+6. In §9 the free current and the true work are paired on the same true paths. On trajectories with total impulse at least b check separately the free work on subintervals, even for initially remote labels, and the possible decrease in actual particle energy on entire paths. Check both logarithms in (27). In (28), test whether the optimal earlier time can depend on the observation without affecting the proof. In §10 check the shell avoiding the initial interior bumps, the sign from Gauss' law and the tail in the time convolution.
+
+## Next target
+
+Control the work of the added population for times comparable with T. In (27) the positive bound on the second-order work costs t² log²(1/b) / T after absorption. Extending the proof to a small fixed multiple of T needs cancellation between different times. A specific place to start is the pairing of the true force with the current of the difference from free transport. Decompose the force into its interior harmonic contribution and the part from near-grazing matter. Test a time-integrated estimate for the nonzero radial harmonics, retaining the J derivative in the source. Section 3 yields strong convergence for fixed test averages without a rate, which alone cannot pay for the length of the physical interval. The fast radial component in §10 rules out discarding all rapid time dependence by assumption for periodic data.
+
+Even a budget through ST would leave the long-time stellar response and repeated visits unresolved. A final negative answer in the common-box setting needs one datum per tolerance, one common phase bound for all future times and across the family, and two sequences tending to infinity with an absolute gap for that datum. Do not concatenate data at different b.
+
+Replay with `sh verify/reproduce.sh` in a copy. The proof review remains pending. No external reviewer was contacted.

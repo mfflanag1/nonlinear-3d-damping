@@ -1,0 +1,124 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.05in]{geometry}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\dd}{\,d}\newcommand{\norm}[1]{\lVert#1\rVert}\newcommand{\abs}[1]{\lvert#1\rvert}
+\DeclareMathOperator{\supp}{supp}\newcommand{\eps}{\varepsilon}
+\title{Two mechanisms that cannot decide\\ persistent motion near a compact star}
+\author{Draft note, phase 2 of \texttt{fable\_existence}}
+\date{17 December 2026}
+\usepackage{url}
+\begin{document}
+\maketitle
+\begin{abstract}
+We consider spherical solutions of the attractive Vlasov--Poisson system near a compact isotropic polytrope. The open question is whether some small classical perturbation, confined to a fixed compact set for all $t\ge0$, has a force that does not converge. We show that no argument that uses only the energy and the distribution of phase values at each angular momentum can give such a solution. There is always a stationary state with the same energy that these quantities allow as a limit, and it is close to the star when the perturbation is small. We also show that the force cannot drift along a curve of nearby spherical equilibria with a common distribution over the actions. The note does not decide the open question.
+\end{abstract}
+
+\section{Conserved quantities}
+Let $U_f$ solve $\Delta U_f=4\pi\int f\dd v$, $U_f(\infty)=0$, and
+\[
+ H(f)=\iint\tfrac12\abs v^2f\dd x\dd v-\frac1{8\pi}\int\abs{\nabla U_f}^2\dd x .
+\]
+A spherical function is a function of $r=\abs x$, $w=x\cdot v/r$ and $L=\abs{x\times v}$, with $\dd x\dd v=8\pi^2L\dd r\dd w\dd L$. On spherical functions the flow preserves $L$ and the measure $\dd r\dd w$ at each $L$. For functions on the half plane $(r,w)$ write $g\prec f$ if $\int g=\int f$ and $\int(g-c)_+\le\int(f-c)_+$ for all $c\ge0$.
+If $f(t_n)$ converges weakly to $g$ then $g(\cdot,L)\prec f(0)(\cdot,L)$ for almost every $L$.
+
+\begin{proposition}\label{inv}
+Let $f\ge0$ be bounded and spherical with compact support and $H(f)<0$. There is a bounded spherical $g\ge0$ with compact support such that
+\begin{enumerate}
+\item[(a)] $g=G(E,L)$ with $E=\frac12\abs v^2+U_g$ and $G$ nonincreasing in $E$, so $g$ is stationary,
+\item[(b)] $g(\cdot,L)\prec f(\cdot,L)$ for almost every $L$,
+\item[(c)] $H(g)=H(f)$.
+\end{enumerate}
+Let $f_0=a_0(E_0-E)_+^k$ be a polytrope, $0<k<7/2$, and let $f_n\to f_0$ in $L^1$ be such functions with a common bound and a common compact support. Then the corresponding $g_n$ converge to $f_0$ in $L^1$.
+\end{proposition}
+
+\begin{proof}
+Let $M$ be the mass of $f$ and $h=-H(f)>0$. Constants $C$ depend only on $M$, $h$, $\norm f_\infty$ and the support of $f$. Let $f^*(a,L)$, $a>0$, be the decreasing rearrangement of $f(\cdot,L)$, and for $s\ge0$ let
+$f^*_s(a,L)=(1+s)^{-1}f^*(a/(1+s),L)$. Since $\int_0^af_s^*=\int_0^{a/(1+s)}f^*$, $f^*_{s'}\prec f^*_s$ for $s'\ge s$. Let $K_s$ be the set of spherical $g\ge0$ with support in $\{\abs x\le\varrho,\abs v\le\varrho\}$ and $g(\cdot,L)\prec f_s^*(\cdot,L)$ for almost every $L$. The radius $\varrho$ is chosen below.
+This set is convex and weak-$*$ compact, and $K_{s'}\subset K_s$ for $s'\ge s$. On $K_s$ the functional $H$ is weak-$*$ continuous. Let $e(s)$ be its minimum and $g_s$ a minimizer.
+
+\emph{Bounds.} For $g\ge0$ with mass $M$ and kinetic energy $T$ we have $\frac1{8\pi}\norm{\nabla U_g}_2^2\le C_*\norm g_\infty^{1/3}M^{7/6}T^{1/2}$. So
+\begin{equation}\label{low}
+ H(g)\ge-\tfrac14C_*^2\norm g_\infty^{2/3}M^{7/3},\qquad g\in K_s\ \Rightarrow\ \norm g_\infty\le\norm f_\infty/(1+s).
+\end{equation}
+Hence there is $\bar s$, independent of $\varrho$, with $e(s)>-h$ for $s\ge\bar s$.
+
+\emph{Minimizers.} Let $s\le\bar s+1$ and $e(s)\le-h/2$. The functional $H$ is concave, with derivative $E_s=\frac12\abs v^2+U_{g_s}$ at $g_s$. So $\iint E_s(g-g_s)\ge0$ for $g\in K_s$, and $g_s(\cdot,L)$ minimizes $\iint E_sg\dd r\dd w$ under $g\prec f^*_s(\cdot,L)$ for almost every $L$. The level sets of $E_s(\cdot,L)$ have measure zero. Therefore
+$g_s=f_s^*(a_s,L)$, where $a_s(r,w,L)$ is the area of the part of $\{E_s(\cdot,L)<E_s(r,w,L)\}$ in $\{\abs x\le\varrho,\abs v\le\varrho\}$. In particular $g_s(\cdot,L)$ has the rearrangement $f_s^*(\cdot,L)$.
+
+We bound the support. The kinetic energy of $g_s$ is at most $C$ because $H(g_s)\le0$. So its density is bounded in $L^{5/3}$, $\abs{U_{g_s}}\le C$, and $\int_{\abs x<\delta}\rho/\abs x\dd x\le C\delta^{1/5}$. Since $\frac1{8\pi}\norm{\nabla U_{g_s}}_2^2\ge h/2$, $\int\rho/\abs x\dd x\ge h/M$. The part $\abs x>r_1=2M^2/h$ contributes at most $h/2M$.
+For small $\delta$ it follows that the mass $m_1$ in $\abs x<r_1$ satisfies $m_1\ge\delta(h/2M-C\delta^{1/5})\ge1/C$. So $U_{g_s}(r)\le-m_1/\max(r,r_1)$. The area of $\{\frac12w^2+L^2/2r^2+U_{g_s}<-\delta'\}$ then tends to infinity as $\delta'\to0$, uniformly for $L$ in the support of $f$, while the areas of the supports of $f_s^*(\cdot,L)$ are bounded.
+So there is $\delta'\ge1/C$ with $E_s\le-\delta'$ on $\supp g_s$. The set $\{E_s\le-\delta'\}$ lies in a ball that does not depend on $\varrho$. We choose $\varrho$ larger than its radius, and such that $f\in K_0$. Then on $\supp g_s$ the number $a_s$ is a function of $E_s$ and $L$, so $g_s$ satisfies (a).
+
+\emph{Continuity.} The function $e$ is nondecreasing and $e(0)\le-h$. Let $s_n\uparrow s$. Minimizers $g_{s_n}$ have a weak-$*$ limit point, which lies in $\bigcap_nK_{s_n}=K_s$. So $\lim e(s_n)\ge e(s)$, and $e$ is continuous from the left. Let $e(s)\le-h/2$, $s'>s$ and $\lambda=(1+s')/(1+s)$. The function $\lambda^{-1}g_s(r,w/\lambda,L)$ has the rearrangements $f_{s'}^*(\cdot,L)$. For $\lambda$ near $1$ it lies in $K_{s'}$, and its energy tends to $e(s)$ as $\lambda\to1$. So $e$ is continuous from the right at $s$.
+Let $s_*=\sup\{s:e(s)\le-h\}\le\bar s$. By continuity from the left $e(s_*)\le-h$, and then by continuity from the right $e(s_*)\ge-h$. So $g=g_{s_*}$ has the energy of $f$, and (b) holds because $f_{s_*}^*\prec f^*$.
+
+\emph{Near a polytrope.} Let $q=1+1/k$. It is known that $f_0$ minimizes $H$ among nonnegative functions with its mass and with $\iint f^q\le\iint f_0^q$, and that all minimizers are translates of $f_0$ \cite{GR,LMR}. The $g_n$ have a common bound and a common compact support by the estimates above. Let $\hat g$ be a weak-$*$ limit point. Then $H(\hat g)=\lim H(f_n)=H(f_0)$, the mass of $\hat g$ is that of $f_0$, and $\iint\hat g^q\le\liminf\iint g_n^q\le\lim\iint f_n^q=\iint f_0^q$.
+So the spherical function $\hat g$ equals $f_0$. The same inequalities show $\iint g_n^q\to\iint f_0^q$ along the subsequence. Since $q>1$ the convergence is strong in $L^q$, and in $L^1$ because the supports are bounded.
+\end{proof}
+
+\begin{remark}
+By Ryff's theorem on each set $\{L=\text{const}\}$ the function $g$ is a weak limit of functions with the rearrangements of $f$. Their energies tend to $H(f)$. So no functional that is weakly continuous, or that depends only on the energy and on these rearrangements, separates $f$ from $g$. The proposition does not say that the solution with datum $f$ tends to $g$. It says that a proof of persistent motion needs information about the dynamics beyond these invariants.
+\end{remark}
+
+\section{Slow drift along equilibria}
+Suppose the field of a spherical solution changes ever more slowly but does not converge. Then no orbit of positive frequency stays resonant, and the radial actions of the particles are adiabatic invariants. In the limit the solution would move along a curve of equilibria with one common distribution over the actions. We show that near a polytrope such a curve is constant.
+
+For a spherical potential $U$ let $E=\frac12w^2+L^2/2r^2+U(r)$, let $\mathcal J_U(E,L)=\frac1\pi\int(2E-2U-L^2/r^2)_+^{1/2}\dd r$ be the radial action of a bound orbit, $\Omega>0$ its radial frequency, and $\langle\psi\rangle_U$ the time average of a function $\psi(r)$ along the orbit.
+
+\begin{proposition}\label{drift}
+Let $f_0$ be a polytrope with $1<k<7/2$ and $B$ a ball in $\R^6$. There is $\eps_0>0$ with the following property. Let $f_A$, $0\le A\le1$, be spherical $C^1$ functions with support in $B$ and $\norm{f_A-f_0}_{C^1}\le\eps_0$, such that
+\[
+ f_A(r,w,L)=G\big(\mathcal J_{U_A}(E,L),L\big),\qquad U_A=U_{f_A},\qquad E<0\ \text{on }\supp f_A,
+\]
+with one function $G$ for all $A$, which is $C^1$ in its first variable on $(0,\infty)$. Let $A\mapsto U_A$ be $C^1$ with values in $C^2$. Then $U_A$ and $f_A$ do not depend on $A$.
+\end{proposition}
+\begin{proof}
+Let $\psi=\partial_AU_A$ and $N=\norm{\nabla\psi}_{L^2(\R^3)}$. Differentiation of $\mathcal J_U(E,L)$ gives $\partial_E\mathcal J_{U_A}=1/\Omega$ and $\partial_A\mathcal J_{U_A}=-\langle\psi\rangle_{U_A}/\Omega$. So at fixed $(r,w,L)$
+\[
+ \partial_Af_A=\partial_Ef_A\,\big(\psi-\langle\psi\rangle_{U_A}\big),
+\]
+where $\partial_Ef_A$ is the derivative of $f_A$ as a function of $(E,L)$. We multiply $\Delta\psi=4\pi\int\partial_Af_A\dd v$ by $\psi$ and integrate. Since $\psi-\langle\psi\rangle$ has average zero along each orbit,
+\begin{equation}\label{quad}
+ \frac1{4\pi}N^2=-\iint\partial_Ef_A\,\big(\psi-\langle\psi\rangle_{U_A}\big)^2\dd x\dd v .
+\end{equation}
+For the polytrope there is $c_0>0$ with
+\begin{equation}\label{anton}
+ \frac1{4\pi}\int\abs{\nabla\psi}^2\dd x-\iint\abs{f_0'(E)}\big(\psi-\langle\psi\rangle_{U_0}\big)^2\dd x\dd v\ \ge\ c_0\int\abs{\nabla\psi}^2\dd x
+\end{equation}
+for radial $\psi$. Indeed the left side is nonnegative, and it vanishes only for combinations of the $\partial_{x_i}U_{f_0}$ \cite{GL,LMR2}, which are not radial. The second term is compact with respect to the first, so the bound below is strict. We show that the right side of \eqref{quad} differs from the second integral in \eqref{anton} by at most $\omega(\eps_0)N^2$ with $\omega(\eps)\to0$. Then $N=0$ for small $\eps_0$.
+
+First, $\abs{\psi(r)-\psi(r')}^2\le\frac1{4\pi}N^2\abs{1/r-1/r'}$ by Cauchy's inequality. The speeds in $B$ are bounded, so an orbit that meets $B$ has a pericenter of at least $L/C$. Hence
+\begin{equation}\label{osc}
+ \big(\psi-\langle\psi\rangle\big)^2\le CN^2/L .
+\end{equation}
+
+Second, let $D=\partial_Ef_A-f_0'$, where $f_0'$ is evaluated at the energy in the potential of $f_0$. The derivatives of $f_A-f_0$ in $w$ and in $r$, at fixed $L$, are at most $\eps_0$ and $C\eps_0/r$. The forces differ by at most $C\eps_0$, and $f_0'$ is bounded. Since $\partial_wf_A=w\,\partial_Ef_A$ and $\partial_rf_A=(U_A'-L^2/r^3)\,\partial_Ef_A$,
+\[
+ \abs D\le\frac{C\eps_0}{r}\,\Big(\abs w+\abs{U_A'-L^2/r^3}\Big)^{-1}.
+\]
+With \eqref{osc} and $\dd x\dd v=8\pi^2L\dd r\dd w\dd L$ the contribution of $D$ to \eqref{quad} is at most $C\eps_0N^2$ times
+\[
+ \int\!\!\int\!\!\int\frac{\dd L\dd w\dd r}{r\,(\abs w+\abs{U_A'-L^2/r^3})}\ \le\ C\int_0^C\!\!\int_{-C}^C\big(1+\abs{\log r}+\abs{\log\abs w}\big)\dd w\dd r<\infty .
+\]
+Here we put $y=L^2/r^3$, so that $\dd L=\frac12r^{3/2}y^{-1/2}\dd y$, and used that $U_A'\ge r/C$ in the part of $B$ near the center and $U_A'\ge1/C$ elsewhere.
+
+Third, we compare the averages in $U_A$ and $U_0$ in the term with $f_0'$. If the difference of the two quadratic forms were not bounded by $\omega(\eps_0)N^2$, there would be potentials $U_n\to U_{f_0}$ in $C^1$ and $\psi_n$ with $N=1$ for which it stays away from zero. A subsequence of $\psi_n$, normalized by $\psi_n(\infty)=0$, converges locally uniformly in $r>0$. For almost every point of phase space the orbits through it converge, with their periods. So both averages have the same limit. By \eqref{osc} the integrands are bounded by $C\abs{f_0'}/L$, which is integrable. This is a contradiction.
+\end{proof}
+
+\section{What remains}
+Let a small spherical perturbation have a force that does not converge. Proposition \ref{inv} shows that this cannot be derived from the invariants, and Proposition \ref{drift} excludes the simplest motion without resonances. The remaining possibility known to us is an oscillation kept alive by trapping at a resonance. For this the manuscript in the parent folder gives linear examples and numerical evidence.
+
+If such an oscillation were exactly periodic, the gradient of $f$ in $(r,w)$ would vanish at every periodic point of the period map with a multiplier different from $1$. One expects such points to be dense, and then no $C^1$ solution of this kind exists except where the motion is integrable. For functions that are only Lipschitz this obstruction disappears, because at fixed angular momentum $f$ can be constant on the gaps between invariant curves and vary across a closed set of them. The manuscript in the folder \path{phase2/periodic} constructs exact periodic solutions of this kind near every polytrope, with support in a fixed compact set. They are small in the Lipschitz norm. They are not in $C^1$, and the set where they are positive is not connected.
+
+A launch in $C^1$ cannot be constant in all gaps. So it must vary across the thin layers around the resonances, where the motion is expected to be chaotic. To follow its force for all times one would need a rate of mixing inside these layers. We know of no method for this.
+
+\begin{thebibliography}{9}
+\bibitem{GL} Y. Guo and Z. Lin, Unstable and stable galaxy models, \emph{Comm. Math. Phys.} 279 (2008), 789--813.
+\bibitem{GR} Y. Guo and G. Rein, Isotropic steady states in galactic dynamics, \emph{Comm. Math. Phys.} 219 (2001), 607--629.
+\bibitem{LMR} M. Lemou, F. M\'ehats and P. Rapha\"el, On the orbital stability of the ground states and the singularity formation for the gravitational Vlasov Poisson system, \emph{Arch. Ration. Mech. Anal.} 189 (2008), 425--468.
+\bibitem{LMR2} M. Lemou, F. M\'ehats and P. Rapha\"el, Orbital stability of spherical galactic models, \emph{Invent. Math.} 187 (2012), 145--194.
+\end{thebibliography}
+\end{document}

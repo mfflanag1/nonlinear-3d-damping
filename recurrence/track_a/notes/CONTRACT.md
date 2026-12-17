@@ -1,0 +1,12 @@
+# Track A, physical obstructions and conditional selection
+
+Window 17 Dec 04:33–06:33 UTC, starting 16 Dec at 23:33 Eastern. Preserve every source, audit and pinned packet. Only this successor and its scratch may change in this stage. No registry write, external-model call, publication or Git action. Follow the existing compute limits.
+
+**Question.** For the nonnegative, centered and zero-momentum gravitational Vlasov–Poisson problem of the project handoff, the strict counterexample needs arbitrarily small Cartesian phase C¹ data of stellar mass and connected positivity, one box for every time and tolerance, and two unbounded time sequences for one datum with a fixed positive force gap after independent rigid motions. A positive result needs an open launch class and selection of an equilibrium shape. Track A covers obstructions, the map of implications, and conditional closure. It does not relax this physical question.
+
+**Work to test.**
+
+1. Check the baseline and immutable coverage of each completed independent report. Distinguish audited portions, conditions, repairs in later versions and unexamined work. A count of audits cannot measure a fraction of theorem coverage. An implication using an unchecked input stays conditional. Seek proofs or reduce dependencies, starting with the shell repair, the transfer from visits and the finite-return chain.
+2. Produce one legible decision map. Identify the first missing implication for each surviving route, and falsifiers excluding stronger readings. Check the common-box, topology, single-orbit, frame, energy, reference state and time quantifiers. Compare to known examples.
+3. Try to extend quiet-sequence selection to unrestricted 3D without radial orbit labels. Use instantaneous energy rank and a variational inequality modulo translations. Test coercivity against translations, rough anisotropy, high angular oscillation, moving vacuum and small label volume. No stationary selection unless proved. Give a direct physical condition with data the user can check, and spell out exactly why it is weaker than the open-class conclusion.
+4. Independent external-model review is disabled. Author verification, reproduction and review instructions are distinct from independent audit. Make the package reproducible with warnings treated as failures and original pins rechecked. List any residual scientific or review obligations at close.

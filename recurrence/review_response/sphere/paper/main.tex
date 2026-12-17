@@ -1,0 +1,953 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.94in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15566B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\color{ink}A return without a fixed plane}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dz}{\dd z}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\Om}{\mathcal O}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\Fz}{F_*}
+\newcommand{\fb}{\bar f}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\CC}{\mathcal C}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\scal}{\mathfrak b}
+\newcommand{\del}{\delta}
+\newcommand{\nn}{\mathbf n}
+\newcommand{\HHs}{\mathsf H}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\rot}{\operatorname{Rot}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\Dt}{\mathcal D}
+\begin{document}
+\begin{center}
+{\small\color{ink}\textsc{Forward problem XX \quad / \quad 13 December 2026}}\\[7pt]
+{\LARGE\bfseries Low frequencies of a three-dimensional return}\\[6pt]
+{\large Inverse scattering on the sphere for nearly radial orbits}
+\end{center}
+\begin{abstract}
+For an exact return to a compact streaming star with a prescribed
+weak force envelope we exclude coherent even nonspherical
+coefficients at all physical frequencies tending to zero. In
+particular the frequency can be comparable to or below the inverse
+duration of the pulse. The combined force energy on any shrinking physical frequency
+band about zero also vanishes after normalization and time
+rescaling. No plane need be invariant. Angular momentum
+on this scale may change direction by order one. We obtain a
+time-dependent mechanical problem on the sphere for which only
+the speed is transmitted. We prove local rigidity of this
+scattering condition by averaging over great circles, separating
+the mean transverse torque and using a fractional derivative
+estimate. Continuation from the stellar center removes the
+smallness requirement on the limiting spherical problem along
+the family of energies. The result is a restriction on one
+possible global excursion. It does not settle recurrence.
+\end{abstract}
+
+\section{What must disappear}
+Use the attractive three-dimensional Vlasov--Poisson equation
+without a point mass,
+\[
+ \partial_t f+v\cdot\nabla_x f+F_f\cdot\nabla_v f=0,\qquad
+ U_f=-|\cdot|^{-1}*\int f\dd v,\qquad F_f=-\nabla U_f .
+\]
+Fix a compact Lane--Emden star with
+$E=|v|^2/2+U_*(|x|)$, $G(E)=a_0(e_0-E)_+^k$,
+$1<k<7/2$, $U_*=U_{G(E)}$, $E_c=U_*(0)<e_0<0$.
+Write $L=x\times v$, $j=|L|$, $F_*=-\nabla U_*$.
+Take $\fb=G(E)+\eps w(E,j)L_3$ with smooth compact regular
+interior weight, fixed as $\eps\downarrow0$, with
+$\int w j^2\dz=0$. In particular $w$ vanishes on a full strip
+at $j=0$. Use $\delta\asymp\eps^3$, $0<B\le K\delta^2$,
+and a fixed ball of radius $R_1$ containing with a margin
+the positions of a negative collar $E\le e_1$, $e_0<e_1<0$.
+Assume a single global nonnegative classical solution for each
+member of the sequence, compactly supported on bounded time
+intervals, tending to $\fb$ uniformly at both ends, supported
+sufficiently far in the past in a fixed smaller negative collar.
+As in \cite{XIX} assume with fixed $0<\alpha<1$
+\begin{equation}\label{env}
+ \|F_f(t)-F_*\|_{\mathcal X}\le B e^{-\delta|t|},\qquad
+ \|F\|_{\mathcal X}=\sup_{0<r\le R_1}
+ \left(\|F(r\,\cdot)\|_{C^{1,\alpha}(S^2)}
+       +r\sup_{|x|=r}|\nabla F(x)|\right).
+\end{equation}
+Normalize $P_s(x)=(W(s/\delta,x)-W(s/\delta,0))/B$ with
+$W=U_f-U_*$. Let $\Pi$ mean antipodal averaging followed by
+subtraction of the spherical mean, and let $\mathcal D_*$ be
+the closed stellar ball.
+
+\begin{theorem}\label{main}
+For every fixed bounded measurable $k_1$ and every real
+$\xi=\xi_\eps\to0$,
+\[
+ Z_\eps=\Pi\int_\R k_1(s)e^{i\xi s/\delta} P_s\dd s
+ \quad\text{satisfies}\quad
+ \|Z_\eps\|_{C(\mathcal D_*)}+
+ \|\nabla Z_\eps\|_{L^2(\mathcal D_*)}\longrightarrow0 .
+\]
+\end{theorem}
+
+The case $|\xi|/\delta\to\infty$ is Theorem~10 of \cite{XIX}.
+The new assertion is for bounded ratios, including zero. By
+subsequences and exponential tails it is enough to prove the
+case $\xi=0$ for all such tests. A fixed invariant plane was
+previously needed at this scale for the conclusion on that
+plane. We need no symmetry of the evolving solution. We use
+the exact small-$j$ transmission proved in the first part of
+that theorem, but no growing mode, uniform spectral gap,
+or global apsidal monotonicity. All internal inputs are
+manuscript results.
+
+\section{A local inverse problem on the sphere}
+Use probability measures on the sphere and rotation group.
+Consider $q\in S^2$, $P\in q^\perp$ and
+\begin{equation}\label{rotor}
+ q'=P\times q,\qquad P'=T(s,q)=-q\times\nabla_{S^2} V(s,q).
+\end{equation}
+The prime denotes scaled time. The potential is real,
+measurable in time, and has zero spherical mean. Set
+\[
+ M=\operatorname*{ess\,sup}_s e^{|s|}\|V(s)\|_{C^{2,\gamma}},
+ \qquad 0<\gamma<1 .
+\]
+The torque preserves the constraints. The limits $P_\pm$
+exist, with exponential errors. We say speed is transmitted
+when $|P_+|=|P_-|$ on every trajectory.
+\begin{theorem}[Local speed rigidity]\label{rig}
+For some $m_\gamma>0$, if $M\le m_\gamma$ and speed is
+transmitted, then $V=0$ almost everywhere in time.
+\end{theorem}
+The smallness in this statement concerns a prescribed potential.
+We do not assert global rigidity of an arbitrary forced sphere.
+
+\subsection*{Two estimates on free paths}
+Let $g\in SO(3)$, $n=g e_3$, $q_g(u)=g(\cos u,\sin u,0)$
+and $p\in\R$. Define
+\[
+ \mathcal L V(p,g)=\int_\R n\cdot T(s,q_g(ps))\dd s,\quad
+ T_0(s,g)=\frac1{2\pi}\int_0^{2\pi}T(s,q_g(u))\dd u .
+\]
+The component $n\cdot T=-\partial_u V(s,q_g(u))$
+has zero mean, so $T_0\perp n$. Write $\|\cdot\|_*$ for
+$L^2(\dd p\dd g)$ and use the spherical harmonic definition
+of $H^a$ with squared weights $(1+\ell)^{2a}$.
+We claim for every $b>0$
+\begin{align}
+ c A\le\|\mathcal L V\|_*&\le C A,\qquad
+ A=\|V\|_{L^2_s H^{1/2}},\label{linear}\\
+ \left\|\int_I (T(s,q_g(ps))-T_0(s,g))\dd s\right\|_*
+ &\le C_b\|V\|_{L^2(I;H^{1/2+b})},\label{transverse}\\
+ \|T_0(s,\cdot)\|_{L^2_g}&\le C\|V(s)\|_{H^{1/2}}
+ \label{funk}
+\end{align}
+for every interval $I$. The transverse estimate loses an
+arbitrarily small positive derivative.
+
+Here is the computation. For a scalar field $D$ let $D_m(g)$
+denote the $m$-th Fourier coefficient of $D(q_g(u))$.
+Rotation averaging gives
+\[
+ \int|D_m(g)|^2\dd g=\sum_{\ell\ge0} c_{\ell m}\|D^{(\ell)}\|_2^2,
+ \qquad c_{\ell m}=\widehat{\mathcal P_\ell(\cos u)}(m)
+\]
+with $\mathcal P_\ell$ the Legendre polynomial normalized at
+one and $D^{(\ell)}$ the spherical degree. Indeed the rotation
+average of the two-point product for degrees $\ell,\ell'$
+is a function of the scalar product alone and a Laplace
+eigenfunction separately in each variable. Distinct degrees
+give zero and the regular zonal solution of degree $\ell$ is
+the Legendre polynomial times the diagonal value. Factoring
+the generating function
+$(1-ze^{iu})^{-1/2}(1-ze^{-iu})^{-1/2}$ gives
+$c_{\ell m}=d_{(\ell+m)/2}d_{(\ell-m)/2}$ with
+$d_j=4^{-j}\binom{2j}{j}$, zero for inadmissible indices.
+These are nonnegative, sum to one and satisfy
+\[
+ \sum_m m^2c_{\ell m}=\ell(\ell+1)/2,\qquad
+ \sum_m |m|c_{\ell m}\asymp\ell\quad(\ell\ge1).
+\]
+The first identity is the second derivative at zero from the
+Legendre equation. For the second use $|m|\le\ell$.
+Since $d_j\le C(1+j)^{-1/2}$, the coefficients for
+$|m|\le\ell/2$ are at most $C/(1+\ell)$. Consequently
+\[
+ c_{\ell0}+\sum_{m\ne0}c_{\ell m}/|m|
+       \le C\log(2+\ell)/(1+\ell).
+\]
+For each nonzero $m$, Plancherel in $p$ gives factor
+$2\pi/|m|$ on the squared time norm of a coefficient
+integrated against $e^{imps}$. Different $m$ are orthogonal
+by right rotation of $g$ around $e_3$, including for each
+fixed Cartesian component of the torque. In \eqref{linear}
+one also has the factor $m^2$ from the longitudinal derivative.
+For \eqref{transverse} and \eqref{funk} the three torque
+components are rotation derivatives preserving degree and
+their squared norms sum to $\ell(\ell+1)\|V^{(\ell)}\|_2^2$.
+For \eqref{funk} use the bound on $c_{\ell0}$ without the
+logarithm. This proves all three estimates, first for finite
+angular sums and then by approximation, for example by
+rotation smoothing and Fourier summation. On bounded $p$
+intervals the limit agrees with direct integration by
+Fubini and the exponential bound.
+
+\subsection*{Controlling the deflection}
+Fix $b=\gamma/(2(3+\gamma))$ and $\kappa=b/10$. Put
+\[
+ N=\|e^{2\kappa|s|} V\|_{L^2_s H^{1/2+b}},\qquad
+ D=\int_\R e^{2\kappa|s|}\|V(s)\|_{C^2}\dd s .
+\]
+We will use
+\begin{equation}\label{interp}
+       N\le C A^{1-b}M^b,\qquad D\le C A^b M^{1-b}.
+\end{equation}
+For $N$ interpolate at each time between $H^{1/2}$ and
+$H^{3/2}$ and use H\"older in time, with $2\kappa<b$.
+For $D$, smoothing at radius $r$ in finitely many charts
+bounds the $C^2$ norm by
+$C(r^{-3}\|V\|_2+r^\gamma\|V\|_{C^{2,\gamma}})$ by
+Cauchy--Schwarz and the H\"older modulus of second derivatives.
+Optimizing, then decreasing the exponent on $\|V\|_2$ to
+$b$, gives the second bound since $2\kappa<1-b$.
+In particular $DN\le C M A$.
+
+Prescribe incoming $P_-=pn$ and free phase $q^0(s)=q_g(ps)$.
+There is a unique orbit approaching it in the past. For
+instance write $K=P-pn$ as the past torque integral, and
+solve $q'=pn\times q+K\times q$ with the free rotation
+propagator on a sufficiently early half-line. In the integral
+equation for $q$ the Lipschitz constant on a bounded ball
+is $O(M e^s)$ there, extending the torque to a neighborhood
+of the sphere. The limits give the constraints by conservation.
+Continue uniquely on finite intervals. For $p=0$ this
+prescribes a rest point. Denote
+\[
+ K^0(s)=\int_{-\infty}^s T(u,q^0(u))\dd u,\quad
+ C_0(s,g)=\int_{-\infty}^s T_0(u,g)\dd u,\quad
+ R(s)=K(s)-K^0(s),\quad Q=q-q^0 .
+\]
+Thus $|K|\le CM$ and
+$|R(s)|\le C\int_{-\infty}^s\|V(u)\|_{C^2}|Q(u)|\dd u$.
+We prove
+\begin{equation}\label{deflect}
+ \sup_s e^{-\kappa|s|}\|Q(s)\|_*\le C N,\qquad
+ \sup_s\|R(s)\|_*\le C DN .
+\end{equation}
+
+Use the orthogonal propagator $O(s,u)$ for $P\times$ along
+the true orbit. The exact equation
+$Q'=P\times Q+(K^0+R)\times q^0$ gives three integrals.
+For $K^0-C_0$ use \eqref{transverse} on the past half-line
+at $u$. Its norm is at most $C_b N e^{2\kappa\min(u,0)}$.
+After integration up to $s$ the cost is $C(1+|s|)N$.
+For $C_0$ one cannot use this argument because it is
+independent of $p$. For $|p|\le1$ use \eqref{funk} directly,
+with $\|C_0(u)\|_{L^2_g}\le C N e^{2\kappa\min(u,0)}$
+by Cauchy--Schwarz. For $|p|>1$ use that
+$C_0\times q^0$ is along $n$. Its scalar component is a
+linear combination of $\cos(pu),\sin(pu)$ with coefficients
+linear in $C_0$ in the fixed frame. In
+$\int_{-\infty}^s O(s,u)(C_0(u)\times q^0(u))\dd u$
+integrate those factors by parts once. Since
+$|\partial_u O(s,u)n|=|P(u)\times n|\le CM$, the bound is
+\[
+ \frac{C}{|p|}\left(|C_0(s)|+
+ \int_{-\infty}^s (|T_0(u)|+M|C_0(u)|)\dd u\right).
+\]
+This is square integrable in $p$ on the indicated range and
+costs $C(1+|s|)N$ for $M\le1$.
+
+For the remaining term first restrict every data norm to
+$|p|\le H$ so $X_H=\sup_s e^{-\kappa|s|}\|Q(s)\|_{*,H}$
+is finite. Its cost after multiplication by the time weight
+is at most
+\[
+ C X_H e^{-\kappa|s|}
+ \int_{-\infty}^s(s-u)\|V(u)\|_{C^2}e^{\kappa|u|}\dd u
+ \le C_\kappa D X_H .
+\]
+Absorb for small $M$ and let $H\to\infty$. The integral for
+$R$ now proves \eqref{deflect} including the limit at infinity.
+
+\subsection*{The small-speed endpoint and absorption}
+Let $\Delta P=K(+\infty)$. For $|p|\ge1$ we have
+$|\Delta P|\le C D$. We claim $|\Delta P|\le C D |p|$
+for $|p|\le1$. Speed transmission gives $\Delta P(0,g)=0$.
+For detail, compare two parameters $p,\tilde p$ at the same
+frame and use the free rotating coordinates
+$r_p(s)=\rot_n(-ps)q_p(s)$, $r_p(-\infty)=g e_1$.
+Here $\rot_n$ is rotation about $n$. The equation is
+$r_p'=(\rot_n(-ps)K_p)\times r_p$. Write
+$a(s)=\|V(s)\|_{C^2}$, $d=|p-\tilde p|$ and
+$Y=\sup_s e^{-\kappa|s|}|r_p-r_{\tilde p}|$.
+Then
+\[
+ |K_p(u)-K_{\tilde p}(u)|
+ \le C\int_{-\infty}^u a(v)
+              (Y e^{\kappa|v|}+|v|d)\dd v .
+\]
+Use the orthogonal propagator for the first rotating equation
+in the difference. The additional rotation error costs at
+most $C |u|d\int_{-\infty}^u a(v)\dd v$ in its right side.
+Integrating to $s$, multiplying by $e^{-\kappa|s|}$ and
+interchanging integrals gives $Y\le C_\kappa D(Y+d)$,
+since the extra polynomial factors are absorbed by the
+exponential margins. Hence $|\Delta P(p)-\Delta P(\tilde p)|
+\le C D d$, proving the claim.
+
+Finally $\|\Delta P/\max(1,|p|)\|_*\le C N$ by
+\eqref{transverse}, \eqref{funk}, \eqref{deflect} and
+square integrability of $1/\max(1,|p|)$. For $p\ne0$ speed
+transmission says
+\[
+       \mathcal L V=-n\cdot R(+\infty)-|\Delta P|^2/(2p) .
+\]
+The two estimates on $\Delta P$ bound the last term in
+$\|\cdot\|_*$ by $C DN$. Thus \eqref{linear} and
+\eqref{interp} imply $c A\le C M A$, proving
+Theorem~\ref{rig} for small enough $M$.
+
+\section{The stellar limit through zero angular momentum}
+We prove the bounded-ratio part of Theorem~\ref{main}.
+Pass to a subsequence on which $\sigma=B/\delta^2\to\sigma_0$
+in $[0,K]$. Work first on an arbitrary compact band
+$E_c<E_a\le E\le E_b<e_0$, with fixed larger interior bands
+for estimates. The drift of $E,L$ is $O(B/\delta)=O(\delta)$
+on the whole time line for test particles starting there.
+This follows by stopping at the larger collar and integrating
+$\dot E=v\cdot(F_f-F_*)$ and $\dot L=x\times(F_f-F_*)$.
+
+\paragraph{Exact input.}
+For all particles of this band at sufficiently small $j$ we use
+\begin{equation}\label{input}
+                   |L(+\infty)|=|L(-\infty)|.
+\end{equation}
+This is the interior-band step in Section~8 of \cite{XIX}.
+To specify the dependence, streaming vanishes there and matching
+the distribution gives equal limiting energies by monotonicity
+of $G$. On the subset with both limiting momenta nonzero
+the particle labels are locally symplectic since the corresponding
+tails stay off the center. Conjugacy of the stellar flows and
+torus periods give an integer transformation of the two actions.
+The central expansion on action rays first fixes $2I+j$ and
+then $j^2$ by the nonzero quartic term of the stellar potential.
+Volume and continuity extend the equality to zero momentum.
+We use this result as stated there, including its thin-band
+margins. The stronger unweighted spatial derivative norm of
+Theorem~8 of the revised \cite{XVII} is not required here.
+
+\paragraph{A regular chart.}
+Let $T_r$ be the radial period, $\pi+jH$ the apsidal angle,
+$\nu=\pi/T_r$ and $a=H/T_r$. These are smooth in $E,j^2$
+near the interior diameter band, $a(E,0)>0$ and
+$\partial_E\nu(E,0)<-c<0$. Indeed the two squared turns
+are simple there, the central potential is analytic in
+squared radius, and the divided differences for the period
+and excess angle in Section~2 of \cite{XIX} give the signs.
+Write $q\in S^2$, $L\perp q$, let $r_+$ be the outer turn
+and put $\tau=\theta/\nu$. With $\Phi$ the stellar flow,
+\begin{equation}\label{chart}
+ (x,v)=\exp(-\tau a[L]_\times)
+     \Phi_\tau(r_+ q,L\times q/r_+),\qquad
+       [L]_\times u=L\times u .
+\end{equation}
+The rotation acts on both components. Use $\theta$ modulo
+$2\pi$ with $(\theta+\pi,-q,L)\sim(\theta,q,L)$.
+Under stellar evolution $\dot\theta=\nu$,
+$\dot q=a L\times q$, $\dot L=0$. The description is smooth
+through $L=0$. In fact $E,L$ recover the invariants, the last
+outer turn recovers the angle modulo $\pi$ locally by the
+implicit function theorem (radial acceleration there is
+strictly negative), and undoing the finite rotation recovers
+$q$ up to the stated identification. This works through
+central passage by using Cartesian flow and a locally chosen
+nearby turn, without evaluating a radial phase at $x=0$.
+For nonzero small $j$ there is exactly one outer turn per
+radial period. At zero the signed oscillation gives the same
+identification. On this double cover the phase measure is
+comparable to $\dd E\dd\theta\dd q\dd^2L$ in local tangent
+frames with bounded inverse chart derivatives. Here $\dd^2L$
+is plane area. We can lift trajectories continuously, since
+the two choices differ by the fixed deck transformation.
+
+Set $\ell=L/\delta$ and $s=\delta t$. On $|\ell(0)|\le C_0$
+we have a uniformly enlarged bounded range of $\ell$ by drift.
+On bounded scaled intervals the exact motion satisfies
+\begin{equation}\label{true}
+ q'=a(E(0),0)\ell\times q+O(\delta),\qquad
+ \ell'=\sigma\, b_s(x),\qquad b_s(x)=-x\times\nabla P_s(x).
+\end{equation}
+The direct perturbation of the $q$ equation is $O(B/\delta)$
+by the inverse chart. The torque is uniformly Lipschitz
+in $x$, with norm $O(e^{-|s|})$ by \eqref{env}, since
+$|x||\nabla^2 P_s|\le C e^{-|s|}$.
+
+\paragraph{Averaging without a time modulus.}
+At zero momentum write the position as $X_0(E,\theta,q)=
+r(E,\theta)q$ with signed $r$. Set
+\[
+ U_\eps(s,E,q)=\frac1{2\pi}\int_0^{2\pi}
+                      P_s(X_0(E,\theta,q))\dd\theta .
+\]
+It is even in $q$. Its torque $-q\times\nabla_{S^2}U_\eps$
+is the corresponding mean of $b_s(X_0)$. We justify
+replacement by this mean in the time integral of $b_s(x(s))$
+in $L^1$ over initial data with measure
+$\dd E\dd\theta\dd q\dd^2\ell$, uniformly over endpoints
+on compact intervals. This measure is comparable to phase
+volume divided by $\delta^2$, including near $\ell=0$.
+
+On scaled blocks of length at most $h=\sqrt\delta$ restart
+at the true point at one end. The difference from free motion
+on that block costs at most $C B(h/\delta+(h/\delta)^2)
+=O(\delta)$ in phase by the linear stellar derivative bound
+of Section~6 of \cite{XVI}, applied to the intermediate flow.
+In the free torque replace $L$ by zero in the chart, freeze
+$q$ at the restart point and keep the exact free angle
+$\theta+\nu(E,j)(s-s_{\rm start})/\delta$. This costs
+$O(\delta+h)$ in the integrand by \eqref{chart} and bounded
+$\ell$. In the desired mean freezing $q$ costs $O(h)$ by
+\eqref{true}, and using the restart energy instead of $E(0)$
+costs $O(\delta)$.
+
+For the mean-free part expand $b_s(X_0)$ in $\theta$.
+At fixed $q,\ell$ each nonzero mode $l$ has phase frequency
+$l\nu(E,\delta|\ell|)/\delta$ with derivative of magnitude
+at least $c|l|/\delta$ in $E$. The integrand and its energy
+derivative are bounded uniformly by the Lipschitz torque
+and finite chart bounds. For an energy-independent coefficient
+Plancherel in time and change of frequency give $L^2_E$
+cost $C\sqrt{\delta/|l|}$ times its block $L^2_s$ norm.
+Write the actual coefficient as its value at the lower
+energy plus the integral of its derivative up to $E$.
+For each integration point apply that same bound on the
+remaining energy interval. Minkowski and Parseval in the
+restart $\theta$ give $C\sqrt{\delta h}$ for the joint
+$L^2$ norm on the enlarged restart box. Volume preservation
+transfers the $L^1$ estimate to the original box. The lift
+adds at most the fixed covering multiplicity. Summing over
+$O(1/h)$ blocks gives $O(\sqrt{\delta/h}+\delta+h)=o(1)$.
+This works in both directions from zero. Finite time nets
+and a bounded integrand give convergence in the mean of
+the supremum over endpoints.
+
+\paragraph{Compactness and passage.}
+The functions $P_s(r\,\cdot)$ have $C^{2,\alpha}(S^2)$
+norm at most $C r e^{-|s|}$ and radial supremum Lipschitz
+constant $C e^{-|s|}$. For each $0<\gamma<\alpha$ interpolation
+therefore gives a common radial modulus in $C^{2,\gamma}$
+with the same time factor. Extract limits of time primitives
+of these traces on compact intervals in $C^{2,\gamma}$,
+uniformly in radius. This uses compactness on the sphere and
+equicontinuity in time and radius. The limit is the primitive
+of a measurable trace $\mathcal P(s,r,\cdot)$ with the same
+bounds. Indeed take scalar derivatives in time on countably
+many radii and chart points for the functions and their first
+two angular derivatives. Bounds on all difference quotients
+over time intervals pass to a common full-measure set there.
+Extend in space by the uniform moduli and identify the
+derivatives by integrating on chart segments, or by compactness
+of the time difference quotients. This gives the claim on
+all radii simultaneously. Write $U(s,E,q)$ for the signed
+diameter average of this limit. The time primitives of
+$U_\eps$ and their angular derivatives converge to the
+corresponding primitives for $U$, uniformly on the bands.
+
+Freeze $q(s)$ in the mean on a fixed fine time partition,
+use primitive convergence, then refine, using the uniform
+speed bound. Together with the preceding averaging and
+Gronwall this gives convergence in mean, uniformly on
+bounded scaled times, to
+\begin{equation}\label{limit}
+       q'=a(E,0)\ell\times q,\qquad
+       \ell'=-\sigma_0 q\times\nabla_{S^2} U(s,E,q)
+\end{equation}
+with the initial $q,\ell$ and fixed initial energy $E$.
+The same proof gives convergence of the integrated torque
+itself, without its factor $\sigma$. The exponential bounds
+extend this last assertion to both infinite tails.
+
+\section{Continuation from the center}
+At all finite indices divide the exact identity
+$|\ell(+\infty)|^2-|\ell(-\infty)|^2=0$ by $2\sigma>0$.
+Passing to the limit using the torque integrals yields
+\begin{equation}\label{transmission}
+      \int_\R \ell(s)\cdot
+        (q(s)\times\nabla_{S^2}U(s,E,q(s)))\dd s=0 .
+\end{equation}
+For example write $\ell(s)$ as its initial value plus
+$\sigma$ times the signed torque primitive and expand the two
+endpoint squares before passing. This avoids any assertion
+of strong convergence of instantaneous torques. The result
+holds first almost everywhere in the initial box and then
+everywhere by continuous dependence on data and energy on
+finite intervals and uniform tails. Exhaust all compact bands
+and bounded momentum boxes. The double-cover sign causes
+no restriction since $U$ is even.
+
+Subtract the spherical mean and write the remainder as
+$U^\circ$. At $\sigma_0=0$ the paths are free. Taking
+$\ell=p n/a(E,0)$ with $p\ne0$ shows by \eqref{transmission}
+that $\mathcal L U^\circ=0$ at every such speed.
+Equation \eqref{linear} gives $U^\circ=0$ at every energy
+as a function of time up to null sets.
+
+At $\sigma_0>0$ put $P=a(E,0)\ell$ and
+$V_E=a(E,0)\sigma_0 U^\circ$. This is precisely
+\eqref{rotor}, with speed transmission by \eqref{transmission}.
+In the weighted norm defining $M$, $E\mapsto V_E$ is
+continuous on the interior energy interval, by the radial
+modulus above, the finite signed chart and continuity of $a$.
+It tends to zero at $E_c$ since the outer turn shrinks to zero
+and $a(E,0)$ stays bounded by the central series. Thus the
+set of energies where $V_E=0$ in this norm is nonempty
+by Theorem~\ref{rig}, relatively closed by continuity and
+relatively open by applying that theorem again near any
+zero. Connectedness proves the assertion everywhere. Only
+this continuation uses the common family of stellar energies.
+
+Use a common full-measure set of times by first taking a
+countable dense set of energies. For every such time and
+direction $q$ the even mean-free trace $w(r)=(\Pi\mathcal P)
+(s,r,q)$ therefore satisfies
+\[
+ \int_0^{U_*^{-1}(E)}\frac{w(r)}{\sqrt{E-U_*(r)}}\dd r=0
+                         \qquad(E_c<E<e_0).
+\]
+This is the time average along the signed diameter after
+removing a positive normalization. Integrate in $E$ from
+$E_c$ to $E'$ against $(E'-E)^{-1/2}$. Fubini gives
+$\pi\int_0^{U_*^{-1}(E')}w(r)\dd r=0$, with absolute
+integrability by the same computation for $|w|$. Hence
+$w=0$ by continuity, up to the surface. Primitive convergence
+now gives weak convergence against every fixed bounded
+measurable time test by step approximation on bounded intervals
+and the common tails. Uniform Lipschitz control in space
+makes it uniform on the closed ball. The Hessian bound gives
+compactness of gradients on compact annuli and the uniform
+gradient bound controls the central ball in $L^2$. This
+proves the new case of Theorem~\ref{main}.
+
+\section{The entire shrinking band}
+Individual frequency tests can miss a pulse spread across many
+frequencies. We now control their sum. Use the transform
+$\widehat D(\eta)=\int e^{i\eta s}D(s)\dd s$ in scaled time.
+The physical frequency is $\delta\eta$.
+\begin{theorem}[Band energy]\label{band}
+Under the same hypotheses, for every $c_\eps\downarrow0$,
+\begin{equation}\label{strong}
+ \int_{|\eta|\le c_\eps/\delta}
+       \|\widehat{\Pi P}(\eta)\|_{H^1(\mathcal D_*)}^2
+                       \dd\eta\longrightarrow0 .
+\end{equation}
+The same holds after multiplying $\Pi P$ by any fixed bounded
+measurable function of scaled time.
+\end{theorem}
+Thus any nonvanishing normalized even nonspherical force energy
+in scaled time must have a part at physical frequencies separated
+from zero. No restriction on the rate at which $c_\eps$ shrinks
+is imposed.
+
+\subsection*{A square integral of the fast error}
+Work on a fixed compact interior energy band with margins
+as above. Take the initial time to be zero. Introduce
+\[
+ \rho=ja(E,j),\quad p=\rho/\delta,\quad n=L/j,\quad
+ q=\mathbf e_n(\psi)
+\]
+where $\mathbf e_n$ parametrizes the oriented unit circle in
+the plane normal to $n$ by a local orthonormal frame.
+Here $p$ is positive. Cover the normals by finitely many
+smaller patches with fixed margins. In the free flow the
+scaled speeds of $(\theta,\psi)$ are $(\nu/\delta,p)$.
+Write $X,V_{\rm vel}$ for the chart position and velocity.
+Define
+\[
+ b_1=-V_{\rm vel}\cdot\nabla P_s(X),\qquad
+ b_2=-n\cdot(X\times\nabla P_s(X)),\qquad
+ \bar b_i=\av_\theta b_i.
+\]
+Thus in true motion $(E',j')=\sigma\delta(b_1,b_2)$ and
+$\bar b_1=\rho\bar b_2$ by the free derivative of $P_s$
+with time frozen. These averages are at the instantaneous
+coordinates. The symbol $b_i(s)$ below means evaluation on
+the true path unless a free path is specified.
+
+Let $P_0$ be sufficiently large, fixed independently of
+$\eps$, and $r_\eps\to0$. Measure initial data with
+$P_0\le p\le r_\eps/\delta$ using
+\[
+       \dd\mu=\dd E\dd p\dd n\dd\theta\dd\psi ,
+\]
+where angular measures are normalized. We prove
+\begin{equation}\label{fastband}
+ \sup_{t\in\R}\left\|\int_0^t(b_i(s)-\bar b_i(s))\dd s
+                       \right\|_{L^2(\mu)}=o(1)
+                    \qquad(i=1,2).
+\end{equation}
+The supremum is outside the norm. The claim includes infinite
+endpoints. The potentially growing length of the $p$ interval
+is the main issue.
+
+Divide into dyadic shells $\rho\in[r,2r]$, with
+$r\ge P_0\delta$ (truncate the last one). On each shell
+$j\asymp r$. The drift estimates keep these quantities
+comparable for the whole motion. The change in normal is
+$O(\delta/r)$, so one can stay within a frame patch.
+Phase volume on the shell is comparable to $r\delta\dd\mu$
+by \eqref{chart}, polar integration in its tangent plane
+and $\rho_j$ bounded above and below. Hence a block restarted
+on the actual flow can always be estimated on a fixed-factor
+enlargement with the same norm up to constants, by volume
+preservation.
+
+On a scaled block of length at most $h=\sqrt r$, write
+$M_I=\sup_I e^{-|s|}$. The free integral on any prefix
+has the bounds
+\begin{align}
+ \left\|\int (b_i-\bar b_i)_{\rm free}\dd s\right\|_2
+        &\le C M_I\sqrt{r h},\label{freefast}\\
+ \left\|\int (b_i)_{\rm free}\dd s\right\|_2
+        &\le C M_I\sqrt h .\label{freefull}
+\end{align}
+All norms until summation are on this shell. At fixed $p$,
+$\partial_E j=O(j)$, so $\partial_E\nu|_p<-c<0$.
+For the fast Fourier modes $(l,m)$ of $(\theta,\psi)$,
+$l\ne0$, the frequency $l\nu/\delta+mp$ therefore has
+energy derivative of magnitude at least $c|l|/\delta$
+for \emph{every} $m$. Both inputs have bounded energy
+derivatives at fixed $p$, with the block factor $M_I$.
+Indeed $|\partial_E X|_p\le C|X|$ because at $j=0$ the
+central passages $\theta=\pi/2\bmod\pi$ are independent
+of energy, $|X|\asymp j+\operatorname{dist}
+(\theta,\pi/2+\pi\mathbb Z)$, and chart derivatives through
+order two are bounded. These facts also follow by expanding
+\eqref{chart} at a diameter, where the speed is nonzero
+at the central passage and the transverse distance is bounded
+below by $j/|V_{\rm vel}|$. Use $|X||\nabla^2 P_s|\le C M_I$.
+The Plancherel argument of Section~3 with both initial
+angles gives $C M_I\sqrt{\delta h}$ at fixed $p$, hence
+\eqref{freefast} on an interval of length $O(r/\delta)$.
+
+For the means only nonzero $m$ occur since
+$\bar b_2=-\partial_\psi\av_\theta P_s(X)$.
+Both means and their $j$ derivatives at fixed $E$ are
+bounded by $C M_I$, by differentiating the torque and
+using $\bar b_1=\rho\bar b_2$. For each angle coefficient
+write its value at $j(E,\delta p)$ as the value at zero
+plus the integral of its $j$ derivative up to that value.
+For each fixed integration variable, the resulting indicator
+restricts the $p$ integral, and one can use Plancherel
+on the entire real line for $e^{imps}$. Parseval in
+$\psi$, followed by Minkowski over a $j$ range of length
+$O(r)$, gives $C M_I\sqrt h$, proving \eqref{freefull}.
+This proof also shows that replacing $j$ by zero in a
+free mean integral costs at most $C r M_I\sqrt h$.
+The same reasoning applies to any time interval with
+$M_I\sqrt h$ replaced by $\|e^{-|s|}\|_{L^2(I)}$.
+
+\paragraph{Why the free estimates survive a true restart.}
+For each block let
+\[
+ D_I=\max_{i=1,2}\sup_{\text{prefix }J\subset I}
+             \left\|\int_J b_i(s)\dd s\right\|_2 .
+\]
+Compare with the free flow from the actual block entry.
+Let $Z_I$ be the $L^2$ norm of the pointwise largest
+coordinate difference on the block, including the two
+lifted angle differences, normal, $E,j$, position and velocity.
+Then
+\begin{equation}\label{coordinate}
+      Z_I\le C h D_I+C h M_I\sqrt{\delta/r}.
+\end{equation}
+Indeed pointwise the changes of $E,j$ are $O(\delta h M_I)$,
+and that of $n$ is $O(\delta h M_I/r)$. Direct perturbations
+of the two angular speeds cost at most $C\delta M_I/r$
+by the smooth vector chart and the moving frame. Taking
+the norm costs at most $C\sqrt{r/\delta}$. For the changes
+of free speeds at the varying actions integrate
+$C(|\Delta E|+|\Delta j|)/\delta$ over the block.
+Minkowski and the exact equations give $C h D_I$.
+This uses integrals of prefix norms, with no interchange
+of a maximal function and a square integral. The chart
+itself has bounded derivatives on these patches.
+
+For the two inputs or their means the $L^2$ cost of
+replacing a true prefix integral by its free counterpart is
+at most
+\[
+             C M_I h(1+|\log r|) Z_I .
+\]
+Indeed the torque and its mean are Lipschitz in the
+coordinates with constant $C M_I$, and the same is true
+of the work mean by its formula. For work itself use the
+supremum bound on $\nabla P_s$ and the Hessian bound. If
+the position difference exceeds half the free radius,
+the trivial bound is already controlled by a constant
+times that difference divided by the free radius. Otherwise
+integrate the Hessian along the segment. The integral of
+the reciprocal free radius over a block is at most
+$C(h+\delta)(1+|\log r|)$ by the radial angle bound and
+free speed. This estimate is pointwise in the starting
+label and $h\ge\delta$.
+
+By \eqref{freefull} and \eqref{coordinate}, absorb the
+term $C M_I h^2(1+|\log r|)D_I$ to get
+$D_I\le C M_I\sqrt h$. Thus the true fast integral on
+one block has norm at most
+\[
+ C M_I\big(\sqrt{rh}+
+        h^2(1+|\log r|)(\sqrt h+\sqrt{\delta/r})\big).
+\]
+Summing along either half-line uses $\sum_I M_I\le C/h$
+on a regular mesh, with the last prefix allowed. The
+result is bounded by $C(r^{1/4}+\sqrt r(1+|\log r|))$.
+Even the sum of these bounds over the dyadic shells tends
+to zero as $r_\eps\to0$. This proves \eqref{fastband}.
+
+\subsection*{Keeping the slow angle nonlinear}
+Return to the full $\mu$ range and write
+$D_i(t)=\int_0^t b_i(s)\dd s$ and
+$D_*=\sup_{t\in\R}\|D_2(t)\|_{L^2(\mu)}$.
+It is finite for every fixed member. The fast estimate and
+$\bar b_1=\rho\bar b_2$ give
+\begin{equation}\label{energy}
+      \sup_t\|D_1(t)\|_2\le C r_\eps D_*+o(1).
+\end{equation}
+Indeed replacing $\rho(s)$ by $\rho(0)$ costs
+$O(\delta\sqrt{r_\eps/\delta})$ by drift and the time envelope.
+Write $\psi(s)=\psi_0+ps+\beta(s)$, $\beta(0)=0$.
+The true speed equation and \eqref{energy} imply
+\begin{equation}\label{beta}
+      \sup_s\|\beta'(s)\|_2\le C(D_*+1).
+\end{equation}
+Here the differentiated free speed costs
+$C(|E(s)-E(0)|+|j(s)-j(0)|)/\delta$ and the direct
+term is $O(e^{-|s|}/p)$, square integrable on the
+range. Constants are independent of sufficiently large $P_0$.
+
+In the mean torque freeze $E,j,n$ at the initial values
+while retaining the exact angle. In any integral the error
+in norm is at most
+$C(\sqrt{\delta r_\eps}+P_0^{-1/2})$ by the Lipschitz
+estimate and $|n(s)-n(0)|\le C/p$. For the frozen mean put
+\[
+   G(s,z)=\bar b_2(s,E,j,n,\psi_0+ps+z),\qquad
+   K_+(s,z)=-\int_s^\infty G(u,z)\dd u,\qquad
+   K_-(s,z)=\int_{-\infty}^s G(u,z)\dd u .
+\]
+Use $K_+$ on $s\ge0$, $K_-$ on $s\le0$. Uniformly in
+the indicated parameters,
+\begin{equation}\label{primitive}
+       \sup_z|\partial_z K_\pm(s,z)|\le o(1)e^{-|s|/2}.
+\end{equation}
+To verify this first replace $j$ by zero, at uniform
+cost $O(r_\eps)$ in the primitive. At zero the averaged
+potential is the signed diameter mean of $P_s$ restricted
+to the great circle. Each nonconstant angular mode $m$
+of this potential is tested against a half-line indicator
+and $e^{imps}$. For fixed $m$ its physical frequency
+$m\delta p$ tends to zero uniformly here. By
+Theorem~\ref{main}, already proved independently of this
+section, every such primitive tends uniformly to zero,
+since the monopole differentiates away and odd degrees
+cancel. This is uniform for bounded endpoints by a finite
+net, and at infinity by the tails. The angular $C^{1,\alpha}$
+bound on the mean torque follows by rotations of $X$ in
+the plane and \eqref{env}. Compactness in $C^1$ therefore
+gives uniform convergence of the derivative, including
+the replacement error at nonzero $j$. Interpolating with
+the exponential bound gives \eqref{primitive}.
+
+Integrate $G(s,\beta(s))-G(s,0)$ from zero to $t$ using
+the appropriate primitive. The endpoint difference has
+norm at most $o(1)e^{-|t|/2}\|\beta(t)\|_2$, and the integral
+term costs $o(1)\int e^{-|s|/2}\|\beta'(s)\|_2\dd s$.
+Since $\|\beta(t)\|_2\le C|t|(D_*+1)$, these are together
+$o(1)(D_*+1)$ uniformly. The integral of $G(s,0)$ has
+bounded norm by the free mean estimate, applied directly
+over the whole $p$ interval and time half-line or any prefix.
+Combining with \eqref{fastband} gives
+$D_*\le C+o(1)(D_*+1)$, hence $D_*\le C'$.
+Now \eqref{input} gives $\int_\R b_2(s)\dd s=0$ on
+every trajectory. Replacing $j$ by zero in the free
+mean integral costs $O(r_\eps)$ in norm by the derivative
+argument following \eqref{freefull}. Consequently
+\[
+ \limsup_{\eps\to0}
+ \left\|\int_\R\bar b_2(s,E,0,n,\psi_0+ps)\dd s\right\|_{L^2(\mu)}
+                         \le C P_0^{-1/2}.
+\]
+On $0\le p\le P_0$ the integrand after time integration
+tends uniformly to zero by the same angular argument as
+\eqref{primitive}. Use the product measure on these free
+parameters even at zero. Taking $P_0\to\infty$ proves
+vanishing on the full interval $0\le p\le r_\eps/\delta$.
+
+\subsection*{From diameter data to spatial energy}
+Write $D(s,r,q)=\Pi P_s(rq)$. For $m\ne0$ let $A_m D$ be
+the $m$-th angular coefficient on the oriented great circle
+of its signed diameter average at energy $E$. The preceding
+integral is the negative angular derivative of this average
+integrated along the rotating angle. Parseval in $\psi_0$
+therefore gives for each fixed $m\ne0$, taking $r_\eps=c_\eps$,
+\begin{equation}\label{abelband}
+ \int_{|\eta|\le c_\eps/\delta}
+  \|A_m\widehat D(\eta)\|_{L^2_{E,n}}^2\dd\eta\to0 .
+\end{equation}
+Indeed $\eta=mp$ costs the fixed factor $|m|$ and covers
+one half of this interval. Reversing the normal replaces
+$m$ by $-m$ up to a constant phase at each normal, and
+gives the other half. Frames can be chosen measurably
+across patches. The energy band in this assertion is any
+fixed compact interior band.
+
+Here are details justifying inversion with no uniform
+bound on the inverse Abel operator. Use the Hilbert
+space $\mathcal H$ of even, spherically mean-free
+$L^2(\dd r\dd q)$ traces on the stellar ball, with
+\emph{unweighted} radius. Each $A_m$ into the indicated
+band space is bounded. Great-circle averaging with a
+Fourier factor is bounded into $L^2_n$ by Jensen and
+rotation invariance. The remaining kernel up to bounded
+factors is $\mathbf1_{U_*(r)<E}/\sqrt{E-U_*(r)}$.
+Both integrals in the Schur test are bounded on an
+interior energy band since the turning radius is away
+from zero. The joint null space over all nonzero $m$
+and a countable exhausting set of bands is zero. Indeed
+the diameter average is constant along almost every
+great circle. For an $L^2$ function this forces
+constancy on the sphere by the rotation computation in
+Section~2, since $1-c_{\ell0}>0$ for $\ell\ge1$.
+The mean is zero. Abel inversion as in Section~4 holds
+also almost everywhere by Fubini and integrability in
+$\dd r\dd q$, giving the assertion.
+
+Thus finite sums of adjoint images are dense in
+$\mathcal H$. By \eqref{abelband} and Plancherel, the
+orthogonal time projection $Q_\eps$ to the band satisfies
+$\|\la Q_\eps D,h\ra_{\mathcal H}\|_{L^2_s}\to0$ for
+each fixed $h\in\mathcal H$. The traces $e^{|s|}D(s)$
+range in a precompact set of $\mathcal H$ by their uniform
+Lipschitz bound. Project onto a fixed finite-dimensional
+space approximating that set to arbitrary precision.
+The error has small $L^2_s\mathcal H$ norm also after
+$Q_\eps$, proving $\|Q_\eps D\|_{L^2_s\mathcal H}\to0$.
+
+To reach spatial $H^1$ note that the same set is precompact
+there by the annular Hessian bound and the small central
+volume. Equivalently, approximate it uniformly in $H^1$
+by finite-rank maps continuous from $\mathcal H$ to $H^1$.
+For detail choose a finite net in $H^1$, approximate its
+elements by smooth functions, then take the $H^1$ projection
+onto their span. Each coefficient functional can be
+approximated in $(H^1)^*$ by $L^2_x$ pairings since the
+embedding $H^1\hookrightarrow L^2_x$ is injective and the
+adjoint has dense range. These pairings are continuous on
+$\mathcal H$ by bounded radius. Applying the resulting
+finite-rank map before time projection and using contraction
+on the error proves \eqref{strong}.
+
+Finally approximate any fixed bounded time multiplier in
+$L^2(e^{-2|s|}\dd s)$ by finite sums of exponentials.
+Their density follows by Fourier uniqueness for the weighted
+integrable product with a putative orthogonal element.
+For each fixed exponential just enlarge $c_\eps$ by the
+absolute shift times $\delta$. The error is small in
+$L^2_s H^1_x$ by the envelope. This proves Theorem~\ref{band}.
+
+\section{What this costs a return}
+For instance, let $c_\eps\downarrow0$. For each fixed $k_1$
+the conclusion holds uniformly over $|\xi|\le c_\eps$ by
+selecting an offending sequence otherwise. A proposed pulse
+with a nonvanishing even nonspherical coefficient against a
+fixed scaled time window in that frequency range cannot be
+an exact return within \eqref{env}. This includes a stationary
+distortion on that scale. Theorem~\ref{band} also rules out spreading a positive fraction
+of the normalized energy in this sector over any number of
+carriers in a shrinking band. It leaves open fixed
+nonzero physical frequencies, the radial and odd parts,
+and excursions larger or longer than the assumed envelope.
+The exact transmission input is essential here. No new
+phase jump estimate at the width $j=O(\delta)$ is inferred.
+
+\begin{corollary}[Changes on a fixed physical clock]\label{lag}
+Write $G_s=-\nabla\Pi P_s$ on the stellar ball. If
+$\liminf_{\eps\to0}\int_\R\|G_s\|_2^2\dd s>0$, then for
+every fixed physical duration $T>0$
+\[
+ \liminf_{\eps\to0}\frac1T\int_0^T\!\int_\R
+           \|G_{s+\delta t}-G_s\|_2^2\dd s\dd t>0 .
+\]
+\end{corollary}
+\begin{proof}
+Theorem~\ref{band} implies
+$\lim_{c\downarrow0}\limsup_{\eps\to0}
+\int_{|\delta\eta|\le c}\|\widehat G(\eta)\|_2^2\dd\eta=0$,
+by choosing a diagonal sequence otherwise. Thus some fixed
+$c>0$ leaves positive energy outside this interval in the
+lower limit. The averaged squared difference has Fourier
+multiplier $2(1-\sin(T\delta\eta)/(T\delta\eta))$ on the
+energy, bounded below by a positive number there.
+Apply Plancherel.
+\end{proof}
+This test concerns the actual field in a fixed frame. A rapid
+rigid rotation can contribute to it. It is neither a shape
+gap modulo rotations nor an assertion about repeatedly visiting
+two shapes on one trajectory.
+
+There is a separate, local link to actual growing solutions.
+Use a branch satisfying the spectral and pairing assumptions
+of \cite{XIX}, normalized to unit field energy norm as in
+Theorem~4 of the revised \cite{XVI}. Set the angular exponent
+in \eqref{env} at most $\min(1,k-1)/4$. For each fixed
+streaming and chosen mode the strengthened remainder in that
+theorem bounds the nonlinear force error in $\mathcal X$
+by $C_\eps (|b|e^{\delta t})^{1+\eta_\eps}$ on its past
+tail, with $\eta_\eps>0$, where $b$ is the leading coefficient.
+The spatial $C^{1,\alpha}$ norm bounds $\mathcal X$ by
+restriction to spheres of bounded radius. Lemma~8 of
+\cite{XIX} controls the linear force uniformly. Hence the
+past comparison in Corollary~2 there holds with a common
+constant up to some positive extrapolated amplitude for
+each member, by making the relative remainder at most one.
+On this interval, truncated also at $|b|e^{\delta t}\le
+K'\delta^2$, that corollary excludes a phase reflection for
+all sufficiently small streaming. The nonlinear tail cutoff
+may be arbitrarily small relative to $\delta^2$. This gives
+neither an envelope through a fixed fraction of that scale
+nor a trajectory with repeated absolute departures.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{XVI} Project manuscript, \emph{Instability of
+counterrotating stellar equilibria}, Forward XVI, revised copy,
+Sections 2, 6 and 8.
+\bibitem{XVII} Project manuscript, \emph{Long passages near a
+counterrotating star}, Forward XVII, revised copy, Theorem 8.
+\bibitem{XIX} Project manuscript, \emph{Can a weak rotating
+pulse return the same star?}, Forward XIX, especially Sections
+2, 3 and 8, Lemma 8 and Theorem 10. The original digest is
+pinned in this package.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,318 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.98in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,mathrsfs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1C5463}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Kinetic transport}
+\fancyhead[R]{\small\color{ink}Observable harmonics on a single orbit family}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\,d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\emergencystretch}{1.6em}\raggedbottom
+
+\newcommand{\Om}{\Omega}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\half}{\tfrac12}
+\newcommand{\ph}{\varphi}
+\newcommand{\bF}{\overline F}
+\newcommand{\rd}{\mathrm{rig}}
+\newcommand{\lin}{\mathrm{lin}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\hypersetup{pdftitle={A transport estimate for resolving an orbital echo}}
+\begin{document}
+\begin{center}
+{\LARGE\color{ink}\bfseries A transport estimate for resolving an orbital echo\par}
+\vspace{6pt}
+{\large What can be inferred if every angular harmonic is measured?\par}
+\vspace{4pt}
+{\small Companion calculation for verification \quad $\cdot$ \quad December 2026}
+\end{center}
+
+\noindent
+A third interaction can reach an echo even when each of the
+three inputs individually would be detected too late. We prove
+two estimates that avoid expanding in the number of interactions.
+They concern a shear with velocity-independent, angle-dependent
+acceleration. In this system the earlier density readings control
+a triangular region of Fourier space. For impulses, if initially this region is empty and all these
+readings vanish, a specified Fourier atom on the edge reaches
+its echo with unchanged modulus. Both the forcing and the
+observations in this model differ from those for a star.
+No assertion about stellar evolution uses this note.
+
+\section{A triangular region controlled by the measurements}
+
+Fix $d>1$, $D=d-1$, an integer $n\ge1$, and put $m=nD$.
+On $\TT\times\R$ consider
+\begin{equation}\label{transport}
+ \partial_s h+\xi\partial_\theta h+A(s,\theta)\partial_\xi h=0,
+                      \qquad 1\le s\le d .
+\end{equation}
+First take smooth real $A$ and Schwartz data, possibly complex.
+Write $g_a(s,y)$ for the Fourier transform with exponential
+$e^{-\ii(a\theta+y\xi)}$, normalized angle measure and ordinary
+velocity measure. With $A_j$ the angular coefficients,
+\begin{equation}\label{eq}
+ (\partial_s-a\partial_y)g_a
+                  =-\ii y\sum_b A_{a-b}(s)g_b .
+\end{equation}
+The quantity $g_a(s,0)$ is the $a$th harmonic of the density.
+Free motion keeps $y+as$ fixed. Use $r=-y/(d-s)$ for $s<d$,
+so $dr/ds=(r+a)/(d-s)$ along each free line.
+Define the three norms
+\begin{align*}
+ M&=\sup_{1\le s<d}\left(\sum_a
+                     \int_{0<r<n}|g_a(s,y)|^2\dd y\right)^{1/2},\\
+ I^2&=\sum_a\int_{\substack{0<-y/D<n\\ a-y/D\ge0}}|g_a(1,y)|^2\dd y,
+ \qquad
+ E^2=\sum_{a\ne0}|a|\int_1^d|g_a(s,0)|^2\dd s.
+\end{align*}
+Thus $I$ counts just the initial values that move towards larger
+$r$ or stay at fixed $r$. The initial values heading towards the
+observation line are unknown. There is no term for data entering
+the region through $r=n$. One cannot omit the positive modes
+from $E$: with zero force a packet of positive mode starting just
+above $y=0$ enters the region with $I=0$.
+
+\begin{theorem}\label{continuous}
+One has $M\le C(I+E)$ with $C$ depending only on
+$n$ and $B=m\sqrt D\|A\|_{L^2_s L^\infty_\theta}$.
+If $\Lambda=m\int_1^d\|A\|_\infty\dd s<1$, one can take
+$C=(1-\Lambda)^{-1}$.
+\end{theorem}
+
+\begin{proof}
+From a point of the region follow the free line backwards if
+$r+a\ge0$ and forwards otherwise. The sign remains unchanged
+since $(r+a)(d-s)$ is constant. In both directions $r$ is
+nonincreasing, and the line ends at $s=1$ in the set for $I$
+or at $y=0$ in $(1,d)$. In the forward case $a<0$,
+in the backward crossing case $a>0$. For the continuous
+norm endpoint coincidences may be ignored.
+At a fixed starting time the endpoint values cost at most
+$I+E$ in $\ell^2_a L^2_y$ by translation in $y$ for the
+initial end, and by $|\dd y|=|a|\,\dd s_{\rm hit}$ for the
+observed end. This works on any subset of the region.
+For the source integral use Minkowski. At any intervening
+time $u$ the map to that slice is a translation for each
+$a$, restricted to lines still active. There $|y|\le m$,
+and convolution in \eqref{eq} has operator norm
+$\|A(u)\|_\infty$ by Parseval. This gives $M\le I+E+\Lambda M$.
+
+For arbitrary $B$ divide each half of each unit interval
+in $0<r<n$ into strips of width at most
+$h_0=1/(16(1+B)^4)$, taking equal pieces with the least
+possible number. Work from small to large $r$. Denote by
+$M_<$ and $M_c$ the norms as in $M$ on all earlier strips
+and on the current one, respectively. Call the one mode
+$a$ nearest to $-r$ on this half-interval slow. The other
+modes satisfy $|r+a|\ge1/2$ and spend at most $2Dh_0$
+in time on the current strip before leaving it or reaching
+their endpoint. Bound their joint norm $F$ by
+\[
+ F\le H+2\sqrt{h_0} B M_c,\qquad H=I+E+B M_< .
+\]
+Indeed at any fixed starting time the two directions of the
+integration on the strip use in total a time range of length
+at most $4Dh_0$. Use Cauchy--Schwarz there and the full
+time range on the earlier strips. For the slow mode absorb
+its diagonal coefficient $-\ii y A_0$ in a phase of modulus
+one. Its norm is then at most $H+B F$, since only the other
+modes enter its source on the current strip. Hence
+$M_c\le(2+B)H+2(1+B)\sqrt{h_0} B M_c$. The last coefficient is
+at most $1/2$. Iterating over finitely many strips proves
+the estimate. Strip boundaries have zero measure.
+\end{proof}
+
+\section{A Fourier atom on the edge}
+
+Replace the smooth force by any finite list of kicks at
+$1<s_1<\cdots<s_J<d$. At $s_i$ translate $\xi$ by
+$u_i(\theta)$, real with absolutely summable Fourier
+coefficients of sum of moduli $b_i$. Between kicks the
+motion is free. We use plane waves
+$e^{\ii(a\theta+y\xi)}$ with complex coefficients
+$g_a(s,y)$ on a countable set of pairs $(a,y)$ and finite
+sum of squared moduli. These coefficients are defined directly,
+without assuming an integrable physical density.
+Free motion sends $(a,y)$ to $(a,y-a\Delta s)$. For each
+$y$ present at a kick the angular series obeys
+\begin{equation}\label{jump}
+ G^+(\theta)=e^{-\ii y u_i(\theta)}G^-(\theta),\qquad
+ G^\pm=\sum_a g_a(s_i\pm,y)e^{\ii a\theta}.
+\end{equation}
+Both operations preserve the square sum. One can equivalently
+start with finite sums of waves and complete in that norm.
+
+Define $M,I$ as before with counting measure for $y$,
+including both limits at kicks in $M$. Use
+$E^2=\sum_{a\ne0}\sum_{1<s<d}|g_a(s,0)|^2$.
+These are crossing amplitudes, with one term per crossing,
+regardless of speed. The trace is unambiguous at kicks
+by \eqref{jump}. It has finite norm since each free line
+of nonzero mode crosses at most once per free interval.
+We include in $E$ all crossings in the open interval only.
+Assume $g_a(1,0)=0$ for $a>0$ to exclude inflow at launch.
+Write $c=g_{-n}(1,-m)$ and $c'=g_{-n}(d,0)$.
+
+\begin{theorem}\label{atom}
+There is a finite constant $C$ depending only on $n,d$,
+the kick times and $b_i$, such that
+\[
+ M\le C(I+E),\qquad
+ |c'-e^{\ii\Phi}c|\le 2M\sum_i(e^{m b_i}-1),
+ \qquad
+ \Phi=\sum_i n(d-s_i)(u_i)_0 .
+\]
+If $m\sum_i\|u_i\|_\infty=\Lambda<1$, take $C=(1-\Lambda)^{-1}$.
+In particular for $I=E=0$ the boundary atom survives with its
+full modulus for any strengths and any finite number of kicks.
+\end{theorem}
+
+\begin{proof}
+For the smallness statement repeat the free line argument.
+The endpoint map to a crossing preserves counting measure
+on each mode because the initial $y$ on a time slice is
+determined by the hit time. Each jump contributes at most
+$m\|u_i\|_\infty M$, using
+$|e^{-\ii y u_i}-1|\le m\|u_i\|_\infty$ and Parseval.
+At a particular kick only one time direction is used by
+lines starting at a common time, taking one-sided values there.
+
+Here is a proof for arbitrary sizes. At an interior event
+$(s_i,y)$ put $k=\lceil-r\rceil$. The known halves of
+the two series will be the incoming coefficients $a\ge k$
+and outgoing coefficients $a<k$. They determine both other
+halves by bounded linear maps in angular $\ell^2$. Indeed
+write $u_i=u_-+u_0+u_+$ by strict frequency signs and mean.
+Equation \eqref{jump} is equivalent to
+\begin{equation}\label{factor}
+ e^{\ii y u_+}G^+=e^{-\ii y u_0} e^{-\ii y u_-}G^-.
+\end{equation}
+On indices $a<k$ the left side is known. On the right
+subtract the contribution from $a\ge k$. The multiplier
+$e^{-\ii y u_-}$ preserves $a<k$ and is invertible there
+with inverse $e^{\ii y u_-}$. This recovers $G^-$, then
+$G^+$. All multiplier norms are bounded by $e^{m b_i}$
+by the absolutely convergent exponential series. The
+same reconstruction works simultaneously in square sum
+over any set of $y$ at the same kick.
+
+To justify that the indicated halves can be obtained from
+the endpoints, trace each known coefficient back or forward
+one free interval towards decreasing $r$, stopping at
+$y=0$ or $s=1$ if encountered. If it reaches another kick
+at positive $r$, repeat the reconstruction there. There
+is a uniform finite bound on this recursion even for
+countably many frequencies. Indeed let $\Delta$ be the
+least time spacing including endpoints. For a step from
+one kick to the next with $|r+a|\ge1/2$, the decrease of
+$r$ is at least $\Delta/(2D)$ by the free line equation.
+There are at most $2nD/\Delta$ such steps on a path.
+For all other steps the mode is the nearest integer
+to $-r$. Their time direction is fixed as long as $r$
+remains in a given half-unit interval, with an integer
+included on the side using backward time. At an exact
+integer a stationary line is traced backwards. A run
+with fixed direction takes at most $J$ steps. Since
+$r$ never increases, the half-interval can change at
+most $2n$ times. Thus all paths terminate.
+For a norm bound at each level, split the sets of known
+coefficients by direction and by endpoint or next kick.
+The free maps to each slice are injective on mode-frequency
+pairs, as is the crossing map to mode-time pairs.
+Taking the sum of the bounds for these finitely many
+parts, then the multiplier bounds, gives a finite constant
+times $I+E$ by induction on the maximum remaining depth.
+Equivalently one can apply the recursion to the entire
+family of interior frequencies on one time slice at once,
+retaining separate copies when two branches reach the
+same kick. The first step from a non-kick time adds at most
+one free interval. This proves the first inequality.
+
+At $y_i=-n(d-s_i)$ take coefficient $-n$ in \eqref{factor}.
+Besides the two boundary values only outgoing modes
+$a<-n$ and incoming modes $a>-n$ enter. Each of these
+halves has square norm at most $M$ by taking a short free
+step forward or backward, respectively, into $0<r<n$.
+For infinite halves first use any finite subset and then
+take the supremum. The sum of moduli of the nonconstant
+coefficients of either exponential with one strict sign
+is at most $e^{m b_i}-1$. Thus the boundary value changes
+by the indicated phase with error at most
+$2(e^{m b_i}-1)M$. Its free line stays at $r=n$ up to
+time $d$. Adding the errors proves the second inequality.
+\end{proof}
+
+\section{A third interaction and an earlier observation}
+
+For an explicit example take positive integers $n,m$,
+$d=1+m/n$, $p=n+m$, and start with the single wave
+$e^{\ii m(\theta-\xi)}$. Take
+$1<s_1<s_2<s_3=s_1+s_2-1<d$.
+Apply kicks of harmonics $-p,-p,+p$ respectively,
+with complex coefficients $h_1,h_2,h_3$ and their
+conjugate modes to give real kicks. Track the indicated
+monomial, treating $h_i,\bar h_i$ as independent.
+The first-order crossing from each $-p$ is at $d s_i>d$.
+Yet the three indicated harmonics end in $(-n,0)$ at $d$.
+Just before their respective kicks the velocity frequencies
+on this path are
+\[
+ -m s_1,\qquad -L,\qquad -n(d-s_3),\qquad L=p s_1-n s_2>0 .
+\]
+Thus the coefficient of $h_1 h_2 h_3$ is
+$-\ii m s_1 L\,n(d-s_3)$ by \eqref{jump}.
+
+The first two factors already give a crossing of mode
+$-(2p-m)$ at
+\[
+ t_2=\frac{p(s_1+s_2)}{2p-m},\qquad s_3<t_2<d .
+\]
+The inequalities follow from $s_3<d$ and $1+s_3=s_1+s_2$.
+Its coefficient is $-m s_1 L$. To erase it add an impulse
+of harmonic $-2p$ at $b=(s_1+s_2)/2$ with coefficient
+$-\ii(s_1 L/b)h_1 h_2$ and the conjugate harmonic.
+It contributes $+m s_1 L$ at this earlier crossing.
+After that impulse the corresponding free line agrees with
+the two-input line from $s_2$ onward. Hence the correction
+also cancels the entire cubic coefficient at $d$.
+This computation concerns the specified monomials.
+Theorem~\ref{atom} uses all crossings and all orders.
+
+\paragraph{Relation to the stellar question.}
+Write $x$ for the stellar radial frequency. Near $x_0$
+use $\xi=T(x-x_0)$, time $s=t/T$ and angle
+$\theta=\theta_{\rm orb}-t x_0$. The free shear is
+exact and the winding has the displayed phase at $s=1$.
+In the perturbed motion the $\xi$ acceleration is
+$T^2\Omega_E w (F_f-F_*)$, evaluated at the current
+orbital radius. It depends also on $\xi$ and angular
+momentum, and the angle has its own direct forcing.
+Even a very small space-time norm of the physical field
+does not directly give a bounded $B$ in Theorem~\ref{continuous}.
+Poisson measures sums of orbital coefficients integrated
+in the actions. The estimate for a fixed family of earlier
+tests in the main manuscript does not give the full
+crossing norm here. A transfer would have to address
+all three issues. This note establishes no extra
+confinement time or nonlinear stellar force bound.
+\end{document}

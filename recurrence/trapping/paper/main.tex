@@ -1,0 +1,1304 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.94in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15566B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\color{ink}The first return}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dz}{\dd z}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\Om}{\mathcal O}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\Fz}{F_*}
+\newcommand{\fb}{\bar f}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\CC}{\mathcal C}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\scal}{\mathfrak b}
+\newcommand{\del}{\delta}
+\newcommand{\nn}{\mathbf n}
+\newcommand{\HHs}{\mathsf H}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\rot}{\operatorname{Rot}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\Dt}{\mathcal D}
+\begin{document}
+\begin{center}
+{\small\color{ink}\textsc{Forward problem XIX \quad / \quad 13 December 2026}}\\[7pt]
+{\LARGE\bfseries Can a weak rotating pulse return the same star?}\\[5pt]
+{\large A particle obstruction at the square of the growth rate}
+\end{center}
+\begin{abstract}
+We consider a three-dimensional compact gravitating star with weak
+counterrotation. A growing quadrupole has frequency of order $\eps$
+and growth rate $\delta$ of order $\eps^3$. We prove an obstruction
+to a first global return with force envelope $B e^{-\delta|t|}$,
+$B=O(\delta^2)$, in a specified spatial norm. The growing mode projection, divided by the time envelope
+$e^{-\delta|t|}$, would have to be $o(B^2/\delta^2)$ throughout.
+A visible projection instead forces a phase mismatch of order at
+least $B$ with every returning history in the same envelope. No temporal profile
+or convergence to a rescaled waveform is assumed. The proof uses a
+layer of nearly radial particles in every orbital plane. Matching
+the phase distributions would force a limiting particle system
+to transmit every momentum in a
+forced circle problem. An argument using Hopf rigidity eliminates
+that force. A quantitative estimate for the remaining fast motion
+allows one to test the original nonlinear equation against the
+growing mode. The result leaves larger excursions, loss of regularity
+and recurrence of general confined solutions open.
+\end{abstract}
+
+\section{What is excluded}
+For attractive Vlasov--Poisson in three dimensions put
+\[
+\begin{gathered}
+ U_f=-|x|^{-1}*\rho_f,\quad \rho_f=\int f\dd v,\quad F_f=-\nabla U_f,\\
+ \partial_t f+\{f,|v|^2/2+U_f\}=0,\quad
+ \{a,b\}=a_x\cdot b_v-a_v\cdot b_x .
+\end{gathered}
+\] Fix a compact isotropic Lane--Emden
+star without a point mass,
+\[
+ E=|v|^2/2+U_*(|x|),\quad G(E)=a_0(e_0-E)_+^k,\quad
+ 1<k<7/2,\quad e_0<0,\quad U_*=U_{G(E)} .
+\]
+Use $L=x\times v$, $j=|L|$, $J=L_3$ and
+\begin{equation}\label{ref}
+ \fb=G(E)+\eps w(E,j)J,\qquad \int w j^2\dz=0,\quad z=(x,v).
+\end{equation}
+The fixed real weight is smooth with compact support on regular
+interior actions, extended by zero. For small $\eps>0$ this is a nonnegative steady
+state with the original field and zero total spin.
+
+Write $D=\{\cdot,E\}$, $\Phi_t$ for its characteristic flow.
+Here is the precise finite spectral input, as in Proposition 12
+of Forward XVIII \cite{xviii}. Use a growing quadrupole $h$ of
+order $m=2$ or $-2$, with
+\begin{equation}\label{branch}
+ (\lambda+D)h=\{V,\fb\},\quad V=U_h=v_2(r)Y_{2m},\quad
+ \lambda=\delta-i\omega,\quad
+ \delta\asymp\eps^3,\qquad\omega\asymp\eps .
+\end{equation}
+We take $h$ continuous and supported in $E\le e_0$. Normalize
+by bounded field energy $\|\nabla V\|_2\le C$ and assume
+\begin{equation}\label{dual}
+\begin{gathered}
+ Q=\operatorname{diag}(1,-1,-1),\qquad R(x,v)=(Qx,-Qv),\\
+ g=-\int_0^\infty e^{-\lambda t} (V\circ Q)(X_*(t;z))\dd t,
+ \qquad \left|\int g h\dz\right|\ge c/\eps .
+\end{gathered}
+\end{equation}
+Here $X_*$ is the position component of $\Phi$. Pairings
+are bilinear. We take \eqref{branch}--\eqref{dual} as hypotheses
+to separate the new analysis from the earlier unrefereed
+construction with two separated populations. No assertion about
+an infinite spectrum is needed.
+
+For statements without spectral input take simply $\delta\asymp\eps^3$
+as the time scale parameter. Fix a thin negative collar $E\le e_1$, $e_0<e_1<0$, and a ball
+$|x|\le R_1$ containing its positions with a margin. For some
+fixed $0<\alpha<1$ measure the perturbing force by
+\begin{equation}\label{norm}
+ \|F\|_{\mathcal X}=\sup_{0<r\le R_1}
+ \left(\|F(r\,\cdot)\|_{C^{1,\alpha}(\mathbb S^2)}
+                         +r\sup_{|x|=r}|\nabla F(x)|\right).
+\end{equation}
+The angular norm acts on Cartesian components. Radial derivatives
+need not be uniformly bounded at the center across the sequence.
+Each individual solution below is classical, nonnegative and
+compactly supported on each bounded time interval.
+
+Use the normalized modal functional
+\[
+       \ell(u)=\int gu\dz,\qquad
+       \mathfrak a(u)=2\ell(u)/\ell(h).
+\]
+In particular $\mathfrak a(\operatorname{Re}(b h))=b$
+by axial order.
+
+\begin{theorem}[First return obstruction]\label{main}
+Along a sequence $\eps\downarrow0$ take two classical solutions,
+one on $t\le0$ and one on $t\ge0$, denoted together by $f$.
+Assume they tend uniformly to $\fb$ at their respective time
+ends, are supported there for sufficiently large $|t|$ in a
+fixed smaller negative collar and satisfy
+\begin{equation}\label{envelope}
+ \|F_f(t)-F_*\|_{\mathcal X}\le B e^{-\delta|t|},\qquad
+                 0<B\le K\delta^2 .
+\end{equation}
+If the jump $\mathcal J=\|f(0+)-f(0-)\|_{L^2_{x,v}}$ is
+$o(B)$ then, including both traces at zero,
+\begin{equation}\label{jump}
+ \sup_{t\in\R}e^{\delta|t|}|\mathfrak a(f(t)-\fb)|
+                          \le C\mathcal J+o(B^2/\delta^2).
+\end{equation}
+In particular a single full orbit with these limits and
+bounds has left side $o(B^2/\delta^2)$. For a full orbit
+a past collar suffices. No symmetry condition on the two
+solutions or uniform bound on temporal derivatives is imposed.
+\end{theorem}
+
+\begin{corollary}[One-sided test for a proposed crossing]\label{cross}
+Assume only the past hypotheses in Theorem~\ref{main}.
+If $\sup_{t\le0}e^{-\delta t}|\mathfrak a(f(t)-\fb)|\ge c_0B$
+for fixed $c_0>0$, the phase $L^2$ distance of its endpoint
+to every future history as above is at least $c B$ for
+sufficiently small $\eps$. In particular, consider a branch
+\begin{equation}\label{incoming}
+ f(t)-\fb=\operatorname{Re}(b e^{\lambda t}h)+
+                          o_{C^0}(e^{\delta t})\quad(t\to-\infty).
+\end{equation}
+At a proposed time $t_*$ suppose
+\[
+ \|F_f(t)-F_*\|_{\mathcal X}\le C |b| e^{\delta t}\quad(t\le t_*),
+ \qquad 0<|b|e^{\delta t_*}\le K'\delta^2 .
+\]
+Uniformly for fixed $C,K'$ and sufficiently small $\eps$,
+\[
+ \inf_{\phi}\|f(t_*)-f(t_*)\circ R_\phi\|_{L^2_{x,v}}
+                           \ \ge\ c |b|e^{\delta t_*},
+\]
+where $R_\phi$ ranges over conjugates of $R$ by simultaneous
+axial rotations. For each reflection there is an open set
+of occupied labels with nonzero mismatch.
+\end{corollary}
+\begin{proof}
+A sequence violating the first assertion has $\mathcal J=o(B)$,
+so \eqref{jump} contradicts $c_0B$ since $B/\delta^2$ is bounded.
+For the second move $t_*$ to zero. Use the reflected history
+on the positive half, since $R_\phi$ reverses the equation and
+fixes $\fb$. The new coefficient has magnitude
+$A_*=|b|e^{\delta t_*}$. Taking the past limit at each fixed
+$\eps$ in \eqref{incoming} gives a weighted supremum at least
+$A_*$. Take $B=C' A_*$ with a common constant. The continuous
+difference changes sign upon interchanging a point and its
+reflection, giving the last claim.
+\end{proof}
+
+The coefficient $b$ depends on the time origin. It is the
+linear extrapolation from the infinite past, not the observed
+height of the nonlinear pulse. The envelope comparison on the
+entire past in Corollary~\ref{cross} is a substantive condition.
+We check below that the spatial norm is uniformly bounded on
+the normalized linear branch. We do not show that this control
+persists to a first crossing. Even in the indicated scaling
+the theorem allows a pulse amplified by a diverging factor
+relative to its extrapolated seed.
+
+The scale is motivated by the balance between a resonant
+libration frequency and a small growth rate. For background on
+trapping scales and their possible failure in Vlasov systems see
+\cite{bmy}. Our claim is a necessary condition for two-sided
+return. No saturation law is postulated. The proof consists of
+three steps. First a small phase mismatch forces small net work on a
+tube of particles with small angular momenta. Second its limiting dynamics
+in a moving resonance reduces to a forced circle. Third we
+use both the resulting cancellation and an estimate stronger
+than qualitative averaging to obtain \eqref{jump}.
+Theorem~\ref{range} gives a separate spectral consequence
+for exact returns using a cycle argument in the spirit of
+\cite{xvii}.
+
+\section{The small angular momentum tube}
+Throughout, constants may depend on the star, weight and fixed
+bounds. Put $E_c=U_*(0)$, $e=E-E_c$, $s=\delta t$ and
+\[
+       \sigma=B/\delta^2,\qquad d=B/\delta,\qquad
+       H(s)=e^{-|s|}.
+\]
+In exponentials involving time, $e$ denotes the exponential base. Let
+$W=U_f-U_*$, $F=-\nabla W$, $u=f-\fb$. Along the true
+characteristics
+\[
+       \dot E=v\cdot F,\qquad \dot L=x\times F .
+\]
+We join the two force histories at zero as a piecewise
+continuous imposed field. Particles pass continuously through
+time zero, and the trajectory map preserves volume, even
+when the phase values jump. The integral of the perturbing
+force on either half is at most $d$. By the collar margin all
+occupied orbits stay inside $E\le e_1$ on their own halves.
+In fact each positive particle lies in $E< e_0$ sufficiently
+far on its own tail since its value is conserved there and the
+convergence uniform. Thus $E\le e_0+C d$ on the support. The
+same drift bounds on both halves hold for test trajectories
+starting in that enlargement. For a full orbit the past alone
+suffices to obtain a collar for the whole trajectory.
+
+At time $s$ use the endpoint sign $\star=-$ on the past
+half and $\star=+$ on the future half. Pulling back the
+corresponding law gives
+\begin{equation}\label{transport}
+ u(t,z)=G(E_\star)-G(E)+\eps\big[w(E_\star,j_\star)J_\star-w(E,j)J\big],
+ \quad |u|\le C d H(s).
+\end{equation}
+Subscripts $\pm$ denote the limits of the invariants.
+Indeed the integrals of $|\dot E|,|\dot L|$ from the chosen
+end are at most $C d H(s)$. If $j$ is sufficiently small,
+\begin{equation}\label{tiny}
+          |u|\le C d H(s)(\sqrt e+d H(s)),
+\end{equation}
+since $|\frac{\dd}{\dd t}\sqrt{E-E_c}|\le C|F|$ in the
+integrated sense, and both streaming weights vanish.
+Most importantly, on trajectories in a fixed compact
+interior energy band with small $j$, both laws at zero
+are given by $G(E_\pm)$. As $|G'|$ is bounded below there,
+\begin{equation}\label{jumpE}
+    \|E_+-E_-\|_{L^2(\text{these labels at zero})}
+                          \le C\mathcal J .
+\end{equation}
+
+\subsection*{Stellar coordinates}
+For regular orbits denote the radial period by $T$, the
+apsidal advance by $\Delta$, and put
+\begin{equation}\label{freq}
+  \nu=\pi/T,\quad \rho=(\Delta-\pi)/T,\quad
+  \rho=j\,a(E,j),\quad \Omega=\omega/2 .
+\end{equation}
+We give the needed uniform facts. For $u_r=r^2$ write
+$U(u_r)=U_*(\sqrt{u_r})$ in this paragraph. Divide
+$2u_r(E-U(u_r))-j^2$ by $(u_r-u_-)(u_+-u_r)$ at the turns.
+The quotient $P$ is the probability simplex average at
+$u_-,u_+,u_r$ of $\pi\rho_*(\sqrt{u_r})+U'(u_r)/2$,
+by two divided differences and Poisson's equation. With
+$u_\theta=u_-+(u_+-u_-)\sin^2(\theta/2)$,
+\[
+ T=\int_0^\pi P(u_\theta)^{-1/2}\dd\theta,\qquad
+ a=\frac1T\int_0^\pi
+        \frac{P(u_\theta)^{-1/2}-P(0)^{-1/2}}{u_\theta}\dd\theta .
+\]
+Here $P(0)u_-u_+=j^2$. The simplex integrand is positive with
+strictly negative derivative bounded away from zero on this
+compact range. Indeed $U'=2\pi\int_0^1 y^2\rho_*(y\sqrt{u_r})\dd y$
+and the squared-radius density has negative derivative inside
+the star, including its central limit. Thus $a$ has a positive
+lower bound and $T_E(E,0)>c>0$ since the outer squared turn
+at $j=0$ grows with derivative bounded below.
+
+Both $T$ and $a$ extend with bounded second derivatives in
+$(E,j)$ for small $j$, even across the central circular boundary.
+Near the center the potential is analytic in squared radius
+by the integral equation for $U'$ (local iteration on a small
+complex disk where the density power is analytic). Symmetry
+in the two roots gives analytic dependence on their sum and
+squared difference, analytic functions of $(E,j^2)$ by the
+analytic quadratic preparation at the double root, or contour
+integration of the logarithmic derivative around both roots.
+Away from the center the turns are simple near $j=0$. The
+density is $C^2$ through the surface. For the divided quotient
+at $u_\theta=0$ one may first divide the numerator by
+$u_r-u_-$ locally there, using the analytic central potential,
+then divide by $u_+-u_r$ away from zero denominator. This
+justifies two parameter derivatives also for the difference
+quotient. The extensions give, in a fixed small tube,
+\begin{equation}\label{bounds}
+ \nu_E<-c,\quad \rho_j>c,\quad |\rho_E|\le C j,\qquad
+ \rho(E,j_c(E))=\Omega,\quad
+ j_c\asymp\eps,\quad |j_c'|\le C\eps .
+\end{equation}
+Here $j_c$ denotes the resonant momentum, never the circular
+one. The extended root is used only in estimates near the
+center. We take a thin enough collar throughout. On the rest
+of the occupied range $\pi<\Delta<2\pi$ with uniform upper
+margin. Indeed in azimuth the derivative of $1/r$ solves the
+oscillator equation with coefficient $1+4\pi r^4\rho_*/j^2$.
+Sturm comparison gives the strict upper bound, also by
+linearization at interior circular orbits. All occupied circular
+radii are strictly interior. Use compactness and the diameter
+limit, shrinking the exterior enlargement.
+
+We record a flow bound. On the collar,
+$\|D_z\Phi_t\|\le C(1+|t|)$. Indeed two periods are
+simultaneous rotation by vector $2TaL$. Differentiate
+an integer number of these double turns and a bounded
+time remainder, keeping the integer fixed at the point.
+The period and rotation vector have bounded first derivatives
+on regular points up to all degeneracies. For the remaining
+circular boundary use the signed square root of the drop
+from the maximum of $2u_r(E-U(u_r))-j^2$ as coordinate.
+That maximum as a phase function is nonnegative with
+bounded second derivatives, hence has locally Lipschitz
+square root by Taylor's inequality. The node derivative
+bounds in the period integrals suffice. Extend the bound to
+exceptional points by continuity of each fixed-time flow.
+
+\section{A quantitative estimate on true orbits}\label{averaging}
+It is important here that the width $\delta$ of the resonance
+is much smaller than its distance from the diameter. Put
+\[
+        y=(j-j_c(E))/\delta,\qquad \nn=L/j.
+\]
+Use any fixed tube $c_1\eps\le j\le c_2\eps$ and
+$e\ge C_0\eps$, choosing $C_0$ large enough below. Enlarge
+the tube by fixed factors when needed. On local patches of
+$\nn$ choose smooth orthonormal frames in the orbit plane.
+Let $z_a$ be apocenter on the first frame vector, with positive
+transverse velocity $j/r_+$. Use angles $\theta,\psi$ given by
+\begin{equation}\label{chart}
+ (X,V_{\rm vel})=\rot_{\nn}(\psi-\rho t_\theta)\Phi_{t_\theta}z_a,
+                 \qquad t_\theta=\theta/\nu .
+\end{equation}
+The rotation acts on both components. Both angles can be
+taken modulo $2\pi$, with the identification
+$(\theta+\pi,\psi+\pi)\sim(\theta,\psi)$. Their stellar
+velocities are $(\nu,\rho)$. Phase volume is
+$8\pi^2 jT\dd E\dd j$ times probability measure on normals
+and the two angles, by polar integration and
+$\dd r\dd v_r=\dd t\dd E$ on each radial leg. In particular
+on this tube it is comparable to $\eps\delta$ times
+\[
+                \dd\mu=\dd E\dd y\dd\nn\dd\theta\dd\psi
+\]
+where angular measures are normalized.
+
+We record the chart estimates with constants independent of
+the shrinking tube. The circular momentum is comparable to
+$e$ by the central expansion and compactness. Thus all these
+points remain separated from circular by taking $C_0$ large.
+With $k_0=j/e$, the position and velocity divided by $\sqrt e$
+are smooth functions of $e,k_0,\nn,\theta,\psi$ with uniformly
+bounded first two derivatives for $k_0$ small. Near the center
+this follows by rescaling the ODE, starting at the simple
+outer turn in rescaled coordinates. Elsewhere use the finite
+time formula \eqref{chart} and the smooth implicit outer turn.
+The two turns have $u_+\asymp e$, $u_-\asymp j^2/e$ by their
+equations. The sine substitution in the period formula gives
+\begin{equation}\label{size}
+ |X|\asymp\sqrt e\,(\kappa(\theta)+k_0),\qquad
+ \kappa(\theta)=\operatorname{dist}(\theta,\pi/2+\pi\mathbb Z).
+\end{equation}
+At fixed $y$, $|\partial_E k_0|\le C k_0/e$. At $k_0=0$
+the scaled position vanishes at the two central passages
+for every $e$. The bounds on mixed derivatives therefore
+give
+\[
+        |\partial_E X|\le C |X|/e,\qquad
+        |\partial_E V_{\rm vel}|\le C/\sqrt e .
+\]
+All energy derivatives here include the shift by $j_c(E)$.
+
+For a scaled time $s$ put $P_s(x)=(W(s/\delta,x)-
+W(s/\delta,0))/B$. Its gradient is bounded by $e^{-|s|}$
+and its Hessian by $C e^{-|s|}/r$. Consider the two inputs
+\begin{align}
+     b_1(s,z)&=-V_{\rm vel}\cdot\nabla P_s(X),&
+     b_2(s,z)&=-\partial_\psi P_s(X).
+                                                    \label{inputs}
+\end{align}
+They are the energy and $j$ derivatives per unit physical
+force amplitude. With $\langle\ \rangle$ denoting the
+$\theta$ mean at fixed other coordinates,
+\begin{equation}\label{mean}
+            \langle b_1\rangle=\rho\langle b_2\rangle,\qquad
+ \langle b_2\rangle=-\partial_\psi\langle P_s(X)\rangle .
+\end{equation}
+Indeed the stellar derivative is $\nu\partial_\theta+
+\rho\partial_\psi$. Each input and its $\psi$ derivative
+are bounded by $C\sqrt e\,e^{-|s|}$. Their energy derivative
+(for the inputs themselves) costs at most
+$C e^{-|s|}/\sqrt e$ by \eqref{size} and \eqref{norm}.
+
+\begin{lemma}[Fast oscillations]\label{fast}
+Let a trajectory $Z(r)$ be evaluated in scaled time $r$,
+with $Z(s_0)=z$. For $i=1,2$ write
+\[
+       J_i(I;z)=\int_I(b_i-\langle b_i\rangle)(r,Z(r))\dd r .
+\]
+Integrate over the tube above, with $E\le e_0+C d$ at $s_0$.
+For an interval $I$ of scaled length at most one, set
+$M_I=\sup_I e^{-|s|}$. Then, uniformly in the reference time,
+\begin{equation}\label{osc}
+   \int \frac{e^{-1/4}}{1+y^2}\,|J_i(I;z)|\dd\mu
+                \le C M_I\,o(\eps)
+\end{equation}
+where $e^{-1/4}$ in the weight means $(E-E_c)^{-1/4}$.
+The half-line from $s_0$ toward its own time end admits the same bound
+with $M_I$ replaced by $H(s_0)$ and another constant.
+\end{lemma}
+
+\begin{proof}
+Split into blocks of scaled length at most $h_0=\eps^{2/3}$.
+For each block restart on the stellar trajectory from the
+actual block entry. Across the entire history $E,j$ change
+by $O(d)$ and $y$ by $O(\sigma)$. Thus resetting preserves
+the indicated scales and normalized measures up to constants
+by volume preservation, on slightly enlarged sets. Near the
+lower energy boundary take $C_0$ large with room for this
+enlargement.
+
+First consider a free block of length $h'\le h_0$ at fixed
+$y,\nn$. Expand the mean-free input in angles, with modes
+$(l,m')$, $l\ne0$. Its phase velocity on the block is
+$\xi=l\nu+m'\rho$. At $j=j_c(E)+\delta y$,
+$|\partial_E\rho|\le C\delta |y|$, since the derivative
+along the resonant curve is zero and the functions have
+bounded second derivatives. Also $\partial_E\nu<-c$
+along each shifted curve for small $\eps$. For
+$|m'|\le c'/(\delta(1+|y|))$ with small $c'$ this gives
+$|\partial_E\xi|\ge c''|l|$.
+For a coefficient independent of $E$, Plancherel after
+the change to $\xi/\delta$ bounds the $L^2_E$ norm of its
+time integral with the oscillatory factor by $C\sqrt\delta$
+times its $L^2$ norm in block time. For the variable
+coefficients write their value at the lower energy plus
+the integral of their energy derivative up to $E$.
+For each integration point use the same estimate on the
+remaining energy interval. Minkowski, Parseval in the
+two angles, and $\int\dd E/\sqrt e<\infty$ give a bound
+$C M_I\sqrt{\delta h'}$ in joint $L^2$ of energy and
+angles. The interval for this argument can be the whole
+enlarged energy range. For shifted curves meeting the tube
+only on a subset, one may extend the integrand as follows.
+Use a smooth cutoff in $j/\eps$ equal to one on the enlarged
+tube and supported in a still wider positive tube. The
+additional energy derivative is bounded since
+$|j_c'|\le C\eps$. Frequencies use the smooth signed extension
+at small $j$, where $|j|\le C\eps$ on the whole range.
+The remaining high $m'$ terms cost at most
+$C M_I h'\delta(1+|y|)$ in the same norm by one $\psi$
+derivative. Free angular translations leave the norms unchanged.
+
+Next bound the replacement error. The stellar derivative on
+these bands is bounded by $C(1+|t|)$ uniformly: differentiate
+the preceding double-turn formula, using
+the bounded derivatives in $E,j$ and $\nabla j$ bounded,
+including the central range by the even extensions.
+Duhamel comparison by differentiating the intermediate flow
+composition therefore gives phase displacement at most
+$C B[(h_0/\delta)^2+h_0/\delta]\le C h_0^2$ within a block.
+The normal changes by at most $C\delta h_0/\eps$.
+For $b_1,b_2$ themselves use the gradient and Hessian
+bounds, separating $|X|\le C h_0^2$ from its complement.
+The pointwise difference costs at most
+\[
+ C M_I\left(h_0^2+\delta h_0/\eps+
+       \sqrt e\min(1,C h_0^2/|X_{\rm free}|)\right).
+\]
+The angular mean of the last term is bounded by
+$C h_0^2(1+|\log h_0|)$ by \eqref{size}.
+For the subtracted means use coordinates directly. The
+true angular speeds differ from the stellar speeds at the
+instantaneous actions by at most
+$C B(1/\sqrt e+\sqrt e/j)$ in physical time.
+Indeed resolve the normal first, at cost $C\sqrt e/j$
+per unit velocity impulse. In the plane the scaled map
+from $(E/e_{\rm ref},j/e_{\rm ref},\theta,\psi)$ to
+$(X,V_{\rm vel})/\sqrt{e_{\rm ref}}$ has uniformly bounded
+inverse derivative locally at $e_{\rm ref}=e$.
+Its entries are bounded by the preceding rescaling, and
+its determinant is bounded below by the planar phase measure
+$T\dd E\dd j$ times angular measure up to a constant.
+The moving frame costs at most a constant times the normal
+speed. Integrating and including the $O(Bh_0/\delta)$ action
+changes across a block gives angular errors
+$O(h_0^2+\delta h_0/\eps)$. In the mean of $b_2$, changes in
+$E,j$ cost at most $C M_I/\sqrt e$ per unit change.
+For the $j$ derivative this follows directly by differentiating
+the torque $X\times\nabla P_s$ before averaging, since
+$|\partial_j X|\le C/\sqrt e$. Normal and angle changes
+cost $C M_I$. Use \eqref{mean} also for $b_1$.
+
+Apply Cauchy--Schwarz in $E$ to the free estimates with
+$(E-E_c)^{-1/4}$, and integrate the comparison estimates.
+For clarity, the reinitialization maps the measure to a
+bounded multiple of the same measure in new coordinates.
+The weights are comparable since $e$ stays comparable and
+$y$ changes by $O(1)$. We can thus integrate on the full
+enlarged tube, including all angles at the entry.
+Summing at most $1+h_0^{-1}$ blocks, using
+$|y|\le C\eps/\delta$, bounds \eqref{osc} by $C M_I$ times
+\[
+  \sqrt{\delta/h_0}
+   +\delta\log(2+\eps/\delta)
+   +h_0^2(1+|\log h_0|)+\delta h_0/\eps=o(\eps).
+\]
+A sum over unit intervals proves the half-line statement.
+For instance on the future half the sum of the suprema on
+$[s_0+n,s_0+n+1]$ is $H(s_0)/(1-e^{-1})$.
+\end{proof}
+
+\section{A transmitted circle cannot be forced}
+We give the rigidity argument explicitly. The Riccati step is
+a form of the Hopf method of Bialy and Polterovich \cite{bp}
+and Bialy \cite{bialy}. In this application there is no
+time periodicity. The hypothesis is a scattering condition,
+so one first has to exclude folds of the incoming circles.
+
+\begin{lemma}\label{hopf}
+Let $A>0$, $b_0>0$ and consider
+\begin{equation}\label{circle}
+       q'=A p,\qquad p'=-b_0 U_q(s,q)
+\end{equation}
+on the circle of length $2\pi$, where $U$ is measurable
+in $s$, with $C^{2,\alpha}$ norm in $q$ bounded by
+$C e^{-|s|}$. If $p_+=p_-$ for every trajectory then
+$U_q=0$ almost everywhere in time, identically in angle.
+\end{lemma}
+\begin{proof}
+At either end the coordinates $(q-As p,p)$ have limits.
+The transformed vector field and first derivatives are
+bounded by $C(1+|s|)^2e^{-|s|}$, so both wave maps are
+$C^1$ area preserving diffeomorphisms. Indeed integrate
+the equations and their derivatives, with inverse maps
+obtained by prescribing the limits on small integral tails
+and continuing to finite time. If the second coordinate is
+unchanged, the scattering map is
+$(a,p)\mapsto(a+\chi(p),p)$ by its determinant. Thus
+$Y=\partial q(s)/\partial a_-$ solves
+\[
+       Y''=-A b_0 U_{qq}(s,q(s))Y,\qquad
+       Y(\pm\infty)=1,\quad Y'(\pm\infty)=0 .
+\]
+The endpoint estimates are uniform in the incoming coordinates
+by the transformed derivative bound.
+
+In particular all zeros are on a common compact interval.
+They are simple by uniqueness and finite in number by
+compactness. The number is locally constant by continuous
+dependence in $C^1$, hence constant. At large incoming
+momentum there are no zeros. To see this, on a fixed bounded
+interval write $q(s)=A p_-s+\gamma(s)$, with $\gamma$ uniformly
+Lipschitz there, taking its initial value modulo $2\pi$.
+The weighted forces have uniformly bounded integrals.
+Thus $U_{qq}(s,q(s))$ tends weakly to zero on that interval
+as $|p_-|\to\infty$. Pass to a subsequence with convergent
+$\gamma$, approximate in angle by trigonometric polynomials
+using the uniform H\"older modulus, and apply the
+Riemann--Lebesgue lemma to each nonzero frequency.
+The zero coefficient is absent. Any limiting $Y$ is affine
+by the equation and local compactness in $C^1$, hence one
+by the endpoint bounds. This also proves the claim on the
+common interval of possible zeros. Thus $Y>0$ everywhere.
+
+Along each orbit integration of $(Y'/Y)'$ now gives
+\begin{equation}\label{ricc}
+ \int_{\R}(Y'/Y)^2\dd s=-A b_0\int_{\R}U_{qq}(s,q(s))\dd s .
+\end{equation}
+Integrate over the strip $|p(0)|\le M$ with area measure.
+At fixed $s$ its image differs in area from $|p|\le M$
+by $o(1)$ as $M\to\infty$. In fact the momentum displacement
+is uniformly bounded and tends uniformly to zero for large
+$|p(0)|$ by the preceding oscillatory argument for $U_q$
+between $0$ and $s$. Use bijectivity also for the omitted
+part of the strip. The area of the symmetric difference is
+bounded independently of $M,s$. The integral over the
+straight strip is zero by periodicity. Dominated convergence
+in $s$ and monotone convergence on the left give $Y'=0$
+almost everywhere. By continuity in the data and time
+$Y=1$ on all orbits. The equation, area preservation and
+continuity in $q$ imply the result.
+\end{proof}
+
+\section{The limit of the torque}\label{limit}
+Use a fixed compact interior band of energies, bounded $y$
+and the full range of plane orientations and angles. At each
+time $s_0$ initialize true trajectories there. Define
+\[
+ q(s)=\psi(s)-\Omega s/\delta,\quad
+ p(s)=(j(s)-j_c(E(s_0)))/\delta,\quad p(s_0)=y.
+\]
+This $p$ freezes the resonant center. On bounded time intervals
+$E(s)=E(s_0)+O(d)$, $\nn(s)=\nn(s_0)+O(d/\eps)$,
+$|p(s)-y|\le C\sigma$. By \eqref{bounds} and the speed
+estimates in Lemma~\ref{fast},
+\begin{equation}\label{slow}
+ q'=a(E(s_0),0)p+o(1),\qquad p'=\sigma b_2(s,Z(s)).
+\end{equation}
+Indeed the error from energy variation in $\rho/\delta$ is
+$O(\eps d/\delta)$ and the direct angular speed error is
+$O(B/(\delta\eps))$. No assertion that the angular deviation
+is small over unlimited scaled time is needed.
+
+Let $X_0(E,\theta,\nn,q)$ be the position in \eqref{chart}
+at $j=0$. It traverses a signed diameter in direction $q$.
+For each fixed frame define the potential
+\begin{equation}\label{rot}
+  U_\eps(s,E,\nn,q)=
+  \left\langle P_s\big(X_0(E,\theta,\nn,q+\Omega s/\delta)\big)
+                                               \right\rangle .
+\end{equation}
+There is compactness of its time primitives on bounded sets,
+including the first two $q$ derivatives. To check this, the
+functions $r\mapsto P_s(r\,\cdot)$ are uniformly Lipschitz
+in radial supremum norm. Their angular $C^{2,\alpha}$ norms
+are bounded by $Cr e^{-|s|}$ by \eqref{norm}. Thus the
+quantities in \eqref{rot} and the indicated derivatives have
+common spatial moduli of continuity by interpolation, also in
+the normal in each smooth frame. The bounds carry the time
+factor $e^{-|s|}$. Extract primitives by Arzel\`a--Ascoli
+and a diagonal argument over compact bands and frame charts.
+Their time derivatives give a measurable limit $U$ with the
+same angle bounds and spatial moduli. More explicitly take
+derivatives first on a countable dense set for the three
+primitives, then extend by the difference bounds and integrate
+in angle to identify the derivatives. We also take a limit
+$\sigma\to\sigma_0$.
+
+On each fixed interval of scaled time the integrated difference
+\begin{equation}\label{collapse}
+ \int_I \big[b_2(s,Z(s))+U_q(s,E(s_0),\nn(s_0),q(s))\big]\dd s
+                  \longrightarrow0
+\end{equation}
+holds in $L^1(\dd\mu)$ over the indicated initial box. Indeed
+Lemma~\ref{fast} removes the fast part. The mean depends
+continuously and uniformly on position and angle by the
+bounds on the torque, including passage through the origin.
+Replace the instantaneous $E,j,\nn$ by the initial energy,
+zero momentum magnitude and initial normal in that mean.
+This gives exactly $-\partial_q U_\eps$ along the shifted
+angle up to a uniformly vanishing error. To pass from
+$U_\eps$ to $U$, freeze $q(s)$ on short intervals by
+\eqref{slow}, use convergence of primitives, then refine
+the partition. The convergence of these integrals is also
+uniform over endpoints in a bounded interval in $L^1$
+of the supremum, by finite time nets and boundedness.
+The change of variables from $\psi(s_0)$ to $q(s_0)$
+is a translation of a full angular period. We identify
+initial boxes by $q(s_0)$ in taking limits.
+
+The limiting equations are \eqref{circle} with
+$A=a(E,0)$, $b_0=\sigma_0$. By \eqref{slow}--\eqref{collapse}
+and Gronwall, the solutions converge in mean over the initial
+box, uniformly on fixed time intervals. All bounds here
+also apply at $\sigma_0=0$. We derive transmission even for the two
+separate histories. On each fixed box the phase volume is
+comparable to $\eps\delta\dd\mu$. At time zero the same
+particles have small $j$ and energies in a slightly enlarged
+compact interior band. Thus \eqref{jumpE} and volume preservation
+give
+\[
+ \left\|\int_{\R} b_1(s,Z(s))\dd s\right\|_{L^2(\dd\mu)}
+   \le C\frac{\mathcal J}{d\sqrt{\eps\delta}}
+           =o(\eps),
+\]
+since $\mathcal J=o(B)$, $B/d=\delta$ and
+$\delta\asymp\eps^3$. By Lemma~\ref{fast} on both halves,
+the same small bound holds in $L^1$ with $b_1$ replaced by
+its mean. Along this box $\rho=\Omega+O(\delta)$ uniformly
+over both halves by the drift bounds. Thus \eqref{mean}
+and $\Omega\asymp\eps$ imply
+\begin{equation}\label{transmit}
+    \int_\R b_2(s,Z(s))\dd s\longrightarrow0
+                                      \quad\text{in }L^1(\dd\mu).
+\end{equation}
+Truncating both tails
+costs at most $C e^{-M}$ outside $[-M,M]$. Therefore in
+the limiting circle problem
+\begin{equation}\label{trans}
+               \int_{\R} U_q(s,E,\nn,q(s))\dd s=0
+\end{equation}
+for all data. First obtain this for almost every point of
+the initial boxes, then use continuous dependence and the
+uniform tails. Exhaust the bounded ranges of $y$ and the
+interior energy bands. For $\sigma_0>0$, Lemma~\ref{hopf}
+forces $U_q=0$. For $\sigma_0=0$, the lines
+$q=q_0+a(E,0)y(s-s_0)$ in \eqref{trans} test every temporal
+frequency of every nonconstant angular Fourier coefficient,
+so Fourier uniqueness gives the same conclusion.
+In particular \eqref{collapse} gives, at each fixed $s_0$,
+\begin{equation}\label{meangone}
+ \int_{-\infty}^{s_0} \langle b_2\rangle(s,Z(s))\dd s
+                               \longrightarrow0
+\end{equation}
+in $L^1$ on every such box, including all initial angles. The same conclusion holds
+for the future half-line starting at $s_0$.
+Every sequence has this property by applying the argument
+to arbitrary subsequences.
+
+\begin{proposition}[An obstruction using the field only]\label{field}
+Assume \eqref{envelope} and the endpoint and confinement
+hypotheses of Theorem~\ref{main} with $\mathcal J=o(B)$. Fix an oriented plane,
+write $\mathbf e(q)$ for its unit direction at angle $q$,
+and take the antipodally even part of
+\[
+                 P_s\big(r\,\mathbf e(q+\Omega s/\delta)\big)
+\]
+in $q$. At each $0<r<U_*^{-1}(e_0)$ every nonconstant
+angular coefficient tends weakly to zero in scaled time
+against bounded tests. This holds for any
+$\Omega\asymp\eps$, with no mode assumption or restriction
+on other temporal frequencies.
+\end{proposition}
+\begin{proof}
+The same proof of \eqref{trans} works at this speed.
+The primitive compactness argument applies also to the
+unaveraged trace in the proposition. Its limiting even
+part has constant diameter average in angle at every
+interior energy for almost every time. For any nonconstant
+coefficient $w_0(r)$ this says
+\[
+      \int_0^{U_*^{-1}(E)}
+            \frac{w_0(r)}{\sqrt{E-U_*(r)}}\dd r=0 .
+\]
+Use a common full-measure set of times by continuity in
+energy. Integrating against $(E'-E)^{-1/2}$ gives
+$\pi\int_0^{U_*^{-1}(E')}w_0(r)\dd r=0$ by Fubini,
+which proves the assertion by continuity. Primitive
+convergence gives weak convergence on bounded intervals
+by approximation, and the common tails allow bounded tests
+on the whole line.
+\end{proof}
+
+Conversely, for an imposed sequence of potentials with the
+same force bounds and a nonzero weak even coefficient on some
+plane along a subsequence, the derivation gives an open-label
+obstruction, without Poisson's equation. After further
+extraction, \eqref{trans} fails on a box of initial data by
+continuity and the same inversion. Thus on a set of positive
+measure in the scaled coordinates
+$|j_+-j_-|\ge c d$ for all sufficiently late members by
+\eqref{collapse} and the tail bound. The limits of $j$ are
+continuous in the data for each member by uniform tail
+convergence, so a smaller strict inequality holds on an
+open set. In fact the work estimate just used gives
+$|E_+-E_-|\ge c'\eps d$ on a subset of positive scaled
+measure, by \eqref{mean} and Lemma~\ref{fast}. Its volume
+is at least $c''\eps\delta$ in phase space. This alone
+costs order $B$ in the phase norm in \eqref{jumpE}.
+
+\section{The energy remainder on the resonant tube}
+The work in the fast phase needs to be smaller than the
+factor $\rho=O(\eps)$ multiplying the torque in \eqref{mean}.
+This is the reason for the quantitative estimate in
+Lemma~\ref{fast}. Write $a_e=(E-E_c)^{-1/4}$.
+
+\begin{lemma}\label{tube}
+Use any fixed $0<c_1<c_2$ and $s_0\in\R$.
+On $c_1\eps\le j\le c_2\eps$, $E\le e_0+C d$,
+\begin{equation}\label{gain}
+ \int\frac{a_e}{1+y^2}|u(s_0/\delta,z)|\dd\mu
+                      = o(\eps d)
+\end{equation}
+at each fixed $s_0$. The bound is $C\eps d H(s_0)$
+uniformly in $s_0$. In the near-circular region the measure
+in this formula just uses the normalized torus angles off
+the measure-zero degeneracies.
+\end{lemma}
+\begin{proof}
+On $e<C_0\eps$, use \eqref{tiny}. The integral costs
+$O(d H(s_0)(\eps^{5/4}+d\eps^{3/4}))$. Elsewhere, the
+streaming term in \eqref{transport} vanishes and
+\[
+ |u|\le C d\left|\int_{s_0}^{\star\infty} b_1(s,Z(s))\dd s\right|
+\]
+by the Lipschitz property of $G$. The mean-free part costs
+$o(\eps d)H(s_0)$ in the integral by Lemma~\ref{fast}.
+For the mean use \eqref{mean}, with $\rho$ replaceable by
+its value at $s_0$ at cost $O(d)$ inside the integrand
+coefficient, since both actions change by $O(d)$.
+The contribution after division by $\eps d$ is bounded by
+an integrable weight times $C H(s_0)$. It vanishes on
+compact interior energy bands and bounded $y$ in integrated
+absolute value by \eqref{meangone}. Remove the cutoffs by
+integrability, including the thin layer above $e_0$.
+\end{proof}
+
+We also need a less precise gain away from this tube.
+\begin{lemma}\label{weak}
+At each fixed $s_0$, $\|u(s_0/\delta)\|_2=o(d)$.
+\end{lemma}
+\begin{proof}
+By \eqref{transport} the streaming change already costs
+$O(\eps d)$ in supremum. For the energy term it suffices
+to show that the time integral of $b_1$ from the chosen end
+tends to zero in $L^2$ on the occupied enlargement.
+Here $b_1=-v\cdot\nabla P_s(x)$ is defined everywhere.
+Truncate the distant scaled tail by the exponential bound.
+
+On $\mathcal O=\{E<e_0\}$ the inputs $b_1(s)$ range in a
+precompact set of $L^2$. Indeed use the uniform spatial
+bounds outside a small ball around zero and its small volume
+inside. Each input is orthogonal to $\ker D$ since it is a
+stellar derivative. The free group on this region has no
+nonzero point frequencies. In the angles its frequencies
+are integer combinations of $\nu,\rho$. The regular action
+domain is connected, and $T,\Delta$ are real analytic there
+by interior analyticity and simple turns. A combination
+constant on a positive-measure set would be constant
+throughout. At the diameter its limit is an integer
+multiple of $\pi/T(E,0)$, which cannot be a nonzero
+constant. The double cover only restricts the allowed integers.
+
+Consequently the free time averages on physical blocks of
+length $M$,
+\[
+           M^{-1}\int_0^M b_1(s(r),\Phi_r z)\dd r,
+\]
+tend to zero in $L^2(\mathcal O)$ uniformly over measurable
+choices of inputs as $M\to\infty$. To see this, use a finite net
+from the input set. For one net vector $b'$ and a coefficient
+bounded by one, the squared norm is bounded by
+$2M^{-1}\int_0^M|\la b',b'\circ\Phi_r\ra|\dd r$.
+This tends to zero by Cauchy--Schwarz and atomlessness of
+its spectral measure. Indeed the mean square correlation
+is a double spectral integral with time-averaged exponential
+tending to zero off the diagonal, which has product measure
+zero. Sum over the finite net, then decrease its mesh.
+
+For fixed $M$ reset to actual entries on each such block.
+The flow error relative to $\Phi$ tends uniformly to zero
+there by the force bound. The input composition error tends
+to zero in $L^2$ uniformly, by volume preservation and finite
+approximation by continuous tests on an enlarged compact set.
+The additional energy shell above $e_0$ at each entry has
+volume tending to zero. Sum the block bounds by the triangle
+inequality with scaled lengths $\delta M$ as factors. A
+final partial block costs $O(\delta M)$. Send $\eps$ to zero
+first, then $M$ to infinity and remove the tail truncation.
+\end{proof}
+
+\section{Testing the true solution against the growing mode}
+We make explicit two bounds on the spectral input. Use
+$\zeta=i\lambda=\omega+i\delta$. On the occupied set the
+quadrupole splits into its three orbital azimuths
+$l=0,\pm2$ about $\nn$. On a fixed orbit these components
+acquire factors $e^{il\Delta}$ after one radial period.
+They can be obtained by integrating the spatial harmonic
+over rotations about $\nn$ with weights $e^{-il\varphi}$.
+Each is bounded by $C|v_2(r)|$. The gradient energy
+normalization gives
+\[
+ |v_2(r)|\le C r^{-1/2},\qquad
+ \int_0^T |v_2(|X_*(t)|)|\dd t\le C a_e .
+\]
+The first inequality follows by integrating the radial
+derivative with weight $r^2$. For the second, $u_+\asymp e$
+and the sine substitution bounds the radius below by
+$c\sqrt e$ times the angle from pericenter on each leg.
+Uniform comparability of the outer squared turn follows
+also by comparing with the circular radius at energy $E$.
+
+For the reversed generator in \eqref{dual}, on the collar put
+\[
+ R_l=|1-e^{-\lambda T+i l\Delta}|^{-1},\qquad
+ d_\eps(E,j)=\delta+|j-j_c(E)|.
+\]
+Then $R_0\le C/\eps$. With our sign convention $R_{-2}$
+has the resonance. In a small fixed tube
+\begin{equation}\label{den}
+ R_{-2}\le C/d_\eps,\qquad R_2\le C/(\eps+j).
+\end{equation}
+Away from the tube both are bounded by the apsidal margins.
+In the forward generator using negative times the signs are
+interchanged. We now choose fixed $c_1,c_2$ so that outside
+$c_1\eps\le j\le c_2\eps$ the two nonzero channels cost at
+most $C/(\eps+j)$. These estimates follow by summing the
+geometric series, using \eqref{bounds}.
+
+\begin{lemma}[Normalization check]\label{normcheck}
+The hypotheses \eqref{branch}--\eqref{dual} imply
+$\|F_h\|_{\mathcal X}\le C$. Moreover $\|\nabla V\|_2$
+is bounded below by a positive constant.
+\end{lemma}
+\begin{proof}
+Write $g_+=\int_{-\infty}^0 e^{\lambda t}V\circ\Phi_t\dd t$.
+Then $h=\{g_+,\fb\}$, by commuting the bracket through
+the free integral and using \eqref{branch}. In particular
+the energy derivative term uses $Dg_+=V-\lambda g_+$.
+The other two terms involve $\{g_+,J\}=im g_+$
+and $\{g_+,j\}$, the generator of the three orbital
+azimuths. Their coefficients are $O(\eps)$ and supported
+on regular actions away from the resonance. Thus
+\begin{equation}\label{hb}
+ |h|\le C\left(r^{-1/2}+a_e+
+         {\bf1}_{c_1\eps\le j\le c_2\eps}
+                    \frac{\eps a_e}{d_\eps}\right).
+\end{equation}
+For the last contribution to the density take radial
+velocity $v_r$ and transverse speed $u_\perp$, with
+$j=r u_\perp$. When $r\ge C'\eps$ for sufficiently large
+$C'$, the derivative of $j-j_c(E)$ in $u_\perp$ is at
+least $r/2$. Use $u_\perp a_e\le C$. The velocity integral
+is at most $C\eps\log(2/\delta)/r$.
+For $r\le C'\eps$ the indicated tube forces
+$r\gtrsim\eps$, $u_\perp\gtrsim1$ and $e\gtrsim1$.
+Change $v_r$ to $E$ on each sign. At fixed $E$ the
+resulting integral in $u_\perp$ is bounded by
+\[
+ C\int_0^{u_{\max}}
+ \frac{(u_{\max}-u)^{-1/2}\dd u}
+      {\delta/\eps+|u-j_c(E)/r|}
+ \le C\sqrt{\eps/\delta},
+ \qquad u_{\max}=\sqrt{2(E-U_*(r))}.
+\]
+The bound follows by integrating on dyadic distances from
+$j_c(E)/r$, and is $O(1/\eps)$.
+Hence $r|\rho_h(x)|\le C$. The density is of degree two
+by Poisson's equation. The degree-two radial Green function
+$\min(r,r')^2/(5\max(r,r')^3)$ gives
+$|v_2'|+|v_2|/r\le C$ by splitting at $r'=r$.
+The radial equation gives $r|v_2''|\le C$, which suffices
+also for all the indicated angular norms.
+
+For the lower bound, the same geometric series bounds
+$|g|\le C a_e(\eps^{-1}+R_2+R_{-2})$. Equations
+\eqref{den}--\eqref{hb} give
+$\int |g h|\dz\le C/\eps$ for unit gradient energy norm.
+For the term with two small denominators use
+$\int_{c_1\eps}^{c_2\eps} j d_\eps^{-2}\dd j\le C\eps/\delta$
+and $\int a_e^2\dd E<\infty$. For the cross term with
+$r^{-1/2}$ use the time mean bound from the sine substitution.
+By homogeneity the bound is $C\|\nabla V\|_2^2/\eps$,
+proving the claim from \eqref{dual}.
+\end{proof}
+
+\begin{lemma}[Derivative of the dual generator]\label{dg}
+On each fixed scaled time slice,
+\begin{equation}\label{small}
+          \eps\int |u(s/\delta,z)|\,|\nabla_v g(z)|\dz
+                           =o(d),
+\end{equation}
+with uniform upper bound $C d H(s)$.
+\end{lemma}
+\begin{proof}
+All estimates may be restricted to $E\le e_0+C d$.
+On every regular orbit the expression for $g$ is a sum
+of the one-period integrals in the three channels divided
+by $1-e^{-\lambda T+i l\Delta}$, with an overall minus sign.
+These integrals are uniformly bounded by
+Lemma~\ref{normcheck}. Their derivatives are bounded by
+$C(1+1/j)$: differentiate the finite flow, the period,
+and the angular projection about $\nn$, whose derivative
+costs $C/j$. For clarity, first phase derivatives of $T$
+and $\Delta$ are uniformly bounded on the regular set.
+At small $j$ this follows from \eqref{freq}--\eqref{bounds}.
+At the other circular limits the two turns are a smooth
+symmetric pair in the signed square root of the drop
+from the maximum of $2u_r(E-U(u_r))-j^2$. The maximum
+is a nonnegative phase function with bounded second
+derivatives and hence has locally Lipschitz square root
+by Taylor's inequality. The node derivative bounds in
+the period integrals then suffice. Thus
+\[
+ |\nabla_v g|\le C\left((1+1/j)(R_0+R_2+R_{-2})
+               +\eps R_0^2+ R_2^2+R_{-2}^2\right).
+\]
+The extra $\eps$ uses differentiation of the denominator
+at $l=0$. The integral definition gives $C^1$ regularity
+for each fixed $\eps$ by the polynomial stellar derivative
+bound on the negative collar (the same double-turn proof).
+We only use the displayed estimate almost everywhere.
+
+For the static terms use Lemma~\ref{weak} and
+\eqref{transport} after truncating $1/j$, integrable
+against $j\dd j$. Outside the resonant tube both other
+terms after multiplication by $\eps$ cost at most
+$C\eps(1+|\log\eps|)$ in $L^1$, using
+$R_{\pm2}\le C/(\eps+j)$. Inside the tube the first-power
+terms cost $C\eps(1+|\log\delta|)$ in $L^1$ after that
+multiplication. The squared denominator there is bounded
+by $C/(\delta^2(1+y^2))$ including the nonresonant sign.
+Its contribution to \eqref{small} is at most
+\[
+  C\frac{\eps^2}{\delta}
+         \int\frac{|u|}{1+y^2}\dd\mu
+       =\frac{\eps^2}{\delta}\,o(\eps d)=o(d)
+\]
+by Lemma~\ref{tube}, since $a_e$ is bounded below on
+the collar. The same estimates give the uniform bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The functional $\ell(u)=\int gu\dz$ has dual eigenvalue
+$\lambda$. Indeed $(D-\lambda)g=V\circ Q$ and
+$\{g,\fb\}=h\circ R$ by anti-symplectic reversal.
+The two potential terms cancel by symmetry of the
+Newton kernel. Since $g$ has order $-m$,
+$\ell(\overline h)=0$. Exactly,
+\[
+ \frac{\dd}{\dd t}\big(e^{-\lambda t}\ell(u(t))\big)
+       = e^{-\lambda t}\int u(t)\{g,W(t)\}\dz .
+\]
+The left primitive tends to zero at the positive end.
+Its jump at zero is bounded by $C\mathcal J/\eps$.
+Indeed $\|g\|_{L^2(E\le e_0+C d)}\le C/\eps$ by the
+one-period formula, the bounded numerator and
+$\int j R_{-2}^2\dd j\le C(1+|\log\eps|+\eps/\delta)$.
+Integrate from the time of observation to positive infinity,
+including the jump only for observations on the past half.
+By Lemma~\ref{dg} and \eqref{envelope}, the continuous
+contribution to the left side of \eqref{jump} at scaled
+time $s$ is bounded by
+\[
+ C\frac{B d}{\delta}\,
+ e^{|s|+s}\int_s^\infty e^{-r-2|r|} k_\eps(r)\dd r,\qquad
+ k_\eps(r)=\frac{\eps}{d H(r)}
+              \int |u(r/\delta)|\,|\nabla_v g|\dz .
+\]
+The functions $k_\eps$ are uniformly bounded and tend
+pointwise to zero. The factor outside the integral involving
+$s$ is at most $e^{2\max(r,0)}$ on the integration region.
+Thus the weighted integrals tend to zero uniformly by
+domination by a constant times $e^{-|r|}$. The jump costs
+at most $C\mathcal J$ by \eqref{dual}, since $e^{|s|+s}=1$
+on the negative half. This proves \eqref{jump}.
+\end{proof}
+
+\section{Exact returns over a wider frequency range}\label{wide}
+With exact matching there is more information than the
+small work estimate. We give the consequence separately
+because it does not improve the jump scale in
+Theorem~\ref{main}. Denote by $\Pi$ antipodal averaging in
+space followed by subtraction of the spherical mean.
+This keeps all even degrees starting at two.
+
+\begin{theorem}[Low frequencies of a full return]\label{range}
+Under the full-orbit hypotheses of Theorem~\ref{main},
+with zero jump, let $\xi=\xi_\eps\to0$ and let $k_1$
+be any fixed bounded measurable time test. Form
+\begin{equation}\label{fourier}
+    V^\sharp_\eps(x)=\int_\R k_1(s)e^{i\xi s/\delta} P_s(x)\dd s .
+\end{equation}
+If $|\xi|/\delta\to\infty$, then $\Pi V^\sharp_\eps\to0$
+uniformly on the closed stellar ball and its gradient tends to
+zero there in spatial $L^2$. If the time-dependent field
+preserves a fixed plane through the origin, the analogous
+conclusion on the planar disk, subtracting the circular mean
+and using the tangential gradient in the plane, holds for
+\emph{every} $\xi\to0$, including zero. Neither assertion
+uses \eqref{branch}--\eqref{dual}. In the first assertion
+one may even allow $\mathcal J=o(B)$ when
+$c\eps\le|\xi|\le C\eps$, by Proposition~\ref{field}.
+\end{theorem}
+
+\begin{proof}
+\emph{Exact transmission on interior bands.}
+We include a direct local proof of the relevant endpoint
+constraint of \cite{xvii}, including its version in an
+invariant plane. Work in dimension three or on that plane
+with its canonical position and velocity variables.
+Take a fixed compact interior energy band, enlarged with a
+strict margin at both ends, and all sufficiently small
+angular momenta. Both limiting values of the distribution
+are $G(E_\pm)$ since $w$ vanishes there. Exact matching
+forces $E_+=E_-$.
+
+Let $\Psi_\pm(z)=\lim_{t\to\pm\infty}\Phi_{-t}Z_f(t;0,z)$
+on these bands. The limits are uniform by differentiating
+the composition in time, using the linear growth of stellar
+flow derivatives and \eqref{envelope}. They are continuous,
+with the stated endpoint invariants. They preserve volume
+in the following limited sense sufficient at the diameters:
+the inverse image of a compact null set has measure zero.
+Indeed the approximating maps preserve volume, and eventually
+the image of that inverse image is in an arbitrarily small
+neighborhood of the null set. In particular the set where
+either limiting $j$ is zero is null, also in the plane.
+
+On the open set with nonzero limiting $j$ at the chosen end,
+the corresponding map is a $C^1$ symplectic local
+diffeomorphism, preserving action integrals of $v\cdot\dd x$
+along all loops there. In fact on a compact subset of this
+set the tail stays away from $r=0$, with a margin that can
+depend on the subset and on $\eps$. The vector field in
+the transformed coordinates and its derivative are bounded
+by a polynomial in $|t|$ times $C_\eps e^{-\delta |t|}$
+there. This follows from \eqref{norm} and a second
+differentiation of the double-turn formula on this regular
+region. Tail maps converge in $C^1$ by the integral equation
+and Gronwall. Pass to the limit in finite-time symplecticity
+and action integrals. Conversely every stellar coordinate
+with nonzero small $j$ in an inner band has a unique inverse
+under $\Psi_-$ on the bands under consideration. Solve from
+the negative end in transformed coordinates on a small
+neighborhood away from $j=0$ by an integrable Lipschitz
+tail and continue to zero using the drift bound. Uniqueness
+on the tail and then on finite times also gives injectivity
+for each endpoint with nonzero $j$.
+
+The map $S=\Psi_+\Psi_-^{-1}$ is therefore continuous on the
+inner regular source band, and exact symplectic where the
+target is regular. Both bands stay away from circular orbits.
+On that open regular part it commutes locally with the
+stellar flow by energy preservation. Each source stellar
+orbit starting there stays in this part under continuation:
+its image has constant positive $j$ and the source stays
+in the band. At irrational apsidal ratio, taking closures
+maps the regular source two-torus to a full regular target
+two-torus. The target cannot be a circle by injectivity.
+These irrational tori are dense by $\partial_j\Delta>0$
+near zero, which follows from the divided differences in
+Section 2. The same conclusion holds on a neighborhood of
+each such torus by compactness, continuity and passage from
+nearby irrational tori. In the plane the two senses of
+rotation are treated separately, orienting each angular
+cycle in the direction of its own angular momentum.
+
+On this neighborhood, torus cycles and the one-form
+integrals give
+\[
+   (I',j')^\top=M(I,j)^\top,\qquad
+   I=\pi^{-1}\int_{r_-}^{r_+}\sqrt{2(E-U_*(r))-j^2/r^2}\dd r ,
+                   \quad M\in{\rm GL}(2,\mathbb Z).
+\]
+The integer matrix is locally constant by continuous cycle
+coordinates. The energy function $\mathcal E(I,j)$ is
+analytic in the interior by the simple turns and
+$I_E=T/(2\pi)>0$. Both partial derivatives are positive,
+the other action identity being $I_j=-\Delta/(2\pi)$
+at fixed energy. Thus the identity
+$\mathcal E(I,j)=\mathcal E(I',j')$ extends down each
+common ray to the center by analyticity. Indeed along either
+ray with positive coordinates the energy strictly decreases
+toward the center and neither action reaches zero at a
+positive ray parameter. For clarity the action domain
+at fixed $j$ runs from zero to $I(e_0,j)$, a decreasing
+upper boundary, so shrinking both coordinates stays inside.
+
+Write $U_*(r)=E_c+\omega_0^2r^2/2+b_4r^4+O(r^6)$, with
+$b_4<0$ by the central density slope. For positive $I,j$,
+put $N=2I+j$. Then
+\[
+ \mathcal E(tI,tj)=E_c+t\omega_0 N+
+           t^2\frac{b_4}{2\omega_0^2}(3N^2-j^2)+O(t^3).
+\]
+Indeed scale $x,v$ by $\sqrt t$ and divide the energy
+above $E_c$ by $t$. The limiting oscillator has
+$I=(\mathcal E_{\rm osc}/\omega_0-j)/2$ by the period,
+advance and circular value. Differentiating the scaled
+radial action at fixed actions gives the time mean of
+$b_4r^4$ for the first energy derivative, by differentiating
+the integral with simple turns. The squared radius oscillates
+with mean $N/\omega_0$ and amplitude
+$\sqrt{N^2-j^2}/\omega_0$, giving the formula.
+Hence $N'=N$, $j'=j$ by the first two coefficients.
+By the full-measure regular set and continuity, $j_+=j_-$
+on the entire smaller band.
+
+In the invariant plane write $J_{\rm pl}$ for signed angular
+momentum with respect to its chosen normal. On each connected
+source band of fixed nonzero sign the target sign is constant
+by continuity and equality of magnitudes. It agrees at a
+fixed small nonzero momentum by the $O(d)$ drift, hence
+\begin{equation}\label{signed}
+                     J_{{\rm pl},+}=J_{{\rm pl},-}
+\end{equation}
+throughout. This argument only needs pointwise classical
+transport on the plane, without a trace estimate on a
+nonzero phase jump.
+
+\emph{Passage to the circle.}
+Take first $\Omega\to0$ positive with $\delta/\Omega\to0$.
+Center the layer at $\rho(E,j_c)=\Omega$ as before,
+with $y$ bounded on compact interior energy bands.
+Then $j\asymp\Omega$ and the normal changes by
+$O(d/\Omega)=o(1)$. Alternatively in the invariant plane
+allow \emph{any signed} $\Omega\to0$, replacing $j$ in the
+chart and frequencies by $J_{\rm pl}$ and using odd
+$\rho$ and even $\nu$. Formula \eqref{chart} is smooth
+through zero with this convention. Use the apocenter
+and the signed transverse velocity, with no normal variable.
+The determinant stays bounded away from zero on compact
+interior bands by the planar phase volume formula.
+Thus \eqref{slow} holds in either case: the energy drift
+term costs $O((|\Omega|+\delta)d/\delta)=o(1)$,
+the direct angle term costs $O(d/\Omega)$ in three dimensions
+and $O(d)$ in the plane.
+
+Here only $o(1)$ is needed for the mean-free torque integral.
+We detail the change from Lemma~\ref{fast}. Restrict to fixed
+interior bands and bounded $y$, enlarging each by a fixed
+margin for the drift. The measure factors are comparable
+to $\Omega\delta$ in three dimensions and to $\delta$ in
+the plane. Restart on scaled blocks of length $\delta^{1/2}$.
+The free displacement error is $O(\delta)$ by the same
+linear flow bound. The torque itself is uniformly Lipschitz
+in position by \eqref{norm}. In three dimensions include
+a normal error $O(d\delta^{1/2}/\Omega)$. In the plane
+the normal is fixed. The mean comparison uses the bounded
+derivatives of the finite-time chart and the angle speed
+bounds just given. All these errors vanish after integration
+over a bounded scaled interval. For the free terms the
+same Plancherel estimate costs $O(\delta^{1/4})$ in total
+and the high angular orders cost $O(\delta)$, since $y$
+is bounded. Energy derivatives of the torque are bounded
+on these bands even at signed zero, using
+$|X|\,|\nabla^2 P_s|\le C$. In the plane the Fourier argument
+is in its two angles with no integration over normals.
+This proves \eqref{collapse} at these scales.
+
+Exact transmission of $j$ or \eqref{signed} now gives
+\eqref{transmit} directly, even before the limit. The proof
+of \eqref{trans} and Proposition~\ref{field} applies without
+change, with the fixed plane alone in the signed case.
+
+\emph{From circles to fields.}
+For every fixed nonzero even angular order $l$ test a
+great circle rotating at $\Omega=\xi/l$. Reverse the
+orientation if necessary in the three-dimensional case,
+using the opposite order. The $l$-th Fourier coefficient of
+the rotating trace gains the factor $e^{i\xi s/\delta}$,
+so the preceding result eliminates this coefficient in
+\eqref{fourier}. For the approximate version use
+Proposition~\ref{field}. On a fixed sphere every subsequential
+limit of the even part is constant on every great circle,
+hence constant since any two points share one. In a plane
+one only needs its single circle. The common Lipschitz
+bound gives uniform compactness up to the surface.
+On compact annuli the Hessian bound also gives compactness
+of the gradients, and the contribution from a small
+central ball to their $L^2$ norm is uniformly small.
+This proves both conclusions.
+\end{proof}
+
+\section{Scope and remaining alternatives}
+The obstruction concerns a phase-returning pulse near the
+finite branches of \cite{xvi,xviii}. The estimate on work
+also applies to approximate phase matching. It does not
+require the exact endpoint classification of \cite{xvii}.
+Theorem~\ref{range} rederives a local version to enlarge the
+excluded frequency range for exact returns. The proof needs no global
+apsidal derivative sign. There is no interval arithmetic
+input. Proposition~\ref{field} and the circle argument
+need only the orbital scales, the two endpoint laws and
+the force bound. The final comparison with the modal
+projection uses the explicit spectral hypotheses.
+
+A large excursion may lie outside the spatial or temporal
+bound. Even an excursion of small absolute size may
+violate the bound relative to its linear extrapolation.
+A return only in field need not preserve individual
+particle actions. We have neither constructed a crossing
+nor excluded crossings in those regimes. In particular
+there is no assertion about an infinite sequence of
+fixed-size force gaps for one confined solution, or a
+general convergence theorem. The project manuscripts
+below remain subject to independent checking.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{bmy} J. Barr\'e, D. M\'etivier and Y. Y. Yamaguchi,
+\href{https://arxiv.org/abs/1511.07645}{Trapping scaling
+for bifurcations in Vlasov systems}, Phys. Rev. E 93 (2016),
+042207.
+\bibitem{bp} M. Bialy and L. Polterovich,
+\href{https://intlpress.com/api/bgcloud-front/resource/pdf/volume/1806607500294123521-1806607500294123521-72303b19ec3d56dc49f4dc50ac73c20f.pdf}{Hopf-type rigidity for Newton equations},
+Math. Res. Lett. 2 (1995), 695--700.
+\bibitem{bialy} M. Bialy,
+\href{https://arxiv.org/abs/math/9902138}{Shock formation
+for forced Burgers equation and application}, arXiv:math/9902138.
+\bibitem{xvi} Project manuscript, \emph{Instability of
+counterrotating stellar equilibria}, Forward XVI, 2026.
+\bibitem{xvii} Project manuscript, \emph{Long passages near
+a counterrotating star}, Forward XVII, 2026.
+\bibitem{xviii} Project manuscript, \emph{Which modes can
+leave a returning star?}, Forward XVIII, 2026.
+\end{thebibliography}
+\end{document}

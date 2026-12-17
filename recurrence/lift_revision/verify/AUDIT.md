@@ -1,0 +1,24 @@
+# Verification of the lift revision
+
+16 December 2026 · Author checks · Independent proof review of this version pending
+
+The source is the audited single-orbit ZIP with SHA-256 `2fa4e6573b3dab75aafd45463cf1894e2690a777e6bbf5616fb7582366b89487`. The input report in recurrence/independent_audit_single_orbit_20261216/REVIEW.md has digest `d76d5c037855b74040d1a4e8c2f16bd655a9ef03edf25b90a30a5de8ced766f6`. The original Folds TeX has digest `2c998844850ade2a56a50db5348f2dbcbe200f188867154d783cf617da9b6869`. The earlier return-cost ZIP with a moving-reference proof is unchanged. The current patch applies to the original.
+
+## Intake
+
+I read the full report. The stored Plummer test and winding test were rerun in scratch. For the winding test only the number of grid points processed simultaneously was reduced from 2000 to 64. Both outputs from the first result line through the verdict, excluding shell metadata, matched the auditor's logs byte for byte. The original ZIP also reproduced all 14 logs and the text of its five warning-free PDF builds on an isolated extraction. Those checks reproduce the original issue. They give no independent verdict on the repaired manuscript.
+
+## New tests
+
+* [lifts.py](lifts.py) · [log](lifts.log). Translate a distorted oval on a loop and then apply a nonlinear twist for both twist signs. Compare the action computed by time quadrature, with the continuous lift of the endpoint difference, against a Fourier primitive reconstructed independently from the folded terminal curve. The discrepancy after removing the arbitrary constant is below 2e-11. A path through the center tests the use of endpoints. A second loop leaves two separated components of staying starts. Time lifts computed from Cartesian increments give lattice values differing by one full period. Using principal angles or dropping the endpoint correction fails. The large loop tests topology alone. It does not satisfy the small-step estimates used for the minimization proof.
+* The pure twist in the same script has two equal minimizing costs at one terminal angle. All stationary roots are enumerated on monotone intervals after the periodic reduction. The two minimizing arcs have vanishing integral to 2e-12. A one-period error fails the tie. A separate translated circle preserves its area and changes its angular degree from one to zero. The integral changes from zero to the full period. This example tests the formula for general terminal curves and makes no claim that such a translation fits a narrow stellar tube.
+* [stellar.py](stellar.py) · [log](stellar.log). On four Lane–Emden models, evaluate the radial action by two-turn quadrature and integrate squared radial velocity along a Cartesian orbit until its next pericenter. Compare two energies at fixed angular momentum on each model. The untilted residual and the error in the predicted tilted period are below 1e-8. A preliminary test implementation doubled the radial period in the quadrature. The Cartesian clock exposed it. The doubled value is now a failing control on the second energy level. On the reference oval alone that mistake cancels in the tilted integral.
+* [statements.py](statements.py) checks the 15 statements, label order, unchanged ranges including Corollary 15 and removal of the false assertions. The runner reverses the patch, checks the original source hash, then reapplies the patch and compares bytes. This is a scope check.
+
+The five unchanged tests cover [orbital geometry](orbits.py), [competing branches](tilt.py), [calibration](calibration.py), [multi-turn winding](winding.py) and [monodromy](monodromy.py). The original references to an exact tilted primitive and the unqualified comparison through exits must no longer be used.
+
+## Reproduction and remaining limitations
+
+Run `sh verify/reproduce.sh` from the extracted root. The script checks the manifests before and after, verifies the patch and statements, compares seven numerical logs byte for byte, and builds Folds and Visits three times each. It rejects final warnings, missing characters, overfull or underfull boxes and different layout-preserving PDF text. The working environment uses Python 3.10.14 with NumPy 2.2.6 and SciPy 1.15.3, pdfTeX 1.40.29 and Poppler 26.02.0. Override the interpreter with SINGLE_ORBIT_PYTHON. Numeric logs may vary by platform. I visually inspected the changed proof pages in Poppler renders.
+
+The checks are diagnostics and source comparisons. They do not prove the compactness or connectedness arguments, simulate an infinite self-consistent evolution or certify the unchanged estimates. The original audit's exclusions still apply, notably the depth of review of the radiation and sampling estimates, parts of Visits, and the other three manuscripts outside this focused revision. This revision has no bearing on the all-time support problem.

@@ -1,0 +1,18 @@
+# t4_bridge 2026-12-14T23:33:54Z
+[PASS] geometry: rescaled stellar edge strictly inside r_m: R/D=0.2384 < 0.5
+[PASS] (a) tau=0: W(r_m) = C + D V(mu D r_m): ode=-31.740633617 formula=-31.740633617
+[PASS] (a) tau=0: M(r_m) = M*/mu: ode=1.8354923238 formula=1.8354923237
+[CONTROL-FAILS-AS-EXPECTED] control: prefactor mu (not mu^2) still gives M=M*/mu: ode=1.86282126 formula=1.83549232
+[PASS] (b) Jacobian at zero bridge = [[1, D^2 r_m V'(mu D r_m)],[0, -M*/mu^2]]: FD=[[1.0, 3.564063], [-0.0, -1.782031]] lemma=[[1.0, 3.564063], [0.0, -1.782031]]
+[PASS] (b) upper-right entry = M*/(mu^2 r_m) (vacuum mass): 3.56406276
+[PASS] (b) det = -M*/mu^2 != 0: det FD=-1.782031
+[CONTROL-FAILS-AS-EXPECTED] control: Jacobian with + sign and no off-diagonal: wrong matrix
+Traceback (most recent call last):
+  File "/Users/maxf/projects/astrophysics-open-problems/theory-stretch/landau-damping/nonlinear_3d_damping/recurrence/independent_audit_trilogy_and_forward_20261214/tests/t4_bridge.py", line 73, in <module>
+    p = p - np.linalg.solve(jac(p[0], p[1], tau), F)
+  File "/Users/maxf/miniforge3/lib/python3.10/site-packages/numpy/linalg/_linalg.py", line 410, in solve
+    r = gufunc(a, b, signature=signature)
+  File "/Users/maxf/miniforge3/lib/python3.10/site-packages/numpy/linalg/_linalg.py", line 104, in _raise_linalgerror_singular
+    raise LinAlgError("Singular matrix")
+numpy.linalg.LinAlgError: Singular matrix
+# exit 1 2026-12-14T23:33:55Z

@@ -1,0 +1,2078 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.98in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,mathrsfs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1C5463}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\color{ink}Shear and accumulated work}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\,d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\emergencystretch}{1.6em}\raggedbottom
+
+\newcommand{\pol}{\lesssim_{\rm log}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\Om}{\Omega}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\la}{\lambda}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cD}{\mathcal D}
+\hypersetup{pdftitle={Five separated observations in a stellar core}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} Five separated observations in a stellar core\par}
+\vspace{6pt}
+{\large A necessary frequency transfer for loss of confinement\par}
+\vspace{4pt}
+{\small Research draft \enspace $\cdot$ \enspace December 2026}
+\end{center}
+
+\begin{abstract}
+Assume a critical space--time force bound up to a first
+energy crossing for spherical gravitational Vlasov--Poisson.
+We obtain a necessary condition involving only the force
+and a volume of passive probes. Starting at arbitrary times,
+integrate a time-weighted stellar work along the actual
+probe paths. A crossing requires an exponential of this real
+quantity to have Fourier energy in a narrow interval opposing
+the stellar shear. The transform uses the \emph{initial radial
+frequency and angle} of the probe. There is no restriction to probes
+observed at the center, no return-map derivative, and no
+record trajectory in the test. The condition holds on one
+window for a continuum of lag scales, starting just above the
+square root of the window length. We also obtain a test
+using only increments of the angular displacement. The tests must persist at the same starting times and on the same
+angular momentum slices. A prescribed positive mass obeying continuity and Poisson's
+law can produce the joint frequency transfer on every tested
+scale. We show that a crossing also forces many large
+eigenvalues of a time-averaged projection. The resulting signed
+test with five observations rejects the prescribed examples.
+One can require all five times to be separated by a fixed
+fraction of the interval length.
+The interacting estimate remains open.
+\end{abstract}
+
+\noindent\textbf{Reading the five-time argument.}
+The endpoint is Theorem~\ref{separated5}, equation~\eqref{fivebound}.
+For its direct proof read the setup, Section~\ref{reduce},
+the signed part and grid estimates in Section~\ref{common},
+then Sections~\ref{operator}--\ref{distinct}. The intermediate
+Fourier and increment tests explain why the signs matter.
+Their converse examples are independent of the crossing reduction.
+
+\section{The observable}
+
+Consider a nonnegative classical spherical solution $f(t,Y,V)$,
+compactly supported on bounded time intervals, with a fixed
+bound on phase height. In three dimensions put
+$r=|Y|$, $w=Y\cdot V/r$, $\ell=|Y\times V|^2$ and use
+\[
+ \dot Y=V,\qquad \dot V= F(t,r)Y/r,\qquad
+ F(t,r)=-r^{-2}\int_{|Y'|\le r} f(t,Y',V')\dd Y'\dd V' .
+\]
+The density is transported by this flow. There is no
+point mass. Use one isotropic Lane--Emden star throughout,
+\[
+ f_*=c_*(e_0-E)_+^k,\quad 1<k<7/2,\qquad
+ E=|V|^2/2+U_*(r),\quad F_*=-U_*',\quad U_*(\infty)=0 .
+\]
+Write $U_c=U_*(0)$. Fix $e_0<e_1<e_2<e_3<e_4<0$.
+Assume $E\le e_1$ on the support through a sufficiently
+late time $A$. Stop at the first occupied $E=e_3$, including
+the support boundary, at time $t_*$, possibly infinite.
+For $N=2^i A<t_*$, $i\ge0$, assume
+\begin{equation}\label{base}
+\begin{gathered}
+ I=[N,\min(2N,t_*)],\quad d=N^{-1/2},\quad L=\log N,\quad b=F-F_*,
+ \\[-1pt]
+ D_I=\|b\|_{L^2(I\times\R_+,\,dt\,r^2dr)}\le C_0d^2L^q ,
+ \qquad q\ge0 .
+\end{gathered}
+\end{equation}
+The subscript in $D_J$ restricts time to $J$. Throughout,
+$B\pol C$ means $B\le C_1 L^{C_1}C$ for a fixed $C_1$.
+The constants may depend on the fixed hypotheses and
+on previously fixed logarithmic powers.
+
+Use stellar coordinates $x=\Om(E,\ell)$, the radial frequency
+in radians per unit time, $\theta\in\TT=\R/(2\pi\mathbb Z)$,
+the angle from pericenter, and $z=\ell/d^2$. Fix $G$ large
+as specified in Section~\ref{reduce}. Our test uses all of
+\[
+ \cD=\{L^{-G}\le z\le L^G,\quad U_c+L^{-G}/2\le E\le e_b\},
+ \qquad e_b=(e_3+e_4)/2 .
+\]
+Use a smooth window $\chi(x,z)$, valued in $[0,1]$, equal to
+one there and supported in $E\in[U_c+L^{-G}/3,e_c]$,
+$e_c=(e_b+e_4)/2$, on these slices. Use fixed rescaled transitions.
+Outside the indicated $z$ range all tests are zero.
+For every $s<t$ in $I$, start each such probe at time $s$
+and evolve by the measured force. Evaluate
+\begin{equation}\label{work}
+ \begin{split}
+ W_0 &=\int_s^t w_u b(u,r_u)\dd u,\qquad
+ W_1 =\int_s^t(t-u) w_u b(u,r_u)\dd u,\\
+ g_{s,t}^{a,k'}(x,\theta,z)
+   &=\chi(x,z)\exp\!\left\{\ii\Om_E(E,\ell)
+           \left(\frac{a}{d^2}W_0+\frac{k'}d W_1\right)\right\}.
+ \end{split}
+\end{equation}
+The coefficient $\Om_E$ is evaluated at the initial point.
+All paths in the integrals are actual, even in vacuum.
+Extend by zero in $x$. Take the unitary Fourier transform
+in $(x,\theta)$ with phase $-\ii(\xi x+j\theta)$,
+$j\in\mathbb Z$, at fixed $z$.
+For a power $B$ write
+\begin{equation}\label{band}
+\begin{split}
+ \mathcal F_B&=\{(a,k'):\ |a|\le L^B,\quad L^{-B}\le k'\le L^B\},\\
+ \sigma_{s,t}&=a/d^2+k'(t-s)/d,\\
+ \cS_B(s,t)&=\int_{\mathcal F_B}
+       \int_{\R_+}
+       \sum_{\substack{j\in\mathbb Z\\ L^{-B}\le|dj+k'|\le L^B}}
+       \int_{|\xi+\sigma_{s,t}|\le L^B/d^2}
+         |\widehat g_{s,t}^{a,k'}(\xi,j,z)|^2
+                    \dd\xi\dd z\dd a\dd k'.
+\end{split}
+\end{equation}
+
+\begin{theorem}[A signed frequency band]\label{main}
+There are fixed powers $G,B,K,C$ and $A_0>K+2B+5$
+such that if $t_*<\infty$, then on one window $I$
+the following holds for \emph{every real} $P$ in the range
+\begin{equation}\label{range}
+      L^{A_0}\le Q:=Pd\le d^{-1/5}.
+\end{equation}
+With $\cQ_P=\{(s,t)\in I^2:P L^{-K}\le t-s\le P\}$,
+\begin{equation}\label{test}
+       \frac1{NP}\int_{\cQ_P}\cS_B(s,t)\dd s\dd t
+                           \ \ge\ L^{-C} Q^{-3} .
+\end{equation}
+In particular $\xi<0$ throughout the tested interval. Its
+width relative to the modulus of its center is $O(L^{-5})$.
+\end{theorem}
+
+\noindent
+Thus a sufficient condition for permanent confinement is
+an upper bound smaller than \eqref{test} at \emph{one}
+allowed $P$ on each window. For example take
+$P=\sqrt N(\log N)^{A_0}$ and any power saving in $N$.
+The divisor in \eqref{test} stays the same after clipping.
+One needs no selection of an orbit about to cross. The
+quantity uses neither the phase law at a later time nor a
+tangent equation. It retains the force's effect on the
+positions at which that same force is sampled.
+
+For free probes $b=0$ the quantity in \eqref{band} is
+$O(d^4 L^{C'})$ by one $x$ derivative of $\chi$ and
+Plancherel. A large but $x$-independent phase multiplying
+$\chi$ gives the same answer. The sign of $\xi$ matters
+for an $x$-dependent phase. The convention $k'>0$ fixes
+which sign cancels the $x$ dependence in $\theta+(t-s)x$.
+At the same time the resulting angular frequency $j+k'/d$
+must stay away from zero at the scale $1/d$ up to logarithms. The two real work
+integrals in \eqref{work} combine into one with weight
+$(k'/d)(t-u+a/(k'd))$. The extra time $a/(k'd)$ is small
+compared with $t-s$ but is kept in the test.
+
+\section{Bounded tests at a continuum of starting times}\label{reduce}
+
+Here we specify the inputs from the two accompanying
+manuscripts. The only information on the density in
+the proof of Theorem~\ref{main} enters in
+Lemma~\ref{sliding} and in its use in a square. The
+orbit estimate of \cite[Lemma 5]{paths}, proved for this
+setting in Appendix~\ref{append}, is used both
+for the short observations and to localize the motion
+of an unweighted ensemble. For clarity we give the
+scaling and the counting step.
+
+Write $\Phi_{t,s}$ for the true map, $\Psi^u$ for stellar
+transport. They preserve
+\[
+ \dd\mu=d^{-2}\dd Y\dd V=4\pi^2\dd r\dd w\dd z
+       =W(x,z)\dd x\dd\theta\dd z,\qquad
+ W=\frac{4\pi^2}{x|\Om_E|},
+\]
+on spherical observables in the respective coordinates.
+On the chart enlarged to $E\ge U_c+L^{-G}/4$, $E\le e_4$,
+one has $x\asymp 1$, $-x_E\gtrsim 1$ and
+\begin{equation}\label{chart}
+ |x_E|+|x_{EE}|+|W|+|W_x|+|W^{-1}|+|\theta_w|\pol 1,
+ \qquad \dot E=w b,\quad \dot\theta=x+\theta_w b .
+\end{equation}
+These are the shrinking-band estimates of
+\cite[\S9, proof of (54)]{bal} and \cite[\S3]{paths}.
+Here (54) in \cite{bal} is the individual test estimate.
+In brief, $S=r^2,Y_1=rw$ solve $\dot S=2Y_1$,
+$\dot Y_1=2E-D'(S)$ in the star with $D(S)=2S U_*(\sqrt S)$.
+The roots of $2ES-D(S)-\ell=0$ are separated by at
+least $c L^{-G}$ and the inner root is $O(\ell L^C)$.
+The period is the integral from $0$ to $\pi$ of the inverse
+square root of the second divided difference of $D$ at
+the two roots and their interpolation with fraction
+$\sin^2(v/2)$. The bounds $D''>0$, $D'''<0$ with compact
+margins and bounded $D^{(4)}$ give the stated bounds by
+implicit differentiation. The increase of period with the
+outer root dominates the $O(\ell L^C)$ inner contribution.
+The transverse section $Y_1=0$ at the inner root gives the
+angle bounds even as $r$ approaches the inner turn.
+
+\begin{lemma}[Probe estimates]\label{probe}
+Throughout a time interval in $I$ of length at most
+$d^{-6/5}$, every probe starting in the support of $\chi$
+stays in the enlarged chart, with
+\begin{equation}\label{sup}
+       \sup|E_u-E_s|\pol d^{8/15}.
+\end{equation}
+For any piece $J$ of length $1\le v\le d^{-1}$ on
+such a path, put $g_J=(D_J^2+v d^{40})^{1/2}$.
+With initial volume on any set staying in the chart,
+\begin{equation}\label{path}
+ \left\|\sup_{u\in J}|E_u-E_{\inf J}|\right\|_1
+        \pol d^{-1/2}g_J\left(1+\frac{\sqrt v\,g_J}{d^2}\right),
+ \qquad
+ \int_J\|b(u,r_u)\|_1\dd u\pol\sqrt v\,d^{-1/2}D_J .
+\end{equation}
+The estimates hold also for the smaller enlargements
+of $\cD$ used below.
+\end{lemma}
+\begin{proof}
+The enclosed mass and the height bound give $|F|\le Cr$
+and $|F_r|\le C$ uniformly up to the stop. While a probe
+stays in the chart its speed is bounded. The proof of
+\cite[Lemma 1]{bal} therefore applies, including in vacuum.
+In detail, integration to the right over length comparable
+to $|b|$ gives $|b|\le C r^{-2/3}\|b(u)\|_{L^2(r^2dr)}^{2/3}$.
+On a unit interval the variation $\int_{r\le R}|w|\dd u$
+is $O(R)$. Each Cartesian component $y$ solves
+$\ddot y=-c(u)y$, $0\le c\le C$, so successive zeros of
+a nontrivial component are uniformly separated by the
+interval Poincar\'e inequality. Split at zeros and at
+most one extremum between consecutive zeros and use the
+slab $|y|\le R$. Sum over components. On $r<d^2$ use
+$|b|\le Cr$, and on the other shells sum
+$\int |w|^{3/2}/r$ before applying H\"older. For length
+at most $P\ge1$ this gives
+\[
+    \int |w b|\dd u\le C P d^4+C(PL)^{2/3}D_I^{2/3}.
+\]
+For $P\le d^{-6/5}$ this is \eqref{sup} and is smaller
+than the collar, closing the continuation argument.
+
+Appendix~\ref{append} proves the first inequality of
+\eqref{path} directly. It is the maximal
+estimate of \cite[Lemma 5]{paths}, specialized as in
+\cite[(57)]{bal}. The frozen potential here is the star.
+Its field comparison error to the reference is zero.
+The allowed $z$ and the inverse lower energy margin
+are at most fixed powers of $L$. The estimates in
+\cite[\S\S3--5]{paths} use fixed polynomial losses in
+these bounds and the scaled force budget. One may
+enlarge the logarithmic parameter there to
+$C(1+L)^{1+q}$ and the fixed powers controlling the
+band. No occupied-label condition enters the bisection
+in that lemma. The second inequality follows by
+transport of volume, $r\gtrsim d L^{-G/2}$ and
+Cauchy--Schwarz using $\int_{c d L^{-G/2}}^\infty r^{-2}\dd r$.
+\end{proof}
+
+\paragraph{The signed input.}
+If there is a first exit, select a window on which the
+running maximum, raised to at least $e_2$, increases by
+$4\la$ or more, $\la=L^{-4}$. Such a window exists
+since $\sum_{i\ge0}4(\log(2^iA))^{-4}<e_3-e_2$.
+Write $m$ for this maximum at $N$. On the last traversal
+from $m+3\la$ to the first $m+4\la$, use the closest
+approaches $t_i$ and signed tests $A_i$ of
+\cite[(50), (53), (54)]{bal}. We use precisely
+\begin{align}
+ d\sum_i\int f(t_i) A_i\dd\mu&=\la+o(\la),\label{win}\\
+ |A_i|+|\partial_x A_i|+d|\partial_\theta A_i|&\pol1,\qquad
+    \int_\TT A_i(x,\theta,z)\dd\theta=0 .\label{odd}
+\end{align}
+There are at most $C$ readings per unit time. Each support
+is inside $|\theta|_{\TT}\le d L^{C_2}$,
+$U_c+L^{-G}\le E\le m+2\la$, $L^{-G}\le z\le L^G$
+with fixed powers. Choose the lower cutoff exponent
+$G$ in that construction large enough to include its
+upper momentum range. The tests are differences of the
+smoothed masses on the two straight legs at closest
+approach. In particular the zero mean in \eqref{odd}
+uses the radial velocity sign. The reduction \eqref{win}
+uses Vlasov transport in excluding the faster sources.
+It does not follow from a Poisson bound on arbitrarily
+prescribed sources.
+
+\begin{lemma}[Sliding observations]\label{sliding}
+Let $p$ be dyadic with $p\asymp d^{-1} L^{-D}$,
+$D$ sufficiently large and fixed. For $[s,s+p)\subset I$
+write
+\[
+ T_s=\sum_{s\le t_i<s+p} A_i\circ\Psi^{t_i-s},\qquad
+ B_s^0=T_s/(p d).
+\]
+Use zero at other starts. Then
+\begin{equation}\label{mean}
+  \frac1N\int_I\int f(s)B_s^0\dd\mu\dd s=\la+o(\la),\qquad
+  \|B_s^0\|_1+\|B_s^0\|_2\pol1 .
+\end{equation}
+Both norms also hold for flat volume in the chart.
+\end{lemma}
+\begin{proof}
+First partition into full blocks of length $p$ with an
+arbitrary initial shift in $[0,p)$, dropping the two end
+pieces. The end loss in \eqref{win} is $\pol (p+1)d^2$.
+The following details verify uniformity of the short-leg
+comparison of \cite[(55)--(57)]{bal} under the shift.
+
+On dyadic descendants of length $v\ge1$, the count of
+free hits on arcs enlarged by $d$ has squared $L^2$
+norm $\pol v d$. Indeed a single arc costs $\pol d$
+and two at times separated by $\tau\ge1$ cost $\pol d^2$.
+After shifting angle to the first observation the second
+requires $|\theta+\tau x|_{\TT}\le d L^{C'}$, which has
+$x$ length $\pol d$ on a bounded interval. The remaining
+pairs cost $\pol v d$ by local count, and $v d\lesssim1$.
+This proves the claimed norms at the top length.
+
+For the comparison, restart a free trajectory at each
+true left endpoint. Only labels that meet a relevant test
+in the true or top free motion need consideration. Their
+true paths stay in the enlarged chart by the argument for
+\eqref{sup}, in either time direction. On a descendant $J$,
+declare a failure if either energy or lifted angle ever
+differs from the restarted motion by more than $d L^{-D_1}$.
+Write $M_J$ for the volume of failures. By
+\eqref{chart}, \eqref{path} and Markov's inequality,
+\[
+ M_J\pol v d^{-3/2}g_J(1+\sqrt v\, g_J/d^2),
+ \qquad
+ \frac vN\sum_{|J|=v} M_J\pol (vd)^{3/2}+(vd)^{5/2}.
+\]
+Here $(v/N)\sum g_J^2\pol v d^6$ and the losses depend
+on $D_1$ and earlier powers, independently of $D$.
+On top successes the cost in \eqref{win} is $O(L^{C-D_1})$
+by \eqref{odd} and the enlarged single-arc bound.
+On failures first charge all top free hits. For true hits
+descend only with the failing labels. On a child where a
+label succeeds its true hits are bounded by the enlarged
+free count restarted there. By Cauchy--Schwarz, the cost
+at a parent level in \eqref{win}, including the prefactor,
+is at most
+\[
+  C L^C d \sum_{|J|=v}\sqrt{vd\,M_J}
+                  \pol (v d)^{1/4}.
+\]
+At the terminal level $v=1$ the residual failures cost
+$\pol d^{1/2}$ by bounded local count. Sum the geometric
+series and take $D_1$, then $D$, sufficiently large.
+The total error is $o(\la)$. This proves the block formula
+uniformly in the shift. Average that shift over one period
+of the grid. Each possible full start has weight $\dd s/p$,
+and $d/p=1/(Npd)$, giving \eqref{mean}.
+\end{proof}
+
+\begin{lemma}[Clipping and angular cancellation]\label{clip}
+There are real $B_s$, supported in the same energy and
+momentum ranges as the tests, with
+\begin{align}
+ \frac1N\int_I\int f(s)B_s\dd\mu\dd s&=\la+o(\la),\label{preserve}\\
+ \|B_s\|_\infty+\|B_s\|_1+
+       d^2\|\partial_x B_s\|_1+d\|\partial_\theta B_s\|_1&\pol 1.
+                                                        \label{clipreg}
+\end{align}
+Moreover $B_s=(1-\eta_{\delta}*_\theta)C_s$ where
+$\eta$ is an even smooth compact probability density,
+$\eta_\delta$ its periodized rescaling at $\delta=dL^J$
+for fixed $J$, and $\|C_s\|_\infty\pol1$.
+\end{lemma}
+\begin{proof}
+Clip $B_s^0$ at heights $\pm L^M$ to obtain $C_s$.
+By \eqref{mean} the $L^1$ cost is at most $C L^{C-M}$.
+The derivative costs in \eqref{clipreg} for $B_s^0$
+follow from \eqref{odd} on the arcs and the chain rule
+with time at most $p$. Clipping cannot increase them.
+Now subtract the angular smoothing. For $B_s^0$ the
+$L^1$ size of that smoothing is at most $C L^C d/\delta$.
+Indeed for every arc subtract the translate of the kernel
+centered at the arc center inside the integral, using
+zero angular mean and $\|\partial_\theta\eta_\delta\|_1
+\le C/\delta$. Sum and divide by $pd$. Replacing $B_s^0$
+by $C_s$ there costs the clipping error again. Fix $M,J$
+large and use bounded phase height. This proves both
+claims. In general clipping alone would spoil the cancellation.
+\end{proof}
+
+\begin{theorem}[A range of separations]\label{separate}
+On the selected window and for every $0<P\le N$, let
+\[
+  C(s,t)=\int B_s(y)B_t(\Phi_{t,s}y)\dd\mu(y).
+\]
+There exist fixed $K,K_0$ such that
+\begin{equation}\label{corr}
+ \frac1{NP}\int_{\cQ_P}
+   (1-(t-s)/P)\, C(s,t)\dd s\dd t\ge L^{-K_0}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Extend $B_s$ by zero outside $I$ and put
+$H_s=B_s\circ\Phi_{s,N}$ on $I$. Pair with $f(N)$
+restricted to the allowed momenta. Its $L^2(\mu)$
+norm is $\pol 1$ by bounded support and height.
+Thus $\|\int H_s\dd s\|_2\ge N L^{-C}$. Average
+$H_s$ over $[v,v+P]$ with divisor $P$. The resulting
+function of $v$ has the same integral and support of
+length at most $2N$. Cauchy--Schwarz gives
+\[
+ N L^{-C}\le\int_\R
+     \left\|\frac1P\int_v^{v+P}H_s\dd s\right\|_2^2\dd v
+ =\frac2P\int_{s<t\ {\rm in}\ I}
+        (1-(t-s)/P)_+\,C(s,t)\dd s\dd t .
+\]
+The shorter pairs $t-s<P L^{-K}$ cost $\pol N L^{-K}$
+with losses independent of $K$, by \eqref{clipreg}.
+Fix $K$ large. This proves \eqref{corr} simultaneously
+for all $P$. No observation has been restarted with a
+different density.
+\end{proof}
+
+\section{Resolving one signed band}\label{spectral}
+
+Use the shorthand $\langle h\rangle_P=(NP)^{-1}
+\int_{\cQ_P}h(s,t)\dd s\dd t$. Unless noted otherwise
+the $L^1$ norms on input probes below are flat, including
+all the slices and the support of $\chi$ with a small
+collar. The collar fits in the enlargement used for
+\eqref{sup}. On each path write $x_u,\theta_u$ for the
+actual stellar coordinates, with continuous angular lift
+from $\theta_s=\theta$. Write $l=t-s$, $X=x_t$,
+$\Theta=\theta_t$.
+
+\begin{lemma}[Localization in volume]\label{loc}
+For $1\le Q=Pd\le d^{-1/5}$ one has
+\begin{align}
+ \left\langle\left\|\sup_{s\le u\le t}|E_u-E_s|\right\|_1
+                     \right\rangle_P&\pol d^2 Q,\label{max}\\
+ \left\langle\left\|\int_s^t |b(u,r_u)\theta_w(u)|\dd u
+                         \right\|_1\right\rangle_P&\pol d^{3/2} Q,\label{direct}\\
+ \left\langle\big\|(X-x)/d^2\big\|_1\right\rangle_P&\pol Q,\qquad
+ \left\langle\big\|(\Theta-\theta-l x)/d\big\|_1\right\rangle_P\pol Q^2.
+                                                         \label{localized}
+\end{align}
+All bounds also hold without the lower separation cutoff.
+Furthermore the scaled endpoint error
+\begin{equation}\label{lin}
+ \left\langle
+  \left\|\frac{X-x-\Om_E W_0}{d^2}\right\|_1+
+  \left\|\frac{\Theta-\theta-lx-\Om_E W_1}{d}\right\|_1
+ \right\rangle_P \pol d^{2/15}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Partition $I$ on a fixed grid of length $v=d^{-1}$.
+For a partial grid piece shorter than one, the direct
+$L^1$ estimate in \eqref{path} suffices for the energy
+variation. For each piece use the maximum from its left
+endpoint, paying twice for a subinterval. If a probe
+starts inside a piece, extend it backwards to its left
+end within $I$, as allowed by the same continuation bound.
+Over the whole grid the sum of the right sides of the
+first part of \eqref{path} is
+\[
+  \pol d^{-1/2}\left(\sqrt{1+N/v}\,(D_I+\sqrt N d^{20})
+         +\sqrt v\,d^{-2}(D_I^2+N d^{40})\right)\pol d .
+\]
+Volume preservation allows the estimate on each piece
+with its own initial volume. A piece contributes for
+a set of $(s,t)$ of measure at most $2P^2$.
+This proves \eqref{max}. For \eqref{direct} use
+$\|b(u,r_u)\|_1\pol d^{-1/2}\|b(u)\|_{L^2(r^2dr)}$
+and the same counting for a single time. Integrating
+\eqref{chart} proves \eqref{localized}. Finally
+\[
+ W_0=E_t-E_s,\qquad W_1=\int_s^t(E_u-E_s)\dd u .
+\]
+Expand $x_u$ at $E_s$, bounding the quadratic term by
+$C L^C d^{8/15}|E_u-E_s|$ using \eqref{sup}. The errors
+in \eqref{lin} are $\pol d^{8/15}(Q+Q^2)+d^{1/2}Q
+\pol d^{2/15}$. No linearization of the paths occurs.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use the paired lower bound \eqref{corr}. In the following
+estimates an affordable error means its averaged absolute
+value is $o(L^{-K_0})$. We give the order of choices so
+no logarithmic error is multiplied by an uncontrolled
+power of $Q$.
+
+\paragraph{Smoothing the later observable.}
+Use scaled coordinates $(x/d^2,\theta/d)$ with the second
+continued periodically. Convolve $B_t$ with a fixed smooth
+compact probability kernel at scale $L^{-M_1}$ in these
+two coordinates, calling the result $D_t$. By
+\eqref{clipreg}, true volume preservation and boundedness
+of $B_s$, the change in the pairing is $\pol L^{-M_1}$,
+independent of $P$. Choose $M_1$ large. All derivatives
+of any fixed order in scaled coordinates are now $\pol1$
+in supremum norm. Write $D_t=(1-\eta_\delta*_\theta)D_t^0$
+where $D_t^0$ is the smoothing of $C_t$.
+One can further replace $D_t$ by $D_t^b$ with Fourier
+support in
+\begin{equation}\label{rect}
+          |a|\le L^{M_2},\qquad
+          L^{-M_2}\le |k'|\le L^{M_2}
+\end{equation}
+in the scaled coordinates, to affordable uniform error.
+Indeed apply smooth low passes with multiplier one near
+zero first to retain $|\cdot|\le L^{M_2}$ and subtract a
+smooth low pass equal to one up through $|k'|=L^{-M_2}$.
+The high frequency errors are $\pol L^{-M_2}$ by the
+gradient bounds. For the low angular error transfer
+$1-\eta_\delta*_\theta$ to the wide convolution kernel.
+Its $L^1$ cost is at most $C L^{J-M_2}$ by translation of
+the kernel, also after periodization. Choose $M_2$ large
+after $M_1,J$. The size and scaled Lipschitz constant of
+$D_t^b$ remain $\pol1$.
+
+By \eqref{lin} we may use $D_t^b$ at
+\[
+   (Y_0,Y_1)=\big(x+\Om_E W_0,\quad
+                        \theta+l x+\Om_E W_1\big)
+\]
+instead of the actual endpoint. The cost is $\pol d^{2/15}$
+before any Fourier localization of a patch.
+Use flat volume and denote the earlier weight by
+$A_s=W B_s$. It is supported strictly inside $\{\chi=1\}$
+and $\|A_s\|_\infty+d^2\|\partial_x A_s\|_1\pol1$.
+
+\paragraph{A frequency translation of the input.}
+Let $\psi$ be real even Schwartz of integral one with
+Fourier support in $[-1,1]$ and put $H=d^2 L^{-M_3}$.
+In the pairing replace $A_s$ by
+$\psi_H*_x \omega *_\theta A_s$,
+$\psi_H(h)=H^{-1}\psi(h/H)$. Here $\omega$ is a real even
+band pass on the line with multiplier
+$\varphi(d\nu/L^{M_3})-\varphi(d\nu L^{M_3})$ at frequency
+$\nu$, where $\varphi$ is smooth even, one on $[-1,1]$
+and zero off $[-2,2]$. Use real translations of the
+periodic variable. The $x$ cost is $\pol L^{-M_3}$
+in $L^1$. The upper angular cutoff costs the same by
+\eqref{clipreg}. The low angular error is $\pol L^{J-M_3}$
+by moving the high pass of Lemma~\ref{clip} to the kernel,
+since $W$ is independent of angle. Take $M_3$ large.
+Both kernels have bounded $L^1$ norms. Equivalently the
+pairing is now the integral against $A_s(x,\theta,z)$ of
+\begin{equation}\label{translate}
+  \int_{\R^2}\psi_H(h)\omega(v)\chi(x+h,z)
+           D_t^b(Y_0',Y_1',z)\dd h\dd v .
+\end{equation}
+Primes denote evaluation at $(x+h,\theta+v,z)$.
+We had inserted $\chi$ before smoothing, with no cost.
+Arguments outside its support with zero multiplier need
+no definition.
+
+\paragraph{The moving rectangle.}
+For each fixed center $x,\theta,z$ put $R=L^{M_4}$. Insert
+in \eqref{translate} a cutoff around $(x,\theta+lx)$ of
+widths $R Q d^2$ and $R Q^2 d$ in the two physical
+coordinates. Use a product of smooth bumps equal to one
+on the unit interval about zero, supported on its double.
+The use of a lift permits ordinary real coordinates in
+the second variable. This costs $\pol R^{-1}$ in averaged
+absolute error with losses fixed before $M_4$. Indeed
+use Markov's inequality and \eqref{localized}, \eqref{lin}
+after changing $x+h$ to the starting variable. The extra
+center changes are $h$ and $lh+v$, with scaled first
+moments $O(1)$ and $O(Q+L^{M_3})$ against the absolute
+kernels. Choose $M_4$ large.
+This controls tails by their volume before any Fourier
+norm is applied.
+
+For this center, let $D(y_0,y_1)$ be $D_t^b$ in the
+scaled coordinates relative to the center times this cutoff.
+Fourier transform on $\R^2$. We have
+\begin{equation}\label{cost}
+             \|\widehat D\|_2^2\pol Q^3
+\end{equation}
+by area. In the inversion we need only
+$|a|\le L^B$, $L^{-B}\le |k'|\le L^B$ for a fixed $B$
+large after $M_2,M_3$. Here a direct fixed-power tail
+estimate in $L$ times $Q^3$ would be insufficient.
+Instead, band limit each bump itself. At unit scale
+apply a smooth low pass through $L^{M_5}$, giving
+uniform error $O_n(L^{-nM_5})$ for every $n$ and
+bounded $L^2$ norm. Take $M_5=1$ and increase $M_4$
+if necessary so that $L^{M_5}/R<L^{-M_2}/4$.
+The error is affordable directly in \eqref{translate}.
+For the new $D$, \eqref{cost} still holds, and products
+shift the supports in \eqref{rect} by at most $L^{M_5}/R$
+in each coordinate. This assertion also follows by
+expanding the smooth periodic angular factor and using
+ordinary convolution in each real variable. The resulting
+Fourier transform is integrable by its compact support
+and \eqref{cost}.
+
+\paragraph{The sign.}
+In the inversion each frequency contributes, up to a
+constant of modulus one depending on the center,
+\begin{equation}\label{phase}
+     \int_{\R^2}\psi_H(h)\omega(v)
+ e^{\ii[\sigma_{s,t}(x+h)+k'(\theta+v)/d]}
+                g_{s,t}^{a,k'}(x+h,\theta+v,z)\dd h\dd v .
+\end{equation}
+The center can depend on $x$. By Cauchy--Schwarz in
+$(a,k')$ using \eqref{cost}, the squared modulus of
+the modified \eqref{translate} is at most $C L^C Q^3$
+times the integral of the squared modulus of
+\eqref{phase} over the two signed rectangles.
+Integrate in $x,\theta,z$. Multiplication
+by $e^{\ii\sigma_{s,t} x}$ shifts frequency up by
+$\sigma_{s,t}$. In angle first take the factor
+$e^{\ii k'\theta/d}$ outside the integral. Its modulus
+is one, and convolution with the remaining modulated
+kernel acts on mode $j$ by the multiplier of $\omega$
+at $j+k'/d$, whether or not $k'/d$ is an integer.
+Thus Plancherel uses only $|\xi+\sigma_{s,t}|\le1/H$
+and $L^{-M_3}\le |dj+k'|\le 2 L^{M_3}$.
+Enlarge $B$ to include $M_3+1$.
+Changing both frequency signs conjugates \eqref{phase},
+so twice \eqref{band} suffices. In particular there is
+no derivative of a function of the moving center.
+
+Pair with $A_s$ by Cauchy--Schwarz and then average the
+pairs. Since the weight in \eqref{corr} is bounded by one,
+\[
+       L^{-K_0}\le o(L^{-K_0})
+                 + C L^C Q^{3/2}\langle\cS_B\rangle_P^{1/2}.
+\]
+This proves \eqref{test}. Take $A_0>K+2B+5$ after all
+these choices. Indeed $\sigma_{s,t}d^2\ge Q L^{-K-B}-L^B$
+so the tested interval has the claimed sign and relative
+width. Nothing in the argument depended on a choice
+of $P$ within \eqref{range}.
+\end{proof}
+
+\section{A scalar test with no Fourier transform}
+
+The next implication discards the sign restriction in
+\eqref{band}. It gives a shorter route to a sufficient
+condition. The loss $Q^3$ disappears. For two probes
+started at $(x+h,\theta,z)$ and $(x,\theta,z)$ use
+$\Delta_h$ for the first value minus the second. Only
+the initial frequency changes. For $H=d^2 L^{-M}$ put
+\begin{equation}\label{mod}
+ \cM(P)=\frac1{NP}\int_{\substack{s,t\in I\\0<t-s\le P}}
+   \frac1{2H}\int_{-H}^H\int_{\cD}
+    \min\left(1,\frac{|\Delta_h W_1(s,t)|}{d}\right)
+      \dd x\dd\theta\dd z\,\dd h\dd s\dd t .
+\end{equation}
+
+\begin{theorem}[Time-weighted work alone]\label{modulus}
+There exist fixed $M,C$ and a sufficiently large $A_0$
+such that on the same crossing window,
+\[
+              \cM(P)\ge L^{-C}
+                \qquad(L^{A_0}\le P d\le d^{-1/5}).
+\]
+The statement remains true with $W_1$ replaced by the
+lifted angular displacement $\Theta-\theta-lx$.
+For $1\le P\le d^{-1}$, the baseline hypotheses alone
+give $\cM(P)\pol (Pd)^{3/2}$ for the work version.
+\end{theorem}
+\begin{proof}
+For later use, on intervals of length $1\le v\le d^{-1}$
+with right endpoints $t$ averaged in $I$ with divisor
+$N$, \eqref{path} gives
+\begin{equation}\label{shortE}
+ \frac1N\int_{[t-v,t]\subset I}
+   \left\|\sup_{u\in[t-v,t]}|E_t-E_u|\right\|_1\dd t
+               \pol d^2 \big(\sqrt{vd}+(vd)^{3/2}\big).
+\end{equation}
+Indeed the average of $g_{[t-v,t]}^2$ is $\pol v d^6$,
+and the endpoint maximum costs at most twice the
+initial maximum. One may use the same estimate with
+any incoming ensemble of bounded density up to powers
+of $L$ by transport of volume. The forward version
+with fixed left endpoints, averaged in the same way,
+bounds $|W_1|$ on every prefix by $P$ times its maximum
+energy change with $v=P$. The last clipped lengths can
+be treated by the actual shorter intervals using the
+same upper bounds on length and budget, with the direct
+bound for lengths below one. This proves the short
+estimate, including the shifted probes.
+
+On long pairs $\cQ_P$, let brackets below include also
+integration over $\cD$ and averaging over $|h|\le H$.
+Write $m_0(u)=\min(1,|u|)$. For $v=d^{-1} L^{-J_1}$
+use the exact backward difference identity
+\[
+ \left|W_0(s,t)-\frac{W_1(s,t)-W_1(s,t-v)}{v}\right|
+                  \le \sup_{u\in[t-v,t]}|E_u-E_t| .
+\]
+Here $v<t-s$. Estimate both probes by \eqref{shortE}.
+At fixed $t$ the earlier times have length at most $P$,
+and their transported volumes all have bounded density
+up to the same logarithms. Changing $t$ to $t-v$ in
+the other term permits all shorter lags in \eqref{mod}.
+Consequently
+\begin{equation}\label{fd}
+  \left\langle m_0(\Delta_h W_0/d^2)\right\rangle
+                  \pol L^{J_1}\cM(P)+L^{-J_1/2}.
+\end{equation}
+All logarithmic losses here are independent of $J_1$.
+By \eqref{lin} or by the same Taylor estimate on each
+shifted trajectory, it follows that
+\begin{align}
+ \left\langle m_0((\Delta_h X-h)/d^2)\right\rangle
+       &\pol L^{J_1}\cM(P)+L^{-J_1/2}+d^{2/15},\notag\\
+ \left\langle m_0((\Delta_h\Theta-lh)/d)\right\rangle
+       &\pol \cM(P)+d^{2/15} .                              \label{inc}
+\end{align}
+The change of $\Om_E$ is $\pol H$, which multiplies
+at most $\pol Q^2$ in mean by \eqref{max}. Since
+$|\Om_E|$ has a lower bound, reversing the second
+comparison proves equivalence to the angular version
+up to logarithms and an additive power error, also
+with the shorter pairs included.
+
+Use just the smoothing $D_t$ at the start of the proof
+of Theorem~\ref{main}, and translate in incoming $x$
+by the uniform distribution on $[-H,H]$. The earlier
+factor costs $\pol L^{-M}$ in $L^1$. In the later
+smoothed factor use $(X,\Theta+l h)$ in place of
+$(X(x+h),\Theta(x+h))$. Its bounded height and scaled
+gradient together with \eqref{inc} make the cost
+\[
+           \pol L^{-M}+L^{J_1}\cM(P)+L^{-J_1/2}+d^{2/15}.
+\]
+The average now taken in the later angle is the interval
+mean of radius $lH$. Moving $1-\eta_\delta*_\theta$
+to the uniform interval kernel bounds the supremum
+of the result by
+\[
+     C \|D_t^0\|_\infty\,\delta/(lH)
+                           \pol L^{J+K+M}/Q .
+\]
+All these estimates precede summation against the
+bounded earlier weight, whose norms cost fixed logarithms.
+Choose first the outgoing smoothing, then $M,J_1$
+and finally $A_0$ sufficiently large in this order.
+The lower bound \eqref{corr} proves the assertion.
+\end{proof}
+
+At $P=d^{-1}$ the short upper estimate loses its gain.
+A bound at $P=d^{-1}L^{A_0}$ does not follow by summing
+it. The next construction explains a separate limitation
+on any estimate based only on the size of the field.
+
+\section{The same times and momentum slices at every scale}\label{common}
+
+An integral over $I$ could in principle be large for a
+different reason in each of its subintervals. The next
+statement puts all the tests over a common set of starts
+and a common set of momentum slices depending on the start.
+For $v+P\in I$ and $v\in I$ let
+\[
+ I_{v,P}=[v+PL^{-K},v+P],\qquad
+ [h]_{v,P}=P^{-2}\int_{\substack{s,t\in I_{v,P}\\t-s\ge PL^{-K}}}
+                             h(s,t)\dd s\dd t .
+\]
+Write $\cS_{B,z}$ for the integrand of \eqref{band}
+in $z$, and $\cM_{v,P,z}$ for \eqref{mod} with
+$I_{v,P}$ replacing $I$, divisor $P^2$ replacing $NP$,
+and no integration in $z$. The latter still uses
+\emph{all} positive lags in $I_{v,P}$. Define $C_z(s,t)$
+by disintegrating $C(s,t)$ in $\dd z$.
+
+\begin{theorem}[Common starts]\label{starts}
+After increasing the fixed powers if necessary, the
+crossing window has a measurable set $\mathcal G$
+of $(v,z)$ of $\dd v\dd z$ measure at least $NL^{-C}$.
+For every $(v,z)\in\mathcal G$ and every $P$ in
+\eqref{range}, one has $[v,v+P]\subset I$ and
+\begin{align}
+ D_{[v,v+P]}^2&\le L^C P d^6,\qquad
+            [C_z]_{v,P}\ge L^{-C},                         \label{localcorr}\\
+ [\cS_{B,z}]_{v,P}&\ge L^{-C}Q^{-3},\qquad
+                      \cM_{v,P,z}\ge L^{-C}.               \label{localtests}
+\end{align}
+Thus it suffices to beat \emph{either} lower bound in
+\eqref{localtests} at one admissible length allowed
+to depend on $(v,z)$, except on a set smaller than
+$N L^{-C}$ of the pairs satisfying the local budget
+for every length.
+\end{theorem}
+\begin{proof}
+We give the selection and track the estimates needed
+after fixing a slice. The bounds of Lemma~\ref{clip}
+also hold slice by slice with uniform constants.
+For the derivative estimates sum the single arcs
+at that $z$. For the $L^2$ bound before clipping
+use the two-arc calculation at that $z$.
+Write
+\[
+       a_z(s)=\int f(s)B_s W(x,z)\dd x\dd\theta .
+\]
+Its magnitude is at most $L^{c_1}$ for a fixed $c_1$
+and its integral in $s,z$ is at least $N L^{-4}/2$.
+Put $\alpha=L^{-G-6}$. For each $z$ subtract $\alpha$
+and take the primitive $H_z(u)=\int_N^u(a_z(s)-\alpha)\dd s$.
+The function $h_z(v)=\min_{v\le u\le\sup I}H_z(u)$
+is nondecreasing and Lipschitz with constant at most
+$2 L^{c_1}$. Indeed, on shortening the minimization
+interval at the left the discarded minimum can differ
+from the new left value by at most the Lipschitz bound
+times the length discarded. Off the contact set
+$\{h_z=H_z\}$ it is locally constant. Its total increase
+is at least $H_z(\sup I)-H_z(N)$. Integrating in $z$
+shows the contact set has measure at least $2 N L^{-c_2}$
+for some fixed $c_2$. On that set \emph{every} available
+forward average of $a_z$ is at least $\alpha$.
+Discard the last $d^{-6/5}$ units of time at negligible
+cost. Choose $K$ sufficiently large to discard the
+first $PL^{-K}$ units of any such average. The remaining
+integral is at least $\alpha P/2$.
+Pull to $v$ on the fixed slice and square against the
+slice of $f(v)$, whose invariant $L^2$ norm is $\pol1$
+uniformly. The unrestricted double integral of $C_z$
+on the suffix is at least $P^2 L^{-c_3}$.
+The contribution of $|t-s|<PL^{-K}$ in absolute value
+is $\pol P^2 L^{-K}$. Increase $K$ to conclude the
+signed part of \eqref{localcorr}. These choices precede
+the selection of the large lag exponent $A_0$.
+
+\paragraph{Uniform costs after fixing a slice.}
+We record how to select good prefixes for all the probe
+estimates without paying a loss depending on the small
+backward difference in \eqref{fd}. Extend functions of
+time by zero. For $u=d^{-1}$ and $u=d^{-1}L^{-J_1}$
+use a grid of length $u$ clipped to $I$. On each grid
+piece $J$ define $e_J(z)$ as the integral in invariant
+slice volume at its left end of the maximum of the
+energy change on $J$. Integrate over the enlarged
+chart of Lemma~\ref{probe}, with a further small collar
+if needed, restricting to trajectories staying there.
+All probes used on subintervals, extended backwards
+to the grid point, are included by \eqref{sup} on a
+length at most $2d^{-6/5}$ with the identical proof.
+Define the step function
+\[
+        R_u(s,z)=e_J(z)/(d^2\sqrt{ud}),\qquad s\in J .
+\]
+For each grid,
+\begin{equation}\label{costgrid}
+       \int R_u(s,z)\dd s\dd z\pol N
+\end{equation}
+with logarithmic loss independent of $J_1$.
+Indeed \eqref{path} and Cauchy--Schwarz on the grid
+give, as in \eqref{shortE},
+\[
+ (u/N)\sum_J\int e_J(z)\dd z\pol
+d^2(\sqrt{ud}+(ud)^{3/2}).
+\]
+For a clipped piece shorter than one use the direct
+bound with $\sqrt u$ replaced by one.
+
+Apply the one-dimensional maximal inequality in time
+on each slice to these two functions and to
+$d^{-6}\|b(s)\|_{L^2(r^2dr)}^2$ repeated on the slices.
+All three integrals are $\pol N$. For completeness,
+the measure on which any interval average containing
+the point exceeds $T$ is bounded by $3/T$ times the
+integral, by selecting disjoint intervals in decreasing
+order of length in a finite cover and tripling them.
+Use open enlargements with a strict inequality and
+inner approximation. Thus after discarding less than
+$N L^{-c_2}/2$ in measure, all these averages are at
+most $L^{c_4}$, where $c_4$ is independent of $J_1$.
+This gives the first part of \eqref{localcorr} and
+the asserted measure after the endpoint discard.
+
+Here is the detailed transfer of the two uses of energy
+maxima. One can pad $I$ at the right by a final full grid
+unit for the step functions only, using the value of the
+last piece on its full cell. The proof of \eqref{costgrid}
+already pays full length, so use this extension from
+the outset. For each retained start the sum of $e_J(z)$
+over pieces meeting $[v,v+P]$ is then
+$\pol (P/u)d^2\sqrt{ud}$ by the maximal bound at $v$,
+since $P\ge u$. With $u=d^{-1}$, summing variations
+on these pieces proves \eqref{max} with $P^2$ divisor
+and fixed $z$. The direct angle estimate \eqref{direct}
+uses just the local budget and radial Cauchy--Schwarz
+on the slice. This also proves \eqref{localized}
+and \eqref{lin} there. With $u=d^{-1}L^{-J_1}$ each
+backward difference interval of length $u$ costs at
+most twice the sum on the two grid pieces it meets.
+Each piece is used for at most $2u$ of the $t$ values.
+After averaging with divisor $P$ the bound is
+$\pol d^2\sqrt{ud}$. This proves precisely the error
+bound used in \eqref{fd}, with losses independent of
+$J_1$. Endpoints on grid lines are immaterial.
+
+The remainder of the proof of Theorem~\ref{main}
+uses only the two input variables $x,\theta$ in
+the translations, cutoffs and Plancherel estimate.
+Use the signed part of \eqref{localcorr} in place of
+\eqref{corr}, with weight one, and the preceding local
+bounds. This gives the first part of \eqref{localtests}.
+For the second, $t-u\ge s$ on the separated pairs
+after choosing $A_0>K+1$. The change from $t$ to
+$t-u$ stays in $I_{v,P}$. The proof of \eqref{inc}
+and the final interval average in Theorem~\ref{modulus}
+apply with the costs just verified. The common threshold
+$c_4$ is fixed before choosing $J_1$, so one may make
+the choices of powers there, use that grid in the
+discard, then choose $A_0$. This proves both claims
+on the same retained set.
+\end{proof}
+
+\section{A prescribed positive source that passes both tests}\label{external}
+
+The next construction shows why proving smallness in
+\eqref{localtests} is demanding. Even their common starts,
+momentum slices and budgets permit the following example.
+The matter generating the field is prescribed. Only the
+probes solve the characteristic equations.
+
+\begin{theorem}[Simultaneous excitation by a positive mass]\label{trains}
+Take $K>6$ and $A_0$ sufficiently large in the preceding
+results. Fix the star. For every sufficiently large $N$
+there is one radial density on $I=[N,2N]$ with the same
+mass as the star, equal to the star off a central ball
+of radius $2d$, with a bounded current obeying continuity.
+The density is nonnegative, uniformly bounded, and its
+Poisson force has uniformly bounded space and time
+derivatives. One has
+\begin{equation}\label{small}
+                    D_I\le C d^2 L^{-A_0}.
+\end{equation}
+There is a fixed interval of $z$ of positive length and
+a set of $v\in I$ of length $(1-o(1))N$ such that, on
+their product, for \emph{every} $P$ in \eqref{range},
+\begin{equation}\label{counter}
+    D_{[v,v+P]}^2\le P d^6,\qquad
+    [\cS_{B,z}]_{v,P}\ge c Q^{-2},\qquad
+                    \cM_{v,P,z}\ge c L^{-8}.
+\end{equation}
+In particular the two unsigned global lower bounds hold
+as well, with sufficiently large logarithmic powers.
+The examples may depend on $N$. No crossing or signed
+bound in \eqref{localcorr} is asserted.
+\end{theorem}
+\begin{proof}
+We use two finite trains of pulses in each of many
+disjoint intervals. One train gives the spectral bound
+and one gives the scalar bound.
+
+\paragraph{A set of intervals at many scales.}
+Take lengths $R_j=2^j d^{-1}L^{A_0}/16$, $j\ge0$,
+up to $d^{-6/5}/16$. For each tested $P$ some $R_j$
+obeys $P/32<R_j\le P/16$. On the grid of length $R_j$
+based at $N$, use potential centers at the midpoints
+of full grid intervals. Reserve about each such center
+an interval of radius $4p_0$, where $p_0=R_j L^{-4}$,
+processing larger lengths first. Skip a center if
+its interval intersects one already reserved. Inside
+a retained interval put two separate cells of length
+$2p_0$ with midpoints at offsets $\pm 2p_0$.
+Write $Q_0=p_0 d$, so $Q_0\asymp Q L^{-4}$ for the
+assigned scale. In particular $Q_0\to\infty$.
+
+Discard starts in the last $d^{-6/5}$ units and
+those within $2R_i L^{-2}$ of \emph{any} potential
+center at any level $i$. The loss is $O(N/L)+o(N)$
+by summation. For every remaining $v$, choose a center
+of the assigned level in $[v+P/3,v+2P/3]$.
+There is one because of the grid spacing. It was
+retained. Indeed a larger grid midpoint is separated
+from it by at least $R_j/2$ by dyadic alignment.
+An intersection thus requires $R_i\ge c R_j L^4$.
+In that case the larger center is within
+$P+4(R_i+R_j)L^{-4}<2R_i L^{-2}$ of $v$, a contradiction.
+Both cells lie well inside $I_{v,P}$.
+
+\paragraph{Pulses.}
+In a cell with midpoint $u_*$ use pairs
+\begin{equation}\label{interior}
+ s\in u_*+[-.38,-.32]p_0,\qquad
+ t\in u_*+[.32,.38]p_0 .
+\end{equation}
+They satisfy the separation in the definition of
+$[\cdot]_{v,P}$. Place pulse centers $u_i=u_*+i$,
+$1\le i\le m$. In the first cell use
+$m=\lfloor\tau/(d Q_0)\rfloor$, in the second
+$m=\lfloor\tau/d\rfloor$ with $\tau>0$ a sufficiently
+small fixed constant. Both counts tend uniformly to
+infinity. The times $u_i-s,t-u_i$ are comparable to $p_0$.
+In each pulse use
+\begin{equation}\label{pulse}
+ b(u,r)=\frac{\eps d}{Q_0}
+      \gamma((u-u_i)/d)\,\beta(r/d).
+\end{equation}
+Elsewhere set $b=0$. The smooth nonnegative $\beta$ is
+supported strictly in $(1,2)$ and positive on a subinterval.
+The smooth nonnegative even $\gamma$ has unit integral
+and sufficiently small fixed support about zero. Choose
+$\eps>0$ small. The density and radial current are
+\[
+ \rho=\rho_*-\frac{\partial_r(r^2 b)}{4\pi r^2},
+                       \qquad j_r=\frac{\partial_u b}{4\pi}.
+\]
+They have the stated properties by direct differentiation,
+compact support of the change, and $\rho_*(0)>0$.
+Each pulse costs $C\eps^2 d^6/Q_0^2$ in $D_I^2$.
+There are at most $C N/(R_j d)$ pulses on one scale.
+The geometric sum gives
+$D_I^2\le C d^4 L^{8-3A_0}$, proving \eqref{small}.
+By the interval maximal inequality of Theorem~\ref{starts}
+one can discard another $o(N)$ of the starts to obtain
+the local budget in \eqref{counter}.
+
+\paragraph{Single-pulse response.}
+Work on a fixed compact rectangle of initial $(x,z)$,
+strictly inside the test, where $E$ is in a compact
+subinterval of $(U_c,e_0)$ and $z$ in a sufficiently
+small fixed interval of positive values bounded away
+from zero. Such a rectangle common to small $d$ exists
+by the stellar twist. Take $\chi=1$ there.
+For an isolated pulse at $u_i$, let
+\[
+       \phi_i=\theta+(u_i-s)x \pmod{2\pi},\qquad
+       v_0=\sqrt{2(E-U_c)},\qquad y=\phi_i/d
+\]
+using the representative nearest zero. The interaction
+is zero outside $|y|\le C_3$ with fixed $C_3$, since a
+central passage of radius $C d$ lies in an arc of
+width $C'd$ and speeds are bounded. For $|y|\le C_3$
+define
+\begin{align}
+ R(\lambda)&=\left[z/v_0^2+v_0^2(y/x+\lambda)^2\right]^{1/2},
+       \qquad W(\lambda)=v_0^2(y/x+\lambda)/R(\lambda),
+           \notag\\
+ B_*(y;x,z)&=\int \gamma(\lambda)\,
+              W(\lambda)\beta(R(\lambda))\dd\lambda .
+                                                        \label{shape}
+\end{align}
+For the isolated true pulse one has uniformly
+\begin{align}
+  W_0&=\eps d^2 Q_0^{-1}(B_*+O(d^2)),\notag\\
+  W_1&=(t-u_i) W_0+O(\eps d^3/Q_0).                      \label{single}
+\end{align}
+Indeed the free pericenter has radius
+$d\sqrt z/v_0+O(d^3)$ and tangential speed
+$v_0+O(d^2)$. It is reached a signed time $d y/x$
+before the nominal center. Extrapolate the stellar path
+from there up to the pulse entrance, then use the actual
+force during the pulse. Both accelerations are $O(d)$
+on this $O(d)$ segment, giving $O(d^3)$ position and
+$O(d^2)$ velocity errors from straight motion. The
+scaled radius is bounded away from zero. Substitution
+gives \eqref{single}, including the time weight.
+
+The function $B_*$ is odd in $y$, nonnegative for $y>0$
+and uniformly positive on some common positive subinterval
+after shrinking the rectangle. Indeed $\beta(R)$ requires
+$|y/x+\lambda|$ bounded below for our choice of $z$.
+Choose the time support smaller than half that bound.
+The properties follow by continuity and taking $y/x$
+to put $R(0)$ inside the positive part of $\beta$.
+Extend $B_*$ by zero outside the fixed arc in $y$,
+taking $C_3$ with room to spare.
+
+\paragraph{Controlling other encounters.}
+The following volume estimates apply also to probes
+which are initially shifted by $|h|\le H$. In this proof
+a hit means that the path comes within $2d$ in the time
+support interval of a pulse, regardless of the value of
+the bump there. A true hit or a possible isolated hit
+requires the free phase at that pulse to be in
+$|\phi_i|_{\TT}\le C_4d$ when propagated from just
+before it. The corresponding statement holds backward
+from the exit of the pulse, by bounded speed.
+All probes under consideration stay in a fixed compact
+enlargement during the train. Indeed each pulse changes
+energy by at most $C\eps d^2/Q_0$ while there and
+the sum is $O(d/Q_0)$. Outside the train the motion
+on the pair is stellar.
+
+Two specified free arcs have common area at most
+$C d^2$ in $\dd x\dd\theta$ at each fixed $z$ by the argument of
+Lemma~\ref{sliding}, since their times are separated
+by at least one. The same bound holds for two
+\emph{consecutive true hits} at specified pulses, even
+after arbitrary earlier hits. At the end of the first
+pulse the phase is in its enlarged outgoing arc.
+The motion from there to the start of the second is
+exactly stellar because there is no intervening hit.
+Apply the two-arc bound in the coordinates at that end
+and pull volume back. The density of flat volume
+relative to invariant volume is uniformly comparable
+to one on the fixed enlargement.
+
+All these volume estimates are uniform at each fixed
+$z$ in the rectangle. They hold on any compact
+subinterval in $x$ there without a momentum integration.
+
+\paragraph{A sparse cell and the spectral test.}
+For the first cell, $m=\lfloor \tau/(d Q_0)\rfloor$.
+Let $\lambda_0(x)$ be a smooth cutoff in the fixed
+rectangle, equal to one on a smaller $x$ interval.
+Use $|a|\le1$ and $\kappa\le k'\le2\kappa$, with a
+small fixed $\kappa>0$. Write
+\[
+   \alpha_i=\eps\Om_E(E,\ell)
+                 \frac{a+k'd(t-u_i)}{Q_0},\qquad
+   G_i=e^{\ii\alpha_i B_*(\phi_i/d;x,z)}-1 .
+\]
+On each fixed slice, with $g=g_{s,t}^{a,k'}$,
+\begin{equation}\label{other}
+       \big\|\lambda_0(g-1-\textstyle\sum_i G_i)\big\|_2
+                           \le C (m d + m d^2).
+\end{equation}
+Indeed the union of pairs of free arcs and of consecutive
+true hits has area at most $C m^2 d^2$.
+Off it the first actual hit is determined by the free
+motion up to entrance. If a single free arc is present
+but gives no hit the isolated computation still applies.
+There is no subsequent interaction, so \eqref{single}
+costs at most $C m d^2$ in supremum norm there.
+On the exceptional set $g-1$ is bounded by two. If the
+number $n$ of free arcs there is at least two, use
+$n^2\le 2n(n-1)$ and the two-arc estimate. Where $n\le1$
+use the area bound itself. This proves \eqref{other}
+without assuming independence of the hits.
+
+For each $i$ take all integers
+\begin{equation}\label{jselect}
+     |j(u_i-s)+\sigma_{s,t}|\le d^{-2}.
+\end{equation}
+There are at least $c/(d Q_0)$ since $d Q_0\to0$.
+For large $N$,
+\[
+ d j=-k'\frac{t-s}{u_i-s}+O(Q_0^{-1}).
+\]
+Consequently $-dj$ and $|dj+k'|$ both lie between
+$c\kappa$ and $C\kappa$ by \eqref{interior}.
+This is where the placement in the middle matters.
+The number $\alpha_i$ is negative of magnitude
+between $c\kappa\eps$ and $C\kappa\eps$.
+After removing $e^{\ii j(u_i-s)x}$ the real part
+of the angular coefficient of $G_i$ equals, up to
+a fixed positive normalization,
+\[
+    d\int \sin(\alpha_i B_*(y;x,z))\sin(d j y)\dd y
+                           +O(\eps^2\kappa^2 d).
+\]
+Take $\kappa$ small so $|d j| C_3<\pi/2$, then $\eps$
+small. The main term is at least $c\eps\kappa^2 d$
+since the sines have the same sign on each half of
+the arc and have the indicated lower bounds on a
+common subinterval. For all other $G_{i'}$ at this same
+$j$, the coefficient with its own exponential removed
+has size and first $x$ derivative $O(d)$. This follows
+directly by integrating in $y$, since $z$ is bounded
+away from zero, $|\alpha_{i'}|+|\partial_x\alpha_{i'}|$
+is bounded, and \eqref{shape} has uniform derivatives
+on the fixed rectangle.
+
+Let $\varrho(x)$ be a smooth nonnegative unit $L^2$
+function supported where $\lambda_0=1$, with positive
+integral. Test against
+\[
+     v_{ij}=(2\pi)^{-1/2}\varrho(x)
+                      e^{\ii j(\theta+(u_i-s)x)} .
+\]
+In pairing $\lambda_0\sum G_{i'}$ with $v_{ij}$,
+the other pulses cost at most
+$C\sum_{i'\ne i} d/(|j|\,|i-i'|)\le C d^2\log(2m)$
+by integration by parts in $x$. The real part of
+each full pairing is therefore at least $c_1 d$.
+The vectors $v_{ij}$ have Bessel bound at most two
+for large $N$. Different $j$ are orthogonal and for
+fixed $j$ the off-diagonal absolute Gram row sum is
+at most $C\sum_{n\ge1}(|j| n)^{-2}$ by two integrations
+by parts on $\varrho^2$. This proves the bound by
+the row and column sum inequality.
+
+Let $\Pi_0$ use the angular restriction in \eqref{band}
+and $x$ width $2d^{-2}$ on either side of the center
+$-\sigma_{s,t}$. Projection of each vector $v_{ij}$
+loses $O_n(d^{2n})$ in norm for every $n$, by
+\eqref{jselect} and smoothness of $\varrho$.
+The sum being tested has norm $O(1)$ after the cutoff
+by the same arc count. Applying the Bessel bound to
+the projection of that sum thus gives
+\begin{equation}\label{sign}
+ \left\|\Pi_0\left(\lambda_0\textstyle\sum_i G_i\right)\right\|_2^2
+                 \ge c\,m\,\frac{d^2}{d Q_0}
+                 \ge c'\tau/Q_0^2 .
+\end{equation}
+Mode zero of $\lambda_0$ alone misses this $x$ band
+up to $O_n(d^{2n})$. Since the error in \eqref{other}
+is at most $C\tau/Q_0$, choose $\tau$ small after $\eps$
+and $\kappa$. We obtain
+$\|\Pi_0(\lambda_0 g)\|_2\ge c\sqrt\tau/Q_0$.
+For the full projection $\Pi$ of \eqref{band},
+$\|\Pi_0 \lambda_0(1-\Pi)g\|_2=O_n(d^n)$ for every $n$
+by the Fourier $L^1$ tail of $\lambda_0$ beyond $d^{-2}$
+and $\|g\|_2\pol 1$. The angular cutoff commutes with
+$\lambda_0$. Thus $\|\Pi g\|_2^2\ge c/Q_0^2$.
+Integration over the fixed frequency rectangle and
+\eqref{interior} gives
+$[\cS_{B,z}]_{v,P}\ge c(p_0/P)^2/Q_0^2=c/Q^2$.
+
+\paragraph{A denser cell and the scalar experiment.}
+In the second cell $m=\lfloor\tau/d\rfloor$.
+For each $i$ restrict the unshifted probe to the subarc
+on which $B_*\ge c$. It has area at least $c'd$ in
+the fixed rectangle on each slice. Exclude every other
+unshifted free hit, costing $O(m d^2)$, and every later
+actual hit after a first hit at $i$, costing the same
+by the consecutive pair estimate. The retained sets
+for different $i$ are disjoint. For $H/2\le h\le H$
+the two incoming arcs of the same pulse are disjoint,
+because $(u_i-s)h\gtrsim d Q_0 L^{-M}\gg d$
+after increasing $A_0>M+6$, and the shift is $o(1)$.
+Exclude every other shifted free hit, costing $O(m d^2)$
+by the same slope calculation with a constant phase
+offset on the shifted arc. The shifted orbit stays free.
+For small enough $\tau$ at least $c''d$ remains at
+each $i$. By \eqref{single}, $|\Delta_h W_1|/d\ge c\eps$
+there. Sum these disjoint areas, average the indicated
+$h$, and integrate the pairs in the second cell.
+This gives $\cM_{v,P,z}\ge c(p_0/P)^2\gtrsim L^{-8}$.
+
+Finally integrate the local conclusions in $v,z$.
+Each pair is counted for at most $P$ of the $v$ values.
+This proves the corresponding global statements.
+\end{proof}
+
+\section{A signed test that rejects the prescribed pulses}\label{operator}
+
+There is a way to retain signs without knowing the
+observation times or the launch. It costs more factors
+of the true flow. We give both an operator version and
+an integral with a finite number of factors. In the
+field constructed above, both distinguish the apparent
+frequency transfer from sustained transport of a
+single density.
+
+Work at fixed $z$ with the invariant measure
+$\dd\mu_z=4\pi^2\dd r\dd w$ on the full slice. Let
+$U_{s,v}$ carry functions from $v$ to $s$ by actual
+transport, so $U_{s,v}h=h\circ\Phi_{v,s}$. This operator
+is unitary in $L^2(\mu_z)$. Let $R$ multiply by $\chi W$
+in the stellar chart and extend by zero into flat
+$(x,\theta)$ space. Write $\Pi_D$ for the orthogonal
+Fourier projection there onto
+\[
+       |\xi|\le L^D/d^2,\qquad
+                L^{-D}\le d|j|\le L^D .
+\]
+Here $D$ is a new, independently chosen exponent.
+For each admissible $P$ define
+\begin{equation}\label{gram}
+   G_{v,P,z}=\frac1P\int_{I_{v,P}}
+          U_{s,v}^* R^*\Pi_D R U_{s,v}\dd s .
+\end{equation}
+Choose any probability measure $\pi$ on the lengths
+in \eqref{range} and put
+$G_\pi=\int G_{v,P,z}\dd\pi(P)$. In particular, a point
+mass chooses one length. These operators use only the
+force on the observed window.
+
+\begin{theorem}[One probe law across all lengths]\label{operatorclaim}
+Under the crossing hypotheses of Theorem~\ref{starts},
+there is a fixed $D$ and a fixed $c_5$ such that on
+the common set in that theorem
+\begin{equation}\label{optest}
+  \inf_{\pi}\left(\operatorname{tr}G_\pi^{\,n}\right)^{1/n}
+     \ \ge\ \inf_\pi\|G_\pi\|_{\rm op}\ \ge\ L^{-c_5},
+                 \qquad n=\lceil L\rceil .
+\end{equation}
+In fact one unit vector at each $(v,z)$ gives this
+Rayleigh lower bound for every $\pi$. The trace test
+and the operator test are equivalent for lower bounds
+up to fixed logarithmic losses. For the prescribed
+forces of Theorem~\ref{trains}, after taking $A_0$
+sufficiently large, one has instead, uniformly on all
+eligible starts and slices and for all $\pi$,
+\[
+       (\operatorname{tr}G_\pi^{\,n})^{1/n}< L^{-c_5-1}.
+\]
+The same forces violate the required signed correlation
+in \eqref{localcorr} for the tests of
+Lemma~\ref{clip}, uniformly over the times and tests
+with the fixed bounds used there.
+\end{theorem}
+
+\begin{proof}
+Uniformly in $s,z$, for every fixed $b_0$ we can take
+$D$ sufficiently large to obtain
+\begin{equation}\label{approxb}
+       \|(1-\Pi_D)B_s\|_{L^2(dx\,d\theta)}\le L^{-b_0}.
+\end{equation}
+Indeed the $L^1$ change under a translation is at most
+$C L^C(|h|/d^2+|u|/d)$ by \eqref{clipreg}, for
+frequency and angle shifts $h,u$. The squared $L^2$
+change has the same bound using the height. Average
+over shifts of sizes $d^2 L^{-D}$ and $d L^{-D}$,
+respectively. Plancherel bounds the high tails because
+the corresponding mean of $|e^{\ii y}-1|^2$ has a
+positive lower bound on the excluded frequencies.
+For $d|j|<L^{-D}$ the multiplier $1-\widehat\eta(\delta j)$
+with the convolution normalization is at most
+$C L^{J-D}$, and the clipped function has $L^2$
+norm $\pol1$ on each slice. This proves \eqref{approxb}.
+
+Use the forward integral of $a_z$ on $I_{v,P}$ from
+Theorem~\ref{starts}. The slice $h=f(v)$ has invariant
+norm $\pol1$, and
+\[
+   a_z(s)=(B_s,R U_{s,v}h)_{\rm flat}.
+\]
+Use \eqref{approxb} with error small compared with
+$\alpha$, and Cauchy--Schwarz in space and time.
+With $\tilde h=h/\|h\|_2$ this gives
+\[
+  (\tilde h,G_{v,P,z}\tilde h)
+       =\frac{1}{P\|h\|_2^2}
+                      \int_{I_{v,P}}\|\Pi_D R U_{s,v}h\|_2^2\dd s
+       \ge L^{-c_5}
+\]
+with $c_5$ independent of $A_0$. In particular $h$ cannot
+be zero. The same vector works for all lengths, proving
+the operator assertion even after averaging in $P$.
+
+The Fourier restriction of $R$ to this band is
+Hilbert--Schmidt. Its squared norm is the frequency
+volume, including counting in $j$ and the factor
+$(2\pi)^{-2}$, times $\int\chi^2\dd\mu_z$.
+This follows by using the kernel
+$\chi e^{-\ii(\xi x+j\theta)}/(2\pi)$ with invariant
+input measure. Consequently the positive operator
+in \eqref{gram} is trace class with trace
+$\pol d^{-3}$, also after averaging. Integration in
+trace norm follows from strong continuity of the flow
+on $L^2$ by approximating the fixed trace class factor
+by finite rank ones. For $\Lambda=\|G_\pi\|_{\rm op}$,
+\begin{equation}\label{trace}
+   \Lambda\le (\operatorname{tr}G_\pi^n)^{1/n}
+       \le (C L^C d^{-3})^{1/n}\Lambda^{1-1/n}.
+\end{equation}
+This is the elementary eigenvalue sum inequality and
+the first factor on the right is bounded since
+$d^{-3}=e^{3L/2}$. In particular the reverse implication
+for inverse logarithmic bounds is uniform in $\pi$.
+
+\paragraph{Free intervals between the pulse trains.}
+On any free time interval starting at $a$, for arbitrary
+$h_a$ on the slice, the Fourier transform of
+$R U_{s,a}h_a$ equals that of $R h_a$ at
+$(\xi+j(s-a),j)$ since $\chi W$ is independent of
+angle. The time spent in the frequency interval for
+each retained $j$ is at most $2L^{2D}/d$. Hence the
+time integral of the projected squared norm on this
+interval is at most $C L^C d^{-1}\|h_a\|_2^2$, no
+matter how the law entered it. On other times use
+$\|R\|\pol1$. If an interval of size at most $P$
+contains at most $m_0$ intervals of arbitrary forcing
+of combined length $b_1$ and is free elsewhere, this gives
+\begin{equation}\label{gaps}
+       \|G_{v,P,z}\|_{\rm op}
+             \pol (m_0+1)/(P d)+b_1/P
+\end{equation}
+when applied to $I_{v,P}$. The norm of the law at
+each new entrance is the same by unitarity.
+
+In Theorem~\ref{trains} count each whole train, including
+the intervening times, as one interval of length
+$O(1/d)$. The number meeting any interval of length
+$P$ is $\le C\sum_j(1+P/R_j)\le C(L+P d L^{-A_0})$.
+Thus \eqref{gaps} gives $C L^{C+1-A_0}$ with
+loss independent of $A_0$. Fix $A_0$ sufficiently
+large after $D,c_5$ and use \eqref{trace}.
+
+For clarity, the direct signed conclusion uses the same
+argument by duality. For any unit $h$ on the slice,
+\[
+ \left|\frac1P\int_{I_{v,P}}(B_s,U_{s,v}h)_{\mu_z}
+                                      \dd s\right|
+       \pol L^{-b_0}+\|G_{v,P,z}\|_{\rm op}^{1/2}.
+\]
+Taking the squared supremum gives the full double
+integral of $C_z$ divided by $P^2$. Removing the near
+diagonal costs $\pol L^{-K}$ with a loss fixed by
+the original tests alone. In Theorem~\ref{starts} fix
+the signed threshold from the forward average first,
+then take $K$ large, $b_0,D$ large and finally $A_0$
+large. The resulting upper bound lies strictly below
+that signed threshold, including the factor two for
+the two orders of the pair. One may retain the original
+signed exponent separately when enlarging exponents
+for the other conclusions.
+\end{proof}
+
+\paragraph{An explicit cycle integral.}
+For $y$ on the initial slice write $x_s(y),\theta_s(y)$
+for its true endpoint coordinates, with $\chi_s(y)=0$
+outside the chart and otherwise $\chi_s(y)=\chi(x_s(y),z)$.
+Set
+\begin{align*}
+ K_s(y,y')={}&\frac{\chi_s(y)\chi_s(y')}{(2\pi)^2}
+     \sum_{L^{-D}\le d|j|\le L^D}
+           e^{\ii j(\theta_s(y)-\theta_s(y'))}
+      \int_{-L^D/d^2}^{L^D/d^2}
+           e^{\ii\xi(x_s(y)-x_s(y'))}\dd\xi,\\
+ \overline K(y,y')={}&\int \frac1P\int_{I_{v,P}}
+                   K_s(y,y')\dd s\dd\pi(P).
+\end{align*}
+The trace in \eqref{optest} is exactly
+\begin{equation}\label{cycle}
+       \int \prod_{i=1}^n\overline K(y_i,y_{i+1})
+            \prod_{i=1}^n\dd\mu_z(y_i),\qquad y_{n+1}=y_1 .
+\end{equation}
+Indeed the first kernel follows from the Fourier
+restriction just computed and volume preservation.
+For $n\ge2$ compose the kernels and use the trace pairing
+of two Hilbert--Schmidt factors. Absolute integrability
+for fixed $N$ follows also from the bounded kernel and
+the bounded union of inverse images of the chart on
+a finite observation interval. The signs of the factors
+in \eqref{cycle} are essential. The cost of direct evaluation
+grows rapidly with $N$.
+
+\section{Five observations suffice for a further test}\label{five}
+
+An isolated large eigenvalue could arise from a very
+small set of probes. A crossing has a stronger consequence.
+The bounded height used in obtaining \eqref{win}
+also allows many different modulations of a witness.
+The associated volume loss is exactly the power $Q^3$
+in the moving rectangle of Section~\ref{spectral}.
+
+\begin{theorem}[Many large eigenvalues]\label{rank}
+There are fixed $D,C_6$ and sufficiently large $A_0$
+such that on the common set of Theorem~\ref{starts},
+for every admissible $P$ and every probability measure
+$\pi$ on admissible lengths at most $P$,
+\begin{align}
+  \#\{\lambda_i(G_\pi)\ge L^{-C_6}\}
+           &\ge d^{-3} Q^{-3} L^{-C_6},                  \label{rank1}\\
+    d^3 Q^3\operatorname{tr}G_\pi^5&\ge L^{-6 C_6}.       \label{rank2}
+\end{align}
+Eigenvalues are counted with multiplicity. For free motion
+with $\pi$ a point mass at $P$, the left side of
+\eqref{rank2} is at most $C L^C/Q$, with losses independent
+of $A_0$. For the prescribed examples in Theorem~\ref{trains},
+at $P=d^{-1}L^{A_0}$ and the corresponding point mass
+it is strictly below $L^{-6C_6}$ on every eligible slice
+and start for sufficiently large $A_0$.
+\end{theorem}
+\begin{proof}
+Fix $v,z,P$ as in the statement. On the support of
+$B_s$ transport backward to $v$, where $v\le s\le v+P$.
+The grid bounds in the proof of Theorem~\ref{starts}
+give, uniformly in $s$, in invariant slice $L^1$ on
+this support,
+\begin{equation}\label{backward}
+ \|x_v-x_s\|_1\pol d^2 Q,\qquad
+ \|\theta_v-\theta_s+(s-v)x_s\|_1\pol d Q^2 .
+\end{equation}
+Indeed use twice the sum of the $e_J(z)$ from the grid
+of length $d^{-1}$ for the largest energy change over
+the path. Pulling to each grid start preserves slice
+volume. The chart collar holds by \eqref{sup}.
+The direct angular term over the prefix costs
+$\pol d^{-1/2}\sqrt P D_{[v,v+P]}\pol d^{3/2}Q$
+by the local budget. Multiply the frequency bound
+by $P$ to obtain the other term. Angular lifts are
+chosen continuously along each path.
+
+Take a fixed frequency interval of length $b_*$ containing
+the whole chart. Write $\gamma_m=2\pi m/b_*$, $m\in\mathbb Z$.
+Use all integer pairs $(m,j)$ with
+\begin{equation}\label{rectangle5}
+      |\gamma_m|\le\frac{L^{-T}}{d^2 Q},\qquad
+            |j|\le\frac{L^{-T}}{d Q^2},
+\end{equation}
+where $T$ is large and fixed. Both upper bounds
+grow by a power of $1/d$ throughout \eqref{range}.
+There are at least $c L^{-2T}d^{-3}Q^{-3}$ pairs.
+At time $v$ take
+\[
+ h_{mj}= \chi f(v)\exp(\ii(\gamma_m x_v+j\theta_v)),
+\]
+extended by zero. At time $s$ take the test
+\[
+ B_{s,mj}= B_s\exp(\ii[(\gamma_m-j(s-v))x_s+j\theta_s]).
+\]
+The modulations use the \emph{same} pair throughout the
+whole prefix. On the test support $\chi(x_v,z)=1$
+for large $N$ by the collars of \eqref{odd} and
+\eqref{sup}. Thus \eqref{backward} and $|e^{\ii r}-1|\le |r|$
+give
+\begin{equation}\label{modpair}
+  |(B_{s,mj},R U_{s,v}h_{mj})_{\rm flat}-a_z(s)|
+                                           \pol L^{-T}.
+\end{equation}
+The first slot is conjugated. All losses here precede
+the choice of $T$. There is no derivative of $f$.
+
+Choose the exponent in \eqref{approxb} for the unmodulated
+$B_s$ to make the errors small compared with $\alpha$
+after all norm factors. Then choose $T$ large compared
+with that exponent and the losses in \eqref{modpair}.
+Since $|j(s-v)|\le L^{-T}/(d^2 Q)$, the shifted Fourier
+rectangle from \eqref{approxb} fits inside $\Pi_D$ by
+increasing its exponent by two. In particular the low
+angular edge is preserved. The tails have the same
+$L^2$ cost. The proof of Theorem~\ref{operatorclaim}
+now gives, for some fixed $c_7$,
+\[
+       (h_{mj},G_\pi h_{mj})\ge L^{-c_7}
+\]
+for every pair in \eqref{rectangle5}. The use of
+all shorter lengths in $\pi$ is legitimate because every
+suffix of the prescribed form has the corresponding
+positive integral of $a_z$, and \eqref{modpair} holds
+for the entire longest interval.
+
+The vectors have norms $\pol1$ and a common Bessel
+bound $\pol1$. In fact for any $h$ on the slice,
+\[
+ \sum_{m,j}|(h_{mj},h)_{\mu_z}|^2
+       \le 2\pi b_* \|W\chi f(v) h\|_{L^2(dx\,d\theta)}^2
+       \pol \|h\|_{L^2(\mu_z)}^2 ,
+\]
+by completing the Fourier lattice. Bounded phase height
+is essential here. Let $E_+$ denote the spectral projection
+onto eigenvalues at least $L^{-c_8}$, with $c_8$ so
+large that the complement contributes at most
+$L^{-c_7}/2$ to each quadratic form. Since
+$\|G_\pi\|\le\|R\|^2\pol1$, one has
+$\|E_+h_{mj}\|_2^2\ge L^{-c_9}$ for a fixed $c_9$.
+Sum over the lattice and apply the Bessel bound to
+an orthonormal basis of the range of $E_+$. This gives
+\eqref{rank1} with the stated power and hence
+\eqref{rank2}.
+
+For a free interval \eqref{gaps} gives
+$\|G_{v,P,z}\|_{\rm op}\pol Q^{-1}$. Combine this
+with $\operatorname{tr}G_{v,P,z}\pol d^{-3}$ to
+obtain the upper bound in the theorem. In the pulse
+examples at the minimum length, \eqref{gaps} costs
+only another fixed logarithmic power. Thus, after
+all other powers are fixed, increasing $A_0$ proves
+the last assertion. The fifth power uses the trace
+bound once and the free operator gain four times.
+Three such gains alone would be canceled by the
+$Q^3$ in \eqref{rank2}.
+\end{proof}
+
+In particular a sufficient condition for confinement is
+as follows. On every window, outside a set in $v,z$
+smaller than the guaranteed measure of $\mathcal G$,
+choose one eligible $P$ and one $\pi$ supported on
+eligible lengths at most $P$. It suffices there that
+$d^3 Q^3$ times \eqref{cycle} with $n=5$ be smaller
+than $L^{-6C_6}$. Only starts admitting all lengths
+and obeying the simultaneous local budget need be
+tested. All five transports in this criterion are
+determined by the field. The condition uses no data
+about which particle might cross a barrier.
+
+\section{Five distinct time intervals}\label{distinct}
+
+The unrestricted trace includes pairs of arbitrarily
+close times. Here we force a signed contribution with
+all five times separated. We include the operator
+inequality because bounding each repeated time by
+operator norm alone loses the required powers.
+
+\begin{lemma}[Removing repetitions]\label{repeat}
+Let $H_1,\ldots,H_m$ be positive trace class operators
+on the same Hilbert space, $H=m^{-1}\sum H_i$,
+$Z=\operatorname{tr}H^5$, $Z'=\operatorname{av}_i
+\operatorname{tr}H_i^5$. Then
+\begin{equation}\label{rep}
+ \left|Z-\frac{1}{m^5}
+   \sum_{i_1,\ldots,i_5\ {\rm distinct}}
+             \operatorname{tr}(H_{i_1}\cdots H_{i_5})\right|
+   \le C\sum_{r=1}^4 m^{-r}
+                     (Z')^{r/4} Z^{1-r/4}.
+\end{equation}
+Here a factor with exponent zero is one. The absolute
+value is outside the sum of all repeated terms.
+\end{lemma}
+\begin{proof}
+Finite rank compression and trace norm approximation
+suffice, so argue with matrices. Inclusion-exclusion on
+the ten equalities gives a bounded number of terms.
+When the imposed equalities leave $5-r$ independent
+indices there is a factor $m^{-r}$. Each independent
+letter is now uniform, with replacement. Letters
+occurring once average to $H$ before taking the trace.
+Write $M_j=\operatorname{av}_i H_i^j$ and
+$\|B\|_p=(\operatorname{tr}B^p)^{1/p}$ for $B\ge0$.
+For $1\le j\le5$,
+\begin{equation}\label{mixed}
+       \|M_j\|_{5/j}
+        \le (Z')^{(j-1)/4} Z^{(5-j)/20}.
+\end{equation}
+Indeed in an eigenbasis of $M_j$ its diagonal is
+bounded termwise by the corresponding diagonal of
+$M_5$ to power $(j-1)/4$ times that of $H$ to power
+$(5-j)/4$, by scalar moment interpolation over the
+random index and its spectral measure at that vector.
+Use sequence H\"older and the fact that the sum of
+fifth powers of the diagonal of $H$ is at most $Z$.
+We also use $\operatorname{tr}AB\le\|A\|_p\|B\|_{p'}$
+for positive factors and conjugate exponents, obtained
+by scalar H\"older on the squared overlaps of eigenbases.
+
+\paragraph{One repeated letter.}
+For $j$ copies of $A=H_i$, $2\le j\le5$, and the other
+letters $H$, the trace is bounded in modulus by
+$\operatorname{tr}A^j H^{5-j}$. For $j=4,5$ this is
+cyclicity. For $j=2$ the only separated case up to
+cyclic order is $\operatorname{tr}A H A H^2$.
+In an eigenbasis of $H$ the terms have weights
+$|A_{ab}|^2 h_a^2 h_b$. Bound $h_a^2h_b$ by
+$(2h_a^3+h_b^3)/3$ and use symmetry. Interchanging
+the roles proves the $j=3$ case. Average and use
+\eqref{mixed}, giving the required exponent $r=j-1$.
+
+\paragraph{Multiplicities three and two.}
+The same argument bounds the trace by
+$\operatorname{tr}A^3 B^2$ for the two letters.
+Averaging gives $\operatorname{tr}M_3 M_2$,
+which fits \eqref{rep} with $r=3$ by \eqref{mixed}.
+
+\paragraph{Multiplicities two, two and one.}
+Let the single letter average to $H$. Up to cyclic
+permutation and exchange of the two other letters
+$A,B$, one needs $A^2 B^2 H$, $A B^2 A H$ and
+$A B A B H$. The first has averaged trace
+$\operatorname{tr} M_2^2 H\le \|M_2\|_{5/2}^2\|H\|_5$.
+For the second use the same bound on
+$\operatorname{av}_A\operatorname{tr} A M_2 A H$.
+Indeed in eigenbases $e_i,f_j$ of $M_2,H$ the weights
+$p_{ij}=\operatorname{av}_A|(e_i,A f_j)|^2$
+have marginals given by the diagonals of $M_2$ in
+the respective bases. H\"older with exponents $3/2,3$
+bounds the average by
+\[
+  (\operatorname{tr} M_2^{5/2})^{2/3}
+                  (\operatorname{tr}M_2 H^3)^{1/3}
+       \le \|M_2\|_{5/2}^2\|H\|_5 .
+\]
+For the third apply Hilbert--Schmidt Cauchy--Schwarz
+to $AB H^{1/2}$ and $BA H^{1/2}$. Their squared norms
+are of the second type, so averaging gives the same
+bound. By \eqref{mixed} it is $(Z' Z)^{1/2}$.
+This exhausts the possibilities.
+\end{proof}
+
+Use the full window as a common reference for the
+operators
+\[
+ A_s(z)=U_{s,N}^*R^*\Pi_D R U_{s,N}\quad(s\in I),
+      \qquad A_s=0\quad(s\notin I).
+\]
+For a time interval $J$ let $H_J=|J|^{-1}\int_J A_s\dd s$.
+Write $\int_* h=(d^3/N)\int_{\R}\int_{L^{-G}}^{L^G}
+ h(v,z)\dd z\dd v$. Define the moving fifth moment
+\[
+              Z(P)=\int_* \operatorname{tr} H_{[v,v+P]}^5 .
+\]
+All operators here are on a single slice before the
+last integration. The zero extension is only for
+averaging, so there is no use of a force beyond the stop.
+
+\begin{theorem}[Separated observations]\label{separated5}
+There are an absolute integer $m>1$ and a fixed $C_7$
+such that on the crossing window there exists a dyadic
+$Q=Pd$ with
+\begin{equation}\label{pwindow}
+                d^{-1/50}\le Q\le d^{-1/5}.
+\end{equation}
+Divide $[v,v+P]$ into $m$ equal intervals and retain
+the left fraction $1-m^{-4}$ of each. Let $H_i$
+be the integral on that retained part divided by $P/m$.
+For some ordered tuple of five \emph{distinct} indices
+independent of $v,z$,
+\begin{equation}\label{fivebound}
+ Q^3\int_*\Re\operatorname{tr}
+            (H_{i_1}H_{i_2}H_{i_3}H_{i_4}H_{i_5})
+                            \ \ge\ L^{-C_7}.
+\end{equation}
+Thus every two contributing times are separated by
+at least $P/m^5$. The order in the product need not
+be chronological. For the entirely stellar map the
+absolute value of the left side is $\pol Q^{-1}$,
+where the fixed constant may also depend on $m$.
+\end{theorem}
+
+\begin{proof}
+The norm and trace bounds of Section~\ref{operator}
+imply $Z(P)\pol 1$ for $P\le N$. On \eqref{range}
+Theorem~\ref{rank} gives
+\begin{equation}\label{zbound}
+                    Z(P)\ge L^{-C} Q^{-3}.
+\end{equation}
+Indeed at a good start the full interval operator
+dominates the suffix operator after conjugation by the
+unitary carrying $N$ to $v$. Ordered eigenvalues are
+monotone by the variational principle. Integrate over
+$\mathcal G$.
+
+Take a large absolute power of two $m$. Among dyadic
+$Q\in[1,d^{-1/5}]$ maximize $Q^{7/2} Z(Q/d)$.
+The last dyadic value gives at least $c d^{-1/10} L^{-C}$
+by \eqref{zbound}, whereas $Q<d^{-1/50}$ gives at most
+$C d^{-7/100}L^C$. Thus \eqref{pwindow} holds, and for
+each dyadic $1\le b\le Q$,
+\begin{equation}\label{ratio}
+               Z(P/b)\le b^{7/2} Z(P) .
+\end{equation}
+
+For positive operator families put
+$\mathcal N(B)=(\int_*\operatorname{tr} B^5)^{1/5}$.
+The triangle inequality here follows by expanding
+$\operatorname{tr}(B+C)^5=\operatorname{tr} B(B+C)^4+
+\operatorname{tr} C(B+C)^4$ and using the two-factor
+trace inequality and integral H\"older.
+Let $H=m^{-1}\sum_i H_i$ and $\eta=m^{-4}$. By
+translation in $v$ the removed gaps cost
+\[
+ \mathcal N(H_{[v,v+P]}-H)
+      \le \eta Z(\eta P/m)^{1/5}
+      \le m^{-1/2} Z(P)^{1/5},
+\]
+using \eqref{ratio} at $b=m^5$. Thus
+$\int_*\operatorname{tr}H^5\ge(1-m^{-1/2})^5 Z(P)$.
+By positivity it is at most $Z(P)$ and
+$\int_*\operatorname{av}_i\operatorname{tr}H_i^5
+\le Z(P/m)\le m^{7/2} Z(P)$.
+Apply Lemma~\ref{repeat} pointwise and integrate by
+H\"older. All repetitions together cost at most
+$C Z(P)\sum_{r=1}^4 m^{-r/8}$. Choose $m$ large
+enough that at least half of $Z(P)$ remains in the
+normalized distinct sum. Take real parts and choose
+one tuple after integration. Equation~\eqref{zbound}
+proves \eqref{fivebound}.
+
+For free motion each retained factor has operator norm
+$\pol m/Q$ by the frequency residence estimate and
+trace $\pol d^{-3}$. Use one trace norm and four
+operator norms, then integrate. This also holds
+for clipped intervals by zero extension.
+\end{proof}
+
+\section{What the two directions leave open}
+
+Theorem~\ref{main} requires an opposite band for the
+exponential of an accumulated, time-weighted force.
+Theorem~\ref{trains} shows that small force, continuity,
+positive mass and the characteristic equations for the
+probes permit more than that much energy in the same
+band. It even permits it on the same starts and momentum slices across
+all the tested scales for one force. Squaring has discarded information about
+the alignment of different terms in \eqref{phase}.
+The prescribed source need not satisfy Vlasov transport.
+Indeed Theorem~\ref{operatorclaim} rules out the needed
+signed correlation for these fields.
+
+The target with all time coincidences excluded is \eqref{fivebound}. A bound
+by $C Q^{-\eps}$ for its left side, uniformly in the
+finite tuples and dyadic scales of \eqref{pwindow}, would
+suffice for confinement. The free case gives exponent one up to logarithms.
+The five kernels may be written as in \eqref{cycle}, each
+averaged on its own retained interval. Other targets are
+the signed average in
+\eqref{corr} at just one $P$ per candidate window, or its
+local counterpart in \eqref{localcorr} at a length that
+can depend on the start and momentum.
+The proof localizes it to \eqref{phase} against the
+actual coefficients of the later observable, with
+the earlier weight $A_s$. Discarding those coefficients
+and using only the absolute Fourier energy would need
+an additional consequence of Vlasov transport. An alternative is to upper bound the signed cycle in
+\eqref{rank2} or the norm in
+\eqref{optest} for one choice of the length distribution
+at each start and momentum, apart from an exceptional
+set as in Theorem~\ref{starts}. On free intervals this
+is a residence-time computation. The same calculation
+with every long interval containing many interactions
+is missing. Neither the force-only confinement implication for interacting
+solutions nor a forward relaxation or recurrence result
+for a general open class is established here.
+
+\appendix
+\section{Proof of the fixed-star path estimate}\label{append}
+
+We give the details of the first estimate in \eqref{path}
+so that its use here can be checked independently of
+the fitted-potential argument in \cite{paths}.
+The proof specializes the two estimates per angular
+band and bisection of \cite[\S\S4--5]{paths}.
+Only the geometry in \eqref{chart}, the central
+acceleration and spatial Lipschitz bounds, the height
+and speed margins, volume preservation and the additive
+squared budgets are used. All losses below are fixed
+powers of $L$, independent of the length of the interval
+and the choice of measurable labels. We may use slightly
+wider chart margins, for instance a lower energy margin
+$L^{-G}/8$ and an upper ceiling strictly between $e_4$
+and zero.
+
+\paragraph{An observable on free segments.}
+Take a smooth radial cutoff $\zeta$ equal to one up to
+$r_c=L^{-a_0}$ and zero beyond $2r_c$, with $a_0$ large
+compared to the fixed chart losses. Include an energy
+cutoff equal to one on the chart with support inside
+the wider margins. For a segment $J=[a,a+u]$ write
+$V_J$ for the work integral of $\zeta w b(t,r)$ along
+the free stellar path from its left end, with that
+cutoff. Denote the projection onto $k_1\le|j|<2 k_1$
+in angle by $V_{J,k_1}$, $k_1=1,2,4,\ldots$. The
+zero mode is zero. We claim
+\begin{align}
+ \|V_{J,k_1}\|_2&\pol
+       \min\{d^{-1/2},d^{-1}k_1^{-1/2}\}D_J,\notag\\
+ \|\partial_\theta V_{J,k_1}\|_2+
+   (1+u)^{-1}\|\partial_E V_{J,k_1}\|_2
+                     &\pol d^{-1} k_1^{1/2} D_J.           \label{two}
+\end{align}
+These norms integrate the \emph{whole} allowed
+$z$ interval, even if only a subset of the labels is used.
+
+Here are details of the angular coefficient. Write
+$V=2(E-U_*)-\ell/r^2$ in this paragraph. On the outward
+leg let $\Theta_r=x V^{-1/2}$ with $\Theta=0$ at the
+inner turn. Adding the legs for a radial input $c(r)$
+gives
+\[
+        -\frac{\ii x}{\pi}
+           \int_{r_-}^{r_+}\sin(j\Theta)\zeta(r)c(r)\dd r
+\]
+apart from the cutoff in energy. Regard this as an
+operator at fixed $x$ to $L^2(d^{-2}\dd\ell)$, with
+input norm in $L^2(r^2dr)$. Its norm is $\pol d^{-1/2}$
+by $r_-\gtrsim d L^{-G/2}$ and Cauchy--Schwarz.
+We show a second bound $\pol d^{-1}|j|^{-1/2}$,
+and $\pol d^{-1}|j|^{1/2}$ for its energy derivative
+taken at fixed $\ell,c$ before evaluating at
+$E=E(x,\ell)$. Differentiating the integral creates
+no endpoint mass since the sine vanishes at both
+turns. The derivative of phase has at worst an integrable
+inverse square-root singularity by the section chart
+and $\partial_E\sqrt V=1/\sqrt V$.
+
+Partition smoothly in dyadic $r\asymp R_0$, $r=R_0 y$,
+and in $V\asymp h$ for dyadic $0<h\le C$. Do this
+\emph{after} the energy derivative. There are $O(L)$
+radial scales. The $y$ support on each piece has length
+$\pol h$. Indeed if $h\ll L^{-G}$ then
+$\ell/r^2\gtrsim L^{-G}$ and $V_y\gtrsim L^{-G}$
+there by choosing $a_0$ large. The remaining $h$
+allow the trivial length bound. The first two $y$
+derivatives of $V$ are $\pol1$.
+At fixed $x$ one has
+\[
+     \partial_\ell V=-1/r^2-2\Om_\ell/\Om_E
+                          \asymp - R_0^{-2}
+\]
+with negative sign. The quotient costs only logarithms
+by the same implicit root differentiation as in
+\eqref{chart}. The inverse energy continues between any
+two contributing momenta by the chart collar and this
+bound on $E_\ell$ at fixed $x$, since the momentum
+range is $O(d^2 L^G)$. Along the intervening interval
+$V$ remains comparable to $h$ by monotonicity.
+Thus the difference of the two phases $j\Theta$
+for momenta $\ell,\ell'$ has first $y$ derivative of
+magnitude at least
+\[
+     c |j|\,|\ell-\ell'| R_0^{-1} h^{-3/2}.
+\]
+Its next two derivatives are bounded by the same
+expression times $C L^C h^{-1}$ and $C L^C h^{-2}$.
+These follow by differentiating $R_0 x V^{-1/2}$
+in momentum and then in $y$.
+
+Use the isometric input $R_0^{3/2}y c(R_0 y)$ in
+$\dd y$. For either sign of the exponential separately,
+after removing $R_0^{-1/2}$ the amplitudes and their
+first two $y$ derivatives of orders $i=0,1,2$ cost
+$\pol A_h h^{-i}$ with $A_h=1$ or
+$A_h=|j| h^{-1/2}$ for the differentiated integral.
+For $i=0$ use the angle chart in $(r^2,rw,E)$,
+where the section derivatives cost only logarithms,
+and for $i>0$ differentiate $\Theta_r$.
+The kernel of the piece times its adjoint in $\dd\ell$
+has, by size and two integrations by parts in $y$,
+absolute value
+\[
+       \pol R_0^{-1} A_h^2 h
+         \left(1+\frac{|j||\ell-\ell'|}{R_0\sqrt h}\right)^{-2}.
+\]
+Indeed each integration costs an inverse phase slope
+and at most one additional $h^{-1}$ besides logarithms.
+Both absolute row and column integrals cost
+$\pol A_h^2 h^{3/2}/|j|$. Take the square root of this
+operator bound and sum over $h$, gaining at least
+$h^{1/4}$ even in the differentiated case. Sum in $R_0$
+and restore the factor $d^{-1}$ from normalized volume.
+This proves the two operator bounds, first on smooth
+input and then by approximation.
+
+In $V_J$ the radial input is
+$c=\int_J e^{\ii jx(t-a)} b(t)\dd t$. Summing its
+squared spatial norm integrated over $x$ on a band
+of indices costs $C D_J^2$ by Plancherel in time
+and $\sum_{k_1\le|j|<2k_1}1/|j|\le C$. The derivative
+on the time argument introduces $j\Om_E$ and replaces
+$b$ by $\ii(t-a)b$. Change $x$ back to energy and use
+angular Parseval to obtain \eqref{two}. Summing the
+size bound gives $\|V_J\|_2\pol d^{-1/2}D_J$.
+
+\paragraph{Transport of two close inputs.}
+On a parent piece of length $w_0$, measure the
+difference $s_0$ of its true midpoint and the free
+prediction by angular distance plus $1+w_0$ times
+energy distance. The two maps from the left end
+preserve volume and fix momentum. If a function of
+these two coordinates and $z$ has $L^2$ norm $\le U$
+and gradient norm $\le k_1 U$ in the stretched
+coordinates $((1+w_0)E,\theta)$, the difference of
+its two compositions has $L^1$ norm
+\begin{equation}\label{comp}
+    \pol U\min\{1,\sqrt{k_1\|s_0\|_1},k_1\|s_0\|_2\}.
+\end{equation}
+For distance at most one, telescope ball averages
+at each endpoint down from that distance, using
+Poincar\'e on the balls and on one common enlarged
+ball. This bounds the pointwise difference by
+$C s_0$ times the sum of the local maximal functions
+of the gradient at both endpoints. For larger distance
+add endpoint heights. The maximal functions have
+$L^2$ cost $O(k_1 U)$ up to chart factors, by the ball
+covering weak bound applied to the part above half
+each threshold and integration in the threshold.
+A fixed number of adjacent periods suffices and the
+linear stretch changes volume by a constant factor,
+the same on both sides of the maximal estimate.
+Extend the energy cutoff by zero. The difference
+is also bounded by the endpoint heights with $L^2$
+cost $\pol U$. Take the geometric mean of the two
+pointwise bounds and use H\"older with exponents
+$2,4,4$ on the square roots of distance, gradient
+bound and heights. This gives the middle expression.
+The others follow directly.
+
+\paragraph{Dyadic comparison.}
+On a fixed interval $J$ of length $1\le u\le d^{-1}$
+take $A_*$ equal to one plus the supremum over
+subintervals $K$ of length at least one of
+$\|E_{\sup K}-E_{\inf K}\|_1/(d^{-1/2}g_K)$.
+Use the same transported label set at every time.
+This number is finite by the direct estimate.
+On a piece of length at most one one also has
+\begin{equation}\label{unit}
+   \left\|\int_K |w b|\dd t\right\|_2\pol d^{-1/2}D_K .
+\end{equation}
+Indeed the slab argument for \eqref{sup} gives
+$\int_K |w|r^{-2}\dd t\pol d^{-1}$, using the inner
+radius margin. Use Cauchy--Schwarz with the other
+factor squared $\int_K |w|r^2 |b|^2\dd t$, then volume
+preservation.
+
+Bisect $K$ repeatedly, starting every free integral
+from its actual left endpoint. At each parent $V$
+of length $w_0$ the change for an angular band is
+just the difference of the second child's free work
+at the two midpoint states. Angular projection
+commutes with free rotation. For $w_0\ge1$ one has
+$\|s_0\|_1\pol A_* w_0 d^{-1/2}g_V$ by integrating
+\eqref{chart} and using the definition on prefixes,
+\eqref{unit} on short prefixes, and the direct bound
+of \eqref{path}. For $w_0<1$ one has
+$\|s_0\|_2\pol\sqrt{w_0}d^{-1}g_V$ directly from
+$\|b(t,r)\|_2\pol d^{-1}\|b(t)\|_{L^2(r^2dr)}$.
+Put $h=|K|$. Take $U=C L^C d^{-1} k_1^{-1/2}g_V$
+in \eqref{comp}. For long parents the middle estimate
+summed over a level costs
+\[
+   \pol\sqrt{A_*}\sqrt{w_0}\,d^{-5/4}
+                     (h/w_0)^{1/4}g_K^{3/2}
+\]
+by additivity of $g_V^2$. Summing these levels replaces
+the length factors by $\sqrt h$.
+For short parents the other estimates give per level
+\[
+ \pol\min\{(h/w_0)^{1/2} d^{-1}k_1^{-1/2}g_K,\quad
+                  \sqrt{w_0}d^{-2}k_1^{1/2}g_K^2\}.
+\]
+The geometric sum split at equality costs at most a
+constant times the geometric mean, independent of $k_1$.
+Together, using $hd\le1$, this bounds the remainder by
+\begin{equation}\label{rest}
+       \pol \sqrt{A_*}\, h^{1/4}d^{-3/2}g_K^{3/2}.
+\end{equation}
+At a fixed band the sums converge to the integral of
+the projected instantaneous observable along the true
+path by continuity. Sum over $O(L)$ bands to $d^{-100}$.
+The remaining tail in the initial free integral and in
+the true integral costs $\pol h d^{99}$ by Parseval,
+since the instantaneous angular derivative of
+$\zeta w b$ is $\pol d^{-1}$ in $L^2$ by the spatial
+bounds and $\ell/r^3\pol d^{-1}$. The floor
+$g_K\ge d^{20}\sqrt h$ absorbs this cost in \eqref{rest}.
+
+The exterior part costs $\pol\sqrt h D_K$ in $L^1$
+by the lower radius $r_c$. Divide by $d^{-1/2}g_K$
+and take the supremum to get
+\[
+        A_*\pol 1+\sqrt{A_*}\left(\sqrt u\,g_J/d^2\right)^{1/2}.
+\]
+Thus $A_*\pol1+\sqrt u\,g_J/d^2$. To take the pathwise
+maximum, bisect $J$ down to lengths between one and two.
+Each prefix uses at most one complete piece per level
+and a terminal partial piece. For the free terms take
+the square sum at each level using \eqref{two}, and
+for terminal pieces use \eqref{unit} on at most two
+parts of each piece. This costs $\pol d^{-1/2}g_J$
+in $L^1$ by the volume bound. For the remainders
+sum \eqref{rest} over a level using
+$\sum_K |K|^{1/4} g_K^{3/2}\le u^{1/4}g_J^{3/2}$.
+There are $O(L)$ levels. The exterior part is bounded
+absolutely on $J$. Substituting the bound for $A_*$
+gives the first estimate of \eqref{path}.
+
+\begin{thebibliography}{9}
+\bibitem{bal} \emph{What a stellar energy record requires}.
+Companion research draft, December 2026, especially
+Sections 1--3 and 9. Included as \texttt{inputs/balance.pdf}.
+\bibitem{paths} \emph{Repeated central passages and confinement of a
+compact star}. Companion research draft, December 2026,
+Sections 3--5. Included as \texttt{inputs/passages.pdf}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,1300 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.94in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15566B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\color{ink}A test at the center}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dz}{\dd z}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\Om}{\mathcal O}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\Fz}{F_*}
+\newcommand{\fb}{\bar f}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\CC}{\mathcal C}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\scal}{\mathfrak b}
+\newcommand{\del}{\delta}
+\newcommand{\nn}{\mathbf n}
+\newcommand{\HHs}{\mathsf H}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\rot}{\operatorname{Rot}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\Dt}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\bV}{\mathcal V}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\bb}{\mathfrak b}
+\begin{document}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\pr}{\mathfrak p}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\cl}{\mathcal L}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\sg}{\mathfrak s}
+\newcommand{\ssg}{\mathfrak S}
+\newcommand{\Zz}{\mathfrak z}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\hhh}{\mathsf h}
+\newcommand{\wt}{\widetilde}
+\newcommand{\hi}{\mathrm{hi}}
+\newcommand{\lo}{\mathrm{lo}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\osc}{\mathrm{osc}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\Sc}{\mathcal S}
+\newcommand{\wK}{\mathcal K}
+\newcommand{\DIV}{\operatorname{div}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\rad}{\mathrm{rad}}
+\newcommand{\FF}{\mathcal F}
+
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\PA}{\mathcal P}
+\newcommand{\Uo}{U_*(0)}
+\newcommand{\rrms}{\operatorname{rms}}
+\newcommand{\bal}{\mathsf B}
+\newcommand{\X}{\mathsf X}
+\newcommand{\AAA}{\mathcal A}
+\newcommand{\dif}{\mathfrak d}
+\begin{center}
+{\small\color{ink}\textsc{Forward problem \quad / \quad 13 December 2026}}\\[7pt]
+{\LARGE\bfseries What remains of a perturbation near the center of a star?}\\[5pt]
+{\large Local force selection on arbitrarily late intervals}
+\end{center}
+\begin{abstract}
+For the gravitational Vlasov--Poisson equation near a compact
+isotropic polytrope, we determine the leading force fluctuations
+in a shrinking ball, in mean square on long intervals with
+arbitrary starting time. For uniformly confined three-dimensional
+solutions, modulo a spatially constant acceleration, the answer is
+a fast orbit average with the precession removed. Its force is odd. On longer intervals a second averaging removes
+the precession itself, leaving the distribution of orbital planes.
+For spherical solutions one fixed response calculated from the initial
+data works forever, without an assumption of confinement. No linear
+spectral condition enters. We exhibit smooth interior perturbations
+which preserve any prescribed finite list of initial velocity moments
+and the entire angular momentum marginal, yet generate any prescribed
+polynomial in squared radius as the leading averaged central density
+change. One choice excludes every comparison with density
+nonincreasing along rays from any center on most of every long
+interval. The limits couple the observation radius to the perturbation
+size. We do not determine a global limiting shape at fixed data.
+\end{abstract}
+
+\section{A force law on shrinking balls}
+Write $z=(x,v)$, $\rho_g=\int g\dd v$, $U_g=-|\cdot|^{-1}*\rho_g$,
+$F_g=-\nabla U_g$. Consider
+\[
+ \partial_t f+v\cdot\nabla_x f+F_f\cdot\nabla_v f=0,
+ \qquad
+ f_*=a(e_0-E)_+^k,\quad E=\tfrac12 |v|^2+U_*(|x|),
+ \quad U_*=U_{f_*}.
+\]
+Here $1<k<7/2$, $a>0$, $e_0<0$. There is no point mass.
+We use global classical solutions from nonnegative compact
+$C^1$ data \cite{Pf,BBC}. In the convention of \cite[Theorem 1.1]{BBC}
+take the gravitational sign, zero background and phase density
+multiplied by $4\pi$. Put $h(t)=f(t)-f_*$ and use an amplitude
+$\eta$ satisfying
+\begin{equation}\label{cost}
+ \Dcal(f(0))\le\eta^2,\qquad
+ \Dcal(g)=\int\big(C(g)-C(f_*)+(E-e_0)(g-f_*)\big)\dz ,
+ \qquad C(b)=\frac{k}{k+1}a^{-1/k}b^{1+1/k}.
+\end{equation}
+Assume the initial phase supremum and support uniformly bounded,
+stellar mass, zero center of mass and zero momentum. We consider
+two cases.
+\begin{itemize}
+\item In three dimensions assume a common compact phase bound
+through the observations, from time zero. This includes the
+uniformly confined problem. There is no rotational symmetry assumption.
+\item For spherical data (simultaneous rotations of position and
+velocity) we drop the future support bound.
+\end{itemize}
+
+For $B_d=\{|x|<d\}$ let $\bal_d$ subtract the spatial mean there.
+For a time interval $I$ put
+$\rrms_I b=(|I|^{-1}\int_I |b(t)|^2\dd t)^{1/2}$, using the
+indicated norm for vector values. All time intervals are in the
+future and need not start near zero.
+
+\paragraph{The comparison.}
+Write $\Phi_t$ for the stellar flow, $L=x\times v$, $j=|L|$,
+$T=T(E,j)$ for the radial period and $\Delta$ for the azimuthal
+advance during one radial period. For a rotation vector $b$,
+$\rot(b)$ acts on both vectors. Define
+\begin{align}
+ A_\theta z&=\rot\!\left(-\frac{\theta}{\pi}
+                        \frac{\Delta-\pi}{j}L\right)
+                          \Phi_{\theta T/\pi} z,\qquad
+ Pg=\frac1{2\pi}\int_0^{2\pi} g(A_\theta z)\dd\theta ,
+                  \label{circle}\\
+ \PA g &= \chi(E) P g .
+\end{align}
+Take a smooth $0\le\chi\le1$ equal to one through $e_1$,
+zero above $e_2$, $e_0<e_1<e_2<0$. The formulas are used
+on this collar and a small enlargement. In particular $A_\pi z=-z$.
+In the spherical case $P$ is just averaging in radial time.
+In general it preserves the direction information that can change
+slowly at low angular momentum.
+
+\begin{theorem}[Local selection]\label{law}
+In three dimensions, uniformly in the data and starting time, as
+\begin{equation}\label{lim}
+        d\to0,\qquad \eta^{2/3}/d\to0,\qquad |I|\to\infty ,
+\end{equation}
+one has
+\begin{equation}\label{force}
+ \frac{\rrms_I\|\bal_d(F_{h(t)}-F_{\PA h(t)})\|_{L^2(B_d)}}
+                {\eta d^{3/2}}\ \longrightarrow\ 0.
+\end{equation}
+The comparison force is odd in space. Thus the even part of the
+force error satisfies the same conclusion with zero comparison,
+after subtracting its mean. For each fixed $S<\infty$,
+\begin{equation}\label{slow}
+ \sup_{0\le s\le S}
+ \|F_{\PA h(b+s)}-F_{\PA h(b)}\|_{L^2(B_d)}=o(\eta d^{3/2})
+\end{equation}
+uniformly in $b$ under the spatial limits.
+
+For spherical data one can replace $\PA h(t)$ in \eqref{force}
+by $\PA h(0)$, omit $\bal_d$, and weaken $\eta^{2/3}/d\to0$
+to $\eta/d\to0$.
+\end{theorem}
+
+Thus in the spherical case the leading response at this
+scale can be calculated before solving the initial value problem.
+For both cases the local source assertion used in the proof is
+\begin{equation}\label{smooth}
+ \rrms_I\left|\int \big(h(t)-g(t)\big)\psi(x/d)\dz\right|
+                      =o(\eta d^2),\qquad \psi\in C_c^\infty(\R^3),
+\end{equation}
+where $g$ is the indicated comparison. We also obtain
+$\rrms_I\|\rho_h\|_{L^2(B_d)}\le C\eta\sqrt d$ for $|I|\ge1$.
+The power in \eqref{force} is attained by the response in
+Theorem~\ref{poly}. A constant acceleration from distant
+sources is left free in the general result.
+
+\section{A perturbation hidden from finitely many moments}
+Let $w=x\cdot v/r$, $r=|x|$ and $\ell=j^2$. Fix an integer
+$N\ge2$ and a real polynomial $Q$. Put
+\[
+                m=d^2\log(1/d),\qquad 0<d<1/2 .
+\]
+We state the application on $B_1$ in the rescaled variable $y$.
+\begin{theorem}[Central profiles]\label{poly}
+There are spherical data $f_d(0)=f_*+h_d^0$ satisfying
+the hypotheses above with $\eta=C_Q m d$ (the constant can also
+depend on $N$). They have the following properties.
+\begin{enumerate}
+\item The perturbations are smooth and supported in a common
+compact subset of $\{E<e_0,\ r>0\}$. The occupied phase
+region is exactly the stellar one. The perturbations tend to
+zero in every $C^{1,\beta}$, $0<\beta<1$, and every
+$W^{2,p}$, $1\le p<\infty$. They are even in velocity.
+\item At each $x$ all velocity moments of degree at most $N$
+are unchanged. The joint marginal of $(x,L)$ is unchanged.
+Thus mass, energy, center and both momenta agree exactly.
+For each $d$, $\|F_{h_d(t)}\|_\infty=O_d(t^{N+1})$ as
+$t\downarrow0$, where $h_d(t)=f_d(t)-f_*$.
+\item As $d\to0$ and $|I|\to\infty$, uniformly in the starting
+time,
+\begin{align}
+ \rrms_I\left\|\frac{F_{h_d(t)}(d\,\cdot)}{md}
+         +4\pi\frac{y}{|y|^3}
+                 \int_0^{|y|}s^2 Q(s^2)\dd s\right\|_{L^2_y(B_1)}
+                     &\longrightarrow0,                       \label{answer}\\
+ \rrms_I\left|\int_{B_1}\left(\frac{\rho_{h_d(t)}(d\,y)}m-
+               Q(|y|^2)\right)\psi(y)\dd y\right|
+                     &\longrightarrow0                       \label{answer2}
+\end{align}
+for each smooth compactly supported test in $B_1$. 
+\end{enumerate}
+The same conclusions except spherical symmetry and velocity
+evenness are possible with no continuous rotation symmetry of
+the phase distribution. The force in this variant is still spherical.
+\end{theorem}
+
+\begin{corollary}[Inversion at late times]\label{cone}
+Take $Q(s)=s$. There is $c>0$ such that, for every $\epsilon>0$,
+all sufficiently small $d$ and every sufficiently long interval
+$I$, on a subset of time of relative measure at least $1-\epsilon$,
+\[
+              \inf_{G}\|F_{f_d(t)}-G\|_{L^2(B_d)}
+                         \ \ge\ c m d^{5/2}.
+\]
+Here $G$ ranges over gravitational fields with nonnegative
+source nonincreasing along rays from any one center, which
+may be chosen anew at each observation. One may include all
+sources with $\|\nabla^2\rho_G\|_{L^\infty(B_d)}\le c m/d^2$
+in the same comparison, decreasing $c$ if needed.
+\end{corollary}
+
+This is an absolute separation for each sufficiently small fixed
+datum, for instance with $\epsilon=1/10$. It excludes convergence
+to any isotropic compact polytrope even with moving frame and
+parameters. A nonmonotone anisotropic equilibrium is possible in
+principle \cite{Rein}. Our construction does not prove all-future
+confinement for the examples or exclude convergence to every
+equilibrium shape. In particular the joint limit in
+Theorem~\ref{law} cannot decide convergence at fixed amplitude.
+Connectedness is exact. The transported positive set stays
+connected, and its spatial projection is an open ball at each
+finite time by spherical density and the fixed positive central
+particle. The radius need not be uniform.
+
+\paragraph{Relation to earlier work.}
+We use the stability mechanism of Lemou, M\'ehats and Rapha\"el
+\cite{LMR}. Two earlier project manuscripts \cite{rim,windows}
+studied an added population above the stellar cutoff and
+mean-square approximation on growing intervals. Here the
+perturbation lies strictly inside the occupied region. The new
+estimates use the phase volume of low angular momenta and the
+spread of the fast frequencies at a diameter. They allow the
+limiting local profile to be chosen independently of finitely
+many initial moments. The second averaging theorem in
+Section~\ref{second} and its quadrupole example in
+Section~\ref{sharp} concern the genuinely nonspherical case. We give the argument including the
+stability reduction so the earlier manuscripts are unnecessary
+as theorem inputs.
+
+
+\section{Uniform bounds}
+Constants below are independent of the starting time, $d$ and
+$\eta$. Dependence on fixed collars and uniform support or data
+bounds is understood. Set $D=F_h$ and $p=ak(e_0-E)_+^{k-1}$.
+The elementary convexity bound on the bounded phase range is
+\begin{equation}\label{basic}
+      \Dcal(f)\ge c\|h\|_2^2+\int(E-e_0)_+f\dz .
+\end{equation}
+Energy and Casimir conservation fix
+$\Dcal(f)-\|D\|_2^2/(8\pi)$.
+
+\begin{lemma}\label{stab}
+In both settings one has uniformly
+\begin{align}
+ \Dcal(f)^{1/2}+\|h\|_2+\|\rho_h\|_2+\|D\|_2+\|\nabla D\|_2
+                &\le C\eta,\qquad
+ \|D\|_\infty\le C\eta^{2/3}.                             \label{stability}
+\end{align}
+Occupied velocities are uniformly bounded.
+\end{lemma}
+\begin{proof}
+For spherical solutions the speed bound follows directly.
+With $K=\int |v|^2 f\dz$, splitting the velocity integral at
+an optimized radius gives $\|\rho_f\|_{5/3}^{5/3}\le CK$.
+Sobolev duality and interpolation with mass bound the field energy
+by $CK^{1/2}$, hence $K$ stays bounded. The enclosed mass is
+at most $C\min(1,r^{6/5})$. Thus work along any monotone
+radial segment is bounded, by integrating
+$C\min(r^{-2},r^{-4/5})$. At a zero of $\dot r$ with
+$\ddot r\le0$, $|v|^2\le M(t,r)/r\le C$ by the radial equation
+$\ddot r=j^2/r^3-M(t,r)/r^2$. During each interval above this
+speed threshold there are at most two monotone segments,
+proving the bound first for $j>0$, then by continuity on
+the occupied set. In three dimensions we already have the
+bound by hypothesis.
+
+For clarity we give the small-distance argument. On a fixed
+negative sublevel the field operator from phase $L^2$ to
+spatial $L^2$ is compact. Velocity integration gives a bounded
+$L^2$ density on a fixed ball, Fourier transformation bounds
+the derivative of the field, and the tails are uniformly
+$O(r^{-2})$. Beyond an enlarged negative cutoff the mass is
+$O(\Dcal)$ by \eqref{basic}. With the speed and supremum
+bounds its field has $L^2$ norm $O(\Dcal^{5/6})$, by interpolation
+into $L^{6/5}$ and Sobolev duality. Thus the initial field
+distance is $O(\eta)$.
+
+If this field bound fails at later times, take first crossings
+with $\lambda=\|D\|_2/\sqrt{4\pi}\to0$ and $\eta=o(\lambda)$.
+Then $\Dcal(f)=\lambda^2/2+o(\lambda^2)$. After extraction
+$h/\lambda\rightharpoonup u$ in phase $L^2$. The limit
+vanishes off the stellar region by the exterior penalty,
+the boundary being null, and
+$\|\nabla U_u\|_2^2/(4\pi)=1$ by the compactness just proved.
+The tangent inequality at $f_*+\lambda b$ for any smooth
+interior test $b$, expanded and divided by $\lambda^2/2$,
+gives $1\ge\int(2bu-b^2)/p\dz$. Taking the supremum yields
+$\int u^2/p\dz\le1$ on the open star. Casimirs with smooth
+derivative supported away from zero have initial discrepancy
+$O(\eta)$ and quadratic Taylor remainder $O(\lambda^2)$ at
+the chosen time. Therefore $u$ annihilates tests depending only on
+$E$ by strict monotonicity of the law and density in $L^2(p\dz)$.
+It also has zero first spatial moment. In the nonspherical case
+this follows from the common support and the center and momentum
+conditions. In the spherical case it follows by symmetry.
+
+Write $P_E$ for microcanonical averaging. The generalized
+Antonov inequality and its kernel statement
+\cite[Proposition 3.6]{LMR} give for $V=U_u$
+\[
+ 1=-\int u(V-P_E V)\dz
+    \le\left(\int p(V-P_EV)^2\dz\right)^{1/2}
+    \le\|\nabla V\|_2/\sqrt{4\pi}=1.
+\]
+Here the stellar distribution in the cited normalization is
+$4\pi f_*$, compact, continuous and strictly decreasing in
+energy below the cutoff with a $C^1$ law. Equality implies
+$V=b_0\cdot\nabla U_*$ for a constant vector $b_0$.
+But then $\rho_u=b_0\cdot\nabla\rho_*$ has first moment
+$-b_0\int\rho_*$, forcing $V=0$. This contradiction proves
+the field bound. Conservation and \eqref{basic} give the
+phase bound, and velocity integration and the Fourier estimate
+give the density and field derivative bounds. Finally split
+the force kernel at radius $\eta^{2/3}$, using bounded
+density inside and $L^2$ outside.
+\end{proof}
+
+\paragraph{A crossing estimate.}
+In three dimensions take radii $s\ge\eta^{2/3}$, and in the
+spherical case allow all $s>0$. In either case $|F_f|\le
+C(|x|+s)$ by \eqref{stability} or the spherical mass bound
+from bounded density. On any unit interval, along each path,
+\begin{equation}\label{flux}
+                 \int_{\{|X|\le s\}} |V(t)|\dd t\le C s .
+\end{equation}
+Indeed partition into subintervals of a small fixed length
+$l$. At a visit $t_0$, integration of the acceleration bound
+gives $\sup |V-V(t_0)|\le Cl(s+l\sup |V|)$ on that subinterval.
+If $|V(t_0)|\le s$ the bound follows at once. Otherwise
+projection on the direction of $V(t_0)$ has derivative
+for position at least half the speed at $t_0$, and all
+speeds are comparable. The projection crosses $[-s,s]$
+in time at most $4s/|V(t_0)|$.
+
+Along true trajectories $(\partial_t+v\cdot\nabla_x+F_f\cdot
+\nabla_v)h=p\,v\cdot D$. On a unit interval the supremum
+of $|h|$ along trajectories has phase $L^2$ norm $O(\eta)$
+in the initial labels by volume preservation and \eqref{stability}.
+By Cauchy--Schwarz with $\int_{|v|<C}|v|^{-1}\dd v<\infty$,
+then \eqref{flux},
+\begin{equation}\label{local}
+       \rrms_I\left\|\int |h|\dd v\right\|_{L^2(B_s)}
+                   \le C\eta\sqrt s,\qquad |I|\ge1 .
+\end{equation}
+The same proof applies on a bounded interval to the transport
+of any $L^2$ input with bounded speeds, with its norm in
+place of $\eta$. Restricting observed speeds to $|v|\le u$
+gains a factor $C u$. We will also use this for the stellar flow.
+
+\section{Fast motion through the center}
+On $K=\{E\le e_3\}$, $e_2<e_3<0$, put
+$u=E-\Uo$, $\nu=\pi/T$. For the following estimates we need
+only a sufficiently small fixed upper bound on $j$.
+\begin{lemma}\label{geo}
+On this part of $K$ the maps $A_\theta$ are a volume preserving
+circle action, uniformly Lipschitz for bounded $\theta$.
+The functions $T,(\Delta-\pi)/j$ are bounded with bounded
+first derivatives in $E,\ell$. Also
+\[
+   c\le\nu\le C,\qquad -\partial_E\nu\big|_\ell\ge c.
+\]
+A trajectory visiting $B_s$ has $\ell\le2s^2u$ and spends
+at most a fraction $C\min(1,s/\sqrt u)$ of a radial period there.
+\end{lemma}
+\begin{proof}
+Write $b=r^2$, $W(b)=U_*(\sqrt b)$. This function is analytic
+at zero, smooth inside the positive star and $C^4$ through the
+surface by the density power $k+3/2>5/2$ and Poisson's equation.
+Factor
+\[
+ D_0(b)=2b(E-W(b))-\ell=(b-b_-)(b_+-b)Q_0(b).
+\]
+The negative half of $D_0''$ is $\pi\rho_*(\sqrt b)+W'(b)/2$,
+positive on the compact range. Hence the factor is positive
+with uniform bounds, by divided differences. At separated
+turns the roots and factor are at least $C^2$ with parameters.
+For $b_\gamma=b_-+(b_+-b_-)\sin^2(\gamma/2)$ the integrals are
+\[
+ T=\int_0^\pi\frac{\dd\gamma}{\sqrt{Q_0(b_\gamma)}},\quad
+ \frac{\Delta-\pi}{j}=\int_0^\pi
+ \frac{Q_0(b_\gamma)^{-1/2}-Q_0(0)^{-1/2}}{b_\gamma}\dd\gamma .
+\]
+This follows from $\dot b^2=4D_0(b)$, $Q_0(0)b_-b_+=\ell$
+and the elementary integral of $1/b_\gamma$. At small $b$
+the subtraction is regular by divided differences. At the
+central coalescence, the two roots have analytic symmetric
+functions, as seen by integrating $b^i D_0'/D_0$, $i=1,2$,
+on a small complex circle around zero. Both integrals are
+analytic and symmetric in the two roots by the divided
+differences and reversal of $\gamma$, hence analytic in
+$E,\ell$. These arguments also give the claimed bounds
+on a small neighborhood of this set of parameters. For small
+$j$ no other coalescence occurs away from the central
+neighborhood. The sum of the roots is comparable to $u$,
+by taking the divided difference of $bW(b)$ at the two
+turns. Now $b_\gamma\le s^2$ gives the fraction estimate,
+and $\ell\le2s^2u$ follows from the kinetic energy.
+
+For the sign at $j=0$ let $a_+$ be the outer radius and
+$H(r)=U_*'(r)/r$. Then
+\[
+ T(E,0)=\sqrt2\int_0^1
+       \left(\int_y^1 z H(a_+z)\dd z\right)^{-1/2}\dd y .
+\]
+Since $H(r)=4\pi\int_0^1 z^2\rho_*(rz)\dd z$, its derivative
+in squared radius is strictly negative up to and beyond the
+surface on a compact range, including zero by the central
+Taylor expansion. Differentiation in $a_+^2$ under the
+integral is dominated by $C(1-y)^{-1/2}$ and gives a
+strictly positive derivative. Also $E=W(a_+^2)$ with
+$W'>0$. Compactness and continuity prove the sign near $j=0$.
+
+The radial return rotates by $\Delta$ about $L$. Thus
+$A_\pi z=-z$ and the group law follows from equivariance
+and conservation of $E,L$. The flow defining $A_\theta$
+has vector field equal to the stellar generator times
+$T/\pi$ minus the rotation generators times the components
+of $L(\Delta-\pi)/(\pi j)$. Its divergence is zero since
+each coefficient is constant along its corresponding motion.
+The formula and bounded physical times give the Lipschitz
+bound. Off the low momentum set one can define the action
+on regular orbits by the same formula, which suffices almost
+everywhere. Consequently $P$ is an orthogonal projection.
+\end{proof}
+
+
+\begin{lemma}[A time trace]\label{trace}
+Take any phase function $b$ on $K$ bounded by
+$\mathbf 1_{|x|<s}$, $s$ small. Then
+\begin{align}
+ \|P b\|_2&\le C s^2,\label{pb}\\
+ \int_\R\left|\int_K g(z)
+             \big[b(A_{\nu(z)t}z)-P b(z)\big]\dz\right|^2\dd t
+                 &\le C s^4\|g\|_2^2 .                    \label{tracebound}
+\end{align}
+Also for $g$ supported in $K$,
+$\|\rho_{P g}\|_{L^2(B_s)}\le C\sqrt s\,\|g\|_2$.
+\end{lemma}
+\begin{proof}
+In $(E,\ell)$ the phase measure is $4\pi^2 T\dd E\dd\ell$
+times conditional probability, since the spherical phase
+element is $4\pi^2\dd r\dd w\dd\ell$. Every circle coefficient
+$b_n=(2\pi)^{-1}\int_0^{2\pi} b(A_\theta z)e^{-in\theta}\dd\theta$
+has modulus at most
+\[
+ C\min(1,s/\sqrt u)\mathbf1_{\ell\le2s^2u}.
+\]
+Its squared norm over each energy slice is $O(s^4)$, including
+$u\le s^2$. The same holds on each frequency slice $\nu=\omega$
+for the disintegration relative to $\dd\omega$. Indeed on the
+support, $\nu(E,\ell)=\nu(E,0)+O(s^2u)$. At given $\omega$
+all contributing positive $u$ are comparable, by the derivative
+bound at $\ell=0$. Integrating in $\ell$ with Jacobian
+$|\partial_E\nu|^{-1}$ gives the assertion. The energy range
+for fixed $\ell$ is an interval by strict concavity of $D_0$.
+Only low angular momenta are needed here.
+
+For a finite Fourier sum, denote the conditional integral of
+$g b_n$ relative to $\dd\omega$ by $a_n(\omega)$. Only the
+coefficient $g_{-n}$ enters, by invariance on frequency slices.
+Thus $\sum_n\|a_n\|_2^2\le Cs^4\|g\|_2^2$ by conditional
+Cauchy--Schwarz and orthogonality. The nonconstant temporal
+Fourier transform, up to convention, is
+$\sum_{n\ne0} a_n(\xi/n)/|n|$. Since $\nu$ is in a fixed
+positive band, the sum of $1/|n|$ over contributing indices
+is uniformly bounded. Cauchy--Schwarz, change of variable
+and Plancherel give \eqref{tracebound}. Fourier truncations
+converge in phase $L^2$ also after the time shift because
+it preserves volume. This identifies the limit and proves
+both displays. Finally, for a spatial test $\varphi$ supported
+in $B_s$, Cauchy--Schwarz in the angle gives
+\[
+ \|P\varphi\|_{L^2(K)}^2\le C\int_K |\varphi(x)|^2
+                       \min(1,s/\sqrt u)\dz
+                 \le C s\|\varphi\|_2^2
+\]
+since $u\ge |v|^2/2$. Use duality for the last assertion.
+\end{proof}
+
+\section{A full three-dimensional window}
+Write $\psi_d=\psi(x/d)$ with $\psi$ fixed smooth, supported
+in $B_R$. We first compare over $[b,b+S]$ with $1\le S<\infty$
+fixed. All estimates denoted by $o_S$ take the spatial limits
+first, uniformly in $b$. The objective is
+\begin{equation}\label{short}
+ \rrms_{[b,b+S]}\left|\int\psi_d(h(t)-\PA h(b))\dz\right|
+              \le (C_\psi S^{-1/2}+o_S(1))\eta d^2 .
+\end{equation}
+The first constant does not depend on $S$. Also the comparison
+can be updated anywhere on this interval with error
+$o_S(\eta d^2)$ in the scalar test.
+
+\paragraph{Terms created during the interval.}
+Let $Z_{t,s}$ be the actual map from $s$ to $t$.
+Propagation of $h$ consists of transporting $h(b)$ and
+integrating the transported source $p\,v\cdot D(s,x)$.
+In bounded time any source label contributing to the test
+has $j\le C_R d+O_S(\eta^{2/3})$, by the torque equation,
+bounded speeds, and \eqref{stability}. The same applies to
+the test $\chi P\psi_d$ because its support also requires
+$j\le C_R d$. At fixed $x$, velocities on this restricted
+support have volume at most $C\min(1,d^2/r^2)$ for small $d$
+with $S$ fixed. Hence Hardy's inequality gives
+\begin{equation}\label{suppression}
+ \|\mathbf 1_{j\le C_R' d} p\,v\cdot D(s)\|_2
+                    \le C_R d\|\nabla D(s)\|_2\le C_R d\eta .
+\end{equation}
+This source costs at most $C_S d\eta\, d^{3/2}=o_S(\eta d^2)$
+against either test by Cauchy--Schwarz and volume preservation.
+
+\paragraph{The distant energy part.}
+The input $(1-\chi)h(b)$ has $L^1$ norm at most $C\eta^2$.
+It stays at energy above $e_0+c$ on the fixed interval
+by \eqref{stability}. During visits to $B_{Rd}$ speeds are
+bounded below by a positive constant. By \eqref{flux} each
+label spends at most $C_S d$ there. Minkowski's inequality
+in time bounds its contribution in rms by
+\[
+ C_S \eta^2\sqrt d=o_S(\eta d^2)
+\]
+since $\eta/d^{3/2}\to0$. Against the updated projected
+test its contribution is $O(\eta^2 d)$ by the orbit fraction
+bound whenever the cutoff is active.
+
+\paragraph{Following the compact part.}
+On the support of $\chi h(b)$, $Z_{b+t,b}z$ differs from
+$\Phi_t z$ by $O_S(\eta^{2/3})$ for $0\le t\le S$,
+by the Lipschitz stellar field. Moreover if either position
+enters the observation ball then $j=O(d)$ initially and
+the rotation from $\Phi_t z$ to $A_{\nu t}z$ changes the
+position by $O_S(d^2)$ there. Therefore
+\[
+ \left|\psi_d(Z_{b+t,b}z)-\psi_d(A_{\nu t}z)\right|
+         \le o_S(1)\,\mathbf1_{\{|X(\Phi_t z)|<(R+1)d\}},
+\]
+where $X$ denotes the position coordinate. Pair with
+$|\chi h(b)|$ and apply \eqref{pb}--\eqref{tracebound} to
+the indicator, which is unaffected by rotations. This costs
+$o_S(\eta d^2)$ in rms. Applying \eqref{tracebound} to
+$\psi_d$ now proves \eqref{short}.
+
+For the update, use the test $\chi P\psi_d$ on the transported
+$h(b)$, splitting this time at $E=e_3$. The portion above
+$e_3$ cannot reach the cutoff during bounded time. On the
+remaining collar compare the average at $Z_{b+t,b}z$ with
+the one at $\Phi_t z$. The error is bounded by
+$o_S(1)P\mathbf 1_{B_{(R+1)d}}(z)$, by the Lipschitz circle
+action on an enlargement and the smooth cutoff. Indeed only
+labels with $j=O(d)$ contribute and the free motion changes
+the averaged test only by a rotation of size $O_S(d)$,
+with displacement $O_S(d^2)$ at the tested positions.
+Use \eqref{pb} and \eqref{suppression}. This proves the
+claimed uniform update, including endpoints.
+Partition a long interval into pieces of lengths between
+$S$ and $2S$, apply these estimates, then let $S$ increase.
+This proves \eqref{smooth} in three dimensions.
+
+\section{Selection from the initial data in spherical symmetry}
+We give the details for the finer spatial range
+$d\to0$, $\eta/d\to0$. Tests may be taken radial by averaging.
+In particular $P\psi_d$ is exactly invariant under $\Phi_t$.
+The argument has two steps. First replace the comparison on
+a fixed interval by the actual radial average at the beginning
+of that interval. Then identify this average using the
+conserved phase integrals at each angular momentum.
+
+\subsection*{A block with no lower bound on its radius relative to $\eta^{2/3}$}
+In spherical symmetry $j$ is constant and \eqref{suppression}
+applies without change. Also
+\begin{equation}\label{better}
+         |D(t,x)|\le C\eta r^{-1/2}
+\end{equation}
+by the enclosed mass of $\rho_h$ and \eqref{stability}.
+For $0<\lambda<1$ fixed, on labels with
+$u\ge\lambda$ and bounded speeds at the start of a fixed
+block, true and stellar positions differ by $O_{S,\lambda}(\eta)$
+throughout that block. To see this, drift of $E$ is first
+$o_S(1)$ by the supremum bound. On $r<c\sqrt\lambda$ the
+speed is then bounded below by $c'\sqrt\lambda$ with fixed
+sufficiently small $c$. By \eqref{flux} the time in each
+ball of radius $s<c\sqrt\lambda$ is at most $C_{S,\lambda}s$.
+Summing dyadic shells in \eqref{better} bounds the integrated
+force error by $C_{S,\lambda}\eta$. Ordinary finite-time
+comparison gives the claim.
+
+The input with $u<\lambda$ costs at most
+$C\sqrt\lambda\,\eta d^2$ in rms, by the low-speed version
+of \eqref{local} for transported data. Here energy drift is
+less than $\lambda$ for sufficiently small $\eta$ with
+$S,\lambda$ fixed. Its projected contribution has the same
+bound by the energy-slice estimate of Lemma~\ref{trace}.
+The constants in these two bounds are independent of $S$.
+
+
+For $E\ge0$ a stellar trajectory makes at most one passage
+through $B_{(R+1)d}$. Indeed $rM_*(r)-\ell$ changes sign
+at most once and there is no outer turn. In that ball
+$(r^2)''$ is bounded below by a positive constant at these
+energies. The passage therefore takes $O(d)$ time. Consequently
+\[
+ \int_0^S\left|\int_{E\ge0}|h(b,z)|
+              \mathbf1_{B_{(R+1)d}}(X(\Phi_t z))\dz\right|^2\dd t
+                 \le C d^4\eta^2 .
+\]
+For this estimate use Cauchy--Schwarz on the observation
+volume $O(d^3)$ at each time, with bounded stellar speeds
+for these occupied labels, followed by the passage bound
+on the squared input. The true test is dominated by this
+indicator times a constant by the position comparison.
+The rms cost is $C S^{-1/2}\eta d^2$.
+
+For $E<0$ we need the radial version of Lemma~\ref{trace}
+up to escape, with constants independent of an upper
+energy cutoff. For a radial spatial test supported in
+$B_s$, the lemma's first two estimates hold on this
+entire set. To prove this, only small $j\le Cs$ matter.
+Near $E=0-$ split the period at a fixed radius larger
+than the stellar radius. The part inside that radius,
+including a simple inner root in squared radius, is bounded
+with bounded $E$ derivative, by substituting the square
+root of distance from that root. The exterior part is
+Keplerian. For the Kepler potential $-M/r$ the full radial
+period is $2\pi M(-2E)^{-3/2}$, by integrating
+$2r/\sqrt{2Er^2+2Mr-\ell}$ between its roots.
+The part of this integral below the splitting radius
+is also bounded with bounded $E$ derivative, by the same
+simple-root substitution now in $r$. Hence
+\[
+ T\asymp |E|^{-3/2},\quad T_E\asymp |E|^{-5/2},
+ \qquad |\nu_E|\asymp |E|^{1/2}.
+\]
+The time in the small ball is $O(s)$ by convexity of
+$r^2$ there. Each circle coefficient is at most $Cs/T$
+and is supported in $\ell\le Cs^2$. Thus its squared
+integral on a frequency slice is bounded by
+$Cs^4/(T|\nu_E|)\le Cs^4\omega^{2/3}$, with the supremum
+over that slice understood. The energy-slice bound remains
+$Cs^4$. The frequency argument now uses
+\[
+ \sup_{\xi\ne0}\sum_{|n|\ge\max(1,|\xi|/C)}
+              |n|^{-1}|\xi/n|^{2/3}<\infty
+\]
+in place of the finite band harmonic sum. Explicitly use
+these weights in Cauchy--Schwarz and integrate
+$|a_n(\omega)|^2/|\omega|^{2/3}$. This proves the extension
+by exhaustion. No action derivatives near escape are used.
+
+Now on $E<0$, $u\ge\lambda$, replace true positions by
+stellar ones at cost $o_{S,\lambda}(\eta d^2)$ in rms,
+using $\eta/d\to0$ and the extended indicator estimates.
+Apply the extended oscillatory estimate to the full
+negative-energy portion. The difference of its mean
+from the fixed cutoff mean on the high-energy side
+is $O(d\eta^2)$, by the time fraction bound and the
+exterior mass penalty. We have proved \eqref{short}
+with an additional $C\sqrt\lambda$ in the parentheses
+and $o_{S,\lambda}(1)$ in place of $o_S(1)$.
+
+\subsection*{Using the conserved phase integrals}
+We show, uniformly for all $b$,
+\begin{equation}\label{pinmean}
+          \left|\int (h(b)-h(0))\,\chi P\psi_d\dz\right|
+                         =o(\eta d^2).
+\end{equation}
+First restrict to $u>\lambda$, $E<e_0-\lambda$ with
+smooth transitions of width $\lambda$, using a cutoff
+equal to one for $u>2\lambda$, $E<e_0-2\lambda$ there.
+The discarded energy strips near the two endpoints cost
+$C\sqrt\lambda\,\eta d^2$ by the energy-slice estimate.
+Above $e_0+\lambda$ the cost is $C_\lambda d\eta^2$.
+Write $H(E,\ell)$ for the retained test. Then
+\[
+                    |H|+|\partial_E H|\le C_\lambda d .
+\]
+Indeed on the retained band take pericenter at
+$(r_-,0,0)$ and velocity $(0,\sqrt{2(E-U_*(r_-))},0)$.
+For $\ell\le C d^2$ the pericenter radius is $O_\lambda(d)$
+and so is its $E$ derivative by the simple inner root
+or the equation $r_-=j/\sqrt{2(E-U_*(r_-))}$.
+The initial velocity derivative in energy is bounded. Integrate in
+physical time symmetrically about pericenter over a radial
+period. On the support of the test and its derivatives
+$|t|\le C_\lambda d$, so the differentiated position is
+$O_\lambda(d)$ there. The factor $d^{-1}$ in the gradient
+is canceled. Endpoints are outside the ball and the
+period derivative is bounded. Only $\ell\le C d^2$ can
+contribute. Extend by zero beyond a slightly larger
+such band, away from any circular constraint.
+
+Define a primitive $B$ by $B(0,\ell)=0$ and
+$B_b(b,\ell)=H(e_0-(b/a)^{1/k},\ell)$ for $b\ge0$,
+zero when the argument is outside the retained band.
+Its second derivative in value is bounded by $C_\lambda d$.
+Conservation of $\int B(f,\ell)\dz$ and Taylor expansion
+at $f_*$ at the two times give a bound $C_\lambda d\eta^2$
+for the retained pairing. Since $\eta/d\to0$, sending
+$\lambda$ to zero proves \eqref{pinmean}. This is why
+the comparison may be fixed even on arbitrarily late blocks.
+Partitioning as before gives \eqref{smooth} in spherical
+symmetry with the announced spatial range.
+
+
+\section{Recovering the force}
+We prove the norm assertions of Theorem~\ref{law}. For any
+fixed $R\ge1$ let $a(t,x)$ be the difference of the two
+densities in \eqref{smooth}. The functions
+\[
+                        q(t,y)=\frac d\eta a(t,d\,y)
+\]
+are bounded in rms in $L^2(B_R)$ by \eqref{local} and
+Lemma~\ref{trace}. Their pairings with fixed smooth tests
+tend to zero in rms. The map from $L^2(B_R)$ into
+$L^2(B_1)$ given by taking the Newton force on $B_1$
+of the extension by zero is compact, by the derivative
+bound and local compactness. Approximate it in norm by
+finite rank maps with smooth testing functions. The rms
+of its output tends to zero. In physical variables this
+is the desired force bound from the sources inside $B_{Rd}$,
+since the force at $d\,y$ divided by $\eta$ is exactly
+that rescaled field. The same argument with the uniform
+projected bounds proves the interior part of \eqref{slow}.
+
+For spherical solutions there is no contribution from the
+exterior to the field inside. For general data take $R\ge2$.
+A shell $s\le r\le 2s$ with $s\ge Rd$ contributes after
+subtraction of its mean at most
+\[
+ C d s^{-3/2}\|a(t)\|_{L^2(B_{2s})}
+\]
+in spatial supremum on $B_d$ by the derivative of the
+Newton kernel. In rms this is $C\eta d/s$ by the same
+local bounds (or the global bounds at fixed large radii).
+Sum over dyadic shells to get $C\eta/R$, then increase
+$R$. Projected terms satisfy the shell estimate pointwise
+in time and have odd force, so it also proves the exterior
+part of \eqref{slow}. This finishes the proof.
+
+\section{Prescribing the central profile}
+For $x\ne0$ let $v_\perp=v-wx/r$. We take finite sums of terms
+\begin{equation}\label{term}
+       h_d^0=m\,B(r)b(w)\gamma(j/d),\qquad j=r|v_\perp|.
+\end{equation}
+Fix small open intervals for $r>0,w>0$ with compact
+product inside $U_*(r)+w^2/2<e_0$, bounded away from the
+two axes. Use $B,b$ smooth and compactly supported there
+in the respective variables, reflecting $b$ evenly to
+negative $w$. Take $\gamma$ smooth compact in squared
+argument, and impose
+\begin{equation}\label{mom}
+               \int_\R b(w)w^i\dd w=0,\qquad 0\le i\le N .
+\end{equation}
+At fixed $x,v_\perp$, integration in $w$ proves all moment
+and marginal assertions. The phase volume is $O(d^2)$,
+the amplitude $O(m)$, and each derivative costs at most
+$C/d$. This gives the claimed small norms, including
+$O(m d^{-2+2/p})$ in $W^{2,p}$ and
+$O(m d^{-1-\beta})$ in $C^{1,\beta}$.
+The supports lie where $f_*$ has a uniform positive
+lower bound for small $d$. Thus nonnegativity, the exact
+occupied set and $\Dcal(f_d(0))\le C m^2d^2$ follow.
+
+\paragraph{Short times.}
+Transport the perturbation first in the prescribed stellar
+field. On a short interval the transported perturbation
+remains smooth in the stellar interior. Its density
+derivatives in time through order $N$ vanish at zero,
+since each application of the adjoint transport generator
+to a spatial test gives a polynomial in $v$ of degree at
+most the number of applications, and \eqref{mom} holds.
+Taylor's theorem on compact support gives the stated
+$O_d(t^{N+1})$ bound for its field by convolution.
+The full density in the prescribed flow also includes
+the unchanged star. The difference of the actual and
+prescribed distributions in supremum is at most
+$C_d\int_0^t\|F_{h_d(s)}\|_\infty\dd s$ on a short
+interval by transport and bounded first derivatives of
+the prescribed distribution. Velocity and spatial supports
+are bounded there, so its field satisfies the same estimate.
+Gronwall proves the short-time assertion for the actual field.
+
+\paragraph{The projected density.}
+For $r=d|y|$ the squared angular momentum is
+$d^2|y\times v|^2$. Let $E_c(v)=\Uo+|v|^2/2$.
+Radial averaging of \eqref{term} gives, in the limit,
+\begin{align}
+ \frac1m\rho_{\PA h_d^0}(d\,y)
+       &\ \longrightarrow\ \int_{\R^3}\gamma(|y\times v|)
+                                      A(E_c(v))\dd v,       \label{inner}\\
+ A(E)&=\frac{2}{T(E,0)}
+      \int_{\{U_*(r)<E\}}
+      B(r)\frac{b\big(\sqrt{2(E-U_*(r))}\big)}
+                {\sqrt{2(E-U_*(r))}}\dd r .              \label{density}
+\end{align}
+Set $A=0$ outside the contributing band. In fact the
+convergence is uniform on $B_1$. In the finite formula
+replace the square root by $\sqrt{2(E-U_*(r))-\ell/r^2}$
+on the allowed part, the period by $T(E,j)$, and $E$
+by $U_*(d|y|)+|v|^2/2$. The integrand extends by zero
+at a vanishing square root since $b$ is supported away
+from zero. The contributing variables stay in compact
+sets with $r$ bounded below in the integral. This proves
+uniform convergence. The cutoff $\chi$ is one there.
+
+For the monomial $|y|^{2l}$ choose $\gamma(J)=J^{2l}$
+up to a fixed bound larger than the contributing stellar
+speeds, cutting it off smoothly beyond. The coefficient
+in \eqref{inner} becomes
+\begin{equation}\label{functional}
+ 2 c_l\int B(r)\int_0^\infty b(w)
+       \frac{[2(U_*(r)-\Uo)+w^2]^{l+1/2}}
+             {T(U_*(r)+w^2/2,0)}
+                  \dd w\dd r,\qquad
+ c_l=\int_{S^2}|e_1'\times n|^{2l}\dd n ,
+\end{equation}
+where $e_1'$ is a unit vector and $\dd n$ is surface area.
+Indeed if $s=|v|$, the velocity weight is $s^{2l+2}\dd s$.
+Change first to $E$ and then to $w$ at the integration
+radius. The latter Jacobian cancels the radial speed
+denominator.
+
+For any fixed interior $r_0$ in the chosen interval, the
+weight in \eqref{functional} is not in the span of the
+even powers through degree $N$ on the chosen $w$ interval.
+Otherwise $[2(E-\Uo)]^{l+1/2}/T(E,0)$ agrees with a
+polynomial in $E$ on an open interval. The period is
+real analytic on $\Uo<E<e_0$ by the separated turn
+formula inside the analytic star, and tends to a finite
+positive value at the central endpoint. Analytic continuation
+on the interval and the half-integer power at that endpoint
+give a contradiction. Subtract the polynomial projection
+of the weight in an inner product with a smooth nonnegative
+bump positive on a subinterval, and multiply the residual
+by this bump. Its even extension satisfies \eqref{mom}
+and pairs strictly positively with the weight at $r_0$.
+Choose $B\ge0$ supported sufficiently close to $r_0$
+with positive integral. Rescaling gives any signed
+coefficient. Summing realizes $Q$.
+
+Now use Theorem~\ref{law} with $\eta=C_Q md$,
+\eqref{smooth} and the spherical force formula on
+\eqref{inner}. They give \eqref{answer}--\eqref{answer2},
+including the sign of the force.
+
+\paragraph{Removing phase symmetry.}
+Add two more terms as in \eqref{term}, each multiplied by
+$L_i/d$, $i=1,2$, with disjoint nonempty radial supports
+for these two terms, nonzero $b$ as in \eqref{mom} and
+nonzero cutoff. This costs the same bounds and leaves
+the moment and marginal identities intact. In the spherical
+field just constructed the scalar coefficient of each $L_i$
+remains spherical under transport and $L_i$ is conserved.
+The velocity integral of each term therefore vanishes
+by tangential reflection at every time. The same field
+solves the full problem by uniqueness. Any rotation
+preserving the initial distribution must preserve its
+velocity-odd part on each radial support, hence fixes
+two independent directions. This variant has the claimed
+properties. It does not generate a nonspherical force.
+\qed
+
+\section{Testing arbitrary centers}
+We prove Corollary~\ref{cone}. Choose a nonzero nonnegative
+smooth radial $\varphi$ compactly supported in $1/3<|y|<2/3$,
+and let $\psi=-\DIV_y(y\varphi)$. Then
+\[
+ \int\psi=0,\quad \int y\psi=0,\quad
+              a_2=\int |y|^2\psi(y)\dd y=2\int |y|^2\varphi(y)\dd y>0 .
+\]
+The stellar density is a constant plus $O(d^2)$ on $B_d$.
+Since $d^2=o(m)$, \eqref{answer2} and Chebyshev give
+on the announced set of times
+\[
+               \int\psi(x/d)\rho_{f_d(t)}(x)\dd x
+                         \ge \tfrac12 a_2 m d^3.
+\]
+For sources with the stated Hessian bound the constant and
+linear Taylor terms cancel, so the same pairing is at
+most $C c m d^3$.
+
+For a comparison centered at $a_0$ use $b_0=a_0/d$. We
+exhibit a test with the same radial mean as $\psi$ and
+uniformly bounded first derivatives. If $b_0=0$ use
+$\psi$. Otherwise take a nonnegative smooth angular bump
+$\zeta(n)$ supported in $n\cdot b_0<-|b_0|/2$, of spherical
+average one, by rotating a fixed bump. Put $r=|y|$, $n=y/r$,
+\[
+ W_{b_0}=(y-b_0)\,\varphi(r)
+              \frac{r\,\zeta(n)}{r-b_0\cdot n},\qquad
+               \psi_{b_0}=-\DIV_y W_{b_0},
+\]
+extended by zero off the cap. The denominator there is
+at least $r+|b_0|/2$, so the first two derivatives of
+the vector field are bounded uniformly. Its radial flux
+component is $r\varphi(r)\zeta(n)$, whence
+$\psi_{b_0}$ has spherical average $\psi$ by integration
+of tangential divergence. It pairs nonpositively with a
+density nonincreasing along rays from $b_0$, by integration
+on those rays, also in the distributional interpretation.
+The actual density is radial and gives the same positive
+pairing for every $b_0$. Using $\DIV F=-4\pi\rho$ and
+$\|\nabla_x\psi_{b_0}(x/d)\|_2\le C\sqrt d$ now proves
+the force gap. Here and for the Hessian comparison the
+lower bound holds simultaneously for all choices on the
+same set of times.
+\qed
+
+
+\section{A second time scale in three dimensions}\label{second}
+The precession of an orbit entering $B_d$ has speed of order
+at most $d$ on a fixed negative collar. We can resolve this
+motion on the next time scale. Define
+\[
+ \Pi g(z)=\frac1{2\pi}\int_0^{2\pi}
+     (P g)\big(\rot(\alpha L/j)z\big)\dd\alpha,\qquad
+                    \mathcal R g=\chi(E)\Pi g .
+\]
+This keeps the energy, the length of angular momentum and
+the oriented orbital plane. It removes both angles, including
+on resonant orbits. The definition at $j=0$ is immaterial.
+The two averages commute, preserve volume in the sense of
+integration, and are orthogonal projections before the cutoff.
+Indeed rotations about $L$ are generated by $j$, preserve $L$
+and commute with the fast action. Write
+$\mathcal S_s g=g\circ\Phi_{-s}$.
+
+\begin{theorem}[Precession and selection of the plane distribution]\label{secondlaw}
+Assume the three-dimensional hypotheses of Theorem~\ref{law},
+$d\to0$, $\eta/d^2\to0$. For each fixed $S<\infty$,
+\begin{equation}\label{transport}
+ \sup_{0\le s\le S/d}
+  \frac{\|F_{\PA h(b+s)}-F_{\mathcal S_s\PA h(b)}\|_{L^2(B_d)}}
+       {\eta d^{3/2}}\longrightarrow0 .
+\end{equation}
+Uniformity is over permitted starting times and data.
+In particular, the second field describes the actual force
+perturbation, after subtraction of its spatial mean and
+with error $o(\eta d^{3/2})$ in rms, on any subinterval
+of $[b,b+S/d]$ with length tending to infinity.
+
+On any intervals with $d|I|\to\infty$, \eqref{force} holds
+with $\mathcal R h(t)$ as comparison. If also
+$|I|\eta/d\to0$, the single comparison $\mathcal R h(\inf I)$
+works throughout in rms. The range
+\[
+                      d^{-1}\ll |I|\ll d/\eta
+\]
+is nonempty in this limit. Here $\ll$ means a ratio tending
+to zero. These statements also hold in the corresponding
+scalar tests \eqref{smooth}.
+\end{theorem}
+
+\begin{proof}
+We first establish the scalar comparisons. In the dual test
+$P\psi_d$ or $\Pi\psi_d$ include $\chi$ and insert two
+additional smooth cutoffs. Omit $u<\lambda$ and $j<\lambda d$,
+retaining $u\ge2\lambda$, $j\ge2\lambda d$ beyond the transition
+regions. Denote the product of the three cutoffs by $K_d$.
+The error in the phase $L^2$ norm of the test is at most
+$o_\lambda(1)d^2$, uniformly for small $d$, where
+$o_\lambda(1)\to0$ as $\lambda\to0$. For the energy strip
+use Lemma~\ref{trace}. For the angular strip integrate
+\[
+ C\int_0^{C_0}\min(1,d^2/u)\min(\lambda^2d^2,C_0d^2u)\dd u
+              \le C d^4\lambda^2(1+|\log\lambda|)
+\]
+to bound the squared norm. These estimates survive both
+averages and stellar time shifts.
+
+\paragraph{Bounds for the tests.}
+Put $D_*=v\cdot\nabla_x+F_*\cdot\nabla_v$. For
+$0\le\tau\le S/d$ use
+\[
+             Z_\tau=K_d(P\psi_d)\circ\Phi_\tau,\qquad
+             Z^0=K_d\Pi\psi_d.
+\]
+For $Z=Z_\tau$ or $Z^0$,
+\begin{equation}\label{Z}
+ |Z|\le C_\lambda d,\quad
+ |\nabla_v Z|\le C_{\lambda,S},\quad
+ |D_* Z_\tau|\le C_\lambda d^2,\qquad D_* Z^0=0 .
+\end{equation}
+All tests and derivatives are supported in a region of phase
+volume $O(d^2)$ with $j\le C d$. To verify the derivative,
+write the fast average at a rotated initial point as the
+average of the spatial test at the rotated $X(A_\theta z)$.
+The rotation vector for $Z_\tau$ is
+$\tau L(\Delta-\pi)/(jT)$. Its derivative is $O_S(1/d)$
+by Lemma~\ref{geo}. For $Z^0$ the derivative of the unit
+rotation axis costs $O_\lambda(1/d)$. Each differentiated
+rotation multiplies a position of size $O(d)$ where the
+test is active, and the fast action itself has bounded
+derivatives. The spatial derivative of the test costs $1/d$,
+but only a fraction $O_\lambda(d)$ of the circle contributes.
+The derivative of the cutoff also meets \eqref{Z}.
+A time derivative of the rotation acts with speed $O(d)$
+on positions of size $O(d)$, proving the last estimates.
+
+\paragraph{Transporting the comparison.}
+Pair the equation for $h(b+t)$ with $Z_{s-t}$ on $0\le t\le s$.
+The stellar transport cancels the time derivative. The remaining
+two terms are bounded respectively by
+\begin{align}
+ \left|\int p\,v\cdot D\, Z_{s-t}\dz\right|
+       &=\left|\int U_h\,p\,D_*Z_{s-t}\dz\right|
+                 \le C_\lambda\eta d^4,\label{worklocal}\\
+ \left|\int h D\cdot\nabla_v Z_{s-t}\dz\right|
+       &\le C_{\lambda,S}\eta^2 d.                      \label{nonloc}
+\end{align}
+The first equality uses invariance of the weight $p$ along
+stellar motion, also by approximation at the cutoff.
+Here $\|U_h\|_\infty\le C\eta$ by compact support and the
+density bound in $L^2$. The second estimate uses the
+restricted velocity volume and Hardy's inequality as
+in \eqref{suppression}. Thus the integrated error divided
+by $\eta d^2$ is at most $C_{\lambda,S}(d+\eta/d^2)$.
+This proves the scalar form of \eqref{transport}, removing
+the extra cutoffs last. For $Z^0$ the linear term vanishes
+and the derivative bound is independent of $S$. The
+corresponding error ratio on an interval is at most
+$C_\lambda |I|\eta/d$. This proves the freezing assertion
+for the plane distribution.
+
+\paragraph{Mixing of the precession.}
+It remains to replace the freely precessing test by its
+plane average in rms. In scaled time $\tau=d(t-b)$ the
+rotation about $L/j$ has frequency
+\[
+       \omega_d(E,J)= J\frac{\Delta(E,dJ)-\pi}{dJ\,T(E,dJ)},
+                       \qquad J=j/d.
+\]
+On the retained region this is bounded above and below
+by positive constants depending on $\lambda$,
+with $\partial_J\omega_d\ge c_\lambda$ for sufficiently
+small $d$. Indeed in Lemma~\ref{geo} the factor $Q_0$
+decreases strictly in $b$ at fixed turns. It is the
+simplex average of $-D_0''/2$ at convex combinations of
+the two turns and $b$ by the divided difference formula.
+Both $\rho_*$ and $W'$ are nonincreasing, with $W'$
+strictly decreasing as seen in the proof of that lemma.
+The subtracted advance formula at $j=0$ is therefore
+strictly positive. Continuity of the derivatives gives
+the assertion on the compact energy band. Only the
+diameter sign is used.
+
+At fixed $E$, changing $J$ into $\omega_d$ in the
+measure $4\pi^2 T\dd E\,2d^2 J\dd J$ gives a density
+bounded by $C_\lambda d^2$. Every rotation coefficient
+of $K_d P\psi_d$ is bounded by $C_\lambda d$.
+Consequently its squared norm per frequency slice is
+at most $C_\lambda d^4$. Applying exactly the Fourier
+sum argument of Lemma~\ref{trace} on this rotation circle gives
+\[
+ \int_\R\left|\int h(b)\big(Z_{\tau/d}-Z^0\big)\dz
+                                      \right|^2\dd\tau
+           \le C_\lambda\eta^2 d^4 .
+\]
+Here the defining formula for $Z$ extends to every time,
+and this last bound uses no time derivative estimate.
+Partition $I$ into blocks of lengths between $S/d$ and
+$2S/d$. On each, after division by $\eta d^2$, the
+rms cost is at most $C_\lambda S^{-1/2}$ plus cutoff
+errors and errors tending to zero for fixed $\lambda,S$.
+First take the spatial and interval limits, then increase
+$S$, then decrease $\lambda$. Together with
+Theorem~\ref{law} and the transport estimates, this proves
+the scalar statements.
+
+All projected inputs here have the local density bounds
+used in Section 7, uniformly even after free transport.
+Indeed $\mathcal S_s$ commutes with the fast projection
+by equivariance and conservation of $E,L$, and preserves
+the $L^2$ norm and collar. All projected forces are odd.
+The compact operator and exterior shell argument there
+therefore gives all the force comparisons.
+\end{proof}
+
+
+\section{A visible quadrupole before the second average}\label{sharp}
+\begin{proposition}\label{quad}
+The shorter scale in Theorem~\ref{secondlaw} is visible in
+solutions. Put $m=d^2\log(1/d)$ as before and $\eta=Cmd$.
+There are three-dimensional perturbations tending to zero
+in $C^1$, with the same occupied set, stellar mass and energy,
+zero center and both momenta, for which
+\[
+ \|\mathcal R h(0)\|_2=O(\eta^2).
+\]
+The solutions are uniformly confined through
+$2\log(1/d)/d$. For some $c_0,c>0$ and sets of relative
+length tending to one in each of
+\[
+ I_1=[c_0/d,2c_0/d],\qquad
+ I_2=[\log(1/d)/d,2\log(1/d)/d],
+\]
+every time $t$ in the first set and $s$ in the second satisfy
+\[
+ \inf_{a_0\in\R^3,\,Q_0\in SO(3)}
+  \|F_{f(t)}-Q_0F_{f(s)}(Q_0^{-1}(\cdot-a_0))\|_{L^2(\R^3)}
+                  \ge c\eta d^{3/2}.
+\]
+The datum depends on $d$. The conclusion concerns two finite
+intervals for each datum.
+\end{proposition}
+
+\begin{proof}
+Use $\psi(y)=(y_1^2-y_2^2)\varphi(|y|)$ with a nonnegative
+nonzero smooth radial bump supported on $1/3<|y|<2/3$.
+For a nonnegative smooth cutoff $K(E,J)$ compactly supported
+on a regular interior energy interval and a small positive
+interval in $J=j/d$, both separated from their endpoints,
+take
+\[
+              h^0=\frac m d K(E,j/d)(P-\Pi)\psi_d .
+\]
+The energy interval lies strictly above $\Uo$ and below $e_0$.
+The cutoff may be chosen so that
+\begin{equation}\label{posquad}
+            \int K(E,j/d)|(P-\Pi)\psi_d|^2\dz\ge c d^4.
+\end{equation}
+Here are details of the angular variation giving this bound.
+At a pericenter with velocity direction $q$ and radius
+direction $n\perp q$, set $u=E-\Uo$ and $v_0=\sqrt{2u}$.
+The pericenter radius divided by $d$ tends to $J/v_0$.
+The rescaled position at time $d\tau$ tends to
+$(J/v_0)n+v_0\tau q$ uniformly on bounded $\tau$ by the
+Cartesian equations. The correcting rotation is negligible
+on that passage. Since the test is even and $A_\pi z=-z$,
+there are two equal passes in the full circle, so
+\[
+ \frac{P\psi_d}{d}\ \longrightarrow\
+   \frac1{T(E,0)}\int_\R \psi((J/v_0)n+v_0\tau q)\dd\tau
+\]
+uniformly for $J$ in a small bounded range. Only bounded
+$\tau$ contribute when centered on a pass, by the speed
+and convexity estimates used above. At $J=0$ this is
+a positive multiple of $q_1^2-q_2^2$. It varies under
+rotations of $q$ within planes near the plane spanned by the first two coordinate axes. This variation persists on a positive interval
+of small $J$ bounded away from zero. The conditional
+orientation measure at pericenter is uniform by rotations.
+The integrand in \eqref{posquad} is invariant along the
+fast circle, so its conditional mean can be evaluated at
+pericenter. Equivalently, at each radial phase rotate the
+uniform frame back to that section by the fast action.
+The $d^2$ angular momentum volume proves \eqref{posquad}
+with a cutoff positive on this patch of actions.
+
+By \eqref{Z}, the supremum is $O(m)$, the first derivatives
+are $O(m/d)$ and the $L^2$ norm is $O(md)$. For position
+derivatives the proof of \eqref{Z} is identical, differentiating
+the Cartesian action, the rotation and the cutoff.
+The perturbation is supported away from the stellar energy
+edge, is even under simultaneous inversion and velocity
+reversal, and has zero integral against every function of
+$E,L$ by orthogonality. Both projections commute with reversal
+by reversing the fast phase and the rotation direction.
+Thus the first variation of energy vanishes and the energy
+deficit is $O(\eta^2)$ from the squared force. Correct it
+by adding $O(\eta^2)$ times a smooth spherical mass-zero
+interior bump with nonzero energy integral, using the
+implicit function theorem in the scalar coefficient.
+Such a bump is a difference of equal-mass bumps on disjoint
+energy intervals. The energy derivative stays away from
+zero for this choice. Positivity and all stated initial
+properties follow, including the small plane projection
+since $\Pi(P-\Pi)=0$.
+
+Until first exit from a fixed negative stellar sublevel
+above $e_0$, Lemma~\ref{stab} applies with a fixed compact
+bound. Drift of $E$ through the proposed horizon is
+$O(\eta^{2/3}\log(1/d)/d)=o(1)$, ruling out such an exit.
+In particular the examples satisfy the hypotheses on both
+intervals. Initially
+\[
+             \int\psi_d\,\PA h(0)\dz\ge c' m d^3
+\]
+by \eqref{posquad}, orthogonality and commutation with $K$.
+The correction is negligible. This pairing with
+$\mathcal S_t\PA h(0)$ changes by at most $C c_0 m d^3$
+through $2c_0/d$, by the angular displacement $O(c_0)$
+on the input band and the bound on $P|\psi_d|$ (use a
+smooth majorant of the derivative on the same ball).
+Choose $c_0$ small. Theorem~\ref{secondlaw} and
+\eqref{smooth} give a positive lower bound of order
+$m d^3$ against the actual perturbation on a fraction
+tending to one of $I_1$. By Poisson's equation this gives
+$\|\bal_d F_{h(t)}\|_{L^2(B_d)}\ge c''\eta d^{3/2}$.
+On $I_2$, including its distance from zero in the freezing
+bound, Theorem~\ref{secondlaw} gives
+$\|\bal_{2d} F_{h(s)}\|_{L^2(B_{2d})}=o(\eta d^{3/2})$
+on a fraction tending to one, since the projected initial
+correction is $O(\eta^2)$ in global force norm and
+$\eta=o(d^{3/2})$. The latter time sets may be obtained
+by using a threshold equal to the square root of the
+normalized rms bound.
+
+Finally any rigid comparison giving distance at most
+$\eta d^{3/2}$ must have $|a_0|\le C\eta$, by
+\eqref{stability} and the translation distance for the
+stellar force. Locally this follows by the positive Gram
+matrix of its translation derivatives, and away from zero
+by continuity, decay of correlations and absence of any
+nonzero translation symmetry. Such a translation sends
+the observation ball inside $B_{2d}$ in comparison coordinates.
+The translated stellar force differs from the stellar
+force, after mean subtraction on $B_d$, by
+$O(d^{3/2}d|a_0|)$ using bounded second derivatives.
+The centered late perturbation restricted and recentered
+on the smaller ball costs no more than its centered norm
+on the larger one. The triangle inequality proves the gap.
+\end{proof}
+
+The plane average can change beyond the time bound of
+Theorem~\ref{secondlaw}. The estimate on this average
+comes from integrating \eqref{nonloc} with an invariant
+test. Its absolute value bound gives no cancellation over
+an infinite time. Even the two separated sets in
+Proposition~\ref{quad} leave open whether the same force
+shape can recur at arbitrarily late times for any one of
+the examples.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BBC} A. Bohun, F. Bouchut and G. Crippa,
+\href{https://cvgmt.sns.it/media/doc/paper/2591/vlasov-poisson.pdf}{Lagrangian
+solutions to the Vlasov--Poisson system with $L^1$ density},
+equations (1.1)--(1.5) and Theorem 1.1.
+\bibitem{LMR} M. Lemou, F. M\'ehats and P. Rapha\"el,
+\href{https://arxiv.org/pdf/1007.4095}{Orbital stability of spherical
+galactic models}, Proposition 3.6.
+\bibitem{Pf} K. Pfaffelmoser,
+\href{https://doi.org/10.1016/0022-0396(92)90033-J}{Global classical
+solutions of the Vlasov--Poisson system in three dimensions for general
+initial data}, J. Differential Equations 95 (1992), 281--303.
+\bibitem{Rein} G. Rein,
+\href{https://arxiv.org/abs/math-ph/9810014}{Static shells
+for the Vlasov--Poisson and Vlasov--Einstein systems}.
+\bibitem{rim} Project manuscript, \emph{Persistent density inversion
+near a compact star}, Forward IX, \texttt{rim/paper/main.tex}.
+\bibitem{windows} Project manuscript, \emph{Damping on all time intervals
+near a compact star}, Forward XII, \texttt{windows/paper/main.tex}.
+\end{thebibliography}
+\end{document}

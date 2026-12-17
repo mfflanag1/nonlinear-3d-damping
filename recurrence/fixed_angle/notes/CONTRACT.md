@@ -1,0 +1,9 @@
+# One fixed detuned angle
+
+16 December 2026 Eastern time. Start pin in BASELINE.log. No work in the audit or other concurrent research trees.
+
+The target is one nonzero angular amplitude and exact two-reflection transport that reproduces the polarized field on smooth occupied action patches. Physical recurrence remains separate. Fix the star index 3/2 and one normalization of the tuned quadrupoles. The numerical target is η=1/√18, δ/λ=6, T₀=π/(4λ), α=π/3. Theorem 6 of the radial-range manuscript provides no explicit smallness threshold. The choice here tests a moderate amplitude and does not assume that theorem applies there.
+
+1. Use the self-consistent equation, with the actual stellar polarization, to integrate one shot and the real eight-step interval. Compare the paired-reflection map and the directly integrated map. Measure an orbit of primitive denominator three, the lifted winding residual and the linearized trace. Verify angular projections, reversibility, step refinement, action quadrature, stellar mesh, precision, and controls. A finite discretization is a calibration and falsifier for that candidate, never a continuum certificate on its own.
+2. Distinguish an error on a seed from an obstruction on the family. Recompute the field after varying the launch subject to spin and amplitude constraints. Seek quantitative persistence or a control direction. Test how the resonant constraints behave under refinement. Stop using a singular finite inverse if resolution shows growing unobserved modes. Do not infer a KAM solution from any number of zero readings.
+3. Seek an analytic obstruction, explicit reduction or exact solution at fixed amplitude. A genuine solution must be consistent on a continuum of actions and angular levels. A partial result must specify the admissible corrections it tests. No new finite-list shrinking-amplitude results, and no changes to predecessor packets.

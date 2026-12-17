@@ -1,0 +1,629 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!55!black]{hyperref}
+\newcommand{\dd}{\,d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eo}{\mathcal E}
+\newcommand{\so}{\mathcal S}
+\newcommand{\supp}{\operatorname{supp}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2em}
+\title{Fast transits through overlapping moving cores}
+\author{Research draft for the return-cost campaign}
+\date{16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We test the superposition of moving force changes in a shrinking stellar core.
+Radial velocity parity of just one open band of fast particles throughout a ball forces the potential there to rotate rigidly at constant angular velocity.
+For finitely many disturbances with harmonic center paths, even stationarity of the fast phase trace on one surrounding sphere excludes small initial phase-$C^1$ error, even if the balls overlap, nest or have different frequencies.
+For a bounded number of centers we can dispense with small velocity derivative error.
+For a concentric disturbance with one radial profile we show that a time-dependent angular pattern must itself be a rigid rotation.
+For a Jacobi law only on the collar we allow finite angular and temporal expansions and prove that every active term co-rotates.
+The disturbances can change sign and be arbitrarily flat.
+Neither self-consistency nor a phase period is needed.
+\end{abstract}
+
+\section{What radial parity forces}
+Consider classical transport
+\[
+ f_t+v\cdot\nabla_x f-\nabla U\cdot\nabla_v f=0,\qquad
+ L=x\times v,\quad n=x/r,\quad r=|x|.
+\]
+The intended application is gravitational Vlasov--Poisson without a point mass near a compact isotropic Lane--Emden star
+$f_*=G(|v|^2/2+U_*(r))$ of kinetic index $1<k<7/2$.
+The full question asks for connected launches of stellar mass and zero center and momentum, arbitrarily close in Cartesian phase $C^1$, with a compact phase box common to all future times and tolerances, and two sequences of late force observations on the same solution separated in global spatial $L^2$ modulo translations and proper rotations.
+A rigid pattern alone cannot give the required gap.
+We address a restricted family of patches and do not decide that question.
+
+Subtract $U(t,0)$ and write $E=|v|^2/2+U(t,x)$ in this gauge.
+Use the tangent variable $p=r(v-(v\cdot n)n)$ on $S^2$, so $L=n\times p$.
+Radial parity means equality of the two values at
+\begin{equation}\label{sign}
+ v=\pm W n+p/r,\qquad W=\sqrt{2(E-U)-|p|^2/r^2}.
+\end{equation}
+Only positive radicands are used.
+
+\begin{theorem}\label{parity}
+Let $U,f$ be $C^1$.
+Suppose on $0<r<R$, $E$ in an open interval $I$ and $|p|<\eta r$, the two signs in \eqref{sign} are defined and give equal phase values at all times in a time interval.
+Suppose $f(t_0,0,v)$ is nonconstant in speed on that band.
+There is a constant vector $\Omega$ such that
+\[
+ U_t+(\Omega\times x)\cdot\nabla U=0\qquad (r<R).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $X$ be geodesic streaming on $TS^2$ with velocity $p$.
+In these coordinates the transport equations for the two signs are
+\begin{equation}\label{transport}
+ F_t\pm W F_r+r^{-2}XF-\nabla_n U\cdot F_p+U_t F_E=0.
+\end{equation}
+Indeed $\dot n=p/r^2$, the covariant derivative of $p$ is $-\nabla_n U$, and $\dot E=U_t$.
+Subtracting gives $F_r=0$.
+For fixed $p$ the admissible radii form an interval, so the common law is a single $C^1$ function $F(t,n,p,E)$, including at $p=0$ by using any fixed positive radius locally.
+At $p=0$ send $r$ to zero in \eqref{transport}.
+Since $\nabla_n U=O(r)$ and $U_t(t,0)=0$, $F_t(t,n,0,E)=0$.
+
+Take $p=s e$ with $e$ a unit tangent, and $r=\lambda s$ for fixed $\lambda>1/\eta$.
+Along the unit great circle with tangent $e$ transported in parallel,
+$XF=s\,dF/d\alpha$, with $\alpha$ arclength.
+Equation \eqref{transport} gives $dF/d\alpha=o(s)$ uniformly on the circle by continuity.
+Thus $F(t,n,0,E)=a(E)$ and $F_p(t,n,0,E)\cdot e$ is constant along each oriented great circle.
+For $l\perp n$ the value $F_p(t,n,0,E)\cdot(l\times n)$ depends only on $l$.
+The resulting function is linear on each plane through zero, hence linear since any two vectors belong to such a plane.
+Thus $F_p(t,n,0,E)=b(t,E)\times n$.
+
+In fact $b$ is independent of time.
+Average \eqref{transport} at $p=se,\ r=\lambda s$ against $(n\times e)/s$ in uniform probability measure on oriented orthonormal pairs, also testing in $t,E$.
+The streaming term integrates to zero by great-circle invariance.
+The angular force term tends to zero by $\nabla_n U=O(s)$ and cancellation of $F_p(t,n,0,E)$ under $e\mapsto-e$.
+In the $U_t$ term integrate by parts in $E$ and subtract $a(E)$ by the same cancellation.
+The quotient is then bounded and $U_t=o(1)$ locally uniformly.
+The time derivative therefore gives $\partial_t(b/3)=0$, since the average of $(n\times e)\otimes(n\times e)$ is the identity divided by three.
+
+Finally the central speed law is $a(|v|^2/2)$ by continuity along radial approaches.
+Take $E$ with $a'(E)\ne0$.
+At $p=0$ equation \eqref{transport} gives the assertion with $\Omega=-b(E)/a'(E)$.
+\end{proof}
+
+\section{An outer collar only}
+We now remove the interior parity assumption completely.
+Use a time-independent spherical background $U_0(r)$ near a fixed radius $R$.
+Write $E=|v|^2/2+U$ in this gauge.
+On a short open collar about $R$ suppose the force potential is $U_0$, and impose parity there for $E$ in a fast band and $|p|$ in a small fixed interval starting at zero, with $W>0$ on this product.
+From \eqref{transport}, $F_r=0$, and two collar radii then give $XF=F_t=0$.
+It follows that at the sphere and on this band
+\begin{equation}\label{law}
+ f=\mathcal F(E,L).
+\end{equation}
+Indeed for $L\ne0$ fixed the possible $n$ form one geodesic circle, with $p=L\times n$.
+This gives a $C^1$ function off $L=0$ by local smooth sections.
+The extension to zero momentum is discussed below.
+
+Consider inside that sphere
+\begin{equation}\label{balls}
+ U=U_0(r)+\sum_{i=1}^N u_i(|x-C_i(t)|^2),\qquad
+ C_i(t)=A_i\cos(\omega_i t)+B_i\sin(\omega_i t).
+\end{equation}
+Combine identical centers, absorb origin terms into $U_0$, and omit zero profiles.
+Each remaining $u_i$ is smooth on $[0,\infty)$ with outer support endpoint $a_i^2>0$, and $\omega_i>0$.
+No bound on $N$ or separation of the balls from one another is needed.
+The following constants make the fast band and geometry precise.
+
+Fix speed $s>0$ in the interior of the stellar velocity support at the origin, with $G'$ strictly negative there.
+Take smooth potentials on $|x|\le 2R$ with $|\nabla U|+|\nabla^2 U|\le M$, with the same bound for $U_0$.
+Assume
+\begin{equation}\label{scale}
+ \max_{i,t} (|C_i(t)|+a_i)\le R/4,\qquad
+ |\dot C_i|\le s/10,\qquad |\ddot C_i|\le M .
+\end{equation}
+Choose $R$ sufficiently small in terms of $s,M$ and the star.
+At $r=R$ require \eqref{law} for $3s/4<|v|<5s/4$ and $|L|<sR/2$, at all positive times, on both radial signs.
+These data may come from collar parity as above by taking the corresponding energy and momentum band on a sufficiently narrow collar.
+Require a common function $\mathcal F$ on the entire band.
+The distinguished speed and momentum cutoffs can be narrowed if the active ball shrinks farther inside the collar.
+
+\begin{theorem}\label{bound}
+For any nonempty family \eqref{balls} there is an outermost grazing label $(E_*,L_*)$ in this band with $L_*\ne0$ where either $\mathcal F_E=0$ or
+\begin{equation}\label{gradient}
+ |\mathcal F_L/\mathcal F_E|\ge\omega_i
+\end{equation}
+for an outermost center $i$ tracing a circle.
+In particular no such realizations with $\inf_i\omega_i$ bounded below can converge to the isotropic star in initial phase $C^1$ as $R\to0$.
+This includes arbitrary concentric changes of the static background subject to the field bounds.
+\end{theorem}
+
+\paragraph{Fast chords.}
+For a state with $|x|\le R/3$ and speed close to $s$, both directions of travel reach the collar in time at most $3R/s$.
+Indeed until exit the velocity changes by at most $3MR/s$, and projection onto the initial velocity gives the exit.
+Along the chord $|x|^2$ and each $|x-C_i(t)|^2$ have second derivatives bounded below by $c s^2$ by \eqref{scale}.
+We choose observation times far enough from zero to include both legs.
+At a contact of maximal radius with tangential speed $s$, the free spherical trajectory outside the contact preserves $|L|\le sR/4$.
+The two collar readings are in the band, also after small perturbations of that trajectory.
+Here and below a point on a support boundary contributes zero force from the corresponding term.
+
+\section{Grazing and the common slope}
+We record two details which allow arbitrary overlap and radial sign changes.
+
+\begin{lemma}\label{exposed}
+Consider any nonempty subfamily of active balls with distinct real analytic periodic centers satisfying \eqref{scale}.
+Let $r_m>0$ be the largest radius of their union over time, and fix a late contact $x_0=r_m n$ at time $t_0$ with velocity $v_0\perp n$, $|v_0|=s$.
+An origin center is allowed.
+Then nearby grazes at which exactly one active ball is touched and no other active ball is met are dense on the outer boundary of the grazing set described below.
+\end{lemma}
+\begin{proof}
+At $t_0$ the touching centers are $C_i(t_0)=d_i n$, $d_i=r_m-a_i\ge0$, with $n\cdot\dot C_i(t_0)=0$.
+For an origin center take $d_i=0$.
+Convexity of $|x|^2$ ensures that this orbit meets no active ball at another time on the chord.
+In a neighborhood of the state at $t_0$ each touching ball has a smooth signed impact function
+\[
+ b_i=\min_{\text{chord}}\left(|x(t)-C_i(t)|^2-a_i^2\right)
+\]
+with a unique interior minimum by strict convexity.
+All other active balls stay clear.
+Use coordinates $x(t_0)=(r_m+\lambda)n+y$ with $y\perp n$ and $v(t_0)=v_0+q$.
+Since $\partial_\lambda b_i=2a_i$ at contact,
+the boundary where every $b_i\ge0$ and some $b_i=0$ is the graph
+$\lambda=\max_i\lambda_i(y,q)$ of the individual smooth zero graphs.
+All $\lambda_i$ have zero first derivative at zero.
+
+Two graphs cannot agree on an open set.
+At a common graze with distinct contact times the gradients of the two minima with respect to the initial state are independent.
+Indeed the differential of the map to positions at both times, held fixed, is invertible.
+Starting at the first time, the velocity-to-position derivative at a time difference $h$ later is $h\,\mathrm{Id}+O(M |h|^3)$ by the variational equation.
+The time derivatives of the distance functions vanish at the minima, so moving the minimizing times contributes nothing to these gradients.
+If the contact times agree throughout an open piece, the first contact has local coordinates
+\[
+ t,\quad m\in S^2,\quad w\perp m,\qquad
+ x(t)=C_i(t)+a_i m,\quad v(t)=\dot C_i(t)+w .
+\]
+These give a smooth chart by flowing to the initial time and inverting by the unique minimum.
+At fixed $t$ an open part of the first sphere must then lie on the other, implying equal radii and centers for an interval of times.
+Analyticity contradicts distinct centers.
+Removing the finite union of closed tie sets of empty interior proves the assertion.
+\end{proof}
+
+\begin{lemma}\label{abel}
+Let $a^2$ be the true outer endpoint of a smooth compact radial profile $u(z)$ in the squared radius.
+For a smooth kernel $K(b,z)$ up to $0<b\le z\le a^2$ near the endpoint, put
+\[
+ A(b)=\int_b^{a^2}\frac{u'(z)}{\sqrt{z-b}}\dd z .
+\]
+Then
+\[
+ \int_b^{a^2}\frac{K(b,z)u'(z)}{\sqrt{z-b}}\dd z
+   =K(b,b)A(b)+O\left((a^2-b)\sup_{\zeta\ge b}|A(\zeta)|\right).
+\]
+There are $b\uparrow a^2$ where $0<|A(b)|=\sup_{\zeta\ge b}|A(\zeta)|$.
+\end{lemma}
+\begin{proof}
+Applying the same integral to $A$ gives $-\pi u(z)$ at lower endpoint $z$ by the beta integral.
+In particular $|u(z)|\le C\sqrt{a^2-z}\sup_{\zeta\ge z}|A(\zeta)|$ and $A$ cannot vanish on a terminal interval.
+Subtract the diagonal value of $K$, factor $z-b$, and integrate by parts against $u'$.
+The remaining weight is bounded by $C/\sqrt{z-b}$, proving the estimate.
+Take maxima on successively shorter terminal intervals.
+\end{proof}
+
+\paragraph{One exposed grazing.}
+Fix an isolated contact $(t,m,w)$ in the chart of Lemma~\ref{exposed} for \eqref{balls}.
+For $b$ just below $a_i^2$ replace $a_i m$ at contact by $\sqrt b\,m$, keeping time and velocity fixed.
+No other ball is met.
+Write $Y(\tau)=x(t+\tau)-C_i(t+\tau)$ and
+\[
+ |Y(\tau)|^2=b+\tau^2 Q(b,\tau),\qquad Q>0 .
+\]
+For a smooth weight $H$, the integral of $u_i'(|Y|^2)H(b,\tau)$ through the chord is the transform in Lemma~\ref{abel}, with diagonal kernel $H(b,0)/\sqrt{Q(b,0)}$.
+Indeed change to $\tau\sqrt{Q}$ and sum both signs of the resulting square root.
+The symmetrized factor is smooth in its square by even Taylor expansion.
+Only a neighborhood of zero contributes as $b\uparrow a_i^2$.
+
+The endpoint increments satisfy
+\[
+ (\Delta E,\Delta L)
+   =-2\int u_i'(|Y|^2)\big(\dot C_i\cdot Y,\ C_i\times Y\big)\dd\tau .
+\]
+Equality of the two values of $\mathcal F$ expresses zero as the dot product of this increment with the average gradient on the segment of endpoint labels.
+Take the sequence in Lemma~\ref{abel}, divide by $A(b)$ and pass to the limit.
+Thus at the unperturbed grazing label
+\begin{equation}\label{graze}
+ (\dot C_i(t)-\Omega(E,L)\times C_i(t))\cdot m=0,\qquad
+ \Omega=-\mathcal F_L/\mathcal F_E ,
+\end{equation}
+where the denominator is nonzero.
+The signed profile need have no one-sided monotonicity.
+
+\begin{proof}[Proof of Theorem~\ref{bound}]
+Take the maximal-radius contact of Lemma~\ref{exposed} for all balls.
+Each center attains its own positive maximum distance from zero there if it participates.
+Set $\Omega_*=\Omega(E_*,L_*)$ at the common contact label, assuming $\mathcal F_E\ne0$.
+All nearby labels have the same nonvanishing property.
+Although the maximum can be tied, directional first variations of \eqref{graze} at the contact suffice.
+
+Indeed every direction $(y,q)$ in the graph variables of the lemma is approached by isolated grazes along a sequence
+$(\varepsilon y,\varepsilon q)+o(\varepsilon)$, $\varepsilon\downarrow0$.
+Pass to a subsequence selecting one index $i$.
+At the original point $C_i=d_i n$ and $m=n$.
+Since $C_i\times m=0$ there, replacing $\Omega(E,L)$ by $\Omega_*$ costs only $o(\varepsilon)$, by continuity.
+Thus the differential of
+\[
+ (t,m,w)\longmapsto (\dot C_i(t)-\Omega_*\times C_i(t))\cdot m
+\]
+pulled back to the $i$th smooth graph annihilates this direction.
+The kernels of finitely many linear functionals cannot cover the full space unless one functional vanishes identically.
+For this $i$, the contact chart allows arbitrary first variations in time and normal.
+The normal variations and $n\cdot\dot C_i(t_0)=0$ give
+$\dot C_i(t_0)=\Omega_*\times C_i(t_0)$.
+The time variation gives
+\[
+ 0=n\cdot(\ddot C_i-\Omega_*\times\dot C_i)
+   =-\omega_i^2d_i+|\dot C_i|^2/d_i .
+\]
+This proves \eqref{gradient} and circular motion for this center.
+
+To check the gradient cost uniformly as $R$ shrinks, put
+$\epsilon=\|f(0)-f_*\|_{C^1}$ on the collar phase box, using continuity at zero time in \eqref{law}.
+Holding $x$ and tangential velocity fixed and varying radial velocity shows
+$\mathcal F_E=G'(|v|^2/2+U_*(R))+O(\epsilon)$ at the label because the radial speed is bounded below.
+The limit of the reference argument is the chosen interior energy, by the force bound and conservation on the grazing chord.
+To differentiate in any unit $L$ direction $l$, take a velocity of the required magnitude perpendicular to both $L_*$ and $l$.
+Keep it fixed and on $|x|=R$ set
+\[
+ x=\frac{v\times L}{|v|^2}
+    +\frac{v}{|v|}\sqrt{R^2-|L|^2/|v|^2},
+ \qquad L=L_*+\sigma l .
+\]
+This realizes the labels with fixed energy.
+The derivative of $x$ in $\sigma$ is uniformly bounded because $|L_*|\le sR/4$.
+The reference law is constant along this curve, so $|\mathcal F_L|\le C\epsilon$.
+In particular the conclusion costs a fixed positive amount in Cartesian gradient when the frequencies stay bounded below.
+\end{proof}
+
+\section{A stationary sphere suffices}
+The cost persists without radial parity or any assumption that fast phase values are functions of the energy and momentum.
+We need stationarity only on a surrounding sphere.
+
+\begin{theorem}\label{stationary}
+Keep \eqref{balls}, \eqref{scale} and the fast bounds, with $\omega_i\ge\omega_0>0$.
+Replace \eqref{law} by equality of $f(t,x,v)$ to its initial trace for $|x|=R$, $3s/4<|v|<5s/4$, $|L|<sR/2$.
+This equality is required only for $|t-t_0|\le4R/s$ around one time $t_0\ge4R/s$ when an outermost center reaches its maximum distance.
+For all sufficiently small $R$ a nonempty family costs at least a fixed positive initial phase-$C^1$ error on this sphere.
+The constants are independent of the number and widths of the disturbances.
+
+If the number of centers is bounded, the same conclusion holds for the sum of uniform error and error in the spatial derivatives tangent to the sphere at fixed velocity.
+No velocity derivatives enter that cost.
+Both conclusions hold for the finite angular expansions of \eqref{twist} below on the same nonzero harmonic centers with background $U_0$.
+\end{theorem}
+
+\begin{proof}
+Fix the indicated $t_0$ and a point $r_m n$ of maximal radius as in Lemma~\ref{exposed}, with initial velocity $p e$ for a unit $e\perp n$.
+Here $p$ denotes a scalar speed in a small fixed closed interval about $s$ in the interior of the stellar band.
+
+\paragraph{A common free law.}
+Let $\Phi$ denote the flow of the spherical background alone.
+Read the stationary trace at both ends of the free chord through a nearby state.
+These two $C^1$ functions agree in an open neighborhood of the original state.
+In fact, shift the time of the original free chord by a small fixed amount so that no ball touches $r_m n$ at the shifted time.
+Such shifts exist since the nonzero harmonic centers cannot be constant on any interval.
+Every other point of that chord has radius strictly greater than $r_m$ by convexity.
+The shifted chord therefore stays clear of all balls with a strict margin, also for nearby states.
+It solves the actual dynamics, proving the agreement by stationarity.
+Write $g$ for the common value, invariant under the free flow locally.
+
+At every nearby isolated grazing of the actual unshifted family we have
+\begin{equation}\label{normal}
+ m\cdot g_v(x,v)=0
+\end{equation}
+at the contact state.
+To justify this for $C^1$ laws, perturb the squared impact as in Lemma~\ref{abel} and use the pulled-back state $\Phi_{-\tau}(x(t+\tau),v(t+\tau))$ with time measured from the minimum.
+It stays close to the contact state along the chord as the penetration tends to zero.
+Its two endpoint values have equal $g$ by transport, and its derivative equals
+\[
+ D\Phi_{-\tau}\big|_{(x(t+\tau),v(t+\tau))}
+      (0,-2Y(\tau)u_i'(|Y(\tau)|^2)).
+\]
+The smooth kernel argument and the average gradient between the endpoints give \eqref{normal}, since $D\Phi_0$ is the identity.
+The finite angular expansion case follows by the same vector normalization as in the last corollary below.
+By Lemma~\ref{exposed} and continuity at each tied outer graze there is at least one touching index satisfying \eqref{normal}.
+
+\paragraph{Two events on one free orbit.}
+Set $G_0=U_0'(r_m)$, so $|G_0|\le M r_m$.
+Start free chords at $((r_m+\lambda)n,p e)$, using time $t_0+\theta$ at this state and elapsed time $\tau$ along each chord.
+For a center touching at the original event abbreviate
+\[
+ d=|C_i(t_0)|,\quad a=a_i,\quad V=\dot C_i(t_0),\quad
+ q=e\cdot V,\quad j=|V|^2+a\omega_i^2 d,\quad S=p^2-aG_0 .
+\]
+We have $d>0$, $V\perp n$ and $|V|\le\omega_i d$.
+At $\lambda=0$ the quadratic part in $(\tau,\theta)$ of the squared distance minus $a^2$ is
+\[
+ S\tau^2-2p q\tau(\tau+\theta)+j(\tau+\theta)^2 .
+\]
+The derivative in $\lambda$ is $2a$.
+Minimizing first in $\tau$ gives the individual grazing graph
+\begin{equation}\label{curvature}
+ \lambda_i(\theta)=-\tfrac12 B_i(e)\theta^2+O(|\theta|^3),\qquad
+ B_i(e)=\frac{S j-p^2 q^2}{aD},\qquad D=S-2p q+j .
+\end{equation}
+Here $D$ is bounded below by a fixed multiple of $p^2$.
+The numerator is at least $a(S\omega_i^2 d-G_0|V|^2)>0$ for small $R$.
+These are free graphs, but on their outer envelope the chord avoids all open balls and is therefore also an actual chord.
+
+For each $i$, $B_i(e)$ is minimized when $q=-|V|$, since this simultaneously minimizes the positive numerator and maximizes the positive denominator.
+Choose $e$ minimizing over all $i$ and all directions.
+Every index attaining the minimum at this $e$ has $V=q e$ and $q\le0$.
+The outer graph $\max_i\lambda_i(\theta)$ is strictly monotone on each side of zero close to zero.
+At any small fixed $\lambda<0$ take the two corresponding shifts $\theta_-<0<\theta_+$.
+They give two events on the \emph{same} free orbit.
+Pass to a sequence $\lambda\uparrow0$ fixing indices on each branch for which \eqref{normal} holds.
+Both indices attain the minimum in \eqref{curvature}, and $\theta_-/\theta_+\to-1$.
+
+For either index the elapsed time and normal at contact have expansions
+\[
+ \tau=T_i\theta+O(\theta^2),\qquad
+ m=n+H_i\theta e+O(\theta^2),\qquad
+ T_i=\frac{p q-j}{D},\quad H_i=\frac{G_0 q-p\omega_i^2d}{D}.
+\]
+Indeed $T_i$ minimizes the quadratic above at $\theta=1$, and $aH_i=pT_i-q(1+T_i)$.
+In particular $H_i<0$ and $|T_i|\le C|H_i|$ uniformly.
+For this use $|G_0q|\le MR\omega_i d$, $|q|\le\omega_i d$, $|q|\le s/10$ and $\omega_i\ge\omega_0$.
+
+Along a free orbit $d g_v/d\tau=-g_x$ by differentiating the invariance of $g$ under $\Phi$.
+Subtract \eqref{normal} at the two events, divide by $\theta_+$ and take the limit.
+The common value at elapsed time zero cancels without any derivative of the gradient in $\lambda$.
+At the original state, writing $+$ and $-$ for the selected indices, we obtain
+\[
+ (H_++H_-)\,e\cdot g_v=(T_++T_-)\,n\cdot g_x,\qquad
+ |e\cdot g_v|\le C|n\cdot g_x|.
+\]
+Also $n\cdot g_v=0$ by the limit of \eqref{normal}, hence $e\cdot g_x=0$ by free invariance.
+
+\paragraph{Reading the trace.}
+Write $\eta$ for the maximum tangential spatial derivative error at fixed velocity.
+At the outgoing sphere choose a unit spatial tangent in the plane of $n,e$.
+It has $n$ component of magnitude at least $1/2$ by the impact bound $r_m\le R/4$ and the $O(MR^2/s^2)$ free position error from straight travel.
+Transport this variation at fixed velocity back to the original state for the fixed travel time.
+Its position changes by $O(R^2)$ and its velocity variation is $O(R)$ by the variational equation.
+Both remain in the same plane by spherical symmetry.
+Differentiating the trace by this variation measures the corresponding derivative of $g$, since the propagated states are still on their outgoing free legs.
+The stellar reference is constant on the sphere at fixed velocity.
+Thus
+\[
+ |n\cdot g_x|\le C\eta+C R |e\cdot g_v|,
+ \qquad |e\cdot g_v|+|n\cdot g_x|\le C'\eta .
+\]
+For $C^1$ error $\epsilon$, varying the initial speed $p$ at fixed direction sends the free chord to the outgoing sphere with bounded first derivatives by transverse exit.
+Hence $e\cdot g_v=p\,G'(p^2/2+U_0(r_m)-U_0(R)+U_*(R))+O(\epsilon)$, a contradiction for small $\epsilon$.
+
+For a bounded number of centers choose one minimizing direction valid on a subinterval of speed of uniformly positive length.
+Indeed the values $B_i$ at $q=-|V|$ are rational in $p$ of bounded degree.
+After deleting identical choices, only a bounded number of pairwise crossings is possible.
+The minimizing direction for a fixed index is independent of speed.
+On that subinterval the bound $|e\cdot g_v|\le C'\eta$ controls the variation of the free trace in speed.
+The reference values above vary by at least a fixed positive amount, which proves the second claim.
+\end{proof}
+
+\section{Thin bumps share a single generator}
+There is a further conclusion from \eqref{law} when support widths are chosen after the center paths.
+No small phase derivative is needed here.
+
+\begin{theorem}\label{thin}
+In \eqref{balls} allow distinct real analytic periodic center paths, subject to \eqref{scale}, none identically zero.
+Suppose no two paths are both contained in a common fixed line through the origin.
+They may be in different planes or have different periods.
+Fix the paths, the smooth radial background and the fast collar.
+Bound the gradient and Hessian of both the background and total potential as before.
+For all sufficiently small support radii and sufficiently small initial uniform error from $f_*$ on the collar band, there is a single constant $\Omega$ such that
+\[
+ \dot C_i=\Omega\times C_i\qquad\text{for every }i.
+\]
+Thus the entire potential \eqref{balls} rotates rigidly.
+Both smallness thresholds can depend on the fixed paths.
+\end{theorem}
+
+\begin{proof}
+At zero angular momentum \eqref{law} has the same $C^1$ interpretation as elsewhere.
+Indeed for fixed position direction $n$ it is $C^1$ on the plane $L\perp n$ by the section \eqref{sign}.
+The directional derivative at zero is linear on every such plane, hence globally linear.
+The derivatives on these sections are jointly continuous in the plane, label and direction.
+Taking a plane through $L$ and each tested derivative direction therefore gives continuity of the full derivative up to zero.
+If starting with parity, continuity along $L\to0$ in planes containing two position directions first gives equality of their zero-momentum values.
+
+Take a nonempty open energy interval on which the spherical speeds
+$s_E(r)=\sqrt{2(E-U_0(r))}$ are close to $s$ throughout the ball.
+For each $i$ choose a late time $t_i$ for which
+$C_i(t_i)=d_i e_i$ with $d_i>0$, $|e_i|=1$,
+no other center coincides with it then, and no other path is contained in the line through $e_i$.
+These choices are possible by analyticity and the line hypothesis.
+Consider the outgoing radial chord of the \emph{background alone} with energy $E$ through this event.
+It can meet another center $C_j$ only at one of finitely many times in the possible chord window, since $e_i\times C_j(t)$ is analytic and not identically zero.
+Each such time determines at most one energy.
+Indeed the travel time to the specified signed radial position $d$ is
+\[
+ \int_{d_i}^d\frac{\dd q}{s_E(|q|)},
+\]
+strictly monotone in $E$ unless $d=d_i$, and the coincidence at $t_i$ was excluded.
+Remove all these finite exceptional energies for all $i$ and keep a common closed subinterval of positive length.
+The chosen chords now stay a uniform positive distance from all the other centers, also for sufficiently small changes of the events.
+
+At $r=R$ the stellar values at $L=0$ vary strictly with $E$ on this subinterval.
+Uniform initial closeness gives an interior $E$ with $\mathcal F_E(E,0)\ne0$ by the mean value theorem.
+Use this same $E$ for all centers and put $\Omega=-\mathcal F_L(E,0)/\mathcal F_E(E,0)$.
+Fix $t$ near $t_i$ and write $C=C_i(t)=d e$.
+For a unit normal $m$, take
+\[
+ x=C+a_i m,\qquad v=s_E(|x|)\,x/|x|.
+\]
+Whenever $(v-\dot C_i(t))\cdot m=0$ we have an isolated graze for sufficiently small widths, uniformly in $E$ on the chosen subinterval.
+Indeed these radial chords approach the selected ones, so they avoid the other balls, and strict convexity keeps them out of the ball they touch.
+The profiles are flat at contact so the background chord solves the actual equations.
+By \eqref{graze} every such $m$ is perpendicular to
+$D=\dot C_i(t)-\Omega\times C$.
+
+The contact normals span three dimensions.
+For every unit $w\perp e$ put $m=\mu e+\sqrt{1-\mu^2}\,w$.
+The tangency expression has opposite signs at $\mu=\pm1$ since $a_i<d$ and the speeds are separated.
+A nonzero $D\perp e$ is impossible by taking $w$ parallel to $D$.
+If $D\cdot e\ne0$, choose $w\perp D,e$.
+Both $w$ and $-w$ would require their tangencies at $\mu=0$.
+But the two expressions there sum to
+$2a_i s_E(\sqrt{d^2+a_i^2})/\sqrt{d^2+a_i^2}>0$.
+Thus $D=0$ throughout an open interval.
+Analyticity extends the identity to every time for each center.
+\end{proof}
+
+\section{A changing angular pattern at the origin}
+Even without a Jacobi law, the angular freedom in \eqref{law} is restricted by the fact that its momentum derivatives come from one scalar.
+Here we use the same collar band and bounds, with
+\[
+ U=U_0(r)+u(r^2)a(t,n).
+\]
+Take $u$ smooth of support endpoint $h^2$, $0<h\le R/4$, with the product smooth through zero.
+Take $a$ smooth and real analytic in $n$ at each time.
+
+\begin{theorem}\label{angular}
+At $E=U_0(h)+s^2/2$, assume $\mathcal F_E(E,hs k)\ne0$ for every $k\in S^2$.
+Then on $t>3R/s$ the angular pattern is stationary or rotates rigidly with a constant vector $\Omega_0$.
+In the nonstationary case
+\[
+ -\mathcal F_L(E,hs k)/\mathcal F_E(E,hs k)=\Omega_0\qquad(k\in S^2).
+\]
+Consequently an initial Cartesian phase error $\epsilon$ sufficiently small in $C^1$ forces $|\Omega_0|\le C\epsilon$.
+If $a$ is also real analytic in time the rigidity extends to the full time interval.
+\end{theorem}
+
+\begin{proof}
+At $x=h m$, $v=s k\times m$, $k\perp m$, the chord stays outside the disturbance by convexity.
+Vary the squared distance at contact as before.
+Now the integrands of $\Delta E$ and $\Delta L$ are $u\,a_t$ and $-u\,n\times\nabla_n a$.
+Use Lemma~\ref{abel} with a primitive of $u$ vanishing at $h^2$.
+The same average-gradient argument gives for all these pairs and times
+\begin{equation}\label{funk}
+ B(k)\,a_t(t,m)=P(k)\cdot(m\times\nabla_m a(t,m)),\qquad
+ (B,P)=(\mathcal F_E,\mathcal F_L)(E,hs k).
+\end{equation}
+
+There must be a point $m$ where the angular gradients of two time slices are independent unless the pattern is stationary.
+Indeed suppose all such gradients are collinear at each $m$.
+Then $d_m a_t\wedge d_m a=0$.
+For fixed $t$ the one-form $a_t\,d_m a$ is closed on $S^2$, so it equals $d_m\psi$ for a smooth scalar $\psi$.
+Multiply \eqref{funk} by $a_t$ and integrate in rotation-invariant probability on orthogonal unit pairs $(m,k)$.
+The right side then has integral
+\[
+ \int P(k)\cdot (m\times\nabla_m\psi)=0 .
+\]
+To see this, first smooth $\mathcal F(E,\cdot)$ in a neighborhood of the momentum sphere by convolution.
+Integrate each rotation generator by parts under simultaneous rotations of both vectors.
+The transferred derivatives sum to zero by symmetry of the momentum Hessian contracted with the alternating tensor.
+Uniform gradient approximation proves the identity for $C^1$ data.
+Since $B$ has one strict sign, $\int B(k)a_t^2=0$ gives stationarity.
+
+Otherwise the same two time slices have independent gradients on an open dense set by angular analyticity.
+For each $m$ there, \eqref{funk} determines the projection of $P(k)/B(k)$ onto $m^\perp$ independently of $k\perp m$.
+Write $V(k)=P(k)/B(k)$.
+By continuity for all nonparallel $k,k'$ one has
+\[
+ V(k)-V(k')\ \parallel\ k\times k' .
+\]
+Indeed one can rotate the pair so that its normalized cross product approaches the original one through the dense set.
+For any three independent unit vectors the three successive cross products are independent.
+The three differences sum to zero and hence vanish.
+This gives a constant $V$ on the sphere, also for antipodal pairs.
+Equation \eqref{funk} is precisely rigid rotation with $\Omega_0=-V$.
+The final estimate follows from the same fixed-velocity and radial derivatives as in Theorem~\ref{bound}.
+\end{proof}
+
+\section{Twisting profiles and a Jacobi collar}
+There is a second version, requiring stronger collar data but allowing angular and temporal deformations.
+Suppose that at $|x|=R$, for speeds between $s/2$ and $2s$, the phase law at every time equals one injective function of
+\[
+ J=|v|^2/2+U(t,x)-\Omega\cdot L
+\]
+for a fixed vector $\Omega$.
+Suppose $U$ has the form
+\begin{equation}\label{twist}
+ U_{\rm b}(t,x)+\sum_{i,j} a_{ij}(t,n_i)u_{ij}(|x-C_i(t)|^2),\qquad
+ n_i=\frac{x-C_i(t)}{|x-C_i(t)|}.
+\end{equation}
+Here $(\partial_t+(\Omega\times x)\cdot\nabla)U_{\rm b}=0$,
+the centers are real analytic and periodic, the amplitudes $a_{ij}$ are real analytic in time and direction, and the finitely many radial profiles are smooth and compactly supported.
+The grouped potentials are smooth through the centers.
+Use the same bounds on centers, radii, potential and fast chords as in \eqref{scale}, also permitting an origin center.
+The spatial support radii for each center are chosen to contain all its profiles.
+This includes finite spherical harmonics with axes undergoing analytic rotations and arbitrary smooth radial cutoff functions.
+
+\begin{theorem}\label{jacobi}
+Under these assumptions $U_t+(\Omega\times x)\cdot\nabla U=0$ throughout the ball.
+\end{theorem}
+\begin{proof}
+Along a trajectory the derivative of $J$ equals the displayed differential expression.
+Write $D_i=\Omega\times C_i-\dot C_i$.
+Group identical centers first.
+For $D_i$ not identically zero take a basis of the span of the angular-time amplitudes at that center and combine the profiles accordingly.
+For $D_i\equiv0$ replace the amplitudes by
+\[
+ c_{ij}=(\partial_t+(\Omega\times n_i)\cdot\nabla_{n_i})a_{ij},
+\]
+and take a basis for their span, since only these amplitudes enter the work.
+Discard zero profiles and empty groups in this work calculation.
+For every remaining group set its active radius to the square root of the largest outer endpoint among its remaining profiles.
+If any group remains, apply Lemma~\ref{exposed} to these active balls, treating an origin center by $d_i=0$ in that proof.
+The other portions of the potential remain in the actual equations of motion.
+They do not enter the Jacobi work.
+The collar gives zero integrated work on every nearby chord by injectivity.
+
+At each isolated contact in an open chart vary $b$ as before.
+Use $z=|Y|^2$ and abbreviate the profiles at this center by $u_j$.
+For $D_i\not\equiv0$ the integrand of the work has the form
+\[
+ \sum_j \left[2(D_i\cdot Y)a_j(t+\tau,Y/|Y|)u_j'(z)
+                      +h_j(b,\tau)u_j(z)\right]
+\]
+with smooth coefficients near the edge.
+For $D_i\equiv0$ it is simply $\sum_j c_j(t+\tau,Y/|Y|)u_j(z)$.
+In the first case take the Abel transforms $A_j$ of $u_j'$.
+In the second take those of $u_j$, using their primitives vanishing at the upper endpoint in Lemma~\ref{abel}.
+Choose $b$ tending to the largest endpoint where
+$\max_j|A_j(b)|$ equals its positive maximum over the remaining terminal interval.
+Normalize the vector of transforms there by this maximum.
+A subsequence converges to a nonzero vector $d$.
+In the first case the undifferentiated terms contribute zero in this normalization, by the primitive estimate in Lemma~\ref{abel}.
+The same sequence works at every contact in the open chart.
+The diagonal kernel formula gives respectively
+\[
+ (D_i(t)\cdot m)\sum_j d_j a_j(t,m)=0,
+ \qquad\text{or}\qquad
+ \sum_j d_j c_j(t,m)=0 .
+\]
+An analytic function on time times $S^2$ vanishing on an open set vanishes identically.
+In the first case the prefactor is nonzero on some open part of the chart.
+Either conclusion contradicts the chosen linear independence.
+There can therefore be no active group.
+\end{proof}
+
+\begin{corollary}
+The gradient bound of Theorem~\ref{bound} and the center identities of Theorem~\ref{thin} still hold if the disturbance at each nonzero center is a finite sum as in \eqref{twist} with analytic amplitudes, keeping the spherical background $U_0$ and collar law \eqref{law}.
+Count only nonzero groups and take their true radii after combining linearly dependent amplitudes.
+The center identities alone do not imply co-rotation of the amplitudes.
+\end{corollary}
+\begin{proof}
+In an isolated grazing chart take the first normalization in the proof of Theorem~\ref{jacobi}, now for the four increments $(\Delta E,\Delta L)$.
+Their terms involving $u_j'$ are the previous radial terms multiplied by $a_j$.
+All other terms disappear in the same limit.
+Thus \eqref{graze} holds after multiplication by $\sum_j d_j a_j(t,m)$.
+This analytic factor is nonzero on a dense subset of the open chart, so continuity gives \eqref{graze} throughout wherever $\mathcal F_E\ne0$.
+In particular this applies on the zero-momentum contact set in Theorem~\ref{thin}, using nearby contacts of unrestricted momentum for the density argument.
+The remainder of both proofs is unchanged.
+\end{proof}
+
+\paragraph{What remains.}
+The first theorem concerns parity throughout a ball.
+The stationary-trace result tests only a sphere over a short interval and allows arbitrary motion of the distribution inside, but restricts the potential profiles and center paths.
+The general co-rotation test requires a Jacobi collar.
+None asserts that a general solution near a stellar equilibrium maintains such parity, or that two nonperiodic observations of an unprescribed field must become congruent.
+\end{document}

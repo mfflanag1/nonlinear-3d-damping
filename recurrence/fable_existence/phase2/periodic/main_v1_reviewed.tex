@@ -1,0 +1,311 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}\newcommand{\T}{\mathbb T}\newcommand{\Z}{\mathbb Z}\newcommand{\dd}{\,d}
+\newcommand{\norm}[1]{\lVert#1\rVert}\newcommand{\abs}[1]{\lvert#1\rvert}\newcommand{\eps}{\varepsilon}
+\newcommand{\DD}{\mathcal D}\newcommand{\FF}{\mathcal F}\newcommand{\TT}{\mathcal T}\newcommand{\PP}{\mathcal P}\newcommand{\MM}{\mathcal M}
+\newcommand{\one}{\mathbf 1}\newcommand{\avg}[1]{\langle#1\rangle}
+\DeclareMathOperator{\supp}{supp}\DeclareMathOperator{\Lip}{Lip}
+\title{Time-periodic solutions of the gravitational Vlasov--Poisson system\\ near isotropic polytropes}
+\author{Draft, phase 2 of \texttt{fable\_existence}}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every isotropic polytrope $f_0$ with exponent $1<k<7/2$ and every $\eps>0$ we construct a spherical solution $f$ of the attractive Vlasov--Poisson system in three dimensions that is periodic in time, is not stationary, satisfies $\norm{f(t)-f_0}_{W^{1,\infty}}\le\eps$ for all $t\in\R$ and has its support in a compact set that depends neither on $t$ nor on $\eps$. So the gravitational force does not relax. The perturbation is a light shell outside the star. Its distribution function is Lipschitz but not $C^1$: it varies only across a closed family of invariant tori whose frequencies contain no interval, and it is constant in the gaps. The proof uses the KAM theorem, a Nash--Moser argument and an estimate in which integration over the frequency of the tori compensates the small divisors. Whether such motion exists for perturbations that are small in $C^1$, or with a connected positivity set, remains open.
+\end{abstract}
+
+\section{Result}
+We consider the system
+\begin{equation}\label{VP}
+ \partial_tf+v\cdot\nabla_xf-\nabla U_f\cdot\nabla_vf=0,\qquad \Delta U_f=4\pi\int f\dd v,\qquad U_f(t,\infty)=0,
+\end{equation}
+on $\R\times\R^3\times\R^3$ with $f\ge0$, and write $F_f=-\nabla U_f$. Let
+\[
+ f_0=a_0(E_0-\tfrac12\abs v^2-U_0)_+^k,\qquad 1<k<7/2,
+\]
+be a polytrope with $U_0=U_{f_0}$, mass $M$ and support radius $R_0$. It is a $C^1$ function with compact support. For two force fields let $d(F,G)$ be the infimum of $\norm{F-G'}_{L^2(\R^3)}$ over all images $G'$ of $G$ under rigid motions of $\R^3$.
+
+\begin{theorem}\label{main}
+There are a compact set $B\subset\R^6$ and $T>0$ as follows. For each $\eps>0$ there is a function $f:\R\to W^{1,\infty}(\R^6)$ with
+\[
+ f(t)\ge0,\qquad \supp f(t)\subset B,\qquad \norm{f(t)-f_0}_{W^{1,\infty}(\R^6)}\le\eps,\qquad f(t+T)=f(t)\qquad(t\in\R),
+\]
+whose field $\nabla U_f$ is continuously differentiable in $(t,x)$ and which is constant along the solutions of $\dot x=v$, $\dot v=-\nabla U_f(t,x)$. So $f$ is a solution of \eqref{VP}. It is spherically symmetric, and its force is not constant in time. There are $s<t$ and $c>0$ with $d(F_f(s+nT),F_f(t+nT))=c$ for all $n\in\Z$.
+\end{theorem}
+
+The difference $S(t)=f(t)-f_0$ is nonnegative and supported in a shell $r_1<\abs x<r_2$ with $r_1>R_0$. By Newton's theorem it does not act on the star. The theorem holds in the same way for any compact spherical equilibrium in $C^1$ in place of $f_0$, since only its mass and radius are used.
+
+The result should be compared with the linear theory. For shells around a point mass it is known that the linearized dynamics changes at $C^1$ regularity \cite{HRSS}. In the theorem $S(t)$ is not in $C^1$, and the method cannot give that. If $f$ is in $C^1$ and periodic in time, then at fixed angular momentum its gradient vanishes at every periodic point $z=\Theta^jz$ of the period map $\Theta$ for which $D\Theta^j(z)$ does not have the eigenvalue $1$. In our construction $f$ is constant on an open set that is dense in the region where it varies. Whether there are solutions near $f_0$ in $C^1$ whose force does not converge is not decided here. Also $\{f(t)>0\}$ has two components, the star and the shell.
+
+Kurth \cite{Ku} found explicit periodic solutions. They have a spatially constant density in a ball and are not close to a polytrope.
+
+\section{The shell}\label{shell}
+\paragraph{Variables.}
+A spherical function is a function of $r=\abs x$, $p=x\cdot v/r$ and $L=\abs{x\times v}$, and $\dd x\dd v=8\pi^2L\dd r\dd p\dd L$. Outside the star a particle moves by
+\begin{equation}\label{ode}
+ \dot r=p,\qquad \dot p=\frac{L^2}{r^3}-\frac M{r^2}-y,\qquad \dot L=0,
+\end{equation}
+where $y=m/r^2$ and $m(t,r)$ is the mass of the shell inside the radius $r$.
+
+Fix $\omega>0$ such that the Kepler ellipses for the mass $M$ with frequency $\omega$ have semimajor axis $a_\omega=(M/\omega^2)^{1/3}>R_0$. Fix an interval $\Lambda=[L_1,L_2]$ and $\Delta_0>0$ such that for $L\in\Lambda$ and $\Omega\in I_0=[\omega,\omega+\Delta_0]$ the Kepler ellipse with frequency $\Omega$ and angular momentum $L$ is not a circle and stays in a compact subset of $(r_1,r_2)$, where $r_1>R_0$. Let $\beta\in C_c^\infty((L_1,L_2))$ be nonnegative and positive exactly on one open interval. Let $\T=\R/2\pi\Z$. We look for solutions with period $T=2\pi/\omega$ and use $\varphi=\omega t\in\T$. Let $\FF$ be the Fr\'echet space of real functions $y\in C^\infty(\T\times[r_1,r_2])$ with $y(-\varphi,r)=y(\varphi,r)$. With the norms of $H^j=H^j(\T\times(r_1,r_2))$, or equivalently of $C^j$, it is a tame space in the sense of \cite{Ha}. Let $\FF_{\rm st}$ be the subspace of functions of $r$ alone.
+
+\paragraph{Frequencies.}
+Let $0<w<\Delta\le\Delta_0$, $I=[\omega+w,\omega+\Delta]$, $\tau=3/2$, $0<\gamma\le1$, and
+\[
+ \DD=\{\Omega\in I:\ \abs{m\Omega+n\omega}\ge\gamma\abs m^{-\tau}\ \text{for all }m\in\Z\setminus\{0\},\ n\in\Z\}.
+\]
+This set is closed. For each $m$ at most $C(1+\abs m\Delta)$ numbers $n$ matter, so $\abs{I\setminus\DD}\le C\gamma\sum_m(1+\abs m)\abs m^{-1-\tau}\le C\gamma$.
+
+\paragraph{Tori.}
+Let $D=\Omega\partial_\psi+\omega\partial_\varphi$. An invariant torus of \eqref{ode} with frequencies $(\Omega,\omega)$ is given by $K=(Q,P)(\psi,\varphi)$ with
+\begin{equation}\label{torus}
+ DQ=P,\qquad DP=\frac{L^2}{Q^3}-\frac M{Q^2}-y(\varphi,Q).
+\end{equation}
+We normalize by requiring that $Q$ is even and $P$ is odd under $(\psi,\varphi)\mapsto(-\psi,-\varphi)$. Along solutions of \eqref{ode} we have $\psi=\psi_0+\Omega t$.
+
+For $y\in\FF_{\rm st}$ small in $C^2$ the orbits of \eqref{ode} near the ellipses above are closed curves. The frequency is a strictly monotone function of the energy at fixed $L$, as it is for $y=0$. So for $L\in\Lambda$, $\Omega\in I_0$ there is exactly one solution $K=K_\Omega[y](\psi,L)$ of \eqref{torus} near the ellipse with $\psi=0$ at the pericenter. It is smooth in $(\psi,L,\Omega)$ and a smooth tame function of $y\in\FF_{\rm st}$. Further $Q_\psi>0$ for $0<\psi<\pi$, and
+\begin{equation}\label{subm}
+ \abs{Q_\psi}+\abs{Q_L}\ge c>0 .
+\end{equation}
+For $y=0$ this holds because $Q_\psi=0$ only at $\psi=0,\pi$, where $Q=a(1\mp e)$ with $a$ depending on $\Omega$ only and $\partial_Le\ne0$.
+
+\begin{lemma}\label{kam}
+Let $y_*\in\FF_{\rm st}$ be small in $C^2$, and let $w,\Delta,\gamma$ be fixed. There is a neighborhood $\mathcal U$ of $y_*$ in $\FF$ such that for $y\in\mathcal U$, $L\in\Lambda$ and $\Omega\in\DD$ there is a solution $K=K_\Omega[y](\psi,\varphi,L)$ of \eqref{torus}, which is the only normalized one near $K_\Omega[y_*]$. The map $y\mapsto K[y]$ is smooth and tame from $\mathcal U$ to $\Lip(\DD;C^\infty(\T^2\times\Lambda;\R^2))$.
+\end{lemma}
+\begin{proof}
+This is the KAM theorem for the Hamiltonian $\omega\Gamma+\frac12p^2+\frac{L^2}{2r^2}-\frac Mr+\int^ry(\varphi,r')\dd r'$ with the pairs of conjugate variables $(r,p)$ and $(\varphi,\Gamma)$. We use it in the form of Herman's theorem on twisted conjugacy \cite{Bo,Fe}. It says that for a frequency vector $\alpha$ with a Diophantine condition the map $(N,G,b)\mapsto N\circ G+b\cdot\varrho$ is a tame local diffeomorphism of Fr\'echet spaces. Here $N$ runs over Hamiltonians for which the torus $\varrho=0$ is invariant with frequency $\alpha$, $G$ over symplectic maps near the identity in a class that is complementary to the symmetries of $N$, and $b$ over $\R^2$. The inverse depends on $\alpha$ in a Lipschitz way on the set of frequency vectors with fixed Diophantine constants.
+The derivative is inverted there by solving cohomological equations $Dg=h$ and by algebraic operations. The parameter $L$ does not enter $D$, so all functions may depend smoothly on $L\in\Lambda$ and the theorem holds for the spaces of such functions. We apply it at the integrable Hamiltonian of $y_*$ and its torus with action $J$ and $\alpha=(\Omega,\omega)$. This gives $b=b(J,\Omega,L,y)$. The second component vanishes because $\Gamma$ enters only by $\omega\Gamma$. For $y=y_*$ the first is the difference of the frequency at $J$ and $\Omega$, and its derivative in $J$ does not vanish. So $b=0$ can be solved for $J$.
+If $K$ is a torus for $y$, then so is $(Q,-P)(-\psi,-\varphi)$, because $y$ is even in $\varphi$. By uniqueness it is a translate of $K$ in $\psi$, and a translation in $\psi$ gives the normalization.
+\end{proof}
+
+Below $\mathcal U$ may be made smaller. In particular $K_\Omega[y]$ is as close as we like to $K_\Omega[y_*]$ in $\Lip(\DD;C^1)$ and \eqref{subm} holds with a smaller $c$. We extend $K_\Omega$ from $\DD$ to all $\Omega\in I$ by linear interpolation in each gap and by constants at the ends. This keeps all estimates in $\Lip(\cdot\,;C^j)$, and \eqref{subm}. The extension is used only in estimates.
+
+\paragraph{The distribution function.}
+For fixed $\varphi$ the curve $\psi\mapsto K_\Omega(\psi,\varphi,L)$ bounds a closed region $A_{L,\Omega}(\varphi)$ in the $(r,p)$ plane. By Kepler's third law a larger frequency means a smaller orbit, and the same holds for $y\in\mathcal U$. So $A_{L,\Omega'}(\varphi)$ lies in the interior of $A_{L,\Omega}(\varphi)$ if $\Omega<\Omega'$ are in $\DD$, and the distance of the boundaries is at least $c(\Omega'-\Omega)$. For $\kappa>0$ let
+\begin{equation}\label{S}
+ S(t,r,p,L)=\kappa\,\beta(L)\,\big|\{\Omega\in\DD:(r,p)\in A_{L,\Omega}(\omega t)\}\big| .
+\end{equation}
+Then $0\le S\le\kappa\Delta\sup\beta$. If $z,z'$ are two points of the $(r,p)$ plane, the set of $\Omega\in\DD$ whose curve separates them has measure at most $C\abs{z-z'}$. The curves also depend on $L$ in a Lipschitz way, and $L\ge L_1>0$ and $r\ge r_1>0$ on $\supp S$. So
+\begin{equation}\label{lip}
+ \norm{S(t)}_{W^{1,\infty}(\R^6)}\le C_1\kappa ,
+\end{equation}
+where $C_1$ does not depend on $\kappa,w,\gamma$ if $y_*$ is small in $C^2$ and $\mathcal U$ is small.
+
+The flow of \eqref{ode} maps $A_{L,\Omega}(\omega t)$ to $A_{L,\Omega}(\omega t')$, so $S$ is constant along solutions. The area of $A_{L,\Omega}(\varphi)\cap\{r'<r\}$ is $\int\one_{\{Q<r\}}PQ_\psi\dd\psi$. With $\hat\beta(L)=8\pi^2L\beta(L)$ the mass of $S$ inside the radius $r$ is therefore $r^2\TT(\kappa,y)$, where
+\begin{equation}\label{T}
+ \TT(\kappa,y)(\varphi,r)=\frac\kappa{r^2}\int_\Lambda\hat\beta(L)\int_\DD\int_\T\one_{\{Q<r\}}\,P\,Q_\psi\dd\psi\dd\Omega\dd L .
+\end{equation}
+
+\begin{lemma}\label{sol}
+Let $y\in\mathcal U$ and $y=\TT(\kappa,y)$. Then $f=f_0+S$ has the properties in the first two sentences of Theorem \ref{main}, with $C_1\kappa$ in place of $\eps$. If $y$ depends on $\varphi$, then the last two sentences hold as well.
+\end{lemma}
+\begin{proof}
+The field of $f_0+S(t)$ is $\nabla U_0$ for $r\le r_1$. For $r\ge r_1$ it is radial with size $M/r^2+y(\omega t,r)$. Here $y$ is extended by $m/r^2$ with constant $m$ to $r\ge r_2$. Since $f_0$ is stationary and $S$ is constant along solutions of \eqref{ode}, $f$ is constant along characteristics. The field is $C^1$ because $y$ is smooth and vanishes near $r=r_1$. All velocities on $\supp S$ are bounded. This gives the first part.
+If $y$ depends on $\varphi$ there are $s<t$ with $F_f(s)\ne F_f(t)$. Both fields are radial, so rotations do not change them. If $F_f(s)$ were the image of $F_f(t)$ under a translation, the densities would be translates of each other. Both have their center of mass at the origin, so the translation would be trivial. The $L^2$ distance of $F_f(s)$ to the translates of $F_f(t)$ is continuous in the translation and tends to $(\norm{F_f(s)}_2^2+\norm{F_f(t)}_2^2)^{1/2}$ at infinity, so its infimum is positive. Periodicity gives the last claim.
+\end{proof}
+
+So we have to find solutions of $y=\TT(\kappa,y)$ that depend on $\varphi$, with $\kappa$ as small as we like.
+
+\section{The derivative of \texorpdfstring{$\TT$}{T}}\label{der}
+For $y\in\mathcal U$ and $K=K[y]$ we use the push forward
+\[
+ \PP\zeta(\varphi,r)=\int_\DD\int_\Lambda\int_\T\delta(r-Q(\psi,\varphi,L))\,\zeta(\psi,\varphi,L,\Omega)\dd\psi\dd L\dd\Omega
+\]
+for functions $\zeta$ that vanish for $L$ near $\partial\Lambda$. By \eqref{subm} the map $(\psi,L)\mapsto Q$ is a submersion, and the densities of the images of $\dd\psi\dd L$ are bounded uniformly in $\varphi$ and $\Omega$. Hence
+\begin{equation}\label{pull}
+ \norm{z\circ K}_{L^2(\T^2\times\Lambda)}\le C\norm z_{L^2},\qquad z\circ K:=z(\varphi,Q(\psi,\varphi,L)),
+\end{equation}
+uniformly in $\Omega\in I$, and $\PP$ is bounded from $L^2(\T^2\times\Lambda\times\DD)$ to $L^2(\T\times(r_1,r_2))$ by duality. By \eqref{subm} there is a vector field $\mathbf n=\alpha_1\partial_\psi+\alpha_2\partial_L$ with coefficients that are smooth functions of the first derivatives of $Q$ and with $\mathbf nQ=1$. Let $\mathbf n^\dagger\zeta=\partial_\psi(\alpha_1\zeta)+\partial_L(\alpha_2\zeta)$. Integration by parts gives
+\begin{equation}\label{comm}
+ \partial_r\PP\zeta=\PP(\mathbf n^\dagger\zeta),\qquad \partial_\varphi\PP\zeta=\PP\big(\partial_\varphi\zeta-\mathbf n^\dagger(Q_\varphi\zeta)\big).
+\end{equation}
+So $\PP$ maps functions with $j$ derivatives in $(\psi,\varphi,L)$ in $L^2$ to $H^j$, for every $j$. Since $\partial_r(r^2\TT(\kappa,y))=\kappa\PP(\hat\beta PQ_\psi)$, the function $\TT(\kappa,y)$ is smooth. It is even in $\varphi$ by the normalization of $K$. Near points with $Q_\psi\ne0$, respectively $Q_L\neq0$, one can use $Q$ as a variable of integration in place of $\psi$, respectively $L$. Composition, inversion of functions and integration are smooth tame operations \cite{Ha}. So $\TT$ is a smooth tame map from $\R\times\mathcal U$ to $\FF$. The same holds on a neighborhood of zero in $\FF_{\rm st}$, with constants that do not depend on $\DD\subset I_0$.
+
+\begin{lemma}\label{dT}
+For $z\in\FF$ let $W=V(\varphi,Q)$ with $V(\varphi,r)=-\int_r^{r_2}z(\varphi,r')\dd r'$. Then
+\begin{equation}\label{dTf}
+ r^2D_y\TT(\kappa,y)z=\kappa\int_\Lambda\hat\beta\int_\DD\int_\T\one_{\{Q<r\}}\,\eta\dd\psi\dd\Omega\dd L,
+\end{equation}
+where $\eta=\eta(\psi,\varphi,L,\Omega)$ is determined by
+\begin{equation}\label{eta}
+ D\eta=-\partial_\psi W,\qquad \avg{q\eta}+\avg{(z\circ K)\,n_Q}=0 .
+\end{equation}
+Here $\avg\cdot$ is the mean over $\T^2$, $n=(n_Q,n_P)=(-P_\psi,Q_\psi)/(Q_\psi^2+P_\psi^2)$, and $q$ is a smooth function given by $K$ and $y$ with $\avg q\ne0$. Moreover
+\begin{equation}\label{cont}
+ \partial_r\big(r^2D_y\TT(\kappa,y)z\big)=\kappa\PP(\hat\beta\eta),\qquad
+ \omega\,\partial_\varphi\big(r^2D_y\TT(\kappa,y)z\big)=-\kappa\PP\big(\hat\beta(P\eta+Q_\psi W)\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\delta K=(\delta Q,\delta P)$ be the derivative of $K[y]$ in the direction $z$ and $\eta=Q_\psi\delta P-P_\psi\delta Q$. Differentiation of $\int\one_{\{Q<r\}}PQ_\psi\dd\psi$ and an integration by parts in $\psi$ give $\int\one_{\{Q<r\}}\eta\dd\psi$. This is \eqref{dTf}. Let $\mathcal A=\begin{pmatrix}0&1\\g&0\end{pmatrix}$, where $g$ is the derivative in $Q$ of the right side of the second equation in \eqref{torus}. Then
+\[
+ DK_\psi=\mathcal AK_\psi,\qquad D\delta K=\mathcal A\delta K-(0,z\circ K).
+\]
+For $a,b\in\R^2$ let $a\wedge b=a_1b_2-a_2b_1$. Since $\mathcal A$ has trace zero, $D\eta=D(K_\psi\wedge\delta K)=-Q_\psi\,z\circ K=-\partial_\psi W$. Further $K_\psi\wedge n=1$, so $K_\psi\wedge(Dn-\mathcal An)=0$ and $Dn-\mathcal An=-qK_\psi$ with a smooth function $q$. We write $\delta K=\chi K_\psi+\eta n$ and take the product with $n$ in the equation for $\delta K$. This gives $D\chi=q\eta+(z\circ K)n_Q$, and the mean of the right side vanishes.
+For static $y$ let $K_J$ be the derivative of $K$ with respect to the action $J$, the area enclosed divided by $2\pi$. Then $K_\psi\wedge K_J=1$ and $DK_J-\mathcal AK_J=-\Omega'(J)K_\psi$. So $K_J=n+\chi_0K_\psi$, $q=\Omega'(J)+D\chi_0$ and $\avg q=\Omega'(J)\ne0$. By continuity $\avg q\ne0$ for $y\in\mathcal U$.
+
+The first equation in \eqref{cont} is clear. For the second note that $\int\one_{\{Q<r\}}\partial_\psi h\dd\psi=\int\delta(r-Q)Q_\psi h\dd\psi$. Hence
+\begin{align*}
+ \omega\partial_\varphi\int\one_{\{Q<r\}}\eta\dd\psi&=-\int\one_{\{Q<r\}}(\Omega\partial_\psi\eta+\partial_\psi W)\dd\psi-\int\delta(r-Q)\,\omega Q_\varphi\eta\dd\psi\\
+ &=-\int\delta(r-Q)\big(DQ\,\eta+Q_\psi W\big)\dd\psi,
+\end{align*}
+and $DQ=P$.
+\end{proof}
+
+\section{Integration over the frequency}\label{sd}
+For $m\ne0$ the Fourier coefficients of $\eta$ in \eqref{eta} are $-mW_{mn}/(m\Omega+n\omega)$. At a single $\Omega\in\DD$ the divisor costs $\tau$ derivatives. Integration over $\Omega$ reduces this loss, since for each $(m,n)$ only few $\Omega$ are close to the resonance.
+
+\begin{lemma}\label{mult}
+Let $Z(\psi,\varphi,\Omega)$ be a function on $\T^2\times I$ with Fourier coefficients $Z_{mn}(\Omega)$, and let $\mathcal RZ$ be the function on $\T^2\times\DD$ with coefficients $mZ_{mn}/(m\Omega+n\omega)$ for $m\ne0$ and $0$ for $m=0$. Then
+\[
+ \norm{\mathcal RZ}_{L^2(\T^2\times\DD)}\le C\big(\norm{\partial_\psi Z}_{L^2}+\norm{\avg{\partial_\varphi}^{\tau/2}\partial_\psi Z}_{L^2}+\norm{\avg{\partial_\varphi}^{\tau/2}\partial_\Omega Z}_{L^2}\big)
+\]
+with norms in $L^2(\T^2\times I)$ on the right, $\avg{\partial_\varphi}=(1-\partial_\varphi^2)^{1/2}$ and $C$ depending on $\omega,w,\Delta,\gamma$.
+\end{lemma}
+\begin{proof}
+Fix $(m,n)$, $m\ne0$, and $\Omega_0=-n\omega/m$. Where $\abs{m\Omega+n\omega}\ge1$ the coefficient is at most $\abs{mZ_{mn}}$. The other $\Omega\in\DD$ satisfy $\gamma\abs m^{-\tau-1}\le\abs{\Omega-\Omega_0}\le\abs m^{-1}$. If there are any, then $\abs m\le C\avg n$ because $\Omega\ge\omega$. They lie in an interval $I'\subset I$ of length between $c\abs m^{-1}$ and $2\abs m^{-1}$, and the integral of $(\Omega-\Omega_0)^{-2}$ over them is at most $2\abs m^{\tau+1}/\gamma$. Also
+\[
+ \sup_{I'}\abs{Z_{mn}}^2\le C\abs m\int_{I'}\abs{Z_{mn}}^2\dd\Omega+C\abs m^{-1}\int_{I'}\abs{\partial_\Omega Z_{mn}}^2\dd\Omega .
+\]
+So these $\Omega$ contribute at most $C\gamma^{-1}\abs m^\tau\int_I(m^2\abs{Z_{mn}}^2+\abs{\partial_\Omega Z_{mn}}^2)\dd\Omega$. Summation over $(m,n)$ gives the claim.
+\end{proof}
+
+\begin{proposition}\label{gain}
+Let $y\in\mathcal U$. For each real $j\ge0$ the operator $D_y\TT(\kappa,y)$ is bounded from $H^{j+\tau/2}$ to $H^{j+1}$. There is $\sigma$ such that for integers $j\ge0$
+\[
+ \norm{D_y\TT(\kappa,y)z}_{H^{j+1}}\le C_j\big(\norm z_{H^{j+\tau/2}}+\norm y_{C^{j+\sigma}}\norm z_{H^1}\big)
+\]
+for $\kappa$ in a bounded set. So $D_y\TT$ gains $1-\tau/2=\frac14$ derivative.
+\end{proposition}
+\begin{proof}
+By \eqref{cont} and \eqref{comm} it is enough to bound $j$ derivatives in $(\psi,\varphi,L)$ of $\eta$ and $W$ in $L^2(\T^2\times\Lambda\times\DD)$. Write $\eta=-\mathcal RW+\eta_0$, where $\eta_0(L,\Omega)$ is fixed by the second equation in \eqref{eta}. The operator $\mathcal R$ commutes with $\partial_\psi,\partial_\varphi$, and with $\partial_L$ since $L$ does not enter the divisors. So $\partial^\alpha\mathcal RW=\mathcal R\partial^\alpha W$ for derivatives in $(\psi,\varphi,L)$.
+The function $\partial^\alpha W$ with $\abs\alpha\le j$ is a sum of products of derivatives of $Q$ with functions $(\partial^\beta z)\circ K$, $\abs\beta\le\abs\alpha-1$, and, if only $\partial_\varphi$ occurs, of $(\partial_\varphi^{\abs\alpha}V)\circ K$. One more derivative in $\psi$ or $\Omega$ gives products of derivatives of $Q$ with functions $(\partial^\beta z)\circ K$, $\abs\beta\le\abs\alpha$. The derivative $\partial_\Omega Q$ is bounded with values in $C^{j+1}$ by Lemma \ref{kam}. By \eqref{pull} the map $z\mapsto(\partial^\beta z)\circ K$ is bounded from $H^{\abs\beta}$ to $L^2$, and from $H^{\abs\beta+1}$ to functions with one $\varphi$ derivative in $L^2$. Interpolation and Lemma \ref{mult}, integrated over $L$, give
+\[
+ \norm{\partial^\alpha\mathcal RW}_{L^2}\le C\norm z_{H^{j+\tau/2}} .
+\]
+From \eqref{eta}, $\eta_0=\avg q^{-1}\big(\avg{q\,\mathcal RW}-\avg{(z\circ K)n_Q}\big)$, and its derivatives in $L$ have the same bound. This proves the first claim for integers $j$, and for real $j$ by interpolation. The constants depend on $K$ in $\Lip(\DD;C^{j+2})$ and on $y$ in $C^{j+2}$. The second claim follows from the usual interpolation estimates for products and from the tame bound for $K[y]$.
+\end{proof}
+
+For static $y$ and static $z$ we have $\eta=-\Omega^{-1}(W-\avg W)+\eta_0$. There are no small divisors, and
+\begin{equation}\label{stat}
+ \norm{D_y\TT(\kappa,y)z}_{H^{j+1}}\le C_j\kappa\big(\norm z_{H^j}+\norm y_{C^{j+\sigma}}\norm z_{H^1}\big)\qquad(y,z\in\FF_{\rm st},\ j\ge1)
+\end{equation}
+with constants that do not depend on $w,\Delta,\gamma$.
+
+\section{Equilibria and the spectrum}\label{spec}
+\begin{lemma}\label{eq}
+There are $\kappa_0>0$ and $C_j$, independent of $w$, $\Delta$ and $\gamma$, and for $0\le\kappa\le\kappa_0$ a function $y_\kappa\in\FF_{\rm st}$ with $y_\kappa=\TT(\kappa,y_\kappa)$, smooth in $\kappa$, with $\norm{y_\kappa}_{C^j}+\norm{\partial_\kappa y_\kappa}_{C^j}\le C_j$ and $\norm{y_\kappa}_{C^j}\le C_j\kappa$.
+\end{lemma}
+\begin{proof}
+For $g\in L^\infty(I_0)$ let $\TT_g(y)$ be defined by \eqref{T} with $\kappa\int_\DD\dd\Omega$ replaced by $\int_{I_0}g(\Omega)\dd\Omega$, for $y\in\FF_{\rm st}$ near zero. This is a smooth tame map of $(g,y)$, linear in $g$. By \eqref{stat}, which holds in the same way for $\TT_g$ with $\norm g_\infty$ in place of $\kappa$, the derivative $1-D_y\TT_g(y)$ is invertible for small $g$ with a tame inverse. By the Nash--Moser theorem \cite{Ha} the equation $y=\TT_g(y)$ has for $\norm g_\infty\le\kappa_0$ a solution that is a smooth tame function of $g$ and vanishes at $g=0$. Take $g=\kappa\one_\DD$.
+\end{proof}
+
+By \eqref{lip} the function $S$ belonging to $(\kappa,y_\kappa)$ is an equilibrium shell. Now we study $D_y\TT(\kappa,y_\kappa)$. It commutes with translations in $\varphi$. So it maps $z(r)\cos n\varphi$ to $(\mathcal B_nz)(r)\cos n\varphi$. On $L^2((r_1,r_2);r^2\dd r)$ we use the inner product $(z,z')=\int zz'r^2\dd r$ and the norm $\abs z=(z,z)^{1/2}$. For $z=z(r)$ let $V(r)=-\int_r^{r_2}z$ and
+\begin{equation}\label{am}
+ a_m(z;L,\Omega)=\frac1\pi\int_0^\pi V(Q)\cos m\psi\dd\psi=-\frac1{\pi m}\int_0^\pi z(Q)\,Q_\psi\sin m\psi\dd\psi\qquad(m\ge1),
+\end{equation}
+where $Q=Q_\Omega[y_\kappa](\psi,L)$. From \eqref{dTf} and \eqref{eta}, for $n\ge1$,
+\begin{equation}\label{bn}
+ (\mathcal B_nz,z')=2\pi\kappa\int_\Lambda\hat\beta(L)\int_\DD\sum_{m\ge1}\Big(\frac m{m\Omega+n\omega}+\frac m{m\Omega-n\omega}\Big)a_m(z)\,a_m(z')\dd\Omega\dd L .
+\end{equation}
+Indeed, $\eta$ has no mean part here, only its part even in $\psi$ contributes, and $\int\cos m\psi\int_Q^{r_2}z'\dd r\dd\psi=-2\pi a_m(z')$. So $\mathcal B_n$ is symmetric. By Proposition \ref{gain} it is compact on $L^2$ and its eigenfunctions with nonzero eigenvalue are smooth, once it is bounded, and this follows from the estimates below.
+
+\begin{lemma}\label{est}
+For $\kappa\le\kappa_0$, $\Omega\in I_0$ and $z\in L^2$,
+\[
+ \int_\Lambda\sum_{m\ge1}m^2a_m(z)^2\dd L\le C\abs z^2,\qquad \int_\Lambda\sum_{m\ge1}\big(\abs{\partial_\Omega a_m(z)}^2+\abs{\partial_\kappa a_m(z)}^2\big)\dd L\le C\abs z^2
+\]
+with $C$ independent of $\kappa,\Omega,w,\Delta,\gamma$.
+\end{lemma}
+\begin{proof}
+The derivatives of $V(Q)$ in $\psi$, $\Omega$ and $\kappa$ are $z(Q)Q_\psi$, $z(Q)Q_\Omega$ and $z(Q)\partial_\kappa Q$. Use Parseval's identity and \eqref{pull}.
+\end{proof}
+
+Let $\Lambda_w=\log(\Delta/w)$, $\gamma=w^2$, and let $a_m^0(z;L)$ be \eqref{am} for $\kappa=0$ and $\Omega=\omega$. Let
+\[
+ A_n(z)=\int_\Lambda\hat\beta(L)\,a_n^0(z;L)^2\dd L,\qquad \ell_n=\max_{\abs z=1}A_n(z).
+\]
+
+\begin{lemma}\label{An}
+\emph{(a)} $\ell_1>0$ is a simple eigenvalue of the quadratic form $A_1$. Let $\ell_1'<\ell_1$ be the next one. Then $\ell_n<\ell_1$ for $n\ge2$ and $\ell_n\to0$.\\
+\emph{(b)} Let $\kappa\Lambda_w\le1/\ell_1$. Then
+\[
+ \abs{(\mathcal B_nz,z)-2\pi\kappa\Lambda_wA_n(z)}\le C\big(\Delta+\Lambda_w^{-1}(1+\log(1/\Delta))\big)\abs z^2\qquad(n\ge1),
+\]
+with $C$ independent of $n,\kappa,w,\Delta$. Further $\norm{\mathcal B_0}\le C\kappa$ on $L^2$.
+\end{lemma}
+\begin{proof}
+(a) The kernel of $A_1$ is $\int\hat\beta(L)s_L(r)s_L(r')\dd L$ up to weights, where by \eqref{am} $a_1^0(z;L)=-\int z\,s_L\dd r$, and $s_L(r)=\frac1\pi\sin\psi>0$ for $r=Q(\psi)$, $0<\psi<\pi$, and $s_L=0$ outside the radial range of the orbit. These orbits have the same semimajor axis, so their ranges are nested intervals. Hence the kernel is positive for $r,r'$ in the union of the ranges with $\hat\beta(L)>0$, and zero otherwise. So $\ell_1$ is simple, and its eigenfunction can be chosen positive there. For $n\ge2$ we have $\abs{\sin n\psi}\le n\sin\psi$ on $(0,\pi)$, with equality only on a set of measure zero. By \eqref{am} $\abs{a_n^0(z;L)}\le\abs{a_1^0(\abs z;L)}$, and the inequality is strict for each $L$ for which $z$ does not vanish a.e.\ on the range of the orbit. So $\ell_n<\ell_1$, as $A_n$ is compact and the maximum is attained. By Lemma \ref{est} $\ell_n\le C/n^2$.
+
+(b) Consider first the term $m=n$ with the factor $(\Omega-\omega)^{-1}$. By Lemma \ref{est} and the Cauchy--Schwarz inequality $\int\hat\beta a_n(z)^2\dd L$ differs from $A_n(z)$ by at most $C(\Omega-\omega+\kappa)\abs z^2$. The integral of $(\Omega-\omega)^{-1}$ over $I$ is $\Lambda_w$, and over $I\setminus\DD$ it is at most $C\gamma/w\le C$. So this term is $2\pi\kappa\Lambda_wA_n(z)$ up to $C\kappa(1+\Delta+\kappa\Lambda_w)\abs z^2\le C\Lambda_w^{-1}\abs z^2$.
+The terms with $m\Omega+n\omega$ are bounded by $C\kappa\abs z^2$. So are the terms with $m\ne n$ for which $\abs{m\Omega-n\omega}\ge\omega/2$ on $I$. Let $m\ne n$ be an index for which this fails. Since $\abs{m\Omega-n\omega}\ge\abs{m-n}\omega-m\Delta$, we have $m\ge\omega/(2\Delta)$. By Lemma \ref{est} $\int\hat\beta a_m(z)^2\dd L\le Cm^{-2}\abs z^2$ for every $\Omega$. As $\abs{\Omega-n\omega/m}\ge\gamma m^{-\tau-1}$ on $\DD$,
+\[
+ \int_\DD\frac{m\dd\Omega}{\abs{m\Omega-n\omega}}\le C\big(1+\log m+\log(1/\gamma)\big).
+\]
+The sum over $m\ge\omega/(2\Delta)$ of these terms is at most $C\kappa\Delta(1+\log(1/\Delta)+\log(1/\gamma))\abs z^2$, and $\log(1/\gamma)=2\Lambda_w+2\log(1/\Delta)$. Since $\kappa\le C/\Lambda_w$ this proves the first claim. For $n=0$ we have $\eta=-\Omega^{-1}(W-\avg W)+\eta_0$, which is bounded in $L^2$ by $C\abs z$.
+\end{proof}
+
+\begin{proposition}\label{bif}
+For small $\Delta$ and for $w\le w_0(\Delta)$ there are $\kappa_*\le C/\Lambda_w$ and $z_*\in C^\infty([r_1,r_2])$ with $\abs{z_*}=1$ such that with $e(\varphi,r)=z_*(r)\cos\varphi$ the kernel of $1-D_y\TT(\kappa_*,y_{\kappa_*})$ in $H^1_{\rm ev}$, the space of even functions in $H^1$, is spanned by $e$, the range is $\{h\in H^1_{\rm ev}:\iint h\,e\,r^2\dd r\dd\varphi=0\}$, and
+\begin{equation}\label{trans}
+ \frac{d}{d\kappa}\iint D_y\TT(\kappa,y_\kappa)e\cdot e\;r^2\dd r\dd\varphi\Big|_{\kappa=\kappa_*}>0 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $\theta=\max(\ell_1',\sup_{n\ge2}\ell_n)/\ell_1<1$. By Lemma \ref{An}(b) the largest eigenvalue $\lambda(\kappa)$ of $\mathcal B_1$ satisfies $\abs{\lambda(\kappa)-2\pi\ell_1\kappa\Lambda_w}\le\mu$, where $\mu$ is as small as we like if first $\Delta$ and then $w$ is small. It is continuous in $\kappa$ by Lemma \ref{est}, because for $n=1$ the factors in \eqref{bn} are at most $C/w$. So $\lambda(\kappa_*)=1$ for some $\kappa_*$ with $\abs{2\pi\ell_1\kappa_*\Lambda_w-1}\le\mu$. At $\kappa_*$ the second eigenvalue of $\mathcal B_1$ and the largest eigenvalues of $\mathcal B_n$, $n\ge2$, are at most $\theta(1+\mu)+\mu<1$, and $\norm{\mathcal B_0}<1$. Let $z_*$ be the eigenfunction. It is smooth by Proposition \ref{gain}. An even function in the kernel has an expansion $\sum_nz_n(r)\cos n\varphi$ with $\mathcal B_nz_n=z_n$, so it is a multiple of $e$.
+By Proposition \ref{gain} with $j=1-\tau/2$ the operator $D_y\TT$ is compact on $H^1$. So $1-D_y\TT$ has index zero on $H^1_{\rm ev}$ and its range has codimension one. The range is orthogonal to $e$ because $\mathcal B_1$ is symmetric.
+
+By \eqref{bn} the integral in \eqref{trans} is $\pi\kappa\,b(\kappa)$ with $b(\kappa)=\kappa^{-1}(\mathcal B_1z_*,z_*)$, and $\kappa_*b(\kappa_*)=1$. By Lemma \ref{est}
+\[
+ \abs{b'(\kappa)}\le C\int_\Lambda\hat\beta\int_\DD\sum_m\Big(\frac m{m\Omega+\omega}+\frac m{m\Omega-\omega}\Big)\abs{a_m(z_*)}\abs{\partial_\kappa a_m(z_*)}\dd\Omega\dd L\le C(1+\Lambda_w),
+\]
+since the bracket is at most $C$ for $m\ge2$ and at most $C(\Omega-\omega)^{-1}$ for $m=1$. So the derivative in \eqref{trans} is at least $\pi(\kappa_*^{-1}-C\kappa_*(1+\Lambda_w))\ge\pi(\kappa_*^{-1}-C')$, which is positive for small $w$.
+\end{proof}
+
+\section{Proof of Theorem \ref{main}}\label{end}
+Fix $\Delta$ and $w$ as in Proposition \ref{bif}, $\gamma=w^2$, and take $y_*=y_{\kappa_*}$ in Lemma \ref{kam}. Let $\mathcal E=\{v\in\FF:\iint v\,e\,r^2\dd r\dd\varphi=0\}$. For $(a,\kappa,v)\in\R\times\R\times\mathcal E$ near $(0,\kappa_*,0)$ let
+\[
+ \MM(a,\kappa,v)=\int_0^1\big(1-D_y\TT(\kappa,y_\kappa+\sigma a(e+v))\big)(e+v)\dd\sigma\ \in\FF .
+\]
+This is a smooth tame map, $\MM(0,\kappa_*,0)=0$, and since $y_\kappa=\TT(\kappa,y_\kappa)$,
+\begin{equation}\label{aM}
+ a\,\MM(a,\kappa,v)=y-\TT(\kappa,y),\qquad y=y_\kappa+a(e+v).
+\end{equation}
+By \eqref{aM}, and by continuity for $a=0$, the derivative of $\MM$ in $v$ is $\dot v\mapsto(1-D_y\TT(\kappa,y))\dot v$. Let $\zeta=\partial_\kappa\MM(a,\kappa,v)$ and consider
+\[
+ \mathfrak A(\dot\kappa,\dot v)=\dot\kappa\,\zeta+(1-D_y\TT(\kappa,y))\dot v .
+\]
+
+\emph{Invertibility in $H^1$.} Let $\mathcal E^1$ be the closure of $\mathcal E$ in $H^1_{\rm ev}$. At $(0,\kappa_*,0)$ we have $\zeta=-\frac d{d\kappa}D_y\TT(\kappa,y_\kappa)e$ at $\kappa_*$. By \eqref{trans} it is not in the range of $1-D_y\TT$. So by Proposition \ref{bif} $\mathfrak A$ is an isomorphism from $\R\times\mathcal E^1$ to $H^1_{\rm ev}$ there.
+The operator $D_y\TT(\kappa,y)$ depends continuously on $(\kappa,y)$ in the norm of operators on $H^1$, if $y$ varies in $C^{k_0}$ with some large $k_0$. Indeed, let $\norm z_{H^1}\le1$ and write $z=z'+z''$, where $z'$ is bounded by $C_N$ in $C^{k_0}$ and $\norm{z''}_{H^{\tau/2}}\le CN^{-1/4}$. By Proposition \ref{gain} with $j=0$ the contribution of $z''$ is at most $CN^{-1/4}$, uniformly near $(\kappa_*,y_*)$. The contribution of $z'$ is continuous because $\TT$ is smooth and tame. Hence $\mathfrak A$ is an isomorphism, with bounded inverse, for all $(a,\kappa,v)$ in a neighborhood of $(0,\kappa_*,0)$ in the topology of $C^{k_0}$.
+
+\emph{Tame estimates.} Let $\mathfrak A(\dot\kappa,\dot v)=h\in\FF$. Then $\abs{\dot\kappa}+\norm{\dot v}_{H^1}\le C\norm h_{H^1}$ and $\dot v=D_y\TT(\kappa,y)\dot v+h-\dot\kappa\zeta$. Proposition \ref{gain} shows step by step that $\dot v$ is smooth, and
+\[
+ \norm{\dot v}_{H^{j+1}}\le C_j\big(\norm{\dot v}_{H^{j+\tau/2}}+\norm y_{C^{j+\sigma}}\norm{\dot v}_{H^1}+\norm h_{H^{j+1}}+\norm\zeta_{H^{j+1}}\norm h_{H^1}\big).
+\]
+By interpolation $C_j\norm{\dot v}_{H^{j+\tau/2}}\le\frac12\norm{\dot v}_{H^{j+1}}+C_j'\norm{\dot v}_{H^1}$. So the inverse of $\mathfrak A$ satisfies a tame estimate. It is also continuous in $(a,\kappa,v,h)$, since bounded sets of $H^{j+1}$ are relatively compact in $H^j$ and the solution is unique. A continuous tame family of inverses of a smooth tame family of linear maps is smooth and tame \cite{Ha}.
+
+\emph{Conclusion.} The derivative of $(a,\kappa,v)\mapsto(a,\MM(a,\kappa,v))$ is therefore invertible near $(0,\kappa_*,0)$ with a tame inverse. By the Nash--Moser theorem \cite[Part III, Theorem 1.1.1]{Ha} this map from $\R\times\R\times\mathcal E$ to $\R\times\FF$ has a continuous local inverse. So for small $a$ there are $(\kappa_a,v_a)$, continuous in $a$ with $(\kappa_0,v_0)=(\kappa_*,0)$, such that $\MM(a,\kappa_a,v_a)=0$. By \eqref{aM} the function $y_a=y_{\kappa_a}+a(e+v_a)$ solves $y_a=\TT(\kappa_a,y_a)$. Since $\iint y_a\,e\,r^2\dd r\dd\varphi=a\pi$, it depends on $\varphi$ for $a\ne0$.
+By Lemma \ref{sol} it gives a solution $f=f_0+S$ with the properties in Theorem \ref{main} and with $\norm{S(t)}_{W^{1,\infty}}\le C_1\kappa_a$. Here $C_1$ does not depend on $w$, if $a$ is small depending on $w$, and $\kappa_a\le2C/\log(\Delta/w)$. So the norm is at most $\eps$ if $w$ is small enough. The numbers $\omega,r_1,r_2,\Lambda,\Delta$, and so $T$ and $B$, do not depend on $\eps$. \qed
+
+\section{Remarks}\label{rem}
+\paragraph{Regularity.} The set $\DD$ contains no interval, because it contains no $\Omega$ for which $\Omega/\omega$ is rational. So $S$ is constant near every point of an open set that is dense in $\{0<S<\kappa\beta(L)\abs\DD\}$. If $S$ were $C^1$ it would be constant at fixed $L$. The amplitude of the oscillation tends to zero with $\eps$, and the proof gives no bound from below.
+
+\paragraph{Numerical check.} The scripts \path{breathing_shell.py}, \path{breathing_time.py} and \path{breathing_stack.py} in \path{phase2/verify} solve $y=\TT(\kappa,y)$ for finitely many values of $L$ and $\Omega$ with exact gravity. For one frequency, $\Omega/\omega=1+1/(30+\frac{\sqrt5-1}2)$, and for three nested frequencies they find solutions that depend on time, with residuals near $10^{-13}$. An independent integration in time returns to the initial curves within $5\cdot10^{-4}$ over $40$ periods, while the radii oscillate by $0.05$. With $70$ percent of the mass of the shell, or without its gravity, the curves move away by $0.05$ to $0.1$. These computations are not part of the proof.
+
+\paragraph{Open.} The theorem does not answer the question whether there are launches near $f_0$ in $C^1$, with connected positivity set and with support in a fixed compact set for all $t\ge0$, whose force does not converge. For an exactly periodic solution in $C^1$ the period map at fixed $L$ would have a first integral without critical points on an open set. We do not expect this for motions like those found here.
+
+\begin{thebibliography}{9}
+\bibitem{Bo} J.-B. Bost, Tores invariants des syst\`emes dynamiques hamiltoniens, S\'eminaire Bourbaki 639, \emph{Ast\'erisque} 133--134 (1986), 113--157.
+\bibitem{Fe} J. F\'ejoz, D\'emonstration du `th\'eor\`eme d'Arnold' sur la stabilit\'e du syst\`eme plan\'etaire (d'apr\`es Herman), \emph{Ergodic Theory Dynam. Systems} 24 (2004), 1521--1582.
+\bibitem{HRSS} M. Had\v zi\'c, G. Rein, M. Schrecker and C. Straub, Damping versus oscillations for a gravitational Vlasov--Poisson system, \emph{Arch. Ration. Mech. Anal.} 249 (2025).
+\bibitem{Ha} R. S. Hamilton, The inverse function theorem of Nash and Moser, \emph{Bull. Amer. Math. Soc.} 7 (1982), 65--222.
+\bibitem{Ku} R. Kurth, A global particular solution to the initial-value problem of stellar dynamics, \emph{Quart. Appl. Math.} 36 (1978), 325--329.
+\end{thebibliography}
+\end{document}

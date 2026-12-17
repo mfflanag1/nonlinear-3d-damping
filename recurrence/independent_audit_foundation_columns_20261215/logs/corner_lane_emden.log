@@ -1,0 +1,236 @@
+columns Lemma 11 independent test; numpy 2.2.6
+
+== exact algebra (sympy)
+PASS sympy: D-dot identity exact
+PASS sympy: mutated D identity rejected
+PASS sympy: G-dot minus lower bound = (5/3) mu D (>=0 iff D>=0)
+PASS sympy: G-independent term = v(2-v)^2(v+3)/12 :: v*(v - 2)**2*(v + 3)/12
+PASS sympy: remainder = -c G with c(v=2,G=0) = 2 :: c=2*G/3 + v**2/6 - v/3 + 2
+PASS sympy: x^{3/2} q'' = -G/(r v^2)
+PASS sympy: d/dx[-2 sqrt((e-x)/x)/e] = x^{-3/2}(e-x)^{-1/2}
+PASS sympy: int_0^e x^{3/2}(e-x)^{-1/2} dx = 3 pi e^2/8
+
+== controls with known exact answers
+PASS harmonic period = pi/sqrt2 :: p0=2.221441469079183
+PASS harmonic p_ell == 0 (control: strict sign must FAIL) :: p_ell=5.329e-12
+PASS isochrone e=0.1 period = 2pi/(-2E)^1.5 :: p0=8.78101841380112 exact=8.78101841380091
+PASS isochrone e=0.1 p_ell == 0 (control: strict sign must FAIL) :: p_ell=-8.527e-10
+PASS isochrone e=0.3 period = 2pi/(-2E)^1.5 :: p0=24.83647066449038 exact=24.83647066449025
+PASS isochrone e=0.3 p_ell == 0 (control: strict sign must FAIL) :: p_ell=1.089e-09
+PASS isochrone e=0.45 period = 2pi/(-2E)^1.5 :: p0=198.69176531592893 exact=198.69176531592208
+PASS isochrone e=0.45 p_ell == 0 (control: strict sign must FAIL) :: p_ell=-1.516e-09
+PASS convex-q control defines a monotone r(x) on [0,1.1] (s'(x)>0)
+PASS convex-q e=0.2: p_ell = +0.3pi/sqrt2 (identity p_ell=-A' with a NONZERO value) :: p_ell=0.666432443 target=0.666432441
+PASS convex-q e=0.2: lemma's sign claim correctly FAILS here
+PASS convex-q e=0.6: p_ell = +0.3pi/sqrt2 (identity p_ell=-A' with a NONZERO value) :: p_ell=0.666432442 target=0.666432441
+PASS convex-q e=0.6: lemma's sign claim correctly FAILS here
+PASS convex-q e=1.0: p_ell = +0.3pi/sqrt2 (identity p_ell=-A' with a NONZERO value) :: p_ell=0.666432441 target=0.666432441
+PASS convex-q e=1.0: lemma's sign claim correctly FAILS here
+
+== Lane-Emden k=1.1  n=nu=2.6
+PASS k=1.1 finite radius :: xi1=5.6093823591
+PASS k=1.1 G series: G0=G1=0, G2>0 :: G2=1.929365e-02
+PASS k=1.1 central limits (v,mu,z)->(2,3,0)
+PASS k=1.1 0<v<2 on grid :: max v=1.999999997400000
+PASS k=1.1 D>0 on grid :: min D/z^2=2.3077e-10
+PASS k=1.1 G>0 on grid :: min G/xi^4=4.2414e-04, min G=1.929e-18
+PASS k=1.1 manuscript (v,mu,z) ODE reproduces definitions (xi<=0.999 xi1) :: max rel err=2.15e-09
+PASS k=1.1 D-dot identity (finite differences of the definitions) :: rel resid=5.22e-07
+PASS k=1.1 mutated D identity (1/nu-1/4) is rejected :: rel resid=4.64e-01
+PASS k=1.1 identity x^1.5 q''=-G/(r v^2) :: max rel=2.18e-07
+PASS k=1.1 q''<0 (finite differences, no identity used)
+PASS k=1.1 e=0.02 quadrature converged (fine rule) :: dp diff=3.6e-09 p0 diff=6.2e-15
+   e= 0.020  p(E,0)=5.5060534681  A'(e)=6.0367130758e-02 (N60-N90 diff 6.4e-11)  p_ell(E,0)=-6.0367186161e-02 (h/2 diff 3.9e-08)
+PASS k=1.1 e=0.02 A'(e)>0
+PASS k=1.1 e=0.02 p_ell(E,0)<0 from the period itself
+PASS k=1.1 e=0.02 p_ell(E,0) = -A'(e) :: rel diff=9.18e-07
+PASS k=1.1 e=0.2 quadrature converged (fine rule) :: dp diff=3.6e-11 p0 diff=2.0e-14
+   e= 0.200  p(E,0)=6.1943324980  A'(e)=7.4854300314e-02 (N60-N90 diff 2.8e-12)  p_ell(E,0)=-7.4854299941e-02 (h/2 diff 8.0e-11)
+PASS k=1.1 e=0.2 A'(e)>0
+PASS k=1.1 e=0.2 p_ell(E,0)<0 from the period itself
+PASS k=1.1 e=0.2 p_ell(E,0) = -A'(e) :: rel diff=4.99e-09
+PASS k=1.1 e=0.5 quadrature converged (fine rule) :: dp diff=2.8e-11 p0 diff=1.2e-14
+   e= 0.500  p(E,0)=8.0585601098  A'(e)=1.1745385749e-01 (N60-N90 diff 2.2e-13)  p_ell(E,0)=-1.1745385720e-01 (h/2 diff 9.0e-10)
+PASS k=1.1 e=0.5 A'(e)>0
+PASS k=1.1 e=0.5 p_ell(E,0)<0 from the period itself
+PASS k=1.1 e=0.5 p_ell(E,0) = -A'(e) :: rel diff=2.43e-09
+PASS k=1.1 e=0.8 quadrature converged (fine rule) :: dp diff=5.8e-11 p0 diff=2.0e-14
+   e= 0.800  p(E,0)=12.4642860067  A'(e)=2.2054145665e-01 (N60-N90 diff 1.9e-13)  p_ell(E,0)=-2.2054145651e-01 (h/2 diff 4.0e-10)
+PASS k=1.1 e=0.8 A'(e)>0
+PASS k=1.1 e=0.8 p_ell(E,0)<0 from the period itself
+PASS k=1.1 e=0.8 p_ell(E,0) = -A'(e) :: rel diff=6.34e-10
+PASS k=1.1 e=0.95 quadrature converged (fine rule) :: dp diff=4.5e-11 p0 diff=2.5e-14
+   e= 0.950  p(E,0)=18.0751404532  A'(e)=3.1280333077e-01 (N60-N90 diff 2.7e-15)  p_ell(E,0)=-3.1280333010e-01 (h/2 diff 1.8e-09)
+PASS k=1.1 e=0.95 A'(e)>0
+PASS k=1.1 e=0.95 p_ell(E,0)<0 from the period itself
+PASS k=1.1 e=0.95 p_ell(E,0) = -A'(e) :: rel diff=2.15e-09
+PASS k=1.1 e=0.999 quadrature converged (fine rule) :: dp diff=9.2e-11 p0 diff=5.0e-14
+   e= 0.999  p(E,0)=21.2781780869  A'(e)=3.3483982479e-01 (N60-N90 diff 1.6e-12)  p_ell(E,0)=-3.3483982456e-01 (h/2 diff 2.0e-10)
+PASS k=1.1 e=0.999 A'(e)>0
+PASS k=1.1 e=0.999 p_ell(E,0)<0 from the period itself
+PASS k=1.1 e=0.999 p_ell(E,0) = -A'(e) :: rel diff=6.92e-10
+PASS k=1.1 e=1.0 quadrature converged (fine rule) :: dp diff=2.8e-11 p0 diff=5.7e-14
+   e= 1.000  p(E,0)=21.3549269086  A'(e)=3.3513671952e-01 (N60-N90 diff 6.6e-11)  p_ell(E,0)=-3.3513671949e-01 (h/2 diff 5.7e-10)
+PASS k=1.1 e=1.0 A'(e)>0
+PASS k=1.1 e=1.0 p_ell(E,0)<0 from the period itself
+PASS k=1.1 e=1.0 p_ell(E,0) = -A'(e) :: rel diff=1.15e-10
+
+== Lane-Emden k=1.5  n=nu=3.0
+PASS k=1.5 finite radius :: xi1=6.8968486194
+PASS n=3 xi1 matches 6.896848619 :: 6.896848619377
+PASS k=1.5 G series: G0=G1=0, G2>0 :: G2=2.202381e-02
+PASS k=1.5 central limits (v,mu,z)->(2,3,0)
+PASS k=1.5 0<v<2 on grid :: max v=1.999999997000000
+PASS k=1.5 D>0 on grid :: min D/z^2=2.0000e-10
+PASS k=1.5 G>0 on grid :: min G/xi^4=1.3880e-04, min G=2.202e-18
+PASS k=1.5 manuscript (v,mu,z) ODE reproduces definitions (xi<=0.999 xi1) :: max rel err=8.22e-10
+PASS k=1.5 D-dot identity (finite differences of the definitions) :: rel resid=5.21e-07
+PASS k=1.5 mutated D identity (1/nu-1/4) is rejected :: rel resid=6.42e-01
+PASS k=1.5 identity x^1.5 q''=-G/(r v^2) :: max rel=2.61e-08
+PASS k=1.5 q''<0 (finite differences, no identity used)
+PASS k=1.5 e=0.02 quadrature converged (fine rule) :: dp diff=2.9e-09 p0 diff=1.8e-15
+   e= 0.020  p(E,0)=5.5161094589  A'(e)=6.8891920569e-02 (N60-N90 diff 3.6e-11)  p_ell(E,0)=-6.8891946009e-02 (h/2 diff 5.7e-08)
+PASS k=1.5 e=0.02 A'(e)>0
+PASS k=1.5 e=0.02 p_ell(E,0)<0 from the period itself
+PASS k=1.5 e=0.02 p_ell(E,0) = -A'(e) :: rel diff=3.69e-07
+PASS k=1.5 e=0.2 quadrature converged (fine rule) :: dp diff=1.1e-10 p0 diff=1.2e-14
+   e= 0.200  p(E,0)=6.3247782164  A'(e)=8.5201896389e-02 (N60-N90 diff 2.5e-12)  p_ell(E,0)=-8.5201896010e-02 (h/2 diff 3.4e-10)
+PASS k=1.5 e=0.2 A'(e)>0
+PASS k=1.5 e=0.2 p_ell(E,0)<0 from the period itself
+PASS k=1.5 e=0.2 p_ell(E,0) = -A'(e) :: rel diff=4.46e-09
+PASS k=1.5 e=0.5 quadrature converged (fine rule) :: dp diff=7.1e-12 p0 diff=1.8e-15
+   e= 0.500  p(E,0)=8.6328237222  A'(e)=1.3282322709e-01 (N60-N90 diff 1.9e-14)  p_ell(E,0)=-1.3282322718e-01 (h/2 diff 2.9e-10)
+PASS k=1.5 e=0.5 A'(e)>0
+PASS k=1.5 e=0.5 p_ell(E,0)<0 from the period itself
+PASS k=1.5 e=0.5 p_ell(E,0) = -A'(e) :: rel diff=7.00e-10
+PASS k=1.5 e=0.8 quadrature converged (fine rule) :: dp diff=7.1e-11 p0 diff=2.8e-14
+   e= 0.800  p(E,0)=14.7212955648  A'(e)=2.4548064824e-01 (N60-N90 diff 9.6e-14)  p_ell(E,0)=-2.4548064854e-01 (h/2 diff 9.4e-10)
+PASS k=1.5 e=0.8 A'(e)>0
+PASS k=1.5 e=0.8 p_ell(E,0)<0 from the period itself
+PASS k=1.5 e=0.8 p_ell(E,0) = -A'(e) :: rel diff=1.23e-09
+PASS k=1.5 e=0.95 quadrature converged (fine rule) :: dp diff=1.2e-10 p0 diff=1.6e-13
+   e= 0.950  p(E,0)=23.6812519969  A'(e)=3.3901454922e-01 (N60-N90 diff 2.4e-14)  p_ell(E,0)=-3.3901454847e-01 (h/2 diff 3.2e-09)
+PASS k=1.5 e=0.95 A'(e)>0
+PASS k=1.5 e=0.95 p_ell(E,0)<0 from the period itself
+PASS k=1.5 e=0.95 p_ell(E,0) = -A'(e) :: rel diff=2.21e-09
+PASS k=1.5 e=0.999 quadrature converged (fine rule) :: dp diff=2.8e-11 p0 diff=7.1e-14
+   e= 0.999  p(E,0)=29.4012783979  A'(e)=3.5854178862e-01 (N60-N90 diff 2.9e-14)  p_ell(E,0)=-3.5854178720e-01 (h/2 diff 2.7e-09)
+PASS k=1.5 e=0.999 A'(e)>0
+PASS k=1.5 e=0.999 p_ell(E,0)<0 from the period itself
+PASS k=1.5 e=0.999 p_ell(E,0) = -A'(e) :: rel diff=3.96e-09
+PASS k=1.5 e=1.0 quadrature converged (fine rule) :: dp diff=1.4e-11 p0 diff=1.4e-13
+   e= 1.000  p(E,0)=29.5440157089  A'(e)=3.5879814244e-01 (N60-N90 diff 3.0e-14)  p_ell(E,0)=-3.5879814219e-01 (h/2 diff 1.7e-09)
+PASS k=1.5 e=1.0 A'(e)>0
+PASS k=1.5 e=1.0 p_ell(E,0)<0 from the period itself
+PASS k=1.5 e=1.0 p_ell(E,0) = -A'(e) :: rel diff=7.06e-10
+
+== Lane-Emden k=2.5  n=nu=4.0
+PASS k=2.5 finite radius :: xi1=14.9715463488
+PASS n=4 xi1 matches 14.97154635 :: 14.971546348840
+PASS k=2.5 G series: G0=G1=0, G2>0 :: G2=2.857143e-02
+PASS k=2.5 central limits (v,mu,z)->(2,3,0)
+PASS k=2.5 0<v<2 on grid :: max v=1.999999996000000
+PASS k=2.5 D>0 on grid :: min D/z^2=1.5000e-10
+PASS k=2.5 G>0 on grid :: min G/xi^4=2.4610e-06, min G=2.857e-18
+PASS k=2.5 manuscript (v,mu,z) ODE reproduces definitions (xi<=0.999 xi1) :: max rel err=6.03e-09
+PASS k=2.5 D-dot identity (finite differences of the definitions) :: rel resid=5.21e-07
+PASS k=2.5 mutated D identity (1/nu-1/4) is rejected :: rel resid=1.71e+00
+PASS k=2.5 identity x^1.5 q''=-G/(r v^2) :: max rel=8.63e-08
+PASS k=2.5 q''<0 (finite differences, no identity used)
+PASS k=2.5 e=0.02 quadrature converged (fine rule) :: dp diff=2.2e-09 p0 diff=5.3e-15
+   e= 0.020  p(E,0)=5.5413781504  A'(e)=8.9243904114e-02 (N60-N90 diff 4.4e-11)  p_ell(E,0)=-8.9243878544e-02 (h/2 diff 4.0e-08)
+PASS k=2.5 e=0.02 A'(e)>0
+PASS k=2.5 e=0.02 p_ell(E,0)<0 from the period itself
+PASS k=2.5 e=0.02 p_ell(E,0) = -A'(e) :: rel diff=2.87e-07
+PASS k=2.5 e=0.2 quadrature converged (fine rule) :: dp diff=3.6e-11 p0 diff=1.4e-14
+   e= 0.200  p(E,0)=6.6703604229  A'(e)=1.0869711328e-01 (N60-N90 diff 3.8e-13)  p_ell(E,0)=-1.0869711348e-01 (h/2 diff 5.3e-11)
+PASS k=2.5 e=0.2 A'(e)>0
+PASS k=2.5 e=0.2 p_ell(E,0)<0 from the period itself
+PASS k=2.5 e=0.2 p_ell(E,0) = -A'(e) :: rel diff=1.86e-09
+PASS k=2.5 e=0.5 quadrature converged (fine rule) :: dp diff=2.1e-11 p0 diff=1.8e-15
+   e= 0.500  p(E,0)=10.3717088737  A'(e)=1.6311170043e-01 (N60-N90 diff 3.6e-13)  p_ell(E,0)=-1.6311170037e-01 (h/2 diff 6.1e-10)
+PASS k=2.5 e=0.5 A'(e)>0
+PASS k=2.5 e=0.5 p_ell(E,0)<0 from the period itself
+PASS k=2.5 e=0.5 p_ell(E,0) = -A'(e) :: rel diff=3.51e-10
+PASS k=2.5 e=0.8 quadrature converged (fine rule) :: dp diff=1.1e-10 p0 diff=8.9e-14
+   e= 0.800  p(E,0)=23.9340235485  A'(e)=2.8356334931e-01 (N60-N90 diff 1.8e-14)  p_ell(E,0)=-2.8356334974e-01 (h/2 diff 9.2e-10)
+PASS k=2.5 e=0.8 A'(e)>0
+PASS k=2.5 e=0.8 p_ell(E,0)<0 from the period itself
+PASS k=2.5 e=0.8 p_ell(E,0) = -A'(e) :: rel diff=1.53e-09
+PASS k=2.5 e=0.95 quadrature converged (fine rule) :: dp diff=1.1e-09 p0 diff=1.4e-13
+   e= 0.950  p(E,0)=58.3461043925  A'(e)=3.7841785667e-01 (N60-N90 diff 7.5e-14)  p_ell(E,0)=-3.7841785794e-01 (h/2 diff 2.7e-09)
+PASS k=2.5 e=0.95 A'(e)>0
+PASS k=2.5 e=0.95 p_ell(E,0)<0 from the period itself
+PASS k=2.5 e=0.95 p_ell(E,0) = -A'(e) :: rel diff=3.36e-09
+PASS k=2.5 e=0.999 quadrature converged (fine rule) :: dp diff=1.2e-09 p0 diff=1.1e-12
+   e= 0.999  p(E,0)=96.0867516438  A'(e)=3.9630969681e-01 (N60-N90 diff 4.2e-14)  p_ell(E,0)=-3.9630969316e-01 (h/2 diff 1.2e-09)
+PASS k=2.5 e=0.999 A'(e)>0
+PASS k=2.5 e=0.999 p_ell(E,0)<0 from the period itself
+PASS k=2.5 e=0.999 p_ell(E,0) = -A'(e) :: rel diff=9.21e-09
+PASS k=2.5 e=1.0 quadrature converged (fine rule) :: dp diff=4.3e-10 p0 diff=8.5e-14
+   e= 1.000  p(E,0)=97.2716966538  A'(e)=3.9653850948e-01 (N60-N90 diff 4.0e-14)  p_ell(E,0)=-3.9653850740e-01 (h/2 diff 4.1e-09)
+PASS k=2.5 e=1.0 A'(e)>0
+PASS k=2.5 e=1.0 p_ell(E,0)<0 from the period itself
+PASS k=2.5 e=1.0 p_ell(E,0) = -A'(e) :: rel diff=5.23e-09
+
+== Lane-Emden k=3.4  n=nu=4.9
+PASS k=3.4 finite radius :: xi1=171.4334500601
+PASS k=3.4 G series: G0=G1=0, G2>0 :: G2=3.412500e-02
+PASS k=3.4 central limits (v,mu,z)->(2,3,0)
+PASS k=3.4 0<v<2 on grid :: max v=1.999999995100000
+PASS k=3.4 D>0 on grid :: min D/z^2=1.2245e-10
+PASS k=3.4 G>0 on grid :: min G/xi^4=1.1676e-11, min G=3.412e-18
+PASS k=3.4 manuscript (v,mu,z) ODE reproduces definitions (xi<=0.999 xi1) :: max rel err=9.32e-09
+PASS k=3.4 D-dot identity (finite differences of the definitions) :: rel resid=5.21e-07
+PASS k=3.4 mutated D identity (1/nu-1/4) is rejected :: rel resid=2.09e+01
+PASS k=3.4 identity x^1.5 q''=-G/(r v^2) :: max rel=1.75e-08
+PASS k=3.4 q''<0 (finite differences, no identity used)
+PASS k=3.4 e=0.02 quadrature converged (fine rule) :: dp diff=1.4e-09 p0 diff=3.6e-15
+   e= 0.020  p(E,0)=5.5642782814  A'(e)=1.0633830281e-01 (N60-N90 diff 4.6e-11)  p_ell(E,0)=-1.0633837790e-01 (h/2 diff 1.1e-08)
+PASS k=3.4 e=0.02 A'(e)>0
+PASS k=3.4 e=0.02 p_ell(E,0)<0 from the period itself
+PASS k=3.4 e=0.02 p_ell(E,0) = -A'(e) :: rel diff=7.06e-07
+PASS k=3.4 e=0.2 quadrature converged (fine rule) :: dp diff=8.9e-11 p0 diff=1.8e-14
+   e= 0.200  p(E,0)=7.0071371033  A'(e)=1.2618409991e-01 (N60-N90 diff 1.5e-12)  p_ell(E,0)=-1.2618409972e-01 (h/2 diff 5.0e-10)
+PASS k=3.4 e=0.2 A'(e)>0
+PASS k=3.4 e=0.2 p_ell(E,0)<0 from the period itself
+PASS k=3.4 e=0.2 p_ell(E,0) = -A'(e) :: rel diff=1.50e-09
+PASS k=3.4 e=0.5 quadrature converged (fine rule) :: dp diff=0.0e+00 p0 diff=1.0e-13
+   e= 0.500  p(E,0)=12.4241905456  A'(e)=1.7623063782e-01 (N60-N90 diff 3.0e-13)  p_ell(E,0)=-1.7623063763e-01 (h/2 diff 1.2e-09)
+PASS k=3.4 e=0.5 A'(e)>0
+PASS k=3.4 e=0.5 p_ell(E,0)<0 from the period itself
+PASS k=3.4 e=0.5 p_ell(E,0) = -A'(e) :: rel diff=1.07e-09
+PASS k=3.4 e=0.8 quadrature converged (fine rule) :: dp diff=2.8e-10 p0 diff=5.0e-14
+   e= 0.800  p(E,0)=41.8716778288  A'(e)=2.6968258178e-01 (N60-N90 diff 4.1e-14)  p_ell(E,0)=-2.6968258378e-01 (h/2 diff 2.5e-09)
+PASS k=3.4 e=0.8 A'(e)>0
+PASS k=3.4 e=0.8 p_ell(E,0)<0 from the period itself
+PASS k=3.4 e=0.8 p_ell(E,0) = -A'(e) :: rel diff=7.41e-09
+PASS k=3.4 e=0.95 quadrature converged (fine rule) :: dp diff=8.6e-09 p0 diff=3.4e-12
+   e= 0.950  p(E,0)=262.2547004863  A'(e)=3.5134395228e-01 (N60-N90 diff 4.4e-14)  p_ell(E,0)=-3.5134397398e-01 (h/2 diff 2.2e-08)
+PASS k=3.4 e=0.95 A'(e)>0
+PASS k=3.4 e=0.95 p_ell(E,0)<0 from the period itself
+PASS k=3.4 e=0.95 p_ell(E,0) = -A'(e) :: rel diff=6.18e-08
+PASS k=3.4 e=0.999 quadrature converged (fine rule) :: dp diff=1.1e-07 p0 diff=2.5e-10
+   e= 0.999  p(E,0)=3295.4588994542  A'(e)=3.8050205545e-01 (N60-N90 diff 7.1e-12)  p_ell(E,0)=-3.8050335011e-01 (h/2 diff 1.8e-06)
+PASS k=3.4 e=0.999 A'(e)>0
+PASS k=3.4 e=0.999 p_ell(E,0)<0 from the period itself
+PASS k=3.4 e=0.999 p_ell(E,0) = -A'(e) :: rel diff=3.40e-06
+PASS k=3.4 e=1.0 quadrature converged (fine rule) :: dp diff=6.2e-07 p0 diff=2.5e-10
+   e= 1.000  p(E,0)=3798.5855197904  A'(e)=3.8091402526e-01 (N60-N90 diff 4.3e-11)  p_ell(E,0)=-3.8091597708e-01 (h/2 diff 3.2e-06)
+PASS k=3.4 e=1.0 A'(e)>0
+PASS k=3.4 e=1.0 p_ell(E,0)<0 from the period itself
+PASS k=3.4 e=1.0 p_ell(E,0) = -A'(e) :: rel diff=5.12e-06
+
+== polytrope controls
+PASS n=5 (Plummer): D identically 0 (forcing vanishes) :: max|D|=4.81e-12
+PASS n=6 > 5: barrier D>0 FAILS (forcing (1/nu-1/5)z^2 < 0) :: min D=-1.729e+00
+   n=5 info: min G on grid = 3.448e-06
+   n=6 info: min G = -1.095e+00; G<0 for xi in [14.198, ...]
+PASS n=6 > 5: curvature sign q''<0 itself FAILS somewhere (G<0)
+   n=6 e=0.3: A'(e)=1.505882e-01  p_ell(E,0)=-1.505883e-01  (sum -3.7e-11)
+   n=6 e=0.6: A'(e)=1.672771e-01  p_ell(E,0)=-1.672771e-01  (sum -1.3e-09)
+   n=6 e=0.85: A'(e)=-4.034254e-02  p_ell(E,0)=4.034255e-02  (sum 1.3e-08)
+   n=6 e=0.9: A'(e)=-1.052909e+00  p_ell(E,0)=1.052909e+00  (sum 4.1e-07)
+   (n=6 is outside the lemma: infinite-radius polytrope; reported to show nu<5 is used)
+
+SUMMARY: all checks passed (controls behave as predicted)

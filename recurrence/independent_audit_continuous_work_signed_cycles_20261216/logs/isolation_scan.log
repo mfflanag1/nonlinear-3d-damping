@@ -1,0 +1,195 @@
+===== extract_cw/verify/reproduce.sh
+#!/bin/sh
+# Invoke with sh verify/reproduce.sh from the directory holding this manuscript.
+set -eu
+export PYTHONOPTIMIZE=0 PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+base=$PWD
+scratchroot="$base/../work/continuous_work"
+mkdir -p "$scratchroot"
+scratch=$(mktemp -d "$scratchroot/check.XXXXXXXX")
+export TMPDIR="$scratch"
+py=${CONTINUOUS_WORK_PYTHON:-/Users/maxf/miniforge3/bin/python3}
+pins() {
+  for list in PACKAGE.sha256 verify/SHA256SUMS
+  do
+    nice -n 10 shasum -a 256 -c "$list" >/dev/null
+  done
+}
+testlog() {
+  nice -n 10 "$py" -B -W error "$1.py" > "$scratch/tool.log"
+  cmp "$scratch/tool.log" "$1.log"
+  tail -1 "$scratch/tool.log"
+}
+pins
+testlog verify/transport
+testlog verify/layers
+testlog verify/compensation
+testlog verify/kepler
+testlog verify/powers
+testlog verify/field_work
+testlog verify/corrector
+testlog verify/frequencies
+for path in paper/main inputs/pulses
+do
+dir=$(dirname "$path")
+source=$(basename "$path")
+mkdir -p "$scratch/$dir"
+cp "$dir/$source.tex" "$scratch/$dir/"
+(
+  cd "$scratch/$dir"
+  for pass in 1 2 3
+  do
+    nice -n 10 pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode "$source.tex" > build.log
+  done
+  if grep -iE '(^|[[:space:]])warning([[:space:]:]|$)|Overfull|Underfull|Missing character|undefined references' "$source.log"
+  then exit 1; fi
+  grep 'Output written' "$source.log"
+  nice -n 10 pdftotext -layout "$source.pdf" rebuilt.txt
+  nice -n 10 pdftotext -layout "$base/$dir/$source.pdf" shipped.txt
+  cmp rebuilt.txt shipped.txt
+)
+done
+pins
+echo 'PASS continuous work pins, 8 byte-exact logs, 2 warning-free PDF text matches'
+
+===== extract_cw imports
+extract_cw/verify/compensation.py:2:import numpy as np
+extract_cw/verify/compensation.py:3:from scipy.interpolate import CubicSpline
+extract_cw/verify/compensation.py:4:from scipy.special import roots_legendre
+extract_cw/verify/compensation.py:5:from star import Star
+extract_cw/verify/corrector.py:2:import numpy as np
+extract_cw/verify/corrector.py:3:from scipy.integrate import solve_ivp
+extract_cw/verify/corrector.py:4:from scipy.interpolate import CubicSpline
+extract_cw/verify/corrector.py:5:from scipy.special import roots_legendre
+extract_cw/verify/corrector.py:6:from star import Star
+extract_cw/verify/field_work.py:4:import numpy as np
+extract_cw/verify/field_work.py:5:from scipy.interpolate import CubicSpline
+extract_cw/verify/field_work.py:6:from scipy.special import roots_legendre, betaincinv
+extract_cw/verify/field_work.py:7:from star import Star
+extract_cw/verify/frequencies.py:5:import numpy as np
+extract_cw/verify/frequencies.py:6:from scipy.special import roots_legendre
+extract_cw/verify/frequencies.py:7:from scipy.interpolate import CubicSpline
+extract_cw/verify/frequencies.py:8:from star import Star
+extract_cw/verify/kepler.py:2:import numpy as np
+extract_cw/verify/kepler.py:3:from scipy.special import roots_legendre
+extract_cw/verify/kepler.py:4:from scipy.optimize import brentq
+extract_cw/verify/kepler.py:5:from star import Star
+extract_cw/verify/layers.py:4:import numpy as np
+extract_cw/verify/layers.py:5:from scipy.optimize import brentq
+extract_cw/verify/layers.py:6:from scipy.special import roots_legendre
+extract_cw/verify/layers.py:7:from star import Star
+extract_cw/verify/powers.py:2:from fractions import Fraction as F
+extract_cw/verify/powers.py:3:from itertools import product
+extract_cw/verify/powers.py:4:import math
+extract_cw/verify/star.py:2:import numpy as np
+extract_cw/verify/star.py:3:from scipy.integrate import solve_ivp
+extract_cw/verify/star.py:4:from scipy.optimize import brentq
+extract_cw/verify/star.py:5:from numpy.polynomial.legendre import leggauss
+extract_cw/verify/transport.py:4:import numpy as np
+extract_cw/verify/transport.py:5:from scipy.interpolate import CubicSpline
+extract_cw/verify/transport.py:6:from scipy.special import roots_legendre
+extract_cw/verify/transport.py:7:from star import Star
+===== extract_cw suspicious calls (open/subprocess/os/socket/urllib/requests/sys.path)
+none
+===== extract_sc/verify/reproduce.sh
+#!/bin/sh
+# Invoke with sh verify/reproduce.sh from the directory holding this manuscript.
+set -eu
+export PYTHONOPTIMIZE=0 PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+export VECLIB_MAXIMUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+base=$PWD
+scratchroot="$base/../work/signed_cycles"
+mkdir -p "$scratchroot"
+scratch=$(mktemp -d "$scratchroot/check.XXXXXXXX")
+export TMPDIR="$scratch"
+py=${SIGNED_CYCLES_PYTHON:-/Users/maxf/miniforge3/bin/python3}
+pins() {
+  for list in PACKAGE.sha256 verify/SHA256SUMS
+  do
+    nice -n 10 shasum -a 256 -c "$list" >/dev/null
+  done
+}
+testlog() {
+  nice -n 10 "$py" -B -W error "$1.py" > "$scratch/tool.log"
+  cmp "$scratch/tool.log" "$1.log"
+  tail -1 "$scratch/tool.log"
+}
+pins
+testlog verify/impulse
+testlog verify/annulus
+testlog verify/clock
+testlog verify/bands
+testlog verify/boxes
+testlog verify/product
+testlog verify/defect
+testlog verify/constants
+for path in paper/main inputs/balance inputs/observations
+do
+dir=$(dirname "$path")
+source=$(basename "$path")
+mkdir -p "$scratch/$dir"
+cp "$dir/$source.tex" "$scratch/$dir/"
+(
+  cd "$scratch/$dir"
+  for pass in 1 2 3
+  do
+    nice -n 10 pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode "$source.tex" > build.log
+  done
+  if grep -iE '(^|[[:space:]])warning([[:space:]:]|$)|Overfull|Underfull|Missing character|undefined references' "$source.log"
+  then exit 1; fi
+  grep 'Output written' "$source.log"
+  nice -n 10 pdftotext -layout "$source.pdf" rebuilt.txt
+  nice -n 10 pdftotext -layout "$base/$dir/$source.pdf" shipped.txt
+  cmp rebuilt.txt shipped.txt
+)
+done
+pins
+echo 'PASS signed cycles pins, 8 byte-exact logs, 3 warning-free PDF text matches'
+
+===== extract_sc imports
+extract_sc/verify/annulus.py:5:import numpy as np
+extract_sc/verify/annulus.py:6:from scipy.integrate import solve_ivp
+extract_sc/verify/annulus.py:7:from scipy.interpolate import CubicSpline
+extract_sc/verify/annulus.py:8:from star import Star
+extract_sc/verify/annulus.py:9:from scipy.optimize import brentq
+extract_sc/verify/annulus.py:10:from scipy.special import roots_legendre
+extract_sc/verify/bands.py:4:import numpy as np
+extract_sc/verify/bands.py:5:from orbits import Orbit
+extract_sc/verify/bands.py:6:from scipy.special import roots_legendre
+extract_sc/verify/boxes.py:4:import numpy as np
+extract_sc/verify/boxes.py:5:from math import gcd,ceil,floor
+extract_sc/verify/boxes.py:6:from fractions import Fraction as F
+extract_sc/verify/boxes.py:7:from orbits import Orbit
+extract_sc/verify/clock.py:5:import numpy as np
+extract_sc/verify/clock.py:6:from star import Star
+extract_sc/verify/clock.py:7:from impulse import radavg,work
+extract_sc/verify/clock.py:8:from scipy.integrate import solve_ivp
+extract_sc/verify/clock.py:9:from scipy.interpolate import CubicSpline
+extract_sc/verify/clock.py:10:from scipy.optimize import brentq
+extract_sc/verify/clock.py:11:from scipy.special import roots_legendre,dawsn
+extract_sc/verify/constants.py:4:from itertools import combinations,product
+extract_sc/verify/constants.py:5:from fractions import Fraction as F
+extract_sc/verify/constants.py:6:from collections import defaultdict
+extract_sc/verify/defect.py:5:import numpy as np
+extract_sc/verify/defect.py:6:from scipy.optimize import linprog,OptimizeWarning
+extract_sc/verify/defect.py:7:from warnings import filterwarnings
+extract_sc/verify/defect.py:9:from scipy.sparse import lil_matrix
+extract_sc/verify/impulse.py:5:import numpy as np
+extract_sc/verify/impulse.py:6:from scipy.special import dawsn,roots_legendre
+extract_sc/verify/orbits.py:2:import numpy as np
+extract_sc/verify/orbits.py:3:from scipy.interpolate import CubicSpline
+extract_sc/verify/orbits.py:4:from scipy.optimize import brentq
+extract_sc/verify/orbits.py:5:from scipy.special import roots_legendre
+extract_sc/verify/orbits.py:6:from star import Star
+extract_sc/verify/product.py:5:import numpy as np
+extract_sc/verify/product.py:6:from scipy.special import roots_legendre
+extract_sc/verify/product.py:7:from itertools import permutations
+extract_sc/verify/star.py:2:import numpy as np
+extract_sc/verify/star.py:3:from scipy.integrate import solve_ivp
+extract_sc/verify/star.py:4:from scipy.optimize import brentq
+extract_sc/verify/star.py:5:from numpy.polynomial.legendre import leggauss
+===== extract_sc suspicious calls (open/subprocess/os/socket/urllib/requests/sys.path)
+none

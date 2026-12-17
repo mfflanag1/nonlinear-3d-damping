@@ -1,0 +1,38 @@
+passage_balance Theorem 8 free-packet checks; numpy 2.2.6
+== (A) two-root kernel (7) and radial law (8) vs direct work integration
+PASS A kernel (7) equals direct work on straight paths, a in {0,0.25}; radial (8) at a=0; sign of B :: max rel err 2.03e-04 over 80 sources (80 with D1>0)
+PASS A control: reversed root order disagrees with direct work :: min rel err of flipped formula 0.121
+   Lane-Emden n=3.0: xi1=6.896849 M=2.018236 e0=-0.292632 Uc=-1.292632
+PASS Lane-Emden n=3 first zero :: 6.896848619
+== (B) (45) signcoef: c_d for odd packets at the inner turn (Lane-Emden n=3.0)
+   d=0.0025  c_d=0.000044   packet at theta=1: -4.736e-10   orbit missing centre (r_min~20d): 1.332e-07
+   d=0.0050  c_d=0.000044   packet at theta=1: -1.894e-09   orbit missing centre (r_min~20d): 1.311e-07
+   d=0.0100  c_d=0.000044   packet at theta=1: -7.574e-09   orbit missing centre (r_min~20d): 1.229e-07
+   d=0.0200  c_d=0.000044   packet at theta=1: -3.027e-08   orbit missing centre (r_min~20d): 9.070e-08
+   d=0.0400  c_d=0.000044   packet at theta=1: -1.206e-07   orbit missing centre (r_min~20d): nan
+PASS B c_d > 0 for all d (one-sign integrand) :: [4.4e-05 4.4e-05 4.4e-05 4.4e-05 4.4e-05]
+PASS B c_d converges as d -> 0 (comparable to one, 0<c<=c_d<=C) :: successive rel. changes [3.00e-05 1.40e-04 5.50e-04 2.21e-03]
+PASS B control: packet away from the inner turn gives a vanishing coefficient (slope >= 1.5 in d) :: ratios [1.07e-05 4.28e-05 1.71e-04 6.84e-04 2.73e-03], slope 2.00
+PASS B control: orbits with ell = 400 d^2 Z (pericentre ~20d) give c_d reduced ~ (d/r_min)^2 :: ratios [0.003  0.003  0.0028 0.002     nan] (non-finite = no orbit with that ell in the energy range)
+== (C) free packets: enclosed mass <= C d^3, ||F(t)||_X <= C d^{5/2}, D^2 ~ n d^6 (32), Cor 11
+   test period P=38.6532, mean |x_E| on packet range 0.9122
+   d=0.040 nE=4017  max|m|/d^3=0.0001  max||F||/d^2.5=0.0000  min over visit window ||F||/d^2.5=0.0000
+   d=0.020 nE=7984  max|m|/d^3=0.0001  max||F||/d^2.5=0.0000  min over visit window ||F||/d^2.5=0.0000
+   d=0.010 nE=15918  max|m|/d^3=0.0001  max||F||/d^2.5=0.0000  min over visit window ||F||/d^2.5=0.0000
+PASS C enclosed signed mass max|m|/d^3 bounded uniformly in d :: [7.1557e-05 7.1557e-05 7.1560e-05]
+PASS C ||F(t)||_X / d^{5/2} bounded above and below at the visits (Cor 11 size) :: [2.6626e-05 2.6619e-05 2.6594e-05]
+   n=2  odd max|m|/d^3=0.0000   even-control max|m|/d^3=0.0011
+   n=4  odd max|m|/d^3=0.0000   even-control max|m|/d^3=0.0021
+   n=8  odd max|m|/d^3=0.0000   even-control max|m|/d^3=0.0042
+PASS C odd packets: enclosed mass independent of the number of packets (disjointness) :: [6.8398e-06 6.7228e-06 6.6747e-06]
+PASS C control: even (nonzero-mean) packets: enclosed mass grows ~ n :: growth x4.00 from n=2 to n=8
+   d=0.040 n=3  D^2/(n d^6)=5.0966e-09   fraction within 8d of visits=0.868   u_2/d^{3}=1.1483e-05  u_4/d^{11/4}=1.5017e-05
+   d=0.020 n=3  D^2/(n d^6)=5.0657e-09   fraction within 8d of visits=0.910   u_2/d^{3}=1.1448e-05  u_4/d^{11/4}=1.5041e-05
+   d=0.040 n=2  D^2/(n d^6)=5.0833e-09   fraction within 8d of visits=0.855   u_2/d^{3}=1.1468e-05  u_4/d^{11/4}=1.5018e-05
+   d=0.040 n=6  D^2/(n d^6)=5.1215e-09   fraction within 8d of visits=0.879   u_2/d^{3}=1.1511e-05  u_4/d^{11/4}=1.5018e-05
+PASS C D(F_{g^0})^2 / (n d^6) comparable across d and n (so D ~ d^3 sqrt T, (32), no secular growth) :: [5.0966e-09 5.0657e-09 5.0833e-09 5.1215e-09]
+PASS C the visits carry most of D^2 (phase-mixed packets add a lower-order part) :: {(0.04, 3): np.float64(0.868), (0.02, 3): np.float64(0.91), (0.04, 2): np.float64(0.855), (0.04, 6): np.float64(0.879)}
+PASS Cor 11 (paired): u_2 / d^{5/2+1/2} comparable across d, n for the free packets :: [1.1483e-05 1.1448e-05 1.1468e-05 1.1511e-05]
+PASS Cor 11 (paired): u_4 / d^{5/2+1/4} comparable across d, n for the free packets :: [1.5017e-05 1.5041e-05 1.5018e-05 1.5018e-05]
+SUMMARY: 15 PASS, 0 FAIL
+exit=0

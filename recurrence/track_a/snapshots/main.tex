@@ -1,0 +1,624 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.96in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{145566}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Signed tests from frozen stellar trajectories}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\color{ink}Frozen stellar trajectories}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\,d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\pa}{\partial}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\SO}{\mathrm{SO}(3)}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\osc}{\operatorname{osc}}
+\DeclareMathOperator*{\esssup}{ess\,sup}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\divv}{\operatorname{div}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dt}{\partial_t}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\av}{\mathop{\ooalign{$\int$\cr\hidewidth$-$\hidewidth\cr}}}
+\newcommand{\smashint}{\int_{\R^3}}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\newcommand{\PS}{\Psi}
+\newcommand{\suppp}{\operatorname{supp}}
+\begin{document}
+\thispagestyle{plain}
+{\noindent\color{ink}\sffamily\small TRACK A \hfill SNAPSHOT TESTS \quad / \quad FOR REVIEW}
+\begin{center}
+{\LARGE\bfseries Signed tests from frozen stellar trajectories}
+\end{center}
+
+\noindent
+How much can one learn from a sequence of instantaneous phase
+measurements? Starting with each measured population, propagate it for
+one unit of time in its own \emph{fixed} gravitational well. Compute
+the signed impulse of the resulting excess force along those frozen
+trajectories and the change of the resulting potential at the end.
+No derivative of the phase law enters the comparison with the
+interacting evolution. Under summable errors the potential changes
+may be added with their signs, on individual particles or against a
+fixed earlier population. The first test can rule out a first escape,
+the second decides selection of one equilibrium shape in this class.
+For launches in a small energy
+collar about a star, overlapping windows eliminate the endpoint
+measurement entirely (Theorem~\ref{th:overlap}). All observations along
+a sequence must concern the same actual orbit.
+The analysis gives no recipe for replacing that orbit by a succession
+of free steps.
+
+\section{Experiments on a fixed population}
+
+Work with a nonnegative classical solution $f_t=f(t)$ of the
+three-dimensional gravitational Vlasov--Poisson system
+\[
+ \partial_t f+v\cdot\nabla_x f+F_t\cdot\nabla_v f=0,\quad
+ U_t=-|\cdot|^{-1}*\rho_t,\quad F_t=-\nabla U_t,\quad
+ \rho_t(x)=\int f_t(x,v)\dd v .
+\]
+Assume mass $M>0$, finite height, zero first spatial moment and zero
+total momentum, no point mass, and a common compact phase box on the
+observing interval. All constants in the local estimates are uniform
+given these bounds. A later argument supplies the box from a stopped
+test. The field norm of a potential is
+$\|W\|_\HH=\|\nabla W\|_2/\sqrt{4\pi}$ and
+$E_W(x,v)=|v|^2/2+W(x)$. Write $\mathcal E$ for total energy,
+$\int f_t |v|^2/2-\|U_t\|_\HH^2/2$, with phase integration in the
+first term. It is constant by the equations and compact support.
+
+For each integer $n$ consider the frozen experiment
+\begin{equation}\label{eq:hat}
+ \hat X'_u=\hat V_u,\quad \hat V'_u=F_n(\hat X_u),\quad
+ (\hat X_0,\hat V_0)=z,\qquad 0\le u\le1 .
+\end{equation}
+Push $f_n$ forward by these maps. Let $\hat U_{n,u},\hat F_{n,u}$ be
+the Newton potential and force of the pushforward. It is the original
+$F_n$, held fixed, that drives \eqref{eq:hat}. Define
+\begin{align}
+ i_n&=\sup_{z\in\supp f_n,\ 0\le r\le1}
+  \left|\int_0^r(\hat F_{n,u}-F_n)(\hat X_u(z))\dd u\right|,
+ \label{eq:i}\\
+ P_n(x)&=\hat U_{n,1}(x)-U_n(x),\qquad
+ a_n=\sup_{x\in\supp\rho_n} (P_n(x))_+ .\label{eq:p}
+\end{align}
+Only occupied particles are used for the impulse. It is important to
+keep all partial times. The endpoint test $a_n$ is one sided and uses
+the \emph{earlier} population. Both quantities are computed from $f_n$
+alone. Put
+\begin{equation}\label{eq:cost}
+ \PS_C(a)=a\exp\{C\sqrt{C^2+\log_+(1/a)}\}\quad(a>0),
+ \qquad \PS_C(0)=0,\quad C\ge1 .
+\end{equation}
+This is increasing and is $O_\gamma(a^\gamma)$ at zero for every
+$0<\gamma<1$. We will choose a fixed sufficiently large $C$.
+
+\begin{theorem}[Window accuracy and quietness]\label{th:one}
+For each complete observing window the actual particles started at
+$z$ at time $n$ satisfy
+\begin{align}
+ &\sup_{u,z}\big(|X_{n+u}-\hat X_u|+|V_{n+u}-\hat V_u|\big)\nonumber\\
+ &\quad+\sup_{0\le u\le1}
+ \big(\|U_{n+u}-\hat U_{n,u}\|_\infty+
+                 \|F_{n+u}-\hat F_{n,u}\|_\infty\big)
+ \le C\PS_C(i_n) .\label{eq:couple}
+\end{align}
+Here and throughout, suprema over particles refer to the initial
+support in the indicated window. Along a sequence of windows within
+the common bounds,
+\begin{equation}\label{eq:quiet}
+ i_n\longrightarrow0\quad\Longleftrightarrow\quad
+ \sup_{0\le u\le1}\|F_{n+u}-F_n\|_\infty\longrightarrow0 .
+\end{equation}
+\end{theorem}
+
+The estimate allows cancellation of a varying force inside each
+impulse, down to the displayed subpower loss. In particular one may
+have a proof of summability by an estimate $i_n=O(n^{-1-\alpha})$
+for any $\alpha>0$ without an integrable bound on the absolute force
+in \eqref{eq:i}.
+
+\subsection*{Comparison of trajectories}
+
+We include the kernel estimates. The fixed bounds imply uniform
+density and force bounds for the true orbit, and also for the frozen
+experiments by preservation of phase volume and bounded velocity
+change in \eqref{eq:hat}. Suppose two populations of this type are
+coupled with spatial displacements at most $b$. For $0<b\le1/2$
+the potentials differ by at most $C b$ in sup norm, by the inequality
+\[
+ \left||x|^{-1}-|y|^{-1}\right|
+ \le \tfrac12 |x-y| (|x|^{-2}+|y|^{-2}).
+\]
+For the forces, remove the pairs having either radius at most $2b$
+from the evaluation point. Both radii there are at most $3b$.
+The cost is $C b$ by the density bounds. The remaining kernel
+difference is at most $C b |x|^{-3}$ with $x$ either displacement
+from the evaluation point. This costs $C b(1+|\log b|)$ by radial
+integration up to unit radius and the mass bound beyond. The same
+estimates apply when moving the evaluation point. For larger $b$ use
+the uniform bounds. Write $\mu(0)=0$ and
+$\mu(b)=b(1+\log_+(1/b))$ for $b>0$.
+
+\begin{proof}[Proof of Theorem~\ref{th:one}, comparison]
+Let $d(u)$ and $v(u)$ be the supremum errors in position and velocity.
+Subtract the integrated equations, inserting the frozen experiment's
+force at the frozen position. With $a=i_n$ the preceding bounds give
+\begin{equation}\label{eq:osg}
+ v(u)\le a+C_0\int_0^u\mu(d(s))\dd s,\qquad
+ d(u)\le au+C_0\int_0^u(u-s)\mu(d(s))\dd s .
+\end{equation}
+For $0<a\le1/2$ put $L=1+\log(1/a)$. Then
+$\mu(b)\le L b+a$ for all $b$ since $b\log(a/b)\le a/e$ when $b<a$.
+Thus $d(u)\le C_1 a\cosh(\sqrt{C_0 L}\,u)$, by iterating the
+positive Volterra inequality using
+$\int_0^u(u-s)s^j\dd s=u^{j+2}/((j+1)(j+2))$. The bounded remainder
+vanishes by the factorial. Use the first inequality and the kernel
+bounds to get \eqref{eq:couple}, increasing $C$ to absorb $1+L$.
+If $a=0$ pass to the limit from above. The remaining range follows
+from uniform bounds. This comparison does not presume a Lipschitz
+constant for the actual force uniform in time.
+\end{proof}
+
+\subsection*{Testing only occupied trajectories}
+
+\begin{proof}[Proof of Theorem~\ref{th:one}, quietness]
+For the reverse implication subtract $F_n(X_{n+u})$ in the true
+equation. This gives \eqref{eq:osg} with $a$ replaced by the force
+error on the right of \eqref{eq:quiet}. Thus the populations stay
+close, their fields are uniformly close, and \eqref{eq:i} tends to zero.
+
+For the forward direction there is a useful exact identity for every
+$0\le u\le1$. Energy conservation and Poisson pairing give
+\begin{equation}\label{eq:partial}
+ \tfrac12\|U_{n+u}-U_n\|_\HH^2
+ =\int f_n(z)\big[E_{U_n}(X_{n+u},V_{n+u})-E_{U_n}(z)\big]\dd z .
+\end{equation}
+Indeed the kinetic change is half the difference of the squared field
+norms. The potential change in this integral is
+$-(U_n,U_{n+u}-U_n)_\HH$. The integrand in brackets is bounded by
+$C\PS_C(i_n)$ by \eqref{eq:couple}, since frozen energy is exactly
+constant in \eqref{eq:hat}. Thus the $L^2$ force changes tend to zero.
+All fields have the common spatial modulus above and a common
+$O(|x|^{-2})$ tail, so this convergence is uniform in space.
+\end{proof}
+
+\section{Accumulating the signed work}
+
+Use exact individual labels $z$ transported from a common launch time.
+Write $z_n=(X_n(z),V_n(z))$ and
+$y_n(z)=\hat X_1(z_n)$ for its predicted endpoint from \eqref{eq:hat}.
+Put
+\[
+ S_{p,q}(x)=\sum_{n=p}^{q-1}P_n(x),\qquad
+ L_{p,q}(z)=\sum_{n=p}^{q-1}P_n(y_n(z)),\qquad
+ R_{p,q}=\sum_{n=p}^{q-1}\PS_C(i_n).
+\]
+The second sum uses the very same particle at every step. No particle
+matching is needed for the first sum.
+
+\begin{proposition}[Fixed and moving observations]\label{prop:sum}
+Whenever all indicated windows are available,
+\begin{align}
+ \|U_q-U_p-S_{p,q}\|_\infty&\le C R_{p,q},\label{eq:euler}\\
+ \sup_z|E_{U_q}(z_q)-E_{U_p}(z_p)-L_{p,q}(z)|
+ &\le C R_{p,q} .\label{eq:lag}
+\end{align}
+Also $\sup_x(P_n(x))_+=a_n$.
+\end{proposition}
+\begin{proof}
+The first estimate telescopes \eqref{eq:couple}. For the second use
+conservation of $E_{U_n}$ along \eqref{eq:hat}, then replace the
+predicted velocity and position by the true ones at cost
+$C\PS_C(i_n)$ by bounded speeds and forces. Replacing $\hat U_{n,1}$
+by $U_{n+1}$ has the same cost. Sum these estimates.
+Off $\supp\rho_n$ the change of potential has
+$\Delta P_n=4\pi\hat\rho_{n,1}\ge0$ and it tends to zero at infinity.
+The maximum principle on bounded truncations proves the assertion.
+The sign is that of the \emph{increase} of the negative potential.
+\end{proof}
+
+\subsection*{A first loss of the negative energy margin}
+
+Let $f_*=c_*(e_0-E_{U_*})_+^k$ be an isotropic compact Lane--Emden star,
+$1<k<7/2$, $e_0<0$. Assume a fixed initial box, stellar mass, the center
+and momentum constraints and sufficiently small $\|f_0-f_*\|_\infty$.
+Start with $E_{U_0}\le-2d$ on the support where $0<2d<|e_0|$.
+Let $\tau$ be the first time the maximum occupied instantaneous energy
+reaches $-d$, or infinity if there is no such time. Assume a global
+classical solution compact on bounded times.
+
+\begin{theorem}[A signed confinement criterion]\label{th:conf}
+There are constants $C,\eta>0$ depending on the star, initial box
+and $d$ with the following property. Fix an integer $K\ge0$ before
+the smallness threshold. It suffices to have
+\begin{equation}\label{eq:pre}
+ \sup_{\substack{q\in\mathbb Z\\K<q<\tau}}
+ \left(C R_{K,q}+\sup_z (L_{K,q}(z))_+\right)\le\eta .
+\end{equation}
+Then $\tau=\infty$ and the entire solution stays in a common compact
+box independent of its tolerance. The more restrictive test
+\begin{equation}\label{eq:single}
+ \sum_{n\ge K,\ n+1<\tau}\left[C\PS_C(i_n)+a_n\right]\le\eta
+\end{equation}
+uses only separate snapshots and implies \eqref{eq:pre}. In the case
+of \eqref{eq:single} the field converges in the original frame to a
+stationary force and each particle's instantaneous energy converges.
+\end{theorem}
+
+\begin{proof}
+For completeness, the box needed \emph{before} $\tau$ follows without
+any assumption on future supports. As occupied speeds are bounded by
+$\sqrt{2\|U_t\|_\infty}$, the transported height and kernel splitting give
+\[
+ \|\rho_t\|_\infty\le C\|U_t\|_\infty^{3/2},
+ \qquad \|U_t\|_\infty\le C M^{2/3}\|\rho_t\|_\infty^{1/3}.
+\]
+Thus the densities and velocities are uniformly bounded.
+Theorem~1.2 of \cite{LMR} gives $L^1$ proximity to the star up to
+translation. Use population $4\pi f$, which has the required height,
+initial energy upper tolerance and $L^1$ proximity by the initial box.
+The energy law of the star is continuous and strictly decreasing below
+the negative cutoff. Uniform density bounds convert this into uniform
+potential and force proximity by splitting the kernels. Outside a
+fixed radius about the translate the potential exceeds $-d$, excluding
+support. The first moment then bounds the translate and makes it
+$o(1)$ as the launch tolerance tends to zero. This proves the common
+bounds and proximity in the original frame before $\tau$.
+
+On any interval of fixed length before $\tau$, instantaneous energies
+change by $o(1)$ uniformly, since along actual particles
+$\dot E_{U_*}=v\cdot(F_t-F_*)$ and $\|U_t-U_*\|_\infty=o(1)$.
+Apply this on $[0,K+1]$, first stopping at a putative earlier loss.
+Thus $\tau>K+1$ by continuity and smallness. For arbitrary $t<\tau$
+use \eqref{eq:lag} on $[K,\lfloor t\rfloor]$ and the same fixed-length
+estimate on the final fraction. All increases are at most $\eta+o(1)$
+for $C$ sufficiently large. Take $\eta<d/3$ and then choose launch
+smallness. Continuity on the transported compact set excludes a
+first loss.
+
+By Proposition~\ref{prop:sum}, \eqref{eq:single} implies
+\eqref{eq:pre}. Moreover both $U_{n+1}(x)-U_n(x)$ at every fixed $x$
+and the individual increments of instantaneous energies at integers
+have positive parts bounded by $a_n+C\PS_C(i_n)$. Both sequences
+are bounded below. Thus they converge pointwise by subtracting a
+summable majorant of the positive increments. Uniform spatial
+convergence of potentials and forces follows at integers by compactness
+as in Theorem~\ref{th:one}. For the gradients the $O(|x|^{-2})$ tail
+also gives global $L^2$ convergence. The quietness equivalence extends
+this to all times. Within a unit interval the energy in $U_n$ changes
+by at most the speed bound times $\sup_u\|F_{n+u}-F_n\|_\infty$ and
+the potential changes uniformly by a vanishing amount. Thus particle
+energies converge for each initial point. This argument with one-sided
+summation gives no uniform rate of convergence over the labels.
+Stationary realization follows below.
+\end{proof}
+
+In particular a bound
+$i_n+a_n\le A(1+n)^{-1-\alpha}$ for every complete window before
+loss, with $A,\alpha>0$ uniform, suffices. First choose any
+$\gamma\in(1/(1+\alpha),1)$ in \eqref{eq:cost}, then a sufficiently
+late fixed $K$ and finally the launch tolerance. The same reasoning
+applies to dyadic means of the nonnegative quantities up to each
+truncated block, by concavity of the power $\gamma$.
+
+
+\section{Overlapping measurements remove the endpoint test}\label{sec:overlap}
+
+For launches near the star the following is a stronger practical
+criterion. Only one signed scalar work measurement on each overlapping
+interval is required. A sufficient version uses only the frozen
+experiment at integer times and discards \eqref{eq:p} entirely.
+
+\begin{theorem}[One measurement per snapshot]\label{th:overlap}
+Fix the star and initial box as in Theorem~\ref{th:conf}. There are
+$\delta>0$, an integer $H\ge3$, and constants $C,\eta>0$ with the
+following property. Start with the same mass, center, momentum and
+smallness conditions, replacing the initial energy condition by
+\begin{equation}\label{eq:collar}
+ E_{U_0}\le e_0+\delta\quad\text{on }\supp f_0 .
+\end{equation}
+Let $\tau_*$ be the first time that \emph{any} initial particle's
+instantaneous energy has changed in absolute value by $\delta$, with
+the value infinity allowed. For $n\ge1$ with $n+H<\tau_*$ put
+\begin{align}
+ Q_n&=\sup_{z\in\supp f_n,\ -1\le u\le H}
+ \big|E_{U_n}(X_{n+u},V_{n+u})-E_{U_n}(z)\big|,
+                                                     \label{eq:mat}\\
+ I_n&=\sup_{z\in\supp f_n,\ -1\le u\le H}
+ \left|\int_0^u (\hat F_{n,r}-F_n)(\hat X_r(z))\dd r\right|.
+                                                     \label{eq:frozenlong}
+\end{align}
+Here the first path is the true trajectory starting at $z$ at time
+$n$. The second uses the frozen experiment \eqref{eq:hat} extended
+to the indicated times, including one unit backwards. For any fixed
+integer $K\ge1$ and sufficiently small launch tolerance depending
+also on $K$, \emph{either} condition
+\begin{equation}\label{eq:onecost}
+ \sum_{n\ge K,\ n+H<\tau_*} Q_n\le\eta
+ \qquad\text{or}\qquad
+ \sum_{n\ge K,\ n+H<\tau_*}\PS_C(I_n)\le\eta
+\end{equation}
+implies $\tau_*=\infty$. The entire star stays in a common compact box.
+The force converges uniformly and in $L^2$ to a stationary force in the
+original frame. Energies in the instantaneous and limiting potentials
+converge uniformly over all occupied labels.
+
+In particular, for any fixed $A,\alpha>0$, it suffices that
+$\sum_{N\le n<2N,\ n+H<\tau_*} I_n\le A N^{-\alpha}$ on dyadic blocks.
+The same holds for $Q_n$. The launch threshold then depends on
+$A,\alpha$. No smallness of $A$ is needed.
+\end{theorem}
+
+\paragraph{Proof strategy.}
+The material reading $Q_n$ is a signed integral of
+$v\cdot(F_t-F_n)$, maximized over partial intervals \emph{after}
+integration. On an overlap it controls the difference $U_{n+1}-U_n$
+along every particle track. We must compare values on different
+tracks, including the least populated ones. For this purpose we prove
+that they visit a common ball and that each point in the ball can be
+joined to all nearby points by short particle tracks. Both facts hold
+up to the proposed first loss.
+
+\begin{proof}
+Write $M_*(r)$ for the stellar enclosed mass and let
+\[
+ E_{\rm circ}(r)=U_*(r)+\tfrac12 r U_*'(r),\qquad
+ E_{\rm circ}'(r)=\frac{M_*(r)+rM_*'(r)}{2r^2}>0\quad(r>0).
+\]
+At the surface $R_*$ one has $E_{\rm circ}(R_*)>e_0$.
+First choose $r_b<R_*$ with $E_{\rm circ}(r_b)>e_0$.
+Since $U_*(r_b)<e_0$, choose $\delta,v_b>0$ with
+\begin{equation}\label{eq:radii}
+ e_0+3\delta<0,\quad E_{\rm circ}(r_b)>e_0+5\delta,\quad
+ U_*(r_b)+v_b^2/2<e_0-5\delta .
+\end{equation}
+
+Before $\tau_*$ all occupied energies are at most $e_0+2\delta<0$.
+The box and stability argument of Theorem~\ref{th:conf} applies with
+this upper bound. It uses only negativity to obtain the speed and
+density bounds and then the spatial box. Denote common radius, speed
+and acceleration bounds by $R,V,A_0$ respectively. Uniform differences
+of potential and force from the centered star are $o(1)$ as the launch
+tolerance decreases, independently of $\tau_*$. On any time interval
+of fixed length the changes of instantaneous energy are $o(1)$,
+by comparison with $E_{U_*}$ as above. This also makes $\tau_*$
+larger than any prescribed fixed initial length for sufficiently small
+launches.
+
+\smallskip\noindent\emph{Every core velocity used below is occupied.}
+Consider the compact phase cylinder
+$\mathcal C=\{|x|\le r_b,\ |v|\le v_b\}$.
+Every occupied point in $\mathcal C$ before $\tau_*$ has instantaneous
+energy at most $e_0-4\delta$. Its launch energy is therefore at most
+$e_0-3\delta$, and its stellar launch energy at most $e_0-2\delta$.
+It follows by transport and launch smallness that the value of $f_t$
+there is at least $c_*(2\delta)^k/2$. The cylinder is filled at launch.
+For each fixed point of the cylinder, continuity in time precludes
+passing from this lower bound to zero. Thus the whole cylinder stays
+filled. This argument uses the first loss of \emph{absolute} energy
+control. An upper bound alone would not justify this step.
+
+\smallskip\noindent\emph{No permanently exterior particle before the stop.}
+At $r=|X_t|\ge r_b$,
+\[
+ r''=\frac{|V_t|^2-(r')^2}{r}+\frac{X_t}{r}\cdot F_t(X_t)
+ \le \frac{2(e_0+2\delta-E_{\rm circ}(r))}{r}+o(1)
+ \le -c_b<0
+\]
+by \eqref{eq:radii} and $r\le R$. A trajectory staying outside for
+more than $2V/c_b$ would violate $|r'|\le V$. Choose $H>2+2V/c_b$
+independently of the launch threshold. This also handles orbits nearly
+circular at the largest allowed angular momentum.
+
+\smallskip\noindent\emph{Controlling the switch of reference well.}
+For consecutive available readings let $W_n=U_{n+1}-U_n$.
+For any one trajectory and any $a,b\in[n,n+H]$ the two definitions
+in \eqref{eq:mat}, applied at $n$ and $n+1$, give
+\begin{equation}\label{eq:oscW}
+ |W_n(X_b)-W_n(X_a)|\le 2(Q_n+Q_{n+1}).
+\end{equation}
+Indeed take the difference between the increments of the two frozen
+energies on this trajectory. The kinetic increments cancel exactly.
+
+For $|x|\le r_b$ every $|v|\le v_b$ can be used at time $n$.
+At a fixed small positive delay $h<1$ the endpoint is
+$x+hv+e(v)$ with $|e(v)|\le A_0 h^2/2$. Choose $A_0 h<v_b$.
+For $|y-x|\le h v_b/2$ the continuous map
+$v\mapsto (y-x-e(v))/h$ maps the closed velocity ball to itself.
+Brouwer gives an occupied path joining $x$ to $y$.
+Subdivide any segment in the spatial core into a bounded number of
+such steps, resetting the starting time to $n$ for each step since
+$W_n$ is a single spatial function. By \eqref{eq:oscW} its oscillation
+on the core is at most $C(Q_n+Q_{n+1})$.
+Every position in $\supp\rho_n\cup\supp\rho_{n+1}$ lies on an
+occupied trajectory reaching the core within $[n,n+H]$ by the
+exterior inequality. Thus the same oscillation bound holds on
+this union.
+
+Outside the union $W_n$ is harmonic and tends to zero at infinity.
+The minimum and maximum on the union straddle zero. Indeed, if both
+were strictly positive, the minimum principle and the strong minimum
+principle would give strict positivity throughout the unbounded
+component of the complement. But on every surrounding sphere the
+mean is zero by the Newton shell formula and equal mass. The negative
+case follows by negation. Applying the maximum principle again yields
+\begin{equation}\label{eq:switch}
+ \|U_{n+1}-U_n\|_\infty\le C_b(Q_n+Q_{n+1}).
+\end{equation}
+No bound on the variation of a velocity derivative, no lower bound on
+the mass of an exterior particle and no regularity of the spatial
+boundary entered this estimate.
+
+\smallskip\noindent\emph{Closing the stopping argument.}
+For every full switch the instantaneous energy change of each particle
+is at most $Q_n+C_b(Q_n+Q_{n+1})$. Sum from $K$ up to the last switch
+with both readings available by the observation time $T<\tau_*$.
+The remaining interval has length at most $H+2$ and the initial
+interval length $K$. These changes together are $o(1)$ uniformly by
+the fixed-length comparison, including when there is no full switch.
+The resulting bound is
+\[
+ \sup_z |E_{U_T}(z_T)-E_{U_0}(z)|
+ \le (1+2C_b)\sum_{n\ge K,\ n+H<\tau_*} Q_n+o(1).
+\]
+The comparison proof of \eqref{eq:couple} works on $[-1,H]$ with
+constants depending on the fixed $H$, using velocity reversal on
+negative times. Conservation of energy along each frozen path therefore
+gives $Q_n\le C_H\PS_C(I_n)$.
+Choose $\eta$ sufficiently small for either test, then reduce launch
+tolerance. Continuity of the maximum over the initial support excludes
+$\tau_*<\infty$. Finally the dyadic assertion follows by taking
+$1/(1+\alpha)<\gamma<1$ and using
+$\sum_{N\le n<2N}\PS_C(I_n)\le C_\gamma N^{1-\gamma}
+(\sum_{N\le n<2N} I_n)^\gamma$ on the available indices, filling
+unavailable terms with zero.
+
+\smallskip\noindent\emph{Selection and individual energies.}
+By \eqref{eq:switch} the integer potentials converge uniformly to
+some $U_\infty$. The integer forces converge uniformly and in $L^2$ by
+compactness. For every partial unit window, \eqref{eq:partial} gives
+$\|U_{n+u}-U_n\|_\HH^2\le 2M Q_n$.
+Thus all times have the same limiting force by compactness. Its
+stationary realization follows by time averaging as in the next section.
+The energy of every particle evaluated in $U_\infty$ converges with
+error at most $C\sum_{m\ge n}Q_m$ on $[n,n+1]$, by the switch sum
+and \eqref{eq:mat} for the incomplete block. Instantaneous energies
+also converge uniformly since $U_t\to U_\infty$ uniformly.
+\end{proof}
+\section{A scalar alternative up to rigid motions}
+
+We return to any one solution with the stated all-time bounds, for
+example from \eqref{eq:pre}. Assume
+\begin{equation}\label{eq:R}
+ R_{0,\infty}<\infty .
+\end{equation}
+This is automatic \emph{after} the confinement conclusion of
+Theorem~\ref{th:conf} under its test, since the prefix is finite.
+For $g\in\SO$ write $gU(x)=U(g^{-1}x)$. Use
+\[
+ d_{\rm rot}(p,q)=\min_{g\in\SO}\|gU_q-U_p\|_\HH,\qquad
+ d(p,q)=\inf_{y,g}\|(gU_q)(\cdot-y)-U_p\|_\HH .
+\]
+Define the signed measurement
+\begin{equation}\label{eq:detector}
+ \mathcal A(p,q)=\min_{g\in\SO}
+ \int \rho_p(x)\big[(gU_p)(x)-U_p(x)+(gS_{p,q})(x)\big]\dd x .
+\end{equation}
+The same rotation is used on the accumulated prediction for the entire
+interval. It may be changed for the next pair.
+
+\begin{theorem}[A conditional decision on one orbit]\label{th:decision}
+Under \eqref{eq:R}, uniformly for integers $q>p\to\infty$,
+\begin{equation}\label{eq:decision}
+ d_{\rm rot}(p,q)^2=2\mathcal A(p,q)+o(1),\qquad
+ d(p,q)\asymp d_{\rm rot}(p,q).
+\end{equation}
+Consequently a nonpositive late limsup of \eqref{eq:detector} is
+equivalent to convergence in shape to a stationary field. A positive
+late limsup is equivalent to two unbounded sequences with a strictly
+positive force gap modulo arbitrary fresh rigid motions. Both assertions
+concern all real observing times in the original problem.
+The limiting field has a bounded weak stationary realization. In the
+positive-gap case at least two different stationary shapes occur as
+subsequential limits.
+\end{theorem}
+
+\begin{proof}
+First consider any sequence $n\to\infty$ of integers. The forces and
+potentials admit a convergent subsequence by the uniform bounds.
+By \eqref{eq:quiet} successive unit oscillations tend to zero, so one
+can choose lengths tending to infinity on which the whole field stays
+close to the chosen limit. Explicitly, if $e_n$ is the supremum of all
+unit oscillations from $n$ on, use
+$\lfloor\min(\sqrt n,e_n^{-1/2})\rfloor$ units, ignoring the second
+term at zero. The triangle inequality gives uniform force convergence
+on these intervals. Uniform tails upgrade this to convergence in
+$L^2$. A weak star subsequential limit of the time averages of the
+populations is bounded, compactly supported, nonnegative and has the
+same mass, first moment and momentum. Testing the transport equation
+against a compact $C^1$ phase test, the boundary term divided by the
+length goes to zero, and the force can be replaced by the limiting
+one. Poisson passes by linearity. This proves stationary realization.
+
+The virial identity with $I(t)=\int |x|^2\rho_t\dd x$ gives
+\begin{equation}\label{eq:vir}
+ I''=4\mathcal E+\|U_t\|_\HH^2 .
+\end{equation}
+Indeed the interaction term in $I''$ is
+$2\int x\cdot F_t\rho_t=-\|U_t\|_\HH^2$ by symmetrization, and the
+kinetic term is four times kinetic energy. The derivative $I'$ is
+bounded. Averaging over the preceding long windows shows that every
+late limit has squared field norm $-4\mathcal E$. Hence
+$\|U_n\|_\HH^2\to-4\mathcal E$ on the whole sequence. Poisson pairing gives
+\begin{equation}\label{eq:polar}
+ \|gU_q-U_p\|_\HH^2=\|U_q\|_\HH^2-\|U_p\|_\HH^2+
+              2\int\rho_p(gU_q-U_p)\dd x .
+\end{equation}
+The error from replacing $U_q$ on the right inside the pairing by
+$U_p+S_{p,q}$ is at most $2CM R_{p,q}$ by \eqref{eq:euler},
+uniformly in $g$. This proves the first formula.
+
+For the second, large translations give a uniform positive lower
+bound by compactness of the gradients, their nonzero norms and uniform
+decay of their correlations at infinity. For bounded translations,
+testing the density difference against a cutoff of $x$ on the common
+ball shows $M|y|\le C\|(gU_q)(\cdot-y)-U_p\|_\HH$ by Poisson duality.
+Translation back costs at most $C|y|$ in field norm since the Hessians
+are bounded in $L^2$ by Poisson. This proves the comparison.
+Quietness permits replacing real times by integers at vanishing cost.
+Compactness and the triangle inequality for distances between rotation
+orbits give the two alternatives. A zero distance between limits with
+both centers fixed requires agreement up to rotation.
+\end{proof}
+
+\paragraph{A one-sided variant.}
+One can replace $\mathcal A$ by the infimum over rotations of the
+maximum positive value of its bracket on $\supp\rho_p$.
+Indeed the latter controls $\mathcal A$ from above after multiplication
+by $M$. Conversely, if $d_{\rm rot}\to0$, the associated differences of
+potentials tend uniformly to zero by compactness and their normalization
+at infinity. Use \eqref{eq:euler}. This version does not require knowing
+the conserved energy. For the average version the finite-interval error
+in \eqref{eq:decision} is explicitly at most
+$|\|U_q\|_\HH^2-\|U_p\|_\HH^2|+2CM R_{p,q}$.
+
+\paragraph{What the tests leave open.}
+Condition \eqref{eq:pre} checks only a positive upper budget on the
+signed work of the actual labels from the fixed start $K$.
+It does not imply that every moving sum has a vanishing tail.
+The stronger \eqref{eq:single} uses no label matching across snapshots
+and forces convergence. In \eqref{eq:decision} complete late cycles
+and all intervening times must be considered. A bounded series of
+partially cancelling increments need not be Cauchy.
+
+The tests require dynamics. In particular, \eqref{eq:R} is not
+known for arbitrary small launches. An orbit can fail it even without
+an isolated large impulse. A uniformly moving nontrivial orientation
+may have no quiet windows in the original frame. A failure of the
+sufficient budget is not a negative example. The sign test is a
+reduction under stated hypotheses and supplies no orbit with positive
+limsup.
+
+\begin{thebibliography}{9}
+\bibitem{LMR} M.~Lemou, F.~M\'ehats and P.~Rapha\"el,
+\emph{Orbital stability of spherical galactic models},
+Invent. Math. \textbf{187} (2012), 145--194.
+Numbering as in \href{https://arxiv.org/abs/1007.4095}{arXiv:1007.4095}.
+\end{thebibliography}
+\end{document}

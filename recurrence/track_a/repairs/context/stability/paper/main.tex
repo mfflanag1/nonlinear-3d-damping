@@ -1,0 +1,421 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.00in,headheight=14pt]{geometry}
+\usepackage{booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathrsfs,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15566B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\color{ink}Optimal orbital error}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\begin{document}
+
+\newcommand{\rd}{\rho_0}
+\newcommand{\vv}{v_\perp}
+
+\newcommand{\fn}{f_{\rm in}}
+\newcommand{\fo}{f_{\rm out}}
+
+\newcommand{\Sph}{\mathbb S^2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathscr H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\tot}{\mathrm{tot}}
+\newcommand{\Fout}{F_{\mathrm{out}}}
+\newcommand{\Fin}{F_{\mathrm{in}}}
+\newcommand{\diff}{\mathcal D}
+\newcommand{\vol}{\mathcal V}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\dl}{\,d\!}
+\newcommand{\J}{\mathcal J}
+\newcommand{\Rho}{\varrho}
+\newcommand{\hh}{\mathsf h}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\fsh}{f_*^{\#}}
+\newcommand{\ds}{\mathfrak d}
+\newcommand{\ms}{\mathfrak m}
+\newcommand{\norm}[1]{\left\|#1\right\|_{\mathcal D}}
+\newcommand{\ip}[2]{\left\langle#1,#2\right\rangle_{\mathcal D}}
+\hypersetup{pdftitle={A sharp orbital stability bound from partial phase information}}
+\begin{center}
+{\color{ink}\LARGE\bfseries A sharp orbital stability bound\\[3pt]
+ from partial phase information\par}
+\vspace{8pt}
+{\large A joint estimate for force error and distant mass\par}
+\vspace{6pt}
+{\small Research manuscript for verification \quad $\cdot$ \quad December 2026\par}
+\end{center}
+\begin{abstract}
+Under the constraints of \cite{C}, Theorem 4, we quantify the
+orbital stability of an isotropic polytrope. The sharp force
+coefficient involves the largest eigenvalue of the compact
+Antonov response after removing translations. The estimate
+holds at all times. We attain its force endpoint at prescribed
+observation times by initially $C^1$-small data in a common
+compact set. This is a statement about optimal size, with no
+claim of perpetual oscillation for those data.
+\end{abstract}
+
+\section{Statement}
+Use the attractive Vlasov--Poisson system
+$\partial_t f+v\cdot\nabla_x f-\nabla U_f\cdot\nabla_v f=0$,
+$U_f=-|\cdot|^{-1}*\rho_f$, $\rho_f=\int f\,dv$.
+Take a unit mass compact centered star
+\[
+ f_*=A_*(e_*-e)_+^k,\qquad e=|v|^2/2+U_*(x),\qquad
+ e_*<0,\qquad 1<k<7/2 .
+\]
+Let $a=A_* z^k$, $z\downarrow0$, and let $\mathcal P$
+be a fixed finite set of powers $p>1$ excluding $1+1/k$.
+Consider any nonnegative compact classical data with stellar
+mass, stellar energy $\HH=\int |v|^2 f/2-\int|\nabla U_f|^2/(8\pi)$,
+and
+\begin{equation}\label{data}
+ |\{f>y\}|=|\{f_*>y\}|\quad(y\ge a),\qquad
+ \int f^p=\int f_*^p\quad(p\in\mathcal P).
+\end{equation}
+The phase measure is $dx\,dv$.
+Write $\omega=(d/dE)|\{e<E\}|$ at $E=e_*$.
+Use the positive number of \cite[Section 7]{C},
+\[
+ B=\frac12\left(\|1-t^{1/k}\|_{L^2(0,1)}^2
+              -\min_H\|H\|_{L^2(0,1)}^2\right),
+ \qquad \int_0^1 p t^{p-1}H(t)\dd t=\frac1{kp+1}
+                  \quad(p\in\mathcal P\cup\{1\}),
+\]
+where the minimum is over nonnegative nonincreasing functions
+with these moments.
+
+Equip $\mathcal D=\dot H^1(\R^3)$ with norm
+$\norm h=\|\nabla h\|_2$. Define the operator $K$ by
+\begin{equation}\label{K}
+ \ip h{K g}=4\pi\int p_*(e)(h-\Pi h)(g-\Pi g)\,dx\,dv,
+ \qquad p_*(e)=kA_*(e_*-e)_+^{k-1},
+\end{equation}
+where $\Pi$ is conditional averaging at fixed $e$. Set
+$\mathcal T=\spn\{\partial_i U_*:1\le i\le3\}$
+and $\kappa=\|K|_{\mathcal T^\perp}\|$ in $\mathcal D$.
+Then $0<\kappa<1$. Indeed $K$ is positive compact by local
+Rellich compactness, bounded velocities and projection contraction.
+By \cite[Proposition 3.6]{LMR}, $I-K\ge0$ with kernel $\mathcal T$
+(use $4\pi f_*$ in their convention). A nonconstant smooth radial
+test on the star gives positive variance and is orthogonal
+to the kernel.
+
+\begin{theorem}\label{main}
+For any $R_z\to\infty$, set
+\[
+ \ds(f)=\inf_y \norm{U_f-U_*(\cdot-y)},\qquad
+ \ms_R(f)=\inf_y\int_{|x-y|>R} f\,dx\,dv .
+\]
+For every family as above, uniformly in all observation times,
+\begin{equation}\label{joint}
+ \frac{\kappa^{-1}-1}{8\pi}\ds(f)^2
+         + |e_*|\ms_{R_z}(f)
+ \ \le\ \omega a z^2\big(B+o(1)\big).
+\end{equation}
+Both coefficients are sharp. The mass endpoint uses the examples
+of \cite[Theorem 4]{C}. For the force endpoint, given any sequence
+of finite observation times $T_n\ge0$, one can choose
+$z_n\downarrow0$ and initial data satisfying the constraints,
+with zero first spatial moment, momentum and spin, such that
+the first term alone attains equality asymptotically at $T_n$.
+These distributions converge in phase $C^1$ to $f_*$ uniformly
+through $[0,T_n]$, with common compact phase support on these
+intervals and connected open positive set.
+\end{theorem}
+
+The upper bound is static and uses only conserved quantities,
+hence applies at every time of the global classical flow.
+The distance in \eqref{joint} is the force distance modulo
+rigid motions because the reference is spherical. It does not
+compare two samples of the same solution.
+
+\section{Testing the energy in a different potential}
+Let $W=U_*+h$ with $\norm h+\|h\|_\infty=o(1)$, continuous
+and decaying. Write $A_W(E)=|\{|v|^2/2+W<E\}|$, $q_W=A_W^{-1}$
+from volume zero up to a fixed neighborhood of
+$s_b=A_{U_*}(e_*)$. These functions are used only at uniformly
+negative energy. Put
+\[
+ L(W)=\int_0^{s_b}q_W(s)\fsh(s)\dd s
+                         +\frac1{8\pi}\norm W^2 ,
+\]
+where $\fsh$ is decreasing rearrangement by phase volume.
+We provide the expansion since our amplified test potential
+need not have nonnegative Poisson density.
+
+\begin{lemma}\label{exp}
+As $h$ tends to zero in the two norms above,
+\[
+ L(U_*+h)=\HH_*+\frac1{8\pi}\ip h{(I-K)h}
+                                           +o(\norm h^2).
+\]
+\end{lemma}
+\begin{proof}
+Let $V=U_*+\tau h$, $0\le\tau\le1$ and $0<s<s_b$.
+Write $D_s(V)$ for the sublevel of $e_V=|v|^2/2+V$ of
+volume $s$. Its boundary energy $q=q_V(s)$ is differentiable
+in $\tau$ by differentiating the volume integral of
+$(q-V)_+^{3/2}$, with
+\[
+ \partial_\tau q=\bar h_s=
+       \int w_s h\,dx\big/\int w_s\,dx,\qquad
+ w_s=4\pi\sqrt 2(q-V)_+^{1/2}.
+\]
+The denominator is positive at every such $s$.
+The derivative of $\int_{D_s(V)}e_V$ is
+$\int_{D_s(V)}h$ by the fixed volume, equivalently by
+differentiating $sq-\int(q-e_V)_+$. Differentiating again
+by the velocity formula gives $-\int w_s(h-\bar h_s)^2dx$.
+These variances are bounded by $C\norm h^2$ since all weights
+are uniformly bounded on a common ball. Their difference from
+the corresponding variances with the stellar weight is
+$o(\norm h^2)$ after integration against $-d\fsh(s)$.
+Indeed $|q_V(s)-q_{U_*}(s)|\le\|h\|_\infty$, hence the weights
+converge uniformly. For fixed $s>0$ the denominators stay
+positive and the difference divided by $\norm h^2$ tends
+uniformly in $\tau$ to zero by the formula for variance and local
+Sobolev embedding. Use the common bound and the finite measure
+$-d\fsh$, atomless at zero.
+
+Layer integration against this measure gives the first term
+in $L$. Its first variation at zero is $\int h\rho_*$, canceled
+by that of the field energy. With $s=A_{U_*}(E)$ the measure is
+$p_*(E)\,dE$ and $w_s$ is the coarea density. Thus the integrated
+second derivative at zero is $-\ip h{K h}/(4\pi)$ for that first
+term. This proves the expansion by Taylor integration.
+\end{proof}
+\section{Proof of the bound}
+By the compactness argument in \cite[Section 7.1]{C}, modulo
+translations the data converge to the star in $L^1$ and their
+potentials uniformly. This uses the two-constraint minimum of
+S\'anchez and Soler and their compactness up to translation \cite{SS}.
+The convergence holds in $\mathcal D$ as well by the Poisson
+pairing and $L^1$ convergence. A minimizing translation for
+$\ds$ then exists by vanishing of correlations at infinity,
+and its difference from the above translation goes to zero
+by uniqueness for the limiting star. In those coordinates let
+$u=U_f-U_*$. Thus $\norm u=\ds(f)$, $\|u\|_\infty=o(1)$,
+and $u\perp\mathcal T$ by differentiation of translation cost.
+
+For any fixed $c\in(0,|e_*|)$ and any $W$ as in Lemma~\ref{exp}
+the capped rearrangement argument of \cite[Section 7.1]{C}
+gives
+\begin{equation}\label{cap}
+ \int e_W f\ \ge\
+     \int_0^{s_b}q_W(s)\fsh(s)\dd s
+       +c\ms_{R_z}(f)-\omega az^2(B+o(1)).
+\end{equation}
+We spell out the transfer. Subtract $c$ from $e_W$ on the exterior,
+and cap at $q_W(s_a+\omega z L)$ with $s_a=A_{U_*}(e_*-z)$
+and fixed $L>2$. The low sublevels are unchanged since $W=o(1)$
+there at large radii. In increasing order this capped function
+agrees with $q_W$ up to the cap. Its integral against $f$ is bounded
+below by filling the lowest sublevels first. All contributions
+before $s_a$ agree with the reference rearrangement.
+At $s=s_a+\omega z y$ the cost above $q_W(s_a)$ is
+$z(\min(y,L)+o(1))$ uniformly, by uniform convergence of the
+volume derivatives near $e_*$. Hence the loss in \eqref{cap}
+divided by $\omega az^2$ is bounded above by
+\[
+ \tfrac12\|1-t^{1/k}\|_2^2
+       -\int_0^1\int_0^{H_z(t)}\min(y,L)\dd y\,dt+o(1),
+ \qquad H_z(t)=\frac{|\{f>at\}|-s_a}{\omega z}.
+\]
+If the double integrals become arbitrarily large the upper
+estimate is automatic. More precisely, on a sequence violating
+\eqref{cap} they are bounded in limsup independently of fixed $L$.
+Their linear tails give
+$\limsup_z\int_{\{H_z>L\}} H_z\le C/L$. Monotonicity gives
+subsequential convergence almost everywhere and this tail estimate
+gives convergence in $L^1$. The power and mass constraints give
+the prescribed moments of the limit. Fatou and then $L\to\infty$
+give at least half its squared norm, proving \eqref{cap}.
+
+Use the exact identity
+\[
+ \HH(f)=\int e_W f+\frac{\norm W^2-\norm{W-U_f}^2}{8\pi}.
+\]
+Take $W=U_*+\kappa^{-1}u$. Lemma~\ref{exp}, \eqref{cap} and
+$\ip u{K u}\le\kappa\norm u^2$ yield
+\[
+ \left(\frac{(1-\kappa)\kappa^{-2}-(\kappa^{-1}-1)^2}{8\pi}
+             +o(1)\right)\norm u^2+c\ms_{R_z}(f)
+       \le \omega az^2(B+o(1)).
+\]
+The numerator simplifies to $\kappa^{-1}-1>0$, giving both
+bounds on this scale. Letting $c\uparrow|e_*|$ proves
+\eqref{joint}. There was no dependence on the observation time.
+
+\section{Reaching the force coefficient in a fixed ball}
+We now give the data at the observation. Let $h$ be smooth,
+compactly supported and orthogonal to $\mathcal T$ with $K h\ne0$.
+Choose $W=U_*+\lambda h$ with $\lambda$ comparable to
+$\sqrt{\omega az^2}$. Let $g^0_W$ assign the values $\fsh(s)$
+to the volume coordinate $s=A_W(e_W)$, zero past $s_b$.
+We need the expansion
+\begin{equation}\label{resp}
+        U_{g^0_W}=U_*+\lambda K h+o_{\mathcal D}(\lambda).
+\end{equation}
+Indeed the shell formula in Lemma~\ref{exp} gives the derivative
+of $q_{U_*}(A_W(e_W))$ at zero as $h-\Pi h$ almost everywhere
+in the stellar region. Its change is bounded by
+$2|\lambda|\|h\|_\infty$ by sublevel inclusion, with the
+reference inverse extended slightly above cutoff. Thus dominated
+convergence gives phase derivative $-p_*(e)(h-\Pi h)$ in $L^2$
+on a fixed compact set. Pairing the Poisson equation with a test
+in $\mathcal D$ proves \eqref{resp} by \eqref{K}.
+
+Choose an approximate optimal smooth low profile $w$ from
+\cite[Section 7.2]{C}, with
+\begin{gather*}
+ w(y)=(1-y)^k\ \text{near zero},\quad 0<w<1\ (0<y<Y),
+ \quad w=0\ (y\ge Y),\\
+ \int_0^\infty w(y)^p\dd y=1/(kp+1)
+                  \quad(p\in\mathcal P\cup\{1\}).
+\end{gather*}
+The number $B(w)=\int_0^\infty y((1-y)_+^k-w(y))\dd y$
+is positive and arbitrarily close to $B$.
+Replace $\fsh(s)$ above $s_a$ by $a w_z((s-s_a)/(\omega z))$.
+Here $w_z$ agrees with $\fsh(s_a+\omega z y)/a$ near zero,
+tends to $w$ in $C^1$ and has exactly the same integrals of
+powers in $\mathcal P\cup\{1\}$ as $\fsh(s_a+\omega z y)/a$.
+To obtain it, interpolate with a fixed cutoff near zero as in
+\cite[Section 7.3]{C}. The new moment errors tend to zero.
+Correct them with smooth variations on a disjoint subinterval
+where $w=(1-y)^k$, using the independent weights $pw^{p-1}$
+and the finite-dimensional implicit function theorem. The
+variations vanish near both ends and the strict margins on
+their compact supports persist. These laws are independent
+of $\lambda$. Assign this modified function of $s$ to $A_W(e_W)$
+and call the data $g$. By construction all constraints except
+possibly energy hold exactly, since $ds$ is phase volume for
+these sublevels.
+
+The modification has size $O(a)$ on an energy strip of width
+$O(z)$ with compact support. The velocity volume of the strip
+is $O(z)$ uniformly in position, by the velocity coarea density.
+Hence its field costs $O(az)=o(\lambda)$ in $L^2$ by the Poisson
+pairing or Sobolev duality. On this strip
+$q_W(s)-q_W(s_a)=z(y+o(1))$. Equal mass cancels the constant,
+so
+\[
+ \int e_W(g-g^0_W)=-\omega az^2(B(w)+o(1)).
+\]
+By the exact identity used above and \eqref{resp}, uniformly for
+$\lambda/\sqrt{\omega az^2}$ in compact positive intervals,
+\[
+ \HH(g)-\HH_*=
+ \frac{\lambda^2}{8\pi}
+ \big(\ip h{K h}-\norm{K h}^2\big)
+                  -\omega az^2 B(w)+o(az^2).
+\]
+The coefficient of $\lambda^2$ is positive by the spectral bound.
+Continuity in $\lambda$ and opposite signs at fixed multiples
+below and above the leading root yield an exact energy match.
+The choice need not be unique.
+
+Since $K h\perp\mathcal T$,
+$\ds(g)=\lambda\norm{K h}+o(\lambda)$. Indeed a minimizing
+translation tends to zero and has size $O(\lambda)$ by independence
+of the three translation derivatives in $\mathcal D$. Linearizing
+the translation leaves the perpendicular term intact.
+Thus
+\begin{equation}\label{ratio}
+ \frac{\ds(g)^2}{8\pi\omega az^2}
+   \longrightarrow
+        B(w)\frac{\norm{K h}^2}{\ip h{K h}-\norm{K h}^2}.
+\end{equation}
+Choose $h$ approaching a unit top eigenvector on
+$\mathcal T^\perp$ in $\mathcal D$. Such smooth compact tests
+exist by density, subtracting small combinations of three fixed
+smooth tests with invertible pairing matrix against the translations.
+The quotient tends to $\kappa/(1-\kappa)$ by compact
+self-adjointness. Choosing also $B(w)\to B$ and then sufficiently
+small $z$ proves sharpness.
+
+\paragraph{Regularity and time of observation.}
+At fixed $h,w$, the data converge in $C^1$ on a common compact
+set. To check the energy minimum, $W$ has a unique nondegenerate
+minimum near zero for small $\lambda$, by strict convexity on a
+small ball and a gap outside. With $u$ the height above that
+minimum, $A_W/u^3$ and $A_W'/u^2$ extend continuously and positively
+to $u=0$, jointly in $\lambda$. Translate to the minimum, rescale
+position by $\sqrt u$ and use the volume and velocity coarea
+formulas on a common bounded domain with the limiting positive
+quadratic form. Thus $q_{U_*}\circ A_W$ has derivative converging
+uniformly to one on the active energy interval, including the
+lower endpoint by taking the ratio of volume derivatives.
+Away from the minimum this follows directly by uniform convergence
+of the volume derivatives. The changed strip has first derivative
+$O(a/z)=o(1)$ as a law of energy. This proves the assertion.
+All supports lie within a fixed negative sublevel of the stellar
+energy. The spatial positive set is connected since outside the
+central convex ball the stellar radial derivative stays positive
+on the relevant compact annulus and the perturbation is small
+in $C^1$. Velocity fibers are balls. The data are even in velocity
+so momentum and spin vanish. Translate the center to zero, a
+shift tending to zero which leaves all constraints and distances
+unchanged.
+
+By Pfaffelmoser's global classical existence theorem as stated
+in \cite[Theorem 1.1]{BBC}, solve
+backwards from these data for any prescribed finite $T$.
+For completeness, convergence to the star through that interval
+as $z\to0$ at fixed $h,w,T$ follows by a bootstrap on a fixed
+larger phase ball. On it the force difference in $C^1$ is
+bounded by the phase error in $C^1$ times a fixed constant, moving
+one derivative onto the density in the locally integrable Newton
+kernel. While this error is at most one the flow and inverse
+flow have bounded derivatives on the interval. The deviations
+of both maps and their derivatives from the stellar ones are
+bounded by $C_T$ times the time integral of the phase error,
+by the variational equations and bounded second stellar force
+derivatives. To avoid differentiating the possibly only $C^1$
+stellar law twice, first use the $C^0$ comparison alone. The
+force value costs only the $C^0$ error, so Gronwall gives
+uniform convergence of positions and velocities and keeps
+the support inside the chosen larger ball. For derivatives the
+difference of the stellar phase gradients at the two inverse
+positions is then uniformly $o(1)$ by continuity. The chain
+rule and Gronwall now give $C^1$ convergence, closing the
+bootstrap. The same estimates work backwards by time reversal.
+The positive set remains connected by transport.
+For each $T_n$ choose $z_n$ last, so the errors through that
+interval tend to zero on the same larger ball while preserving
+\eqref{ratio} to the chosen accuracy. Taking the earlier endpoint
+as time zero proves Theorem~\ref{main}. \qed
+
+The observation time may diverge across data. This gives no
+second late visit for one of these compactly supported initial
+data and no uniform support estimate beyond that interval.
+
+\begin{thebibliography}{9}
+\bibitem{C} \emph{Which Casimirs distinguish a polytrope from a periodic star?}
+Companion manuscript, December 2026, Section 7.
+\bibitem{LMR} M. Lemou, F. M\'ehats and P. Rapha\"el,
+\emph{Orbital stability of spherical galactic models},
+\href{https://arxiv.org/pdf/1007.4095}{arXiv:1007.4095}.
+\bibitem{BBC} A. Bohun, F. Bouchut and G. Crippa,
+\href{https://cvgmt.sns.it/media/doc/paper/2591/vlasov-poisson.pdf}
+{\emph{Lagrangian solutions to the Vlasov--Poisson system with $L^1$ density}},
+Theorem 1.1 and (1.1)--(1.6), attractive sign, density multiplied by $4\pi$.
+\bibitem{SS} \'O. S\'anchez and J. Soler,
+\href{https://doi.org/10.1016/j.anihpc.2006.02.001}
+{\emph{Orbital stability for polytropic galaxies}}, Theorems 2.1 and 4.1.
+\end{thebibliography}
+\end{document}

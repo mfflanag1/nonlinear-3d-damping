@@ -1,0 +1,403 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.96in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{145566}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={The low-frequency quadrupole and the radial orbit boundary}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\color{ink}The quadrupole near zero frequency}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\,d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\pa}{\partial}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\SO}{\mathrm{SO}(3)}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\osc}{\operatorname{osc}}
+\DeclareMathOperator*{\esssup}{ess\,sup}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\divv}{\operatorname{div}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dt}{\partial_t}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\av}{\mathop{\ooalign{$\int$\cr\hidewidth$-$\hidewidth\cr}}}
+\newcommand{\smashint}{\int_{\R^3}}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\newcommand{\flow}{\Phi}
+\newcommand{\wt}{\mathfrak w}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\proj}{\mathsf P}
+\newcommand{\LJ}{\mathsf J}
+\newcommand{\EE}{\mathfrak D}
+\begin{document}
+\thispagestyle{plain}
+{\noindent\color{ink}\sffamily\small TRACK A \hfill ADDENDUM TO LOW FREQUENCIES \quad / \quad FOR REVIEW}
+\begin{center}
+{\LARGE\bfseries The low-frequency quadrupole and\\[2pt] the radial orbit boundary}
+\end{center}
+
+\noindent
+The dipole proof in \cite{Gap} uses a genuine free frequency gap.
+For the quadrupole there are orbital frequencies arbitrarily close
+to zero. We localize their contribution to a thin set of actual
+particles using the fixed star's angular momentum coordinate.
+Individual angular momenta need not be conserved by the perturbed
+dynamics. A spatial Hardy estimate gains one power of frequency on
+this set. The result controls a shrinking frequency band without
+any hypothesis on phase derivatives. A static quadrupole, very
+slow evolution below the tested scale, and high angular degrees
+remain possible.
+
+\section{A bound at a moving frequency scale}
+
+Use the notation of the accompanying seven-page paper \cite{Gap}.
+For clarity take gravitational Vlasov--Poisson in three dimensions,
+$F=-\nabla U$, $\Delta U=4\pi\int f\dd v$, and no point mass.
+The equilibrium is
+$f_*=c_*(e_0-E_*)_+^k=G(E_*)$, $E_*=|v|^2/2+U_*$,
+$1<k<7/2$, $e_0<0$. Take nonnegative classical solutions with the
+same mass, zero first spatial moment and zero momentum, in a fixed
+launch box with $\|f_0-f_*\|_\infty\le\eps$. On the interval
+$I=[p,q]$ assume the support lies in $E_*\le e_a$, where
+$e_0<e_a<e_b<e_0/2$. Write
+\[
+ \EE=\{E_*\le e_b\},\quad u(s)=U_s-U_*,\quad g_s=f_s-f_*,
+ \quad \|u\|_\HH=\|\nabla u\|_2/\sqrt{4\pi}.
+\]
+Let $\proj_2$ be projection to degree two in the spatial angles.
+Set $J=|x\times v|$ and $m_s(\mu)=\|\ind_{J\le C_0\mu}g_s\|_2$
+in phase volume, for the stellar constant $C_0$ chosen below.
+The time transform uses $e^{-i\omega t}$. Let $\widehat\kappa$ be
+smooth, real, even and supported on $(-\sigma_0,\sigma_0)$, with
+$\widehat\kappa(0)=0$, and let
+$\kappa_\mu(t)=\mu\kappa(\mu t)$.
+
+\begin{theorem}\label{th:quad}
+There are fixed $\mu_0,\sigma_0,C_0>0$ such that for all sufficiently
+small launches and every $0<\mu\le\mu_0$, the filtered quadrupole
+$Q_{\mu,I}=\kappa_\mu*(\ind_I\proj_2 u)$ satisfies, for
+$w(t)=(1+|t|)^{-2}$,
+\begin{align}
+ \|Q_{\mu,I}(t)\|_\HH
+ &\le C\sqrt\eps\,[w(\mu(t-p))+w(\mu(t-q))]\nonumber\\
+ &\quad+C\int_I \mu w(\mu(t-s))
+  \left[(\mu^2+\eps^{1/6}\mu^{-2})\|u(s)\|_\HH+
+                   \mu m_s(\mu)\right]\dd s .\label{eq:quad}
+\end{align}
+The constants may depend on the star, energy levels, launch box
+and fixed filter profile. There is no dependence on the duration,
+$\eps$ or $\mu$. No angular symmetry is assumed.
+\end{theorem}
+
+In particular if the ceiling holds on the entire future, one has
+\begin{equation}\label{eq:gain}
+ \limsup_{t\to\infty}
+ \|\kappa_{\eps^{1/18}}*(\ind_{[0,\infty)}\proj_2 u)(t)\|_\HH
+ \le C\eps^{1/2+1/18}.
+\end{equation}
+Indeed use (4) of \cite{Gap}, which gives
+$\sup_I(\|g_s\|_2+\|u(s)\|_\HH)\le C\sqrt\eps$.
+Apply \eqref{eq:quad} on $[0,2t]$. The omitted tail vanishes
+at each fixed launch tolerance by integrability, and
+$\eps^{1/6}\mu^{-2}=\mu$ at this choice.
+The same conclusion holds at midpoints of finite windows with
+the displayed endpoint errors retained. A profile equal to one
+on a subinterval of positive frequencies and its reflection tests
+the corresponding band. This is a gain relative to the a priori
+$\sqrt\eps$ size. It is not a decay rate in time or a lower bound
+on the actual amplitude.
+
+\section{Which quadrupole frequencies can be small?}
+
+We use the elementary geometry of \cite[Section 2]{Gap}. Write
+$M(r)=r^2 U_*'(r)$ and $y=r^2$. For a noncircular orbit of energy
+$E$ with $J>0$, let $a<b$ be the roots of
+\[
+ G_0(y)=2y(E-U_*(\sqrt y))-J^2=(y-a)(b-y)C(y) .
+\]
+Then $C(0)=J^2/(ab)$, and $C$ is minus the second divided difference
+of $G_0$ on $a,b,y$. It lies between uniform positive constants.
+
+\begin{lemma}\label{lm:radial}
+On these orbits throughout $\EE$ the angle $\Delta$ advanced
+per radial period satisfies $\Delta-\pi\asymp J$.
+\end{lemma}
+\begin{proof}
+The strictly decreasing function
+\[
+ -G_0''(y)=\frac{M(r)}{2r^3}+2\pi\rho_*(r)
+\]
+has $y$ derivative bounded above by a strictly negative constant on
+the entire compact radial range. Indeed $M(r)/r^3$ is proportional
+to the average stellar density in the ball. Its derivative in $r$
+is strictly negative for every $r>0$, including the exterior, by
+the strict decrease of the interior density. At zero write
+$\rho_*(r)=\rho_*(0)-c r^2+O(r^4)$ with $c>0$, from the polytropic
+law and positive central Hessian. Thus the derivative of the mean
+in $y$ has a strictly negative limit too. All derivatives used
+here are continuous at the surface. Integrating $-G_0''$ over
+the divided-difference simplex and differentiating in its third
+node multiplies the derivative by the nonnegative third barycentric
+coordinate, with positive integral. Consequently
+$C(0)-C(y)\asymp y$ uniformly. The exact formula is
+\[
+ \Delta=\pi\int_a^b\sqrt{C(0)/C(y)}\dd\nu(y),\qquad
+ \dd\nu=\frac{\sqrt{ab}\dd y}{\pi y\sqrt{(y-a)(b-y)}} .
+\]
+Since $\nu$ has unit mass and $\int y\dd\nu=\sqrt{ab}$, subtracting
+$\pi$ gives the claim.
+\end{proof}
+
+For degree two the possible time frequencies are
+$(2\pi n+\ell\Delta)/T$ with $\ell=0,\pm2$. Indeed the restriction
+of a degree-two harmonic to the orbital plane has precisely these
+possible angular orders. The radial period $T$ stays between
+positive constants and $\Delta\le2\pi-c$ by \cite{Gap}.
+Thus the only sufficiently small nonzero frequencies are
+$\pm(2\Delta-2\pi)/T$. Those of magnitude at most $3\mu$ require
+$J\le C_0\mu$, uniformly. The radial and circular exceptional sets
+have zero phase volume. No derivative sign for the apsidal angle
+is needed.
+
+\section{An approximate free inverse}
+
+Write $D$ for stellar transport and $\flow^s$ for its flow,
+$\LJ h(z)=h(x)$ for spatial lift, $\wt=-G'(E_*)$. Use a real smooth
+even cutoff $p_0$ with values in $[0,1]$, one on $[-2,2]$ and zero
+off $(-3,3)$. Choose it to be a square of such a cutoff. Define
+the flow convolutions $\PP_\mu,R_{\mu,\sigma}$ on spatial lifts by
+the symbols for time frequencies $\nu$
+\begin{equation}\label{eq:conv}
+ p_0(\nu/\mu),\qquad
+ \frac{1-p_0(\nu/\mu)}{i(\nu+\mu\sigma)},\qquad |\sigma|\le1 .
+\end{equation}
+The symbol of $\int k(s)(\LJ h)(\flow^s z)\dd s$ is
+$\int k(s)e^{i\nu s}\dd s$. The second symbol is set to zero
+near the pole. In the next formulas $P=\PP_\mu$, $R=R_{\mu,\sigma}$
+and $\omega=\mu\sigma$. We have
+\begin{equation}\label{eq:D}
+ (i\omega+D)R=\LJ-P,\qquad
+ \|DP h\|_{L^2(\EE)}\le C\mu^2\|h\|_\HH
+          \quad(h\in\proj_2\HH).
+\end{equation}
+To prove the second estimate take smooth spatial inputs first.
+The preceding frequency description gives $DP h=0$ outside
+$J\le C_0\mu$, since differentiation kills the constant exactly.
+The $D P$ kernel is a time derivative with $L^1$ norm $O(\mu)$.
+The set $J\le C_0\mu$ is invariant under the \emph{stellar} flow.
+At a given $x\ne0$ the transverse velocities there lie in a
+two-dimensional disk of radius $C_0\mu/|x|$ and all velocities
+are bounded. Thus by the three-dimensional Hardy inequality
+\begin{equation}\label{eq:tube}
+ \|\ind_{J\le C_0\mu}\LJ h\|_2^2
+ \le C\mu^2\int_{\R^3}\frac{|h(x)|^2}{|x|^2}\dd x
+ \le C'\mu^2\|h\|_\HH^2 .
+\end{equation}
+For instance integrate $\divv(x/|x|^2)=1/|x|^2$ by parts and use
+Cauchy--Schwarz. Volume preservation gives \eqref{eq:D}, and
+density gives both the support assertion and bound for general
+inputs. Estimate \eqref{eq:tube} also holds without a degree restriction.
+
+As an operator on phase functions the first convolution is a positive
+self-adjoint contraction in $L^2(\wt\dd z)$ and fixes all invariant
+functions. Positivity follows by squaring the real even convolution
+for the square root. For the contraction, apply Plancherel in time
+to a unitary orbit truncated to $[-L,L]$. On $[-L+A,L-A]$ the
+difference from convolving the whole orbit has norm at most the
+kernel tail beyond $A$ times the norm of the input. On the whole
+orbit convolution has the same norm at every time by unitarity.
+Divide the truncated estimate by $\sqrt{2L-2A}$, let $L\to\infty$,
+then $A\to\infty$. In particular, writing $M_h$ for the energy-shell
+mean,
+\[
+ \int\wt\,\LJ h\,(\LJ-P)h\dd z
+       \le\int\wt|\LJ h-M_h|^2\dd z
+\]
+for real inputs. It suffices to subtract the invariant $M_h$ and
+use positivity. The convolution need not be a projection.
+
+On $\proj_2\HH$ use the response form
+\[
+ B_{\mu,\sigma}(w,h)=(w,h)_\HH-
+ \int\wt\,\LJ w\,(\LJ-P-i\mu\sigma R)h\dd z .
+\]
+The translation directions are orthogonal to this space. By the
+same LMR estimate as (5) of \cite{Gap}, the form at $\sigma=0$ is
+uniformly coercive. The convolution $\mu R$ and all its $\sigma$
+derivatives are bounded on phase $L^2$ uniformly in $\mu$ by
+rescaling the integrable kernels as in (7) of \cite{Gap}. Hence for
+a fixed sufficiently small $\sigma_0>0$ there is an inverse
+$L_{\mu,\sigma}$ in the second argument, with uniformly bounded
+$\sigma$ derivatives to each fixed order. As in \cite{Gap}, use
+bilinear extensions to complex tests. The identity
+$B_{\mu,\sigma}(w,L_{\mu,\sigma}a)=(w,a)_\HH$ holds also for
+general $w\in\HH$ by angular orthogonality. Indeed the velocity
+integral of the weighted response to a trace-free quadratic harmonic
+preserves this degree. For inputs $h(x)=h_0(|x|)\,x^T A x/|x|^2$
+with $A$ trace-free symmetric, the output at $x$ is a contraction
+of $A$ with a tensor invariant under the stabilizer of $x$, hence
+a linear combination of the identity and the radial projection
+before contraction.
+
+\section{The loss in the velocity derivative}
+
+We first improve Lemma 3 of \cite{Gap}. This reduces the power
+lost as the bandwidth shrinks.
+
+\begin{lemma}\label{lm:linear}
+$\sup_{\EE}\|D_z\flow^t\|\le C(1+|t|)$.
+\end{lemma}
+\begin{proof}
+On an ordinary orbit let $Q$ rotate by $\Delta$ around
+$x\times v$, and $A=Q^{-1}D_z\flow^T$ with time held fixed.
+Then $D_z\flow^{nT}=Q^n A^n$ by equivariance. The norms of $A$
+and its inverse are bounded uniformly by the finite-time variation
+equation. Reflection in the orbital plane fixes the orbit and
+commutes with $Q$, so $A$ splits orthogonally into the four in-plane
+variables and two normal variables.
+
+On the first block let $L$ be the signed angular momentum about
+the fixed normal. The independent differentials of $E_*,L$ are
+fixed by pullback by $A$. Dependence would require
+$v$ tangential and $|v|^2=rU_*'(r)$, a circle.
+Their common kernel is spanned by the flow vector
+and the infinitesimal rotation vector, independent for
+the same reason and fixed by $A$ by equivariance. Hence $A-I$
+maps the block into its own nullspace, giving
+$A^n=I+n(A-I)$ for every integer $n$.
+
+On the normal block the differential of $x\times v$ maps the
+two variables isomorphically onto the orbital plane since $x,v$
+are independent. It intertwines $A$ with the planar rotation
+$Q^{-1}$ by conservation. Both eigenvalues have modulus one.
+Triangularize this two-by-two block unitarily over $\mathbb C$.
+The off-diagonal of its $n$th power has modulus at most
+$|n|$ times the uniform norm bound, using the inverse for $n<0$.
+No conditioning estimate for the differentials is needed.
+The bounded remainder time, uniform period bounds and continuity
+at every fixed $t$ finish the proof, including all exceptional
+orbits by density.
+\end{proof}
+
+We apply the proof of Lemma 4 of \cite{Gap} with
+Lemma~\ref{lm:linear} replacing its flow bound.
+For $A=R$ or $P/\mu$, including any fixed number of $\sigma$
+derivatives, it gives
+\begin{equation}\label{eq:v}
+ \|g_s\nabla_v A h\|_2\le C\eps^{1/6}\mu^{-2}\|h\|_\HH ,
+ \quad \|Ah\|_2\le C\mu^{-1}\|h\|_\HH .
+\end{equation}
+Indeed the kernel has the form $k(\mu t)$, with the unscaled $k$
+uniformly in every polynomially weighted $L^2$ by (7) there.
+On intervals $J'$ of fixed short length, the proof of that lemma
+bounds the first norm by $C\eps^{1/6}\|h\|_\HH$ times
+\[
+ \sum_{J'}(1+\sup_{J'}|t|)\|k(\mu\,\cdot)\|_{L^2(J')}
+ \le C
+ \left(\sum_{J'} (1+\mu\sup_{J'}|t|)^{-2}\right)^{1/2}
+ \mu^{-1}\|(1+\mu|t|)^2 k(\mu t)\|_{L^2_t}
+ \le C'\mu^{-2}.
+\]
+Use a partition of the line of this fixed mesh size and
+$\mu\le1$. Nothing in the short-time two-position Jacobian
+argument uses a frequency gap. The second bound follows from
+the $L^1$ norm. These estimates apply with $g_s$ at the actual
+measurement time held fixed, with no derivative falling on it.
+
+\section{Proof of the filtered estimate}
+
+\begin{proof}[Proof of Theorem~\ref{th:quad}]
+Fix a unit vector $a\in\proj_2\HH$ and an observation time $t$.
+With integration time $s$, write the following Fourier transforms
+in the variable $\omega=\mu\sigma$:
+\begin{align*}
+ \widehat\phi(\omega)&=e^{-it\omega}\widehat\kappa(\sigma)
+                           L_{\mu,\sigma}a,\\
+ \widehat H(\omega)&=(R+P/(i\omega))\widehat\phi(\omega),\\
+ \widehat Z(\omega)&=(DP/(i\omega))\widehat\phi(\omega).
+\end{align*}
+The quotients are smooth since $\widehat\kappa(0)=0$. In physical
+time $(\pa_s+D)H=\LJ\phi+Z$ while
+$D\widehat H=(\LJ-P-i\omega R)\widehat\phi+\widehat Z$.
+Use the measure $\mu\,d\sigma/(2\pi)$ in inversion and integrate
+by parts twice in $\sigma$, differentiating the symbols after
+factoring out $e^{i\mu(s-t)\sigma}$. By \eqref{eq:D} and
+\eqref{eq:v} this gives, with $w_s=w(\mu(t-s))$,
+\begin{align}
+ \|H(s)\|_2&\le C w_s,\quad
+ \|g_s\nabla_v H(s)\|_2\le C w_s\,\mu\,\eps^{1/6}\mu^{-2},
+ \nonumber\\
+ \|Z(s)\|_2&\le C w_s\mu^2,\qquad
+ \supp Z(s)\subset\{J\le C_0\mu\}\quad\text{up to null sets}.
+ \label{eq:error}
+\end{align}
+At each fixed scale the phase test can be used in the weak
+identity (14) of \cite{Gap}, with the same harmless energy cutoff.
+It is in $H^1$ by the polynomial flow derivative and weighted
+integrability of the kernels, as is its time derivative.
+
+For the sign of the error, let $b(s)=-\nabla u(s)$. The weak
+identity now reads
+\[
+ \int_I\int g_s(\LJ\phi+Z)\dd z\dd s
+ =\left[\int g_s H\dd z\right]_p^q
+   -\int_I\int\wt\,\LJ u\,D H\dd z\dd s
+   -\int_I\int g_s b\cdot\nabla_v H\dd z\dd s .
+\]
+Poisson pairing and the inverse form as in Section 4 of \cite{Gap}
+give exactly
+\begin{align*}
+ -(Q_{\mu,I}(t),a)_\HH
+ &=\left[\int g_s H\dd z\right]_p^q
+     -\int_I\int g_s b\cdot\nabla_v H\dd z\dd s\\
+ &\quad-\int_I\int(g_s+\wt\LJ u)Z\dd z\dd s .
+\end{align*}
+The endpoint and nonlinear terms obey \eqref{eq:quad} by
+\eqref{eq:error}, bounded velocity volume and (4) of \cite{Gap}.
+The last phase integral in absolute value at $s$ is at most
+\[
+ C w_s\mu^2\big(m_s(\mu)+C\mu\|u(s)\|_\HH\big)
+\]
+by \eqref{eq:tube}. Taking the supremum over $a$ proves the claim.
+\end{proof}
+
+\paragraph{What remains.}
+For example, integrating in time gives
+\[
+ \|Q_{\mu,I}\|_{L^1_t\HH}\le C\left[
+ \frac{\sqrt\eps}{\mu}+
+ (\mu^2+\eps^{1/6}\mu^{-2})\int_I\|u(s)\|_\HH\dd s
+ +\mu\int_I m_s(\mu)\dd s\right].
+\]
+The last term may grow with the interval. Discarding it would
+require new information. The signed term involving $Z$ before
+taking absolute values uses only the slowly precessing, nonconstant
+quadrupole oscillations. Bounding it by $m_s$ discards cancellations,
+including any from the invariant part of the population. The estimate
+does not select an equilibrium, establish arbitrary confinement or
+exclude a recurrent orbit. All statements are per fixed star.
+The exponent in \eqref{eq:gain} is sufficient, with no optimality claim.
+
+\begin{thebibliography}{9}
+\bibitem{Gap} \emph{Low temporal frequencies of the nonlinear
+gravitational field}, companion draft, seven pages, included with this
+note as \texttt{input/gap.pdf}. Equation numbering refers to that
+copy. Its stability inputs are M.~Lemou, F.~M\'ehats and P.~Rapha\"el,
+\emph{Orbital stability of spherical galactic models},
+Invent. Math. \textbf{187} (2012), 145--194,
+\href{https://arxiv.org/abs/1007.4095}{arXiv:1007.4095}.
+\end{thebibliography}
+\end{document}

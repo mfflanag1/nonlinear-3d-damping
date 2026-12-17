@@ -1,0 +1,741 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.94in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathrsfs,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15566B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\color{ink}An oscillating outer layer}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,d}
+\newcommand{\supp}{\operatorname{supp}}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\begin{document}
+
+\newcommand{\rd}{\rho_0}
+\newcommand{\vv}{v_\perp}
+
+\newcommand{\fn}{f_{\rm in}}
+\newcommand{\fo}{f_{\rm out}}
+\hypersetup{pdftitle={An oscillating outer layer in a smooth connected star}}
+\begin{center}
+{\color{ink}\LARGE\bfseries An oscillating outer layer in a smooth connected star\par}
+\vspace{6pt}
+{\large Small initial phase gradients and a recurrent gravitational field\par}
+\vspace{5pt}
+{\small Research manuscript for verification \quad $\cdot$ \quad December 2026\par}
+\end{center}
+\begin{abstract}
+Near every compact isotropic polytrope of index $1<k<7/2$, we
+construct smooth periodic solutions of gravitational Vlasov--Poisson
+converging uniformly in time to the given equilibrium in phase $C^1$,
+$H^1$ and $L^1$. Within each solution the spatial positive set is
+one fixed ball, and all nonempty velocity fibers are connected.
+The field has two repeatedly observed shapes separated by positive
+global $L^2$ distance modulo rigid motions. In a harmonic
+annulus the primary moves relative to the outer matter.
+The annular radius and the period tend to infinity along the small-data sequence.
+Each solution has bounded phase support for all time. For a second
+sequence with the same initial approximation the primary travels
+arbitrarily far from the fixed barycenter before returning.
+\end{abstract}
+
+\section{Result and scope}
+Use the gravitational system on $\R_x^3\times\R_v^3$
+\begin{equation}\label{VP}
+ \partial_t f+v\cdot\nabla_x f-\nabla U\cdot\nabla_v f=0,\quad
+ F=-\nabla U,\quad\Delta U=4\pi\rho,\quad
+ \rho=\int f\dd v,\qquad U(\infty)=0 .
+\end{equation}
+For fields let $d(F,G)=\inf_{Q,y}\|F-QG(Q^{-1}(\cdot-y))\|_{L^2_x}$
+over $Q\in SO(3)$, $y\in\R^3$.
+
+\begin{theorem}\label{main}
+Let $f_*=A_*(e_*-|v|^2/2-U_*(x))_+^k$ be a centered nonzero
+compact isotropic Lane--Emden star, $1<k<7/2$. There are smooth
+nonnegative solutions $f_n$ of \eqref{VP} on the whole time axis,
+of periods $T_n$, with the following properties.
+\begin{enumerate}
+\item Uniformly over time,
+\[
+ \|f_n-f_*\|_{C_b^1}+\|f_n-f_*\|_{H^1}+\|f_n-f_*\|_1
+       +\|F_n-F_*\|_{C_b^2}+\|F_n-F_*\|_2\longrightarrow0.
+\]
+The first three norms are in phase space, the last two in space.
+\item Each solution has the reference mass and energy, vanishing
+first spatial moment and zero linear and angular momenta. Its
+open positive phase set is connected, with connected nonempty
+velocity fibers. The spatial positive set is one fixed open ball
+about zero throughout that solution.
+\item There is a uniform velocity bound. For each $n$ there is a
+compact phase support bound independent of time, and
+\[
+ d(F_n(jT_n),F_n((m+1/4)T_n))=c_n>0\quad(j,m\in\mathbb Z).
+\]
+The ball radii and $T_n$ tend to infinity and $c_n\to0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{drift}
+There is also a sequence with the same properties except that
+convergence in the first assertion is required only initially.
+For each prescribed sequence $L_n\uparrow\infty$ it can be chosen
+so that at every quarter period $(j+1/4)T_n$, for every integer
+$j$, at least half the stellar mass lies outside $|x|\le L_n$.
+There are frames of translation and velocity shift in which the
+estimates in the first assertion again hold uniformly in time.
+\end{corollary}
+
+The theorem rules out force convergence to any one shape on a
+whole neighborhood in these norms, even among data confined for
+all time in a datum-dependent compact set. It leaves open a common
+support cutoff across the neighborhood in this topology. The outer layer
+carries little mass and plays an essential role after optimizing
+the frame. The construction
+in \cite{I} gives a complementary result with common phase support
+but large phase supremum. Here an arbitrarily dilute population
+connects the primary to a far layer. There is no mass point or
+external force.
+
+\paragraph{Related problems.}
+Numerical oscillations \cite{RR}, spectral criteria for linear
+oscillations \cite{HRS}, periodic weak motions with the Kurth density
+at equilibrium \cite{KO}, and several-component relative equilibria
+\cite{CDP} give different perspectives on persistent motion.
+Here the two observations are inequivalent even in the quotient
+by rigid motions. All parts of the construction below are direct
+and use neither a stability theorem nor a spectral assumption.
+
+\paragraph{Plan.}
+At a very large radius choose units in which that radius and the
+enclosed mass are close to one. A band of almost circular particles
+can generate a constant density on a thin annulus. The primary's
+mass is then chosen so that the force on the annulus is exactly
+harmonic. The difference between the primary potential and a harmonic
+potential can now be cut off exactly. Translating this difference
+along a harmonic trajectory leaves the exterior undisturbed. The proof uses the following local
+inverse from \cite{I}. We recall the formula to specify the constants
+and support used below.
+
+\section{Local tools}
+Write $s=|x|^2$, $r=\sqrt s$, $w=x\cdot v/r$,
+$\vv=v-wx/r$, $l=|x\times v|^2$, $H=(s+|v|^2)/2$.
+A smooth signed harmonic invariant $P(H,l)$ can have any prescribed
+smooth radial density $g(s)$ supported in a compact subset of
+$(0,\infty)$. With $\lambda^2=H^2-l$, for a small width $b>0$,
+one can impose
+\begin{equation}\label{tube}
+ b/2\le\lambda\le b,\qquad
+ {\rm dist}(H,\supp g)\le b,\qquad |s-H|\le\lambda.
+\end{equation}
+For $\supp g\subset[1/2,2]$ and $b<1/16$ one can take
+\begin{equation}\label{liftbound}
+ \|P\|_\infty\le C b^{-2}(1+|\log b|)
+              \big(\|g\|_\infty+b\|g'\|_\infty\big).
+\end{equation}
+For clarity, let $M_\lambda A(t)=\int A(t+\lambda y)\dd\gamma(y)$,
+$d\gamma=dy/(\pi\sqrt{1-y^2})$ on $(-1,1)$.
+The velocity integral of $P$ equals
+\begin{equation}\label{harm}
+ \frac{4\pi^2}{\sqrt s}\int_0^\infty \lambda
+ M_\lambda[P(\cdot,(\cdot)^2-\lambda^2)](s)\dd\lambda.
+\end{equation}
+This follows by using $\pi\dd w\dd l/s$ and changing both signs
+of $w$ to energy, then $l$ to $\lambda$. Set
+\[
+ A(t)=\sqrt t\,g(t)/(4\pi^2),\quad
+ V(t,\lambda)=\int A(t+\lambda y)(\log\lambda+\log(1-y^2))\dd\gamma(y),
+ \quad L=\partial_\lambda^2+\lambda^{-1}\partial_\lambda-\partial_t^2 .
+\]
+With $\chi=1$ through $1/2$, zero from $1$ on, take
+$P(t,t^2-\lambda^2)=-L(\chi(\lambda/b)V)$ for $\lambda>0$.
+Indeed $LV=LM_\lambda A=0$. Integrating by parts in $y$ gives
+the equation with $L+2\beta\lambda^{-1}\partial_\lambda$
+for the average with extra weight $(1-y^2)^\beta$.
+Differentiating at $\beta=0$ and adding the $\log\lambda$ term
+gives the first identity. Green's formula against $M_\lambda\varphi$
+with measure $\lambda\dd\lambda\dd t$ leaves just the lower flux
+$\lim_{\lambda\downarrow0}\lambda V_\lambda=A$, proving the
+assertion by symmetry of $M_\lambda$. The upper flux vanishes,
+and $V=O(1+|\log\lambda|)$ makes the other lower term zero.
+Only derivatives falling on the cutoff contribute for $\lambda>0$,
+which proves \eqref{tube}--\eqref{liftbound}. The formula is smooth
+when extended by zero and continuous in smooth norms at fixed $b$.
+
+
+\section{An exactly harmonic annulus}\label{ann}
+Normalize the reference mass to one by a fixed change of units.
+For a large parameter $D$, outer variables have units of length $D$,
+velocity $D^{-1/2}$ and time $D^{3/2}$. Thus a solution $f,U$
+in outer coordinates gives the physical solution
+\begin{equation}\label{units}
+ D^{-3/2}f(t/D^{3/2},x/D,\sqrt D\,v),\qquad
+ D^{-1}U(t/D^{3/2},x/D).
+\end{equation}
+This change preserves mass. We work in outer coordinates until
+Section~\ref{norms}. Additive potential constants will be set at the
+end. Our stationary relative potential $W(r)$ will obey
+\[
+ W(r)=s/2\quad(s_-\le s\le s_+),\qquad
+ s_\pm=1\pm5\delta,\qquad 0<\delta\ll1 .
+\]
+The density required there is $\rd=3/(4\pi)$. Write
+\[
+ S_\pm=1\pm2\delta,\qquad E_\pm=1\pm6\delta,\qquad
+ h=\delta/32,\qquad E=W(r)+|v|^2/2,\qquad L=E^2-l .
+\]
+The variable $L$ can be negative outside the harmonic region.
+
+\subsection{Two small connecting populations}
+Fix smooth functions with exactly the following positivity sets,
+with a common small multiplier $\tau>0$. The first law is
+\begin{equation}\label{hin}
+ \fn=\tau\,g_0(1-2E/S_-+l/S_-^2)\quad(s<S_-),\qquad
+ \fn=0\quad(s\ge S_-),
+ \qquad g_0(y)=
+ \begin{cases}e^{-1/y}&y>0,\\0&y\le0.\end{cases}
+\end{equation}
+At $s=S_-$ the argument equals $-w^2/S_-$, so the spatial
+join is smooth. The second law $\fo$ is $\tau$ times the product
+of $g_0$ applied to each of the four strict margins in
+\begin{equation}\label{hout}
+ S_+<E<1+13\delta/2,\qquad L<4\delta^2,\qquad
+ l>2ES_+-S_+^2 .
+\end{equation}
+Throughout this proof intervals with two endpoints count as
+two margins. The last inequality excludes the harmonic part
+$s\le S_+$ for these energies. Below we verify that the exclusion
+persists into the inner star. We allow $\tau=0$ temporarily
+when matching to the central solution.
+
+\subsection{The main band}
+We construct a smooth nonnegative law $q(E,l)$ positive precisely
+where
+\begin{equation}\label{band}
+ E_-<E<E_+,\qquad L<h^2 .
+\end{equation}
+Choose smooth cutoffs in $[0,1]$. Let $\theta(E)$ be positive on
+$(E_-,E_+)$, zero outside and one on $|E-1|\le 11\delta/2$.
+Let $j(u)=1$ through $1/2$, positive up to $1$ and zero from $1$
+on. Use the preliminary law
+\[
+ q_0(E,l)=\frac{\rd}{4\pi^2 h^2 c_j}\,
+          \sqrt E\,\theta(E)j((E^2-l)/h^2),
+ \qquad c_j=\int_0^1 z j(z^2)\dd z.
+\]
+Extend by zero outside its positive energy range. Compute its
+density in the purely harmonic potential, also using that potential
+to evaluate \eqref{hin}--\eqref{hout}. For $|s-1|\le21\delta/4$
+the cutoff $\theta$ is one in \eqref{harm}.
+The density of $q_0$ differs from $\rd$ by $O(h^2)$ in $C^1$
+by Taylor expansion of $\sqrt{s+\lambda y}$, using symmetry.
+For fixed $\delta$ take $0\le\tau\le1$ small enough that the two additional
+densities have combined $C^1$ norm at most $h^2$ here.
+
+Multiply the residual from $\rd$ by a smooth cutoff of $(s-1)/\delta$
+equal to one through absolute value 5 and zero from $21/4$ on.
+It has size $O(h^2)$ and derivative $O(h^2/\delta)$.
+Apply \eqref{tube} with $b=h/2$ and add the resulting law to $q_0$.
+On its support $\theta=j=1$ and $q_0\gtrsim h^{-2}$, whereas
+\eqref{liftbound} gives a correction $O(1+|\log h|)$.
+Hence \eqref{band} holds for the corrected law $q$,
+$\|q\|_\infty\le C h^{-2}$, and
+\begin{equation}\label{exactrho}
+ \rho_{\fn+\fo+q}=\rd \qquad (s_-\le s\le s_+)
+\end{equation}
+in the harmonic potential. At fixed $\delta$ the law depends
+smoothly on $\tau$. No condition on $D$ was needed.
+
+\subsection{Continuation on both sides}\label{cont}
+Set $M=r^2 W'$ and solve
+\begin{equation}\label{mass}
+ W'=M/r^2,\qquad M'=4\pi r^2\rho_{\fn+\fo+q},
+ \qquad W(\sqrt{s_\pm})=s_\pm/2,\qquad
+ M(\sqrt{s_\pm})=s_\pm^{3/2}
+\end{equation}
+outwards from the upper endpoint and inwards from the lower one,
+initially just near those endpoints. All laws now use $E$ formed
+with the actual $W$. They are smooth and locally velocity bounded
+in the ranges used. Local ODE uniqueness and \eqref{exactrho}
+give a smooth join at both endpoints.
+For a fixed energy let
+\[
+ P(s,E)=2s(E-W(\sqrt{s})),\qquad
+ P_s=2(E-W)-rW',\qquad
+ P_{ss}=-\frac{M}{2r^3}-2\pi\rho .
+\]
+At the endpoints of the harmonic region,
+$P=E^2-(s_\pm-E)^2$ and $P_s=2(E-s_\pm)$.
+Occupied points of $q$ or $\fo$ require
+\begin{equation}\label{ceil}
+ s w^2 < P(s,E)-E^2+4\delta^2,\qquad |E-1|\le7\delta .
+\end{equation}
+
+Here are uniform bounds independent of $D$ and small $\delta$.
+On $1/2<r<3/2$, as long as $1/2<M<2$, we have
+$P_{ss}\le-c<0$. Taylor comparison from the nearer endpoint
+bounds the right side of \eqref{ceil} from above by
+\[
+ 4\delta^2+24\delta |s-s_\pm|-(c/2)|s-s_\pm|^2 .
+\]
+Thus both laws are absent outside $|s-1|\le C_0\delta$ for
+an absolute $C_0$. On this entire collar, $|w|\lesssim\delta$,
+and $2(E-W)-w^2=|\vv|^2$ varies over an interval of length
+$O(\delta)$ at fixed $s,w$. The velocity volume is $O(\delta^2)$,
+so $q+\fo$ gives density $O(1)$ despite the height $O(h^{-2})$.
+The first law contributes $O(\tau)$ on this collar because
+$W$ is bounded and $S_--s$ may vanish only at the smooth harmonic
+join. More explicitly, in that harmonic part its velocities satisfy
+\[
+ w^2/(S_--s)+|\vv|^2/S_-<1 .
+\]
+For $s<s_-$ a uniform bound on velocities in the collar follows
+from \eqref{hin}, $S_--s\ge3\delta$ and
+$S_--2W=O(\delta)$ there. Hence $M=1+O(\delta)$ throughout
+by integration. This closes the continuation through
+$|s-1|\le C_0\delta$ for sufficiently small $\delta$.
+Take $C_0$ strictly larger than required for exclusion.
+
+Outwards the solution is vacuum beyond the collar. Indeed $M$
+stays positive and the ceiling is then decreasing and concave,
+so these laws cannot reappear. Inwards at $\tau=0$ there is
+also vacuum below the collar until the central star is inserted.
+For small $\tau$ the inner law \eqref{hin} extends the system
+to $r=1/2$ by continuous dependence. The other two laws stay
+absent inwards whenever the completed interior has positive $M$ since
+the ceiling has positive derivative at the inner edge of the
+collar and remains concave. This reasoning uses no central point
+source. The interior will be supplied by a smooth density.
+
+There are two useful stronger support facts. For $s<s_-$,
+$\fo$ is absent since $E>S_+$ and
+$P(s_-,E)<2ES_+-S_+^2$, with $P_s(s_-,E)>0$.
+Moreover any point of $q$ there has $E<s_-+h$, by the same
+concavity applied to \eqref{band}. Since $S_--E>h$, this
+implies $l>E^2-h^2>2ES_--S_-^2$, so it lies inside
+$\{\fn>0\}$ when $\tau>0$. For $s>s_+$ any point of $q$
+has $E>s_+-h$ and lies in $\{\fo>0\}$ when $\tau>0$, since $E-S_+>h$ and $E_+<1+13\delta/2$.
+
+\subsection{Matching a smooth primary}\label{shoot}
+We give details of the free data at the center. Take a smooth
+isotropic approximation to the reference star in physical units,
+of mass one, with central-relative potential $V(0)=0$ and phase
+law $G(|v|^2/2+V)$ positive below its cutoff $e_b$.
+The approximation may be made arbitrarily close in the norms
+in Theorem~\ref{main}, with uniformly bounded phase supports.
+To see this, express the original law in central-relative energy
+and multiply it by a smooth cutoff positive below its upper edge,
+one except in an energy interval of length $\epsilon$ there and
+flat at the edge. The laws converge in $C^1$ since $k>1$.
+The regular initial value problem
+$(r^2V')'=4\pi r^2\int G(|v|^2/2+V)\dd v$, $V(0)=V'(0)=0$,
+has continuous dependence through any fixed radius with the
+reference potential strictly above cutoff. Indeed twice integrating
+gives a contraction for small radii by a common Lipschitz bound
+on the velocity integral, and ordinary ODE dependence continues
+the comparison. The smoothed potentials also go above cutoff and
+have vacuum tails. The densities and their first derivatives
+converge uniformly by velocity integration. For a radial force
+$-xA(r)$, $A=4\pi\int_0^1 t^2\rho(tr)\dd t$,
+$rA'=4\pi\rho-3A$ and $rA''=4\pi\rho'-4A'$.
+This proves the asserted force regularity and convergence,
+including zero by continuity. A dilation tending to the identity
+normalizes mass as in Section~\ref{norms}. The regular solutions
+for smooth laws are smooth at the origin by the same integral
+formula for $V'/r$. Indeed $\nabla V=xA$ first gives one
+continuous derivative and then gains one at each iteration by
+differentiating $\rho(tx)$ under the integral in Cartesian coordinates.
+
+Fix small $\delta$ and this smoothed star, then take $D$ large.
+Introduce two scalar parameters $\mu$ near one and $C$ for the
+outer-coordinate central value $W(0)$. Add to \eqref{mass}
+inside $r=1/2$ the density from
+\begin{equation}\label{primary}
+ f_{\rm c}=D^{3/2}\mu^2 G((E-C)/D).
+\end{equation}
+Use $W(0)=C,\ M(0)=0$, including $\fn$ in the inner integration
+and omitting $q,\fo$ there. At $\tau=0$ the inner solution is
+exactly $W(r)=C+D V(\mu D r)$ and its enclosed mass at $1/2$
+equals $1/\mu$. The cutoff of \eqref{primary} has been crossed
+strictly well before $1/2$. The outer integration gives target
+values $(W_o,M_o)$ there with $M_o=1+O(\delta)$. Choose
+\[
+ \mu=1/M_o,\qquad C=W_o-D V(\mu D/2).
+\]
+The Jacobian of the inner outputs $(W(1/2),M(1/2))$ in $(C,\mu)$
+is triangular with diagonal $(1,-\mu^{-2})$.
+
+For fixed $D,\delta$ the inner outputs depend smoothly on all three
+parameters $C,\mu,\tau$ near this match. At the origin this follows
+by differentiating the contraction above with respect to the
+parameters. The additional law is smooth there with a bounded
+velocity range on compact parameter sets since $s\le1/4<S_-$.
+The outer outputs are smooth in $\tau$ as well. For the implicit
+function theorem one may extend the formulas to signed $\tau$
+near zero. We obtain a match for all sufficiently small positive
+$\tau$. The primary retains a strict cutoff margin at $r=1/2$,
+so it is absent outside. Interior mass is positive at all positive
+radii, validating the two exclusions in Section~\ref{cont}.
+The matching uses the same differential equation on both sides
+near $1/2$. This proves smoothness of the full solution. Set
+$U_0=W-W(\infty)$ to obtain the normalized potential. All laws
+are stationary by their invariant form and the smooth spatial join
+in \eqref{hin}.
+
+\section{Splitting the star in the harmonic region}
+The next division of matter is important for connectedness after
+translation. We impose conditions on the turning values. A split
+in energy alone would leave the velocity overlap unprotected.
+
+Let $A=1+\delta/2$, $B_0=1+\delta$ and split $q$ on its band
+into two smooth laws $q_b,q_s$ by the open conditions
+\begin{align}
+ q_b>0&\quad\Longleftrightarrow\quad E<B_0,\quad L<(B_0-E)^2,
+       \label{left}\\
+ q_s>0&\quad\Longleftrightarrow\quad E>A,\quad L<(E-A)^2.
+       \label{right}
+\end{align}
+Use products of $g_0$ of the two margins in each line and divide
+each product by their sum. This sum is strictly positive on the
+closed band $L\le h^2$ in the energy interval since $B_0-A>2h$.
+Multiply $q$ by these two normalized weights and extend by zero.
+In the harmonic interval the upper turning value for $q_b$ is
+below $B_0$, and the lower one for $q_s$ is above $A$.
+For $s<s_-$ we already showed $E<s_-+h$ wherever $q>0$,
+so only $q_b$ occurs. For $s>s_+$ only $q_s$ occurs.
+Consequently
+\[
+ f_b=f_{\rm c}+\fn+q_b,\qquad f_{\rm s}=\fo+q_s
+\]
+are stationary populations with the first supported in $s\le B_0$
+and the second missing $s\le A$.
+
+Define a compactly supported radial potential and a signed density by
+\begin{equation}\label{excess}
+ u(s)=\begin{cases}W(\sqrt s)-s/2 &s\le 1,\\0&s>1,\end{cases}
+ \qquad D_u(s)=\Delta_x u(|x|^2)/(4\pi),\qquad
+ B(s)=\rho_{f_b}(\sqrt{s})-D_u(s).
+\end{equation}
+Smoothness follows from the exact harmonic interval. At $s\le1$
+all matter belongs to $f_b$, so $B(s)=\rd$. This identity extends
+through $A$. The function $B$ is zero beyond $B_0$ and $B'$
+is supported in $[A,B_0]$. In contrast, $D_u$ is supported on
+$s\le s_-$ and has zero mass and first moment. It is nonzero,
+for example by the nonconstant primary density. The potential
+$s/2+u(s)$ agrees with $W$ on the entire support of $f_b$
+up to an open neighborhood of its outer edge. Thus $f_b$ is
+stationary for the former potential as well. These facts hold
+regardless of how deep the primary well is.
+
+At fixed $\delta$, the functions $B'$ are bounded in every
+smooth norm independently of all sufficiently large $D$ and
+small $\tau$. Indeed only the band law is needed near
+$[A,B_0]$, and there $W=s/2$ and $E=H$. The band was specified
+before choosing $D$. Similarly the sum $f_b+f_{\rm s}$ has
+a uniform strictly positive minimum on a sufficiently small
+fixed neighborhood in phase space of the circles
+$H=s,\ l=s^2,\ A\le s\le B_0$ in these outer coordinates.
+Here uniformity is only in $D$ and small $\tau$ at the fixed
+$\delta$. This distinction matters for Corollary~\ref{drift}.
+
+\section{Moving the primary}
+Let $C(t)=\eta e_1\sin t$ with $\eta>0$ sufficiently small and
+$Z_\sigma=(x-\sigma C,v-\sigma\dot C)$.
+Use the harmonic lift $P$ of $2B'$ from \eqref{tube}. Choose its
+width so small that it lies in the positive reserve just described,
+strictly inside the harmonic annulus. Put
+\begin{equation}\label{move}
+ f(t,x,v)= f_{\rm s}(x,v)+f_b(Z_1)
+       +\int_0^1 [C\cdot(x-\sigma C)+\dot C\cdot(v-\sigma\dot C)]
+                                  P(Z_\sigma)\dd\sigma .
+\end{equation}
+By velocity parity and the fundamental theorem of calculus,
+the density of the integral is $B(|x|^2)-B(|x-C|^2)$.
+By \eqref{excess} the new density therefore equals the stationary
+total density plus $D_u(|x-C|^2)-D_u(|x|^2)$, so
+\begin{equation}\label{pot}
+ U(t,x)=U_0(x)-u(|x|^2)+u(|x-C|^2).
+\end{equation}
+This has the specified normalization at infinity.
+
+The stationary component sees only its old force since $A>s_-$
+with slack. Around the support of $f_b(Z_1)$ the gradient of
+$U_0(x)-u(|x|^2)$ is exactly $x$, including all the way down to the
+origin. Indeed the equality holds throughout $s<s_+$, and
+$B_0<s_+$ with slack. Hence $\ddot C=-C$ gives precisely the
+stationary transport for $s/2+u(s)$ in coordinates $Z_1$.
+Each translated lift sees only $-x$, and its scalar factor is a
+conserved dot product of two oscillator solutions. These identities
+give \eqref{VP} everywhere by smoothness. The signed integral has size
+$O_\delta(\eta)$ on the common compact reserve where
+$f_{\rm s}+f_b(Z_1)$ has a strictly positive lower bound. All
+these requirements on $\eta$ are uniform in large $D$ and small
+$\tau$ at fixed $\delta$, by the bounds at the end of Section 4.
+The solution is nonnegative with positive set exactly the union
+of the two unsigned positive sets.
+
+\subsection{Spatial and velocity joins}\label{joins}
+On the harmonic interval the $q$ band at fixed $s$ is described
+in $(E,w)$ by
+\[
+ (E-s)^2+s w^2<h^2,\qquad
+ E_-<E<E_+,\qquad |\vv|^2=2E-s-w^2>0 .
+\]
+Each extra inequality $L<(E-\sigma)^2$ is a convex constraint
+in these variables since the $E^2$ terms cancel. This applies also
+to \eqref{hout} with $2\delta$ in place of $h$.
+The open domains are convex and the tangential circles over them
+give connected velocity fibers. Throughout the harmonic interval
+the circular velocity $w=0$, $|\vv|^2=s$ belongs to each subband
+when $s$ satisfies its respective strict spatial cutoff $s<B_0$
+or $s>A$.
+
+At $s_-\le s<S_-$ the inner ellipsoid and $q_b$ share the
+circular velocity. For $s<s_-$ the band lies entirely inside
+the inner ellipsoid by Section~\ref{cont}. The ellipsoid contains
+the zero velocity at every $s<S_-$ since $W$ increases. It meets
+the core velocity ball wherever that ball exists, including at
+$x=0$ by the Cartesian formula. Thus the positive projection of
+$f_b$ is the whole ball $s<B_0$ and its nonempty velocity fibers
+are connected. Translation preserves these properties.
+
+At $S_+<s\le s_+$ the circular velocity is shared by $\fo$ and
+$q_s$. For $s>s_+$ only $\fo$ is needed since it contains the
+remaining $q$ population. At fixed $s$ its inequalities are
+\[
+ S_+<E<1+13\delta/2,\quad
+ s w^2<P(s,E)-E^2+4\delta^2,\quad
+ s w^2<P(s,E)-2ES_++S_+^2 .
+\]
+These again form a convex domain and give positive transverse
+speed. For spatial connectedness set $w=0$, which only relaxes
+the inequalities. At fixed $E$ each right side is concave in $s$.
+For $E\le s_+$ both decrease beyond $s_+$, so any such occupied
+interval there connects to $s_+$. When $E>s_+$ both inequalities
+hold strictly at $s_+$, since $E-s_+<3\delta/2$.
+Hence the projection of $f_{\rm s}$ is a fixed annulus starting
+at $s=A$, with connected nonempty velocity fibers.
+
+Finally we check the moving overlap. Write $s'=|x-C|^2$.
+Where both populations occur, $s>A$ and $s'<B_0$.
+For $A<s\le(A+B_0)/2$ choose a velocity of length $\sqrt s$
+perpendicular to $x$. It belongs to $q_s$. Before translation
+it belongs strictly to $q_b$ with uniform slack on this range,
+including its lower endpoint, since $h>0$ is fixed. Hence it
+still belongs to the translated population. For $s\ge(A+B_0)/2$
+use $\dot C$ plus a velocity perpendicular to $x-C$ of length
+$\sqrt{s'}$. This gives a circular velocity in the translated
+frame. It belongs to $q_s$ in the original frame with uniform
+slack even as $s'\uparrow B_0$, for sufficiently small shifts.
+Thus the fibers overlap whenever both are present, and the
+translated ball covers the entire hole of the stationary annulus.
+All smallness conditions on shifts again depend only on $\delta$.
+This gives the fixed spatial ball and connected nonempty velocity
+fibers. The open phase set is connected because a separation would
+separate its open projections, the fibers being connected.
+
+\subsection{Conservation and separation}
+Both copies of $D_u$ in the density change have zero mass and first
+moment, so the barycenter remains zero and momentum vanishes.
+Spin vanishes by the orthogonal symmetries fixing the first
+coordinate axis pointwise, including reflections in planes through
+that axis. Indeed spin is invariant under all axial rotations
+and changes its axial sign under such a reflection. Energy and
+mass are conserved by integration of \eqref{VP} and symmetry of the
+Newton kernel.
+
+If two forces agree after a rigid motion, their densities agree
+by taking the divergence. The barycenter fixes the translation to
+zero. Subtract the common radial background in \eqref{pot}.
+Two translates of the same nonzero compact radial density $D_u$
+can agree only for the same center, since a nonzero period
+contradicts compactness. Thus $|C|$ must agree. Its values at
+$0,\pi/2$ differ. The infimum distance is strictly positive
+since unbounded translations make the inner product tend to zero
+uniformly in rotations by compact approximation in $L^2$, and
+bounded translations allow compactness and strong continuity.
+The same gap repeats for all integer period shifts.
+
+\section{Smallness in physical variables}\label{norms}
+Here is the order of limits, including the role of the temporarily
+disconnected comparison at $\tau=0$. Take $\delta\downarrow0$ and
+choose a smooth approximation in Section~\ref{shoot} with error
+tending to zero. At each fixed $\delta$ first use $\tau=0$
+with $\eta=0$ to estimate the stationary solution.
+Its normalization $1/\mu=1+O(\delta)$ is independent of $D$
+for all sufficiently large $D$. In physical coordinates its
+primary component is exactly the chosen smooth equilibrium
+transformed by $f(x,v)\mapsto\mu^2 f(\mu x,v)$.
+This differs by $o(1)$ in phase $C^1,H^1,L^1$ from $f_*$,
+by convergence of the smooth approximations and continuity of
+dilation on the fixed compactly supported reference function.
+
+At $\tau=0$ there is no bridge or outer collar population and
+the $q$ distribution in outer coordinates, denoted $f_q$, is a
+fixed smooth compact function for each $\delta$. Indeed its whole
+support lies in the region of the outer ODE independent of $D$
+for the matched $\mu$. Its mass is $O(\delta)$ by the density
+and width bounds. From \eqref{units} the three maximum norms
+of its value, spatial gradient and velocity gradient in physical
+units are bounded by
+\[
+ C_\delta D^{-3/2},\qquad C_\delta D^{-5/2},\qquad
+ C_\delta D^{-1},
+\]
+respectively. Its physical phase volume scales by $D^{3/2}$,
+so the corresponding $H^1$ norm is at most $C_\delta D^{-1/4}$.
+Here $C_\delta$ can be arbitrarily large as $\delta\downarrow0$.
+Choose $D=D(\delta)\to\infty$ to make these errors tend to zero.
+All physical velocities remain in a fixed ball.
+
+Now keep $\delta,D$ fixed. Take $\tau>0$ sufficiently small.
+The matched solution varies continuously in the above norms,
+by smooth parameter dependence on compact domains and the
+uniform support bounds for fixed $\delta,D$. For the velocity
+bound of the new bridge, in $s\le1/4$ its inequality gives
+$|v|^2\lesssim1+|W(0)|=O(D)$ in outer coordinates, by
+$C=W_o-D V(\mu D/2)$ and continuity. The normalized smooth
+primaries have bounded potential depth. For $1/4\le s<S_-$
+away from the harmonic collar, $W$ is bounded and
+$(S_--2W)/(S_--s)$ is bounded uniformly near $S_-$ by bounded
+$W'$ there. Thus the physical velocity bound can be chosen
+independently of $\delta,D$. Finally at fixed geometry take
+$\eta>0$ so small that the further changes
+are arbitrarily small in the same norms, uniformly in time.
+All choices may enforce an additional error below $\delta$ at
+each of these last steps.
+
+For the force limits, the primary and band estimates first give
+uniform density and density gradient convergence of the stationary
+solutions at $\tau=0$ by the common velocity bound. These densities
+are radial, so the radial derivative formula of Section~\ref{shoot}
+and the Newton formula give uniform $C^2$ convergence of the forces.
+For the zeroth derivative at large $r$ use bounded mass and
+$|F|\le M_{\rm tot}/r^2$. The same tail bound gives the $L^2$
+limit by first fixing a large radius. This reasoning also applies
+to the matched stationary solutions at small positive $\tau$.
+The change in field in \eqref{pot} is a translation difference
+of a smooth compact force. At fixed geometry its physical $C^2$
+and $L^2$ norms can be made arbitrarily small with $\eta$. This proves all
+norm limits before the final normalization.
+
+Write $\mathscr H=\int |v|^2 f\dd x\dd v/2-\|F\|_2^2/(8\pi)$
+and $M_{\rm tot}$ for total mass in physical units. Both quantities
+converge to the reference values by the norm limits and bounded
+velocities. The reference energy is negative by the stationary
+virial identity, obtained by multiplying transport by $x\cdot v$
+and symmetrizing the potential term, which equals minus twice
+the kinetic energy. Use the symmetry
+\[
+ f(t,x,v)\mapsto \alpha^2\beta f(\alpha t/\beta,\alpha x,\beta v),
+ \qquad
+ U(t,x)\mapsto\beta^{-2}U(\alpha t/\beta,\alpha x),
+ \qquad
+ \beta^2=\frac{\mathscr H/\mathscr H_*}{M_{\rm tot}/M_*},\quad
+ \alpha=\frac{M_{\rm tot}/M_*}{\beta^2}.
+\]
+It divides mass by $\alpha\beta^2$ and energy by $\alpha\beta^4$,
+imposing both targets. The factors tend to one. All limits persist
+by continuity of dilation on the reference functions and boundedness
+of these actions on the norms in question. Zero moments, connectedness
+and the positive gap are preserved. In the mass-one units the period
+is $2\pi D^{3/2}\beta/\alpha$ and the outer radius is comparable
+to $D$. Undoing the fixed initial mass normalization does not change
+the conclusions. This proves Theorem~\ref{main}.
+\qed
+
+\section{Excursions measured from the barycenter}
+For Corollary~\ref{drift} keep a positive $\eta=\eta(\delta)$
+independent of $D$ and sufficiently small to satisfy all support,
+sign and overlap conditions above. Decrease it so that $\eta\le\delta$.
+We give the required uniformity argument explicitly. In coordinates
+$Z_1$ following the primary, the mobile population is exactly
+$f_b$. The only differences from the stationary distribution are
+a translation in both position and velocity of $f_{\rm s}$ and
+the signed integral in \eqref{move}. Both are supported in the
+outer-coordinate collar $|s-1|\le C\delta$ with bounded velocity.
+At fixed $\delta$ they are bounded in $C^1$ independently of $D$
+and sufficiently small positive $\tau$ by the outer ODE and the
+lift formula. The mass of $f_{\rm s}$ is $O(\delta)$ by the
+velocity volume bounds. The absolute integral of the signed
+term is at most $C_\delta\eta$, by its compact support and
+fixed-scale lift. Require $C_\delta\eta\le\delta$ before choosing $D$.
+Thus in physical units their $L^1$ costs vanish, and their $C^1$
+and $H^1$ costs vanish by the estimates following \eqref{units}
+on taking $D$ sufficiently large. The moving frame has displacement
+$D C(t/D^{3/2})$ and velocity $D^{-1/2}\dot C(t/D^{3/2})$ in
+physical variables before normalization. Its phase proximity to
+the reference star is uniform in time.
+
+The field in this comparison is the physical force translated in
+space, with no inertial term added. The density difference in the
+moving frame has vanishing mass norm and both its supremum and
+gradient supremum tend to zero by \eqref{units}. To see also
+the $C^2$ field comparison directly, the signed outer-coordinate
+density difference just described is compactly supported on a
+fixed ball and bounded in $C^2$ by $C_\delta$ before dilation.
+This follows from the same smooth law formulas, without any
+primary derivatives. Convolving with the locally integrable
+Newton force kernel, moving derivatives onto the density,
+gives an outer-coordinate force bounded in $C^2$ by $C_\delta$.
+It is bounded also in $L^2$ by the inverse-square tail. Physical
+force, its derivatives through order two and its $L^2$ norm
+therefore cost at most $C_\delta D^{-2}$, $C_\delta D^{-2}$
+and $C_\delta D^{-1/2}$ respectively. At time zero the displacement
+is zero, and the velocity shift tends to zero. The initial
+estimates in the original frame follow by continuity of velocity
+translation on the reference profile. Exact mass and energy are
+then restored as before. The moving-frame displacements and
+velocities transform by the same fixed scalings as positions
+and velocities.
+
+At each indicated quarter period the primary is centered at
+distance $D\eta$ before the final normalization and is supported
+in a ball of bounded radius about that center. Its mass tends to
+the entire stellar mass. Since the lower bound on $D$ is free
+after choosing $\delta,\eta$, take $D$ large enough to exceed the
+prescribed distances even after all scalings and subtracting that
+bounded radius. This proves Corollary~\ref{drift}. \qed
+
+The fixed barycenter in these excursions is consistent with
+large first \emph{absolute} moments. Already at time zero the
+harmonic layer of mass bounded below by $c\delta$ lies at radii
+comparable to $D$. The argument allows $\delta D\to\infty$.
+No instability modulo translations follows from the size of this
+excursion. The strictly positive force gap after optimizing over
+rigid motions uses the accompanying outer matter and need not
+be large.
+
+
+\begin{thebibliography}{9}
+\bibitem{RR}
+T. Ramming and G. Rein,
+\emph{Oscillating solutions of the Vlasov--Poisson system: A numerical investigation},
+\href{https://arxiv.org/abs/1602.07989}{arXiv:1602.07989}.
+\bibitem{HRS}
+M. Had\v zi\'c, G. Rein and C. Straub,
+\emph{On the existence of linearly oscillating galaxies},
+\href{https://arxiv.org/abs/2102.11672}{arXiv:2102.11672}.
+\bibitem{KO}
+M. Kunze and R. Ortega,
+\emph{Bifurcation from the Kurth solution in galactic dynamics},
+\href{https://arxiv.org/abs/2512.07746}{arXiv:2512.07746}.
+\bibitem{CDP}
+J. Campos, M. del Pino and J. Dolbeault,
+\emph{Relative equilibria in continuous stellar dynamics},
+\href{https://arxiv.org/abs/1001.4866}{arXiv:1001.4866}.
+\bibitem{I}
+\emph{Periodic gravitational fields inside one compact star}.
+Companion manuscript, December 2026. The local harmonic inverse
+and translation identity are rederived above.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,379 @@
+--- a/tumbling/paper/main.tex
++++ b/tumbling/paper/main.tex
+@@ -40,7 +40,7 @@
+ \newcommand{\ve}{\vartheta}
+ \begin{document}
+ \begin{center}
+-{\small\color{ink}\textsc{Forward problem XVI \quad / \quad 13 December 2026}}\\[8pt]
++{\small\color{ink}\textsc{Forward problem XVI \quad / \quad Revised 13 December 2026}}\\[8pt]
+ {\LARGE\bfseries Instability of counterrotating stellar equilibria}\\[6pt]
+ {\large A cubic growth law and arbitrarily delayed changes of shape}
+ \end{center}
+@@ -118,6 +118,10 @@
+ at zero. The fixed-branch law \eqref{law} need not be
+ uniform over these frequencies.
+ \end{theorem}
++All smallness ranges here are for a fixed star and fixed
++weight. The little-oh term supplies no numerical frequency
++cutoff. In particular the estimates do not control a limit
++in which the outer apsidal gap closes.
+ 
+ These are nonnegative $C^1$ steady states since $E,j,J$ are
+ invariants, the added term is odd in velocity and its support is
+@@ -228,7 +232,9 @@
+         (e^{-i\zeta t} h_\zeta)+O_{C^0}(\delta^{1+\kappa}
+                                       e^{(1+\kappa)\beta t})
+ \end{equation}
+-for some $\kappa>0$. The reversed solution $f^+$ satisfies
++for some $\kappa>0$. In fact the error holds in $C^\alpha$,
++$\alpha=\min(1,k-1)/2$, and its force in $C^{1,\alpha/2}$.
++The reversed solution $f^+$ satisfies
+ \begin{equation}\label{rate}
+  d_{\Fz}(F_{f^+(t)})=
+  \left(\frac{1}{\sqrt{2}}+o(1)\right)\delta e^{-\beta t}
+@@ -865,6 +871,11 @@
+ \]
+ \end{lemma}
+ \begin{proof}
++The constant and upper endpoint for $x$ may depend on the
++compact regular support, in particular on its distance from
++diameters. Only the exact null condition is used. We claim
++no estimate for a small nonzero residual uniformly up to the
++energy edge.
+ Normalize $V$ to unit norm. Put $e_*=e_0-U_*(0)$ and
+ $u=U_*(r)-U_*(0)$ in this proof only. With inverse $r(u)$,
+ define
+@@ -1146,24 +1157,100 @@
+ Let $\Phi_t$ be the phase flow of the original star.
+ On every fixed compact negative sublevel
+ \begin{equation}\label{subexp}
+- \|\partial_z\Phi_t\|\le C(1+|t|),\qquad
+- \|\partial_z^2\Phi_t\|\le C(1+|t|)^4 .
++ \|D_z\Phi_t\|\le C(1+|t|),\qquad
++ \|D_z^2\Phi_t\|\le C(1+|t|)^4 .
+ \end{equation}
+-Indeed after two radial periods the return is the simultaneous
+-rotation about $L$ given by the exponential of the skew
+-matrix with axial vector $2H L$, by \eqref{delta}.
+-Its first phase derivatives are uniformly bounded, including
+-in the approach to a diameter. For fixed time write the flow
+-locally as $N_0$ such returns followed by a bounded remainder,
+-choosing the integer $N_0$ at the point and keeping it fixed
+-under differentiation. The derivative of the power of this
+-orthogonal matrix costs $C|N_0|$ and the derivative of the
+-remaining time costs the same by the period bound. At
+-exceptional orbits pass by continuity of the fixed-time flow.
+-The second variational equation with the first estimate and
+-bounded second derivatives of the stellar vector field gives
+-the second estimate by time integration.
++We give the details, including an improvement of the second
++power bound to $C(1+|t|)^2$. All estimates below allow a
++slightly larger negative sublevel.
+ 
++\emph{Regularity of the return data.}
++Both $\TT,H$ are $C^1$ functions of $(E,j^2)$ up to the
++physical boundary, with bounded derivatives. As phase functions
++they are $C^{1,1}$. To see this, first regard them as symmetric
++functions of the two turning nodes in \eqref{delta}. Symmetry
++uses $\theta\mapsto\pi-\theta$. They have bounded second node
++derivatives. For $\TT$ use the positive $C^2$ simplex average.
++For $H$ this works directly when $u_\theta$ is bounded away
++from zero. If both nodes are small use the convergent central
++series, also for the divided difference at zero. In the remaining
++corner $u_\theta$ and $a_-$ are small and $a_+$ is separated
++from zero. With $P(u)=2uU_*(\sqrt u)$ and square brackets
++denoting divided differences, use
++\[
++ Q(u)=\frac{P[a_-,a_+]-P[a_-,u]}{a_+-u}.
++\]
++The second term in the numerator is analytic for the two
++small arguments and the first has bounded second derivatives
++in its separated nodes. This gives bounded derivatives through
++order two in the nodes even after one additional $u$ derivative
++near zero. Apply the integral formula for the divided difference
++of $Q^{-1/2}$ between zero and $u_\theta$. This avoids assuming
++three derivatives of the density across the surface.
++
++At simple roots use the implicit function theorem with $j^2$.
++At coalescence use the inverse coordinate of Section~2, say
++$B(E,\cdot)$, and set
++\[
++ d=D_0(u_c(E)),\qquad a_\pm=B(E,\pm\sqrt d).
++\]
++This inverse is $C^2$ by the integral Taylor formula with
++$q_0$ and positivity of the coordinate derivative. Each
++return datum now has the form $b(E,\sqrt d)$, with $b$ even
++and $C^2$ in its second argument and jointly $C^2$.
++Consequently $b_\xi(E,\xi)/(2\xi)$ extends continuously
++to $\xi=0$ with value $b_{\xi\xi}(E,0)/2$. This proves the
++first assertion, including a local $C^1$ extension in the
++invariant variables (reflect a $C^1$ function $p(d)$ by
++$2p(0)-p(-d)$ for $d<0$). In particular these data are
++Lipschitz in $(E,L)$ on the compact range. The central
++series allows the same argument at the origin.
++
++For the phase bound $d$ is nonnegative on a phase neighborhood
++since $D_0(|x|^2)=(x\cdot v)^2$. Its Hessian is bounded, so
++$|D_z d|\le C\sqrt d$ by Taylor expansion a short distance
++opposite the gradient (enlarge the constant away from zero).
++Thus $\xi=\sqrt d$ has $|D_z\xi|\le C$ and
++$|D_z^2\xi|\le C/\xi$ for $\xi>0$. The only possibly
++unbounded term in the second chain rule is multiplied by
++$b_\xi=O(\xi)$. The resulting bound on second phase derivatives
++extends to a Lipschitz estimate for the first derivatives.
++Indeed a short generic line segment misses the circular locus
++and the origin, and arbitrary segments follow by translation
++and continuity. The circular locus away from zero has codimension
++two by the independent equations $x\cdot v=0$ and
++$|v|^2=|x|U_*'(|x|)$. This argument requires no bounded second
++derivatives in the invariant variables at a circular orbit.
++
++\emph{A periodic factor.}
++Write $[a]_\times b=a\times b$, acting simultaneously on both
++phase vectors for rotations, and put
++\[
++ \nu=(2\TT)^{-1},\qquad W=HL/\TT,\qquad
++ P_\sigma z=\exp(-2\sigma[HL]_\times)\Phi_{2\sigma\TT}z .
++\]
++Here $P_\sigma$ denotes a map, distinct from the scalar $P(u)$
++above. Two radial periods rotate through $2\pi+2jH$, so
++$P_{\sigma+1}=P_\sigma$ on regular orbits and by continuity
++everywhere. It is an equivariant group, since $E,L$ are fixed
++and the stellar flow commutes with rotations. For bounded
++$\sigma$ the finite-time flow and the preceding estimates give
++uniform $C^{1,1}$ bounds jointly in phase and parameter. By
++periodicity the bounds hold for all $\sigma$. In particular
++\[
++           \Phi_t z=\exp(t[W]_\times)P_{t\nu}z .
++\]
++The first and second derivatives of the exponential in $W$
++are bounded by $C|t|$ and $Ct^2$, by inserting one or two
++skew matrices between orthogonal propagators in the variation
++formula. Differentiating this identity at regular points now
++gives the linear and quadratic bounds. For each fixed time the
++original Cartesian flow is $C^2$, so the bounds hold also at
++radial, circular and central points. Independently the linear
++bound gives the weaker second estimate in \eqref{subexp} by
++integrating $C(1+|t|-s)(1+s)^2$ from zero to $|t|$ in the
++second variational equation. Both signs of time are covered.
++
+ Use nested closed negative sublevels
+ \[
+  \overline\OO\Subset K_a\Subset K_b\Subset K_c
+@@ -1189,6 +1276,26 @@
+ block. No uniform smallness of higher force derivatives is
+ needed.
+ 
++\paragraph{Composition estimate.}
++For maps $P_1,P_2$ with a common compact range and
++$A\in C^{1,\theta}$ on a neighborhood of its convex hull, put
++$d_i=\|D^i(P_1-P_2)\|_\infty$, $i=0,1$. Subtracting the
++two chain rules with the intermediate product $DA(P_1)DP_2$
++gives
++\[
++ \begin{aligned}
++ \|A(P_1)-A(P_2)\|_\infty &\le\|DA\|_\infty d_0,\\
++ \|D(A(P_1)-A(P_2))\|_\infty
++ &\le\|DA\|_\infty d_1+[DA]_\theta d_0^\theta\|DP_2\|_\infty .
++ \end{aligned}
++\]
++For the cutoff power $G$ this includes segments crossing the
++surface. Indeed $s\mapsto s_+^{k-1}$ is $(k-1)$-H\"older
++for $1<k<2$ by subadditivity and locally Lipschitz for
++$k\ge2$. The interior perturbation is smooth with compact
++support away from singular actions. Thus the same estimate
++applies to the entire extended equilibrium.
++
+ \paragraph{A growing bound.}
+ Set $h=f-\bfe$ with $h(0)=\alpha d$ and define
+ \[
+@@ -1237,16 +1344,21 @@
+  A_0(Z(0;t,z))-A_0(z)=
+  -\int_0^t (F_h(s)\cdot\partial_v A_0)(Z(s;t,z))\dd s .
+ \]
+-The right side has supremum $O_M(b(t))$ and derivative
+-$O_M(b(t)^{1/2})$ by \eqref{fieldC}, \eqref{var} and
+-bounded second derivatives of $A_0$. Composing the first
+-invariant with $G$ costs only its $C^{1,\theta}$ norm
+-on this compact range. The transported initial term
+-$\alpha d(Z(0;t,z))$ has $C^1$ norm at most
+-$C\alpha e^{\eta t}\le C b(t)$. This proves the derivative
+-bound in \eqref{boot}, also globally since both distributions
+-vanish outside $K_a$. Duhamel in $X$ now gives
++With $P_1=A_0\circ Z(0;t,\cdot)$ and $P_2=A_0$, bounded
++second derivatives of $A_0$ give
+ \[
++ d_0\le C_M b(t)/\lambda_0,\qquad
++ d_1\le C_M b(t)^{1/2}
++ \int_0^\infty e^{-(\lambda_0/2-\eta)u}\dd u
++\]
++by \eqref{fieldC} and \eqref{var}. Use the composition estimate
++with $A=G$ for energy and the identity for $wJ$. The transported
++seed $\alpha d(Z(0;t,z))$ costs $C\alpha e^{\eta t}\le C b(t)$
++in $C^1$. Thus the derivative is bounded by
++$C_M(b(t)^{1/2}+b(t)^\theta+b(t))\le C'_M b(t)^{\theta/2}$
++for $b(t)\le1$. Both distributions vanish outside $K_a$ so
++this controls the global norm. Duhamel in $X$ now gives
++\[
+  h(t)-\alpha\UU(t)d=-\int_0^t \UU(t-s)
+                          (F_h(s)\cdot\partial_v h(s))\dd s .
+ \]
+@@ -1411,15 +1523,27 @@
+ any point where the integrand is nonzero. For endpoints
+ in $K_c$ the trajectories stay in $K_d$ and
+ \eqref{var} holds with $\eta<\beta/4$.
+-Exactly as in \eqref{label}, the limit
+-$\Psi_t=\lim_{s\to-\infty}\Phi_{t-s} Z_h(s;t,\cdot)$
+-exists in $C^1(K_c)$ and
+-$\|\Psi_t-\Id\|_{C^1(K_c)}\le C_M b_t$.
++For the label
++$\Psi_t=\lim_{s\to-\infty}\Phi_{t-s}Z_h(s;t,\cdot)$,
++differentiate the approximants in $s$ as in \eqref{label}.
++Their time derivative has $C^1(K_c)$ norm at most
++$C_M(1+t-s)^4 e^{\eta(t-s)} b_s$ by \eqref{subexp}
++and \eqref{var}. Integration gives convergence and
++\[
++ \|\Psi_t-\Id\|_{C^1(K_c)}
++ \le C_M b_t\int_0^\infty(1+r)^4 e^{-(\beta-\eta)r}\dd r .
++\]
+ Integration of $\bfe$ along the trajectory shows
+ $\bfe+H[h]=\bfe\circ\Psi_t$. It is transported by
+ $\Fz+F_h$, by composition of the flow maps, including
+-across the edge. The same cutoff extension as before
+-applies. This is a classical prescribed-field solution.
++across the edge. On the collar the composition estimate for
++$A=\bfe$, $P_1=\Psi_t$, $P_2=\Id$ therefore yields
++$\|H[h](t)\|_{C^1}\le C_M(b_t+b_t^\theta)\le C'_M b_t^\theta$.
++The prescribed response vanishes off $K_a$ and these estimates
++extend globally. The transport identity gives the time derivative
++by the characteristic equation. Continuity of the spatial
++derivatives follows first on bounded integration intervals and
++then by the uniform tail bound.
+ 
+ Here are the estimates for the remainder:
+ \begin{equation}\label{comp}
+@@ -1433,15 +1557,24 @@
+  \le C_M\int_s^t (1+r-s)b_r\dd r
+  \le C'_M(1+t-s)b_t .
+ \]
+-Using the $\theta$-H\"older estimate for $\mathcal B h(s)$
+-in the difference of the two integrals gives the first
+-bound. Both integrals have $C^\theta$ norm at most $C_M b_t$
+-by \eqref{subexp}, \eqref{var} and integration of
+-$b_s e^{\theta\eta(t-s)}(1+t-s)$.
+-For nearby points with one in $K_a$ take the line segment
+-inside $K_c$ to use the flow derivative, and for separated
+-points use the supremum. Interpolation gives the second
+-bound. The same linear estimate gives
++Use the $\theta$-H\"older estimate for $\mathcal B h(s)$
++in the difference and the flow derivatives for each summand.
++With $r=t-s$ these two estimates read
++\[
++ \begin{aligned}
++ \|N[h](t)\|_\infty&\le C_M b_t^{1+\theta}
++              \int_0^\infty (1+r)^\theta e^{-\beta r}\dd r,\\
++ \|H[h](t)\|_{C^\theta}+\|R[h](t)\|_{C^\theta}
++ &\le C_M b_t\int_0^\infty
++        (1+r)^\theta e^{-(\beta-\theta\eta)r}\dd r .
++ \end{aligned}
++\]
++For nearby points with one in $K_a$ take the segment inside
++$K_c$ and for separated points use the supremum. Bounding an
++increment by the geometric mean of twice the supremum and
++the $\theta$-H\"older bound gives
++$[N]_{\theta/2}\le(2\|N\|_\infty [N]_\theta)^{1/2}$,
++hence \eqref{comp}. The linear estimate gives
+ $\|u(t)\|_{C^\theta}\le C_u b_t$ because $u=R[u]$ by
+ past Duhamel and $u$ decays in $X$. Here one may first
+ use the Newton modulus on bounded inputs to get any
+@@ -1475,6 +1608,11 @@
+  \|z_h(t)\|_\infty\le C_M\delta^{\theta/2-\kappa}
+                            b_t^{1+\kappa}.
+ \]
++Indeed after factoring out the time weight the two kernel
++integrals are bounded respectively by
++$(\gamma-\gamma_-)^{-1}$ and $(\gamma_+-\gamma)^{-1}$,
++omitting the latter for an empty exterior. The constants are
++for the chosen cut.
+ It solves $\partial_t z_h=\LL z_h+\mathcal B N[h]$
+ in the mild sense by splitting either integral at a finite
+ intermediate time. Use free Duhamel from the past, dropping
+@@ -1483,10 +1621,11 @@
+              z_h=R[z_h+N[h]] .
+ \]
+ Since $\mathcal B$ maps bounded inputs to $C^\alpha$
+-by the Newton modulus and $\alpha<1$, \eqref{subexp}
+-and integration give the same bound for
+-$\|z_h(t)\|_{C^\alpha}$. This step uses no spectral
+-estimate in H\"older norm.
++by the Newton modulus and $\alpha<1$, use \eqref{subexp}
++in this free representation. The $C^\alpha$ bound is the
++same up to a constant times
++$\int_0^\infty(1+r)^\alpha e^{-\gamma r}\dd r$.
++No H\"older bound on a Riesz projection has been used.
+ 
+ \paragraph{A contraction in a weaker norm.}
+ In this step we also allow
+@@ -1521,13 +1660,22 @@
+  &\quad-\int_{-\infty}^t
+    (F_{g(s)}\cdot\partial_v H_2(s))(Z_1(s;t,z))\dd s .
+ \end{align*}
+-In the first line use the $C^\alpha$ estimate for
+-$\mathcal B$ on bounded inputs and the trajectory
+-displacement bound used in \eqref{comp}. In the second,
+-$\|H_2(s)\|_{C^1}\le C_M b_s^\theta$ by composition.
+-The difference vanishes outside $K_a$, so it
+-suffices to estimate points in $K_c$. The resulting bound is
++For bounded $g$ the Newton force has modulus at distance
++$l<1/2$ at most $C\|g\|_\infty l(1+|\log l|)$ by splitting
++at $2l$ and one. Multiplication by the derivative of $\bfe$
++therefore gives $\|\mathcal B g\|_{C^\alpha}\le C\|g\|_\infty$.
++Use the displacement estimate in the first line and the
++composition bound for $H_2$ in the second. After division by
++$d(h_1,h_2)e^{\beta t}$ for distinct inputs, the two terms
++are bounded in supremum by
+ \[
++ C_M b_t^\alpha\int_0^\infty (1+r)^\alpha e^{-\beta r}\dd r,
++ \qquad
++ C_M b_t^\theta\int_0^\infty e^{-(1+\theta)\beta r}\dd r .
++\]
++The difference vanishes outside $K_a$, so estimates in
++$K_c$ suffice. Since $\theta\ge\alpha$ this gives
++\[
+  \|N[h_1](t)-N[h_2](t)\|_\infty
+         \le C_M d(h_1,h_2)e^{\beta t} b_t^\alpha .
+ \]
+@@ -1553,11 +1701,28 @@
+ 
+ At the fixed point, $R[h]=u+z_h$ by linearity and the identity for
+ $z_h$. Hence $h=H[h]$, so the prescribed force is precisely
+-the self-consistent force. This proves \eqref{asym}.
+-Classical regularity, connected positivity, exponential
+-$C^1$ convergence, conservation and global extension follow
+-as in Theorem~\ref{ancient}, now using the prescribed-field
+-composition above.
++the self-consistent force. In fact
++\[
++ \|h(t)-u(t)\|_{C^\alpha}
++ \le C_M\big(b_t^{1+\alpha}
++                 +\delta^{\alpha-\kappa} b_t^{1+\kappa}\big).
++\]
++The velocity integral preserves this bound by common compact
++support. For a spatial increment of length $l<1/2$ in the
++differentiated Newton integral subtract the density at each
++evaluation point up to unit radius. On $|y|\le l$ integrate
++$C|y|^\alpha$ against the absolute derivative kernel, and
++on $l<|y|\le1$ use twice the density increment $Cl^\alpha$.
++The exterior term and local multiple of the density cost
++$O(l^\alpha)$, all relative to its H\"older norm. Thus the
++modulus is $O(l^\alpha(1+|\log l|))=O(l^{\alpha/2})$.
++This proves the strengthened \eqref{asym}. The identity
++$\bfe+h=\bfe\circ\Psi_t$ and the cutoff diffeomorphism
++from Theorem~\ref{ancient} give connected positivity.
++The $C^1$ estimate on $H$ gives exponential convergence
++on the common compact support. Passing to the past limit
++in the conserved quantities fixes their values. Continue
++the classical nonnegative datum at zero globally by \cite{Pf}.
+ 
+ Finally the real part of the complex force at every phase
+ has norm $1/\sqrt{2}$. The bilinear integral

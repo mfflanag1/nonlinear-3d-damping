@@ -1,0 +1,544 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.96in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{145566}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={The slow field of a confined star in all angular degrees}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\color{ink}The slow field in all angular degrees}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\,d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\pa}{\partial}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\SO}{\mathrm{SO}(3)}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\osc}{\operatorname{osc}}
+\DeclareMathOperator*{\esssup}{ess\,sup}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\divv}{\operatorname{div}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\dt}{\partial_t}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\av}{\mathop{\ooalign{$\int$\cr\hidewidth$-$\hidewidth\cr}}}
+\newcommand{\smashint}{\int_{\R^3}}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\newcommand{\flow}{\Phi}
+\newcommand{\wt}{\mathfrak w}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\proj}{\mathsf P}
+\newcommand{\LJ}{\mathsf J}
+\newcommand{\EE}{\mathfrak D}
+\newcommand{\MA}{\mathcal A}
+\newcommand{\LL}{\mathbf L}
+\newcommand{\Rng}{\mathcal R}
+\newcommand{\Avg}[2]{\frac{1}{|#1|}\int_{#1} #2\,dt}
+\begin{document}
+\thispagestyle{plain}
+{\noindent\color{ink}\sffamily\small TRACK A \hfill ALL ANGULAR DEGREES \quad / \quad FOR REVIEW}
+\begin{center}
+{\LARGE\bfseries The slow field of a confined star\\[2pt] in all angular degrees}
+\end{center}
+
+\noindent
+A mean force change of a fixed fraction of the phase error requires
+a definite amount of signed work or torque, visible on a finite list
+of stellar orbit observables chosen before the launch. We prove this
+for the actual three-dimensional nonlinear flow. The means can be
+taken at arbitrarily late times. In the limit of small phase error
+the slowly varying potential is even and is determined by the
+distribution of stellar energy and vector angular momentum. We
+obtain compactness of these mean fields on the inverse-amplitude
+time scale. The evolution of the limiting distribution is still open.
+
+\section{A finite list of tests}
+
+Take three-dimensional gravitational Vlasov--Poisson without a point
+mass, in the normalization
+\[
+ \pa_t f+v\cdot\nabla_x f-\nabla U_t\cdot\nabla_v f=0,\qquad
+ \Delta U_t=4\pi\int f_t\dd v,\qquad U_t(\infty)=0 .
+\]
+Fix an isotropic Lane--Emden star
+$f_*=G(E)=c_*(e_0-E)_+^k$ with $1<k<7/2$, $E=|v|^2/2+U_*(x)$
+and $e_0<0$. Use $\LL=x\times v$ and $J=|\LL|$.
+On an interval $K$ assume a nonnegative classical solution of the
+same mass with zero first moment and momentum, and
+\begin{equation}\label{eq:box}
+ E\le e_a\ \text{on the support},\qquad
+ e_0<e_a<e_b<e_0/2,\qquad
+ \sup_{t\in K}\|g_t\|_{L^2_{x,v}}\le\delta,\qquad
+ g_t=f_t-f_* .
+\end{equation}
+Here $0<\delta\le1$ is an upper bound. For fixed compact launch
+support and $\|f_0-f_*\|_\infty\le\eps$ one can take
+$\delta=C\sqrt\eps$ for small $\eps$ on every such interval by (4)
+of \cite{Gap}. A smaller available bound can be used throughout.
+
+Write $u(t)=U_t-U_*$, $b(t)=-\nabla u(t)$ and
+$\|u\|_\HH=\|\nabla u\|_2/\sqrt{4\pi}$ on $\HH=\dot H^1(\R^3)$.
+Thus $\|u(t)\|_\HH\le C\delta$ by Poisson duality and Sobolev on
+the common box. Bars with subscript $I$ denote averages over finite
+intervals of positive length. For real polynomials $P(E,\LL)$ put
+\begin{align}
+ m_P(t)&=\int g_t P(E,\LL)\dd x\dd v,\nonumber\\
+ W_P(s,t)&=\int_s^t\int g_r \big[P_E\,v\cdot b(r)
+       +\nabla_{\LL}P\cdot(x\times b(r))\big]\dd x\dd v\dd r .
+ \label{eq:flux}
+\end{align}
+The time integral is oriented. The factors $b$ in it are the
+actual force errors.
+
+\begin{theorem}\label{th:main}
+For every $\eta>0$ there are finitely many real polynomials $P_j$
+even in $\LL$, and $C_\eta<\infty$, depending only on $\eta$, the
+star and ceilings, such that for any $I,I'\subset K$,
+\begin{align}
+ \|\bar u_I-\bar u_{I'}\|_\HH
+ &\le\eta\delta+C_\eta\delta\left(\delta+|I|^{-1}+|I'|^{-1}\right)
+       +C_\eta\max_j
+       \left|\frac{\int_I\int_{I'} W_{P_j}(s,t)\dd t\dd s}
+                          {|I|\,|I'|}\right| .\label{eq:test}
+\end{align}
+In addition
+\begin{equation}\label{eq:odd}
+ \|\proj_{\rm odd}\bar u_I\|_\HH
+ \le\eta\delta+C_\eta\delta\left(\delta+|I|^{-1}\right),
+\end{equation}
+where the projection keeps every odd spatial degree.
+There is no angular cutoff in these norms.
+\end{theorem}
+
+For any $a>0$, choose $\eta<a/4$, then $\delta$ sufficiently small
+and the two lengths sufficiently large, depending on $a$.
+A separation of at least $a\delta$ in \eqref{eq:test} requires
+one signed average in \eqref{eq:flux} of magnitude at least
+$c_a\delta$. Consequently, for the interval $H$ spanned by $I,I'$,
+\begin{equation}\label{eq:time}
+ \int_H\|u(t)\|_\HH\dd t\ge c'_a,\qquad |H|\ge c''_a/\delta .
+\end{equation}
+Indeed $|W_P(s,t)|\le C_P\delta\int_H\|u\|_\HH$ by Cauchy--Schwarz
+and bounded velocities. The same necessary tests hold if separation
+persists after optimization over rigid motions since the identity
+is allowed. These conclusions are for differences of averaged
+fields, not averages of instantaneous distances. A fast oscillation
+may be invisible. For two plateaux with field errors from their
+respective representatives below $a\delta/4$, a separation of
+$a\delta$ of the representatives gives the test with $a/2$.
+
+\section{The invariant subspace of the star}
+
+Use $dz=dx\,dv$, $\EE=\{E\le e_b\}$, stellar flow $\flow^t$ and
+generator $D=v\cdot\nabla_x-\nabla U_*\cdot\nabla_v$.
+On $L^2(\EE,dz)$ write $\Pi$ for orthogonal projection onto
+functions of $(E,\LL)$ and $\LJ h(z)=h(x)$ for spatial lift.
+The lift $\HH\to L^2(\EE)$ is compact. On a containing ball the
+unit ball of $\HH$ is bounded in $H^1$ by Sobolev, compact in
+$L^2$ by Rellich, and the velocity sections have bounded volume.
+
+\begin{lemma}\label{lm:orbit}
+Time averages of a phase function in $L^2(\EE)$ along $\flow^t$
+converge strongly in that space to $\Pi$ applied to the function.
+In particular $\Pi\LJ h$ is even in $\LL$ and is zero for odd $h$.
+The orthogonal complement of the range of $\Pi$ is the closure
+of $\{D\psi:\psi\in C^1(\EE)\}$, using restrictions of functions
+defined near the box.
+\end{lemma}
+\begin{proof}
+We check the resonance issue, including transits through the surface.
+The regular orbits have $0<J<J_c(E)$ with $J_c$ the circular value.
+Write $R$ for the stellar radius, $M=r^2 U_*'(r)$ and
+$E_c(r)=U_*(r)+M(r)/(2r)$.
+From \cite[Section 2]{Gap}, $E_c$ is strictly increasing and
+$E_c(R)=e_0/2$. With $y=r^2$ set
+\[
+ G_0(y)=2y(E-U_*(\sqrt y))-J^2 .
+\]
+For simple roots $a<b$ the radial period $T$ and angle advance
+$\Delta$ have integrands $1$ and $J/y$, respectively, against
+$dy/\sqrt{G_0(y)}$ on $(a,b)$. The inner turn lies strictly
+inside the star. We use the limits from the same elementary
+integrals in \cite{Gap}:
+\[
+ \Delta\to\pi \quad(J\downarrow0),\qquad
+ \Delta\to\frac{2\pi}{\sqrt{1+rM'(r)/M(r)}}\quad
+      (J\uparrow J_c(E),\ E=E_c(r)).
+\]
+Also $\Delta>\pi$ for $J>0$. Indeed $-G_0''=M/(2r^3)+2\pi\rho_*$
+is strictly decreasing since the mean density strictly decreases.
+So $C(y)=G_0(y)/[(y-a)(b-y)]$, minus the second divided difference,
+is strictly decreasing by its simplex formula. In the angle integral
+replace $C(y)$ by the larger $C(0)=J^2/(ab)$ to get $\pi$.
+
+For each fixed energy, on the open interval of $J$ with both turns
+strictly interior, $\Delta$ is real analytic. The polytropic ODE
+has analytic coefficients at positive interior radii because the
+density is a power of a strictly positive function there. In the
+exterior the potential is Keplerian. Simple endpoints are analytic
+in $J$, and the substitution $y=a+(b-a)\sin^2\theta$ removes both
+root singularities. For energies above $e_0$, the open interval
+$0<J<R\sqrt{2(E-e_0)}$ crosses the surface. Here use a fixed
+neighborhood of $R^2$ separated from both roots locally in $J$.
+Its integrand is analytic in $J$ with uniform complex radius by
+positivity of $G_0$ there, irrespective of spatial smoothness.
+On the two remaining pieces use a square-root substitution at
+the moving turn in its own analytic region. This proves
+analyticity in $J$ separately on the crossing interval too.
+
+No crossing interval can have constant advance by the limit at zero
+and strict inequality. On the interior interval the circular limit
+as a function of $r$ is analytic on $(0,R)$ and varies from $\pi$
+to $2\pi$. Thus only countably many energies have a circular limit
+rationally related to $2\pi$. For every other energy the interior
+interval cannot have constant rational advance. Zeros of nontrivial
+real analytic functions on intervals are isolated. This proves
+that rational advances form a null set in $(E,J)$, including the
+single surface turn per eligible energy. The map to $(E,J)$ has
+rank two off radial and circular orbits by independence of the two
+differentials in the plane. Local coordinates and the nullity
+of the exceptional orbits give the same conclusion in phase volume.
+
+For continuous tests, break the time average into radial periods.
+Each full turn is the first path rotated by another multiple of
+$\Delta$. Irrational rotation gives uniform angular averaging by
+summing geometric series on trigonometric polynomials and using
+uniform approximation. A further average over one radial period
+is independent of starting phase. This quantity is a function of
+$(E,\LL)$ since the oriented plane and radial motion are fixed by
+these data. For spatial lifts the uniform circle average ignores
+orientation and kills odd functions. Dominated convergence gives
+$L^2$ convergence for continuous tests. The averaging operators
+are contractions by volume preservation, so extend by density.
+They preserve the pairing with every function of $(E,\LL)$, proving
+the asserted projection.
+
+Finally $\Pi D\psi=0$ by invariance. For smooth $h$ on phase space,
+\[
+ h-\frac1T\int_0^T h\circ\flow^s\dd s
+   =D\left[-\int_0^T (1-s/T)h\circ\flow^s\dd s\right]
+\]
+for arbitrary $T>0$. The primitive is $C^1$. Pass to the strong
+limit then use density to obtain the closure statement.
+\end{proof}
+
+\section{Proof by projection and finite tests}
+
+Fix a smooth radial cutoff $\chi$ equal to one near the spatial
+box. Work on the closed centered space
+\[
+ X=\{h\in\HH:\ \langle\Delta h,\chi x_i\rangle=0,\ i=1,2,3\}.
+\]
+Every $u(t)$ lies in $X$. Put $\wt=-G'(E)$ and
+\[
+ B(w,h)=(w,h)_\HH-
+    \int_{\EE}\wt\,\LJ w\,(1-\Pi)\LJ h\dd z .
+\]
+It is symmetric since $\wt$ commutes with $\Pi$. Moreover
+$B(h,h)\ge c\|h\|_\HH^2$ on $X$. Indeed the weighted distance to
+functions of $(E,\LL)$ is at most the distance to functions of $E$
+alone. Apply the projected Hessian estimate of \cite{LMR} as in
+(5) of \cite{Gap}. That argument applies to the whole centered
+space. The three cutoff pairings are invertible on the translation
+kernel and the orthogonal complement has a uniform gap.
+Write $\Rng:L^2(\EE)\to X$ for the bounded operator defined by
+\begin{equation}\label{eq:R}
+ B(\Rng g,h)=-\int g\,\Pi\LJ h\dd z,\qquad h\in X .
+\end{equation}
+It is compact by compactness of the lift and its adjoint,
+and $\Rng g$ is even by Lemma~\ref{lm:orbit} and parity of $B$.
+The sign follows from Poisson pairing. In fact
+\begin{equation}\label{eq:exact}
+ -B(u(t),h)=\int g_t\,\Pi\LJ h\dd z+
+         \int (g_t+\wt\LJ u(t))(1-\Pi)\LJ h\dd z .
+\end{equation}
+
+Testing the equation on any fixed $C^1$ function $\psi$ gives
+\begin{equation}\label{eq:weak}
+ \frac{d}{dt}\int g_t\psi\dd z
+  =\int (g_t+\wt\LJ u(t))D\psi\dd z
+       +\int g_t b(t)\cdot\nabla_v\psi\dd z .
+\end{equation}
+In particular $m_P(t)-m_P(s)=W_P(s,t)$. To check the sign,
+$\int f_* b\cdot\nabla_v\psi=-\int\wt D(\LJ u)\psi
+=\int\wt\LJ u\,D\psi$ by two integrations by parts. Use an energy
+cutoff equal to one on a neighborhood of $E\le e_a$ and supported
+below $e_b$. No derivative of it meets a population.
+
+The compact closure of $(1-\Pi)\LJ$ on the unit ball of $X$
+admits a finite $\theta$-net in $L^2$ with centers $D\psi_l$
+by Lemma~\ref{lm:orbit}, for every $\theta>0$.
+On replacing the last test in \eqref{eq:exact} by the nearest center,
+the error is at most $C\theta\delta$. Averaging \eqref{eq:weak}
+bounds the resulting pairing by
+$C_\theta(\delta/|I|+\delta^2)$, using the bounded velocity
+volume and the fixed finite list of velocity derivatives.
+Coercivity now gives, for any $\eta>0$,
+\begin{equation}\label{eq:mean}
+ \|\bar u_I-\Rng\bar g_I\|_\HH
+ \le\eta\delta+C_\eta\delta\left(|I|^{-1}+\delta\right).
+\end{equation}
+This proves \eqref{eq:odd}. For the difference of the two
+$\Rng$ terms, cover the compact closure of $\Pi\LJ$ on the unit
+ball by a finite $\theta$-net of polynomials in $E,\LL$ even in
+$\LL$. Polynomials are dense by continuous approximation in the
+finite pushforward measure on the compact image and polynomial
+approximation there. Velocity reversal preserves the measure,
+so symmetrization costs nothing. In \eqref{eq:R} the net costs
+$2\theta\delta$, and each remaining difference of averaged moments
+is exactly the signed double average in \eqref{eq:test}. Coercivity
+and \eqref{eq:mean}, taking the auxiliary tolerances sufficiently
+small relative to $\eta$, prove Theorem~\ref{th:main}.
+
+\section{The field on the inverse-amplitude time scale}
+
+\begin{corollary}\label{co:path}
+Let $\delta_n\downarrow0$, fix $S>0$, and suppose \eqref{eq:box}
+holds on $[p_n,p_n+S/\delta_n]$. There is a subsequence and a
+weakly continuous path $A:[0,S]\to\Pi L^2(\EE)$ in the unit ball
+such that
+\begin{equation}\label{eq:path}
+ \frac{\bar u_{I_n}}{\delta_n}\longrightarrow \Rng A(\tau)
+       \quad\text{strongly in }\HH
+\end{equation}
+whenever $|I_n|\to\infty$ and
+$\sup_{t\in I_n}|\delta_n(t-p_n)-\tau|\to0$ for subintervals.
+The subsequence works for all these windows. The path $\Rng A$
+is norm continuous, even in space, and
+\[
+ \big|\langle A(\tau')-A(\tau),P\rangle_{L^2}\big|
+       \le C_P|\tau'-\tau|
+\]
+for every polynomial in $E,\LL$. If $p_n=0$ and
+$\|g_0\|_2=o(\delta_n)$ along the sequence, the path starts at zero.
+\end{corollary}
+\begin{proof}
+At scaled time $\tau$ take
+$A_n(\tau)=\Pi g_{p_n+\tau/\delta_n}/\delta_n$.
+Every polynomial pairing is uniformly Lipschitz by \eqref{eq:flux}
+and \eqref{eq:weak}, now allowing either parity. Extract uniformly
+on a countable dense polynomial list by compactness on $[0,S]$.
+The uniform unit bound gives a weakly continuous limit and uniform
+convergence of each fixed pairing. Hence $\Rng A_n$ converges
+uniformly in norm by compactness of $\Rng$, for instance by
+testing on a finite net as above. Averaging, using
+$\Rng\Pi=\Rng$ and applying \eqref{eq:mean} first for fixed $\eta$
+and then letting $\eta\downarrow0$, proves \eqref{eq:path}.
+\end{proof}
+
+For example, under the launch assumptions of the first section
+take $\delta_n=C\sqrt{\eps_n}$ and $p_n=0$. On every initial
+range of length $o(\eps_n^{-1/2})$ under the ceiling, every
+subinterval of diverging length has mean field error
+$o(\sqrt{\eps_n})$. This follows directly from \eqref{eq:mean}
+and the moment bound from launch, without requiring the ceiling
+on any longer interval. Indeed each fixed polynomial average of
+$g$ there is $O_P(\eps_n)+o_P(\sqrt{\eps_n})$ by
+\eqref{eq:flux}. Approximate the compact set of projected lifts as
+before. At a late origin the same statement holds for differences
+of two such averages by \eqref{eq:test}.
+
+\section{What determines the slow motion?}
+
+Use the subsequence of Corollary~\ref{co:path}. At $t=p_n+\tau/\delta_n$
+write $G_n=g_t/\delta_n$, $U_n=u(t)/\delta_n$ and $V=\Rng A$.
+
+\begin{proposition}\label{pr:balance}
+Weakly in the respective space-time $L^2$ spaces on $[0,S]$,
+\[
+ U_n\rightharpoonup V,\qquad G_n\rightharpoonup
+ G_\infty=A-\wt(1-\Pi)\LJ V .
+\]
+The spatial norm for the first convergence is $\HH$.
+If also $\int_0^S\|U_n-V\|_\HH^2\dd\tau\to0$, then for every
+polynomial $P(E,\LL)$ the limiting equation is
+\begin{equation}\label{eq:slow}
+ \frac{d}{d\tau}\langle A,P\rangle
+    =\int_{\EE}\big(A-\wt(1-\Pi)\LJ V\big)
+               (-\nabla V)\cdot\nabla_v P\dd z,\qquad V=\Rng A ,
+\end{equation}
+in distributions. Without the extra hypothesis, the discrepancy in
+\eqref{eq:slow} tested against $\xi\in C_c^\infty(0,S)$ has modulus
+at most
+\[
+ C_P\|\xi\|_{L^2(0,S)}
+    \liminf_n\|U_n-V\|_{L^2(0,S;\HH)} .
+\]
+\end{proposition}
+\begin{proof}
+Take any weakly convergent subsequence of the bounded pairs. Write
+$U',G'$ for its limits. The uniform convergence of the invariant
+pairings gives $\Pi G'=A$. In slow time \eqref{eq:weak} reads
+\[
+ \delta_n\pa_\tau\langle G_n,\psi\rangle
+  =\langle G_n+\wt\LJ U_n,D\psi\rangle
+    +\delta_n\int G_n(-\nabla U_n)\cdot\nabla_v\psi\dd z .
+\]
+The last integral is uniformly bounded for fixed $\psi$. Test
+in time and pass to the limit. Lemma~\ref{lm:orbit} gives
+$(1-\Pi)(G'+\wt\LJ U')=0$ almost everywhere, using a countable
+dense set of the derivatives. Poisson pairing \eqref{eq:exact}
+passes linearly and gives $U'=\Rng A$. This identifies both limits
+on the full chosen subsequence. For $\psi=P$ the middle pairing
+vanishes identically. Divide by $\delta_n$, replace $U_n$ by $V$
+in the last term, and use weak convergence of $G_n$ for the
+resulting fixed space-time test. The replacement costs at most
+$C_P\|\xi\|_2\|U_n-V\|_{L^2_\tau\HH}$ by the unit phase bound and
+bounded velocity volume. Both other terms have limits, giving
+the stated lower-limit bound.
+\end{proof}
+
+\paragraph{A constraint independent of the variance.}
+For every smooth function $P(E)$ compactly supported strictly between
+$\min U_*$ and $e_0$, its pairing with $A$ is constant even without
+the extra assumption. Choose $Q(0)=0$ and $Q'(G(E))=P(E)$ there,
+extending the derivative by zero outside the corresponding stellar
+height interval. This gives a bounded second derivative. Conservation
+of $\int Q(f)$ and Taylor's formula show
+$|m_P(t)-m_P(s)|\le C_P\delta_n^2$ for all times in the interval.
+The pairing convergence used in Corollary~\ref{co:path} extends to
+this fixed test by density.
+
+In the launch specialization $p_n=0$, $\eps_n=o(\delta_n)$, this
+constraint extends to \emph{all} energy tests in $L^2(\EE)$ and their
+pairings vanish in the limit. To see the exterior step, let
+$B=\{f_*>0\}$ and fix $\gamma>0$. Initially
+$\{f_0>\gamma\delta_n\}\subset B$ for large $n$. Its volume is
+preserved. Uniformly in time all but $o(1)$ volume of $B$ still has
+$f_t>\gamma\delta_n$. Indeed on $f_*>a$ the exceptional volume is
+at most $4\delta_n^2/a^2$ for fixed $a>0$ and large $n$, then take
+$a\downarrow0$. Thus on $\EE\setminus B$ the portion above the
+threshold has volume $o(1)$. By Cauchy--Schwarz there and the height
+bound on the rest,
+$\int_{\EE\setminus B} f_t/\delta_n\dd z\le o(1)+\gamma|\EE|$.
+Let $\gamma$ decrease and use the unit $L^2$ bound to pass from
+bounded tests to $L^2$. The two endpoint energy shells are null.
+The interior claim follows by smooth approximation and the zero
+initial limit.
+
+\section{When the variance vanishes}
+
+\begin{theorem}\label{th:zero}
+Under the strong convergence hypothesis of Proposition~\ref{pr:balance},
+if $A(0)=0$ then $A=0$ and $V=0$ throughout $[0,S]$.
+The same implication holds whenever \eqref{eq:slow} holds without
+a defect. Thus a nonzero limiting mean field generated from zero
+requires a nonzero discrepancy for some fixed polynomial.
+\end{theorem}
+\begin{proof}
+Use the bracket $\{P,H\}=P_x H_v-P_v H_x$ with dot products.
+The right side in \eqref{eq:slow} is the integral of
+$[A+\wt\Pi\LJ V-\wt\LJ V]\{P,\LJ V\}$. The last contribution
+vanishes since it integrates the bracket with $(\LJ V)^2/2$
+against $\wt$, and the Hamiltonian vector field of $P$ preserves
+$E$ and volume. This follows first for smooth $V$, then by local
+$H^1$ approximation and Cauchy--Schwarz. The identity extends
+to smooth $P(E,\LL)$ by polynomial approximation with first
+derivatives on a containing rectangle, for instance by Bernstein
+polynomials. In the latter construction the derivative is a
+Bernstein average of first difference quotients, which converge
+uniformly to the corresponding derivative at the grid points.
+
+Put $n=\LL/J$, $H=\Pi\LJ V$. By rotation invariance, phase volume
+pushed onto $(E,J,n)$ is the product of a finite measure on
+$(E,J)$ and uniform probability on the sphere. Indeed average
+the test over all simultaneous rotations first. At fixed $E,J$
+the projected bracket is
+\[
+ \Pi\{P,\LJ V\}
+  =-\frac1J\nabla_{S^2}P\cdot(n\times\nabla_{S^2}H).
+\]
+The energy term is a stellar derivative with zero projection.
+For the remaining term $\{L_i,\LJ V\}=-(x\times\nabla V)_i$,
+projection commutes with rotations, and the infinitesimal rotation
+on the sphere is $(n\times\nabla_{S^2})_i$. For smooth spatial
+inputs this commutation follows by differentiating rotated tests
+in $L^2$. The same argument by approximation works up to two
+angular derivatives here. Indeed $V$ is the potential of
+$G_\infty$ by Poisson pairing, with uniformly bounded compactly
+supported $L^2$ density in space for almost every slow time.
+The Hessian of $V$ belongs to $L^2$ by the bounded Fourier
+multipliers of $\partial_i\partial_j\Delta^{-1}$. Thus on the
+spatial box its rotation derivatives through order two are
+square integrable with uniform bounds. Projection is contractive.
+Consequently $H$ has two square integrable angular derivatives
+in the product measure including time.
+
+For almost every $(E,J)$ with $J>0$ the tangential vector
+$Y=-n\times\nabla_{S^2}H/J$ lies in $L^2_\tau H^1(S^2)$
+and is divergence free. Also $\operatorname{div}_{S^2}(H Y)=0$,
+by smooth approximation, so the $\wt H$ contribution vanishes.
+The remaining weak equation on each such sphere is
+\[
+ \pa_\tau A+\operatorname{div}_{S^2}(A Y)=0 .
+\]
+To justify the initial trace, extend $A,Y$ by zero to negative
+times. Each polynomial pairing is continuous with value zero
+at time zero, so the equation extends in distributions. Test
+with products of smooth functions of $(E,J)$ supported away
+from $J=0$ and smooth tests in $n$ and time. A countable dense
+list of the latter tests and Fubini give the assertion on almost
+every sphere, including across time zero. Only integrability in
+time and angle is needed for $A^2$ on that sphere.
+
+For completeness, take local coordinates with area measure
+Lebesgue, for example longitude and height after rotation.
+On smaller charts mollify $A$ in space at radius $h$. The error
+in $\pa_\tau A_h+Y\cdot\nabla A_h$ is
+\[
+ \int \nabla\rho_h(z)\cdot[Y(x)-Y(x-z)]A(x-z)\dd z
+\]
+for a smooth compactly supported approximate identity. Its local
+space-time $L^1$ norm is bounded by
+$C\|\nabla Y\|_2\|A\|_2$ on a larger chart by translations and
+Cauchy--Schwarz. It tends to zero there on compact subcharts:
+approximate $Y$ in spatial $H^1$ integrated in time in squared
+norm and $A$ in $L^2$ by smooth functions. For smooth inputs the
+limit is $-A\operatorname{div}Y$, by integrating the kernel
+derivative. This product converges in $L^1$ to zero for the
+approximations since the actual divergence vanishes.
+Apply the chain rule to $\beta(A_h)$ for
+$\beta(s)=\sqrt{1+s^2}-1$, with derivative bounded by one.
+The mollified time derivative is locally integrable and the
+ordinary absolutely continuous chain rule applies. Passing to
+the limit gives the same transport equation for $\beta(A)$
+since $\beta(A_h)\to\beta(A)$ locally in $L^2$. It holds globally
+by localization. Integration over the sphere shows the integral
+of this nonnegative function is constant and hence zero by the
+negative-time extension. This proves $A=0$ almost everywhere,
+and weak continuity finishes the proof.
+\end{proof}
+
+\paragraph{Limitations.}
+Weak convergence alone allows correlations of fast fluctuations
+in \eqref{eq:slow}. No uniqueness for that limiting equation is
+claimed. The finite nets do not give uniform constants as the
+desired fraction tends to zero. At one fixed launch, smaller
+changes can accumulate indefinitely. Neither the energy ceiling
+for all launches nor unconditional relaxation nor a recurrent
+orbit is proved here.
+
+\begin{thebibliography}{9}
+\bibitem{Gap} \emph{Low temporal frequencies of the nonlinear
+gravitational field}, accompanying seven-page draft
+\texttt{input/gap.pdf}. We use its elementary orbital formulas,
+the centered Hessian and, for the launch specialization, (4).
+\bibitem{LMR} M.~Lemou, F.~M\'ehats and P.~Rapha\"el,
+\emph{Orbital stability of spherical galactic models},
+Invent. Math. \textbf{187} (2012), 145--194.
+See Proposition 3.6 and (3.29) of
+\href{https://arxiv.org/abs/1007.4095}{arXiv:1007.4095}.
+\end{thebibliography}
+\end{document}

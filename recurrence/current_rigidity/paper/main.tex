@@ -1,0 +1,2142 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.92in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathrsfs,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15566B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\color{ink}Radial current and the exterior field}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\,d}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\begin{document}
+
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\supp}{\mathop{\rm supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bx}{\mathbf 1}
+
+\newcommand{\JJ}{\mathsf J}
+\newcommand{\Sph}{\mathrm{SO}(3)}
+\newcommand{\supph}{\mathcal O}
+\hypersetup{pdftitle={Can the outside of a compact star oscillate on its own?}}
+\begin{center}
+{\LARGE\bfseries\color{ink}Can the outside of a compact star oscillate on its own?\par}
+\vspace{7pt}
+{\large Exterior rigidity and the cost of regular phase returns\par}
+\vspace{5pt}
+{\small Research manuscript for verification \quad $\cdot$ \quad December 2026\par}
+\end{center}
+\begin{abstract}
+For the gravitational Vlasov--Poisson equation near a compact
+isotropic polytrope, we study solutions with spherical force on
+the forward half-line. Assume a common phase box and persistent
+regularity, including a small H\"older bound on phase gradients
+at energies a fixed distance above the stellar cutoff. A force
+that is stationary through a ball containing the star with any
+fixed positive margin is stationary everywhere. More generally
+a square-integrable interior current controls the entire future
+exterior current. Convergence of the interior field alone implies convergence to
+one stationary field. An area argument selects the outer
+action profile even for distributions with plateaus. We use the
+instantaneous radial frequency as a coordinate and prove a
+two-sided estimate in physical time, including penetrating,
+radial and nearly circular orbits. No field period, spectral
+assumption or lower bound on oscillation amplitude is used.
+A separate theorem uses initial smallness alone in a common
+phase box. For nested nonstationary radial laws, relaxation to
+a field without a flat frequency region forces visits to every
+compact set of continuous phase profiles to have zero upper
+Banach density. For connected rearrangements at each angular
+momentum we remove the frequency restriction. In this class,
+precompact phase evolution forces a positive force gap
+in every sufficiently long interval. Even a uniform integral
+bound on $|\nabla g|\log(1+|\nabla g|)$ for the rotation
+average $g$ suffices.
+\end{abstract}
+
+\section{An all-time rigidity and convergence theorem}
+Let
+\[
+ \partial_t f+v\cdot\nabla_x f+F\cdot\nabla_v f=0,\quad
+ F=-\nabla U,\qquad U=-|\cdot|^{-1}*\int f\dd v .
+\]
+The reference star is $f_*=C_*(e_0-E_*)_+^k$,
+$1<k<7/2$, $E_*=|v|^2/2+U_*(r)$, $r=|x|$, with
+$U_*=U_{f_*}$, $F_*=-\nabla U_*$, mass $M$, radius $R$
+and $e_0=-M/R$. There is no central point mass.
+
+Take a global nonnegative classical solution on $t\ge0$ with
+spherical force. We require no phase symmetry. Its average
+$g(t,x,v)=\int_{\Sph} f(t,Ax,Av)\dd A$ with Haar probability
+satisfies the same equation with the same force by rotation
+covariance and Poisson's equation. Write
+\[
+ \JJ(t,x)=\int v g(t,x,v)\dd v=J(t,r)\widehat x .
+\]
+For $Q=\partial_t U$, the continuity equation and Gauss' law give
+\begin{equation}\label{current}
+ Q_r=-4\pi J,\qquad \partial_t F=4\pi\JJ .
+\end{equation}
+
+Fix $R<r_h<r_l<r_0<B$ and a velocity bound $V$. Fix a smooth
+radial cutoff $\chi$ zero on $r\le r_l$, one on $r\ge r_0$,
+with $0\le\chi\le1$. Assume for all $t\ge0$
+\begin{align}
+ &\supp f(t)\subset\{r\le B,\ |v|\le V\},\qquad
+ \|g(t)-f_*\|_{C^1}\le\delta,\label{box}\\
+ &\|g(t)\|_{C^{1,3/4}(\supph)}\le\eps,\qquad
+ \supph=\{E_*>U_*(r_h)\} .\label{hot}
+\end{align}
+Use Cartesian phase norms. Only population above the indicated
+energy margin needs the stronger regularity. These orbits may
+pass through the center. Write
+\[
+ X(t)=\|\chi J(t)\|_{H^{1/8}(\R)},\qquad
+ Y(t)=\|(1-\chi)\JJ(t)\|_{C^{0,3/4}(\R^3)},
+\]
+extending the first input by zero to negative radius.
+
+The two current norms separate the exterior observation
+from the interior forcing. In particular, a
+penetrating orbit can contribute to both norms at different
+times. All smallness thresholds below are for one fixed
+index and fixed margins.
+
+\newpage
+\begin{theorem}\label{main}
+For all sufficiently small $\delta,\eps$ depending on the star
+and fixed bounds and margins, the following conclusions hold.
+\begin{enumerate}
+\item If $Y\in L^2(0,\infty)$, at every $t_0\ge0$
+\begin{equation}\label{tail}
+ \|X\|_{L^2(t_0,\infty)}\le C\eps\|Y\|_{L^2(t_0,\infty)} .
+\end{equation}
+In particular a force independent of time on $r\le r_0$ for
+$t\ge t_0$ is independent of time everywhere for $t\ge t_0$.
+This last assertion needs no condition before $t_0$.
+\item Suppose instead that the interior field settles on
+bounded time intervals, in the sense that
+\begin{equation}\label{quiet}
+ \sup_{0\le h'\le1}\|F(t+h')-F(t)\|_{L^\infty(B_{r_0})}
+                           \longrightarrow0 .
+\end{equation}
+Then
+\begin{equation}\label{late}
+ \limsup_{t,s\to\infty}
+ \left(\|F(t)-F(s)\|_\infty-
+             \|F(t)-F(s)\|_{L^\infty(B_{r_0})}\right)=0 .
+\end{equation}
+In particular convergence of the interior field alone implies
+uniform and global spatial $L^2$ convergence to a single
+stationary field. The field is generated by a compactly
+supported nonnegative stationary distribution, at least
+Lipschitz and solving the equation weakly.
+\end{enumerate}
+\end{theorem}
+
+The second assertion uses no time integral. Under a
+nonflatness condition on limiting radial frequencies,
+Theorem~\ref{nodrift} below upgrades \eqref{quiet}
+itself to convergence. For the second assertion, interior convergence in $L^2(B_{r_0})$
+already suffices by equicontinuity. If the field is periodic
+of any period with a stationary interior, the first assertion
+rules out any exterior oscillation, including a purely radial
+change too small for a comparison with the total error.
+We also obtain a bounded-period consequence with hypotheses
+at initial time in Corollary~\ref{periodic}.
+
+\paragraph{Method and scope.}
+A related rigidity question for homogeneous plasmas was studied
+by Lin and Zeng \cite{LZ}. Chaturvedi and Luk \cite{CL}
+use evolving action coordinates in the study of phase mixing
+with a prescribed Kepler center. Here the entire radial
+potential evolves under the same Poisson equation. We
+separate the drive from the interior and estimate the response
+of all orbits seen outside, including the ones returning
+from the interior. We use a fixed transport operator in
+instantaneous frequency coordinates. The retarded and advanced
+estimates for that operator have the same constants. The
+advanced estimate is legitimate even with only a forward
+solution because regularity eliminates the final free
+oscillation. The time-independent orbital part requires
+a separate argument for \eqref{late}.
+
+Theorem~\ref{escape} uses only initial smallness,
+a common phase box and a level-set condition, in addition
+to spherical force. Its argument about regular visits can
+be read separately using the action estimates and the
+Antonov inequality in Section~8. Theorem~\ref{band} removes the
+restriction on limiting frequencies for stellar rearrangements.
+Corollaries~\ref{orlicz} and \ref{mean} give a quantitative
+force cost for the time spent with bounded phase gradients
+in an integral norm. The target may be aligned afresh at
+each observation.
+
+There is no statement here that all small solutions satisfy
+\eqref{box}--\eqref{hot} in the future. In particular phase
+mixing itself can make these bounds fail. Spherical force is
+essential in the proof. The theorem does not preclude
+oscillations driven from inside the star.
+\section{Radial twist of the reference potential}
+For clarity we include the period argument of \cite{orb}.
+In this section only write $U=U_*$, and use $s=r^2$,
+$A=2(E-U(\sqrt s))$, $B(s)=2s U(\sqrt s)$ and
+$P_0=sA-j^2$ for angular momentum modulus $j$.
+Between two distinct squared turning radii $a,b$ the
+radial period is $H=\int_a^b P_0^{-1/2}\dd s$ since
+$\dot s^2=4P_0$. We need $H_E>0$ on compact bound
+sets of distinct turns, including $a=0$.
+
+Set $n=k+3/2$. Scale the interior enthalpy $y=e_0-U$ and length so that
+$y''+2y'/r=-y^n$, $y(0)=1$. Use $M(r)=r^2 U'(r)$, equal
+to $M$ in the vacuum. For this calculation let a dot mean
+$r\,d/dr$. In the interior put
+\[
+ g=M(r)/r,\quad m=r M'(r)/M(r),\quad t=ng/y,\qquad
+ z=1/n,\qquad w=(1-z)t .
+\]
+Then $\dot m=m(3-m-t)$, $\dot t=t(m-1+zt)$,
+$\dot g=(m-1)g$.  The derivative of
+$r^3(y'^2/2+y^{n+1}/(n+1))+r^2 y y'/2$ is
+$(3/(n+1)-1/2)r^2 y^{n+1}>0$, so $zt+2m/(n+1)>1$
+and $t$ increases. Strict decrease of density gives $0<m<3$.
+We need
+\begin{equation}\label{milne}
+ t>5(3-m)/3,\qquad mt<5,\qquad mt(m+6-w)+3(3-m)>0 .
+\end{equation}
+Indeed $X=t-5(3-m)/3$ solves
+\[
+ \dot X=(m-1-5m/3+z(t+5(3-m)/3))X
+                  +5(3-m)^2(5z-1)/9 .
+\]
+The coefficient tends to $-3$ at the center, so the bounded
+solution is positive by integration from $\log r=-\infty$.
+In particular $m$ decreases. Let $\beta=1/(n-1)$, $p=mw$.
+Then $\dot w=w(m-1+\beta w)$, $\dot p=p(2-w)$.
+Up to $w=2$ we have $m\le3-3w/4$. On equality the derivative
+of $m+3w/4$ is $3w(1/4-\beta)(1-w/2)$, and
+$m=3-nr^2/5+O(r^4)$, $w=(n-1)r^2/3+O(r^4)$ start below.
+Thus $p\le3$ and $mt=(1+\beta)p<5$.
+For $w\ge2$,
+\[
+ -\frac{d\log p}{dw}\ge\frac{w-2}{3-w+2w^2/3}.
+\]
+On $[2,3]$ bound the denominator by six and on $[3,6]$
+by $2w^2/3$. This gives $p(6)\le3\,2^{-3/2}e^{5/12}<13/8$.
+On $[6,\infty)$ the right side is at least $3/(2(w+2))$,
+so $p(w)\le(13/8)(8/(w+2))^{3/2}$. Consequently
+$p(w)(w-6+9/(5w))<27/5$ there, by replacing $9/(5w)$
+by $3/10$ and maximizing $(x-77/10)x^{-3/2}$ at $x=231/10$.
+This proves the last bound of \eqref{milne}, immediate for $w\le6$.
+
+\paragraph{Period and smoothness.}
+Hereafter primes on functions of $s$ mean $d/ds$. Put
+$f=B'-2E=g-A=-(s A)'$. Direct differentiation gives
+\begin{align*}
+ A'&=-g/s,\qquad f'=(1+m)g/(2s),\qquad
+ f''=-g(mt-m+3)/(4s^2),\\
+ (sB)^{(4)}&=-g\{mt(m+6-w)+3(3-m)\}/(8s^2)<0 .
+\end{align*}
+In vacuum set $m$ and products $mt,mt^2$ to zero, their
+continuous limits. Thus the maximum of $sA$ is unique.
+$B$ is $C^4$ through the edge by the density law and Poisson
+equation. It is analytic at the center in $s$, for example
+by contraction of
+$y(r)=1-r^2\int_0^1(v-v^2)y(rv)^n\dd v$ on a small complex
+disk about zero in the ball $\|y-1\|_\infty\le1/2$.
+
+Write $D_0=(s-a)(b-s)$, $P_0=D_0 Q_0$ with $Q_0=B[a,b,s]$
+the second divided difference. It is positive by $B''>0$.
+Since $(sB)[a,b,s]=B[a,b]+sQ_0$, the integral formula for
+divided differences gives $(sQ_0)''<0$. Indeed integrate
+the second derivative at a barycentric combination over
+the simplex of area $1/2$ and differentiate twice, inserting
+the square of the last weight. Thus
+\[
+ H_E=\frac4{(b-a)^2}\int_a^b\sqrt{D_0}\,
+                (s Q_0^{-3/2})''\dd s>0 .
+\]
+For the identity differentiate $(P_0)_+^{-1/2}$ at simple
+turns to obtain $-s(P_0)_+^{-3/2}$. The powers below $-1$
+are finite parts, obtained by subtracting the test value at
+zero in the simple-root coordinate on $(0,1)$ and adding its
+integral by continuation. Hence the chain and product rules
+here follow by continuation from positive powers.
+Use $((D_0)_+^{1/2})''=-(b-a)^2(D_0)_+^{-3/2}/4$
+and integrate by parts. The sign follows since
+$(sQ_0^{-3/2})''=-3Q_0^{-5/2}(sQ_0)''/2+15sQ_0^{-7/2}(Q_0')^2/4$.
+The weight has integral $\pi/2$ after including the prefactor.
+
+
+The fixed-interval substitution $s=a+(b-a)\sin^2(\theta/2)$
+and the regularity of $Q_0$ give continuity of this formula
+also at $a=0$. It is strictly positive there by the
+same interior integrand. This is the radial period, with
+a straight passage through the origin counted by continuation
+from $j>0$. For orbits in vacuum the radial frequency is
+$(-2E)^{3/2}/M$, also at circular orbits by a limit.
+Hereafter $Q$ again denotes $\partial_t U$.
+\section{Coordinates of the instantaneous potential}
+
+\paragraph{Uniform margins.}
+All estimates below have constants independent of time.
+On the fixed box the potential is $C^2$ close to $U_*$
+and bounded in $C^{2,3/4}$. Indeed the density error is
+$O(\delta)$ in $C^1$ and one can use the ball formula
+$F(x)=-4\pi x\int_0^1 s^2\rho(sx)\dd s$ for radial
+$\rho$, or the Newton kernel with the constant density
+subtracted in its second derivatives. To see the H\"older
+bound in the latter argument, at separation $h$ integrate
+over the near ball of radius $2h$ with one Lipschitz
+gain and over its complement with kernel difference
+$O(h|x-y|^{-4})$. This costs $O(h(1+|\log h|))$,
+including the local term. On any closed annulus in $r>r_h$
+we have $C^{3,3/4}$ control of $U$ with small error by
+the radial equation and \eqref{hot}. Fixed enlargements
+of the box are allowed.
+
+There is a fixed $\kappa>0$ such that occupied orbits
+have instantaneous energy $E=|v|^2/2+U(t,r)\le-2\kappa$.
+Indeed $-2U_*-rU_*'$ has a strictly positive minimum on
+$[0,B]$, since $rU_*'\le -U_*$. If $E_*$ is above a
+small negative threshold then
+$\frac{d}{dt}(x\cdot v)=2E_*-2U_*+x\cdot F$
+is bounded below by a fixed positive number. The stellar
+energy changes at speed at most $C\delta$ along an
+occupied path. On a sufficiently long but fixed forward
+interval the positive bound would contradict $|x\cdot v|\le BV$,
+if the initial energy were above half the threshold.
+Use closeness of $U$ to conclude. There is no limit in
+time in this margin argument.
+
+Freeze the actual potential at $t$. Use the radial
+Hamiltonian $w^2/2+W(r,j)$ with
+$w=v\cdot\widehat x$, $j=|x\times v|$ and
+$W=U+j^2/(2r^2)$. At $j>0$ the minimum is unique
+and nondegenerate, since $r^3 U_r$ is strictly increasing.
+Write
+\[
+ I=\pi^{-1}\int_{r_-}^{r_+}\sqrt{2(E-W)}\dd r,\qquad
+ u=\Omega=2\pi/H,\qquad \theta=\Omega\,\tau\bmod 2\pi
+\]
+where $H$ is the frozen radial period and $\tau$ is time
+from apocenter in the frozen flow. Then $I_E=1/u$ and
+$\dd r\dd w=\dd I\dd\theta$ in absolute volume by
+$\dd r/|w|=\dd\tau$ at fixed energy. We use $u$ as a
+coordinate. Averages in $\theta$ are denoted by a bar.
+
+\begin{lemma}\label{charts}
+All occupied observations at $r\ge r_l$ can be covered
+by finitely many fixed frequency rectangles of two types,
+with margins and uniform bounds.
+\begin{enumerate}
+\item For separated turns take $(u,j)$, with $|u_E|$
+bounded below at fixed $j$. The radial edge $j=0$ is
+allowed by limits.
+\item Near a circle put
+$a=\sqrt{2(E-E_c(j))}$ where $E_c$ is the minimum of
+$W$. Use $(u,a)$, with $|u_j|$ at fixed $a$ bounded
+below. The measure $\dd E\dd j$ becomes
+$a|u_j|^{-1}\dd u\dd a$. We only integrate at $a>0$.
+\end{enumerate}
+On each rectangle all the phase points lie in $\supph$
+and the velocity law $G(t,u,d,\theta)$ obtained from $g$
+has $C^{1,3/4}$ norm at most $C\eps$ in $u,\theta$,
+uniformly in the second coordinate $d=j$ or $a$.
+The frequencies are bounded above and away from zero.
+\end{lemma}
+\begin{proof}
+Use a slightly larger compact stellar set of bound orbits
+with $E\le-\kappa$ and apocenter above an intermediate
+radius strictly between $r_h$ and $r_l$. On its separated
+part solve the frozen Cartesian equation from apocenter
+with tangential speed $j/r_+$. It is $C^{1,3/4}$ in
+the initial coordinates and frozen time over bounded
+times by the variational equation. The next apocenter
+is a transverse section for the radial velocity. This
+also works through a center crossing by using the
+Cartesian solution up to the next outer turn. Thus the
+frequency and the positions and velocities at fixed
+$\theta$ have the stated regularity before and after
+inversion, by Section~2 and $C^2$ closeness of potentials.
+We evaluate the invariant $g$ directly on these Cartesian
+points. No derivative of a unit vector at the origin
+is needed. At fixed $j$ the derivative $r_u$ is bounded
+away from zero near any turn in $r\ge r_l$ by the
+simple-root derivative $r_E=1/W_r$ there and compactness.
+On the remaining pieces in this radial range $|r_\theta|$
+is bounded below away from the turns. At a turn
+$|r_\theta|$ is comparable to distance from that turn
+in the angle. These statements extend to a slightly
+larger radial range.
+
+For all nearly circular orbits in the cover the whole
+orbit stays in a fixed closed annulus in $r>r_h$,
+by choosing the circular neighborhood small. The
+circular radius $r_c(j)$ satisfies $W_r=0$. In
+$r=r_c+a y$ the regular initial position is the positive
+solution of
+\[
+ y^2\int_0^1(1-s) W_{rr}(r_c+s a y,j)\dd s=\tfrac12 ,
+\]
+and the equation is
+$y''=-y\int_0^1 W_{rr}(r_c+s a y,j)\dd s$
+in frozen physical time. The initial speed is zero.
+These are $C^{1,3/4}$ data and coefficients including
+at $a=0$, and the return at the maximum of $y$ is
+transverse in $y'$. In the stellar exterior at $a=0$,
+$r_c=j^2/M$ and $u=M^2/j^3$. Both derivatives
+in $j$ are bounded away from zero on the compact set.
+These bounds persist at small $a$ and under the stated
+perturbations, including $|r_u|\ge c_*>0$ at fixed $a$
+all around the orbit. We have
+\begin{equation}\label{shape}
+ |r_\theta|\asymp a|\sin\theta|,\qquad
+ |r_{\theta\theta}|\le Ca,\qquad |r_u|\le C .
+\end{equation}
+Indeed the normalized oscillation is close in two
+angle derivatives to the harmonic one, with turns
+at $0,\pi$. All first parameter derivatives of $r$
+at fixed $\theta$ also have a bounded angle derivative
+by the flow formula. This gives the second chart and
+the stated Jacobian follows from $\dd E=a\dd a$
+at fixed $j$.
+
+Take nested rectangles in the reference charts, the
+smaller ones covering the required compact set. The
+inversions on the larger ones persist uniformly for
+every time by the strict margins. Smooth partitions
+can first be made in $(E,j)$ off circles and $(j,a)$
+near circles, on the overlap away from zero amplitude,
+then expressed in the new variables. They and their
+Jacobians after removing the displayed factor $a$ are
+bounded in $C^{0,3/4}$ in $u$. They will only be used
+at observation. In the equation on each larger rectangle
+a fixed smooth frequency cutoff can be taken equal to
+one on the observation support, with zero extension to
+the line. It has no time derivative. All energies in
+these rectangles are above $U_*(r_h)$ with a margin
+even in stellar variables. This proves the lemma.
+\end{proof}
+
+\paragraph{Exact coordinate velocities.}
+Write $q(\theta)=Q(t,r(\theta))$ on a frozen orbit.
+Derivatives with subscript $E$ in the next formulas are
+at fixed $j,\theta$. Let $\mathcal P$ be the mean-zero
+primitive in $\theta$ of the argument minus its average.
+Along a true orbit one has
+\begin{align}
+ \dot I&=(q-\bar q)/u,&
+ \dot u&=u_E(q-\bar q)+u\overline{q_E},\label{motion}\\
+ \dot\theta-u&=-u\partial_E\mathcal P(q/u),&
+ \dot a&=(q-Q(t,r_c))/a .\nonumber
+\end{align}
+The last coordinate is used only near circles. First,
+$\dot E=q$ and $I_t|_{E,j}=-\bar q/u$ by differentiating
+the action at simple turns. Differentiating this identity
+in $E$ gives the frequency formula. At fixed $j$ the
+flow preserves $\dd I\dd\theta$, so the oscillating
+part of $\dot\theta$ has derivative $-\partial_I\dot I$
+in $\theta$. The mean of $\dot\theta-u$ is zero since
+the change of angle due to the moving chart is odd under
+$w\mapsto-w$. Finally $\partial_t E_c=Q(t,r_c)$.
+These computations are on open regular orbits, which
+suffice for integration. Equivalently the divergence
+identity follows weakly by differentiating preservation
+of area for compact tests in the moving chart.
+
+Thus on either rectangle the radial law solves
+\begin{equation}\label{free}
+ (\partial_t+u\partial_\theta)G=S,\qquad
+ S=-\dot u\,G_u-(\dot\theta-u)G_\theta-\dot d\,G_d .
+\end{equation}
+Here $\dot j=0$ and the derivatives in \eqref{free}
+are in the new coordinates. The fixed frequency cutoff
+multiplies both sides after the derivatives on the right
+are formed. The $G_a$ derivative in the circular chart
+at fixed $u$ satisfies the same $C^{0,3/4}$ bound in
+$u,\theta$ as the other first derivatives.
+\section{A two-sided estimate for free streaming}
+
+Use inhomogeneous $L^2$ Sobolev spaces. The following
+exponents are chosen to keep strict margins.
+\begin{equation}\label{powers}
+ \sigma=\tfrac18,\quad s=\tfrac{101}{200},\quad
+ b=\tfrac3{20},\quad p=\tfrac{61}{100},\quad
+ h=\tfrac{16}{25}.
+\end{equation}
+In particular $s>1/2$, $s/p+b<1$, $s+b<3/4$,
+$p-1/2<\sigma$ and $s+\sigma<h<1/2+b$.
+
+\begin{lemma}\label{time}
+For a nonzero integer $m$ and $u\in\R$, let
+$T_m(t)z=e^{-\ii m u t}z(u)$. On any time interval,
+including half-lines, the following bounds hold with
+constants independent of the interval.
+\begin{align}
+ \|T_m(t)z\|_{L^2_t H^{-s}_u}&\le C |m|^{-1/2}\|z\|_2,
+ \label{smooth}\\
+ \left\|\int T_m(-t)S_m(t)\dd t\right\|_2
+ &\le C |m|^{-1/2}\|S_m\|_{L^2_t H^s_u},\nonumber\\
+ \left\|\int_{\tau<t}T_m(t-\tau)S_m(\tau)\dd\tau
+       \right\|_{L^2_t H^{-s}_u}
+ &\le C |m|^{-1}\|S_m\|_{L^2_t H^s_u} .\label{ret}
+\end{align}
+The last estimate holds also for $\tau>t$.
+\end{lemma}
+\begin{proof}
+In the Fourier variable dual to $u$, the first
+estimate is translation at speed $m$ integrated against
+$(1+|\xi|^2)^{-s}$. The second follows by duality.
+Extend the input by zero and damp the causal integral
+by $e^{-\lambda(t-\tau)}$, $\lambda>0$. Fourier
+transformation in time gives multiplication by
+$(\lambda+\ii(\omega+mu))^{-1}$. After factoring out
+$|m|^{-1}$, its pairing on two $H^s$ functions is
+bounded uniformly. Center at $u=-\omega/m$. On
+$|u+\omega/m|\le1$ subtract the central value of the
+product, using $H^s\subset C^{0,\gamma}$ for
+$0<\gamma<s-1/2$. The constant part has bounded
+integral by oddness of the imaginary part and the
+Poisson kernel integral. Elsewhere use Cauchy--Schwarz.
+Plancherel and passage to the limit prove \eqref{ret},
+first on bounded intervals and then by density.
+Reversing the time direction proves the other estimate.
+The second bound gives strong $L^2_u$ convergence of
+the terminal integrals for square-integrable sources.
+\end{proof}
+
+The gain of one full $|m|^{-1}$ on the inhomogeneous
+term will pay for summation of the observations. The
+weaker homogeneous bound will be used with the angular
+regularity of the starting profile.
+\section{The source in frequency coordinates}
+
+In a separated rectangle put $a=1$ in estimates only.
+All norms in this section are at a fixed time and fixed
+second label $d$. Norms on a slightly larger frequency
+interval may be used before the fixed cutoff.
+
+\begin{lemma}\label{source}
+With the cutoff convention of \eqref{free},
+\begin{equation}\label{sbound}
+ \|S\|_{H^s_u H^b_\theta}
+ \le C\eps a^{-3/2}\big(X(t)+Y(t)\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We detail the gain from integrating the radial current
+around the orbit. Let $D=\chi J$ on the radial line.
+For a bounded angle weight $A(u,\theta)$ which is
+$C^{0,3/4}$ in $u$ and has a bounded first angle
+derivative, we claim
+\begin{equation}\label{abel}
+ \left\|\int_{\theta_1}^{\theta_2}
+          A(u,\theta)D(r(u,\theta))\dd\theta
+ \right\|_{H^p_u}
+ \le C a^{-1/2} \|D\|_{H^\sigma}.
+\end{equation}
+The endpoints here are arbitrary constants. On the
+separated rectangles insert a smooth radial cutoff in
+the weight, equal to one on $r\ge r_l$ and zero before
+the slightly larger radial range of Lemma~\ref{charts}.
+All estimates of $r$ below on these rectangles concern
+this cutoff region.
+
+Use a smooth dyadic Fourier partition of $D$ with
+pieces $D_N$ at frequencies of order $N=1,2,4,\ldots$,
+including the low block at one. For each piece the
+$L^2_u$ bound for the integral is
+\begin{equation}\label{dyad}
+ C\min(1,(Na)^{-1/2})\|D_N\|_2.
+\end{equation}
+Near the turns we can integrate in $u$ at fixed angle
+since $|r_u|\ge c_*>0$. Away from them this is still
+true on the circular rectangles. On the other rectangles
+we may instead integrate in angle at fixed $u$ since
+$|r_\theta|$ is bounded below there. These arguments
+give the bound by one, and apply also to any fixed
+subinterval. For $Na>1$ and high blocks, remove angle
+neighborhoods of length $l=(Na)^{-1/2}$ at the turns.
+They cost $Cl\|D_N\|_2$. Elsewhere use an antiderivative
+of $D_N$ of norm $O(N^{-1}\|D_N\|_2)$ and integrate by
+parts in angle. Near a turn, writing $z$ for angle
+distance, the divided weight has size $C/(az)$ and
+derivative bounded by $C/(az^2)$ by \eqref{shape} and
+its separated counterpart. The boundary and integral
+terms cost at most $C/(Nal)$ in units of $\|D_N\|_2$.
+There is one qualification concerning endpoints of
+partial angle integrals on separated charts. Away
+from a turn, $r_u$ might vanish, so a boundary
+evaluation of the primitive there costs its supremum
+$C N^{-1/2}\|D_N\|_2$ by the Fourier support. This
+suffices with $a=1$. The integral terms away from turns
+use the angle change of variable. Fixed smooth
+partitions of these regions do not change the bounds.
+This proves \eqref{dyad}.
+
+For a frequency displacement $v$ split the difference
+into a change in the weight and a change in the argument.
+The first costs $C|v|^{3/4}\|D_N\|_2$ by the undivided
+bound. For the second keep the old weight and
+differentiate the argument along the displacement.
+Estimate \eqref{dyad} for $D_N'$ with extra factor
+$r_u$ gives a cost
+$C |v| N\min(1,(Na)^{-1/2})\|D_N\|_2$.
+The coefficient $r_u$ has a bounded angle derivative.
+For small shifts the estimates hold on the enlarged
+patches, including for a weight evaluated at the old
+parameter. At larger shifts use \eqref{dyad} on the
+original integrals. Taking the minimum with twice
+\eqref{dyad} in the difference norm gives
+\[
+ C(1+N^p\min(1,(Na)^{-1/2}))\|D_N\|_2
+ \le C a^{-1/2}N^{p-1/2}\|D_N\|_2 .
+\]
+Here and below take the circular neighborhood with
+$a\le1$. Summation by Cauchy--Schwarz proves \eqref{abel}
+since $p-1/2<\sigma$.
+
+\paragraph{Application to the velocities.}
+For the part of $Q$ from $(1-\chi)\JJ$, its spatial
+gradient is $-4\pi(1-\chi)\JJ$, so it has a
+$C^{1,3/4}$ bound by $CY$ with the constant fixed
+at infinity. At small radius always compose with the
+Cartesian orbit. For the outer part, $q$ has
+$H^1_{u,\theta}$ norm bounded by $CX$, since its
+first derivatives use $D(r)$ times bounded coefficients.
+The undivided changes of variables above give
+$\|D(r)\|_{L^2_{u,\theta}}\le CX$. At $r_c$ in
+the circular chart the corresponding $H^1_u$ estimate
+uses the nonvanishing derivative of $r_c(j(u,a))$.
+
+In $q_E$, use $Q_r r_E$ away from the origin.
+On circular rectangles $a r_E=\partial_a r|_j$.
+The weights in $a q_E$ thus meet the requirements
+of \eqref{abel}, using Cartesian derivatives for
+the inner part. Therefore $\overline{a q_E}$ and
+$\mathcal P(a q_E)$ have $H^p_u L^2_\theta$ norm
+at most $C a^{-1/2}(X+Y)$. This uses partial
+integrals and then averages, so their endpoints
+in \eqref{abel} need not vary with $u$.
+Their $L^2_u H^1_\theta$ norms are at most $C(X+Y)$
+by the undivided bound. Interpolate these two estimates
+to $H^s_u H^b_\theta$ using $s/p+b<1$.
+
+In \eqref{motion} the coefficient $a u_E$ is uniformly
+$C^{0,3/4}$ in $u$ by Lemma~\ref{charts}. Thus all
+three changing velocities in \eqref{free} have mixed
+norm at most $C a^{-3/2}(X+Y)$. Multiplication by
+each derivative of $G$ costs $C\eps$ in that norm.
+For detail, the product difference formula in the two
+variables uses single coefficient increments bounded
+by $C\eps$ times the corresponding step to the power
+$3/4$. The double coefficient increment is bounded by
+$C\eps\min(|v|,|h'|)^{3/4}$ for steps $v,h'$.
+Its square is integrable against the product difference
+weights $|v|^{-1-2s}|h'|^{-1-2b}$ near zero because
+$s+b<3/4$. These difference norms are equivalent to
+the indicated mixed Fourier norms by Plancherel.
+This proves \eqref{sbound}.
+\end{proof}
+\section{Observation and the all-time estimate}
+
+At a fixed radius use $\dd v=2\pi j\dd j\dd w/r^2$.
+The factor $w$ in the current changes $\dd w$ to
+signed $\dd E$. Consequently, with the Fourier convention
+$G=\sum_m G_m e^{\ii m\theta}$,
+\begin{equation}\label{obs}
+ \chi J(t,r)=\sum_{\rm charts}\int \lambda_d
+     \sum_{m\ne0}\int K_m(t,r,u,d)G_m(t,u,d)\dd u\dd d .
+\end{equation}
+Here $\lambda_d=1$ on separated charts and $\lambda_d=a$
+on circular charts. Inside the two turns,
+\[
+ K_m=\frac{2\pi\chi(r)}{r^2}\,j\,D_0\,\psi\,
+                  (-2\ii)\sin(m\theta_+(r,u,d)).
+\]
+It is zero outside. The positive angle $\theta_+\in[0,\pi]$
+is measured from the outer turn along the inward branch.
+The outgoing branch has negative angle, explaining the
+sign. Here $\psi$ is the partition of unity from the
+charts, and $D_0=|u_E|^{-1}$ or $|u_j|_a^{-1}$, the
+absolute inverse derivative for the appropriate
+coordinate change. In particular $G_0$ never contributes.
+
+\begin{lemma}\label{obound}
+Uniformly on the rectangles and in time,
+\begin{equation}\label{K}
+ \|K_m(t,\cdot,\cdot,d)\|_{H^\sigma_r H^s_u}
+ \le C a^{1/2-h}|m|^h,\qquad m\ne0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The mixed norm is bounded by the isotropic norm of
+order $s+\sigma$ in $(u,r)$. The factors apart from
+the sine are bounded $C^{0,3/4}$ multipliers in that
+norm on fixed patches, with a fixed smooth cutoff
+understood where necessary. It suffices to estimate
+the sine extended by zero, also cut off smoothly
+to a slightly larger patch. Its squared norm in
+$L^2$ is at most $Ca$, by the radial width. For a
+translation in $(u,r)$ of size $l<a$ the distance
+to either turning graph changes by at most $Cl$
+by the chart bounds. A strip of radial thickness
+$Cl$ there costs at most $Cl$ in squared difference.
+Away from these strips, at distance $z$ from the
+nearer turn the gradient of $\theta_+$ is at most
+$C(az)^{-1/2}$ by \eqref{shape} and the bounded
+frequency derivative of the position. The same bound
+applies with $a=1$ in the separated region wherever
+the radial cutoff is active. Thus on the remainder
+the squared difference is bounded in integral by
+$C |m|^2 l^2 a^{-1}(1+\log(a/l))$. In the strips
+the sine actually vanishes at the endpoints. Its
+size there is at most $C|m|\sqrt{l/a}$ on each
+nonzero branch, by integrating the inverse square
+root estimate. The strip cost improves to
+$C |m|^2 l^2/a$. The smooth cutoffs contribute
+at most $C a l^2$. Take the minimum with $C a$,
+and use $0<s+\sigma<h<1$ in the fractional difference
+integral. More explicitly, for $l<a$ bound this
+minimum by $C a (|m|l/a)^{2h}(1+\log(a/l))$,
+then integrate with weight $l^{-1-2(s+\sigma)}$.
+For $l\ge a$ use the size bound. The resulting norm
+is bounded by $C a^{1/2-s-\sigma}|m|^h$, sufficient
+for \eqref{K}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}, part 1]
+Fix any finite interval $D=[t_0,T]$. At each $d$ put
+\[
+ Z_d(D)=\left(\sum_{m\ne0}|m|^{2+2b}
+    \|G_m\|_{L^2(D;H^{-s}_u)}^2\right)^{1/2}.
+\]
+All $G_m$ below use the fixed cutoff of Lemma~\ref{charts}.
+By the forward formula for \eqref{free}, Lemmas~\ref{time}
+and \ref{source} give
+\begin{align}
+ Z_d(D)&\le C\left(\sum_{m\ne0}|m|^{1+2b}
+          \|G_m(t_0)\|_{L^2_u}^2\right)^{1/2}
+       + C\|S\|_{L^2(D;H^s_u H^b_\theta)}\nonumber\\
+ &\le C\eps+C\eps a^{-3/2}
+             \left(\|X\|_{L^2(D)}+\|Y\|_{L^2(D)}\right).
+ \label{Z}
+\end{align}
+The initial term only uses $1/2+b<1$ and a first
+angle derivative. Pair at each time by \eqref{K},
+then sum by Cauchy--Schwarz since
+$\sum_{m\ne0}|m|^{2h-2-2b}<\infty$. We obtain
+\begin{equation}\label{close}
+ \|X\|_{L^2(D)}
+ \le C\sum_{\rm charts}\int \lambda_d a^{1/2-h}
+                           Z_d(D)\dd d
+ \le C\eps(1+\|X\|_{L^2(D)}+\|Y\|_{L^2(D)}).
+\end{equation}
+The largest cost at circles integrates as
+$\int_0^{a_0}a^{-h}\dd a<\infty$. This argument
+estimates the varying observation at the time of
+pairing. It does not require Fourier transformation
+of the time-dependent kernel. The forward estimate
+also holds without any infinite-time assumption on $Y$.
+
+Absorb the $X$ term and now use $Y\in L^2(t_0,\infty)$.
+Let $T\to\infty$. For each label in the open charts
+and each $m\ne0$, $T_m(-t)G_m(t)$ has a strong
+$L^2_u$ limit by the dual bound \eqref{smooth}
+and \eqref{sbound}. This limit is zero. Indeed the
+$G_m(t)$ have a common compact frequency support
+with uniformly bounded first frequency derivative.
+One integration by parts against any compact smooth
+test gives weak convergence of $e^{\ii m u t}G_m(t)$
+to zero. Thus
+\begin{equation}\label{advanced}
+ G_m(t)=-\int_t^\infty T_m(t-\tau)S_m(\tau)\dd\tau
+ \quad\text{in }L^2_u .
+\end{equation}
+Repeat \eqref{Z} and \eqref{close} on $[t_0,\infty)$
+with the advanced estimate and no initial term.
+Absorption now gives precisely \eqref{tail}.
+Equation \eqref{current} proves the stationarity
+assertion.
+\end{proof}
+
+This is where persistent regularity enters twice. It
+bounds the coefficient in \eqref{sbound}, and it
+rules out a nonzero limiting free oscillation. A phase
+gradient measured at a single initial time would not
+justify the latter inference.
+\section{Selecting actions without a rate of convergence}
+
+We now use \eqref{quiet} alone in place of square
+integrability of the inner current. First consider
+any sequence $t_n\to\infty$. A subsequence of the
+time translates of $g$ converges uniformly on every
+bounded time interval, by \eqref{box}, the equation
+and compactness. Its potentials converge in $C^2$
+in space uniformly on each such interval by the
+density bounds in Section~3. The limiting law solves
+transport by the limiting characteristics and is
+globally Lipschitz in phase, with the same $C^{1,3/4}$
+bound on $\supph$. This follows by compactness on
+smaller open sets and the uniform norm bound there.
+
+In each such history the inner field is constant
+by \eqref{quiet} and telescoping. Part 1 applies on
+every forward half-line of the history. For clarity,
+the proof of part 1 only needs the global Lipschitz
+bound in place of the global $C^1$ bound. The
+observed rectangles lie strictly in $\supph$, where
+the equation is classical, the density and current
+identities hold by passage to the limit, and the
+frozen potential estimates use only Lipschitz density
+in the interior. The energy margin also passes to the
+limit. Consequently the entire limiting force is static.
+Moreover \eqref{advanced} on its forward half-lines has
+zero right side since $Q=0$. Thus the limiting phase
+law is angle independent on the observed orbits.
+
+\paragraph{Consequences at late times.}
+In particular
+$\sup_{0\le h'\le1}\|F(t+h')-F(t)\|_\infty\to0$.
+For each fixed regular pair $I,j>0$ in a neighborhood
+whose frozen orbits stay in the covered region with
+strict margins, the oscillation of $g$ on its entire
+instantaneous angle circle tends to zero, uniformly
+on smaller compact action neighborhoods. Otherwise
+a sequence of times and labels violating this assertion
+would have a limit as above, by continuity of the
+frozen coordinates. This conclusion gives no estimate
+on the time integral of $J$.
+
+\begin{lemma}[Material circles]\label{action}
+Fix $j>0$. On an open interval of positive actions
+assume that instantaneous radial circles exist
+continuously for all late times, with oscillation
+of the phase values tending uniformly to zero on
+compact subintervals. Then at every fixed action
+in the interval the values converge to one number,
+uniformly on its angle circle.
+\end{lemma}
+\begin{proof}
+Use the radial half-plane $(r,w)$ at this $j$.
+Its true equations are $\dot r=w$,
+$\dot w=j^2/r^3-U_r(t,r)$. They preserve area and
+the values of the rotation average $g$. The flow
+is a homeomorphism on finite time intervals. The
+centrifugal term prevents a collision, for instance
+by bounding the physical speed using bounded force.
+For each $I$ the frozen angle circle is a simple
+closed curve bounding a disk of area $2\pi I$.
+Here a disk means its entire bounded interior in
+the half-plane. This follows by the action integral.
+
+Suppose the continuous value at the outer turn of
+$I_0$ has two distinct late limit values. Between
+them choose a positive $c$ such that
+$\{g(0)=c\}$ at this $j$ has zero area. There are
+at most countably many positive atoms, by compact
+support. At times $t_n\to\infty$ the chosen value
+equals $c$. All values on that circle then differ
+from $c$ by at most $\epsilon_n\to0$. Follow this
+one circle materially from $t_n$. It carries the
+same bound forever.
+
+Choose $l>0$ with $[I_0-2l,I_0+2l]$ in the open
+interval, bounded away from zero. Until a first
+exit from the band $|I-I_0|<l$ the material
+circle must meet the instantaneous circle $I_0$.
+Here is the topological detail. In the frozen
+annulus its winding around the circular minimum
+is initially one and cannot change while it stays
+there. Thus its interior and the instantaneous
+disk contain the same minimum. Disjoint boundaries
+would force strict nesting, impossible by equal
+area. This applies also at a first contact with
+either edge of the band by using the larger annulus.
+Continuity of the disks follows from the simple
+turns and continuous dependence of the minimum.
+Equivalently the annulus can be trivialized by
+its instantaneous angle and action coordinates.
+
+At first contact the material circle therefore
+meets every action between $I_0$ and the touched
+edge, by connectedness. All values throughout
+that strip of area $2\pi l$ differ from $c$ by
+at most $\epsilon_n$ plus the supremum of the
+angle oscillations there over times at least $t_n$.
+This tends to zero. Area preservation contradicts
+the zero area of the initial level, by continuity
+of measure from above on $\{g(0)\ge c/2\}$.
+Thus for large $n$ the circle stays in the band
+forever and intersects $I_0$ at all subsequent
+times. Its value bound and vanishing angle
+oscillation imply convergence to $c$, a contradiction.
+This argument does not require regular level sets
+or exclude plateaus.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}, part 2]
+Extract simultaneous limits along any two late sequences
+as above. Denote the limiting phase averages by $g_i$
+and potentials and forces by $U_i,F_i$, $i=1,2$.
+By Lemma~\ref{action} the two angle-independent laws
+agree as functions of the \emph{same action and angular
+momentum} on any common open set with the indicated
+margins.
+Write $\Gamma(I,j)$ for this common law. We specify the
+margins in the following comparison. At $r\ge r_0$ take
+a point where at least one limiting phase value is
+nonzero. Interpolate $U_\tau=(1-\tau)U_1+\tau U_2$.
+Its frozen orbits through this point are bound with
+energy below $-\kappa$ and apocenter at least $r_0$.
+For sufficiently small $\delta$ their actions, evaluated
+back in any of the actual potentials or either limit,
+have apocenter above $r_l$ and a fixed negative
+energy margin. This follows from uniform continuity
+of the action and its inverse on the compact negative
+energy range, $I_E=1/u$ bounded above and below, and
+continuity of the two turns, including coincident roots.
+One may start the cover with slightly enlarged energy
+and radius margins as in Lemma~\ref{charts}. Thus
+the agreement just proved holds along the interpolating
+action interval. It extends to a circular endpoint by
+continuity. We can omit $j=0$ from the velocity integral.
+
+For fixed $j$ in this region,
+\begin{equation}\label{lip}
+ |\partial_I\Gamma|\le C\eps(1+I^{-1/2})
+\end{equation}
+in the Lipschitz sense away from zero. To see this use
+the values at apocenter in potential $U_1$, and
+\eqref{hot}, also valid as a Lipschitz bound in the
+limit. Away from circles the apocenter derivative
+is bounded. Near circles the derivative in $a$ at
+fixed $j$ is bounded and $I\asymp a^2$,
+$I_a=a/u$. On the other hand variation of the
+action of the fixed phase point gives
+\begin{equation}\label{vary}
+ \partial_\tau I_\tau
+ =\frac{(U_2-U_1)(r)-\overline{(U_2-U_1)}}{u_\tau},
+ \qquad
+ |\partial_\tau I_\tau|\le C\min(1,\sqrt{I_\tau})\|F_2-F_1\|_\infty .
+\end{equation}
+The mean is on that instantaneous orbit. The estimate
+uses its radial width, $O(\sqrt{I_\tau})$ near circles.
+It holds wherever $I_\tau>0$. In particular the square
+root of the action is Lipschitz in $\tau$ with the same
+force factor, by integrating on the components where it
+is positive and using continuity at zero. Combining
+\eqref{lip}--\eqref{vary} gives
+\[
+ |g_2(x,v)-g_1(x,v)|\le C\eps\|F_2-F_1\|_\infty
+                         \qquad (r\ge r_0).
+\]
+When both values vanish this is automatic.
+
+For $r\ge r_0$ Gauss' law now gives
+\[
+ |F_2(r)-F_1(r)|\le (r_0/r)^2 |F_2(r_0)-F_1(r_0)|
+                        +C\eps\|F_2-F_1\|_\infty .
+\]
+Here $F_i(r)$ means the radial component. This inequality
+already implies uniqueness when the two inner fields agree.
+For the sharper norm comparison, the last term can be
+replaced by
+$C\eps(1-(r_0/r)^2)\|F_2-F_1\|_\infty$.
+Indeed the new mass is integrated over
+$[r_0,\min(r,B)]$, and
+$\int_{r_0}^{\min(r,B)}s^2\dd s\le B(r^2-r_0^2)/2$.
+Since $C\eps<1$, the maximum of the force difference
+is attained on the inner ball. This proves \eqref{late}
+by compactness, with uniform and square-integrable
+tail control from the common spatial box.
+
+If the inner force converges, the whole force therefore
+converges. To identify it, average $g$ over $[0,T]$ and
+extract a uniform limit as $T\to\infty$ by \eqref{box}.
+This compactly supported nonnegative Lipschitz function
+generates the limiting field by linearity. In the
+averaged weak equation the endpoints cost $O(1/T)$
+and replacing the field by its limit costs $o(1)$
+by Cesaro averaging. This gives the claimed stationary
+solution.
+\end{proof}
+\section{A separate criterion excluding slow drift}
+
+Here is a use of the material-circle argument throughout
+the star. It requires no bound on the stronger derivatives
+in \eqref{hot} if slowness is known globally. Say that a
+radial potential has \emph{no flat frequency region} if
+its radial frequency is constant on no nonempty open
+subset of the regular bound action domain. This condition
+is only needed on a fixed negative energy range containing
+the occupied actions in its interior relative to the
+closed action quadrant.
+
+\begin{theorem}\label{nodrift}
+Assume spherical force, \eqref{box} with $\delta$ sufficiently
+small, and
+\begin{equation}\label{globalquiet}
+ \sup_{0\le h'\le1}\|F(t+h')-F(t)\|_\infty\to0 .
+\end{equation}
+Suppose every subsequential limiting potential has no
+flat frequency region. Then $g(t)$ converges uniformly
+and $F(t)$ converges uniformly and in $L^2$ to a single
+stationary pair. Under \eqref{hot} one can replace
+\eqref{globalquiet} by \eqref{quiet}.
+\end{theorem}
+
+Thus, under these extra hypotheses, failure of convergence
+requires a fixed positive force change over bounded lags
+arbitrarily late. The nonflatness is a hypothesis on the
+limits. Section~2 verifies it for the reference, which alone
+does not verify it for all nearby limiting potentials.
+
+\begin{proof}
+The last statement about replacing the hypothesis follows
+from the first paragraph of Section~7. For the global
+version take any time-translate limit as in that section,
+using just \eqref{box}. Its field is independent of time
+by \eqref{globalquiet}. At any regular pair the angular
+coefficient of order $m\ne0$ evolves by multiplication by
+$e^{-\ii m\Omega t}$. If it is nonzero on a neighborhood,
+take arbitrarily close pairs there having distinct
+frequencies, then choose a positive time giving opposite
+phases. This contradicts equicontinuity in the fixed
+action chart inherited from \eqref{box}. Hence every
+limit is angle independent. Lemma~\ref{action} gives
+a common $\Gamma(I,j)$ on all regular actions in the
+negative energy range as in Section~7.
+
+We prove uniqueness of the potential for this common
+action law. Interior phase derivatives of the background
+are no longer small, so we use the generalized Antonov
+inequality. Details follow to address the circular and
+central degeneracies in this comparison.
+
+\paragraph{Uniform action estimates.}
+Write $U_\tau=(1-\tau)U_1+\tau U_2$ for any two limiting
+potentials as before. All occupied points have negative
+energy bounded away from zero. Decrease $\kappa$ from
+Section~3 if necessary so they have stellar energy
+below $-4\kappa$ and $e_0<-4\kappa$. Use comparison
+actions whose stellar energy is at most $-2\kappa$,
+and use estimates on a larger set, say stellar energy
+at most $-\kappa$. These sets include all occupied
+actions with a margin for small $\delta$.
+
+Here are uniform details for this assertion. All potentials
+in the comparison are close in $C^2$ on each fixed ball.
+The large negative-energy orbital box needed here can
+be fixed first by the bound on total mass and the bound
+$|U(r)|\le M_{\rm tot}/r$ for spherical nonnegative
+sources. For $B_\tau(s)=2sU_\tau(\sqrt s)$ one has
+\[
+ B_\tau''(s)=\tfrac12\left(4\pi\rho_\tau(r)
+                                  +m_\tau(r)/r^3\right),
+\]
+where $m_\tau$ is the enclosed mass. This stays uniformly
+positive and converges uniformly to the reference second
+derivative as $\delta\to0$ on the box. We use
+$\rho_\tau=(1-\tau)\rho_{g_1}+\tau\rho_{g_2}$.
+Thus the divided difference and fixed-interval formula
+of Section~2 give two-sided period bounds and uniform
+continuity up to the circular and radial edges, including
+the central limit. Indeed the roots vary continuously
+by strict convexity on the compact range, also at a
+double root, and the integrand after substitution is
+the inverse square root of the positive divided difference.
+The energy inverse of the action has the same continuity
+since $I_E=1/\Omega$ and $I=0$ at the minimum.
+In particular energies and frequencies at the same
+actions in these potentials differ by $o(1)$ uniformly
+as $\delta\to0$. This proves the margin assertions and
+also permits testing every interior label on common
+rectangles. Here only continuity of charts at regular
+points, not a common bound on frequency derivatives,
+is needed.
+
+Write $W_\tau=U_\tau+j^2/(2r^2)$ and let $r_c$ denote
+its minimum point. On the fixed orbital box the derivative
+of $r m_\tau(r)$ is comparable to $r^3$ by the preceding
+bounds. Consequently
+\begin{align}
+ |W_{\tau,r}|&\asymp |r^4-r_c^4|/r^3,\qquad
+ W_\tau(r)-W_\tau(r_c)\asymp (r^2-r_c^2)^2/r^2,\nonumber\\
+ I_\tau &\asymp E_\tau-E_{c,\tau}
+ \asymp w^2+(|v_\perp|-v_{c,\tau}(r))^2 ,
+ \qquad v_{c,\tau}(r)=\sqrt{m_\tau(r)/r} .\label{edge}
+\end{align}
+Indeed $r_cm_\tau(r_c)=j^2$ and integrating the
+first comparison gives the second. Further
+$|j-\sqrt{r m_\tau(r)}|\asymp |r^2-r_c^2|$
+by division by the sum, which gives the last comparison.
+In particular $\int (1+I_\tau^{-1/2})\dd v$ over the
+bounded comparison velocities is uniformly bounded
+in $x$. The singularity is integrable in the two velocity
+variables $w,|v_\perp|$, with bounded polar weight.
+
+\paragraph{Derivative of the common profile.}
+Put $p_*(E)=k C_*(e_0-E)_+^{k-1}$. Almost everywhere
+in the above regular range we have
+\begin{equation}\label{smallerror}
+ \left|-\frac{\Gamma_I(I,j)}{\Omega_\tau(I,j)}
+                  -p_*(E_\tau(I,j))\right|
+ \le o(1)(1+I^{-1/2}) .
+\end{equation}
+All $o(1)$ here are uniform as $\delta\to0$. Evaluate
+the law in $U_1$ at apocenter $r_+$. The Lipschitz error
+from $f_*$ there is bounded in derivative along the
+curve by $C\delta/|W_{1,r}(r_+)|$, because
+$\partial_I r_+=\Omega_1/W_{1,r}(r_+)$ and
+$j/r_+^2$ is bounded. This uses the Lipschitz bound on
+the difference inherited by the limit, without requiring
+pointwise convergence of its derivatives. At this turn
+$W_{1,r}(r_+)\gtrsim\sqrt I$ by \eqref{edge}.
+For the reference composition the derivative is
+$-p_*(E_*^{\rm apo})\Omega_1 W_{*,r}(r_+)/W_{1,r}(r_+)$.
+Use continuity of $p_*$, closeness of the forces and
+the frequency comparison to obtain \eqref{smallerror}.
+
+\paragraph{Coercivity.}
+Set $V_0=U_2-U_1$ and let $\Pi_\tau$ denote averaging
+in frozen radial time at fixed $I,j$. The action
+variation formula \eqref{vary} and the common law give
+\begin{equation}\label{pair}
+ \frac{\|\nabla V_0\|_2^2}{4\pi}
+ =-\int(g_2-g_1)V_0\dd x\dd v
+ =\int_0^1\int\frac{-\Gamma_I}{\Omega_\tau}
+           |V_0-\Pi_\tau V_0|^2\dd x\dd v\dd\tau .
+\end{equation}
+For precision, extend the common law by zero in its
+unoccupied action collar. It vanishes identically near
+the artificial upper boundary since the occupied actions
+have strict margins. Along a fixed phase point one
+may restrict to $w\ne0$, $j>0$, so any relevant action
+path stays off the circle and the chain rule holds
+almost everywhere. Alternatively mollify on compact
+positive action ranges. For the chain rule the exceptional
+action labels have zero phase measure at each $\tau$
+by the action volume formula. The integral bound from
+\eqref{edge} and local Sobolev embedding justify Fubini.
+In the last equality we subtracted the angle mean in
+the other factor since the coefficient is invariant
+at fixed $\tau$.
+
+The error from \eqref{smallerror} in \eqref{pair} is
+$o(1)\|\nabla V_0\|_2^2$. Indeed drop the projection
+for the nonnegative majorizing invariant weight on
+the bounded action region, then use the uniform velocity
+integral in \eqref{edge} and local Sobolev. For the
+leading term one may replace the orbital mean by any
+function of $E_\tau$ for an upper bound. For even
+$Z\in\dot H^1(\R^3)$ the generalized Antonov estimate
+\cite[Proposition 3.6]{LMR} in our units gives
+\[
+ \inf_A\int p_*(E_*)|Z-A(E_*)|^2\dd x\dd v
+ \le (1-c_*)\|\nabla Z\|_2^2/(4\pi),\qquad c_*>0 .
+\]
+Use their phase law $4\pi f_*$ and observe that the
+translation terms vanish by parity. The infimum can be
+taken over smooth $A$ by density for the finite energy
+measure. With $E_\tau$ in place of $E_*$ the same
+estimate holds with $c_*/2$ for small $\delta$.
+Otherwise take a contradicting sequence with
+$\|\nabla Z\|_2=1$, extract a weak limit in $\dot H^1$
+and a strong limit locally in $L^2$. For each fixed
+smooth $A$ the integrals converge by the uniform
+energy and weight convergence on a common box. Now
+take the infimum for the limit and use its gradient
+bound to obtain a contradiction. Thus \eqref{pair}
+forces $V_0=0$ for small $\delta$. Both distributions
+are then the same by the common action law. Compactness
+gives convergence along the full half-line, and
+stationarity follows from the limiting transport.
+\end{proof}
+\section{A recurrence alternative with initial smallness only}
+
+We now drop \emph{both} late regularity assumptions in
+\eqref{box}--\eqref{hot} and keep the common compact phase box.
+We continue to assume spherical force. The following result
+concerns $g$, the rotation average, which is itself an exact
+solution. At fixed $j>0$ all its positive superlevels below
+refer to the $(r,w)$ half-plane. Call the data nested if each
+connected component of $\{g(0)>c\}$ is simply connected for
+every $c>0$ and every $j>0$. We allow empty levels.
+
+\begin{theorem}\label{escape}
+Fix the box. Suppose $g(0)$ is nested, sufficiently close
+to $f_*$ in uniform norm and is not stationary. If the
+force converges, even up to fresh translations and rotations
+in spatial $L^2$, to a field whose centered radial potential
+has no flat frequency region, then for every compact subset
+$K$ of phase $C^0$,
+\begin{equation}\label{thin}
+ \lim_{L\to\infty}\sup_{a\ge0}
+ \frac{|\{t\in[a,a+L]:g(t)\in K\}|}{L}=0 .
+\end{equation}
+More precisely, there exist $c_K,L_K>0$ and $t_K$
+such that any two visits $a,b$ to $K$ with $a\ge t_K$,
+$b-a\ge L_K$ satisfy, with $F_\infty$ the centered limit,
+\begin{equation}\label{cost}
+ \min\left\{\int_a^b (t-a)\|F(t)-F_\infty\|_\infty\dd t,
+            \int_a^b (b-t)\|F(t)-F_\infty\|_\infty\dd t
+     \right\}\ge c_K .
+\end{equation}
+In particular for every fixed finite $D$ the times with
+$\|\nabla_{x,v} f(t)\|_\infty\le D$ have zero upper
+Banach density. If the first time moment of the uniform
+force error is finite, the gradient norm tends to infinity.
+Conversely, if one compact set of phase
+profiles has visits of positive upper Banach density for
+$g$, either the force approaches a potential with a flat
+frequency region or the same solution has a positive
+absolute $L^2$ force gap modulo rigid motions on two
+sequences tending to infinity.
+\end{theorem}
+
+We give the proof separately because weak convergence
+in phase space would not suffice. The main issue is
+to exclude even a single \emph{strong} stationary limit
+of the phase average. No derivative estimate on such
+a limit is assumed.
+
+\begin{lemma}\label{stronglimit}
+Under the common box and initial hypotheses of
+Theorem~\ref{escape}, no sequence of times has a
+uniform limit of $g$ which is constant on each regular
+radial orbit of its own potential.
+\end{lemma}
+\begin{proof}
+Suppose the assertion fails along data with initial
+error tending to zero. We suppress the sequence index
+and use $h$ for the uniform limiting law, $U_h$ for
+its potential and $g_0=g(0)$. All limits are supported
+in the box. Their physical Hamiltonians
+\[
+ \mathcal H(p)=\int\tfrac12|v|^2p\dd x\dd v
+              -\|\nabla U_p\|_2^2/(8\pi)
+\]
+agree with $\mathcal H(g_0)$ by conservation and
+continuity. At each $j>0$ the laws $h,g_0$ are
+equimeasurable in radial area by preservation of
+integrals of continuous functions of the value
+vanishing at zero, followed by approximation. The
+support in this plane lies in a fixed bounded rectangle.
+
+\paragraph{Closeness of the potential.}
+First $\sup_t\|g(t)-f_*\|_2=o(1)$ along these data.
+We include the energy argument. Define $C(0)=0$,
+$C'(z)=(z/C_*)^{1/k}$ and
+\[
+ D(p)=\int[C(p)-C(f_*)+(E_*-e_0)(p-f_*)]\dd x\dd v .
+\]
+It bounds a fixed multiple of $\|p-f_*\|_2^2$ and
+$\int(E_*-e_0)_+p$ from below by convexity on the
+bounded range. The quantity
+$D(g)-\|\nabla(U_g-U_*)\|_2^2/(8\pi)$ is conserved
+and initially tends to zero. Otherwise by continuity
+one could select intermediate times with $d=\sqrt{D(g)}$
+tending to zero arbitrarily slowly relative to the initial
+uniform error, so that the latter is $o(d^2)$ and
+$\|\nabla(U_g-U_*)\|_2^2/(8\pi d^2)\to1$.
+Take a weak $L^2$ limit $z$ of $(g-f_*)/d$.
+Its fields converge strongly in $L^2$ by compactness
+of the Newton gradient on densities supported in the
+box. Indeed the small kernel ball has arbitrarily
+small $L^1$ norm and the remaining kernel is square
+integrable on the product with the bounded source set.
+The penalty gives $z=0$ outside the star. Tangency
+of the convex integrand at $f_*+d\phi$ for tests
+compactly supported in the open occupied set gives
+$\int(z\phi-\phi^2/2)/p_*(E_*)\le1$, hence
+$\int z^2/p_*(E_*)\le2$. Taylor expansion of smooth
+Casimirs gives $\int z A(E_*)=0$ for smooth energy
+tests in the open star, since initial discrepancies
+are $o(d)$ and $f_*$ is strictly decreasing there.
+Approximation gives this orthogonality for the
+energy projection. Pair $z$ with $U_z$ minus its
+energy average and apply Cauchy--Schwarz and the
+generalized Antonov estimate of Section~8. This
+gives $\|\nabla U_z\|_2^2/(8\pi)\le1-c_*$, a
+contradiction. Consequently the fields and potentials
+are uniformly close also in supremum by bounded
+density and splitting off a small kernel ball.
+This holds for $h$ as well.
+
+\paragraph{Sorting.}
+No occupied unbound orbit is possible. Indeed uniform force closeness and the
+forward box give the fixed negative energy margin of
+Section~3 for the entire sequence, by that same
+virial argument, which uses no derivative bound.
+It passes to $h$. At $j>0$ a radial level of the
+bound energy above the minimum is a simple circle
+in the half-plane. This follows also for a possibly
+hollow center since $r m_h(r)$ is strictly increasing
+once positive.
+
+The value of $h$ cannot increase with action at fixed
+$j$. If it did, a higher circle surrounding a point
+of lower value would be contained in an open
+superlevel which misses the point, with strict margins.
+The same would hold sufficiently late on the uniformly
+convergent sequence. The closed curve would lie in one
+component, contradicting simple connectivity preserved
+by the radial flow. Thus $h$ is the decreasing rearrangement
+of $g_0$ at fixed $j$, evaluated at radial area $2\pi I_h$.
+Denote its nonincreasing profile by $\Gamma(I,j)$,
+extended by zero at high actions. It is continuous in
+$I$ since it is given by the continuous $h$ on circles.
+For each $j>0$,
+\begin{equation}\label{sorted}
+ |\Gamma(I,j)-\Gamma_*(I,j)|\le \|g_0-f_*\|_\infty,
+ \qquad
+ \Gamma_*(I,j)=C_*(e_0-E_*(I,j))_+^k .
+\end{equation}
+Here $E_*(I,j)$ denotes stellar energy at those actions.
+The estimate follows by inclusion of the two superlevels
+with shifted heights, since the stellar profile is already
+sorted. Both profiles vanish outside a fixed bounded
+action and angular momentum box, by the phase box
+and superlevel area.
+
+In fact $\|h-f_*\|_\infty=o(1)$. On the compact negative
+energy range the action of a fixed phase point varies
+uniformly continuously under uniform potential changes,
+directly by the positive-part square root integral on a
+common bounded interval. Use this fact, \eqref{sorted}
+and uniform continuity of $\Gamma_*$, including the
+central and circular edges. The radial edge follows by
+continuity in phase. Outside the negative range both
+laws vanish. Hence $U_h$ and $U_{g_0}$ are $C^2$ close
+to $U_*$ by the radial density formula. The same holds
+on the segment $U_\tau=U_h+\tau V_0$,
+$V_0=U_{g_0}-U_h$.
+
+\paragraph{Strict comparison without differentiating the data.}
+For this segment put $h_\tau=\Gamma(I_\tau,j)$ with
+zero extension on unbound orbits. Every bounded action
+box in use corresponds to a uniform strictly negative
+energy margin. In the exterior all potentials are
+Keplerian with mass bounded below, so the radial action
+diverges uniformly at escape for bounded $j$, by
+integrating over radii comparable to $1/|E|$. Thus
+the sorted populations have a common compact phase
+box, possibly enlarged. By the bathtub inequality at
+each $j$ (fill the lowest energy sublevels first and
+integrate in level height),
+\begin{align*}
+ \mathcal H(g_0)&\ge \mathscr J(1),\qquad
+ \mathcal H(h)=\mathscr J(0),\\
+ \mathscr J(\tau)&=\int E_\tau h_\tau\dd x\dd v
+                       +\|\nabla U_\tau\|_2^2/(8\pi).
+\end{align*}
+Writing $\mu_j=-\dd_I\Gamma(\cdot,j)$ for the positive
+Stieltjes measure on positive actions, one has
+\begin{align}
+ \mathscr J'(0)&=0,\nonumber\\
+ \mathscr J''(\tau)&=\|\nabla V_0\|_2^2/(4\pi)
+      -16\pi^3\int j\dd j\int
+       \frac{\mathrm{Var}_{\tau,I,j}(V_0)}{\Omega_\tau(I,j)}
+                                              \dd\mu_j(I).
+ \label{hessian}
+\end{align}
+The variance is in radial time. For a smooth profile
+the first derivative of the particle term is
+$\int V_0 h_\tau$ since the action derivative averages
+to zero on each orbit by \eqref{vary}. At zero it
+cancels the field derivative. A second differentiation
+of that first derivative gives \eqref{hessian} by
+\eqref{vary} and phase volume $16\pi^3 j\dd j\dd I$
+after angle averaging. For a continuous monotone
+profile one can first smooth in action with constant
+extension to the left. The derivatives of the
+smoothed profiles have uniformly bounded total
+variation as measures at each $j$. At $I=0$ the
+variance vanishes. Thus the twice-integrated formula
+passes to the limit by weak convergence of measures
+and bounded convergence for fixed potentials. This
+integral form of \eqref{hessian} suffices.
+
+The subtracted term is at most
+$(1-c_*/2)\|\nabla V_0\|_2^2/(4\pi)$ for sufficiently
+close initial laws. To verify uniformity argue by
+contradiction along the sequence, choosing arbitrary
+$\tau$ and normalizing $Z=V_0/\|\nabla V_0\|_2$
+when the denominator is nonzero. After extraction
+$Z$ has a weak $\dot H^1$ limit $Z_*$ and converges
+uniformly on every compact radial annulus, by the
+one-dimensional derivative bound there. For fixed
+$j>0$ all radii contributing on the common action
+box are bounded away from zero. The period formula
+of Section~8 gives uniform convergence of the
+orbit variances divided by frequency as functions
+of $I$, with limit calculated in $U_*$ for $Z_*$.
+Indeed use the fixed-turn substitution in Section~2
+for both moments. At that $j$ the measures converge
+by \eqref{sorted} to $-\partial_I\Gamma_*\dd I$.
+For domination, Cauchy--Schwarz from infinity gives
+$|Z(r)|^2\le 1/(4\pi r)$, and $r\ge c j$ by the
+common speed bound. Thus the factor $j$ cancels the
+worst radial loss and the masses of the measures
+are bounded. Dominated convergence shows that the
+normalized subtracted term tends to
+\[
+ \int p_*(E_*)|Z_*-\Pi_* Z_*|^2\dd x\dd v
+ \le (1-c_*)/(4\pi)
+\]
+by the same Antonov estimate, since
+$-\partial_I\Gamma_*=p_*(E_*)\Omega_*$. This proves
+the claimed uniform gap without a derivative bound
+on $\Gamma$.
+
+Therefore $\mathscr J(1)>\mathscr J(0)$ unless
+$V_0=0$. Energy equality forces $V_0=0$ and equality
+in the bathtub comparison. At every positive height
+with nonzero area the energy sublevel of the prescribed
+area is unique up to null sets, since the energy levels
+have zero radial area. Hence equality gives $g_0=h$
+almost everywhere and then everywhere by continuity.
+This contradicts nonstationarity and proves the lemma.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{escape}]
+The fields are precompact in uniform norm and spatial
+$L^2$ by the common box, the bounded transported phase
+height and radial symmetry. Indeed $F$ is uniformly
+Lipschitz by the ball formula and has a fixed mass
+tail. All accumulation points have the same mass
+and zero center of mass. Congruent accumulation
+points coincide, since Poisson's equation fixes
+the center and the fields are radial. If the shape
+distance tends to zero between two sequences of
+limits, their translations stay bounded by decay
+of $L^2$ correlations and the nonzero mass. Thus
+convergence up to rigid motions gives ordinary
+convergence to a centered $F_\infty$. Conversely,
+two distinct accumulation points give the two
+sequences with a positive optimized gap.
+
+Assume convergence and fix $K$. If \eqref{cost}
+fails there are visits $a_n,b_n$ with $a_n\to\infty$,
+$s_n=b_n-a_n\to\infty$ and one of the two weighted
+integrals tending to zero. Pass to a subsequence
+with uniform limiting profiles $h,h'$ at the two
+visits by compactness of $K$. In particular $F_\infty$
+is the field of the continuous $h$ and has $C^2$
+potential. The unweighted integral of the error
+also tends to zero by using uniform convergence
+within one time unit of the endpoint where the
+weight vanishes.
+
+Suppose the first integral tends to zero. Start at
+$b_n$ in a compact regular action patch of the limiting
+potential. In those fixed coordinates the action
+error at $t$ when tracing backwards is bounded by
+$C\int_t^{b_n}\|F-F_\infty\|_\infty$. Indeed the
+coordinate derivatives are bounded on a slightly
+larger regular patch, and the unweighted bound keeps
+the action there by continuity. Angular momentum
+is exactly constant. The difference of angles at
+$a_n$ from the free prediction therefore costs at most
+\[
+ C\int_{a_n}^{b_n} (1+t-a_n)
+                    \|F(t)-F_\infty\|_\infty\dd t=o(1),
+\]
+by the Lipschitz bound for the fixed frequency and
+integration in the two times. This comparison only
+needs a $C^2$ potential since the Cartesian flow and
+the transverse section are $C^1$ on regular patches.
+Writing $\Phi_\infty$ for the limiting radial flow,
+uniform continuity at the visits gives
+$h\circ\Phi_\infty^{-s_n}\to h'$ uniformly on the patch.
+For the other weight trace forward instead, reversing
+the roles of the limiting profiles and the sign of
+$s_n$. On any regular action patch of this
+potential, the $m$-th angle coefficient therefore
+converges uniformly on compact subsets after
+multiplication by $e^{-\ii m\Omega_\infty s_n}$.
+For $m\ne0$ its initial value must vanish. Otherwise
+in an arbitrarily small fixed connected patch of
+nonzero coefficient the frequencies fill a nontrivial
+interval by nonflatness. For sufficiently large $n$
+one obtains opposite phase factors there. Choosing
+the patch small enough that both limiting coefficients
+vary by less than a quarter of the initial nonzero
+magnitude contradicts uniform convergence. Hence
+$h$ is constant on regular radial orbits, contradicting
+Lemma~\ref{stronglimit} in either direction.
+
+Put $d_a=\sup_{t\ge a}\|F(t)-F_\infty\|_\infty$.
+Partition an interval $[a,a+L]$, $a\ge t_K$, into
+pieces of length $\sqrt{c_K/d_a}$ and a possible
+shorter piece. For $d_a=0$ take the whole interval.
+Each piece has visit diameter at most $L_K$ by
+\eqref{cost}, giving total visit measure at most
+$L_K(1+L\sqrt{d_a/c_K})$. Sending the starting
+threshold to infinity after discarding a fixed
+initial segment proves \eqref{thin} uniformly in
+the location of the interval. If the first time
+moment is finite, the first integral in \eqref{cost}
+tends to zero uniformly in the second endpoint,
+so no compact set can have unbounded visit times.
+Finally, bounded gradients
+of the original law imply the same bound for $g$,
+so those visits are contained in a compact set by
+the common box and Arzel\`a--Ascoli.
+\end{proof}
+
+\paragraph{A checkable condition on a proposed limit.}
+The nonflatness qualification holds for every limiting
+density sufficiently close to the stellar density in
+spatial $C^2$ on a fixed box containing both supports.
+To see this put $D(r)=4\pi\rho(r)$ and $s=r^2$.
+Direct differentiation gives
+\[
+ (s B)^{(4)}=\tfrac18\left(D''(r)+8D'(r)/r+
+                       3(D(r)-3U'(r)/r)/r^2\right).
+\]
+Differences in this expression are uniformly bounded
+by a constant times the $C^2$ difference of the radial
+densities up to the center, since $D'(0)=0$ and
+$3U'/r$ is the ball mean of $D$. The stellar expression
+is strictly negative by Section~2, including in the
+central limit where it equals $6D''(0)/5<0$.
+On a fixed compact ball the sign persists, and beyond
+the ball it is strictly negative by the vacuum formula.
+Section~2 applied to distinct positive turns gives
+strict frequency twist. No $C^2$ limit closeness
+is inferred from small initial phase height alone.
+
+\paragraph{Initial data covered by the alternative.}
+For example replace $w$ in the stellar law by
+$w-\varepsilon r$ while keeping the transverse
+velocity. This is a smooth change of variables
+$v\mapsto v-\varepsilon x$ of the $C^1$ law.
+At fixed $j>0$ each nonempty superlevel in the
+radial plane is the image of a disk by a shear.
+The initial current is $\varepsilon x\rho_*(r)$,
+so the law is nonstationary. The initial spatial
+density is exactly stellar, mass is unchanged,
+and the energy increase is
+$\varepsilon^2\int r^2\rho_*\dd x/2$.
+If desired match energy as well using
+\[
+ (x',v',t')=(Ax,B_1 v,A t/B_1),\qquad
+ f'=A^{-2}B_1^{-1} f,\qquad
+ B_1^2=\mathcal H(f_*)/\mathcal H(f(0)),\quad A=B_1^{-2}.
+\]
+Both energies are negative for small shear by
+the stationary virial identity. The equation is
+preserved by substitution, mass scales by $A B_1^2$
+and energy by $A B_1^4$. Nestedness, connectivity
+of the initial positive set and its nonempty
+velocity fibers, zero center, momentum and spin
+are preserved, and the initial phase $C^1$ errors
+tend to zero. These data illustrate the hypotheses
+at time zero. Their permanent confinement and the
+frequency of compact phase visits are not proved.
+\section{Eliminating the flat-frequency alternative for rearrangements}
+
+The next result allows an arbitrary limiting force. We use a
+stronger hypothesis at time zero, satisfied for instance by
+the shear above before the optional dilation. The dilated
+example follows by undoing that scaling, with a fixed
+enlargement of the box for small shears.
+
+\begin{theorem}\label{band}
+In Theorem~\ref{escape} assume in addition that at each $j>0$
+every nonempty positive superlevel of $g(0)$ is connected
+and has the same radial area as the corresponding stellar
+superlevel, with the same equality also for empty levels.
+Then all conclusions of that theorem hold with the
+flat-frequency exception deleted. Moreover, even without
+assuming force convergence, for every compact $K$ there
+are $L_K,c_K>0$ such that for every two visits $a,b$ to $K$
+with $b-a\ge L_K$, \eqref{cost} holds with $F_\infty$
+replaced by either $F(a)$ or $F(b)$.
+
+In particular, if the forward orbit of $g$ is precompact
+in phase $C^0$, there are $L,c>0$ such that every time
+interval of length $L$ contains two forces at distance
+at least $c$ in $L^2$ even after optimal rigid alignment.
+Under \eqref{box}--\eqref{hot}, one may also require a
+positive uniform-norm variation on $B_{r_0}$ in every
+such interval in the centered frame.
+\end{theorem}
+
+The constants in these conclusions about visits are for
+one solution. Precompactness does not follow from the
+smallness at time zero. The main point is a quantitative
+exclusion of a possible obstruction in the limiting potential.
+
+\begin{lemma}\label{bandlemma}
+Under the initial and box hypotheses of Theorem~\ref{band},
+no uniform limit $h$ of $g(t_n)$ can have the following
+property. Wherever $h$ varies on a regular radial circle
+of its own field, the radial frequency is locally constant
+as a function of the two actions.
+\end{lemma}
+\begin{proof}
+Suppose otherwise along a sequence of data tending uniformly
+to the star. For each member of this sequence take a limit
+$h$ as stated, suppressing indices. Put $U=U_h$. The initial
+energy argument and negative energy margin of
+Lemma~\ref{stronglimit} apply before the sorting step.
+In particular $h\to f_*$ in phase $L^2$, $U\to U_*$
+in $C^1$, and densities are uniformly bounded. As yet
+there is no uniform modulus of continuity for these densities.
+
+\paragraph{First localization.}
+Let $A$ be the supremum of $I$ over regular circles with
+nonconstant $h$. The set is nonempty by
+Lemma~\ref{stronglimit}. We claim $A=o(1)$.
+All these orbits meet the common box and stay in a compact
+orbital range by the energy margin. If one had $I$ bounded
+below, extract a convergent sequence of apocenters and
+angular momenta. Its stellar limit has distinct turns by
+continuity of the action integral, allowing a radial orbit.
+
+We justify convergence of period derivatives here despite
+the weak information on densities. The radial force gradients
+are uniformly bounded. On every annulus away from zero
+their differences from the stellar gradient tend to zero
+in radial $L^1$, by the ball formula and $L^2$ convergence
+of the laws. The Cartesian paths converge in $C^1$ on
+bounded time intervals. Remove arbitrarily short time
+neighborhoods of the turns and center crossings of the
+limiting trajectory. On the rest the radii stay away from
+zero and the absolute radial speeds are bounded below.
+Changing variables to radius on these finitely many pieces
+gives convergence in time $L^1$ of the force gradients along
+the paths. In this argument the radial Hessian coefficients
+multiply bounded angular tensors which converge off the
+removed intervals. The discarded parts cost at most a
+constant times their length. Thus the first variational
+matrices converge by the integral equation. From apocenter
+the next maximum is a transverse return of $x\cdot v$ to
+zero, also across a radial passage. At the intervening
+minimum this function has positive derivative, including
+at a center crossing. The return times and their derivatives
+in apocenter at fixed $j$ therefore converge. Section~2
+gives a strictly positive limiting derivative since
+$W_{*,r}(r_+)>0$. This contradicts local constancy and
+proves the claim.
+
+\paragraph{Sorting outside the band.}
+Write $S_U=\Gamma_*(I_U,j)$, extended by zero on unbound
+orbits. We show
+\begin{equation}\label{bandbound}
+ |h-S_U|\le C A\,\bx_{\{I_U\le A\}}
+\end{equation}
+on bound orbits. Fix $j>0$. At all heights $c>0$ the area
+above $c$ for $h$ agrees with the star, including absence
+of positive atoms. This follows from equimeasurability
+as in Lemma~\ref{stronglimit}. On any circle $I>A$
+of positive constant value $c$, the interior has values
+at least $c$ by the same simple-connectivity argument.
+It has values strictly larger almost everywhere because
+there is no atom. No exterior value can exceed $c$.
+Otherwise an interior and an exterior point above a common
+strictly higher threshold would be separated by that
+circle, contradicting connectedness of the corresponding
+superlevel of the approximating profiles. Consequently
+the area above $c$ is exactly $2\pi I$ and
+$c=\Gamma_*(I,j)$. Positive circles above $A$, if present,
+fill an interval starting at $A$ by the interior inequality.
+Its upper endpoint is the stellar occupied action endpoint
+by continuity and strict stellar decrease up to zero.
+On $I\le A$ values are then between $\Gamma_*(A,j)$
+and $\Gamma_*(0,j)$ by passage to the inner endpoint
+and preservation of the maximum. If there is no positive
+circle above $A$, the occupied area is at most $2\pi A$,
+so $\Gamma_*(A,j)=0$ and the same bounds hold. The stellar
+action law is uniformly Lipschitz in $I$ by the frequency
+bounds. This proves \eqref{bandbound}.
+
+Continuity of the action integral as in
+Lemma~\ref{stronglimit} first gives $h\to f_*$ uniformly,
+hence $U\to U_*$ in $C^2$. Now \eqref{edge} applies.
+At any fixed radius the bounded velocities with $I_U\le A$
+have volume at most $C A$, since the two variables
+$w,|v_\perp|$ lie in a disk of radius $C\sqrt A$ with
+bounded polar weight. The residual $\eta=h-S_U$ thus
+satisfies $\|\rho_{|\eta|}\|_\infty\le C A^2$ on a common
+compact spatial support. This second factor of $A$ is
+essential.
+
+\paragraph{Response of the sorted population.}
+Put $V_0=U-U_*$. The argument of \eqref{pair} gives
+\[
+ \|\nabla V_0\|_2^2/(4\pi)
+ =-\int(S_U-f_*)V_0\dd x\dd v-\int\rho_\eta V_0\dd x .
+\]
+The first term is at most $(1-c_*/2)\|\nabla V_0\|_2^2/(4\pi)$
+for sufficiently small perturbations, decreasing $c_*$
+if necessary. Indeed the common profile here is exactly
+$\Gamma_*$, so the coefficient along the segment is
+$p_*(E_*(I,j))\Omega_*(I,j)/\Omega_\tau(I,j)$, uniformly
+within $o(1)$ of $p_*(E_\tau(I,j))$. Apply Section~8.
+By Sobolev and the residual bound,
+$\|V_0\|_6+\|\nabla V_0\|_2\le C A^2$.
+Also $\|S_U-f_*\|_\infty\le C\|V_0\|_\infty$ by
+\eqref{vary} along the segment, using a common bound
+on inverse frequency. Hence the ball formula gives
+$\|\nabla V_0\|_\infty+\|\nabla^2 V_0\|_\infty
+\le C(\|V_0\|_\infty+A^2)$. Average $V_0$ on balls of
+a small fixed radius $d$ to bound its supremum by
+$C d^{-1/2}\|V_0\|_6+d\|\nabla V_0\|_\infty$. Absorption
+yields
+\begin{equation}\label{response}
+ \Delta_0:=\|V_0\|_{C^2}\le C A^2 .
+\end{equation}
+
+\paragraph{Recovering twist at the outermost exceptional scale.}
+Choose a varying circle with $I>A/2$, apocenter $\lambda$,
+and set $D=\sqrt I/\lambda$. By \eqref{edge} at the
+apocenter, $D\le C$, $j/\lambda^2\le C$,
+and $W_r(\lambda,j)\asymp\lambda D$. In the reference
+potential at the same initial point this last estimate
+still holds since $|V_0'(\lambda)|\le\lambda\Delta_0$
+and $\Delta_0=O(A^2)=o(D)$.
+Use scaled variables $X=x/\lambda$, $P=v/\lambda$
+without changing time. Start the orbit at
+\[
+ X=\alpha e_1,\qquad
+ P=\frac{j}{\lambda^2\alpha}e_2
+\]
+for orthogonal unit vectors $e_1,e_2$, differentiating
+at $\alpha=1$ with $\lambda,j$ fixed. On bounded time
+intervals the scaled paths near $\alpha=1$ stay uniformly
+bounded by the force Lipschitz estimate and vanishing
+force at zero. The scaled accelerations differ by
+$O(\Delta_0)$ in $C^1$ there, and the reference scaled
+acceleration has uniformly Lipschitz derivative. Thus
+for $Z=X\cdot P$, the functions $Z,Z_t,Z_\alpha$
+differ from their reference counterparts at equal times
+by $O(\Delta_0)$ by the variational equations. They
+are uniformly Lipschitz in time.
+
+At the reference return $H_*$, $|Z_{*,t}|\asymp D$.
+The true return $H$ lies within $C\Delta_0/D$ of $H_*$,
+since $\Delta_0=o(D^2)$ and the crossing is decreasing.
+To identify this root as the first positive maximum,
+the two periods already differ by $o(1)$ by the uniform
+fixed-turn formula of Section~8, and consecutive maxima
+are separated by a fixed positive time. Thus
+$|Z_t(H)|\gtrsim D$. Uniformly on the compact stellar
+orbital range $H_{*,E}$ is bounded above and below by
+positive constants. This follows from Section~2 by taking
+the fixed-interval limit also at coalescing turns. The
+divided differences and their first two derivatives
+extend there, and $(sB_*)^{(4)}$ stays strictly negative
+even at zero by the central expansion in Section~9.
+Consequently $H_{*,\alpha}\asymp\lambda^2 D$.
+Subtract the implicit return equations differentiated
+in $\alpha$ to get
+\[
+ |H_\alpha-H_{*,\alpha}|
+ \le\frac{|Z_\alpha(H)-Z_{*,\alpha}(H_*)|
+       +|Z_t(H)-Z_{*,t}(H_*)|\,|H_{*,\alpha}|}{|Z_t(H)|}
+ \le C\Delta_0/D^2 .
+\]
+Relative to the positive reference derivative the error
+is at most $C\Delta_0\lambda/I^{3/2}=O(\sqrt A)$.
+This contradicts local constancy at the chosen orbit
+and proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{band}]
+In the two-visit proof of Theorem~\ref{escape}, without
+nonflatness one still concludes that near each nonzero
+angular coefficient of nonzero order the frequency must
+be locally constant. Lemma~\ref{bandlemma} forbids this
+alternative. This proves the claims assuming convergence
+and the contrapositive about positive-density visits.
+
+For the additional bound suppose it fails on a sequence
+of visit pairs with separation tending to infinity and
+one weighted integral tending to zero. Pass to uniform
+limits at both visits. The two endpoint forces have the
+same limit. Indeed the uniform phase height and box
+bound $\partial_t F$ by \eqref{current}, so an endpoint
+error bounded below persists on a fixed one-sided
+interval and costs a fixed positive amount even with
+the vanishing weight. The same argument bounds the
+supremum error on the whole interval by a quantity
+tending to zero, and the unweighted integral tends
+to zero by splitting off the first or last unit.
+Here the frozen reference is the indicated endpoint
+field, which may vary with the pair. Its potentials
+converge in $C^2$ by uniform endpoint convergence and
+the radial ball formula. The regular charts, their
+first derivatives and frequencies converge on compact
+regular patches by the transverse return argument.
+Repeat the characteristic comparison on these moving
+charts with the reference held fixed within each pair.
+The endpoint coefficients converge uniformly in these
+coordinates. If the limiting frequency varies on any
+small connected patch where a nonzero coefficient persists,
+the images of that patch by the approximating frequencies
+contain intervals of length bounded below, by evaluating
+at two fixed points. Hence the opposite-phase argument
+still applies, with no convergence rate for the charts.
+Lemma~\ref{bandlemma} again gives a contradiction.
+
+For a precompact trajectory take its closure for $K$.
+On each interval of length $L=L_K$ the supremum force
+difference from the initial endpoint is at least
+$2c_K/L^2$. Compactness and the centered alignment
+argument of Theorem~\ref{escape} give a uniform positive
+lower bound also for the optimized $L^2$ gap for such
+pairs. Finally under \eqref{box}--\eqref{hot}, if no
+interval length works for the interior conclusion,
+there are intervals of lengths tending to infinity with
+interior oscillation tending to zero. Time translates
+from their left endpoints have a forward limit as in
+Section~7. Its interior is stationary, so its entire
+force is stationary by Theorem~\ref{main}. This contradicts
+the gap in its first $L_K$ time units.
+\end{proof}
+\begin{corollary}\label{orlicz}
+Keep the initial and box hypotheses of Theorem~\ref{band}.
+Let $\Phi:[0,\infty)\to[0,\infty)$ be increasing and
+convex with $\Phi(0)=0$ and $\Phi(z)/z\to\infty$. For
+each $D_1<\infty$ the visit conclusions of that theorem
+also hold for times satisfying
+\begin{equation}\label{orliczbound}
+ \int_{\R^6}\Phi(|\nabla_{x,v}g(t)|)\dd x\dd v\le D_1 .
+\end{equation}
+In particular relaxation in force implies that for each
+$p>1$ the phase $L^p$ gradient norm of $f$ exceeds any
+fixed bound on a set of times of lower Banach density
+one. This also holds for the integral in
+\eqref{orliczbound} with $f$ and
+$\Phi(z)=z\log(1+z)$. If \eqref{orliczbound} holds
+throughout the half-line for one such $\Phi,D_1$, the
+conclusion about a positive optimized force gap on every
+sufficiently long interval holds.
+\end{corollary}
+\begin{proof}
+We detail the replacement for uniform compactness.
+At visits the gradients are bounded in $L^1$ and
+uniformly integrable, since above any large threshold
+$N$ their integral is bounded by
+$D_1\sup_{z\ge N}z/\Phi(z)$. Extract strong phase $L^1$
+limits at both endpoints in the contradiction argument
+for \eqref{cost} or its endpoint variant. Indeed a
+translation by $y$ costs $O(|y|)$ in $L^1$, so convolution
+at small fixed scale gives uniformly good precompact
+approximations on the common box. We also have strong
+$L^2$ convergence by the height bound. The endpoint
+densities converge uniformly on compact annuli after
+extraction. Their radial increments are bounded by
+integrals of the phase gradients on the corresponding
+spatial shells times a fixed annular constant. This
+gives equicontinuity by uniform integrability.
+Consequently the potentials converge in $C^2$ on
+compact annuli and in $C^1$ globally. The latter uses
+the uniform density bound near zero. The two limiting
+fields agree as in Theorem~\ref{band}.
+
+\paragraph{Phase comparison in integral norm.}
+On each compact regular patch with $j>0$ the earlier
+characteristic comparison remains uniform in the paths
+and the regular charts converge in $C^1$. The endpoint
+profiles in those coordinates now converge in $L^1$.
+To see this approximate their limits by smooth phase
+functions, then use convergence of charts and the
+volume formula. The same approximation at the source
+endpoint proves the comparison with free transport in
+$L^1$ at the destination endpoint. Both true and frozen
+maps preserve phase volume, so errors of approximation
+cost at most their original $L^1$ norms. The smooth
+function is evaluated at points a distance $o(1)$
+apart in radial phase coordinates by the weighted
+estimate. One may use rotation-averaged smooth functions
+throughout. This argument does not multiply an endpoint
+approximation error by the duration of the interval.
+
+Thus each limiting input coefficient $h_m(I,j)$ times
+$e^{\pm\ii m\Omega_n(I,j)s_n}$ converges strongly in
+local $L^1$ to the corresponding output coefficient,
+where $\Omega_n$ is the comparison frequency and
+$s_n\to\infty$. On patches with $\partial_I\Omega\ne0$
+these products tend weakly to zero for $m\ne0$.
+Indeed use $(\Omega_n,j)$ as coordinates on a smaller
+rectangle. Against continuous compactly supported
+amplitudes the transformed densities converge in
+$L^1$ by $C^1$ convergence and the derivative lower
+bound. Apply the Riemann--Lebesgue lemma, then use
+$L^1$ approximation for general amplitudes. Strong
+convergence and preservation of the modulus imply
+$h_m=0$ there. Hence wherever the input limit $h$
+is nonconstant in angle, up to null sets, one has
+$\partial_I\Omega=0$. This is the only consequence
+of local constancy needed in Lemma~\ref{bandlemma}.
+
+\paragraph{Recovering the sorting argument.}
+Use the fixed limiting potential and the input profiles
+$g_n$ at the selected visits. After extraction
+$g_n\to h$ almost everywhere in radial phase volume,
+and for almost every $j>0$ we have convergence almost
+everywhere on the radial half-plane and the same
+histogram as the star for $h$ there, by bounded
+convergence on the box. On almost every regular circle
+in these fixed coordinates a further subsequence
+converges uniformly on the circle. In fact on a compact
+regular patch the angle derivatives have bounded
+integrals of $\Phi(|\partial_\theta g_n|/C)$ in the
+three variables by \eqref{orliczbound}, bounded chart
+derivatives and the phase measure. Fatou gives finite
+lower limit of the angular integrals on almost every
+circle. On a subsequence depending on that circle the
+angular derivatives are uniformly integrable, giving
+equicontinuity and then uniform convergence to a
+representative of the trace. A countable exhaustion
+suffices. No simultaneous subsequence for all circles
+is needed.
+
+Use now the essential supremum $A$ of actions carrying
+nonconstant angular profiles, taking zero for the empty
+case. At almost every $j$ the positive constant circles
+above $A$ with the stated trace convergence have interior
+values at least the circle value almost everywhere.
+Otherwise choose a point of almost everywhere convergence
+with strictly smaller value inside and use the closed
+curve contradiction along its circle subsequence.
+Any strictly larger exterior values on a set of positive
+measure are excluded by the same connectedness argument
+as before. Since there are no positive atoms, the circle
+value is again exactly $\Gamma_*(I,j)$. If such circles
+exist, almost every smaller label above $A$ is positive
+by the interior bound, and their upper endpoint equals
+the occupied area divided by $2\pi$ by Fubini. If they
+do not, that area is at most $2\pi A$. Taking a sequence
+of good circles down to $A$ in the first case proves
+\eqref{bandbound} almost everywhere in both cases.
+
+For completeness the localization and response argument
+is uniform over these weaker limits. Along data tending
+to the star the $L^2$ and negative energy bounds pass
+to the limits as before. For $A>0$ take circles with
+$I>A/2$ and $\partial_I\Omega=0$. The annular
+variational argument used to show $A=o(1)$ needs
+only an almost everywhere bounded force derivative
+near zero and continuity off zero. It applies at every
+selected orbit since $j>0$. After \eqref{bandbound}
+all density estimates hold in essential supremum.
+The ball formula gives the same force Lipschitz bounds,
+and all period and inverse-action comparisons at
+$j>0$ use only positive radii. In the fixed-turn
+formula the second derivatives of $B$ converge uniformly
+on $s>0$ in the box, sufficient even as the turns tend
+to zero. Thus \eqref{response} and the scaled return
+argument exclude $A>0$ for sufficiently close data,
+with constants independent of $\Phi,D_1$. For $A=0$
+the residual vanishes, so the response argument gives
+$U=U_*$ and $h=f_*$ almost everywhere. Since $g_n$ converges to this star in
+$L^1$ on the common box, its Hamiltonian converges to
+$\mathcal H(f_*)$. The strict comparison at the end of
+Lemma~\ref{stronglimit}, with $h=f_*$ and the prescribed
+stellar histograms, forces $g(0)=f_*$, contradicting
+nonstationarity.
+
+This proves both visit estimates, and the counting
+and interval arguments are unchanged. Finally convexity
+and rotation invariance bound the integral for $g$
+by the same integral for $f$.
+\end{proof}
+\begin{corollary}[A force cost for regular visits]\label{mean}
+Under Theorem~\ref{band} fix either visit test, membership
+in $K$ or \eqref{orliczbound}. Write $N_D$ for the measure
+of visit times in any interval $D$ of length $T>0$.
+Let $d_2$ be spatial $L^2$ distance minimized over rigid
+motions of vector fields, with infimum understood. Then
+for constants $c>0$, $L_0\ge1$ depending on the solution
+and test, independent of $D$,
+\begin{equation}\label{rms}
+ \inf_{Z\in L^2(\R^3;\R^3)}
+ \frac1T\int_D d_2(F(t),Z)^2\dd t
+ \ \ge\ c\left(\frac{(N_D-L_0)_+}{T}\right)^{11}.
+\end{equation}
+Thus if the mean of the integral in \eqref{orliczbound}
+stays bounded along even one sequence of intervals with
+lengths tending to infinity, the same solution exhibits
+an absolute force gap modulo rigid motions arbitrarily
+late. The exponent is only a lower-bound exponent.
+\end{corollary}
+\begin{proof}
+For any two fields $F_i$ along this solution we have
+\[
+ d_2(F_1,F_2)\gtrsim\|F_1-F_2\|_2
+                 \gtrsim\|F_1-F_2\|_\infty^{5/2}.
+\]
+For the first inequality rotations act trivially on
+centered spherical fields. For translations by a bounded
+vector $z$, test the divergence of $F_1-F_2(\cdot-z)$
+against each coordinate cut off outside a ball containing
+both sources with a margin. The first moments give
+$4\pi M_{\rm tot}|z|\le C\|F_1-F_2(\cdot-z)\|_2$,
+since both original centers vanish. Translations cost
+at most $|z|\|\nabla F_2\|_2$ with the latter derivative
+uniformly bounded by the ball formula and the fixed
+tail. For translations beyond a sufficiently large
+fixed bound use uniform decay of correlations on the
+compact closure of the fields and their positive norm
+lower bound. The second inequality follows by integrating
+over a ball of radius proportional to the supremum
+difference around a maximizing point, using uniform
+spatial Lipschitz bounds.
+
+Take $L_0\ge\max(1,L_K)$ for the endpoint estimate.
+Suppose $N_D>L_0$ and set
+$H=2TL_0/(N_D-L_0)$. Call a visit $a$ good if another
+visit $b$ in $D$ satisfies $L_0\le b-a\le H$. In each
+piece of a partition into lengths $H$ and a possible
+remainder, the other visits have diameter at most $L_0$.
+Thus the measure of good visits is at least
+$N_D-L_0(1+T/H)=(N_D-L_0)/2$. One can take $D$ closed
+since endpoints have zero measure. The visit tests are
+closed in time by classical regularity and the box, so
+the good set is compact by projection.
+
+Fix $Z$ and write $e(t)=d_2(F(t),Z)$. At each good $a$,
+the endpoint estimate, the field inequalities and the
+triangle inequality give
+\[
+ c_K\le H\int_a^b\|F(t)-F(a)\|_\infty\dd t
+ \le C H^{9/5}
+ \left(\int_{[a,a+H]\cap D} e(t)^2\dd t+H e(a)^2\right)^{1/5}
+\]
+by H\"older. Integrate the resulting lower bound
+$c H^{-9}$ for the parenthesis over all good $a$.
+The double integral costs at most $H\int_D e^2$
+by Fubini, as does the other term. Hence
+$\int_D e^2\ge c(N_D-L_0) H^{-10}$, proving \eqref{rms}.
+For the last assertion choose $D_1$ large enough to
+capture at least half of each interval by Markov's
+inequality. Force convergence in the quotient would
+make the left side tend to zero, since the contribution
+from any fixed initial segment vanishes. Use compactness
+as in Theorem~\ref{escape}.
+\end{proof}
+
+\paragraph{Scope of the exponent.}
+No smaller power follows from the endpoint estimate,
+the common spatial bounds and the ball formula alone.
+For an auxiliary example, take $P\ge 12$, $d=P^{-2}$ and
+a smooth $P$-periodic scalar $b$ supported within one
+time unit of the multiples of $P$, equal to one within
+half a unit and between zero and one everywhere.
+Designate these half-unit neighborhoods as visits. Put
+\[
+ F(t,x)=F_*(x)+c_0 b(t)x(1-|x|^2/d^2)_+^2 .
+\]
+The correction has spatial Lipschitz constant $O(c_0)$
+and zero total source mass, and the density remains
+nonnegative for $c_0$ small on a fixed positive-density
+central ball containing the perturbation for large $P$.
+For visits separated by at least two units, the subinterval
+between $P/4$ and $P/2$ after the first visit is free of
+pulses and both weights there are at least $P/4$.
+The uniform error against either endpoint is comparable
+to $d$, so both costs are bounded below independently of
+$P$. On $[0,P^2]$ for integer $P$ the visit fraction is
+$1/P$, whereas the mean squared force error against
+$F_*$ is $O(d^5/P)=O(P^{-11})$. This comparison concerns
+the deduction from the endpoint inequality with fixed
+constants. These prescribed fields have no claimed
+Vlasov realization.
+\section{Periodic data and the limits of the argument}
+\begin{corollary}\label{periodic}
+Fix the star, initial phase box, an upper period bound
+$P_0<\infty$ and $r_0>R$. Suppose the force is radial
+and independent of time on $r\le r_0$. Suppose the
+rotation average of the phase law repeats with a
+period $0<P\le P_0$. Choose $R<r_b<r_0$.
+If the initial rotation average is sufficiently close
+to $f_*$ in phase $C^1$ and sufficiently small in
+$C^{1,3/4}$ on $E_*>U_*(r_b)$, the whole force is
+stationary.
+\end{corollary}
+\begin{proof}
+Take $r_b<r_h<r_l<r_0$. We check propagation only up
+to the fixed time $P_0$. Bootstrap the support in a compact box containing all
+stellar trajectories from the initial box for this
+finite interval, with a positive margin. There
+$\|F-F_*\|_{C^1}\le C\|g-f_*\|_{C^1}$ by the density
+bound. The difference solves transport in the actual
+field with source $-(F-F_*)\cdot\nabla_v f_*$.
+For $k<2$ differentiating this source directly at the
+cutoff would be unjustified. Instead bound the
+undifferentiated difference first by Gronwall, using
+$\|F-F_*\|_\infty\le C\|g-f_*\|_\infty$.
+In radial symmetry the ball formula and its first
+derivative actually give
+$\|F-F_*\|_{C^1}\le C\|\rho_g-\rho_*\|_\infty$.
+This proves closeness of both the paths and first flow
+derivatives by the variational equations and continuity
+of $\nabla F_*$. Composing the initial laws with the
+inverse flows gives $C^1$ closeness by uniform continuity
+of the stellar derivative. The position and velocity
+margins improve, so the bounds hold to $P_0$.
+
+The force is then uniformly $C^{1,3/4}$ on the box
+as in Section~3, and the inverse flow is uniformly
+$C^{1,3/4}$ by the first variational equation. Paths
+traced back from $\supph$ have initial stellar energy
+above $U_*(r_b)$ by the fixed energy margin and
+small force error. One only needs this on a fixed
+enlargement of the supported region, since the law
+vanishes outside. Composition proves \eqref{hot} with
+a fixed multiple of the initial stronger norm. Repeat
+by periodicity of $g$. The support of $f$ is contained
+in the rotation-invariant support of $g$ by positivity.
+Theorem~\ref{main} applies.
+\end{proof}
+
+The conclusion concerns the force. Even a stationary
+spherical force need not fix phase information invisible
+to velocity integration. In Theorem~\ref{main} the period
+is unrestricted and unnecessary because the regularity
+estimates are assumed on the half-line. In
+Corollary~\ref{periodic} the bound on the period and
+return of the phase average are used to supply them.
+Return of the force alone would not give that step.
+
+The analysis leaves open persistent changes on bounded lags in the interior, loss of
+phase regularity and the coupling of angular modes in
+a nonspherical field. Square integrability of the interior current alone is not used to infer interior convergence. The result does not decide relaxation of arbitrary
+small initial data in a common phase box.
+
+\begin{thebibliography}{4}
+\raggedright
+\bibitem{CL} S. Chaturvedi and J. Luk,
+\href{https://arxiv.org/abs/2409.14626}{Linear and nonlinear
+phase mixing for the gravitational Vlasov--Poisson system
+under an external Kepler potential}.
+\bibitem{LZ} Z. Lin and C. Zeng,
+\href{https://arxiv.org/abs/1003.3005}{Small BGK waves and
+nonlinear Landau damping}.
+\bibitem{LMR} M. Lemou, F. M\'ehats and P. Rapha\"el,
+\href{https://arxiv.org/pdf/1007.4095}{Orbital stability of
+spherical galactic models}, Invent. Math. 187 (2012),
+145--194, Proposition 3.6 and (3.29).
+\bibitem{orb} Companion manuscript,
+\emph{Can an exterior stellar population sustain a periodic signal?},
+December 2026, Section 2. The radial period argument is included
+here. No two-frequency determinant bound is used.
+\end{thebibliography}
+\end{document}

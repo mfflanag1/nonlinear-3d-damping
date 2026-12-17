@@ -1,0 +1,940 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.94in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15566B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\color{ink}A quantitative cost of return}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dz}{\dd z}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\Om}{\mathcal O}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\Fz}{F_*}
+\newcommand{\fb}{\bar f}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\CC}{\mathcal C}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\scal}{\mathfrak b}
+\newcommand{\del}{\delta}
+\newcommand{\nn}{\mathbf n}
+\newcommand{\HHs}{\mathsf H}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\rot}{\operatorname{Rot}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\Dt}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\bV}{\mathcal V}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\bb}{\mathfrak b}
+\begin{document}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\pr}{\mathfrak p}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\cl}{\mathcal L}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\sg}{\mathfrak s}
+\newcommand{\ssg}{\mathfrak S}
+\newcommand{\Zz}{\mathfrak z}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\hhh}{\mathsf h}
+\newcommand{\wt}{\widetilde}
+\newcommand{\hi}{\mathrm{hi}}
+\newcommand{\lo}{\mathrm{lo}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\osc}{\mathrm{osc}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\begin{center}
+{\small\color{ink}\textsc{Forward problem \quad / \quad 13 December 2026}}\\[7pt]
+{\LARGE\bfseries A quantitative cost of return in a streaming star}\\[5pt]
+{\large From net energy transfer to an obstruction to force peaks}
+\end{center}
+\begin{abstract}
+We consider a two-sided force excursion at the trapping scale
+from a stellar polytrope with a compactly supported stream.
+We impose no future convergence or visit on the phase density.
+If the peak force in spatial $L^2$ reaches a fixed fraction
+of the envelope, the net energy transferred from the signed
+stream to the isotropic population must exceed the squared
+envelope coefficient times $\delta^{5+\kappa}$ for every
+$\kappa>0$ at sufficiently small inverse duration $\delta$.
+The argument uses a Poisson bracket estimate for a truncated
+scattering map, action integrals on almost invariant tori,
+and a moment bound for derivatives through central passages.
+We use the previous work and small angular momentum estimates.
+No existence of such returns is asserted.
+\end{abstract}
+
+\section{Question and answer}
+Use the gravitational Vlasov--Poisson convention
+\[
+ f_t+v\cdot\nabla_x f-\nabla U_f\cdot\partial_v f=0,\quad
+ U_f=-|\cdot|^{-1}*\int f\dd v,\quad
+ E=|v|^2/2+U_*(|x|),\qquad U_*=U_{G(E)} .
+\]
+Take a compact isotropic star $G(E)=a_0(e_0-E)_+^k$,
+$1<k<7/2$, $e_0<0$, $a_0>0$. There is no point mass.
+Let $L=x\times v$, $j=|L|$, and
+$\fb=G(E)+\eps C$, $C=w(E,j)L_3$, for a fixed smooth
+zero-spin weight ($\int w j^2\dz=0$, $z=(x,v)$)
+supported on compact regular interior actions.
+Assume the excursion setting of \cite{XXII}.
+As $\eps\downarrow0$, take global nonnegative classical solutions,
+compact in phase space on bounded time intervals, converging
+uniformly to $\fb$ in the past, with past support eventually
+in a fixed strictly smaller negative sublevel than $E\le e_1$,
+$e_0<e_1<0$. A ball of radius $R_1$ contains the spatial
+projection of this latter sublevel with a margin. Put
+\[
+ W=U_f-U_*,\quad F=-\nabla W,\quad s=\delta t,\quad
+ H=e^{-|s|},\quad V(s)=W(s/\delta)/B,\quad
+ \delta\asymp\eps^3,\quad 0<B\le K\delta^2 .
+\]
+For fixed $K<\infty$, $0<\alpha<1$, impose
+\begin{equation}\label{env}
+ \sup_{0<r\le R_1}\big(\|F(t,r\cdot)\|_{C^{1,\alpha}(S^2)}
+        +r\sup_{|x|=r}|\nabla F(t,x)|\big)\le BH .
+\end{equation}
+Write $d=B/\delta$, $\sigma=d/\delta$.
+Use $\VV=\dot H^1(\R^3)$ with squared norm
+$(4\pi)^{-1}\|\nabla\cdot\|_2^2$, $\widehat V(\eta)=
+\int e^{i\eta s}V(s)\dd s$ and physical frequency $x=\delta\eta$
+when $x$ denotes a scalar. 
+
+
+
+In particular the past limit is prescribed while
+the distribution in the future is free. All constants
+may depend on the fixed star, weight and envelope constants.
+Use true particle labels at time zero. By the drift and
+support argument of \cite[Section 2]{W} the support stays
+inside $E\le e_0+C_*d$, the drift of $E,L$ is $O(d)$,
+and the limits $E_\pm,L_\pm$ exist on the occupied
+enlargement. Put
+\[
+ \mathfrak D=-\eps\int C_-(E_+-E_-)\dz,\qquad C_-=w(E_-,j_-)(L_-)_3 .
+\]
+Outside the transported stream the integrand is zero.
+
+\begin{theorem}\label{main}
+Assume \eqref{env} with the above past data. If, for some
+$\kappa>0$, $\mathfrak D=O(B^2\delta^{5+\kappa})$, then
+\[
+                     \sup_s\|V(s)\|_{\VV}=o(1).
+\]
+Equivalently on any sequence with $\inf\sup_s\|V(s)\|_{\VV}>0$,
+\[
+       \frac{\mathfrak D}{B^2\delta^{5+\kappa}}\to+\infty
+                             \qquad(\kappa>0).
+\]
+\end{theorem}
+
+The exponent is a sufficient one for this argument. We have
+no matching construction. The conclusion is per sequence, without
+a uniform threshold in $k$. It uses the stellar geometry and
+particle estimates specified below, all from research drafts.
+It strengthens the zero-defect consequence of \cite{W}.
+The proof does not use the spectral analysis of nonzero
+temporal frequencies.
+
+\paragraph{Available energy control.}
+Write $g=G(E_-)$ in transported variables,
+$p_d=k a_0((e_0-E)_++C_*d)^{k-1}$ on the occupied enlargement.
+The gravitational energy identity and the convex Casimir
+with derivative $(g/a_0)^{1/k}$ give
+\[
+ 0\le\frac12\int\frac{(g-G)^2}{p_d}\dz
+ \le \int E(g-G)\dz
+ =\frac{B^2}2\|V(s)\|_{\VV}^2
+      -\eps\int C_-(E(Z_s)-E_-)\dz ,
+\]
+where $Z_s$ is the actual particle at scaled time $s$.
+The right side tends to $\mathfrak D$ in the future.
+Thus $\mathfrak D\ge0$ and, on each fixed interior energy
+band with margins, in any volume labels on that band,
+\begin{equation}\label{e}
+    \|(E_+-E_-)/d\|_2\lesssim \sqrt{\mathfrak D}/d
+                         \lesssim\delta^b,\qquad
+    b=7/2+\min(\kappa/2,1/10).
+\end{equation}
+Indeed $-G'$ is bounded below there. We will write
+$\lesssim_{\rm sub} a$ for $O_\zeta(\delta^{-\zeta} a)$
+for \emph{every} fixed $\zeta>0$. Only finitely many such
+losses are taken in any estimate. We keep
+\[
+               \gamma=(b-1)/3>5/6 .
+\]
+All angular measures in norm estimates can be normalized.
+Fixed compact bands have slightly larger versions, used
+before taking constants.
+
+\section{Finite maps and their derivatives}\label{maps}
+Let $\Phi$ be the stellar flow in physical time, and
+$Z(s;r,\cdot)$ the true flow in scaled time. Use
+$T=20(1+|\log\delta|)$ and the exact symplectic map
+\[
+             S_T=\Phi_{-T/\delta}\circ Z(T;-T,\cdot)
+                         \circ\Phi_{-T/\delta}.
+\]
+Work on incoming stellar labels. For a function $a$ write
+$a^+=a\circ S_T$, and set
+\[
+          e=(E^+-E)/d,\qquad f_L=(L^+-L)/d,\qquad
+          f_j=(j^+-j)/d .
+\]
+The differences from true full increments divided by $d$
+on the associated trajectories are $O(e^{-T})$, including
+for $j$ by the Lipschitz bound for length. Hence
+$\|e\|_2\lesssim\delta^b$. All three functions are
+bounded independently of the member. We use a finite map
+so no derivative of an infinite-time wave map is needed.
+
+\paragraph{Regions.}
+We need two types of chart. The first is any fixed compact
+set of regular interior actions around the stream.
+Use the primitive coordinates of \cite[Section 2]{W},
+actions $y=(I,j)$, normal $N=L/j$ and angles in
+$\TT^2$, with second angle rotating about $N$.
+One may replace $I$ by $E$. The frequencies are
+$\Omega=(2\pi/T_r,\Delta/T_r)$, where $T_r$ is the radial
+period and $\Delta$ the apsidal advance.
+
+The second type lies on fixed compact interior energy
+intervals near $j=0$. In the signed double cover of
+\cite[Section 3]{XX} use
+\[
+ \nu=\pi/T_r,\quad \rho=(\Delta-\pi)/T_r=j a(E,j^2),
+ \quad q\in S^2,\quad L\perp q,\quad \theta\in\TT.
+\]
+The point is obtained from the outer turn
+$(r_+q,L\times q/r_+)$ by stellar evolution for $\theta/\nu$
+and rotation through $-(\theta/\nu)a L$ in rotation-vector
+notation. Identify $(\theta,q)\sim(\theta+\pi,-q)$.
+These coordinates are smooth through the diameter, including
+central passage. At $j>0$, let $\psi$ be the angle of $q$
+in a local frame perpendicular to $N$. The two fast and
+slow angles $(\theta,\psi)$ have speeds $(\nu,\rho)$.
+We can instead use primitive angles via a fixed linear
+change and the covering identification. The azimuthal
+cycle is unchanged. The frequency pair, in either convention,
+has uniformly bounded inverse derivative on the indicated
+charts by \cite[Theorem 1]{XXVI}. In particular
+$\rho_j$ is positive near zero.
+
+On a shell $r\le j\le 2r$ use $r$ for angular momentum
+scale, never for spatial radius in the estimates below.
+On the regular stream region set $r=1$. Phase volume
+is comparable to $j\dd E\dd j\dd N$ times angular measure.
+Denote $L^p$ using $\dz/r^2$ by $\|\cdot\|_{p,r}$.
+On shells use a finite number of fixed-factor enlargements.
+For $j\ge P\delta$ with $P$ sufficiently large the
+drift is a small fraction of $j$ throughout. We also
+use shells with $c\delta\le j\le C\delta$ for any fixed
+$0<c<C$, allowing passage through $L=0$ at other times.
+
+\begin{lemma}[Derivative moments]\label{mom}
+In incoming coordinates $(E,j,N,\text{angles})$ write
+$\nabla_*=(\delta\partial_E,\delta\partial_j,
+\partial_N,\partial_{\rm angles})$. For each finite $p$
+on all the indicated shells,
+\[
+ \|\nabla_* e\|_{p,r}+\|\nabla_* f_L\|_{p,r}
+                         \lesssim_{\rm sub}1 .
+\]
+For $r\ge P\delta$ or on the stream, the outgoing angles
+and normal have the same derivative bound, in smooth
+patches or using circle-valued coordinates. For
+$c\delta\le j\le C\delta$ this last conclusion applies
+to the outgoing signed coordinates $\theta,q,L/\delta$
+without requiring $j^+>0$. On the stream the derivative
+bounds for $e,f_L$ are uniform in supremum norm with
+no loss.
+\end{lemma}
+
+\begin{proof}
+On compact regular actions the interaction coordinates
+of \cite[Section 5]{W} have integrable scaled Lipschitz
+bound $C(1+|s|)^2 H(s)$. Differentiate the integrated
+inputs $-v\cdot\nabla V$ and $-x\times\nabla V$ on
+$[-T,T]$. The cost of evaluating at the instantaneous
+angles adds at most one factor $1+|s|$. This proves the
+regular claim.
+
+On the large shells near diameters let $A$ be the size
+of a first variation in $E,j$, divided by $\delta$, and
+$D$ its size in $(\theta,\psi,N)$. On the small shells
+use instead $E,L$ for $A$, and $\theta,q$ for $D$.
+The latter equations can be differentiated in ambient
+variables subject to the tangent constraints. Use smooth
+local frames in the large case, with fixed margins for the
+small drift of the normal. With $R=|X(s)|$ the inequalities
+for a variation are
+\begin{align}
+ |A'|&\le C H(s)(1+R^{-1})(D+\delta A), \label{var1}\\
+ |D'|&\le C A+C H(s)(D+\delta A)
+                 +C d H(s)(1+R^{-1})(D+\delta A).       \label{var2}
+\end{align}
+The inequalities hold for norms using upper derivatives.
+Indeed the stellar speeds differentiate to terms bounded
+by $C A$. In the small case $q'$ includes the skew rotation
+$(a/\delta)L\times q$, harmless in the norm variation.
+The smooth chart converts the force perturbation to
+coefficients bounded by $C d H$ with derivatives bounded
+by $C d H(1+R^{-1})$. On the large shells differentiation
+of $N$ and the moving frame adds terms with $d/j$ times
+the torque. This torque has bounded spatial derivative
+$O(H)$ because of its position factor. Differentiation
+of $1/j$ costs an extra $\delta/j$ on a scaled variation.
+This proves both inequalities.
+
+We detail the integration of the singular coefficient.
+For each scaled interval $I$ of length $\delta$, let
+$m_I$ be the minimum radius on it. Uniformly on the paths,
+\begin{equation}\label{cross}
+ \frac1\delta\int_I (1+R^{-1})\dd s
+               \le C(1+\log^+(1/m_I)).
+\end{equation}
+On a sufficiently small fixed central ball $|v|$ has a
+positive lower bound by the energy margin. In physical
+time the acceleration is bounded. Divide the unit interval
+into a fixed number of short pieces. On any piece meeting
+the central ball the velocity along one fixed direction
+is bounded below, by choosing the direction at one such
+time. Thus the time below radius $u$ is $O(u)$.
+Integrate this measure estimate down to $m_I$.
+Under incoming measure $\dz/r^2$,
+\[
+                   \Pr_I(m_I<u)\le C\min(1,u^2/r^2)
+\]
+where $\Pr_I$ just denotes measure on the shell. Cover the
+unit time interval by $O(1/u)$ grid points, use bounded speed,
+volume preservation and bounded velocities at those times.
+This also discards all exact central hits as a null set.
+
+Put $w_0(s)=\eta(1+s^2)$ with fixed $\eta>0$ small,
+and $Y=D+w_0 A$. For $\delta$ small compared with
+$\eta$, \eqref{var1}--\eqref{var2} imply
+\[
+ Y'\le C\left(w_0^{-1}+|w_0'|/w_0+H+
+               w_0 H(1+R^{-1})\right)Y .
+\]
+The integral of the first three terms costs
+$C_\eta+C\log(2+T)$. The last integral is bounded by
+$C\eta$ times a weighted average of
+$1+\log^+(1/m_I)$ by \eqref{cross}, taking intervals of
+length $\delta$ and extending the last slightly if needed.
+The weights are deterministic, proportional to
+$\delta\sup_I(1+s^2)H(s)$ with bounded sum. For
+$0<\beta<1$ the integral of $1+m_I^{-\beta}$ is at most
+$C_\beta r^{-\beta}$ by the measure estimate. Jensen's
+inequality therefore bounds the $p$-th moment of the
+Gronwall exponential from this last term by
+$C_{p,\eta} r^{-C p\eta}$ when $C p\eta<1$.
+For any requested loss choose $\eta$ small enough first.
+The free changes at $\pm T$ cost at most polynomials in
+$1+T$ in the scaled variables. Applying the estimates to
+the time integrals of the two inputs for $e,f_L$ costs
+also a factor bounded by
+$C\int_{-T}^T H(s)(1+R^{-1})\dd s$ times the supremum
+of the variation. This factor has all finite moments with
+at most logarithmic norm growth by the same estimates.
+Use H\"older with twice the desired exponent.
+The use of $L/\delta$ for the outgoing small shell is
+legitimate since $L^+=L+d f_L$ and $j=O(\delta)$ there.
+\end{proof}
+
+\section{An approximate first integral}
+Let $P$ denote two-angle averaging at fixed $E,j,N$ in
+this section. We write $P_0$ for a large fixed lower
+cutoff on $j/\delta$ to avoid confusion with the projection.
+
+\begin{lemma}\label{angle}
+On the shells just described,
+\begin{equation}\label{oscill}
+     \|(1-P) f_L\|_{2,r}
+                   \lesssim_{\rm sub} (\delta^{b-1}/r)^{1/3}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Treat one component $f_i$ of $f_L$ at a time. By
+symplecticity $\{E^+,L_i^+\}=0$, so up to a sign
+$X_E f_i=\{e,L_i^+\}$ where $X_E$ is the stellar
+derivative in physical time. Thus, for smooth tests
+supported on enlarged patches, \eqref{e} gives
+\begin{equation}\label{negative}
+ \left|\int (X_E f_i)\phi\,\frac{\dz}{r^2}\right|
+    \lesssim_{\rm sub} \frac{\delta^b}{r}
+             \big(\|\phi\|_{q,r}+\|\nabla_*\phi\|_{q,r}\big)
+\end{equation}
+for any fixed $q>2$. Indeed move the derivative off $e$
+using phase volume. The generator of $L_i$ rotates
+both position and velocity, costing a bounded angular
+derivative. In $d\{f_i,\phi\}$ the scaled derivatives
+cost bounded coefficients since the two actions commute,
+mixed brackets with their angles are bounded and brackets
+among the remaining coordinates cost at most $C/j$.
+For the latter assertion the signed coordinates are smooth,
+$\{N_i,N_l\}=O(1/j)$ by the angular momentum brackets,
+and $\psi$ is a smooth function of $q$ on the sphere
+and the normal in a frame patch (here $q$ denotes the
+unit vector). Thus there is no term of order $1/j^2$.
+Use $d/\delta\le K$, $j\gtrsim\delta$ and
+Lemma~\ref{mom} with $1/p+1/q=1/2$.
+The integration by parts holds also for $C^1$ functions
+by smooth approximation of the bracket identity.
+
+Here is the division estimate used with \eqref{negative}.
+Multiply $f_i$ by a smooth invariant cutoff in the chart,
+equal to one on the desired set, with scaled derivatives
+bounded, and write $u$ for the result. Pass to frequency
+coordinates $v=(\Omega_1,\Omega_2)$, or $(\nu,\rho)$
+on the double cover, with normalized measure comparable
+to $\dd v\dd N\dd\theta/r$ on these patches.
+All coefficients have zero extension in the frequency
+variables. Bounded densities and bounded scaled derivatives
+of their reciprocal after removing the constant $1/r$
+follow from the smooth interior charts, including the
+signed extension near zero. Hence \eqref{negative}
+holds also with $u$ and this product measure, testing
+on the cutoff support and using a slightly larger cutoff.
+Take the angles in the double cover with the usual
+parity restriction there.
+
+Let $0<h\ll\delta$ and $M=\lceil\delta/h\rceil$.
+On each nonzero angular character $n$, $|n|\le M$,
+write $t=n\cdot v/|n|$. Remove $|t|\le h$ with a
+smooth cutoff which is one for $|t|\ge 2h$.
+Test against the divided coefficients of $u$, using
+the skew multiplier inverse of $i n\cdot v$ with the
+appropriate sign. In product measure the resulting
+pairing is the sum of squared norms weighted by the
+cutoff. Denote this sum by $J_0$. The testing function
+has scaled $L^2$ Sobolev norm at most
+\begin{equation}\label{testcost}
+ C h^{-1}\left(\|u\|_{2,r}+\|\nabla_*u\|_{2,r}
+             +(\delta/h)\|(1-P)u\|_{2,r}\right).
+\end{equation}
+The last term is the differentiated divisor and cutoff.
+The $q$ in \eqref{negative} can be chosen arbitrarily
+close to two. For clarity, the $L^4$ norms of the test
+and its scaled first derivatives are at most a fixed
+polynomial in $\delta^{-1}$ if $h$ is a fixed power
+of $\delta$ up to bounded power ranges. Sum the
+$O(M^2)$ coefficients separately, using the $L^4$
+bounds on $u$ and its derivatives and the pointwise bounds
+on the multipliers and their derivatives. Interpolate
+with \eqref{testcost}, enlarging the parenthesis to
+at least one. This introduces only a subpower loss.
+The test may be approximated in this norm by smooth tests.
+
+For $|t|<2h$ translate by $5h$ along $n/|n|$ in
+frequency space. The squared difference is bounded
+after integration by $C h^2$ times the squared
+frequency derivative. Summing this bound over the
+characters uses Parseval, even though the directions
+differ. Orders $|n|>M$ cost $C M^{-2}$ times the
+squared angle derivative. Thus with $Y=\|(1-P)u\|_{2,r}$
+we obtain
+\[
+ Y^2\lesssim_{\rm sub} (h/\delta)^2+J_0,\qquad
+ J_0\lesssim_{\rm sub}\frac{\delta^b}{rh}
+                        \big(1+(\delta/h)Y\big).
+\]
+Choose $h/\delta=(\delta^{b-1}/r)^{1/3}$. This is
+uniformly small since $r\gtrsim\delta$. Solving the
+quadratic inequality gives \eqref{oscill}.
+\end{proof}
+
+
+\section{Recovering the mean by a cycle integral}
+The Poisson bracket loses the mean. We recover it using
+a loop of the incoming $j$ flow, even if the actual
+trajectory goes through a diameter at intermediate times.
+
+\begin{proposition}\label{mean}
+On the regular streaming band and on every large shell
+$r\ge P_0\delta$ up to a small fixed radius,
+\begin{equation}\label{jr}
+         \|f_j\|_{2,r}\lesssim_{\rm sub}
+                             (\delta^{b-1}/r)^{1/3}.
+\end{equation}
+For $c\delta\le j\le C\delta$, $0<c<C<\infty$ fixed,
+$\|f_j\|_{2,\delta}=o(1)$.
+\end{proposition}
+
+\paragraph{The primitive on a normal patch.}
+Let $\phi$ be a primitive radial angle and $\psi_1$ the
+azimuthal angle with the mean advance removed. In a section
+of the normal frames the Liouville one-form has the form
+\begin{equation}\label{form}
+        v\cdot\dd x=I\dd\phi+j(\dd\psi_1+\mathcal A(N)\dd N)
+                              +\text{an exact form}.
+\end{equation}
+In fact for a fixed plane the form is $v_R\dd R+j\dd\psi_{\rm lab}$.
+The planar radial generating function is the integral of
+$v_R\dd R$ from a turn to the point along the directed orbit.
+Differentiating in $I,j$ gives the radial angle and the
+azimuth correction in the Hamilton--Jacobi formula with
+$j\psi_{\rm lab}$ added, up to action-dependent origins
+chosen this way. The resulting exact differential is
+single valued since the two periods of the original form
+are $2\pi I,2\pi j$. Equivalently choose the two angles by
+following the commuting $I,j$ circles from the outer turn
+in a fixed direction. The section at that turn has
+$v\cdot\dd x=0$ on action variations. The symplectic
+form pulled back by the two flows has only the two
+action-angle terms, by the Hamiltonian equations, zero
+on pairs tangent to the section and invariance of the
+flows. This also proves the planar formula through turns.
+Changing the frame adds the rotation one-form dotted
+with $L$, giving \eqref{form}. All the angle changes to
+the signed convention are fixed linear changes locally,
+using the same starting section. Frame rotation allows
+$\mathcal A$ to vanish at any one prescribed normal with
+uniform bounds on a small patch.
+
+\begin{proof}[Proof of Proposition~\ref{mean}]
+For a large shell, rotate the incoming point for one
+azimuthal cycle at fixed radial angle, actions and normal.
+Its $S_T$ image lies in a single normal patch about the
+incoming normal and has winding numbers $(0,1)$ in
+$(\phi,\psi_1)$. Indeed insert a factor from zero to one
+in the prescribed force perturbation throughout the
+finite map. The same drift bound gives $j^+\asymp r$
+and $|N^+-N|\le C d/r$ throughout this homotopy.
+The map at factor zero is the identity. Take $P_0$
+large, with a fixed finite frame cover.
+
+Along this loop put $\bar L=L+d P f_L$,
+$\bar j=|\bar L|$, $\bar N=\bar L/\bar j$,
+$\bar I=I(E,\bar j)$. All these quantities are constant
+on the loop. In \eqref{form} choose the connection to
+vanish at $\bar N$. Then
+\[
+ |I^+-\bar I|+|j^+-\bar j|+
+             j^+|\mathcal A(N^+)|
+       \le C d\big(|e|+|(1-P)f_L|\big)
+\]
+using bounded first derivatives of the radial action
+also at small positive $j$. By exactness the integral
+on the image is $2\pi j$. Subtract $2\pi\bar j$ by
+the winding numbers, giving
+\[
+ |j-\bar j|/d\le C\av_{\psi_1}
+      (|e|+|(1-P)f_L|)\big(|\partial_{\psi_1}\phi^+|
+              +|\partial_{\psi_1}\psi_1^+|
+              +|\partial_{\psi_1} N^+|\big).
+\]
+The chosen frame changes the derivatives by at most
+a fixed multiple of the normal derivative. Apply
+H\"older with arbitrarily large finite exponent on
+the last factor and interpolate the bounded first
+factor between $L^2$ and $L^\infty$.
+Lemmas~\ref{mom} and \ref{angle}, and
+$\|e\|_{2,r}\lesssim\delta^b/r$, prove \eqref{jr}
+since $|j^+-\bar j|\le d|(1-P)f_L|$.
+
+\paragraph{The region of possible central passage.}
+Fix $c>0$ small and increase a fixed $C$ so
+$C>2P_0$ and $C\delta$ starts in the large range.
+Use $u=j/\delta$ on $[c,C]$ with slightly enlarged
+margins. We give the compactness details, since controlling
+a mean by discarding only a small set of loops could
+leave a change of winding undetected.
+
+On the five variables $(u,N,\phi,\psi_1)$ at fixed $E$,
+use the signed double cover if needed. Except for energies
+of measure tending to zero, we have
+\begin{align}
+  &\|e\|_\infty+\|(1-P)f_L\|_\infty\le\delta^{1/10},
+                                                         \label{supb}\\
+  &\|e,f_L,\theta^+,q^+,L^+/\delta\|_{C^{4/5}}
+                                         \le\delta^{-1/1000}.
+                                                         \label{holdb}
+\end{align}
+Circle coordinates are taken as embedded coordinates.
+For detail, by Lemmas~\ref{mom} and \ref{angle}, Fubini,
+Morrey on five variables and Chebyshev, we can impose
+\eqref{holdb} and a slice $L^2$ bound $\delta^{.45}$
+on $e,(1-P)f_L$ simultaneously outside such energies.
+The available exponent for the latter is
+$(b-2)/3>1/2$. The measure $\dz/\delta^2$
+is comparable to product measure on the enlarged set.
+A value above $\delta^{1/10}$ of either error gives
+a comparable value on a five-dimensional ball of radius
+a constant times $\delta^{(.1+.001)/.8}$. Its $L^2$
+lower bound contradicts the slice bound since
+$.1+(5/2)(.101/.8)<.45$. Constants can be absorbed
+using this strict inequality.
+
+For a good energy continue downwards from $u=C$ as
+long as $j^+\ge c\delta/2$ on the complete fibers.
+By \eqref{supb} the outgoing normals on each torus
+are within $O_c(\delta^{1/10})$ of $\bar N$.
+The two winding numbers therefore remain $(0,1)$,
+using a moving normal frame along the continuation.
+Frames on overlaps differ by a rotation with zero
+winding on the small patch containing the loop.
+In particular no assumption that the normal is close
+to the \emph{incoming} one is needed here.
+
+Repeat the subtraction in \eqref{form}. On each loop
+the coefficient errors divided by $d$ are small in
+$C^{3/5}$. We spell out the uniformity as $d/\delta$
+can approach zero. The expressions
+\[
+ \frac{j^+-\bar j}{d},\qquad
+ \frac{I^+-\bar I}{d},\qquad
+ \frac{j^+}{d}\mathcal A(N^+)
+\]
+are smooth divided differences. For instance set
+$h_1=(1-P)f_L$, $B_1=\bar L/\delta$ and
+$B_2=B_1+(d/\delta)h_1$. The first and third use
+the functions $|B|$ and $|B|\mathcal A(B/|B|)$
+between $B_1$ and $B_2$, integrated against $h_1$
+by the mean value formula. The segment stays a fixed
+distance from zero. For the second expression use
+the smooth $I(E,j)$ up to $j=0$ on the signed side.
+Thus the supremum bounds are $O_c(\delta^{1/10})$
+and the $C^{4/5}$ norms $O_c(\delta^{-2/1000})$
+by \eqref{holdb}. Interpolation gives $O_c(\delta^{.02})$
+in $C^{3/5}$. The image coordinates in \eqref{form}
+have $C^{4/5}$ bounds $O_c(\delta^{-2/1000})$ in
+circle or local normal coordinates, since the signed
+variables recover the angles smoothly when $|L^+|/\delta$
+is bounded below. One may integrate against a lifted
+angle on the parameter interval. Its $C^{4/5}$ norm
+after fixing its initial value is $O_c(\delta^{-.004})$,
+by partition into arcs on which the circle displacement
+is less than one and summing their variations between
+endpoints. Indeed for circle H\"older constant $K_1\ge1$
+a mesh of order $K_1^{-5/4}$ suffices and the lifted
+H\"older constant is $O(K_1^{5/4})$.
+
+It follows that $|j-\bar j|/d=o(1)$ uniformly on the
+continued interval. Here we used the elementary Young
+integral estimate for $\int A\dd B$ on a fixed interval
+with exponents $3/5,4/5$. Bisect the Riemann sums and
+bound the change at depth $n$ by the product of the
+H\"older norms times $C2^{-2n/5}$. The curves are $C^1$
+for each fixed member. In particular
+$j^+=j+o(d)$ everywhere on these fibers. This improves
+the continuation bound strictly since $d\le K\delta$,
+so by continuity the interval extends down to $u=c$.
+Boundedness of $f_j$ on the discarded energies now
+proves the small-shell assertion.
+\end{proof}
+
+\section{From an approximate identity to a slow peak}
+Use time-zero labels for the rest of the proof, and
+write $\Delta a=a_+-a_-$ for true increments.
+Let $\lambda=\delta^{3/10}$, so that
+$\eps=o(\lambda)$. We claim
+\begin{equation}\label{slow}
+       \sup_s\|Q_\lambda\Pi V(s)\|_{\VV}=o(1),
+\end{equation}
+where $\Pi$ projects onto even spherical degrees starting
+at two and $Q_\lambda$ multiplies in time frequency by
+$\chi_0(\delta\eta/\lambda)$, with a fixed smooth compact
+even cutoff equal to one near zero.
+
+\paragraph{Defects near a diameter.}
+For each compact interior energy interval $A$ and
+sufficiently small fixed $j_*$ we have
+\begin{align}
+  \int_{\{E\in A,\ 0<j<j_*\}}
+       |\Delta j/d|^2\,\frac{\dz}{j\delta}&=o(1), \label{def1}\\
+  \int_{\{E\in A,\ P_0\delta<j<C\lambda\}}
+    (|\Delta j|+|\Delta E|)\frac{\dz}{d j\delta}&=o(1)
+                                                   \label{def2}
+\end{align}
+for any fixed $C$ and sufficiently large fixed $P_0$.
+To change from incoming finite-map labels to time-zero
+labels use volume preservation and drift. On large shells
+the scales are comparable and the band margins absorb
+the energy drift. The tail error $O(e^{-T})$ is harmless.
+Thus above $P_0\delta$ the first integral costs at most
+\[
+ C_{\rm sub}\sum_{r}\frac r\delta
+      \left(\delta^\gamma r^{-1/3}\right)^2
+                  \lesssim_{\rm sub}\delta^{2\gamma-1}
+\]
+in the notation for arbitrarily small losses. On
+$c\delta<j<P_0\delta$ the incoming magnitude is
+$O_{P_0}(\delta)$. An incoming strip below $c'\delta$
+has volume $O((c'\delta)^2)$, hence contributes
+$O((c')^2/c)$. Else use Proposition~\ref{mean} on the
+bounded range. Send $c'$ to zero. The remaining time-zero
+strip $j<c\delta$ costs $O(c)$ by boundedness, proving
+\eqref{def1}. For \eqref{def2} the cost is
+\[
+ \lesssim_{\rm sub}\sum_{r\lesssim\lambda}
+   (r/\delta)(\delta^\gamma r^{-1/3}+\delta^b/r)
+ \lesssim_{\rm sub}\delta^{\gamma-1}\lambda^{2/3}
+                     +\delta^{b-1}=o(1),
+\]
+since $\gamma>5/6$.
+
+\paragraph{A jump at the anchoring time.}
+We detail the change to the peak proof of
+\cite[Sections 3--4]{XXII}. Theorem 1 of \cite{TR}
+applies with strip width one by \eqref{def1}. In particular
+it gives both its single time-frequency tests and its
+shrinking-band estimate for fixed bounded time multipliers.
+On the range $P_0< p=\rho/\delta<C\lambda/\delta$ use
+measure $\dd\mu=\dd E\dd p\dd N\dd\theta\dd\psi$
+in time-zero labels, comparable to $\dz/(j\delta)$.
+In the following argument $P_0$ tends to infinity
+\emph{after} the member limit. Along true paths use
+\[
+ \mathfrak b=\rho_E b_1+\rho_j b_2,\qquad
+ b_1=-v\cdot\nabla V,\qquad b_2=-N\cdot(X\times\nabla V),
+ \qquad p'=(d/\delta)\mathfrak b .
+\]
+Define
+\[
+ D(s)=
+ \begin{cases}
+       \int_{-\infty}^s\mathfrak b(u)\dd u,&s<0,\\
+       -\int_s^\infty\mathfrak b(u)\dd u,&s>0 .
+ \end{cases}
+\]
+Independently on the two halves we have
+\begin{equation}\label{out}
+ \lim_{P_0\to\infty}\limsup_{\delta\to0}
+ \left(\int\|D(s)\|_{L^2(\mu)}^2\dd s+
+    \|D(0-)\|_{L^2(\mu)}^2+\|D(0+)\|_{L^2(\mu)}^2\right)=0 .
+\end{equation}
+Here we use the outward calculation in \cite[Section 8]{TR}
+with the following precise change. The equality of the
+two representations of the primitive is dropped. For each
+fixed $s$ use only the tail pointing toward the nearer
+time end. On that tail the fast error is small by
+\cite[Section 6]{TR}. Freezing the coefficients of $\rho$
+and the work mean costs $O(\sqrt{\delta\lambda}\,H(s))$.
+The changes in the normal cost $O(P_0^{-1/2}H(s))$.
+The nonlinear change in the slow angular phase costs
+$o(1)(1+|s|)e^{-|s|/2}$ by the bounded prefix estimates
+and the uniform free primitive estimate of
+\cite[Sections 6--7]{TR}. Replacing $j$ by zero in
+the mean costs $O(\lambda H(s))$. The outward diameter
+integral for each fixed $s$ tends to zero by
+\cite[Theorem 1]{TR} with the indicator of that tail.
+In its angular series, the terms above order $M$ have
+summed squared norm at most $C H(s)^2/M$ by time
+Plancherel with $\eta=mp$ applied to the torque.
+These are estimates for each of the two choices also at
+zero and give integrable majorants after squaring.
+This proves \eqref{out}. The jump has the additional
+bound
+\[
+        \int|D(0-)-D(0+)|\dd\mu
+             =\int|\Delta\rho|\,\dd\mu/d=o(1)
+\]
+by \eqref{def2} on enlarged shells.
+
+For completeness the single-time test in
+\cite[Section 4]{XXII}, after changing to true labels
+and including the initial volume factor, has multiplier
+$A(s)$ satisfying
+\[
+  |A|\le C,\qquad A'=R_s+i m(s-s_*)\sigma \mathfrak b A,
+       \qquad |R_s|\le C H(s)/p(0).
+\]
+Here $s_*$ is any bounded observation time, $m\ne0$ is
+a fixed even order and $A$ uses smooth interior tests
+in $E,N$, a lower cutoff at $P_0$ and the multiplier
+$\chi_0(m\delta p/\lambda)$ at instantaneous $p$.
+These formulas use drift, without transmission. Integrate
+$\int A D'\dd s$ by parts separately on the two halves
+and use $D D'=(D^2)'/2$ there. The same interior terms
+as in XXII are bounded after label integration by
+$C(P_0^{-1/2}\|D\|_{L^2_{s,\mu}}+\|D\|_{L^2_{s,\mu}}^2)$.
+The extra terms are
+\[
+  A(0)[D(0-)-D(0+)]+
+   \tfrac12 i m\sigma s_* A(0)[D(0-)^2-D(0+)^2].
+\]
+Their integrals vanish by the jump bound and \eqref{out}.
+The remainder of that proof uses no exact endpoint
+condition. For fixed $P_0$ the omitted bounded range
+uses the first assertion of \cite[Theorem 1]{TR}.
+Reversal of the normal supplies the other frequency
+half. The replacement of the signed coefficient by its
+diameter value costs $O(\lambda^2(1+|\log\lambda|))$
+by the signed chart estimate in XXII. Abel inversion
+in energy and spatial precompactness as there give
+\eqref{slow}, with the time tails controlled by
+\eqref{env} and the uniformly tight filter kernels.
+
+\section{The active stream and the work estimate}
+It remains to modify the proof of \cite[Theorem 1]{W}
+on a compact regular neighborhood of the streaming
+support. Choose $5/6<\gamma'<\gamma$ and put
+$\Lambda=\delta^{\gamma'}$. In that region
+\begin{equation}\label{active}
+ \|\Delta E/d\|_2+\|\Delta j/d\|_2\le C\Lambda,\qquad
+ \|(1-P)R_T\|_2\le C\Lambda,\qquad
+                   R_T=(C-C\circ S_T)/d .
+\end{equation}
+The first estimate uses \eqref{e} and
+Proposition~\ref{mean} in arbitrary volume labels.
+The second is in finite incoming coordinates.
+It follows from \eqref{oscill} and the first estimate,
+by comparing $C\circ S_T$ with $w(E,j)(L_3+d P f_{L,3})$.
+Moreover $R_T$ and $P R_T$ are uniformly Lipschitz
+in the norm with the two action increments divided by
+$\delta$, by the regular part of Lemma~\ref{mom}
+and smoothness of $C$.
+
+\paragraph{The angular error.}
+Lemma 4 of \cite{W} still holds. We justify this point
+as an $L^2$ impulse estimate on a two-dimensional action
+set cannot simply be restricted to a resonance line.
+For each primitive $n$ with $n_2\ne0$ use the moving
+frequency center $\Omega_i+r v_\perp$ of that lemma
+with $|r|\le\sqrt\delta$ and $v_\perp\perp n$ unit.
+In addition to killing all nonparallel characters we
+require
+\[
+ \int_{|u|\le M}\int
+   |(y_+-y_-)/d|^2\big|_{y(0)=y_i(r)+\delta u}
+                      \dd N(0)\dd\theta(0)\dd u\to0
+\]
+for every fixed $M$ at the selected centers. Here $y_i(r)$
+is the action point at the new frequency. The average
+over $r$ is $O_M(\Lambda^2/\delta^{3/2})=o(1)$.
+Indeed the rescaling costs $\delta^{-2}$ and for each
+action the interval of eligible $r$ has length at most
+$C_M\delta$, by smooth frequency coordinates. Use
+\eqref{active} on the compact enlargement and
+smoothness of $I$. The displayed convergence can
+therefore be included in the same diagonal selection.
+The normalized increments are uniformly Lipschitz
+in $(u,N(0),\theta(0))$ there, by the interaction
+equations on the stream, integrated from zero toward
+each time end. Hence convergence holds uniformly on
+compact subsets, using a slightly larger box.
+
+It follows that the limiting circle obeys the same
+zero integral of its angular forcing for every initial
+condition, also if $d/\delta\to0$. For a vanishing
+quadratic coefficient this uses straight lines, otherwise
+the transmitted circle argument applies. Thus all free
+primitives of $b_2$ and its angle derivatives tend to
+zero uniformly on this compact region as in \cite{W}.
+
+\paragraph{Endpoint and work bounds.}
+Use the notation of \cite[Sections 2--6]{W}, in particular
+\[
+ X_*=\sup_s d^{-1}\|(g(s)-G)/\sqrt{p_d}\|_2,\quad
+ D_0=1+|\log\delta|,\quad
+ Y_*=X_*+\delta D_0+\Lambda .
+\]
+For clarity we list each change where an exact identity
+was used in the transport and work proof.
+\begin{enumerate}
+\item For an invariant cutoff $\chi$ equal to one on
+a stream enlargement, put
+$M_*=\sup_s\|\chi(j(s)-j(0))/d\|_2$ in time-zero labels.
+The free endpoint bound \cite[Lemma 3]{W} and the
+Gronwall comparison give
+$M_*\le C(\|A_{\chi b_2}\|_2+X_*+\delta D_0)$, with $A$
+the full free impulse. The perturbed full impulse is now
+$O(\Lambda)$ in norm. Integration by parts against the
+small angular primitives just proved therefore gives
+\[
+      \|A_{\chi b_2}\|_2\le C(d+\Lambda)+o(1)(X_*+M_*).
+\]
+After absorption both are $O(Y_*)$ and comparison of
+the incoming half integral gives the same bound on
+$\chi(j(s)-j_-)/d$ uniformly in $s$.
+\item For $b_1$ on the smaller cutoff the full true
+impulse is $O(\Lambda)$ as well. For $b_C$ it is $R_T$
+up to $O(e^{-T})$ evaluated at the finite incoming
+label of the true path. Remove $(1-P)R_T$ at cost
+$C\Lambda$ by volume preservation. Replace the actions
+and normal in $P R_T$ by the time-zero values at cost
+$C((d/\delta)Y_*+d+e^{-T})$ by the preceding estimates.
+The result is independent of the initial angles.
+Therefore the full free impulse of $b_C^\perp$ costs
+$O(Y_*)$ after mean removal. The free and true interval
+bounds, including $\sup_s\|(c-c^0)/d\|_2\le C Y_*$, follow
+as in \cite[Proposition 5]{W}.
+\item No further endpoint equalities are needed in the
+ordered work estimate. The two free impulses cost
+$O(Y_*)$ on each interval and restarting on a parent of
+length $h$ costs $C h(h+d)Y_*$ in either half integral
+by the normalized energy and angular momentum controls.
+The free triangle symmetry, common-label bisection and
+mean subtraction give
+$\sup_s d^{-2}|\int E c(s)\dz|\le C D_0^4Y_*^2$
+as in \cite[Proposition 6]{W}.
+\end{enumerate}
+Consequently
+\[
+ X_*^2\le C\delta^2+C\eps D_0^4
+                 (X_*^2+\delta^2 D_0^2+\Lambda^2).
+\]
+Since $1/3+2\gamma'>2$, absorption gives $X_*=O(\delta)$,
+then $\eps D_0^4Y_*^2=o(\delta^2)$ and
+$\eps Y_*/\delta=o(1)$. These are exactly the errors
+needed for the sharp coefficient in the energy
+inequality and removal of the nonmean stream.
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+Apply \cite[Section 7]{W} with the preceding bounds.
+In detail $\|(g-G)/(B\sqrt{p_d})\|_2^2\le
+\|V\|_{\VV}^2+o(1)$ uniformly. The mean stream field
+is bounded by Poisson, with scaled time derivative
+$O(\eps/\delta)$, and lies in even degrees at least two.
+In that argument the only width requirements are
+$\lambda=o(1)$ and $\eps=o(\lambda)$, satisfied by
+$\delta^{3/10}$. By \eqref{slow} its pairing with $V$
+is uniformly negligible after testing the filtered
+isotropic kinetic equation, as is the invariant projection
+of the isotropic term. The static margin with vanishing
+exterior dipole now implies $\sup_s\|V(s)\|_{\VV}=o(1)$.
+\end{proof}
+
+\paragraph{What the cost measures.}
+The transfer is measured relative to a specified incoming
+decomposition. It need not be monotone along a trajectory.
+The proof cannot add these costs over repeated excursions
+whose incoming distributions have changed. No rate of
+forward relaxation and no orbit with a permanent change
+of shape follow.
+
+\begin{thebibliography}{XXVIII}
+\bibitem{XX} Forward XX, \emph{Low frequencies of a three-dimensional return}.
+\bibitem{XXII} Forward XXII, \emph{Excursions at the trapping scale}.
+\bibitem{XXVI} Forward XXVI, \emph{Twist of the stellar frequency map}.
+\bibitem{TR} \emph{Angular momentum transmission and low frequencies
+near a stellar diameter}, Theorem 1 and Sections 6--8.
+\bibitem{W} \emph{Work and action transmission in a returning star}.
+\end{thebibliography}
+\end{document}

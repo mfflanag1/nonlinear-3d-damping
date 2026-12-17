@@ -1,0 +1,969 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.97in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{195466}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Spherical gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\color{ink}A power bound in the launch signal}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,d}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\emergencystretch}{1.8em}\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}A power bound for the growth of velocity folds\par}
+\vspace{5pt}
+{\small Research draft \enspace $\cdot$ \enspace December 2026}
+\end{center}
+
+\begin{abstract}
+We quantify the linear growth of velocity crossings near
+a spherical star. After a waiting time bounded by a power
+of the inverse potential signal, both the truncated count
+and the phase variation weighted by the launch discrepancy
+are bounded below by time times a power of that signal.
+The key is to estimate the flow on most starts using two
+finite differences of ordered minimizing trajectories.
+Their determinant stays nondegenerate. Thus the large
+waiting time in the initial inversion argument need not
+produce an exponential loss. The proof treats small
+signals of arbitrary shape and uses only $C^1$ launch
+regularity.
+\end{abstract}
+
+\section{Result and conventions}
+
+Use the setting and notation of \cite[\S1]{linear}. The
+nonnegative classical gravitational Vlasov--Poisson law in
+three dimensions has spherical force at all times with
+no point mass. Its simultaneous rotation average $g$ has
+radial coordinates $z=(r,w)$ with radius $r$, radial
+velocity $w$ and parameter $\ell=|x\times v|^2$.
+Use $\dd z=\dd r\dd w$, $\nabla_2=(\partial_r,\partial_w)$.
+The reference is the compact isotropic star
+\[
+ g_*=G(E_*),\quad G(E)=C_*(e_0-E)_+^k,\quad
+ E_*=\tfrac12|v|^2+U_*(r),\quad e_0<0,\quad 1<k<7/2 .
+\]
+Take $g^0=\Phi(E_*,\ell)=G(E_*)+h(E_*,\ell)$ with $h$
+supported on a fixed compact family of regular interior actions
+away from circularity, zero momentum and cutoff. Denote
+its force by $F^0$, set $V=-\int_0^r(F^0-F_*)(s)\dd s$
+in radial components and put $\lambda=\|V\|_{L^2(I,\dd r)}>0$
+on an interior annulus $I$ containing all affected orbit
+radii with margins. The launch $g_0=g(0)$ lies in a fixed
+compact phase box. We require
+\[
+ \|h\|_{C^1}\le\delta,\qquad
+ \|g_0-g^0\|_{C^1}<\lambda,\qquad D_{\rm in}<\kappa\lambda^2,
+\]
+where $D_{\rm in}$ is the integral of
+$A_\ell(g_0)-A_\ell(g^0)+(E_*-e_0)(g_0-g^0)$ in physical
+phase volume and $A_\ell'=e_0-\Phi^{-1}(\cdot,\ell)$
+as in \cite[Theorem 2]{folds}. In particular the launch may
+equal $g^0$. No common radius bound at later times is needed.
+
+\begin{theorem}\label{power}
+There exist sufficiently small $\delta,\kappa>0$, a finite
+$P>0$ and fixed compact positive intervals $L,Y$ such that
+for every such launch and $T\ge\lambda^{-P}$,
+\begin{align*}
+ \int_L\int_Y\int_0^\infty
+   \min\{N(T,r,y,\ell),T\}\dd r\dd y\dd\ell
+     &\ge \lambda^P T,\\
+ \int_L\int |g(T)-g_0|\,|\nabla_2g(T)|\dd z\dd\ell
+     &\ge \lambda^P T .
+\end{align*}
+Here $N$ counts distinct velocities $w$ giving height $y$
+at the indicated radius and momentum. With a prescribed
+uniform radius bound the first conclusion extends to the
+projected counts of \cite[\S5]{linear}, with thresholds
+allowed to depend on that bound.
+\end{theorem}
+
+The proof is by contradiction. Assume that for decreasing
+launch thresholds, increasing compact intervals exhausting
+the positive ranges, and exponents $n\to\infty$ there are
+failures with $T\ge\lambda^{-n}$. Thus $\lambda\to0$ and
+$D_{\rm in}=o(\lambda^2)$. We take either of the two
+measurements to be less than $\lambda^n T$ after passing
+to a subsequence. A quantity called rapid is bounded by
+$C_m\lambda^m$ for every fixed $m>0$. This convention
+applies also to exceptional measures. A positive power of a
+rapid bound is rapid, as is the product with any fixed
+power of $\lambda^{-1}$. If several rapid bounds occur
+at a given stage they may all be dominated by one such
+bound, enlarged by $\exp(-1/\lambda)$ to be positive.
+
+\paragraph{Inputs.}
+Use the comparison potential $U^0=U_*+V$, with an
+irrelevant additive constant chosen as needed. On any
+fixed compact regular action rectangle with collars use
+angle $\theta$ increasing clockwise from pericenter and
+action $i$ equal to radial area divided by $2\pi$.
+Write $H(i,\ell)$ for comparison energy and $u=H_i$,
+with $u_i\le-c<0$ by the period sign of \cite[\S4]{cost}.
+We work on successively smaller fixed rectangles, always
+with room to enlarge before taking the launch small.
+All needed conclusions thus hold eventually on every
+fixed rectangle. Put $W(t,\theta,i,\ell)=U(t,r)-U^0(r)$
+using the normalization of \cite[\S2]{folds}, so the
+actual Hamiltonian is $H+W$. The following inputs are
+from \cite[\S\S2--3]{folds} and \cite[\S\S2,5,9]{visits}.
+\begin{itemize}
+\item Uniformly bounded speeds, phase heights and densities,
+$\|g(t)-g^0\|_2\le C\lambda$ in phase space and
+$\|W\|_{C^{1,1/2}}+\|D^2W\|_2\le C\lambda$ on the patches.
+Here the derivatives needed are in angle and action,
+and constants are uniform on each fixed compact range.
+\item The charts have uniform $C^{2,1/2}$ bounds. On intervals
+of length at most two actual maps on these ranges differ from
+the comparison shear by $O(\lambda)$ in value and
+$O(\sqrt\lambda)$ in first derivative. The launch ovals
+$i=j_0(x,J,\ell)$ have mean $J$ in angle $x$ and height
+$\Psi(J,\ell)$. The two derivatives $(j_0)_J,-\Psi_J$
+are bounded above and away from zero. There is $C^1$
+convergence to the stellar descriptions.
+\end{itemize}
+All phase integrations in the chart may omit the fixed
+factor $4\pi^2$. We use the generating functions and
+uniform individual endpoint bounds of \cite[\S2]{linear}.
+No step of this proof uses a quantitative estimate for
+the finite angular inversion of that paper.
+
+\section{Small terminal cost determines the initial slope}
+
+Use partitions into steps of lengths in $[1,2]$, all unit
+apart from at most two exceptions. We need a node at any
+specified $1\le t\le\lambda^{-2}+3$ and can arrange this
+by taking the last step into $t$ and the last step into $T$
+of the required lengths. All constants below are uniform
+over those choices.
+
+With label $K$ use the common extended costs $G_a(x,y)$ of
+\cite[\S2]{linear}, with $G_{a,xy}\le-c<0$ and uniform
+second derivative bounds. For each node $a$ and starting
+lift $x_a=x$, let
+\[
+ A_{a,K}(x)=\min_{x_{a+1},\ldots,x_{\rm end}}
+   \sum_{q\ge a}\{G_q(x_q,x_{q+1})+K(x_{q+1}-x_q)\},
+ \qquad B_{a,K}(x)=A_{a,K}(x)+Kx.
+\]
+The sum extends up to the last step. Thus $B_{\rm end,K}=Kx$
+and $B_{a,K}(x)=\min_y(G_a(x,y)+B_{a+1,K}(y))$.
+By the same uncrossing induction as for the forward values
+in \cite[\S2]{linear}, $B$ has increasing differences in
+$x,K$. Use
+\[
+ b_a(x,K)=\partial_x^+ B_{a,K}(x).
+\]
+These functions are nondecreasing in $K$, periodic with
+mean $K$ in $x$, right continuous with no upward jumps
+in $x$, and $b_a(x',K)-b_a(x,K)\le C(x'-x)$ for $x'>x$.
+They are initial actions of minimizing paths, by the
+one-sided contact argument of \cite[Lemma 2]{linear}.
+At all early nodes used here such minimizers are true
+trajectories, with action within
+$C\sqrt\lambda\log(2/\lambda)$ of $K$. Any minimizer
+begun earlier has action exactly $b_a$ at its current
+angle at an interior node. In fact the incoming step
+gives a lower contact for $B_{a,K}$ at that angle, and
+semiconcavity gives differentiability with derivative
+$-G_{a-1,y}$, its actual action.
+
+\begin{lemma}\label{init}
+Apart from a rapid measure of momenta, uniformly over
+the angular and label ranges and all these partitions,
+\[
+        |b_0(x,K)-j_0(x,K,\ell)|\quad\text{is rapid}.
+\]
+\end{lemma}
+
+\begin{proof}
+Discard momenta at which the chosen measurement divided
+by $T$ exceeds $\lambda^{n/2}$, costing at most
+$\lambda^{n/2}$. At any other momentum, the integral over
+the fixed enlarged label range of either $D_s/T$ or
+$(1+V_s^T)/T$ from (5) of \cite{linear} is rapid by
+coarea and the lower height slope. These are respectively
+the integral of $|g(T)-g_0|$ on the terminal oval in
+arclength and the truncated projected count plus one,
+each normalized by time. The individual upper bounds
+of that paper hold for the present partitions by grouping
+steps into blocks of duration in $[B,2B]$ with fixed $B$
+large, allowing a bounded number of nonstandard blocks.
+
+If the assertion fails then on some subsequence a value
+of $|b_0-j_0|$ exceeds $\lambda^m$ for fixed $m>0$.
+The difference has zero mean and its increase on an
+angular interval is bounded by a constant times length.
+As in \cite[Lemma 2]{linear}, the two signs occur with
+magnitudes at least $c\lambda^{2m}$ and the selected
+initial ranks cover $[K+\eta,K+2\eta]$ for
+$\eta=c'\lambda^{2m}$ with small fixed $c'$. For each
+such rank $J$ there is a minimizing trajectory at $K$
+from rank $J$, within both fixed tubes, with total
+forward slack at $K$ bounded by a constant.
+
+Apply the counting argument of \cite[Lemma 3]{linear}
+on the intervening strip of area $M=2\pi\eta/4$.
+All constants deteriorate at most polynomially. Indeed
+the square grid takes $O(M^{-1})$ cells per side and
+gives a pair reversal bound $c M^6$. Groups of
+$D\asymp M^{-4}$ unit steps with a sufficiently large
+constant suffice. Omit the bounded number of exceptional
+blocks and incomplete groups. The angular tolerance in that
+proof can be $c'M^9$, since $MDM^9=O(M^6)$.
+Use a slack tolerance $c''M^{18}$, giving group cost
+at least $c'''M^{19}$. Hence after division by $T$
+the lower bound for each $J$, including the common strip
+term, is at least $c M^{23}-C/T$. This contradicts the
+rapid integrated upper bound upon integration over
+the interval of length $\eta$. No exceptional set of
+momenta depends on the partition.
+\end{proof}
+
+\section{Two differences of minimizing paths}
+
+We first record a uniform modulus for the true step
+derivative. On the fixed charts the maps over times at
+most two have uniformly $1/4$-H\"older first derivatives
+in the two phase variables. To verify this use the
+moving-radius proof of \cite[Lemma 3]{braids}. On any such
+time interval, the integral of the actual density along
+a radial path differs from its integral averaged over
+radial displacements of size $\le l$ by at most
+$C(\sigma+l/\sigma^2)$ for the velocity cutoff $\sigma$.
+This part of that proof involves only the actual density,
+the path speed and acceleration, bounded velocities,
+heights and radial accelerations, and a positive lower
+radius. It applies to every subinterval. For two true
+paths at starting distance $d$ their displacements are
+at most $Cd$ by Lipschitz continuity. The two displaced
+averages using a smooth kernel differ by at most $Cd/l$.
+Take $\sigma=l^{1/3}$ and $l=d^{3/4}$. Poisson's radial
+formula gives a $C d^{1/4}$ bound on a time primitive
+of the difference of the force derivatives. In the
+variational equation the other coefficient differences
+are $O(d)$. Integration by parts against the small
+primitive in the variation-of-constants formula proves
+the claim since both matrices and their time derivatives
+are bounded on these intervals. The chart changes
+preserve this estimate.
+
+Fix a retained $\ell$ from Lemma~\ref{init}. Denote the
+coordinates of a selected optimizing trajectory begun
+at $(x,b_0(x,K))$ by $(X_a,I_a)$ at node $a$, displayed
+as functions of $x,K$. Here $X_a$ is a lift. For fixed
+$K$ these lifts are nondecreasing in $x$ by exchange
+of tails, and $X_a(x+2\pi,K)=X_a(x,K)+2\pi$.
+For fixed $x$ they are nonincreasing in $K$. Indeed
+the terminal lifts have that order by comparing the
+two tilted costs at the same start. For the intermediate
+order one can use the recursion for $B$ directly. Given
+two starts in strict angular order with the earlier
+angle carrying the larger label, their next angles cannot
+reverse by increasing differences of $B_{a+1}$ and
+$G_{a,xy}<0$. At a tied start for the two selected
+initial actions use monotonicity of $b_0$ and negative
+twist. At any subsequent tied interior node use the
+same argument for $b_a$. This proves the order including
+ties.
+
+\begin{lemma}\label{frame}
+For each partition, up to time $\lambda^{-2}+2$, all but
+a rapid area of true starts in a fixed inner label band
+shadow the corresponding optimizing trajectories to rapid
+precision in position and action, including their lifts.
+For these starts there is a genuine solution $v$ of the
+true first variational equation with initial vector
+\[
+ v(0)=\left(1,\frac{j_0(x+h,K,\ell)-j_0(x,K,\ell)}{h}\right)
+\]
+for a common rapid $h>0$. Its angular component is positive
+at every time through $\lambda^{-2}$, and
+$m=v^i/v^\theta=o(1)$ uniformly. At the nodes up to that
+time,
+\[
+ v^\theta(t)=\frac{X_a(x+h,K)-X_a(x,K)}h+
+                     \text{a rapid error}.
+\]
+On these starts $X_a(x+h,K)-X_a(x,K)$ is itself rapid.
+All rapid bounds are uniform in the retained momentum
+and the partition.
+\end{lemma}
+
+\begin{proof}
+Take $h$ rapid and positive with the error in
+Lemma~\ref{init} bounded by $h^2$. Use at every node
+up to time $\lambda^{-2}+6$ the two differences of
+optimizing trajectories from $(x+h,K)$ and $(x,K-h)$
+relative to $(x,K)$, where coordinates of starts here
+are angle and label. The angular differences are
+nonnegative. Their integrals in $x,K$ are at most
+$C(1+t_a)h$ by the order, degree and bounded lifted
+angular speeds. For $\beta=1/1000$, remove starts where
+either angular difference exceeds $h^{1-\beta}$ at
+any of these nodes. The lost area is
+$O(\lambda^{-4}h^\beta)$ by the bounded launch Jacobian.
+The action differences are also $O(h^{1-\beta})$
+by $i=G_x$ and the next angular difference, leaving a
+node of margin at the end.
+
+Write $Z_a$ for the central optimizing trajectory,
+$M_a$ for the derivative there of the true step, and
+$D_a$ for the matrix of these two state differences as
+columns divided by $h$. Then
+\[
+ \|D_a\|\le Ch^{-\beta},\qquad
+ D_{a+1}=M_aD_a+O(h^{1/4-5\beta/4}).
+\]
+Initially $|\det D_0|$ has a fixed positive lower bound
+by $(j_0)_J\ge c$ and the error $h^2$.
+Since $\det M_a=1$, the change of determinant per step
+is $O(h^{1/4-9\beta/4})$. Even after summation it is
+rapid. Thus $\|D_a^{-1}\|\le C h^{-\beta}$. In these
+frames the step matrices are identity plus
+$O(h^{1/4-9\beta/4})$, so every product on the stated
+interval has norm at most $C h^{-2\beta}$ in the original
+coordinates. Polynomial losses in $\lambda^{-1}$ are
+absorbed here and below by any strictly positive power of $h$.
+
+The true start on the launch level differs from the
+center by at most $h^2$. The position errors through
+the nodes are at most $h^{19/10}$ for sufficiently small
+launches. Indeed variation of constants up to any first
+failure bounds them by
+\[
+ C h^{-2\beta}\big(h^2+C\lambda^{-2} h^{(19/10)(5/4)}\big)
+ < h^{19/10}.
+\]
+Fixed chart margins justify this induction and give
+the comparison also inside steps. Along this true path
+the step derivative differs from $M_a$ by $O(h^{19/40})$.
+The first column of $D_a$ shadows the specified exact
+variational vector to error $O(h^{1/5})$. At the first
+node the error is $O(h)$, and thereafter use variation
+of constants as above with per-step errors bounded by
+$C(h^{1/4-5\beta/4}+h^{19/40-\beta})$ while the vector
+norm is at most $C' h^{-\beta}$. This also closes the
+bound on its norm by induction.
+
+To check positivity, let $d_a$ be the angular entry of
+the first column of $D_a$. For any interior node
+$d_{a-1}+d_{a+1}\le C d_a$. Indeed subtract the two
+momentum matching equations and use mean derivatives.
+Both neighboring coefficients are negative with
+absolute value at least $c$, the central coefficient
+is bounded, and all $d$ are nonnegative. Thus the whole
+first column is bounded by $C d_a$ by $i=G_x$. The
+determinant and the second column bound imply
+$d_a\ge c h^\beta$. At the start $d_0=1$. This proves
+the strict positivity and bounded slopes at nodes.
+
+For small slopes use the comparison argument of
+\cite[\S3]{folds}. Look $N$ steps forward and backward
+from a node for fixed large $N$, where available.
+The true differential differs by $o_N(1)$ from a shear
+whose upper-right entry has magnitude at least $cN$
+and opposite signs in the two directions. Positivity at
+both ends gives $|m|\le C/N+o_N(1)$. Near launch use
+the initially small slope and fixed-time comparison.
+For the terminal margin one may continue the construction
+through $2\lambda^{-2}$ in place of $\lambda^{-2}+6$
+with identical estimates. Now increase $N$. Short-map
+comparison on each partial step gives positivity and
+small slopes at real times as well.
+\end{proof}
+
+\section{Ordered approximations of the physical phase}
+
+For a retained $\ell$ and each $1\le t\le\lambda^{-2}$
+choose the partition with a node at $t$. Use $b(t,\theta,J)$
+for $b_a(\theta,J)$ there. At $0\le t<1$ use the direct
+transported launch graph, which is a graph with bounded
+first derivatives by short-time comparison, with mean $J$
+by area and ordered in $J$. Use any of the permissible
+partitions at later times. For the integer observations
+below we use the unit partition apart from its last step.
+The estimates are uniform. The physical superlevel indicator
+at height $\Psi(J,\ell)$ is denoted by $f_J(t,\theta,i)$.
+For these indicators we use strict inequality, immaterial
+on the regular levels.
+
+\begin{lemma}\label{cover}
+On inner rectangles, uniformly in $J,t$ and the retained
+$\ell$, we have the following properties.
+\begin{enumerate}
+\item The integral over angle and action of
+$|f_J-\ind_{\{i<b(t,\theta,J)\}}|$ is rapid. The
+transport of the full larger label band covers the
+inner rectangle up to rapid area. In the latter assertion
+one can discard any additional rapid area of starts.
+\item With a uniform rapid residual $\epsilon_1$,
+\[
+ |b(t,x,J)-b(t,x',J')|
+ \le C\big(|x-x'|+|J-J'|^{1/2}\big)+\epsilon_1.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $t<1$ the assertions follow directly. For $t\ge1$
+fix a larger band $[a_1,a_2]$ in the chart.
+Except for rapid area, the true transported point from
+rank $s$ differs to rapid precision from a point on
+$b(t,\cdot,s)$ by Lemma~\ref{frame} and the incoming
+contact. For any subinterval $[c,d]$ of this band,
+the corresponding optimizer points lie in the strip
+between $b(t,\cdot,c)$ and $b(t,\cdot,d)$ by monotonicity.
+Both bounding functions have bounded variation uniformly
+by the one-sided bound and periodicity. Thus the true
+particles from these ranks lie in this strip up to rapid
+area. Indeed the area added by thickening its two graphs
+by $\epsilon$ is $O(\epsilon)$ after adjoining their
+vertical jumps. Each completed graph has uniformly
+bounded length and can be covered by $O(1/\epsilon)$
+balls of radius $2\epsilon$. The strip has exactly the
+area $2\pi(d-c)$ by the two means. Hence the transported
+set differs from the strip by rapid area in symmetric
+difference, uniformly in $c,d$. The full strip contains
+the inner rectangle by $b-J=o(1)$. Split at $J$ and
+use the ordering of heights at launch. This proves
+the first assertion and shows that the optimizer points
+from the larger band are dense in the inner rectangle
+to rapid precision, since each ball with area larger
+than the error must contain a shadowed true point.
+
+We give the two-sided estimate in angle. One direction
+is the bound on the increase from semiconcavity. For
+$x_1<x_2$ choose an optimizer point with angle just to
+the left of $x_1$ and action just below $b(t,x_1,J)$,
+and one just to the right of $x_2$ and just above
+$b(t,x_2,J)$. Precisely use balls of a rapid radius $r$
+larger than the density error in distance, centered at
+$x_1-2r,x_2+2r$ with actions displaced down and up by
+$C_1r$. For large fixed $C_1$ the one-sided angle
+bound guarantees that the first action is below its
+local graph of label $J$, the second above. Hence their
+labels $s_1,s_2$ obey $s_1<J<s_2$. Denote their actual
+optimizer angles by $y_1<y_2$ and their preceding lifts
+by $z_1,z_2$. Then $z_1\le z_2$. Otherwise exchanging
+the assignments of $y_1,y_2$ in the two backward
+minimizations from $z_1,z_2$ strictly decreases the
+step sum by negative mixed derivative and does not
+increase the continuation cost by increasing differences
+of $B_{a,K}$. Their actions are $-G_{a-1,y}(z_l,y_l)$.
+By the same twist and bounded second derivatives the
+second action is at least the first minus $C(y_2-y_1)$.
+This gives the desired opposite inequality up to $Cr$.
+
+For two ordered labels the graph difference is nonnegative,
+has mean their difference, and satisfies this two-sided
+angular bound. Averaging around any point over a length
+equal to the square root of the label gap gives the
+asserted modulus.
+\end{proof}
+
+\paragraph{A smooth replacement.}
+Write $\mathcal H(t,\theta,i)=H(i,\ell)+W(t,\theta,i,\ell)$.
+On smaller ranges there is a smooth-in-$(\theta,J)$ function
+$q(t,\theta,J,\ell)$ of angular mean zero such that, for
+retained $\ell$,
+\begin{align}
+ J+q&=b(t,\theta,J)+\text{a uniform rapid error},\nonumber\\
+ \int_0^{2\pi}|q_J|\dd\theta&\le C,\qquad
+ \|q\|_{L^2_{\theta,J,\ell}}\le C\lambda, \label{q}\\
+ q_t&=-\partial_\theta
+       [\mathcal H(t,\theta,J+q)-H(J,\ell)+R]+R_0,
+               \qquad \|R\|_\infty+\|R_0\|_\infty
+                    \text{ rapid}. \label{qeq}
+\end{align}
+The $L^2$ norm here integrates the retained momenta.
+Use the equation in distributions in time, with all
+quantities bounded for each fixed launch on bounded
+time intervals. We explain the construction to avoid
+assuming regularity or uniqueness of the selectors in time.
+
+Take a smooth action cutoff $\chi(i)$, between zero and
+one, equal to one on the chosen ranges with collars,
+and supported inside the region of Lemma~\ref{cover}.
+Put
+\[
+ q^0=\int\chi(i)(f_J-\ind_{\{i<J\}})\dd i,\quad
+ B^0=\int\chi\mathcal H_i f_J\dd i,\quad
+ C^0=\int\chi'\mathcal H_\theta f_J\dd i .
+\]
+Then $q^0_t+\partial_\theta B^0+C^0=0$ by exact
+transport. Its terms are measurable functions of
+the true solution. Replacing $f_J$ by the ideal indicator
+in these three integrals costs a rapid $L^1_\theta$
+error uniformly in the other variables. The resulting
+expressions equal, respectively,
+\[
+ b-J,\qquad \mathcal H(t,\theta,b)-D(t,\theta),
+                  \qquad \partial_\theta D(t,\theta),
+\]
+where $D$ is the integral of $\chi'\mathcal H$ over
+the lower transition of $\chi$. The same $D$ works for
+every label in the smaller range.
+
+We record the phase norm estimate. On each fixed chart
+\[
+ \|g(t)-\Psi(i,\ell)\|_2\le C\lambda .
+\]
+Indeed $\|g(t)-\Phi(H(i,\ell),\ell)\|_2\le C\lambda$
+by the phase bound and the potential signal, and
+$\|\Psi(i,\ell)-\Phi(H(i,\ell),\ell)\|_2\le C\lambda$
+by the launch averaging argument of \cite[\S3]{folds}.
+For the latter compare at $j_0(\theta,J,\ell)$, invert
+the slope of $\Phi(H(\cdot),\ell)$, and average using
+the mean $J$ and bounded launch Jacobian.
+At each angle and momentum, the square of the length
+of a set of mismatched actions at label $J$ is bounded
+by four times the integral of $|i-J|$ over that set.
+For any such mismatch $|i-J|\le C|g(t)-\Psi(i,\ell)|$
+by the height slope. Integrating first over $J$ in this
+bound gives $\|q^0\|_2\le C\lambda$.
+
+Smooth $q^0,B^0,C^0$ in angle and label at a common rapid
+length $\alpha$, chosen sufficiently large that all the
+preceding rapid errors divided by $\alpha^3$ are still
+rapid, for example a small fixed positive power of their
+common upper bound. Use a nonnegative smooth compactly
+supported kernel of mass one. Subtract the angular mean
+of the smoothed $q^0$ to obtain $q$. This mean and its
+first label derivative are rapid by the exact mean of
+$b$. Since $\partial_J q^0\ge-1$ distributionally by
+monotonicity, this proves the derivative bound in
+\eqref{q}. Lemma~\ref{cover} gives the pointwise
+approximation to $b$ and permits replacing the smoothed
+$B^0$ by $\mathcal H(t,\theta,J+q)$ minus the smoothed
+$D$, up to a rapid uniform error. The smoothed $C^0$
+cancels the derivative term of $D$ up to a rapid uniform
+error, also after subtracting its mean. This proves
+\eqref{qeq} with measurable errors given by the indicated
+differences of smoothed quantities. No derivative of the
+flux error $R$ is estimated in supremum.
+
+\section{Slow time and the weak limit of the launch signal}
+
+We apply the difference identity of \cite[\S4]{folds}
+to \eqref{qeq}. We include the argument explaining why
+the small flux error and the absence of actual graphs
+cause no loss. Let $P_1$ be the mean-zero angular primitive
+of $q$, and $w_1(J,\ell)$ a smooth nonnegative compact
+weight equal to one on a fixed smaller rectangle. Integrate
+in angle, label and retained momenta. For $b'>0$ small put
+\[
+ A=\int w_1 P_1 q_J,\qquad
+ A_{b'}=\int w_1 P_1 D_{b'}q,\qquad
+ D_{b'}q=(q(J+b')-q(J))/b'.
+\]
+With $f(J,z)=\mathcal H(t,\theta,J+z)-H(J,\ell)$, the
+identity for $\dot A$ uses
+$\int w_1(q\,\partial_J[f(J,q)]-f(J,q)q_J)$.
+The extra terms from $R$ are rapid by moving the label
+derivative onto $w_1 q$ and using \eqref{q}.
+Those from $R_0$ and its primitive are rapid in the
+same way. The conclusion at fixed $b'$ for $\dot A_{b'}$
+is immediate with constants depending on $b'$.
+Thus the integration of the total label derivative of
+$q f(J,q)-2\int_0^q f(J,z)\dd z$ and the expansion
+using $\|q\|_\infty=o(1)$, \eqref{q} and the bounds on
+$W$ give
+\[
+ \dot A=\int w_1 u_i q^2+
+             \int(2w_1 W_i+w_1'W)q+o(\lambda^2).
+\]
+Here coefficients are evaluated at $i=J$ and the prime
+is a label derivative. In the difference formula for
+$\dot A_{b'}$ replace $f$ by $u q+W$ at cost
+$o(\lambda^2)/d$ for $d\le b'\le 2d$. As in
+\cite[\S4]{folds}, shifting the weight costs $O(d)$
+in the normalized quadratic term, and difference
+quotients of $W$ differ from derivatives by
+$O(\lambda\sqrt d)$. Completing the square gives
+\[
+ -(\dot A-\dot A_{b'})\ge c\int w_1|q(J+b')-q(J)|^2
+               -C\sqrt d\,\lambda^2-o(\lambda^2)/d.
+\]
+
+Let a bar denote average over $[d,2d]$ in $b'$.
+In slow time $s=\lambda t$ put
+$Y_1=-(A-\overline{A_{b'}})/\lambda$ and
+$L_1=\overline{\int w_1|q(J+b')-q(J)|^2}/\lambda^2$.
+Then
+\[
+ Y_1'\ge cL_1-C\sqrt d-o_d(1),\qquad
+ |Y_1|\le C\sqrt{L_1}+C\lambda/d.
+\]
+Indeed $A_{b'}=O(\lambda^2/d)$, and in $A$ subtract
+the averaged translate of $P_1$ at cost $O(\lambda^2/d)$
+by integration by parts. Use the angular $L^1$ bound on
+$q_J$ and the bound on the primitive difference by the
+angular $L^2$ norm of its derivative. At launch $q$ is
+the smoothed initial displacement up to the rapid mean
+error, so $Y_1(0)=o_d(1)$ by $C^1$ convergence of the
+launch graphs. The differential inequalities preclude
+$Y_1>C' d^{1/4}+o_d(1)$ on any fixed slow interval for
+large enough $C'$, by quadratic blowup on the longer
+available interval of length $\lambda^{-1}$. Integration
+gives
+\begin{equation}\label{tight}
+ \lim_{d\downarrow0}\limsup_{\lambda\to0}
+          \int_0^S L_1(s)\dd s=0
+\end{equation}
+for every fixed $S>0$.
+
+\paragraph{Use of the material coefficient.}
+Set $Q=(g-\Phi(H,\ell))/\lambda$ on the chart, where
+$H=E^0$ uses $U_*+V$, and write $S^0(t)$ for comparison
+transport. The material estimate and linear observation
+in \cite[\S5]{folds} apply unchanged, as they are statements
+about the original law with $D_{\rm in}=o(\lambda^2)$.
+In particular for each smooth compact action coefficient
+times a nonzero angle harmonic $b_1=b_0(i,\ell)e^{il\theta}$,
+\begin{align}
+ \int Q(t) S^0(t)b_1
+  =\int Q(0)b_1+\int_0^t\!\!\int p(E^0)w B(s)
+                      S^0(s)b_1\,ds+R_1,\nonumber\\
+ |R_1|\le C(\lambda t\|b_1\|_{C^1}+\delta\|b_1\|_2),
+ \qquad p=-G',\qquad B=(F-F^0)/\lambda . \label{material}
+\end{align}
+Integrals here and in this paragraph use physical phase
+volume. The source integral has tail $O_{b_1}(t^{-1/2})$.
+The implication proved there using \cite[Lemma 3]{visits}
+is that the weak limit of $V/\lambda$ on $I$ is zero
+if the terminal pairing on the left tends to zero in
+absolute time mean on $[c_1/\lambda,2c_1/\lambda]$
+as first the launches shrink and then $c_1\downarrow0$,
+for all such tests on regular patches. This uses the
+central gap in $V$ and is valid without excluding
+undamped modes.
+
+To verify the pairing condition take the retained
+momenta, losing only rapid error by uniform heights.
+On the test support the layer integral of $f_J$ with
+weight $-\Psi_J$ represents the phase up to an angular
+constant and a rapid $L^1$ error, by the two extreme
+levels of Lemma~\ref{cover}. Replacing $f_J$ by
+$\ind_{\{i<J+q\}}$ costs rapid error by that lemma
+and \eqref{q}. Subtract the angularly constant cut
+$i<J$. The inner integral is now
+\[
+ \int_J^{J+q} b_0(i,\ell)e^{il(\theta-u(i,\ell)t)}\dd i .
+\]
+Replacing this by $q$ times the integrand at $J$ costs
+$C_{b_1}\lambda(1+t)$ in the normalized pairing by
+\eqref{q}. Replace the slope $-\Psi_J$ by its smooth
+stellar limit with $o(1)$ error. Then replace $q$ by its
+average over label displacements in $[d,2d]$ using
+\eqref{tight}. For the averaged amplitude integrate in
+$J$ using $|u_i|\ge c$, obtaining $O_{b_1}(1/(dt))$.
+This proves the pairing condition in the indicated order
+of limits. Thus $V/\lambda\rightharpoonup0$ after passing
+to any weakly convergent subsequence, and the corresponding
+linearized force limit on fixed intervals vanishes as
+in \cite[\S5]{folds}.
+
+\section{Controlling compression without differentiating the bad set}
+
+Use a fixed compact transiting patch of small positive
+momenta below the angular momentum support of the launch
+perturbation $h$, whose outward orbits cross an enlarged
+$I'\supset I$ with radial speed bounded below, as in
+\cite[\S6]{folds}. On these rectangles
+\begin{equation}\label{trans}
+ \|j_0-J\|_{C^1_{x,J}}\le C\lambda^{4/7},\qquad
+ \|\Psi(J,\ell)-G(H(J,\ell))\|_{C^1_J}\le C\lambda^{4/7}.
+\end{equation}
+Indeed the launch label $H^{-1}(G^{-1}(g_0),\ell)$ differs
+from $i$ by $O(\lambda^{4/7})$ in $C^1$ by the potential
+interpolation in \cite[\S6]{folds}. Invert on each ray,
+average the resulting action in angle to get area rank,
+then invert that average. These estimates involve no
+second derivatives of the actual launch.
+
+Take the partition with initial unit steps. On a larger
+transiting band, retain the good starts of Lemma~\ref{frame}
+at the good momenta, calling their set $\mathcal G$.
+Use $\dd\omega=(j_0)_J\dd x\dd J\dd\ell$ at launch,
+equivalently $\dd\theta\dd i\dd\ell$ on their current
+images. Within every smaller band the complement of
+these images has rapid volume at every time by
+Lemma~\ref{cover}. This assertion only involves the true
+flow, so the partitions used to prove coverage at
+intermediate times need not coincide with the one for
+$\mathcal G$. On $\mathcal G$ define
+\[
+ m=v^i/v^\theta,\qquad z_1=v^\theta/(j_0)_J .
+\]
+The variational vector in Lemma~\ref{frame} is exact,
+even though its initial slope is a finite difference.
+Its angular component is positive. Along true trajectories
+with material derivative $D_t$ it thus obeys
+\begin{align*}
+ D_t m&=-W_{\theta\theta}-2W_{\theta i}m-(u_i+W_{ii})m^2,\\
+ D_t\log z_1&=W_{\theta i}+(u_i+W_{ii})m .
+\end{align*}
+
+\begin{lemma}\label{entropy}
+Let $\chi(J,\ell)$ be a nonnegative smooth squared cutoff
+supported in a smaller transiting rectangle. At integer times
+$0\le t\le1/\lambda$ we have
+\begin{align}
+ \int_{\mathcal G}\chi(z_1-1-\log z_1)\dd\omega
+       &\le C\lambda(1+t),\label{ent}\\
+ \left|\int_{\mathcal G}\chi(z_1-1)\dd\omega\right|
+       &\le C\lambda(1+t). \label{lost}
+\end{align}
+For any bounded measurable function $D$ of the current
+point on the inner patch,
+\begin{equation}\label{loc}
+ \int_{\mathcal G}\chi |D|\,|z_1-1|\dd\omega
+ \le C\big(\sqrt{\lambda(1+t)}\|D\|_2+
+               \lambda(1+t)\|D\|_\infty\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We adapt the Riccati estimate of \cite[\S6]{folds}.
+With $b_1(i,\ell)$ a nonnegative current cutoff supported
+inside the covered patch and $|\partial_i b_1|\le C\sqrt{b_1}$,
+put $Y_2=\int_{\mathcal G} b_1 m\dd\omega$.
+The integral of $b_1 W_{\theta\theta}$ over the full
+current chart vanishes. The omitted part is rapid by
+Cauchy--Schwarz and coverage. Differentiating along
+the fixed material set, using $D_t b_1=-b_{1,i}W_\theta$,
+$u_i\le-c$, bounded $m$ and the field bounds, gives
+\[
+ Y_2'\ge c\int_{\mathcal G} b_1 m^2\dd\omega-C\lambda^2
+                  \ge c'Y_2^2-C\lambda^2 .
+\]
+Indeed the mixed term, cutoff term and $W_{ii}m^2$ term
+cost $C\lambda(\int b_1 m^2)^{1/2}$ before absorption.
+Initially $Y_2=O(\lambda^{8/7})$ by \eqref{trans}.
+Replace the initial weight times the area Jacobian
+by $b_1(J,\ell)$, since the initial finite difference
+slope is $O(\lambda^{4/7})$ and its integral over the
+whole angle circle is zero. The omitted area is rapid.
+Thus $Y_2\ge-C\lambda$ through $1/\lambda$, and
+$Y_2\le C\lambda$ there by the positive blowup comparison
+on the longer available interval. In particular
+$|\int_{\mathcal G} b_1 m\dd\omega|\le C\lambda$.
+
+Integrate the equation for $\log z_1$ against
+$\chi(J,\ell)$. In the $u_i m$ term replace $\chi(J,\ell)$
+by $\chi(i,\ell)$ at cost $C\lambda$. Indeed all good
+trajectories stay close to their labels, and on the
+relevant patch $|i-J|\le C|g(t)-\Psi(i,\ell)|$ with
+the $O(\lambda)$ norm proved in \S4. Apply the preceding
+estimate with $b_1=\chi|u_i|$. The two field terms also
+cost $C\lambda$. The initial integral of $-\log (j_0)_J$
+in the weighted measure is $O(\lambda^{8/7})$ by
+\eqref{trans} and the exact angular mean of $(j_0)_J$.
+Consequently
+\[
+ \left|\int_{\mathcal G}\chi\log z_1\dd\omega\right|
+                 \le C\lambda(1+t).
+\]
+
+At an integer node put
+$\xi=(X_a(x+h,J)-X_a(x,J))/h$. It is nonnegative and
+has integral $2\pi$ in $x$ at each $J,\ell$. On good starts
+$v^\theta=\xi$ up to rapid error. Thus
+\[
+ \int_{\mathcal G}\chi z_1\dd\omega
+   \le 2\pi\int\chi\dd J\dd\ell+\text{rapid error}
+   =\int_{\mathcal G}\chi\dd\omega+\text{rapid error}.
+\]
+Together with $\log z_1\le z_1-1$ this proves
+\eqref{ent}--\eqref{lost}. On $0<z_1\le2$ the entropy
+bounds a multiple of $(z_1-1)^2$ and above two it bounds
+a multiple of $|z_1-1|$, proving \eqref{loc}.
+\end{proof}
+
+\paragraph{A distributional derivative estimate.}
+At integer $1\le t\le1/\lambda$ let $D(\theta,i,\ell)$
+be supported strictly inside a smaller transiting rectangle,
+bounded in $C^1$ in angle and action by any fixed power
+of $\lambda^{-1}$. We claim
+\begin{equation}\label{der}
+ \left|\int \partial_i(g-G(H))D\dd\theta\dd i\dd\ell\right|
+   \le C\left(\sqrt{\lambda(1+t)}\|D\|_2+
+        \lambda(1+t)\|D\|_\infty\right)+\text{rapid error}.
+\end{equation}
+The constants in the rapid error can depend on that power.
+Crucially the derivative of $g$ on an exceptional set is
+never estimated in absolute value.
+
+First use layer integration as in \S5, now testing against
+$-\partial_i D$. The result for the $g$ derivative equals,
+up to rapid error,
+\[
+ \int \Psi_J(J,\ell)
+       D(\theta,b(t,\theta,J),\ell)\dd\theta\dd J\dd\ell.
+\]
+All formulas with $b$ here are restricted to retained momenta.
+Inserting the cutoff $\chi(J,\ell)$ equal to one on the
+test range with margins does not change the expression.
+We compare it to
+\begin{equation}\label{pull}
+ \int_{\mathcal G} \chi\,\Psi_J(J,\ell) D(\theta_t,i_t,\ell)
+                                  z_1\dd\omega ,
+\end{equation}
+where $(\theta_t,i_t)$ is the actual path. For fixed $J,\ell$
+put $f(x)=X_a(x,J)$ and $D_b(y)=D(y,b(t,y,J),\ell)$.
+The following exact identity uses only degree one,
+periodicity of $D_b$ and monotonicity for positivity,
+\[
+ \int_0^{2\pi}\frac1h\int_{f(x)}^{f(x+h)}D_b(y)\dd y\dd x
+       =\int_0^{2\pi}D_b(y)\dd y.
+\]
+Indeed a primitive evaluated at $f(x)$ increases by the
+right side under a whole turn. On $\mathcal G$ the inner
+integral divided by $h$ differs from
+$\xi D(\theta_t,i_t,\ell)$ by at most $\xi$ times a rapid
+bound by Lemmas~\ref{frame} and \ref{cover}, since these
+angular intervals have rapid length. Replace $\xi$ there
+by $v^\theta$ with rapid error. The omitted intervals,
+counted with weight $\chi/h$, have total length at most
+$C\lambda(1+t)$ by \eqref{lost}, since the total before
+omission is $2\pi\int\chi$ on the retained momenta.
+It follows that \eqref{pull} has error at most
+$C\lambda(1+t)\|D\|_\infty$ plus rapid error, with
+the possibly large factor $\xi$ on omitted starts
+already accounted for.
+
+Use \eqref{loc} to remove $z_1$ in \eqref{pull}. Replace
+$\Psi_J$ by $\partial_i G(H(i_t,\ell))$ at cost
+$C(\lambda^{4/7}+\lambda)\|D\|_2$ by \eqref{trans}
+and the phase norm estimate. Since $\chi=1$ on
+relevant starts by the margins and the complement of the
+current image has rapid volume, the remaining main term
+is the derivative pairing with $G(H)$. This proves
+\eqref{der}.
+
+\section{Detection of small spatial scales}
+
+For completeness we give the last contradiction with the
+packet estimates of \cite[\S7]{folds}. In the transiting
+range use $x=u(i,\ell)$ and let $\Theta(x,\ell,r')$
+be the outward angle at radius $r'\in I'$, with
+$\Theta_{r'}=x/w'>0$. For a fixed smooth nonzero nonnegative
+action cutoff $\psi(x,\ell)$ strictly inside this patch set
+\[
+ b[v_1]=\psi(x,\ell)\ind_{\{w>0\}}
+           v_1(r)/\Theta_r(x,\ell,r),\qquad
+ P_1(r')=\int_{-\infty}^{r'}v_1(a)\dd a .
+\]
+Use smooth $v_1$ supported inside $I'$ with zero integral
+and $C^1$ norm bounded by a fixed power of $\lambda^{-1}$.
+We obtain for sufficiently large integer $t\le1/\lambda$,
+using physical phase measure in the pairing,
+\begin{equation}\label{terminal}
+ \left|\int Q(t)S^0(t)b[v_1]\right|\le
+ \frac{C}{\lambda t}
+       \left[(\sqrt{\lambda t}+\lambda)\|P_1\|_2
+                     +\lambda t\|P_1\|_\infty\right]
+             +\text{rapid error}.
+\end{equation}
+Indeed at fixed current angle the earlier outward crossings
+obey $t x+\Theta(x,\ell,r')=\theta+2\pi m$.
+Thus the transported test is
+$-\psi\,\partial_x[P_1(r')]/(t+\Theta_x)$.
+Integrate by parts in $x$, with no boundary term on these
+components. The reciprocal denominator and its total first
+derivative are $O(1/t)$ by the uniform chart bounds on this
+regular range and $|\partial_x r'|\le Ct$. The volume
+factor has bounded first derivatives. Terms without a
+derivative on $Q$ cost $C\|P_1\|_2/t$ by the phase bound
+and comparison transport of the primitive. Apply \eqref{der}
+to the remaining term, changing variables back to $i$
+and absorbing smooth factors. After extracting $1/t$ the
+test has norms bounded by $C\|P_1\|_2,C\|P_1\|_\infty$
+and first derivatives of polynomial size. This proves
+\eqref{terminal}.
+
+Here are the remaining inputs from \cite[\S7]{folds}
+and \cite[\S\S7--8]{visits}. On the low momentum patch
+\eqref{material} holds for the packet with error at most
+$C\lambda t\|b[v_1]\|_{C^1}$, without the $\delta$ term.
+The functional
+\[
+ \int Z v_1\dd r'=\int Q(0)b[v_1]+
+    \int_0^\infty\!\!\int p(E^0)w B(s)S^0(s)b[v_1]\dd s
+\]
+is defined also without the integral constraint. Its
+source tail costs $C t^{-1/2}\|v_1\|_1$. By the weak
+vanishing established in \S5 and the initial phase
+estimate there is
+$Z=W_1 V/\lambda+o_{L^2(I')}(1)$ with $W_1$ independent
+of radius, bounded above and strictly bounded below by
+a positive constant. The dyadic extraction in
+\cite[\S7]{folds} therefore gives lengths
+$a\to0$, $a\ge c\lambda^{2/5}$, heights
+$a^{1/16}\le M\le C a^{-1/2}$ and sets of length
+$e$ with $M^2 e\ge a^{1/16}$, and packets as above
+satisfying
+\[
+ \int Z v_1\dd r'\ge M e,\qquad
+ \|v_1\|_{C^1}\le C/a,\quad \|v_1\|_1\le C e,\quad
+ \|P_1\|_2\le C a\sqrt e,\quad \|P_1\|_\infty\le C a .
+\]
+In particular the tests have the required polynomial bounds.
+That extraction uses only the third derivative bound for
+$V$, the weak limit, the norm on $I$ and the formula
+for $Z$. It convolves at dyadic lengths with a smooth
+kernel of integral one and zero first and second moments
+and tests at a height of a successive difference.
+
+Take the nearest integer $t$ to $a^{1+1/8}/(M\lambda)$
+and put $S=\lambda t$. Then $t\ge c\lambda^{-7/20}$,
+$S=o(1)$ and $S\asymp a^{1+1/8}/M$. The packet source
+estimate, \eqref{material} and \eqref{terminal} imply
+\[
+ M e\le C\left[\frac aS
+ ((\sqrt S+\lambda)\sqrt e+S)+S/a+t^{-1/2}e\right]
+                 +\text{rapid error}.
+\]
+After division by $M e$, the first contribution is
+$O(a^{-1/8}(\sqrt{S/e}+S/e))=o(1)$ because
+$S/e\le C a^{9/16}$. The second is
+$O(a^{1/8}/(M^2 e))=o(1)$ and the third
+$O(t^{-1/2}/M)=o(1)$. The divisor has a polynomial
+lower bound. This contradiction proves
+Theorem~\ref{power}.
+
+\paragraph{Scope.}
+The exponent is finite and is not optimized. Neither a
+common radius bound nor a late separation of two force
+shapes follows. The weighted estimate requires increasing
+gradient growth for observations closer to the initial
+force minimum. It does not exclude such observations
+for solutions with sufficiently large gradients.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{linear} \emph{Velocity folds at every late observation},
+December 2026 draft, \texttt{main.tex}.
+\bibitem{cost} \emph{A gradient cost for each return to a stellar
+force minimum}, December 2026 draft, \texttt{../main.tex}.
+\bibitem{braids} \emph{Force relaxation requires linear growth
+of velocity folds}, December 2026 draft, \texttt{recurrence/braids/paper/main.tex}.
+\bibitem{visits} \emph{How often can a star revisit its initial
+force?}, December 2026 draft, \texttt{recurrence/single\_orbit/visits/main.tex}.
+\bibitem{folds} \emph{A stellar force minimum that never recurs},
+December 2026 draft, \texttt{recurrence/single\_orbit/folds/main.tex}.
+\end{thebibliography}
+\end{document}

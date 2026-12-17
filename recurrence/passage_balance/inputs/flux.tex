@@ -1,0 +1,2507 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.98in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,mathrsfs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1C5463}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\color{ink}Crossing a stellar energy barrier}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\,d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\emergencystretch}{1.6em}\raggedbottom
+
+\newcommand{\Om}{\Omega}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+
+\newcommand{\TT}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\B}{\mathcal B}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\T}{\mathcal T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\lessp}{\lesssim_{\rm pol}}
+\newcommand{\sstar}{S_*}
+\hypersetup{pdftitle={Crossing a stellar energy barrier}}
+\begin{document}
+\begin{center}
+{\LARGE\color{ink}\bfseries Crossing a stellar energy barrier\par}
+\vspace{5pt}
+{\large Orbital harmonics, nonlinear transfer and bending of level curves\par}
+\vspace{4pt}
+{\small Research draft \quad $\cdot$ \quad December 2026}
+\end{center}
+\begin{abstract}
+For a spherical gravitational Vlasov--Poisson solution,
+suppose the spatial $L^2$ force error from a compact polytrope
+has root mean square size $N^{-3/2}$ up to logarithms.
+We derive a necessary condition for a particle to cross
+a fixed negative energy interval. On one time scale there
+must be many passages with a common feature. Their gravitational
+signal is already visible by free propagation of the actual
+law from times a little less than $\sqrt N$ earlier, and
+can likewise be recovered from later times. Averaged over longer
+delays the predictions are small.
+We identify the term of the nonlinear transport equation
+that must supply and then remove the signal. In the Fourier
+variable dual to orbital frequency, the necessary power
+occupies a sparse set of short intervals, with location and
+sign prescribed by the actual passage times. This gives
+confinement even for a slightly slower force rate when
+radial velocity variation has sublinear time growth in
+an averaged norm on shrinking momentum slices.
+We also localize both directions of propagation in the
+same small phase boxes. Escape requires a lower bound
+of order $N^{3/2}$ up to logarithms on the integrated
+absolute curvature of rescaled level curves, even
+allowing approximation in mean. We deduce a scalar
+criterion involving only a smoothed observation.
+The near prediction uses a maximal path
+bound from a companion manuscript. We also give a direct
+reconstruction with a power error on a wider range of
+delays, independent of that input. The critical force bound alone is not shown
+to imply confinement.
+\end{abstract}
+
+\section{Problem and main result}
+
+Consider a classical nonnegative spherical distribution
+$f$ of bounded height with compact support on bounded
+time intervals, evolving for $t\ge0$ by
+\[
+ \partial_t f+v\cdot\nabla_X f+F(t,r)\frac{X}{r}\cdot\nabla_v f=0,
+ \qquad F(t,r)=-\frac{4\pi}{r^2}\int_0^r
+                 z^2\int f(t,z,v)\dd v\dd z .
+\]
+Here $r=|X|$, $w=X\cdot v/r$ and $\ell=|X\times v|^2$.
+Use $X$ only for physical position. Write $\mathcal X$
+for $L^2(r^2\dd r)$, so the spatial force norm has
+an additional factor $\sqrt{4\pi}$. Fix the isotropic
+Lane--Emden star with no point mass
+\[
+ f_*=G(E),\quad G(E)=C_*(e_0-E)_+^k,\quad
+ E=|v|^2/2+U_*(r),\quad 1<k<7/2,\quad
+ F_*=-U_*',\quad U_*(\infty)=0 .
+\]
+Set $b=F-F_*$, $g=f-f_*$ and fix energy levels
+$e_0<e_1<e_2<e_3<e_4<0$. Suppose $E\le e_1$ on the
+support through a large time $A$. Let $t_*$ be the
+first time an occupied trajectory, including the support
+boundary, reaches $E=e_3$. Set $t_*=\infty$ if there
+is no such time. On $N=2^i A<t_*$, $i=0,1,\ldots$, use
+\[
+ I=I_N=[N,\min(2N,t_*)],\qquad
+ d=N^{-1/2},\qquad L=\log N .
+\]
+Our baseline force hypothesis, for fixed $C_0<\infty$, $q\ge0$, is
+\begin{equation}\label{rms}
+       D_I=\|b\|_{L^2(I;\mathcal X)}
+                   \le C_0 d^2 L^q .
+\end{equation}
+It is imposed through a possible first exit. We do not
+derive it from small initial data.
+
+The companion paper \cite{pw} reduces a possible exit to
+concentration at orbital index $|j|$ near $1/d$ on
+$\ell$ near $d^2$, and to a concentration in time
+frequency of the force. Its free comparison controls
+a broad window in the variable dual to stellar energy.
+Here we follow the contribution of each observed
+passage separately, in both time directions.
+The spatial variable along a level is the radial angle
+$\theta\in\TT=\R/(2\pi\mathbb Z)$, zero at pericenter.
+Use as transverse variable
+\[
+                  x=\Omega(E,\ell)
+\]
+the stellar radial frequency in radians per unit time.
+The dual variable $\xi$ below is conjugate to $x$
+and has units of time. The use of $x$ removes curvature
+from the free phase. We use the strict twist on the
+low momentum levels from \cite[Proposition 7]{pw}.
+
+For $\ell=d^2 z$ let $h(s,x,\theta,z)$ be $f(s)$ in
+these coordinates for the regular periodic levels
+$E\le e_4$, extended by zero elsewhere. In the ranges
+below $\ell$ is sufficiently small that the inverse
+$E(x,\ell)$ is single valued. Put
+\begin{equation}\label{transform}
+ \widehat h_j(s,\xi,z)=
+ \frac1{(2\pi)^{3/2}}\int_{\R\times\TT}
+       h(s,x,\theta,z)e^{-\ii(j\theta+\xi x)}
+                               \dd x\dd\theta .
+\end{equation}
+For $K>0$ and real $u$ define
+\begin{equation}\label{ray}
+ P_j(s,u;K)=
+  \int_{L^{-K}}^{L^K}\int_{|\xi-ju|\le L^K}
+           |\widehat h_j(s,\xi,z)|^2\dd\xi\dd z,\qquad
+ \mathcal J_K=\{j\in\mathbb Z:L^{-K}\le d|j|\le L^K\}.
+\end{equation}
+For free evolution, $\widehat h_j(s,\xi,z)$ translates
+toward decreasing $\xi$ for $j>0$. A mode with
+$\xi=j(t-s)$ at time $s$ therefore arrives at zero
+transverse frequency at time $t$.
+
+\begin{theorem}[A necessary pattern at escape]\label{main}
+For fixed data bounds, star, levels and $C_0,q$, there
+are $D,K>0$ such that for all sufficiently large $A$
+the following holds under \eqref{rms}. If $t_*<\infty$,
+then on one $I_N$ there exist at least $N L^{-K}$
+times $t_i$ separated by at least one. They belong to
+central passages of the exiting particle during the
+traversal of $[e_2,e_3]$. Write $m=d^{-1}L^{-D}$.
+For each such $i$,
+\begin{enumerate}
+\item there are $dL^{-K}\le r_i\le dL^K$ and
+$|\delta_i|\le dL^K$ with
+\begin{equation}\label{pulse}
+       |F(t_i+\delta_i,r_i)-F(t_i,r_i)|\ge dL^{-K}.
+\end{equation}
+\item both intervals $[t_i-2m,t_i-m]$, $[t_i+m,t_i+2m]$
+lie in $I_N$. On at least half of \emph{each} interval,
+at least $d^{-1}L^{-K}$ distinct positive integers
+$j\in\mathcal J_K$ satisfy
+\begin{equation}\label{individual}
+                     P_j(s,t_i-s;K)\ge d^2 L^{-K}.
+\end{equation}
+\end{enumerate}
+The same events require signed nonlinear transfer in
+both directions as specified in Theorem~\ref{nonlinear}.
+\end{theorem}
+
+Thus for each fixed $s,j$ the possible intervals in
+$\xi$ are separated by at least $|j|$ between centers,
+while their widths are only logarithmic. Among the
+frequencies of magnitude $|j|m$ each sign uses at
+most $O(m)$ intervals, a fraction $O(dL^{2K})$ of
+the available length. For each individual
+event the two signs of $j\xi$ occur at different
+times. Theorem~\ref{both} uses different events to
+put both signs in one small region at one time.
+Throughout, powers of $L$ are fixed before
+letting $A$ become large. The constants are per star.
+
+\paragraph{Three consequences for confinement.}
+Here an exit always means crossing the stated
+negative ceiling, even if the particle never becomes
+unbound. Theorems~\ref{gainthm}, \ref{bend} and
+\ref{scalar} give three tests preventing such a
+crossing for the entire future. Each allows
+$D_I\le C_0 N^{-1+\delta}$ for some fixed $\delta>0$
+when the respective additional bound saves a fixed
+power of $N$. All the averages use $\dd s/N$ and
+$\dd z=N\dd\ell$ on the indicated shrinking physical
+slices, without a further division by the width in $z$.
+\begin{itemize}
+\item Equation~\eqref{weakerV} tests total variation in
+physical radial velocity against the scale $N$.
+\item Equation~\eqref{bendhyp} tests the turning of
+the level curves at scale $N^{3/2}$. A count of
+tangencies suffices and is unchanged by free winding.
+\item Equation~\eqref{smoothsuff} tests a cubic expression
+in derivatives of a smoothed distribution against
+$N^3$. For a single plane wave the expression vanishes
+identically, regardless of frequency.
+\end{itemize}
+The force test and one additional test suffice.
+No such extra bound is inferred from initial
+smallness here. The direct reconstruction in
+Theorem~\ref{directthm} can be read separately.
+
+\paragraph{Proof dependencies.}
+We use the signed exterior estimate in \cite[\S2]{pw},
+rederived in Section~\ref{gain},
+and Lemmas 3--5 there for the fixed stellar potential.
+The latter include the maximal bound on actual paths,
+where the time-dependent force is measured in
+$L^2_t\mathcal X$. We reproduce the passage count needed
+for moving starting times. No earlier echo construction
+or spectral exclusion enters. Sections~\ref{profiles}
+and \ref{transfer} give the frequency localization and
+the sign of the nonlinear term separately.
+Section~\ref{direct} uses only the definitions, elementary
+stellar calculations and the proofs of \eqref{kernel},
+Lemma~\ref{bessel} and \eqref{exact}--\eqref{thetaw}
+in this paper. Theorems~\ref{both} and \ref{bend}
+combine the path comparison with an overlap argument
+and an estimate for level curves. They do not use the
+transfer identity as an assumption.
+
+\section{Selecting events and predicting their signal}\label{events}
+
+Write $U_c=U_*(0)$. A polynomial loss below means a
+factor $C L^a$ for some fixed finite $a$, denoted by
+$C_{\rm p}$ or implicit in $\lessp$. We keep track of
+the order of choice of the powers. No positive power
+of $d^{-1}$ is polynomial in this convention.
+
+\begin{lemma}[From work to samples]\label{eventslemma}
+If there is an exit, on one scale there are at least
+$N L^{-B}$ central events with times separated by at
+least one, radii $r_i$, offsets $\delta_i$ and bounds
+\eqref{pulse} with $K=B$, for some fixed $B$.
+\end{lemma}
+\begin{proof}
+Follow the exiting particle from its last $E=e_2$
+until $E=e_3$. Its stellar energy gain is the integral
+of $w b(t,r(t))$. Some scale has absolute signed work
+at least $L^{-4}$ on the intersection, since the dyadic
+sum of $(\log N)^{-4}$ tends to zero as $A\to\infty$.
+The estimate of \cite[\S2]{pw} with static comparison
+$F_*$ bounds the work outside a smooth central cutoff,
+one below $R_0=dL^{B_0}$ and zero above $2R_0$, by
+\[
+ C N (D_I/\sqrt N)^{3/4} R_0^{-1/4}
+                 \le C L^{3q/4-B_0/4}.
+\]
+Here $B_0>3q+24$ is fixed. Below $R_1=dL^{-B_0}$
+the absolute work costs $C N R_1^2$. Indeed the
+regular central force is $O(r)$ and the traversing
+particle has speed bounded below there.
+
+For clarity, in a fixed small ball
+$(r^2)''=2|v|^2+2r F$ is bounded below by a positive
+constant on the traversal. Each connected visit
+inside $2R_0$ has length at most $C R_0$, and between
+two visits the particle must leave the fixed small
+ball. Hence there are boundedly many visits per unit
+time. Two partial visits at the ends cost $O(R_0^2)$.
+On each full visit the work of any static radial field
+with the retained cutoff is zero by evaluating its
+spatial primitive at equal radii. This also holds
+through zero angular momentum by absolute continuity
+of $r$. Subtract the field at closest approach $t_i$
+on this visit. Its remaining cost is bounded by
+$C R_0$ times
+\[
+ \max_{t\ {\rm in\ visit},\ R_1\le r\le2R_0}
+                          |F(t,r)-F(t_i,r)|.
+\]
+These maxima are at most $C R_0$. Their sum times
+$C R_0$ must exceed $L^{-4}/2$. Those below
+$d L^{-B_0-6}$ are insufficient even in aggregate.
+Thus at least $cNL^{-4-2B_0}$ visits remain. Thin by
+a bounded factor for unit separation, take maximizing
+radii and times $t_i+\delta_i$, and enlarge $B$.
+\end{proof}
+
+\paragraph{A prediction depending on the law at time $s$.}
+From now on fix the list in Lemma~\ref{eventslemma}.
+We use the phase measure
+\[
+ \dd\mu=d^{-2}\dd r\dd w\dd\ell
+       =\frac{\dd x\dd\theta\dd z}{x|\Omega_E|}.
+\]
+True and stellar flows preserve it. Only labels with
+$z$ in $[L^{-P},L^P]$ and $E-U_c\ge L^{-P}$ will be
+retained, for a large fixed $P$ chosen below.
+Use a smooth cutoff $\alpha(E,z)$ with this support
+and $E\le e_4$, equal to one for $2L^{-P}\le z\le
+L^P/2$, $E-U_c\ge 2L^{-P}$ and $E\le e_3$. Its
+first derivatives cost only polynomial factors.
+Let $\psi_i$ be a smooth approximation to the indicator
+of $r\le r_i$, with values in $[0,1]$, made as a
+function of $r^2/d^2$ with a transition of width
+$L^{-P}$ there. Write $\psi_i(x,\theta,z)$ for its
+expression on the stellar orbit. Define
+\begin{align}
+ K_i(x,\theta,z)
+    &:= d^{-1}\alpha(E,z)
+   \big[\psi_i(x,\theta+x\delta_i,z)-\psi_i(x,\theta,z)\big],
+                                                 \label{sensor}\\
+ A_i(s)&:=\int f(s) K_i\big(x,\theta+x(t_i-s),z\big)\dd\mu .
+                                                 \label{prediction}
+\end{align}
+In \eqref{prediction}, $f(s)$ denotes the actual distribution
+at the phase point of integration. The same expression with
+$g(s)$ in place of $f(s)$ is identical, by zero angular mean.
+The factor $d^{-1}$ together with $\mu$ normalizes by
+$d^3$. This is a prediction of the change in enclosed mass
+using just the stellar evolution from $s$.
+
+Put
+\[
+             a_i=-\frac{r_i^2}{4\pi^2 d^3}
+                      \big(F(t_i+\delta_i,r_i)-F(t_i,r_i)\big).
+\]
+The ball formula and spherical phase volume
+$4\pi^2\dd r\dd w\dd\ell$ give the exact normalized
+enclosed mass difference. In particular
+$|a_i|\ge L^{-b_0}$ for a fixed $b_0>3B$ and large $N$.
+
+\paragraph{Uniform chart bounds.}
+On the chosen labels and a fixed enlargement of the
+energy margins, $x\asymp1$, $-\Omega_E\asymp1$ and
+the first two derivatives of $x$ in energy cost
+$C_{\rm p}$. These assertions follow from the period
+calculation in \cite[Lemma 3 and Proposition 7]{pw}.
+For the second derivative, the divided difference
+$D[\alpha_1,s_1,\beta_1]$ of $D(s_1)=2s_1 U_*(\sqrt{s_1})$
+at squared turns $\alpha_1,\beta_1$ is a simplex
+average of $D''$. The star has bounded $D''''$ on
+this disk since its density has exponent $k+3/2>2$
+at the surface, and it is smooth in $s_1$ at zero.
+The turns are separated by at least $c L^{-P}$ so the
+first two implicit derivatives cost polynomial factors.
+The same first derivative bounds hold for $E$ and
+$\Omega$ as functions of the complementary chart variables
+where used. In particular $r$ as a function of $E,\theta$
+at fixed $\ell$ has first derivatives bounded by $C_{\rm p}$.
+
+We record the stronger local bounds for \eqref{sensor}.
+For some $C_{\rm p}$, the support lies in
+$\operatorname{dist}(\theta,2\pi\mathbb Z)\le C_{\rm p} d$,
+and on the whole chart
+\begin{equation}\label{kernel}
+ |K_i|+|\partial_x K_i|\le C_{\rm p}/d,\qquad
+               |\partial_\theta K_i|\le C_{\rm p}/d^2 .
+\end{equation}
+The support bound follows by the stellar radial travel
+time from the inner turn to radius $C d L^B$ and the
+bound on $\delta_i$. For the derivatives use
+$S=r^2/d^2$, $Y=rw/d$ and $\phi=\theta/d$ near that
+turn. In the new coordinates
+\[
+       S_\phi=2Y/x,\qquad
+       Y_\phi=(2E-D'(d^2S))/x,\qquad
+       Y(0)=0,\quad S(0)=\alpha_1/d^2 .
+\]
+Both $S(0)$ and its energy derivative cost $C_{\rm p}$
+since $\alpha_1\lessp\ell$ and
+$|\partial_E\alpha_1|\lessp\alpha_1$ by the root equation.
+For $|\phi|\le C_{\rm p}$ the second equation bounds $Y$
+by a polynomial and hence also $S$. In the differentiated
+system the coefficient from $D''$ carries $d^2$.
+After integrating twice one can absorb
+$C_{\rm p}d^2\sup|\partial_E S|$ into the left side.
+This gives polynomial bounds for the first derivatives
+in $x,\phi$, including the shift $x\delta_i/d$.
+It proves \eqref{kernel} without an exponential loss
+from the length of the rescaled interval.
+
+\section{The true paths at the shorter delay}\label{near}
+
+\begin{lemma}[Two-sided prediction]\label{nearlemma}
+Fix any $R>0$. One can choose $P$ and then $D$ sufficiently
+large, independently of the observed values, so that for
+$m=d^{-1}L^{-D}$,
+\begin{equation}\label{nearmean}
+ \frac1{Nm}\sum_i \int_{m\le |t_i-s|\le 2m}
+                         |A_i(s)-a_i|\dd s\le L^{-R}.
+\end{equation}
+Omit events within $4m$ of the boundary of $I$.
+\end{lemma}
+
+\begin{proof}
+We give the details since an estimate on the total
+volume of exceptional particles alone loses too much.
+Use a grid of anchors $s$ spaced by $4m$. For each
+anchor look forward up to $3m$, counting the events
+with $t_i-s\in[m,2m]$. Allow also their shifted times
+$t_i+\delta_i$ in the comparison. The intervals can
+be clipped at the ends of $I$. The backward case is
+identical by time reversal with velocity reversal.
+All estimates will be uniform in the grid shift.
+For one sign it suffices to get the sum of absolute
+errors over this grid below $N L^{-R}/10$, since
+integration over the shift covers the required anchors.
+
+In either motion the ball of radius $r_i$ can meet
+occupied labels only for $z\le C L^{2B}$. The force
+and speed bounds here and below follow from height
+and the fixed negative ceiling. Use only $z\ge 2L^{-P}$
+at first. The lower strip left out at any observation,
+including the transition of the cutoff, has normalized
+mass at most $C L^{B-P}$ by the speed bound in
+$\dd r\dd w\dd\ell$. For either of the true mass
+measurements, replacing the sharp ball by $\psi_i$
+costs at most $C L^{2B-P/2}$ by bounded density and
+the transition width in squared radius.
+
+We may also insert $\alpha$ on the labels at the
+anchor in the actual measurement. To see this, the
+absolute change in stellar energy on any segment of
+length at most $3m$ with bounded speed is at most
+\begin{equation}\label{crude}
+ C(1+3m)d^4+
+ C\big((1+3m)(1+|\log d|)\big)^{2/3}D_I^{2/3}.
+\end{equation}
+Indeed $|b|\le C\min(r,r^{-2/3}\|b(t)\|_{\mathcal X}^{2/3})$
+by the radial Lipschitz bound. On a unit interval
+$\int_{r\le a}|w|\dd t\le Ca$. Each Cartesian component
+satisfies $X_j''=-a(t) X_j$, $0\le a(t)\le C$, so
+its consecutive zeros are uniformly separated by
+the interval Poincar\'e inequality unless it vanishes
+identically. Between its zeros its derivative is
+monotone. Its variation restricted to $|X_j|\le a$
+is therefore $O(a)$, giving the asserted bound after
+summation. Split below $d^2$ and use H\"older above,
+with $\int_{r\ge d^2}|w|^{3/2}/r\dd t\le C(1+|\log d|)$
+per unit interval. This proves \eqref{crude}, smaller
+than every fixed inverse log power. Omitted low-energy
+particles have speed $O(L^{-P/2})$ at observation, for
+cost $C L^{3B-3P/2}$. The occupied energy ceiling at
+the anchor is $e_3$. Choose $P$ so that all these
+errors sum to at most $N L^{-R-2}$.
+The labels in use stay in the enlarged regular band
+of \cite[Lemmas 3--5]{pw}. This holds also for any
+unoccupied labels included in a volume bound by taking
+a fixed enlargement of $e_4$ below zero and applying
+\eqref{crude} by continuation. The momentum band in
+those lemmas may be enlarged by a fixed log power by
+increasing their outer radius exponent.
+
+For a subinterval $V$ of the grid block of length
+$1\le v\le 3m$, put
+\[
+ f_V=\big(\|b\|_{L^2(V;\mathcal X)}^2+d^{40}v\big)^{1/2},
+ \qquad \Gamma_V=v^{1/2} f_V/d^2 .
+\]
+The maximal path estimate \cite[Lemma 5]{pw}, with
+$L$ there at most $C(L+L^q)$ here, gives
+\[
+ \left\|\sup_{t\in V}|E_t-E_a|\right\|_{L^1(\mu)}
+        \lessp d^{-1/2} f_V(1+\Gamma_V)
+\]
+where $a$ is the initial end. Its polynomial estimates
+apply at the present fixed logarithmic widths. In that
+proof the comparison potential is now exactly the star,
+and $d$ is smaller than every fixed inverse logarithm.
+Using $\dot\theta=\Omega+b\partial_w\theta$,
+$|\partial_w\theta|\lessp1$ and
+$\|b(t,r)\|_{L^1(\mu)}\lessp d^{-1/2}\|b(t)\|_{\mathcal X}$
+on the band, Markov's inequality bounds the volume $M_V$
+of labels ever exceeding $dL^{-H}$ in energy difference
+or angular prediction error from $a$ by
+\begin{equation}\label{bad}
+             M_V\lessp L^H v d^{-3/2}f_V(1+\Gamma_V).
+\end{equation}
+Here $H$ is chosen before $D$. The free angle in this
+test is $\theta_a+(t-a)x_a$. On labels good for a
+whole block, the actual and frozen radii differ by
+at most $C_{\rm p}d L^{-H}$ at either reading. The
+changed value of $\psi_i$ is bounded by $C_{\rm p} L^{-H}$
+and is supported at frozen radii $O(dL^B)$. By volume
+preservation and bounded speed the normalized mass
+error is at most $C_{\rm p} L^{-H}$ per reading.
+Choose $H$ large in terms of $P,B,R$.
+
+On bad labels include both true and frozen contributions.
+For a subinterval of length $v$ a visit at a sampled
+time $t$ by a good label requires
+\[
+       {\rm dist}(\theta_a+(t-a)x_a,2\pi\mathbb Z)
+                                        \le C_{\rm p}d .
+\]
+The count $Q_V$ of these frozen tests has
+$\|Q_V\|_{L^2(\mu)}\lessp (vd)^{1/2}$. In fact there
+are boundedly many readings per unit, each costing
+$O(C_{\rm p}d)$ in volume. For separation $\Delta\ge1$
+two hits require $\Delta x_a$ within $C_{\rm p}d$ of
+$2\pi\mathbb Z$. The sum of the admissible $x_a$ lengths
+is at most $C_{\rm p} d$ by counting periods, and there
+is also an angular factor $C_{\rm p} d$. Use the bounded
+chart density and $vd\le1$ to sum. This argument applies
+to all labels for the completely frozen readings.
+
+Bisect the blocks down to lengths in $[1,2)$. For
+convenience extend the shorter end blocks to length
+$3m$ with the stellar flow and zero error force
+beyond $I$, or discard anchors whose full time interval
+does not fit, as their events were omitted. At each
+common length $v$, summing \eqref{bad} and using
+$\sum_V f_V^2\lessp d^4$ gives
+\[
+            \frac vN\sum_V M_V
+                   \lessp (vd)^{3/2}+(vd)^{5/2}.
+\]
+The fixed power $L^H$ is now absorbed. Count the
+frozen visits of top bad labels directly by
+Cauchy--Schwarz. For their actual visits, pass only
+the still bad labels to each child. The count there
+on newly good labels is bounded by $Q_{\rm child}$
+paired with the indicator of the parent bad set.
+The normalized error summed and divided by $N$ at
+a parent length $v$ is bounded by
+\[
+       C_{\rm p}d(vd)^{1/2}\sum_V\sqrt{M_V}
+             \le C_{\rm p} (vd)^{1/4}.
+\]
+Here $1/(Nd)=d$ comes from the ball normalization.
+This also bounds the frozen contribution at the top.
+At terminal length the remaining bad labels cost at
+most $C_{\rm p}dN d^{3/2}$. In all, the exceptional
+error is $\lessp (md)^{1/4}+d^{1/2}$.
+No polynomial factor depends on $D$ since all the
+estimates hold up to $1/d$. Choose $D$ sufficiently
+large and integrate the grid shift. This proves
+\eqref{nearmean}.
+\end{proof}
+
+\section{Where the power must lie}\label{profiles}
+
+We establish the localization with the exact linear
+phase $jx(t_i-s)$. The estimate will hold for every
+anchor, irrespective of how the law there was produced.
+
+\begin{lemma}[Separated sample times]\label{bessel}
+Fix $P$ as above. For any $R'>0$ there is $J>0$ and
+a decomposition for each $s$
+\begin{equation}\label{split}
+ A_i(s)=\sum_{j\in\mathcal J_J} c_{ij}(s)+e_i(s),
+                 \qquad |e_i(s)|\le L^{-R'} .
+\end{equation}
+For every collection of unit-separated times,
+\begin{equation}\label{bessel0}
+   \sum_{i,j}|c_{ij}(s)|^2\lessp 1,\qquad
+     \sum_i |A_i(s)-e_i(s)|^2\lessp d^{-1}.
+\end{equation}
+Moreover for any $R''>0$ there exist $K_1\ge J$ and
+coefficients $c^0_{ij}$ such that
+\begin{equation}\label{bessel1}
+ \sum_{i,j}|c_{ij}-c^0_{ij}|^2\le L^{-R''},
+ \qquad |c^0_{ij}(s)|^2\le C_{\rm p} P_j(s,t_i-s;K_1).
+\end{equation}
+The coefficients can be chosen conjugate under $j\mapsto-j$.
+\end{lemma}
+\begin{proof}
+Use angular convolution with a real even multiplier
+$\chi(j a)$, with $\chi$ smooth, one for $|j a|\le1/2$
+and zero for $|j a|\ge1$. Choose two widths
+$a_-=d L^{-J_0}$ and $a_+=d L^{J_0}$. Take their
+difference, with the narrow convolution first. The
+periodized kernels have bounded $L^1$ norm, first
+absolute moment $O(a)$ and derivative $L^1$ norm
+$O(1/a)$ by rescaling their Schwartz inverse transforms.
+
+The narrower smoothing changes $A_i$ by at most
+$C_{\rm p} a_-/d$ since the $L^1_\theta$ derivative
+of $K_i$ costs $C_{\rm p}/d$ by \eqref{kernel}.
+For the broader smoothing put the convolution on
+the law. Its angular derivative is bounded by $C/a_+$.
+Transfer the angular difference of \eqref{sensor} to
+that law. The remaining normalized ball kernel has
+$L^1(\mu)$ norm bounded by $C_{\rm p}$. Thus the
+broadly smoothed term costs at most $C_{\rm p}d/a_+$.
+Choose $J_0$ large for $R'$ and put $J=J_0+1$.
+This proves the truncation in \eqref{split}.
+
+Denote by $h_j$ the angular coefficient before
+Fourier transformation in $x$. For the retained
+frequencies,
+\[
+ c_{ij}=\int h_j(s,x,z)\,a_{ij}(x,z)
+                       e^{-\ii j x(t_i-s)}\dd x\dd z .
+\]
+Here $a_{ij}$ includes the multiplier difference,
+the angular integral of $K_i e^{\ii j\theta}$
+and $1/(x|\Omega_E|)$. The bounds \eqref{kernel}
+imply
+\[
+       \int\|a_{ij}(\cdot,z)\|_{H^1(\R)}^2\dd z\lessp1 .
+\]
+In particular the $\theta$ shift in \eqref{sensor}
+has already been differentiated with $\delta_i$
+fixed. The supports are interior in $x$ by the
+energy cutoffs. Set $u_i=t_i-s$. With the unitary
+Fourier convention, Cauchy--Schwarz gives
+\begin{equation}\label{weight}
+ |c_{ij}|^2\le C_{\rm p}
+  \int_{L^{-P}}^{L^P}\int_\R
+      \frac{|\widehat h_j(s,\xi,z)|^2}{1+|\xi-ju_i|^2}
+                                                   \dd\xi\dd z .
+\end{equation}
+Indeed the dual factor is the Fourier transform of
+$a_{ij}$ at $ju_i-\xi$ with the reciprocal weight.
+At fixed $j,s$ the centers $ju_i$ are separated by
+at least $|j|\ge1$. The sum of the weights is bounded
+uniformly. Sum in $j$ by Parseval and use height and
+the polynomial momentum range. This proves the first
+bound in \eqref{bessel0}. The second follows by
+Cauchy--Schwarz over at most $C_{\rm p}/d$ harmonics.
+
+Take $c^0_{ij}$ by retaining $|\xi-ju_i|\le L^{K_1}$
+inside the Fourier pairing. For the discarded part
+the sum of weights is $O(L^{-K_1})$, by summing inverse
+squares beyond this distance. This proves both estimates
+in \eqref{bessel1} with $K_1$ chosen large after $R''$.
+All operations respect conjugacy.
+\end{proof}
+
+\begin{proof}[Proof of the spectral assertion of Theorem~\ref{main}]
+Use $R>10(B+b_0+1)$ in Lemma~\ref{nearlemma} and
+$R'>R$ in Lemma~\ref{bessel}. Discard the few boundary
+events, and write $n$ for the remaining number,
+$n\ge N L^{-B}/2$ for large $N$. Give each sign of
+the near intervals the probability measure
+$(nm)^{-1}\sum_i\dd s$ restricted to that sign.
+By \eqref{nearmean} the probability of
+$|A_i(s)-a_i|>|a_i|/8$ tends to zero. By
+\eqref{bessel0}, the expectation of
+$\sum_j|c_{ij}|^2$ is at most $C_{\rm p}/m\lessp d$.
+By \eqref{bessel1}, the expectation of
+$|\sum_j(c_{ij}-c^0_{ij})|^2$ is bounded by
+\[
+            C L^{B+J-R''}/(dm).
+\]
+Choose $R''$ sufficiently large after $D,J$.
+By Markov's inequality and \eqref{split}, except
+on a set of probability tending to zero there is
+a fixed $C_1$ such that
+\begin{equation}\label{cohere}
+  \operatorname{sgn}(a_i)\sum_{j>0}\Re c^0_{ij}(s)
+        \ge L^{-b_0}/4,\qquad
+                \sum_j |c^0_{ij}(s)|^2\le d L^{C_1}.
+\end{equation}
+For the second assertion use the same expectation
+bound also on the individual errors. The contribution
+to the first sum of terms with signed real part
+less than $dL^{-C_2}$ is at most $C L^{J-C_2}$
+for fixed $C_2$ sufficiently large. Cauchy--Schwarz
+therefore requires at least $c d^{-1}L^{-2b_0-C_1}$
+positive harmonics with signed real part at least
+$d L^{-C_2}$. Apply \eqref{bessel1}. Discarding
+$o(n)$ events makes these statements true for at
+least half the times in each sign interval for
+each retained event. Increase $K$ to cover the
+fixed exponents. The original frequency indices
+still satisfy the narrower bounds with $J$,
+independent of this last enlargement.
+\end{proof}
+
+\paragraph{The longer delay.}
+There is a fixed $D'>0$ such that with
+$M=d^{-1}L^{D'}$ we have for both signs
+\begin{equation}\label{far}
+ \frac1{n M}\sum_i\int_{M\le \pm(t_i-s)\le 2M}
+                    |A_i(s)|^2\dd s=o(L^{-2b_0}).
+\end{equation}
+Omit events within $4M$ of either boundary of $I$.
+This removes only $O(M+1)=o(n)$ events.
+The contribution of the retained sum in \eqref{split}
+is at most $C_{\rm p}N/(nMd)$ by \eqref{bessel0},
+and the truncation costs at most $2L^{-2R'}$.
+No constant in that lemma depends on $D'$. Choose
+$D'$ large enough. The proof uses the law at a
+common anchor for all sample times. An arbitrary
+new law for each sample would invalidate it.
+
+
+\section{What the nonlinear equation must supply}\label{transfer}
+
+Use the untruncated sensor \eqref{sensor}. For $u=t_i-s$ set
+\begin{equation}\label{flux}
+ \mathcal C_i(s)=u\int b(s,r)\,g(s)\,w\Omega_E\,
+                  (\partial_\theta K_i)(x,\theta+xu,z)
+                                                    \dd\mu .
+\end{equation}
+This is a signed integral of a product of the field
+and the phase perturbation. The prefactor is the
+remaining propagation time, with its sign. For $v>0$
+put
+\[
+ \lambda(v)=\frac{1}{mM}\int_m^{2m}\int_M^{2M}
+                     \ind_{\{a\le v\le b'\}}\dd b'\dd a .
+\]
+It vanishes outside $[m,2M]$ and equals one on
+$[2m,M]$.
+
+\begin{theorem}[Transfer on both sides of a passage]\label{nonlinear}
+Under the assumptions of Theorem~\ref{main} with an exit,
+the sample list may be chosen so that at every selected event
+\begin{equation}\label{twosigns}
+ \left|\int_0^\infty\lambda(v)\mathcal C_i(t_i-v)\dd v-a_i\right|
+             \le |a_i|/2,\qquad
+ \left|\int_0^\infty\lambda(v)\mathcal C_i(t_i+v)\dd v+a_i\right|
+             \le |a_i|/2 .
+\end{equation}
+All times used are inside the same $I_N$. In particular
+the source in the equation linearized about the star
+cannot alone account for the required transfer.
+\end{theorem}
+
+\begin{proof}
+The test inside \eqref{prediction} solves the homogeneous
+adjoint equation for the stellar trajectories as $s$ varies.
+In the actual equation differentiate in the weak form.
+Since the differential of $x$ in radial velocity is
+$w\Omega_E$ at fixed $r,\ell$, one gets
+\begin{align}
+ A_i'(s)
+ &=\int b f\,\big[
+       w\Omega_E \partial_x K_i+
+       (\partial_w\theta+u w\Omega_E)\partial_\theta K_i
+                      \big](x,\theta+xu,z)\dd\mu \notag\\
+ &=\mathcal C_i(s)+\mathcal L_i(s)+\mathcal E_i(s).
+                                                    \label{exact}
+\end{align}
+In the first line the prefactors outside the kernel
+derivatives are evaluated at the original phase point.
+The entire $f_*$ term can be integrated by parts at
+fixed $r,\ell$ before resolving the derivatives. This
+gives
+\[
+ \mathcal L_i(s)=-\int b(s,r) w G'(E)
+                         K_i(x,\theta+xu,z)\dd\mu .
+\]
+The remainder $\mathcal E_i$ consists of the two terms
+without $u$ with $g$ in place of $f$. The sign of
+$\mathcal L_i$ follows from the $w$ divergence and
+does not depend on which side of $t_i$ is used.
+The smooth energy and momentum cutoffs are included
+in all the differentiations.
+
+We verify the smallness needed for integrated errors.
+Throughout the cut chart $r\ge c d L^{-P/2}$, so
+\begin{align}
+ \|b\|_{L^1(\mu)}&\lessp d^{-1/2}\|b\|_{\mathcal X},
+   &\|r b\|_{L^2(\mu)}&\lessp\|b\|_{\mathcal X}.       \label{pull}
+\end{align}
+These are radial Cauchy--Schwarz and the bounded
+$w$ range. Each $s$ belongs to the tested intervals
+of at most $C M$ events. Therefore the sum over
+events, divided by $N$, of the integrals over
+$|t_i-s|\le2M$ of $|\mathcal L_i|$ and of the
+absolute $\partial_x K_i$ term is at most
+\[
+ C_{\rm p}\frac{M}{N} d^{-3/2}\sqrt N D_I
+                                         \lessp d^{1/2}.
+\]
+
+For the other term we need
+\begin{equation}\label{thetaw}
+                   |\partial_w\theta|\lessp r .
+\end{equation}
+Away from angles within a small inverse logarithmic
+distance of pericenter, $r$ is bounded below by an
+inverse logarithm by the turn formula in \cite[Lemma 3]{pw}.
+Use the angle derivative there. Close to pericenter,
+use the coordinates $(r^2,y=rw,E)$ and the local
+signed return time to $y=0$. Along the stellar flow
+$\dot y=2E-D'(r^2)$, which at the inner turn is
+bounded below by an inverse logarithm. On a sufficiently
+small inverse logarithmic time interval it stays so
+by bounded first derivatives. If $\tau$ is the signed
+time back to this section, then $|\tau|\lessp |y|$.
+At fixed $r^2,y$, the partial derivative of the
+flow's $y$ coordinate with respect to initial energy
+at time $\tau$ is $O(|\tau|)$ by the differentiated
+flow equations on bounded times. Implicit differentiation
+thus gives $|\partial_E\tau|\lessp |y|$ and
+$|\partial_y\tau|\lessp1$. Multiplication by the frequency
+has the same estimates for the lifted angle since
+$\ell=2Er^2-D(r^2)-y^2$ and the first derivatives
+of frequency cost polynomial factors. Taking the
+radial velocity derivative gives \eqref{thetaw}.
+
+At fixed $s$ the sum of the angular support indicators
+in \eqref{kernel}, shifted by $xu$, over $|u|\le2M$
+has $L^2(\mu)$ norm at most
+$C_{\rm p}(Md+(Md)^2)^{1/2}\lessp1$ by the same pair
+count as in Lemma~\ref{nearlemma}. This estimate
+also holds for the longer intervals since $Md=L^{D'}$.
+Consequently the cost for the $\partial_w\theta$ term
+after division by $N$ is at most
+\[
+          C_{\rm p}\frac{d^{-2}}{N}\sqrt N D_I
+                                                   \lessp d .
+\]
+In particular the errors in \eqref{exact} are negligible
+in summed absolute integral even after dividing instead
+by $n\ge cN L^{-B}$.
+
+For the earlier side, averaging
+$A_i(t_i-a)-A_i(t_i-b')$ over $a\in[m,2m]$ and
+$b'\in[M,2M]$ gives the weighted derivative integral
+by Fubini. On the later side average
+$A_i(t_i+b')-A_i(t_i+a)$. Equations \eqref{nearmean}
+and \eqref{far} give errors $o(L^{-b_0})$ in mean
+absolute value over $i$ relative to $a_i$ and $-a_i$,
+respectively. Insert the bounds for the other terms
+in \eqref{exact}. Discard $o(n)$ events using Markov's
+inequality, retaining also the spectral assertion.
+Enlarge $K$ in Theorem~\ref{main} if necessary.
+\end{proof}
+
+The signed identities keep a definite component even
+after selecting only events with one common sign of
+$a_i$, at a loss of at most half the list. In particular
+on that sublist the signed sum of the earlier transfers
+has size at least $cN L^{-B-b_0}$. Simply bounding the
+two factors in \eqref{flux} separately does not give
+a contradiction. The same count and \eqref{pull} with
+$\|b\|_{L^2(\mu)}\lessp d^{-1}\|b\|_{\mathcal X}$
+give only
+\[
+       \frac1N\sum_i\int_{|u|\le 2M}|\mathcal C_i(s)|\dd s
+       \lessp \frac{M d^{-3}}{N}\sqrt N D_I
+       \lessp d^{-1}.
+\]
+The factor $u$ is essential. Treating the expression
+as another lower order term in \eqref{exact} would
+lose a power of $N$.
+
+
+\section{A direct estimate with a power error}\label{direct}
+
+There is a version of the transfer identity independent
+of the maximal path estimate. The time range is wider.
+We include it both to isolate the nonlinear term without
+that dependency and to obtain a quantitative error for
+arbitrary readings, including ones unrelated to an exit.
+
+\begin{theorem}[Direct reconstruction of mass changes]\label{directthm}
+Fix $0<\rho<1/6$. There are $a,c,\sigma>0$ depending
+only on the fixed bounds and $\rho$ with the following
+property. On any $I\subset[N,2N]$ with the original
+height and support ceiling $E\le e_3$, assume
+\[
+                D_I\le d^{2-\sigma},\qquad d=N^{-1/2}.
+\]
+Use any unit-separated sample times at distance at
+least $3M_0$ from the ends of $I$, with
+\[
+ m_0=d^{-2/3+\rho},\qquad M_0=d^{-1-\rho},
+ \qquad d\,L^{-B}\le r_i\le d\,L^B,\quad
+                   |\delta_i|\le d L^B
+\]
+for fixed $B$. Use $a_i$ as before and \eqref{sensor}
+with $L^{-P}$ replaced by $\eta=d^a$ throughout the
+cutoffs, including the width of the transition in
+squared radius. Define $\mathcal C_i$ by \eqref{flux}
+with these cutoffs, and put
+\[
+       \Lambda(v)=\ind_{\{v\ge m_0\}}
+                    \min\{1,(2M_0-v)_+/M_0\}.
+\]
+For each $\nu=1,-1$ the actual observations satisfy
+\begin{equation}\label{directconclusion}
+ \frac1N\sum_i
+   \left|a_i-\nu\int_0^\infty
+            \Lambda(v)\mathcal C_i(t_i-\nu v)\dd v\right|
+                              \le C d^c .
+\end{equation}
+The estimates are absolute after integrating in the
+delay for each reading. The normalization is by $N$,
+even for a short or sparse experiment.
+\end{theorem}
+
+\begin{proof}
+In this proof $C_\eta$ denotes $C\eta^{-b}$ for a
+fixed finite $b$ allowed to increase finitely many
+times. All exponents $b$ may be chosen independently
+of $a,\sigma$ for these parameters sufficiently small.
+Fixed powers of $L$ are eventually smaller than any
+fixed positive power of $\eta^{-1}$.
+
+\paragraph{Geometry used here.}
+For completeness we justify the chart bounds directly
+in the stellar case. With $s_1=r^2$, $y=rw$,
+$D(s_1)=2s_1 U_*(r)$, and $m_*(r)$ the stellar mass
+inside $r$, one has
+\[
+ \dot s_1=2y,\quad \dot y=2E-D'(s_1),\quad
+ y^2=2Es_1-D(s_1)-\ell,\quad
+ D''=2\pi\rho_*(r)+m_*(r)/(2r^3).
+\]
+On the compact radial disk for energies up to $e_4$,
+$D''$ is bounded above and below by positive constants
+and $D'''$ is strictly negative with a uniform margin.
+Indeed $\rho_*$ is a constant times
+$(e_0-U_*)_+^{k+3/2}$, decreasing in the interior
+with strictly negative derivative in $s_1$ at zero
+by the radial Poisson equation. The derivative of
+the mean density is strictly negative also through
+and beyond the surface. The regularity of $D''''$
+was discussed in Section~\ref{events}.
+
+At the squared turning points $\alpha_1<\beta_1$ write
+$Q(s_1)=D[\alpha_1,s_1,\beta_1]$ for the second
+divided difference. Then $y^2=(s_1-\alpha_1)
+(\beta_1-s_1)Q(s_1)$ and
+\[
+ \ell=\alpha_1\beta_1D[0,\alpha_1,\beta_1],\quad
+ \frac{2\pi}{x}=\int_0^\pi
+    Q(\alpha_1+(\beta_1-\alpha_1)\sin^2(v/2))^{-1/2}\dd v .
+\]
+The first formula follows by eliminating $E$, the
+second by separating $\dot s_1$. The divided difference
+is the simplex integral of $D''$ at convex combinations
+of its three arguments, hence uniformly positive and
+bounded with bounded first two turn derivatives.
+Its first derivatives in each turn, including the
+intermediate point's dependence, are uniformly negative
+by the integral of $D'''$ against the corresponding
+nonnegative weights. Thus both turn derivatives of
+$x$ are negative with a uniform margin. At $E-U_c\ge
+\eta$ and $\ell\le d^2/\eta$ the expression for
+$y^2$ is positive at $s_1=c_1\eta$ and $2c_1\eta$
+for a sufficiently small fixed $c_1$, since
+$d^2/\eta=o(\eta^2)$. The separation is at least
+$c_1\eta$ and $\alpha_1=O(\ell/\eta)$. At fixed $\ell$,
+\[
+ \partial_E\beta_1=\frac{2\beta_1}{(\beta_1-\alpha_1)Q(\beta_1)},
+ \qquad
+ \partial_E\alpha_1=-\frac{2\alpha_1}{(\beta_1-\alpha_1)Q(\alpha_1)}.
+\]
+The first is comparable to one and the second is
+$o(1)$. This gives $-\Omega_E\asymp1$ on the cutoff
+chart. All first two derivatives required there are
+bounded by $C_\eta$ from the root and period formulas.
+The flow over one period has bounded first derivatives
+in $s_1,y,E$. The section $y=0$ has speed at least
+$c\eta$ at pericenter. This gives the angle derivative
+bounds by implicit differentiation, including
+\eqref{thetaw} by the local return argument there. The scaled
+calculation for \eqref{kernel} and the angle support
+bound cost only fixed powers of $\eta^{-1}$. All
+statements here concern the cut chart, so no twist
+at other energies is required for this proof. In the
+application of Lemma~\ref{bessel} we can simply extend
+the law by zero off this chart.
+
+\paragraph{The two endpoints.}
+At $s=t_i$ we have
+\begin{equation}\label{instant}
+                    |A_i(t_i)-a_i|\le C\eta^{1/4}.
+\end{equation}
+Indeed on the short time $|\delta_i|$ the true and
+stellar Cartesian positions launched at the same point
+differ by at most $C d^2 L^{2B}$ by bounded acceleration.
+Shifting a ball boundary by this distance costs
+$O(d L^{4B})$ in normalized mass by the density bound
+and preservation of volume. The frozen distribution
+over this short time has bounded velocity support too.
+The momentum, low energy and smoothing errors as in
+Section~\ref{near} cost at most
+$C(L^B\eta+L^{3B}\eta^{3/2}+L^{2B}\sqrt\eta)$
+by using the frozen measurement for the shifted ball.
+This proves \eqref{instant} for large $N$.
+
+The long delay bound now reads
+\begin{equation}\label{longpower}
+ \frac{1}{NM_0}\sum_i\int_{M_0}^{2M_0}
+            |A_i(t_i-\nu v)|^2\dd v
+                 \le C\eta+C_\eta/(M_0d).
+\end{equation}
+In Lemma~\ref{bessel} take angular widths
+$d\eta^{J_1}$ and $d\eta^{-J_1}$ with fixed $J_1$
+large enough for truncation error $O(\eta)$ in
+\eqref{split}. This choice depends only on the powers
+in the chart and kernel bounds. The cost of the
+retained estimate \eqref{bessel0} is $C_\eta/d$ per
+anchor. Integration over $I$ gives \eqref{longpower}.
+
+\paragraph{The short delays.}
+Write $Q_s$ for the number of tests with
+$|u_i|=|t_i-s|\le m_0$ for which
+$\operatorname{dist}(\theta+xu_i,2\pi\mathbb Z)
+\le C_\eta d$, including the supports in \eqref{kernel}.
+We claim the weighted spacetime bound
+\begin{equation}\label{weightedcount}
+       \int_I\int Q_s^2 r^{-2}\dd\mu\dd s
+                            \le C_\eta N m_0
+\end{equation}
+on the cutoff chart. At shortest angular distance
+$|\theta|$ from pericenter the turn formula gives
+$r^2\ge C_\eta^{-1}(d^2+|\theta|^2)$.
+Indeed $\ell\ge d^2\eta$ bounds the inner radius from
+below by speed, and the cosine parameter of the
+period is comparable to angle on each leg since $Q$
+is bounded above and below. Also
+$\beta_1-\alpha_1\ge c_1\eta$. Thus the angular
+integral of the majorant for $r^{-2}$ costs
+$C_\eta/d$ uniformly in $x$.
+
+For fixed $\theta,x$ each test restricts $s$ to a set
+of length at most $C_\eta m_0 d$, by counting periods.
+For a pair of different tests, their difference
+requires $\operatorname{dist}(x(t_i-t_j),2\pi\mathbb Z)
+\le 2C_\eta d$, with admissible $x$ length at most
+$C_\eta d$ by unit separation, independently of
+$\theta$. There are $O(N)$ diagonal and $O(Nm_0)$
+relevant off-diagonal pairs. Integrate in $s$ first,
+then $x,\theta,z$. This gives
+$C_\eta N m_0(1+m_0d)$ and proves \eqref{weightedcount}.
+The integration in the anchor is useful here. At a
+single anchor the restriction on $s$ cannot be used.
+
+By Cauchy--Schwarz, \eqref{pull} and
+\eqref{weightedcount}, the mean absolute integral of
+\eqref{flux} over $0<v<m_0$ is at most
+\begin{equation}\label{shortpower}
+   C_\eta \frac{m_0}{N d^2}D_I \sqrt{N m_0}
+           \le C_\eta d^{3\rho/2-\sigma}.
+\end{equation}
+The other terms over $|u_i|\le2M_0$ cost
+$C_\eta(d^{1/2-\rho-\sigma}+d^{1-\rho-\sigma})$
+by the estimates for \eqref{exact}, using
+$\|Q_s^{\rm long}\|_2\le C_\eta d^{-\rho}$.
+
+Finally integrate \eqref{exact} from $t_i$ to the
+long anchor, with the appropriate orientation.
+Average the distant endpoint over $[M_0,2M_0]$.
+The integrated derivative then has weight one
+up to $M_0$ and a descending linear weight thereafter.
+Remove $v<m_0$ by \eqref{shortpower}. Use
+\eqref{instant}, \eqref{longpower} and Cauchy--Schwarz
+for the endpoints. Choose $\sigma<\rho/4$ and then
+$a>0$ sufficiently small that all the finitely many
+losses $C_\eta$ preserve strictly positive powers of
+$d$ in the bounds above. This includes the conditions
+on chart separation, angular widths and the scaled
+equations. Reducing $c$ to absorb constants proves
+\eqref{directconclusion}.
+\end{proof}
+
+Thus even without the maximal trajectory estimate
+a large train of changes at the central scale must
+be driven by \eqref{flux}. In the opposite direction,
+a bound on this signed transfer through the stated
+range of delays estimates the actual train. This is
+an approximation for observed mass changes. It
+does not bound the transfer by the critical force
+size alone.
+
+\section{A confinement test with no bound on winding speed}\label{localfit}
+
+The previous argument also excludes a family of
+rapidly varying phase patterns. Neither a bound on
+angular derivatives nor a bound on a winding rate is
+needed. This conclusion uses the shorter delay
+comparison. The transfer estimate is not an input.
+
+Let $Z=[L^{-P},L^P]$ and let $X_0$ be a fixed compact
+frequency interval containing the regular levels used
+in the proof. Outside the physical levels use the zero
+extension in \eqref{transform}. Use $\Pi$ for the
+angular multiplier difference in the proof of
+Lemma~\ref{bessel}, with $J_0$ fixed there.
+All norms on frequency cells below use flat
+$\dd x\dd\theta\dd z$ and include $z\in Z$.
+Partition $X_0$ into consecutive cells of length
+$\Delta$, allowing a final shorter cell. The partition
+can be chosen independently for each $s,z$.
+On each cell $Q$ consider an approximation of the form
+\begin{equation}\label{waves}
+  H(s,x,\theta,z)=
+     \sum_\nu H_{Q,\nu}\big(\theta-\beta_{Q,\nu} x\big),
+                         \qquad x\in Q .
+\end{equation}
+The periodic profiles and the real slopes can depend
+measurably on $s,z$ and the cell. Assume
+$\sum_\nu\|H_{Q,\nu}\|_\infty\le S_N$ on each cell.
+There is no sign or size restriction on $\beta_{Q,\nu}$.
+Take a finite or absolutely summable series. Define
+\[
+           \mathcal R_N=\frac1N\int_I
+                       \|\Pi(h-H)(s)\|_2^2\dd s .
+\]
+
+\begin{theorem}[Local translates]\label{localwaves}
+Under the assumptions of Theorem~\ref{main}, suppose
+there is an exit. On the scale of that theorem, every
+approximation \eqref{waves}, $0<\Delta\le1$, satisfies
+\begin{equation}\label{approx}
+       \mathcal R_N^{1/2}
+                +S_N\left(d+\frac{d^2}{\Delta}\right)
+                                        \ge L^{-C}
+\end{equation}
+for a fixed finite $C$. Thus a family satisfying the
+opposite strict inequality on each scale through
+first exit remains in a fixed compact phase box
+for all future times.
+\end{theorem}
+
+For instance one may take $\Delta=N^{-1+\varepsilon}$
+and $S_N\le N^{\varepsilon/2}$ for fixed
+$0<\varepsilon<1/2$ if the mean squared error is
+at most any fixed negative power of $N$. One may
+even take $\Delta=N^{-1}(\log N)^a$ for a sufficiently
+large fixed $a$ if the height sum is bounded and
+the mean squared error decays sufficiently fast in
+$\log N$. Only the selected angular band is compared.
+
+\begin{proof}
+First consider $\Pi H$ at fixed $s$ for sample times
+with $m\le t_i-s\le2m$. At fixed $z$, the convolution
+commutes with the individual translations in
+\eqref{waves} and costs a bounded factor in supremum
+norm. Change the angle to remove the translation
+from the profile. For one term put $\beta=\beta_{Q,\nu}$
+and $p_i=t_i-s+\beta$. With
+$B_i=K_i/(x|\Omega_E|)$ extended smoothly by zero,
+the integral to bound on this cell is
+\begin{equation}\label{translated}
+       \int_Q\int_\TT (\Pi H_{Q,\nu})(\theta)
+                      B_i(x,\theta+xp_i,z)\dd\theta\dd x .
+\end{equation}
+The angular $L^1$ norm of $B_i$ is $O(C_{\rm p})$.
+There is also a periodic primitive $V_i$ in the angle
+with
+\begin{equation}\label{primitive}
+         \|V_i\|_{L^1_\theta}+
+         \|\partial_x V_i\|_{L^1_\theta}\le C_{\rm p}d .
+\end{equation}
+Indeed $B_i$ and $\partial_x B_i$ have zero angular
+mean and are supported in one arc of length $C_{\rm p}d$
+around zero. Integrate starting at $-\pi$.
+Their angular $L^1$ bounds follow from \eqref{kernel}
+and the chart Jacobian. The primitives vanish off
+the arc. In particular the right side in
+\eqref{primitive} contains $d$, even at a simple turn.
+
+Bound \eqref{translated} first by size and then by
+using
+\[
+ p_i B_i(x,\theta+xp_i,z)=
+    \frac{\dd}{\dd x}V_i(x,\theta+xp_i,z)
+               -(\partial_x V_i)(x,\theta+xp_i,z).
+\]
+Keeping both endpoints of the cell gives an absolute
+bound
+\[
+    C_{\rm p}\|H_{Q,\nu}\|_\infty
+                 \min\{|Q|,d/|p_i|\},
+\]
+with the first choice if $p_i=0$.
+The numbers $p_i$ are unit separated, regardless of
+$\beta$. At most three have $|p_i|\le1$, and outside
+this set the sum of reciprocals over $O(m)$ indices
+is $O(1+\log m)$. Sum over the profiles, the cells
+and $Z$ to obtain at fixed $s$
+\begin{equation}\label{cost}
+  \sum_{m\le t_i-s\le2m}
+    \left|\int (\Pi H)(s)K_i(x,\theta+x(t_i-s),z)
+                                           \dd\mu\right|
+      \le C_{\rm p} S_N(1+d/\Delta).
+\end{equation}
+The integrals over a cell can be read on the extended
+cylinder because the kernel includes the cutoff.
+The argument differentiates no profile. Allowing a
+different profile for each event at the same $s,z,Q$
+would invalidate the reciprocal sum.
+
+The contribution of $\Pi(h-H)$ is estimated in
+square sum over $i$ at this anchor by
+$C_{\rm p}d^{-1}\|\Pi(h-H)(s)\|_2^2$.
+Indeed \eqref{weight} and its proof apply directly
+to an input already restricted to $\mathcal J_J$,
+without further convolution. Integrate over $s$
+and divide by $n m$. The resulting mean absolute
+error is at most
+\[
+             C_{\rm p}\sqrt{\frac{N}{nmd}}\,\mathcal R_N^{1/2}
+                  \lessp \mathcal R_N^{1/2}.
+\]
+The mean absolute contribution from \eqref{cost}
+is at most $C_{\rm p} S_N(d+d^2/\Delta)$. By
+\eqref{nearmean} and the truncation in \eqref{split}
+these two means together must exceed $L^{-b_0}/2$.
+Absorb all fixed powers in $C$.
+\end{proof}
+
+\begin{corollary}[Curved translations]\label{curved}
+Suppose on every required scale one can write on
+$X_0\times\TT\times Z$
+\[
+ h(s,x,\theta,z)=H_0(s,x,\theta-\Psi(s,x,z),z)
+\]
+with $H_0$ uniformly bounded. Assume that for some
+fixed $\epsilon>0$ the following averages are bounded
+in the following way
+\begin{align}
+ \frac1N\int_I\int_Z\int_\TT
+       {\rm Var}_{x\in X_0} H_0(s,\cdot,\theta,z)
+                          \dd\theta\dd z\dd s
+                         &\le C N^{1-\epsilon}, \notag\\
+ \frac1N\int_I\int_Z
+       {\rm Var}_{x\in X_0}\Psi_x(s,\cdot,z)
+                           \dd z\dd s
+                         &\le C N^{3/2-\epsilon}.           \label{curve}
+\end{align}
+Here $\Psi$ is absolutely continuous in $x$ with
+derivative of bounded variation on almost every slice.
+Then for large $A$ there is no exit under \eqref{rms}.
+\end{corollary}
+\begin{proof}
+Use the $x$ average of $H_0$ on each cell for the
+profile. The squared error integrated in $x,\theta$
+is bounded by a constant times $\Delta$ times its
+integrated variation, by height and translation
+invariance. This includes jumps of the zero extension.
+Replace $\Psi$ by an affine function on each cell
+using its mean slope and the value at the left end.
+The integrated phase error in $x$ is bounded by
+$\Delta^2$ times the variation of $\Psi_x$.
+In the selected band, translating a fixed profile by
+two phases differing by $y$ costs at most
+$C\min\{1,(d^{-1}L^J |y|)^2\}$ in squared angular
+norm by Parseval and height. Use $\min(1,a^2)\le |a|$.
+Thus
+\[
+       \mathcal R_N\le C\big(\Delta N^{1-\epsilon}
+            +d^{-1}L^J\Delta^2 N^{3/2-\epsilon}\big).
+\]
+Take $\Delta=N^{-1+\epsilon'/4}$ with
+$\epsilon'=\min(\epsilon,1)$. The intercept of the
+affine phase goes into the periodic profile. Both terms
+and the height cost in \eqref{approx} tend to zero
+at a power rate. This contradicts Theorem~\ref{localwaves}.
+\end{proof}
+
+In particular $\Psi=s x$ and $\Psi=0$ both have zero
+curvature cost. More generally the absolute size of
+$\Psi_x$ does not enter. For free motion an initially
+arbitrary fixed angular pattern translated by the
+stellar rotation retains precisely its initial transverse
+variation after undoing that rotation. No bound on this
+variation after undoing a suitable translation has been
+derived here for every interacting solution.
+
+
+\section{A consequence in physical velocity}\label{physical}
+
+The two signs in Theorem~\ref{main} give a variation
+test on the physical distribution. It uses the radial
+velocity, with no derivative in angular momentum or
+in position. For $a\ge0$ define
+\[
+ \mathcal V_N(a)=\frac1N\int_I\int_{L^{-a}}^{L^a}
+     \int_0^\infty\int_\R
+     |\partial_w f(s,r,w,d^2 z)|\dd w\dd r\dd z\dd s .
+\]
+The measure in the momentum integral here is $\dd z$,
+or $N\dd\ell$. It is important that the momentum
+band shrinks in the physical coordinates.
+
+\begin{theorem}[Velocity variation at an exit]\label{velocity}
+For some fixed finite $C$, an exit as in
+Theorem~\ref{main} requires on the very same scale
+\begin{equation}\label{vneed}
+                    \mathcal V_N(C)\ge N L^{-C}.
+\end{equation}
+Consequently if $\mathcal V_N(C)\le C' N^{1-\epsilon}$
+on all required intervals for any fixed $C',\epsilon>0$,
+then for large $A$ every particle stays in the common
+compact box forever under \eqref{rms}.
+\end{theorem}
+\begin{proof}
+At fixed $s,j$ the intervals of \eqref{ray} from the
+distinct earlier predictions are disjoint, since $|j|$
+dominates any fixed log power. Integrating the lower
+bounds of Theorem~\ref{main} gives for a fixed $C_3$
+\begin{equation}\label{rect}
+ \frac1N\int_I\int_{L^{-K}}^{L^K}
+    \sum_{j\in\mathcal J_K}\int_{|\xi|\ge X_1}
+           |\widehat h_j(s,\xi,z)|^2\dd\xi\dd z\dd s
+                       \ge L^{-C_3},\qquad
+               X_1=N L^{-C_3}.
+\end{equation}
+Indeed the lower bound before adjusting constants is
+$c(n/N)m(d^{-1}L^{-K})d^2 L^{-K}$, and the centers
+have magnitude at least $d^{-1}L^{-K}m$.
+The same estimate holds separately for either sign
+of $j\xi$. Moreover for
+$h^{\rm mov}(s,x,\theta,z)=h(s,x,\theta+s x,z)$
+one can use the threshold $N^{3/2} L^{-C_3}$ since
+the centers in its transform are $jt_i$. This last
+claim concerns a transverse derivative in the freely
+rotating coordinates, different from the physical
+velocity derivative.
+
+To prove \eqref{vneed}, remove from $h$ a small collar
+of $r=0$ and of $w=0$ using a smooth product cutoff
+$\zeta$ vanishing for $r$ or $|w|$ below $L^{-H_1}$
+and one when both exceed $2L^{-H_1}$. The cost in the
+squared norm of \eqref{rect} is $O(L^{K-H_1})$ by
+height, bounded support and the bounded Jacobian
+from $\dd r\dd w$ to $\dd x\dd\theta$ by stellar twist.
+Take $H_1$ sufficiently large after $C_3,K$. On
+this cut support the energy above $U_c$ has an inverse
+logarithmic lower bound, so the chart derivatives
+used below are polynomial. The cutoff causes no
+boundary term at the circular or empty levels.
+At the upper energy boundary $f$ vanishes by $e_3<e_4$.
+
+Use the angular smoothing $P$ with multiplier
+$\chi(j/(2d^{-1}L^K))$ as in Lemma~\ref{bessel},
+so $\|P(\zeta h)\|_\infty\le C$ and it preserves the
+harmonics in \eqref{rect}. With $w$ differentiated
+at fixed $r,\ell$, the chain rule gives on this chart
+\[
+ \partial_x(\zeta h)=
+       \frac{\partial_w(\zeta f)}{w\Omega_E}
+      -\frac{\partial_w\theta}{w\Omega_E}
+                          \partial_\theta(\zeta h).
+\]
+The last coefficient, with a slightly larger supporting
+cutoff, has size and angular derivative $O(C_{\rm p})$.
+Indeed away from the two collars one can differentiate
+the bounded-time section flow in $(r^2,rw,E)$ twice,
+with the section speed bounded below by an inverse
+logarithm. The functions $D$ and its first three
+derivatives are bounded there. Converting to $r,w$
+costs polynomial factors. Move the angular derivative
+to the coefficient and to the convolution kernel,
+whose derivative has $L^1$ norm $O(d^{-1}L^K)$.
+This proves
+\[
+ \frac1N\int_I\int_{L^{-K}}^{L^K}
+      \|\partial_x P(\zeta h)\|_{L^1_{x,\theta}}\dd z\dd s
+                      \lessp \mathcal V_N(K)+d^{-1}.
+\]
+
+For any bounded function $H_2$ of integrable transverse
+variation the Fourier square above $X_1$ in absolute
+transverse frequency is at most
+$C X_1^{-1}\|H_2\|_\infty\|\partial_x H_2\|_1$,
+including all angular modes. Indeed average squared
+translation differences over $0\le y\le 2/X_1$.
+The multiplier has a fixed positive lower bound there
+on the tail, while the physical bound follows from
+height and the $L^1$ translation inequality.
+Apply this to $P(\zeta h)$ in \eqref{rect}. The collar
+cost was made negligible relative to the lower bound.
+Thus $\mathcal V_N(K)+d^{-1}\ge N L^{-C_4}$ for
+some fixed $C_4$. Increasing the exponent and the
+momentum interval gives \eqref{vneed}.
+\end{proof}
+
+For comparison the angular derivative test in
+\cite[after Theorem 6]{pw} concerns growth of order
+$N^{1/2}$ up to logarithms. The direction, norm and
+slices here differ. A distribution wound by the free
+rotation can already have velocity variation of order
+$N$. For such a law the local translate test can still
+apply. Neither variation condition is a general
+consequence of Vlasov evolution proved here.
+
+\section{A strict improvement in the force exponent}\label{gain}
+
+We state a consequence with just two power assumptions
+on the actual solution. The average in the second one
+does not control any individual angular momentum slice.
+
+\begin{theorem}[Sublinear radial velocity variation]\label{gainthm}
+Fix $0<\epsilon<1$. For some $\delta>0$, all sufficiently
+large $A$, and the fixed constants and support margin of
+Section 1, the following assumptions in place of \eqref{rms}
+on every scale through first exit suffice for $t_*=\infty$.
+\begin{align}
+       D_I &\le C_0 N^{-1+\delta},                         \label{weaker}\\
+       \frac1N\int_I\int_{N^{-\epsilon/4}}^{N^{\epsilon/4}}
+               \int |\partial_w f(s,r,w,z/N)|
+                       \dd r\dd w\dd z\dd s
+             &\le C_0 N^{1-\epsilon}.                     \label{weakerV}
+\end{align}
+The same conclusion with $N^{2/3-\epsilon}$ on
+the right of \eqref{weakerV} and $0<\epsilon<2/3$
+has a proof independent of the maximal path estimate
+in \cite{pw}. In each case $\delta$ is fixed for the
+whole future. In particular the allowed root mean square
+force size on full windows is $C_0 N^{-3/2+\delta}$.
+\end{theorem}
+
+\begin{proof}
+For the first assertion suppose no such $\delta$
+exists. Take $\delta_l\downarrow0$ and counterexamples
+with $A_l\to\infty$ obeying \eqref{weaker}--\eqref{weakerV}.
+Use the scale selected by the signed work argument
+in Lemma~\ref{eventslemma}, and for this proof use
+\[
+             L=2+\log N+C_0 N^{\delta_l}
+\]
+at every step from that selection. Indeed the sum of
+$L^{-4}$ is bounded above by the original sum of log
+powers. Now $D_I\le d^2 L$ and $L=N^{o(1)}$ uniformly
+on the sequence of selected scales. In particular every
+fixed power of $L$ times a positive power of $d$
+tends to zero. All choices of exponents in
+Lemmas~\ref{eventslemma}--\ref{bessel} and
+Theorems~\ref{main} and \ref{velocity} are fixed
+in terms of the data bounds and the exponent $q=1$
+in the algebraic estimates. To spell out why this
+substitution is allowed, the shell estimate now
+costs $C L^{3/4-B_0/4}$. The separation and derivative
+estimates still have inverse or direct polynomial
+bounds in $L$, since $d^2 L^P=o(L^{-2P})$ for every
+fixed $P$. In the path lemma of \cite{pw} the actual
+input size $2+\log N+N D_I$ is bounded by $L$. Its
+proof uses only this upper bound, the negligible
+size of $d$ and of any snapshot error, and fixed
+polynomial widths in this upper bound. The snapshot
+error here is zero. The bounded number of dyadic
+levels up to a factor $\log N$ costs at most $L$.
+No change is needed in the separated-frequency
+estimates since $dL^a\to0$ for every fixed $a$.
+Finally the collar and smoothing estimates proving
+\eqref{vneed} use only these comparisons.
+Thus \eqref{vneed} holds with this $L$ for a single
+fixed exponent $C$. Its momentum interval lies within
+that of \eqref{weakerV}, and $N L^{-C}$ exceeds
+$C_0 N^{1-\epsilon}$ for large $l$. This is a
+contradiction.
+
+Here is the independent argument for the second
+assertion. Make the same contradiction choice and
+choose $0<\rho<\min(\epsilon/2,1/6)$. Put
+$m_0=d^{-2/3+\rho}$. Use the above $L=N^{o(1)}$
+and cutoffs of Section~\ref{events}, with $P$ large
+for any prescribed fixed accuracy $L^{-R}$.
+In particular, as in \eqref{instant},
+$|A_i(t_i)-a_i|\le L^{-R}$ for large $N$.
+Take $s$ at a distance between $m_0/2$ and $m_0$
+before $t_i$, discarding boundary events.
+By \eqref{exact}, \eqref{weightedcount} and
+\eqref{shortpower} the error of replacing $A_i(t_i)$
+by $A_i(s)$, summed over $i$ and divided by $N$,
+is bounded by
+\[
+             C_{\rm p}(d^{3\rho/2}+d^{1/2}).
+\]
+One may choose the distance separately for each
+event since the integrals up to $m_0$ were absolute.
+Here $D_I\le d^2 L$, so the $L$ loss is absorbed
+and the constants $C_\eta$ in that argument are
+fixed powers of $L$ for $\eta=L^{-P}$. This comparison
+uses no estimate on true paths over times $m_0$.
+Averaging in $s$ shows that the mean of $|A_i(s)|^2$
+over these intervals and events is at least
+$c L^{-2b_0}$ for $R$ sufficiently large.
+
+In \eqref{split} choose $R'$ large after $b_0$.
+Set $X_2=m_0/(4d L^J)$. For $|\xi|<X_2$ the distance
+to each frequency center $j(t_i-s)$ in this comparison
+is at least $X_2$. The sum of the weights in
+\eqref{weight} over such $i$ is at most $C/X_2$
+by separation. Thus the mean squared contribution
+of this low-frequency part to the truncated predictions
+is at most
+\[
+              C_{\rm p}\frac{N}{n m_0 d X_2}
+                         \lessp m_0^{-2}.
+\]
+For the remaining part, the ordinary separated bound
+\eqref{weight} gives the same estimate without
+$1/X_2$, with the mean squared norm of the retained
+input in place of the full height bound. Hence
+\[
+ \frac1N\int_I\int_{L^{-P}}^{L^P}
+    \sum_{j\in\mathcal J_J}\int_{|\xi|\ge X_2}
+         |\widehat h_j(s,\xi,z)|^2\dd\xi\dd z\dd s
+                      \ge c L^{-C_5}m_0d .
+\]
+For this last step choose the cutoff $P$ also larger
+than $B$. The factor $m_0d$ on the right now tends
+to zero at a power rate. We must take care with the
+collars in the velocity argument.
+
+Instead of removing collars \emph{after} the frequency
+estimate, first remove them from the law at each
+anchor in the predictions. For $r<L^{-H}$ or
+$|w|<L^{-H}$ these portions may have concentrated
+power at the small scale $m_0d$. At a fixed anchor,
+Cauchy--Schwarz against all predicted hits would
+be insufficient. Instead integrate in the anchor
+before estimating their cost. For each fixed $x,\theta$
+the set of $s$ for which a given shifted sensor can
+be nonzero has length at most $C_{\rm p}m_0 d$.
+The two collars, taken as subsets of the fixed chart,
+have normalized volume $O(L^{P-H})$. By height and
+the bound $C_{\rm p}/d$ on $K_i$, their contribution
+to the mean absolute prediction over the events
+and the anchors is at most $C_{\rm p}L^{-H}$, with
+the factor independent of $H$. Choose $H$ large.
+This works also with the angular truncation because
+one can first apply it to the kernel and use its
+bounded angular $L^1$ norm over the translated angle.
+Equivalently repeat \eqref{split} after the removal,
+using only bounded height there. Thus the preceding
+spectral lower bound holds for the cut law itself,
+with a fixed polynomial loss. Use the velocity
+chain rule and translation inequality in the proof
+of Theorem~\ref{velocity} with this cutoff. They give
+\[
+       \mathcal V_N(P)+d^{-1}
+                      \ \gtrsim\ L^{-C_6} X_2 m_0d
+                      \ \gtrsim\ L^{-C_7}m_0^2 .
+\]
+Here $m_0^2=N^{2/3-\rho}$ dominates $d^{-1}$ since
+$\rho<1/6$, and contradicts the smaller right side
+$C_0 N^{2/3-\epsilon}$. For this proof the only earlier
+inputs are the elementary stellar chart calculations
+and the signed shell bound. We include the latter below.
+\end{proof}
+
+\paragraph{Verification of the exterior estimate.}
+Here are details of the shell bound from \cite[\S2]{pw}
+to make the second argument self-contained. Use a smooth
+shell cutoff on $r\asymp R$, derivative $O(1/R)$.
+Time on this shell during traversal is $O(NR)$ by
+the fixed-ball argument or trivially for $R$ bounded
+below. Smooth the enclosed mass with an even probability
+kernel at width $\lambda=Rh$, $h<1/8$, in radius.
+The smoothed field difference evaluated on the shell
+is bounded by $C\|b(t)\|_{\mathcal X}/(R\sqrt\lambda)$.
+Its work costs $C\sqrt N D_I R^{-1} h^{-1/2}$.
+For the two errors the static one is bounded by
+$C\lambda^2$ in work. In fact the error kernel $K$
+is a step minus its smoothing, supported at scaled
+distance at most one and of zero integral. Integrate
+first along the radius of the test orbit by a static
+primitive. Source mass within $\lambda$ of either
+endpoint costs $C\lambda R^2$ times $C\lambda/R^2$.
+Elsewhere on the shell use cancellation against the
+cutoff divided by $r^2$, costing $C R^3$ times
+$C\lambda^2/R^3$.
+
+For the moving source transport each source particle
+with radius $r'$ and radial velocity $w'$. Write
+$W$ for the test radial speed times the cutoff divided
+by $r^2$. One has $\|W\|_\infty\le C/R^2$,
+$\int|W|\le CN/R$ and $\int|\dot W|\le CN/R^2$
+by the velocity bound and $|\dot w|\le C/R$ there.
+In $|r-r'|\le\lambda$ the source mass at radial speed
+$w'$ is bounded by $C\lambda R^2\dd w'$ by height
+and bounded velocity. Where $|u|=|w-w'|\le2s_0$
+use size for cost $CNR^2 h s_0$. For the rest
+take a smooth cutoff $\psi(u)$ vanishing below $s_0$
+in modulus and one above $2s_0$. With $P_0$ the
+compactly supported primitive of $K$,
+\[
+   \psi(u)K((r-r')/\lambda)
+       =\lambda\frac{\psi(u)}u\frac{\dd}{\dd t}
+                                    P_0((r-r')/\lambda)
+\]
+almost everywhere where $\psi$ is nonzero.
+Integration by parts costs $CN\lambda^2/s_0$ at
+the endpoints and on $W$. On the other factor
+use $|\dot u|\le C/R$ and
+$\int|(\psi/u)'|\dd u\le C/s_0$ for the same bound.
+Take $s_0=\sqrt h$. Thus the total shell cost is
+\[
+        C\big(\sqrt N D_I R^{-1}h^{-1/2}
+                               +N R^2 h^{3/2}\big).
+\]
+Balance at $h=(D_I/\sqrt N)^{1/2}R^{-3/2}$ and sum
+dyadically from $R_0$ outward, getting exactly the
+estimate in Lemma~\ref{eventslemma}. This width is
+admissible by the choice of $B_0$. Zero input needs
+no smoothing. No estimate here involves the angular
+distribution of a source at later times.
+
+\section{Both signs in one small phase box}\label{boxes}
+
+We now arrange for simultaneous measurements. The
+momentum, time, frequency interval and angle interval
+will all be common to the two signs. This will let us
+count bending of the level curves of the distribution
+without any height bound on its derivatives.
+
+Use scaled coordinates $y=(x/d^2,\theta/d)$, with the
+second coordinate periodic of length $2\pi/d$. Write
+$\mathcal U(z)$ for the open frequency and angle chart of
+regular stellar levels below $e_4$ at $\ell=d^2 z$.
+All boxes used below have room in this chart for
+enlargement by any fixed logarithmic factor for large $N$.
+Let $W=L^T$, $\Delta=d^2 W$, $a=dW$. On frequency cells
+of spacing $\Delta$ with centers $x_Q$, take a fixed
+smooth partition of unity $\rho_Q$, nonnegative, supported
+within $\Delta$ of $x_Q$, with first derivative $O(1/\Delta)$.
+On the circle take equally spaced centers with spacing
+between $a$ and $2a$, and smooth bumps $\gamma_\alpha$
+equal to one within $2a$ of a center, vanishing beyond
+$3a$, with derivative $O(1/a)$. Their common rotation
+may depend on $s,Q$. Put
+\[
+           H_{Q\alpha}=\rho_Q(x)\gamma_\alpha(\theta)
+                                      h(s,x,\theta,z).
+\]
+The box volume in unscaled coordinates will be
+counted as $\Delta a=d^3 W^2$. Use the following two
+sets of Fourier variables in the convention of \eqref{transform}:
+\[
+ \mathcal D_\pm(C)=
+  \{(j,\xi):d|j|,\,d^2|\xi|\in[L^{-C},L^C],\quad \pm j\xi>0\}.
+\]
+
+\begin{theorem}[Simultaneous directions]\label{both}
+Under the hypotheses of Theorem~\ref{main} with an exit,
+there are fixed $C,P$ such that on the selected scale,
+for any sufficiently large fixed $T$, rotations of the
+angle grid and a collection of tuples $(s,z,Q,\alpha)$
+with $s\in I$, $z\in Z=[L^{-P},L^P]$ can be chosen with
+the following properties. The measure of this collection
+under
+\begin{equation}\label{boxmeasure}
+             \frac{\dd s}{N}\dd z\sum_{Q,\alpha}\Delta a
+\end{equation}
+is at least $L^{-C}$. At every such tuple,
+\begin{equation}\label{boxpower}
+ \sum_j\int_{(j,\xi)\in\mathcal D_\pm(C)}
+          |\widehat{H_{Q\alpha}}_j(\xi)|^2\dd\xi
+                    \ \ge\ \Delta a L^{-C}
+                     \qquad\text{for both signs}.
+\end{equation}
+The two signs can use different harmonics. In particular
+the exponent in these bounds is independent of the
+chosen enlargement exponent $T$.
+\end{theorem}
+
+\begin{proof}
+Work with the readings of Lemma~\ref{eventslemma}. We
+keep the dependence of constants separate. In this proof
+a polynomial bound will always be independent of $T$ for
+all sufficiently large fixed $T$, with the lower bound on
+$N$ allowed to depend on $T$.
+
+\paragraph{Keeping the same frequency cell.}
+Define $A_{iQ}(s,z)$ by \eqref{prediction} at fixed $z$,
+inserting $\rho_Q(x)$ and omitting $\dd z$.
+Fix $P$ large in terms of $B,b_0$ for the instantaneous
+comparison below. For any prescribed large $R$ choose $D$ and $m=d^{-1}L^{-D}$ as in Lemma~\ref{nearlemma}.
+The following stronger form holds, omitting readings
+within $4m$ of the boundary.
+\begin{equation}\label{boxnear}
+ \frac1{Nm}\sum_i\int_{|t_i-s|\le m}
+     \int_Z\sum_Q|A_{iQ}(s,z)-A_{iQ}(t_i,z)|
+                               \dd z\dd s\le L^{-R}.
+\end{equation}
+We give the modifications to the label argument.
+The test at $t_i$ is now exactly $K_i$, including
+its free shift by $\delta_i$. No ball approximation
+or comparison at $t_i+\delta_i$ is needed in
+\eqref{boxnear}. In both terms compare on occupied
+labels of the actual flow. If either cutoff is nonzero,
+\eqref{crude} puts both endpoints and the intervening
+path on a fixed enlargement of the cut chart. Its
+lower energy margin can be halved. In particular the
+test can be differentiated across the edge of the cutoff.
+
+Use the grid of Section~\ref{near} for distances in
+$[0,m]$, in each direction. In the top block add the
+bad event
+\[
+           \sup |E_t-E_s|>d L^{-H}/(3m)
+\]
+to the earlier angular and energy tests, where $s$
+is its anchor. The maximal energy bound there shows
+that this costs the same right side of \eqref{bad}
+at $v=3m$. Use only the original tests at all lower
+levels. On good labels the new sum of absolute
+differences of the partition factors is at most
+$C d L^{-H}/(m\Delta)=C L^{D-H}/W$, by bounded
+overlap and twist. Take $T>D+1$. The change in the
+sensor itself costs $C_{\rm p} L^{-H}/d$ on a
+frozen angular arc of length $C_{\rm p}d$ by
+\eqref{kernel}. Thus the integrated error on good
+labels is $O(C_{\rm p} L^{-H})$ per reading.
+On top bad labels sum the partition factors at
+each endpoint separately, giving one. The bisection
+for actual hits uses only the size of the parent bad
+set and the child's angular test. It therefore gives
+exactly the error bound of Lemma~\ref{nearlemma}.
+In particular the stronger energy test is never
+charged at length one. Squared angular momentum is conserved, so
+taking absolutes inside the $z$ integral is allowed
+throughout. Take $H$ and then $D$ sufficiently large
+and integrate the grid shift as before.
+
+At the reading, $\int_Z\sum_Q A_{iQ}(t_i,z)\dd z$
+differs from $a_i$ by at most $L^{-b_0}/4$ on taking
+$P$ large, by the proof of \eqref{instant}. Also
+$|A_{iQ}(t_i,z)|\le C L^{b_1}\Delta$ by \eqref{kernel}
+and the arc length, for $b_1$ depending on $P,B$.
+Call a reading active at $Q,z$ if
+$|A_{iQ}(t_i,z)|\ge\Delta L^{-b_2}$. The total
+$\sum_Q\Delta$ on a fixed compact frequency range
+is bounded. Thus for $b_2>P+b_0+2$ and some fixed
+$b_3$ the active pairs at each reading have
+$\sum_Q\Delta\dd z$ measure at least $L^{-b_3}$.
+Only cells meeting the cutoff at this $z$ need
+be used. Their distance in $x$ to either chart end
+is at least an inverse logarithm by the margins and
+the turn estimates. In fact at $t_i$ activity requires a
+point with $E\le e_3$.
+
+\paragraph{Overlap in time and angle.}
+Partition the time interval into full blocks of length
+$m$, discarding an end piece. On each block starting
+at $s_0$, at each $Q$, assign reading $i$ to the nearest
+angle center at $s_0$ to $-x_Q(t_i-s_0)$ modulo $2\pi$.
+Break ties by index. Rotate this entire grid at speed
+$x_Q$. At every anchor $s$ in the block the assigned
+bump equals one on the angular support of the shifted
+test in cell $Q$. Indeed the error beyond the initial
+distance at most $a$ is bounded by
+$C_{\rm p}d + m\Delta=o(a)$, since $m\Delta/a=L^{-D}$.
+The initial grid can be the same on all blocks.
+
+Here and below include only a fixed compact range of
+$x_Q$ large enough to cover the cutoffs. Use block
+measure
+\[
+           \sum_{\rm blocks}\frac{m}{N}
+                 \int_Z\sum_{Q,\alpha}\Delta a\dd z .
+\]
+Write $k$ for the number of active readings in the
+assigned bin on this block, and $k_{\rm all}$ for
+the count without activity. Their normalizing count
+is $ma=W L^{-D}$. The integral of $k/(ma)$ is
+at least $L^{-b_4}=:\lambda_0$ with $b_4$ independent
+of $R,D,T$, by summing the preceding activity bound
+and using the number of readings. Discarding $O(m)$
+boundary readings makes no difference to this assertion.
+
+We give the count estimates needed to use this first
+moment. Within one block, two distinct readings
+in a common bin require
+$\operatorname{dist}(x_Q(t_i-t_j),2\pi\mathbb Z)\le 2a$.
+The same bound with $4a$ holds throughout the cell
+since $m\Delta\le a$. Thus the sum of $\Delta$ over
+these cells is $O(a)$ by period counting and unit
+separation. The diagonal costs $O(1)$. It follows
+that the block measure integral of $(k_{\rm all}/(ma))^2$
+is at most $C L^P(1+1/(ma))$. The part counting
+ordered pairs, including the diagonal, with time
+difference less than $3\kappa m$ costs at most
+\[
+                C L^P(\kappa+1/(ma)).
+\]
+Indeed there are $O(m(\kappa m+1))$ off-diagonal
+pairs of that type in a block. The same estimates
+hold for any subset of the blocks.
+
+Choose $\lambda_1=L^{-b_5}$ so small that bins with
+$k<\lambda_1 ma$ account for at most $\lambda_0/4$
+of the first moment, using the total measure $O(L^P)$.
+Of the others discard any bin with at least $k^2/32$
+short ordered pairs. This costs at most
+$32 C L^P(\kappa+1/(ma))/\lambda_1$ in first moment.
+Choose $\kappa=L^{-b_6}$ small enough and then impose
+a lower bound on $T-D$ to make the cost at most
+$\lambda_0/4$ and the retained counts at least 16.
+Cauchy--Schwarz and the second moment now leave
+block measure at least an inverse logarithmic power.
+In each retained bin the first and third quartiles
+of the ordered active times have distance at least
+$3\kappa m$, since otherwise the middle half alone
+would violate the short pair bound. Between the
+quartiles, omitting $\kappa m$ at both ends,
+there are at least $k/8$ active readings on
+\emph{each} side at distances between $\kappa m$
+and $m$. This produces a set of tuples of measure
+at least $L^{-b_7}$ in \eqref{boxmeasure}, with
+$b_7$ still independent of $R,D,T$.
+
+At each anchor delete readings where the absolute
+error inside \eqref{boxnear} exceeds
+$\Delta L^{-b_2}/2$. The integral under \eqref{boxmeasure}
+of the deleted count divided by $ma$ is at most
+$2L^{b_2-R}$, since each reading has just one
+assignment at each $Q$. Choose $R>b_2+b_5+b_7+5$
+and then $D$ as above. By Markov's inequality a
+set of measure at least $L^{-b_7}/2$ survives with
+at least $\lambda_1 ma/16$ readings of each sign
+of $t_i-s$, all satisfying
+\begin{equation}\label{eachbox}
+                     |A_{iQ}(s,z)|\ge\Delta L^{-b_2}/2 .
+\end{equation}
+The choices use $P$ first. The bound required on
+$T$ can always be increased last.
+
+
+\paragraph{A localized Fourier test.}
+In each of these tuples and for each time direction,
+sum the shifted tests for the retained readings
+with their individual signs so their pairings add.
+We explain how to keep Fourier support in the
+corresponding $\mathcal D_\pm(C)$ without a loss
+depending on $T$.
+
+Before the shift, use the function
+\[
+       B_{iQ}(x,\theta)=
+        \widetilde\rho_Q(x) K_i(x,\theta,z)/(x|\Omega_E|),
+\]
+where the new bump is one on the cell support and
+zero beyond $2\Delta$ from its center. Extend by
+zero in $x$. After the shift its pairing in flat
+measure with $H_{Q\alpha}$ is precisely $A_{iQ}$
+for each assigned reading. First use the angular
+multiplier difference of Lemma~\ref{bessel}, with
+$J_0$ large depending on $P,B,b_2$. Its error in
+$L^1_\theta$ uniformly in $x$ is at most
+$L^{-b_2-3}$. For the broad convolution this follows
+by taking the $L^1$ translation difference of its
+kernel at displacement $x\delta_i$ and multiplying
+by the angular $L^1$ norm of the normalized ball.
+For the narrow one use the angular derivative as
+in that lemma. These arguments place all convolutions
+on the test. Next apply a smooth low pass in $x$
+with frequency radius $L^{b_8}/\Delta$, equal to one
+within half that radius. The $L^\infty_x L^1_\theta$
+norm of the $x$ derivative before this last convolution
+is at most $C_{\rm p}/\Delta$ by \eqref{kernel}.
+The finite first moment of the rescaled convolution
+kernel gives error at most $L^{-b_2-3}$ for fixed
+$b_8$ large enough. Pairing errors are thus
+$O(\Delta L^{-b_2-3})$ per reading by height.
+
+After shifting by $x(t_i-s)$, the resulting test
+has frequencies $j\in\mathcal J_J$ and
+$|\xi-j(t_i-s)|\le L^{b_8}/\Delta$. For
+$T>b_8+J+b_6+D+2$ this radius is less than
+half the smallest $|j|\kappa m$. Both frequency
+bounds in the stated sets follow with exponents
+independent of $T$, and the sign of $j\xi$ is that
+of $t_i-s$. Call the two signed sums of these
+modified tests $S_\pm$. By \eqref{eachbox},
+\begin{equation}\label{boxpair}
+        |\langle H_{Q\alpha},S_\pm\rangle|
+                    \ge c\lambda_1 L^{-b_2}\Delta ma .
+\end{equation}
+
+For clarity the squared norm bound on these sums
+is needed only in aggregate. At fixed $s,z$,
+\begin{equation}\label{boxesnorm}
+             \sum_{Q,\alpha}\|S_\pm\|_2^2
+                       \lessp m/d +m^2 .
+\end{equation}
+Take absent tests equal to zero. In absolute value
+each individual test is bounded by
+\[
+ \frac{C_{\rm p}}d
+ \left(1+\frac{|x-x_Q|}{\Delta}\right)^{-4}
+ \left(1+\frac{\operatorname{dist}(\theta+x(t_i-s),
+                                      2\pi\mathbb Z)}d\right)^{-4}.
+\]
+Indeed before the shift the angular support in
+\eqref{kernel} is uniform in $x$, and both smooth
+convolutions have rapidly decreasing rescaled
+kernels. Their angular widths are at most a fixed
+log power times $d$ and their transverse width is
+at most $\Delta$. The spatial factor follows by
+integrating the tail outside twice the cell,
+using a higher decay power there. In squaring and
+summing, each reading is assigned at most once for
+a given $Q$ and the $x$ weights summed over $Q$
+are bounded by $C(1+|x|)^{-4}$ since the centers
+are in a fixed compact interval. For a diagonal
+term the angular integral costs $O(d)$. For a pair
+it costs at most
+\[
+   C d \left(1+
+   \operatorname{dist}(x(t_i-t_j),2\pi\mathbb Z)/d\right)^{-4}
+\]
+by splitting according to the larger distance. Its
+weighted $x$ integral is $O(d^2)$ by unit separation,
+period counting on each unit interval and summing
+the spatial weights. This proves \eqref{boxesnorm}
+for arbitrary choices, including ones dependent on
+the law.
+
+Thus the integral under \eqref{boxmeasure} of
+$\|S_\pm\|_2^2/(m^2\Delta a)$ is at most
+$C_{\rm p}(1+1/(md))$, still polynomial independently
+of $T$. By Markov both norms squared are at most
+$L^{b_9}m^2\Delta a$ on a set of measure
+$\ge L^{-b_7}/4$ within the surviving tuples, with
+$b_9$ sufficiently large. Use \eqref{boxpair} and
+Cauchy--Schwarz on the Fourier support, with the
+fixed Parseval factor from \eqref{transform}. This
+gives \eqref{boxpower} and proves the theorem.
+\end{proof}
+
+
+\section{A lower bound on the turning of level curves}\label{turning}
+
+Use flat length and directions in $y=(x/d^2,\theta/d)$
+on the scaled cylinder. For a bounded nonnegative
+comparison law $H$ on the chart let $\mathcal K_d(H)$
+be the integral over levels $c$ from zero to its
+height bound of the total absolute curvature of
+$\{H=c\}$ there. Here total absolute curvature means
+total variation of the tangent angle, in radians,
+summed over the curves. On open curves use the
+supremum over compact subarcs. Use a continuous
+lift on an arc and count an entire circuit on
+closed curves. This definition allows $C^1$ regular
+curves, including ones with infinite variation.
+We take $H$ continuously differentiable on each
+such chart and charge infinity at nonregular levels,
+so a null set of critical values is harmless. It
+suffices more generally that almost all level sets
+are regular in the sense just described, separating
+strict sublevels from strict superlevels locally,
+with $H$ continuous.
+Take measurable laws and costs, or use measurable
+majorants of the costs.
+
+\begin{theorem}[Necessary bending]\label{bend}
+In Theorem~\ref{both}, for every family $0\le H\le C_1$
+on $\mathcal U(z)$ as above, allowed to depend on $s,z,N$,
+one has for fixed $C,P$ on the selected scale
+\begin{equation}\label{bendcost}
+ \frac1N\int_I\int_{L^{-P}}^{L^P}
+ \left(\int_{\mathcal U(z)}|h-H|\dd x\dd\theta
+                      +d^3\mathcal K_d(H)\right)\dd z\dd s
+                                    \ge L^{-C}.
+\end{equation}
+There is a power version. Fix $0<\epsilon<1$ and the
+height and support margins in Section 1. For some
+$\delta>0$ and all sufficiently large $A$, suppose
+on every interval through first exit we have
+\eqref{weaker} in place of \eqref{rms}. If, for
+$N^{-\epsilon/4}\le z\le N^{\epsilon/4}$, there is
+such a family with
+\begin{align}
+ \frac1N\int_I\int\!\int_{\mathcal U(z)}
+                 |h-H|\dd x\dd\theta\dd z\dd s
+              &\le C_0 N^{-\epsilon}, \notag\\
+ \frac1N\int_I\int \mathcal K_d(H)\dd z\dd s
+              &\le C_0 N^{3/2-\epsilon},                  \label{bendhyp}
+\end{align}
+where both $z$ integrals use this range, then
+$t_*=\infty$. No slope, length or gradient bound
+on $H$ is required.
+\end{theorem}
+
+\begin{proof}
+First we pass from two spectral measurements to
+tests in every direction, and then estimate the tests
+by the geometry of the level sets.
+
+\paragraph{Testing any direction.}
+Fix a tuple of Theorem~\ref{both}, centered at the
+origin in the scaled coordinates. For every unit
+vector $e=(e_1,e_2)$ there is a real smooth test
+$\varphi$ supported in a square of half side $4W$
+with
+\begin{equation}\label{dualcell}
+ \|\varphi\|_\infty+\|\nabla_y\varphi\|_\infty\le 1,
+ \qquad
+ \left|\int h\,\partial_e\varphi\dd y\right|
+                      \ge W^2 L^{-b}
+\end{equation}
+for a fixed $b$ independent of $T$, taking $T$
+sufficiently large. Here and below functions on
+the box are expressed in $y$. Choose the sign of
+$j\xi$ to match $e_1 e_2$, using either if zero.
+At the corresponding scaled frequencies
+$p=(d^2\xi,dj)$, $|e\cdot p|\ge L^{-C}$.
+Use a smooth even real multiplier $\chi_0(p)$,
+one on the selected set, supported in its two
+quadrants with both absolute coordinates between
+$L^{-C}/2$ and $2L^C$. Products of smooth one
+dimensional cutoffs suffice. The multiplier
+$\chi_0^2/(\ii e\cdot p)$ and its products with
+the two coordinates have inverse Fourier kernels
+of $L^1$ norm bounded by a fixed power of $L$,
+uniformly in $e$. Indeed the symbols and their
+first four derivatives are polynomially bounded
+on a rectangle of polynomial area, so integrate
+by parts four times outside the unit ball.
+Periodize the kernels in the second variable,
+which does not increase this bound.
+
+Write $\omega=\rho_Q\gamma_\alpha$ in these coordinates.
+Apply the divided multiplier to $\omega h$ to give a
+real $\Phi$ with polynomial $C^1$ bound. By Parseval
+and \eqref{boxpower},
+\[
+         \int\omega h\,\partial_e\Phi\dd y
+                       \ge c W^2 L^{-C},
+\]
+since the measure has changed by $d^{-3}$. In
+$\int h\,\partial_e(\omega\Phi)$ the extra term
+costs $C_{\rm p} W$, since $|\nabla_y\omega|\le C/W$.
+Choose $T$ large and normalize the test. This proves
+\eqref{dualcell}. In particular the conclusion is
+insensitive to the artificial edges of the boxes.
+
+\paragraph{A planar estimate.}
+Consider a square with the same center of half side
+$R_0'\ge 1000 W$ in scaled coordinates. Let
+$K_{\rm loc}$ count the integral of total absolute
+curvature in this larger open square. We claim
+there is a \emph{single} unit vector $e$ for which
+every test as in \eqref{dualcell} satisfies
+\begin{equation}\label{bendbound}
+ \left|\int H\,\partial_e\varphi\dd y\right|
+       \le C W^2\left(\tau+W/R_0'+K_{\rm loc}/\tau\right),
+                       \qquad 0<\tau<10^{-3}.
+\end{equation}
+The constant can depend on the height bound.
+We detail the cancellation between nearby contours,
+since bounding each by its length could give
+arbitrarily large errors.
+
+Represent $H$ by its superlevel indicators. Discard
+the levels of local total curvature exceeding $\tau$
+and nonregular levels. The error is bounded by
+$C W^2 K_{\rm loc}/\tau$, with the claim trivial
+if the right side is infinite. Every remaining arc
+through the disk of radius $10W$ continues in both
+directions to the edge of the larger square, within
+angle $\tau$ of its tangent at the given point.
+Indeed its projection along that tangent is strictly
+monotone, excluding loops. A finite endpoint in
+the interior would extend by regularity, and
+unbounded length is impossible in a bounded
+square with that monotonicity.
+
+If no retained arc meets the disk we are done.
+Take $e$ tangent to one such arc in the disk.
+All such arcs, at all retained levels, have tangent
+lines making angle $O(\tau+W/R_0')$ with this line.
+To see this, follow a second arc in both directions
+for length $R_0'/2$. In coordinates along and
+normal to $e$, the first is a graph out to
+abscissas $\pm 3R_0'/4$, of height bounded by
+$20W+2\tau R_0'$. If the sine of the angle at
+the second starting point exceeds
+$100W/R_0'+10\tau$ in absolute value, the second
+arc's endpoints lie strictly on opposite sides of
+that graph within its abscissa range. This forces
+an intersection, impossible for distinct components
+or levels. For a common component use its own
+turning bound. In particular all the relevant arcs
+are graphs over the $e$ axis on
+$[-R_0'/4,R_0'/4]$, with slope bounded by
+$C(\tau+W/R_0')$.
+
+Fix one retained level. Keep its graphs meeting the
+closed disk of radius $9W$, written $v_j(u)$ in
+increasing order, where $u$ is the coordinate along
+$e$. There are finitely many since an accumulation
+point in the disk contradicts the single graph
+description at a regular point of the closed level.
+Moreover $\sum_j\operatorname{Var} v'_j\le C\tau$
+on the common interval, since these are disjoint
+arcs and all slopes are bounded. For $|u|\le 6W$
+keep the ordered crossings within $|v|\le 6W$. They are consecutive,
+and the jump signs of the indicator alternate.
+At this $u$ integration by parts for the indicator
+pairs its $e$ derivative against $\varphi$ by a sum,
+up to a common sign, of the terms
+\[
+              (-1)^j v'_j(u)\varphi(u,v_j(u)).
+\]
+This formula follows by differentiating the integrals
+between consecutive graphs, or by the local graph
+formula with a partition of unity on the support.
+There are no boundary terms from the square.
+
+Pair consecutive terms, leaving at most one unpaired.
+For two neighbors with gap $g=v_{j+1}-v_j$,
+\[
+       |g'(u)|\le 8g(u)/R_0'+\operatorname{Var}g'.
+\]
+Indeed integrate in the direction in which the
+linear approximation decreases for length $R_0'/8$,
+use $g\ge0$ and bound the change of derivative by
+its variation. In the alternating sum, slope differences
+therefore cost $O(W/R_0'+\tau)$ since the gaps sum
+to at most $12W$. Differences of test values cost
+at most $C(\tau+W/R_0')W$ by the Lipschitz bound,
+and the unpaired term costs $C(\tau+W/R_0')$.
+Integrate over a length $12W$, then over levels.
+This proves \eqref{bendbound}.
+
+
+\paragraph{Counting the boxes.}
+Take $\tau=L^{-b-3}$, $R_0'=W L^{b+4}$.
+The enlarged squares lie inside the chart for the
+selected tuples and do not wrap around a period.
+Use the direction just found in \eqref{dualcell}.
+It follows that
+\[
+  W^{-2}\int_{\text{inner square}} |h-H|\dd y
+                      +K_{\rm loc}/\tau\ \ge\ c L^{-b}.
+\]
+The inner square has half side $4W$. At fixed $s,z$
+its overlap over the grid is bounded by an absolute
+constant. Enlarged squares have overlap bounded
+by $C(R_0'/W)^2$, even when different rows have
+different angular origins. Curvature on open arcs
+adds with this same multiplicity bound by variation
+of the lifted tangent along the curve. Integrate the
+last inequality in \eqref{boxmeasure}. Since
+$\Delta a=d^3 W^2$, the first term costs at most
+a constant times the averaged unscaled $L^1$ error,
+and the second at most $C d^3 (R_0')^2/\tau$ times
+the averaged total curvature. All choices, including
+$T$, are now fixed. Absorb logarithmic factors into
+$C$ in \eqref{bendcost}.
+
+For the power version argue by contradiction exactly
+as for Theorem~\ref{gainthm}. Along counterexamples
+with $\delta_l\downarrow0$ take the same
+$L=2+\log N+C_0 N^{\delta_l}=N^{o(1)}$ on the selected
+scale. All further choices in Theorem~\ref{both}
+and this proof use polynomial factors or a fixed
+positive power of $d$ against such factors. In
+particular $a$ still tends to zero, $m\to\infty$,
+$ma=L^{T-D}$, and all enlarged squares fit.
+The momentum interval is contained in the one
+in \eqref{bendhyp}. The left side in \eqref{bendcost}
+is at most $2C_0 N^{-\epsilon}$, a contradiction.
+\end{proof}
+
+\begin{corollary}[Counting tangencies]\label{folds}
+For a regular level of $H$ in the original
+$(x,\theta)$ chart let $n(c)$ be the essential
+supremum, over unoriented line directions, of the
+number of points of that level tangent to the
+specified direction. Use infinity for nonregular
+levels. In \eqref{bendhyp} one may replace
+$\mathcal K_d$ by $\int n(c)\dd c$, allowing a
+constant factor. This count is invariant under
+any affine shear $\theta\mapsto\theta+\beta x$
+of the cylinder.
+\end{corollary}
+\begin{proof}
+The rescaling and the shear induce diffeomorphisms of
+the circle of line directions, preserving null sets.
+On the scaled level take disjoint compact arcs,
+partition them finely so the change in lifted tangent
+on each piece has oscillation less than $\pi$.
+Every direction strictly between the endpoint
+angles is attained in its interior. The sum of
+absolute endpoint differences is therefore at most
+$\pi n(c)$ by integration over the direction circle.
+Take the supremum over such partitions and arcs.
+Integrate in $c$ and apply Theorem~\ref{bend}.
+\end{proof}
+
+For example a fixed law of bounded integrated count
+on each momentum slice can wind freely at speed $x$
+for arbitrarily long times with no increase in
+that count. In \eqref{bendhyp} even the interval
+length in $z$ costs at most $N^{\epsilon/4}$.
+A bound on cumulative rotation of the tangent
+\emph{along each particle in time} does not bound
+its variation \emph{along a level at one time}.
+This distinction prevents a deduction of
+\eqref{bendhyp} from bounded spatial force derivative
+by the ordinary variational equation alone.
+
+
+\section{A test using derivatives of one smoothed observation}\label{affine}
+
+Here is a version with no approximation hypothesis,
+no counting of curves and no division by small gradients.
+Use the scalar
+\begin{equation}\label{quad}
+ \mathcal Q(H)=H_\theta^2 H_{xx}
+            -2H_x H_\theta H_{x\theta}+H_x^2 H_{\theta\theta}.
+\end{equation}
+These derivatives are in the original $(x,\theta)$
+chart. Write $\mathcal S_\lambda h$ for convolution
+of the zero extension with any fixed smooth compactly
+supported nonnegative probability kernel of widths
+$d^2\lambda,d\lambda$, periodized in angle. The
+kernel is fixed in scaled coordinates before dilation.
+For an interval $Z'$ of $z$ define
+\[
+ \mathcal A_N(\lambda,Z')=
+    \frac1N\int_I\int_{Z'}\int_{\mathcal U(z)}
+          |\mathcal Q(\mathcal S_\lambda h)|
+                         \dd x\dd\theta\dd z\dd s .
+\]
+
+\begin{theorem}[A scalar criterion]\label{scalar}
+In the setting of Theorem~\ref{both}, for fixed
+$P,J,C$ one necessarily has on the selected scale
+\begin{equation}\label{smoothneed}
+       \mathcal A_N(L^{-J},[L^{-P},L^P])
+                                    \ge N^3 L^{-C}.
+\end{equation}
+For $0<\epsilon<1$ there exists $\delta>0$ such that
+under the same support and height bounds, for all
+sufficiently large $A$, \eqref{weaker} and
+\begin{equation}\label{smoothsuff}
+ \mathcal A_N(N^{-\epsilon/24},
+                    [N^{-\epsilon/4},N^{\epsilon/4}])
+                          \le C_0 N^{3-\epsilon}
+\end{equation}
+through first exit imply permanent confinement.
+Neither statement assumes a bound on any derivative
+of the unsmoothed law.
+\end{theorem}
+
+\begin{proof}
+The tests in \eqref{dualcell} can be taken with
+$\|\nabla_y^2\varphi\|_\infty\le C L^{b'}$ for
+fixed $b'$ by the same multiplier argument with
+two further coordinate factors and smooth bumps
+rescaled from fixed ones. Thus replacing $h$ in
+that inequality by $H=\mathcal S_\lambda h$ costs
+at most $C W^2 L^{b'}\lambda$, moving the convolution
+onto the test. For $J$ large, $\lambda\le L^{-J}$
+preserves at least half of the lower bound, for
+\emph{every} direction. Apply the planar estimate
+and the box sum with this $H$ directly, so that
+there is no error of approximation to pay. We get
+\begin{equation}\label{mollcost}
+       \frac{d^3}{N}\int_I\int_Z
+                  \mathcal K_d(H)\dd z\dd s\ge L^{-C_2}.
+\end{equation}
+
+We give details of the passage to derivatives.
+In scaled coordinates put $p=\nabla_y H$,
+$B=D_y^2 H$ and $J_2(p_1,p_2)=(-p_2,p_1)$.
+At a regular point the absolute curvature of a
+level is $|(J_2 p)^\top B(J_2 p)|/|p|^3$, by
+twice differentiating $H$ along an arc of unit speed.
+Integration over levels gives
+\[
+  \mathcal K_d(H)
+       =\int_{\{p\ne0\}}
+             \frac{|(J_2p)^\top B(J_2p)|}{|p|^2}\dd y
+\]
+on the scaled chart. Indeed on each regular patch
+take a coordinate with nonzero partial derivative
+and change that coordinate to the value of $H$.
+The length element on the level supplies the missing
+factor $|p|$, and one can sum with a partition of
+unity. For this smooth $H$ the critical values have
+measure zero. On the part with $B\ne0$ a countable
+family of regular curves given by a vanishing first
+derivative covers the critical set. The restriction
+of $H$ to each has derivative zero there, so the
+image has length zero by the one-dimensional mean
+value estimate on open sets of arbitrarily small
+derivative. On compact sets where $p=B=0$, squares
+of side $l$ meeting this set cover its image by
+$O(l^{-2})$ intervals of length $O_H(l^3)$ by
+Taylor's formula. Exhaust by compact subdomains.
+This proves the asserted formula without a regularity
+requirement on the level sets of $h$.
+
+In the scaled variables the numerator is exactly
+$d^6|\mathcal Q(H)|$. Where $|p|>\alpha$, charge it
+with factor $\alpha^{-2}$. On $|p|\le\alpha$ use
+$|B|$ instead. For $0<\alpha,\lambda\le1$ the latter
+integral, multiplied by $d^3$, is bounded by
+$C(\alpha+\sqrt{\alpha\lambda^{-3}})$ uniformly
+per slice. To verify this use the three directions
+$(1,0),(0,1),(1,1)/\sqrt2$, whose pure second
+derivatives control the entire Hessian. Along lines
+in one such direction let $v$ be the corresponding
+first derivative. Its second derivative is bounded
+by $C\lambda^{-3}$ by convolution. On an interval
+of length at most $l=\sqrt{\alpha\lambda^3}$,
+if $v$ is monotone then
+$\int_{|v|\le\alpha}|v'|\le2\alpha$. Otherwise
+$v'$ vanishes somewhere and the bound is
+$C l^2\lambda^{-3}$. Partition each line into these
+lengths and a possible final piece. A rectangle
+of sides $O(d^{-2}), O(d^{-1})$ covers the chart
+in one period, using the smooth extension for this
+estimate. Integration in the remaining coordinate
+gives the claimed bound.
+
+Combining with \eqref{mollcost} yields
+\[
+ L^{-C_2}\le C L^P(\alpha+\sqrt{\alpha\lambda^{-3}})
+                       +d^6\alpha^{-2}\mathcal A_N(\lambda,Z).
+\]
+Take $\lambda=L^{-J}$, then $\alpha=L^{-J'}$ for
+sufficiently large fixed $J'$. This proves
+\eqref{smoothneed}. For the power assertion take
+a contradiction sequence as in Theorem~\ref{gainthm}
+and again use $L=N^{o(1)}$ there. Take
+$\lambda=N^{-\epsilon/24}$, $\alpha=N^{-\epsilon/4}$.
+Then $\lambda\le L^{-J}$ for large $N$ and
+$\sqrt{\alpha\lambda^{-3}}=N^{-\epsilon/16}$.
+By \eqref{smoothsuff} the other term is at most
+$C_0 N^{-\epsilon/2}$. This is impossible.
+\end{proof}
+
+\paragraph{Transport of the scalar.}
+For an affine change of variables with linear part
+$M$, \eqref{quad} transforms by the factor $(\det M)^2$,
+by $M J_2 M^\top=(\det M) J_2$. In particular composing
+a smooth law with the free shear preserves its scalar
+up to composition. Smoothing at fixed widths need
+not commute with that shear.
+
+For a smooth transport $D H=0$ with
+$D=\partial_s+V\cdot\nabla$ in the original chart,
+let $p=\nabla H$, $v=J_2p$. Differentiating gives
+\begin{equation}\label{prod}
+ D\mathcal Q(H)+2(\operatorname{div} V)\mathcal Q(H)
+                  =-\sum_{k=1}^2 p_k\,v^\top D^2 V_k\, v .
+\end{equation}
+Indeed $Dv=(D_{\!x,\theta}V)v-(\operatorname{div} V)v$,
+and the two terms of $D(D^2 H)$ linear in the
+Jacobian of $V$ cancel the first term in $Dv$ on
+the two sides of the Hessian. This identity is for
+smooth quantities satisfying exact transport. In
+the stellar chart the free velocity $(0,x)$ has
+zero Hessian and zero divergence. The actual
+velocity has the additional term
+$b(w\Omega_E,\partial_w\theta)$. Applying
+\eqref{prod} to $\mathcal S_\lambda h$ without a
+source for the failure of commutation would be
+incorrect. Neither the derivatives of that source
+nor the weighted right side of \eqref{prod} are
+estimated by the force assumption here.
+
+\paragraph{A free comparison and the exact nonlinear remainder.}
+Large derivatives of a freely wound law could in
+principle survive smoothing. We record a bound that
+allows even the initial law to change between time
+blocks. Let $1\le u\le N$, partition $I$ into at
+most $2N/u$ intervals of length at most $u$, and
+take either endpoint $a$ of each as its anchor.
+Write $R_t h(x,\theta,z)=h(x,\theta-xt,z)$.
+Use $\mathcal A_N^\circ$ for the same scalar test
+with an arbitrary law of uniformly bounded height
+on the regular levels at each anchor, propagated by
+$R_{s-a}$ throughout the block. Then
+\begin{equation}\label{freequad}
+ N^{-3}\mathcal A_N^\circ(\lambda,Z')
+    \le C\lambda^{-4}|Z'|(u d)^{-1/2},
+                    \qquad 0<\lambda\le1.
+\end{equation}
+In particular on a single block with $u=N$ the
+saving is $N^{-1/4}$ before the displayed width
+and smoothing losses. The power test \eqref{smoothsuff}
+is automatic in this comparison for any
+$0<\epsilon<3/17$ and large $N$.
+
+For the actual law, on the open chart put
+\[
+ B_a(s)=\int_a^s R_{s-t}
+              \big(b(t,r)\,\partial_w g(t,r,w,\ell)\big)\dd t ,
+\]
+with the physical derivative taken before conversion
+of variables. Extend by zero off the chart. Let
+\[
+ \mathcal B_N=\frac1N\int_I\int_{Z'}\sum_{b'=1}^2
+       \|(\lambda d\,\partial_\theta)^{b'}
+                      \mathcal S_\lambda B_a(s)\|_{L^1_{x,\theta}}
+                                              \dd z\dd s ,
+\]
+where the anchor is that of the block containing $s$.
+For the low momentum ranges of Theorem~\ref{scalar}
+we have
+\begin{equation}\label{actualquad}
+ N^{-3}\mathcal A_N(\lambda,Z')
+ \le C\lambda^{-4}
+      \left[|Z'|\big((ud)^{-1/2}+N^{3/5}D_I^{4/5}\big)
+                       +\mathcal B_N\right].
+\end{equation}
+In particular \eqref{smoothneed} forces
+$\mathcal B_N\ge L^{-C'}$ for $\lambda=L^{-J}$ and
+$Z'=Z$ there, on every such partition with
+$u=d^{-1}L^{C''}$ for $C''$ sufficiently large.
+No unmeasured time interval is needed at a stop.
+
+\begin{proof}
+By the convolution derivative bounds in scaled variables,
+$d^6|\mathcal Q(H)|$ is at most
+\[
+ C\lambda^{-4}\sum_{b'=1}^2
+                   |(\lambda d\,\partial_\theta)^{b'}H|
+\]
+for $H$ the smoothing of either bounded law. In the
+mixed term use the first angular derivative and
+bound both other factors by height and kernel norms.
+For an arbitrary input $h_0$ at one anchor and one
+$z$, angular Parseval and the transverse Fourier
+transform give
+\[
+ \int_{\R}\|(\lambda d\,\partial_\theta)^{b'}
+               \mathcal S_\lambda R_t h_0\|_2^2\dd t
+                \le C d^{-1}\|h_0\|_2^2 .
+\]
+Indeed for $j\ne0$ the translated coefficient is
+$\widehat h_{0,j}(\xi+jt)$. Integration in $t$
+contributes $1/|j|$ times its squared norm in $\xi$.
+The squared kernel multiplier including the derivative
+has integral in $\xi$ bounded by
+$C(\lambda d^2)^{-1}\min(1,|\lambda d j|^{2b'})$
+by rapid decay. After division by $|j|$ this is at
+most $C/d$, and the mode zero is absent. Sum the
+squares over blocks and use Cauchy--Schwarz on the
+bounded chart and in time to get \eqref{freequad}.
+
+For \eqref{actualquad} split $h(s)$ by the exact
+equation on the fixed stellar chart into the frozen
+input from $a$, minus $B_a(s)$, minus the same
+integral with $wG'(E)$ in place of $\partial_w g$.
+A stellar orbit stays in the chart, so the formula
+continues to hold for zero extensions. For the last
+term the $L^1$ norm at each $z$ is bounded by
+\[
+ C\int_I\int |b(t,r)|\dd r\dd t
+     \le C\int_I\|b(t)\|_{\mathcal X}^{4/5}\dd t
+     \le C N^{3/5}D_I^{4/5}.
+\]
+Here use bounded twist and speed for the change of
+measure and split the radial integral at
+$\|b(t)\|_{\mathcal X}^{2/5}$, using the central
+linear bound and weighted Cauchy--Schwarz outside.
+The differentiated convolutions with the displayed
+scalings are bounded on $L^1$. Apply the splitting
+only to the single angular factors in the last
+pointwise bound, always retaining height for the
+other factors of the actual law. This gives
+\eqref{actualquad} and its consequence by choosing
+$C''$ after the other exponents.
+\end{proof}
+
+\section{What is unresolved}
+
+A proposed escape must create many synchronized
+events, with harmonics near $\sqrt N$ and transverse
+frequencies near $N$ up to logarithms. In the short
+intervals on either side these frequencies must
+track $j(t_i-s)$ within only logarithmic errors.
+In the surrounding time ranges the shear term
+\eqref{flux} has to build and remove a prescribed
+signed signal. The lower order terms cannot supply
+it, even after allowing the full nonlinear law as
+their coefficient. Absence of any one of these
+requirements with the stated quantitative margins
+suffices for confinement.
+
+The remaining task is to control that signed shear
+term or to exclude the required structure of the
+true distribution on the relevant cells, for instance
+by controlling the integrated turning in \eqref{bendcost} or the filtered quantity in
+\eqref{smoothneed}. We do not
+establish either exclusion for all solutions satisfying
+\eqref{rms}. The prescribed pulses in
+\cite[Proposition 9]{pw} obey the lower moment laws
+but violate Vlasov transport. They cannot be substituted
+into \eqref{exact} as a counterexample. Even closing the
+conditional confinement question would leave open
+whether the assumed force decay holds from an open
+class of small perturbations, or a single confined
+solution has a recurrent absolute force gap.
+
+\begin{thebibliography}{1}
+\bibitem{pw} \emph{Repeated central passages and confinement of
+a compact star}. Companion research manuscript, December 2026.
+The source and PDF are included in the review packet.
+\end{thebibliography}
+\end{document}

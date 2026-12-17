@@ -1,0 +1,8 @@
+# Matching the distribution of phase values
+
+14 December 2026. Preserve the pinned periodic example. Test the following strengthening in a separate companion.
+
+* Demand equality of the entire phase distribution above any fixed positive level a, the stellar mass and energy, and any finite set of C¹ Casimirs. Use mass plus independent derivatives of the Casimir functions on (0,a). If their span contains y^(1/k), exact matching should force the polytrope via the established two-constraint minimization theorem. In the other case seek smooth connected nonconvergent solutions with fixed stellar values. In particular test finite lists of powers, including the exceptional exponent.
+* Index the central law by enclosed phase volume and solve its Poisson equation by a radial implicit function theorem. Check the cubic behavior at the minimum, the compact derivative and the Antonov kernel, the first variation of energy and smooth bootstrapping in squared radius. Use a smooth truncation short of the stellar edge.
+* Normalize the exterior star by its actual exterior mass. Keep the bridge off high levels by a smooth low-energy cutoff, with a positive overlap ball at its onset. Match the remaining interior mass, energy and Casimirs by controls on a compact subinterval of the low levels. Do not dilate the final state. Obtain a leading formula for the unavoidable excess in the distinguished power.
+* Compare a direct stellar response with the predicted first derivative, reject the singular power and test the size of the excess. Verify the full argument independently of numerical tolerances. No change to prior papers or external review files.

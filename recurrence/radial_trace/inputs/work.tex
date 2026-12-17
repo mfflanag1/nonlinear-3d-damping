@@ -1,0 +1,1891 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.98in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,mathrsfs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1C5463}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\color{ink}Accumulation of work}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\,d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\emergencystretch}{1.6em}\raggedbottom
+
+\newcommand{\pol}{\lesssim_{\rm log}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\Om}{\Omega}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\la}{\lambda}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\X}{\mathcal X}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\mc}{\lesssim_M}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\pos}{\operatorname{pos}}
+\hypersetup{pdftitle={How much work can one transported stellar population do?}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}How much work can one transported\\[3pt]stellar population do?\par}
+\vspace{6pt}
+{\large A single observation and the sum over all time scales\par}
+\vspace{4pt}
+{\small Research draft \enspace $\cdot$ \enspace December 2026}
+\end{center}
+\begin{abstract}
+For spherical three-dimensional gravitational Vlasov--Poisson we
+bound a sum of worst-particle energy oscillations by one observation
+of the population. On each dyadic time interval starting at $N$ we
+assume a space--time $L^2$ force error at most $C/N$ relative to a
+fixed compact isotropic polytrope. This is the critical size at which
+the elementary work bound costs a constant per interval. The new
+sum is controlled by a Dini series of radial phase area discrepancies
+at small squared angular momenta, all taken at the same final time.
+The comparison may depend measurably on angular momentum and the
+observation can be made after the interval of confinement. The key
+estimates distinguish single and repeated hits of thin spherical
+layers, and sum first in time at each physical radius. No derivative
+of the evolved phase density enters. We give a corresponding
+criterion at infinity. An exact stationary example separates the
+version with a fixed energy Lipschitz bound from the force hypothesis.
+Given a regular weak limit of the action
+measurements, the optimized series converges exactly when one
+quadratic radial integral at launch agrees with its limiting value.
+At equal mass the global force and series assumptions suffice
+without a support ceiling or launch smallness.
+Even without the series condition the global force budget bounds
+every speed and controls the sum along each orbit of positive
+angular momentum. It also selects one stationary phase law. For the
+rotation average, smooth phase measurements have mean square
+error $O(N^{-3/4})$ on $[N,2N]$.
+The force hypothesis and the extra population condition have not been obtained for an open class of
+initial data.
+\end{abstract}
+
+\section{A bound across windows}
+
+Consider a nonnegative classical distribution $f(t,Y,V)$, compactly
+supported on compact time intervals. Assume its force is spherical
+about the origin. Write $r=|Y|$, $w=Y\cdot V/r$,
+$\ell=|Y\times V|^2$. We use gravitational units in which
+\[
+ \dot Y=V,\qquad \dot V=F(t,r)Y/r,\qquad
+ F(t,r)=-r^{-2}\int_{|Y'|\le r} f(t,Y',V')\dd Y'\dd V' .
+\]
+There is no central point mass. The distribution is constant along
+every characteristic. Let $g$ be its simultaneous rotation average,
+equal to $f$ for spherical data. Rotations commute with this flow, so
+$g$ is transported exactly and gives the same $F$. Take a fixed bound
+on $\|f\|_\infty$. Fix a compact isotropic Lane--Emden star
+$G(E)=c_*(e_0-E)_+^k$, $1<k<7/2$, with potential $U_*$ zero at
+infinity. Set
+\[
+ U_c=U_*(0),\quad E=|V|^2/2+U_*(r),\quad b=F+U_*',
+ \qquad \X=L^2(\R_+,r^2\dd r),\quad D_I=\|b\|_{L^2(I;\X)} .
+\]
+Then $\ell$ is constant and $\dot E=w b$ almost everywhere,
+also on diameters by continuity of the vector force. All constants
+below are per star. For the global results without a support
+hypothesis see Theorems~\ref{positive}--\ref{weighted}.
+
+Fix $e_0<e_1<e_3<0$ and an interval $[A,T]$ on which $E\le e_3$
+on the support. We allow $T$ to be a first hitting time. For
+$N=2^i A$, $i\ge0$, $N<T$, put $I_N=[N,2N]\cap[A,T]$. Assume
+\begin{equation}\label{budget}
+                     D_{I_N}\le C_0/N .
+\end{equation}
+Using the full divisor even when clipped matters. Let
+$\mathcal W_N$ be the supremum of $|\int_J wb\dd t|$ over
+subintervals $J\subset I_N$ and over all probes of this Newton
+field staying at $E\le e_3$ on $J$. Probes need not carry mass.
+
+\paragraph{What to measure.}
+Fix a bounded comparison $\psi_\ell(E)$, uniformly Lipschitz in
+energy, measurable in $\ell$, zero for $E\ge e_3$. It need not
+generate the comparison force. For $\ell>0$ use radial phase area
+$\dd r\dd w$ on $(0,\infty)\times\R$, where
+$E=w^2/2+\ell/(2r^2)+U_*(r)$. Put
+\begin{equation}\label{score}
+ m_S(\ell)=\int |g(S,r,w,\ell)-\psi_\ell(E)|\dd r\dd w,\quad
+ a_j(S)=2^j\int_{2^{-j-1}}^{2^{-j}}m_S(\ell)\dd\ell .
+\end{equation}
+One can observe just the mixed integral $\int\min(g,\psi_\ell)\dd r\dd w$
+per slice. The two unmixed integrals are known at launch, by area
+preservation and time independence. Only the mixed integral changes.
+For a finite observation one needs only finitely many annuli and
+one innermost disk, as specified below.
+
+\begin{theorem}[Accumulation]\label{main}
+There are $C,c>0$ such that for $A$ sufficiently large and
+$A<T<\infty$,
+\begin{equation}\label{sum}
+ \sum_{N<T}\mathcal W_N
+   \le C A^{-c}+ C\sum_{j\ge \lfloor(\log_2 A)/2\rfloor}
+                              a_j(T)^{1/15}.
+\end{equation}
+The sum on the left uses the dyadic $N$ just defined.
+The same bound holds with $T$ in the observation replaced by any
+$S\ge T$ if \eqref{budget} continues through $S$ with the
+corresponding larger intervals. No support ceiling after $T$ is
+needed in that case. If \eqref{budget} holds through infinity, the
+limits $m_\infty(\ell)$ exist for $\ell>0$ and one may use
+$a_j(\infty)$ instead. Constants depend only on the star, the
+ceilings, $C_0$, the height bound and the bounds for $\psi$.
+\end{theorem}
+
+\begin{corollary}[First exit]\label{exit}
+Suppose $E\le e_1$ on the support through $A$ and the force bound
+holds to first exit. For a hypothetical first hit $T$ of $e_3$,
+the right hand side of \eqref{sum} must be at least $e_3-e_1$.
+In particular the following gives permanent confinement. Assume
+\eqref{budget} globally and, for fixed $B<\infty$ and $q>14$,
+\begin{equation}\label{lognorm}
+ \int_0^{1/2} (1+|\log\ell|)^q m_\infty(\ell)
+                                  \frac{\dd\ell}{\ell}\le B .
+\end{equation}
+For $A$ sufficiently large in terms of the indicated constants,
+$B,q$ and the margin, all particles remain below $e_3$ forever.
+Their stellar energies converge uniformly in the labels. With
+just $\sum_{j\ge1}a_j(\infty)^{1/15}<\infty$ the same holds if
+$A$ is large enough for the actual series tail.
+\end{corollary}
+\begin{proof}
+An occupied point or a boundary point reaching the ceiling pulls
+back to the support at $A$. Telescope its work across windows.
+For \eqref{lognorm} use H\"older with powers $15,15/14$ to bound
+the series from index $J$ by $C_q B^{1/15}J^{-(q-14)/15}$.
+After exclusion of a first hit, the sum on all future windows
+is finite, which gives the uniform Cauchy criterion.
+\end{proof}
+
+The result controls the sum of absolute values of \emph{signed}
+increments, even with different probes on each interval. It does
+not bound $\int |wb|\dd t$ over the infinite future of every label.
+A fixed small upper bound on all $m_S$ does not suffice for this
+argument. Earlier estimates for the same problem gave a fixed
+cost per window at fixed amplitude \cite{cycles}. We explain
+below why the new input concerns phase information and how to
+use just a finite range of angular momenta at a putative exit.
+
+\section{Following the labels to one observation}
+
+\begin{lemma}[Two transport estimates]\label{carry}
+For $s\in I_N$, and $S\ge s$ through which the force bound holds,
+\begin{equation}\label{terms}
+ |m_S(\ell)-m_s(\ell)|\le C\ell^{-1/4} N^{-1/2}.
+\end{equation}
+If the support ceiling holds throughout $[s,S]$, the right side
+can also be replaced by $C N^{-1/5}$, uniformly down to the radial
+slice. In fact on that guarded interval
+\begin{equation}\label{bulk}
+ \int_{\supp g(s,\cdot,\cdot,\ell)}
+   \int_s^S |\dot E_t|\dd t\dd r_s\dd w_s\le C N^{-1/5}.
+\end{equation}
+For $\ell=0$ use the folded diameter coordinates.
+\end{lemma}
+\begin{proof}
+The radial equations $\dot r=w,\ \dot w=\ell/r^3+F$ preserve
+$\dd r\dd w$. At zero angular momentum they are obtained by
+folding the signed position and velocity on a line, identifying
+opposite pairs. The exceptional position zero has zero area at
+each time. In the full space the spherical measure is
+$4\pi^2\dd r\dd w\dd\ell$. Along a label, only $\psi_\ell(E)$
+can change the absolute difference in \eqref{score}. Its rate is
+bounded by $C|w b|\ind_{E\le e_3}$ almost everywhere, using the
+Lipschitz chain rule, including level sets of positive time measure.
+This velocity range is bounded and $r\gtrsim\sqrt\ell$. Thus the
+area integral of this rate is at most
+$C\int_{r\gtrsim\sqrt\ell}|b|\dd r\le C\ell^{-1/4}\|b\|_\X$.
+Integrate in time, with cost $C M^{-1/2}$ on a window of scale $M$
+before the factor in $\ell$. The geometric sum proves \eqref{terms}
+and the Cauchy criterion at infinity. All integrals used in the
+change of variables exist by compact support at finite times.
+
+Under the support ceiling the spatial density is bounded and
+$|F|+|b|\le Cr$, $|F_r|+|b_r|\le C$. Splitting the radial integral
+at radius $\|b\|_\X^{2/5}$ gives
+$\int |b|\dd r\le C\|b\|_\X^{4/5}$, also valid for zero norm.
+For occupied labels with bounded $w$ this applies directly to
+$|\dot E|$ without $\psi$. Integrating on a window costs at most
+$C M^{3/5}D_{I_M}^{4/5}\le C M^{-1/5}$. This proves both assertions.
+\end{proof}
+
+In particular the mean absolute future work is small on each
+slice under the ceiling. An exit on a set of extremely small
+area is still possible at the level of \eqref{bulk}. We need to
+control the gravity of the population along \emph{any} one of
+these exceptional trajectories.
+
+\paragraph{Scales.}
+Write $d=N^{-1/2}$ and use dyadic physical radii $R=2^{-j}$.
+We will consider one shell $r\asymp R$ at a time. Fix
+$\epsilon=10^{-4}$. For the central shells put
+\begin{equation}\label{emb}
+ L=R/d,\qquad H_R=R^\epsilon+
+       R^{-2}\int_0^{C_* R^2} m_S(\ell)\dd\ell ,
+ \qquad d^{1+\epsilon}\le R\le d^{1-\epsilon}.
+\end{equation}
+The constant $C_*$ is fixed sufficiently large for the velocity
+bound and the enlarged shells below. Throughout the guarded
+interval $m_s$ is bounded uniformly. The additional cost of
+using $m_S$ on this range is bounded after averaging by
+$C R^{-1/2}d$ by \eqref{terms}, absorbed by $C R^\epsilon$.
+Hence at every time $t\in I_N$, with $h=g-\psi_\ell(E)$,
+\begin{equation}\label{mass}
+    R^{-2}\int_{\ell\le C_*R^2}|h(t)|\dd Y\dd V\le C H_R .
+\end{equation}
+There is no supremum over angular momenta. The rest of the proof
+makes the costs of \eqref{mass} summable both in $R$ and in $N$.
+
+\section{Displacement on a short block}
+
+We give details because an angular momentum cutoff, a loss in
+$\log N$ or an unaccounted power of the speed would affect the
+series in Theorem~\ref{main}. We use the stellar integral and
+bisection method of \cite[\S2]{cycles}, with a rescaling at low
+energy and estimates up to $\ell=0$.
+
+\paragraph{Units and collars.}
+Use dyadic speed parameters $d^\epsilon\le v\le C$ on which
+$E-U_c\asymp v^2$. Rescale positions and velocities by $v$,
+leaving time unchanged. Put
+\[
+ \rho=r/v,\quad W=w/v,\quad e=(E-U_c)/v^2,\quad
+ l=\ell/v^4,\quad s=R/v,\quad z=l/s^2,
+\]
+\[
+ U_v(\rho)=\frac{U_*(v\rho)-U_c}{v^2},\quad b_v(t,\rho)=b(t,v\rho)/v .
+\]
+We need $0<z\le C$ with no lower cutoff, $e$ in a fixed compact
+subinterval of $(0,\infty)$ and $E\le e_b$ with $e_3<e_b<0$.
+Use a fixed finite number of nested wider collars with the same
+types of margins. Stellar angle $\theta\in\TT=\R/(2\pi\mathbb Z)$
+starts at pericenter and $x$ denotes the radial frequency.
+The invariant scaled volume is
+\begin{equation}\label{jac}
+ \dd\mu=4\pi^2\dd\rho\dd W\dd z
+       =4\pi^2 x^{-1}\dd e\dd\theta\dd z,\qquad
+ \dd Y\dd V=R^2 v^4\dd\mu .
+\end{equation}
+The stellar equations and the true ones give
+\begin{equation}\label{coords}
+ x\asymp1,\quad -x_e\asymp v^2,\quad |x_l|\lesssim v^2,\qquad
+ \dot e=W b_v,\qquad \dot\theta=x+\theta_W b_v .
+\end{equation}
+The angle derivative is bounded. On the inner arc $\rho\le2c_0$
+for a fixed small $c_0$,
+\begin{equation}\label{inner}
+ |\theta|_{\TT}+|\theta_W|+|\rho_e|_{\theta,l}\lesssim \rho,
+ \qquad |\rho_\theta|\lesssim1 .
+\end{equation}
+
+Here is a verification uniform in $v$. For $B(a)=2aU_*(\sqrt a)$,
+$B''=m_*/(2r^3)+2\pi\rho_*$ at $a=r^2$, where $m_*,\rho_*$
+are stellar mass inside $r$ and density. Both $B''$ and $-B'''$
+are bounded below on the compact range by the decreasing density
+law, its strictly negative quadratic coefficient at the center,
+and the exterior mass term. The fourth derivative is bounded
+because the surface density exponent $k+3/2$ exceeds two.
+For $B_v(a)=2aU_v(\sqrt a)$ this gives $B_v''\asymp1$ and
+$-B_v'''\asymp v^2$. The roots $a_-,a_+$ of $2ea-B_v(a)=l$
+satisfy $a_-\asymp l$, $a_+\asymp1$ with a fixed gap. Their
+first derivatives are bounded, $(a_-)_e=O(l)$,
+$(a_+)_e\asymp1$. The period is
+\[
+ \int_0^\pi B_v[a_-,a_-+(a_+-a_-)\sin^2(t/2),a_+]^{-1/2}\dd t ,
+\]
+using the second divided difference. Its simplex integral in
+$B_v''$ shows that either root derivative of the period is positive
+of size $v^2$. This proves the frequency estimates since $l=O(s^2)$.
+For $a=\rho^2,\ q=\rho W$, the stellar flow has
+$\dot a=2q,\ \dot q=2e-B_v'(a)$. The section $q=0$ at $a_-$
+is uniformly transverse. Following it for bounded time gives
+angle charts with bounded first derivatives in these variables
+and $e$. Near that section $\theta$ is $q$ times a factor with
+bounded first derivatives, by integrating $\dot q$ to the
+section. Differentiation at fixed $\theta,l$ of the solution
+from $(a_-,0)$ gives $|a_e|\lesssim l+\theta^2\lesssim\rho^2$.
+This proves \eqref{inner}. In particular at fixed $\rho,W$
+on the inner arc, varying $e$ and $l=2\rho^2(e-U_v-W^2/2)$
+gives $|d\theta/de|\lesssim\rho$.
+
+\paragraph{Staying in the chart.}
+On any unit interval and any probe there,
+\begin{equation}\label{slab}
+                \int_{r\le a}|w|\dd t\le C a .
+\end{equation}
+Every Cartesian component $y$ obeys $y''=-c(t)y$, $0\le c\le C$.
+Consecutive zeros of a nonzero component have a fixed separation
+by integration against $y$ and the interval Poincar\'e inequality.
+Between them $y'$ is monotone. Sum on the monotone pieces where
+$|y|\le a$, then over the three components. The proof allows
+switches between stellar and true fields. The spatial Lipschitz
+bound gives $|b(t,r)|^3\lesssim r^{-2}\|b(t)\|_\X^2$ by integration
+to the right. On an interval of length at most $2/R$ the absolute
+work through a first departure from the collar is bounded by
+\[
+ C R^{-1}d^4+C(R^{-1}\log(1/d))^{2/3}D_{I_N}^{2/3}.
+\]
+Indeed below $d^2$ use $|b|\lesssim r$ and \eqref{slab}, and
+above it sum $\int |w|^{3/2}/r\dd t$ by shells and use H\"older.
+The bound is $o(v^2)$ uniformly. Successive true and stellar
+comparisons initiated on the test supports thus stay in the
+required wider collars, forward or backward.
+
+\begin{lemma}[Endpoint motion]\label{short}
+Take a block $J\subset I_N$ of length $P=p/R$, $d^{1/1000}\le p\le1$.
+Define
+\[
+ g_J=\frac{D_J}{R^3\sqrt P},\qquad
+ S_K=v^{-1}s^{-1/2}\|b_v\|_{L^2(K;\X)}
+     =v^{-3}R^{-1/2}D_K .
+\]
+Here $\X$ for $b_v$ uses the scaled radius. For any $K\subset J$
+of length $u\ge1$ and ensemble in the collars,
+\begin{align}
+ \|e_{\sup K}-e_{\inf K}\|_{L^1(\mu)}
+      &\le C(1+p g_J^{2/3})S_K , \label{ep}\\
+ \|\sigma_K\|_{L^1(\mu)}
+      &\le C(1+p g_J^{2/3})(1+uv^2)S_K . \label{ed}
+\end{align}
+Here $\sigma_K$ measures distance at the endpoint from the
+stellar prediction from the true start, in angle plus
+$(1+uv^2)$ times the energy distance in $e$. The distance
+bound holds also for shorter intervals with $u$ replaced by one.
+\end{lemma}
+
+\begin{proof}
+First, by volume preservation,
+\begin{equation}\label{unit}
+ \int_K\|b_v(t,\rho_t)\|_1\dd t\le C\sqrt u\,v S_K,\qquad
+ \left\|\int_K |b_v(t,\rho_t)|\dd t\right\|_2
+                       \le C v S_K\quad(u\le1).
+\end{equation}
+For the first inequality the available $z$ length at $\rho$ is
+$O(\min(1,\rho^2/s^2))$, whose square integrates against
+$\dd\rho/\rho^2$ to $O(s^{-1})$. For the second,
+$\int_K\rho_t^{-2}\dd t\lesssim l^{-1/2}$ on each path. Indeed
+$\rho\gtrsim\sqrt l$ and $(\rho^2)''=2|V/v|^2+2\rho F(t,v\rho)/v$
+is bounded below by a positive constant for $\rho\le 2c_0$.
+A visit below $a\le c_0$ lasts $O(a)$ and visits are separated
+by passage out to $2c_0$. Sum in shells. Cauchy--Schwarz on the
+path now leaves the integral of $\rho^2 |b_v|^2$ against
+$l^{-1/2}\dd\mu\dd t$, bounded by $C s^{-1}\|b_v\|_{L^2(K;\X)}^2$
+since $\int_0^C (s^2 z)^{-1/2}\dd z\lesssim s^{-1}$.
+This last integration removes a potential loss at small $z$.
+
+\paragraph{The integral on the stellar flow.}
+Let $V_K$ be the stellar integral of $\zeta(\rho) W b_v$ with
+$\zeta$ smooth, one for $\rho\le c_0$, zero past $2c_0$.
+Include an energy cutoff on the enlarged collar with bounded
+derivatives in $e$. Write $V_{K,k_1}$ for the angular projection
+to $k_1\le |j|<2k_1$ for dyadic $k_1\ge1$, $y=k_1 s$,
+$L_y=1+\log_+y$. The mean is zero. We claim
+\begin{align}
+ \|V_{K,k_1}\|_2&\lesssim S_K L_y\min(\sqrt y,1/\sqrt y),\label{band}\\
+ \|(\partial_\theta,(1+uv^2)^{-1}\partial_e)V_{K,k_1}\|_2
+                     &\lesssim S_K s^{-1} L_y\sqrt y .\label{grad}
+\end{align}
+At fixed frequency $x$ the two radial legs give, on a radial
+input $c$, the coefficient
+\[
+ -\frac{\ii x}{\pi}\int_{\rho_-}^{\rho_+}\!
+          \sin(j\Theta)\zeta c\dd\rho,\qquad
+ \Theta_\rho=x/\sqrt{V_0},\quad V_0=2(e-U_v)-l/\rho^2,\quad
+ \Theta(\rho_-)=0 .
+\]
+Substitute $e=e(x,l)$ after taking any energy derivative at
+fixed $l,c$. The operator norm from $\X$ to $L^2(\dd z)$ is
+$O(\sqrt{|j|})$ by integrating
+$\min(1,|j|\rho)^2/\rho^2$ using \eqref{inner}.
+
+On each dyadic shell $\rho\asymp a$ the norm and the norm for
+the energy derivative are respectively bounded by
+$C s^{-1}|j|^{-1/2}$ and $C s^{-1}|j|^{1/2}$.
+For clarity, split smoothly into $V_0\asymp H$ after
+differentiating. The sine vanishes at the moving inner root.
+In $\xi=\rho/a$ a piece has length $O(H)$, by positive slope
+when $H$ is small. At fixed $x$,
+$\partial_l V_0=-\rho^{-2}-2x_l/x_e\asymp-\rho^{-2}$ in
+the sense of negative sign and comparable magnitude.
+The inverse in energy continues across the intervening momenta
+in the wider collar by \eqref{coords}. Thus on overlaps the
+phase difference for $l,l'$ has derivative in $\xi$ of
+magnitude at least $c |j||l-l'|/(aH^{3/2})$.
+Its next two derivatives are bounded by the same scale times
+$C H^{-i}$, $i=1,2$, by differentiation of $\Theta_\rho$.
+With input $a^{3/2}\xi c(a\xi)$ remove the factor $a^{-1/2}$.
+The amplitudes and their first two derivatives cost
+$C A_H H^{-i}$, $i=0,1,2$, with $A_H=1$ or
+$|j|H^{-1/2}$. For the latter use the section formula at
+$q=\rho\sqrt{V_0}$ to bound $|\Theta_e|\lesssim a/\sqrt H$,
+then differentiate $\Theta_\rho$. For either exponential sign
+two integrations by parts or the size bound give the kernel
+of the operator times its adjoint in $\dd l$ bounded by
+\[
+ C a^{-1} A_H^2 H
+       \left(1+\frac{|j||l-l'|}{a\sqrt H}\right)^{-2}.
+\]
+Both absolute integrals are at most $C A_H^2 H^{3/2}/|j|$.
+Take square roots, sum in $H$ and restore $s^{-1}$.
+
+There may be infinitely many shells below $s$. For $a\le C s$
+one also has the direct bounds
+\[
+       C\sqrt a/s,\qquad C(\sqrt a/s)(1+|j|a)
+\]
+respectively. For the first use the $O(a^2/s^2)$ length in
+$z$. For the second, the extra factor $|j|a H^{-1/2}$ is
+integrable in the operator estimate. More explicitly the
+integrals in $\xi$ and $z$ of a bounded kernel on the piece
+are $O(H)$ and $O(Ha^2/s^2)$, by the same two slope bounds.
+Schur's estimate, including $a^{-1/2}$, gives the assertion
+after summation. These bounds sum up to $a\le\min(s,1/|j|)$.
+On the remaining shells through $C s$ there are $O(L_y)$
+oscillatory estimates. For size when $y\ge1$ continue them
+through $Cys$ and use $O(a^{-1/2})$ beyond. For the derivative
+beyond $C s$, $V_0$ is bounded below on the inner arc and
+the direct cost is $O(a^{-1/2}(1+|j|a))$. Its sum is
+$O(s^{-1/2}+|j|)$, enough for $|j|\le s^{-2}$.
+For larger indices use the oscillatory estimate on these
+shells since $\log(1/s)\le \log y$.
+
+Finally take $c=\int_K \exp(\ii jx(t-\inf K)) b_v(t)\dd t$.
+The change from $\dd e$ to $\dd x$ costs $C/v$ in norm.
+Plancherel in time gives a bounded band factor since
+$\sum_{k_1\le|j|<2k_1}|j|^{-1}\le C$. The energy derivative
+on this input brings at most $C k_1 u v^2$ by the same
+estimate with time weight and \eqref{coords}. Angular Parseval
+proves \eqref{band}--\eqref{grad}.
+
+\paragraph{Comparing paths.}
+Let $A_*$ be one plus the supremum of the left side of
+\eqref{ep} divided by $S_K$ over the indicated ensembles and
+subintervals. Zero denominators give zero work and can be omitted.
+The supremum is finite by \eqref{unit}. At the midpoint of a
+parent $B$ of length $a\ge1$, the true and stellar predictions
+have distance $\sigma$ in the metric stretched by $1+av^2$
+satisfying
+\[
+   \|\sigma\|_1\lesssim A_*(1+av^2)S_B .
+\]
+Use \eqref{coords} on each prefix, \eqref{unit} on the short
+prefixes, and $v\sqrt a\lesssim1+av^2$. Each prefix is estimated
+separately before time integration. For $a<1$,
+$\|\sigma\|_2\lesssim v S_B$ by \eqref{unit}.
+
+For a function with $L^2$ norm $U$ and stretched gradient
+norm $B_1$, the $L^1$ cost of evaluation at two such
+volume-preserving maps is at most
+\begin{equation}\label{two}
+ C\min\{U,\sqrt{U(B_1+U)\|\sigma\|_1},(B_1+U)\|\sigma\|_2\}.
+\end{equation}
+Indeed on each $z$ slice the pointwise difference is bounded by
+the separation times the sum of the gradient maximal functions
+at the endpoints for distances below one. Telescope ball
+averages to the separation at both ends, applying Poincar\'e
+on each doubled ball and then on a common ball. Use periodic
+copies in angle and zero extension from the cutoff. The ball
+maximal operator is bounded in $L^2$ by the covering weak bound
+applied above half each threshold and integrated in the threshold.
+The linear stretch cancels in this norm comparison. At larger
+distances add the endpoint heights. Integrate also in $z$.
+Cauchy--Schwarz gives the last bound, and the geometric mean
+with the height bound and H\"older with powers $2,4,4$ give
+the middle one.
+
+Bisect $K$ to lengths comparable to $R^{3/4}$, restarting stellar
+integrals at the true left endpoint. Each split changes the
+second child's integral by \eqref{two}. Interpolate the first
+two terms with exponent $\alpha=2/5$ on $\|\sigma\|_1$ on
+long parents, and the first and last with $\beta=12/25$ on
+$\|\sigma\|_2$ on short parents. The band sums converge at both
+ends since $\alpha,\beta<1/2$. The costs per parent are at most
+\[
+ C S_B\left(A_*(1+av^2)S_B/s\right)^\alpha,\qquad
+ C S_B(S_B/s)^\beta
+\]
+respectively. On each level $\sum S_B^2=S_K^2$. Divide by
+$S_K$ and sum the geometric levels. For the $av^2$ part,
+$(3\alpha-1)/2>0$ puts the largest cost at the coarsest level.
+For the constant part and short levels the finest dominates.
+Using $S_J/s=v^{-2}R\sqrt p\,g_J$, the three bounds are
+\begin{align*}
+ C(A_*P v^2 S_J/s)^\alpha
+       &=C(A_*p^{3/2}g_J)^\alpha,\\
+ C P^{(1-\alpha)/2}(A_* S_J/s)^\alpha
+       &\le C R^{1/10}v^{-2\alpha}(A_*g_J)^\alpha,\\
+ C(P/R^{3/4})^{(1-\beta)/2}(S_J/s)^\beta
+       &\le C R^{1/40}v^{-2\beta}g_J^\beta .
+\end{align*}
+The stellar integral at the top costs $C S_K$ by \eqref{band}.
+On the final pieces $\zeta W b_v$ is uniformly Lipschitz in
+scaled Cartesian coordinates even at zero. The path deviation
+is bounded by $C\int |b_v|\dd t$ there by the stellar Lipschitz
+bound. Summing with \eqref{unit} costs
+$C R^{3/4}\sqrt P\,v S_K$. On the exterior $\rho\ge c_0$,
+integrating the actual $|W b_v|$ in volume costs
+$C\sqrt P\,v\sqrt s\, S_K\lesssim S_K$.
+Absorb the $A_*^\alpha$ terms using $\alpha/(1-\alpha)=2/3$.
+Since $v\ge d^\epsilon$, $p\ge d^{1/1000}$ and
+$R$ satisfies \eqref{emb}, the last two powers of $R$ absorb
+the losses in $v$ and the required factor $p$. Here
+$g_J^\beta\le1+g_J^{2/3}$. This proves \eqref{ep} and the
+prefix argument gives \eqref{ed}.
+\end{proof}
+
+\section{How often can the same matter hit a thin layer?}
+
+Consider a list $t_i\in I_N$ of bounded multiplicity per unit
+time. Attach an arbitrary radius $r_i\asymp R$ to each. For
+$0<\lambda\le c$ take layers $|r-r_i|\le\lambda R$, choosing
+$c$ to keep the enlarged layers away from zero. We also allow
+$\lambda=1$ to denote full balls $r\le C R$. In this section
+$C_*$ in \eqref{emb} covers the fixed enlargement and the
+energy collars.
+
+\begin{lemma}[Sampled phase mass]\label{layers}
+Write $m=H_R$. Suppose $m<1$,
+$m^{1/30}\le L\le m^{-4/15}$, and take either $\lambda=1$
+or $\lambda=c m^{-2/5} L^{-3}$ with
+$m^{-2/15}\le L\le m^{-4/15}$. Then
+\begin{equation}\label{layer}
+ \frac1{N R^3}\sum_i\int_{\mathrm{layer}_i}|h(t_i)|\dd Y\dd V
+ \ \lesssim\ \frac{m^{1/3}}{\lambda^{2/3} L^2}
+                  +\sqrt{m\lambda}+m .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take $p=(m\lambda)^{2/3}L^2$, $P=p/R$, and $G_0=L^{-3}$.
+Thus $d^{1/1000}\le p\le1$ for small $d$,
+$p^{3/2}G_0=m\lambda$, and $pG_0^{2/3}\le1$.
+Keep full successive blocks $J$ of length $P$ and discard the
+last remainder at cost $O(P/N)\lesssim m$ by volume. The
+lowest energies $E-U_c\lesssim d^{2\epsilon}$ cost
+$O(d^{3\epsilon})\lesssim m$ by the velocity volume.
+Use a smooth bounded-overlap partition at the other dyadic
+speeds as in \eqref{jac}. A test $C_i$ on each chart is a
+nonnegative smooth layer majorant with the energy cutoff. It is
+supported in a fixed enlargement of the layer, $|\theta|_{\TT}\le C s$,
+$z\le C$, and satisfies
+\[
+ |C_i|\le C,\qquad |\partial_\theta C_i|\le C/(\lambda s),
+ \qquad |\partial_e C_i|\le C/\lambda .
+\]
+These follow from \eqref{inner}, including balls with a cutoff
+flat near zero. The cutoffs may be chosen to cover the tests
+at the lowest retained speed. There is no derivative in $z$.
+
+\paragraph{An incidence calculation.}
+In a block of length $u\ge1$, let $K$ count a fixed enlargement
+of the tests along the stellar flow from its start. For a
+constant $C_1$ depending on the local count,
+\begin{equation}\label{inc}
+ K\le C_1+K',\qquad
+ \|K'\|_2^2\le C\lambda (us)^2
+                  \left(1+\frac{\log(2+u)}{u v^2}\right).
+\end{equation}
+Indeed take $K'=(K-C_1)_+$. Its square is bounded by a
+constant times the number of ordered hit pairs at lag at least
+one, since each hit has only boundedly many close neighbors.
+For a pair of lag $a\ge1$ move the initial volume to the earlier
+reading. Use $(\rho,W,e)$ there. At fixed $\rho,W$,
+$\dd z=2\rho^2 s^{-2}\dd e$, bounded by $C\dd e$ on the
+first layer, of radial length $O(\lambda s)$. The second hit
+requires $|\theta+a x|_{\TT}\lesssim s$. In $e$ the derivative
+of the lifted argument is
+\[
+ O(s)+a(x_e+2\rho^2 x_l)
+\]
+with absolute value comparable to $a v^2$ since $s=o(v^2)$.
+The enlarged energy and $z$ constraints at the first hit
+give an interval at fixed $\rho,W$, or can be enclosed in one
+within the collar. Counting periods therefore costs
+$C s(1+1/(av^2))$ in $e$. Integration in bounded $W$
+gives $C\lambda s^2(1+1/(av^2))$ per pair.
+Summing over the bounded local count proves \eqref{inc}.
+In particular the estimate for repeated visits retains the
+small width of the first layer even at a radial turning point.
+
+\paragraph{The first reading of each block.}
+Pair the stellar sum with $|h|$ at the block start. If its
+integral on the enlarged chart in $\dd\mu$ is $m_{v,J}$,
+\eqref{mass} gives $\sum_v v^4 m_{v,J}\lesssim m$.
+By bounded height $\||h|\|_2\lesssim\sqrt{m_{v,J}}$ there.
+The $C_1$ part of \eqref{inc} uses only this $L^1$ mass.
+For the other part use Cauchy--Schwarz. As $P v^2\gg\log(2+P)$,
+the normalized contribution, averaged over top blocks, is at most
+\begin{equation}\label{start}
+ C\sum_v\frac{v^4}{p}
+       (m_{v,J}+\sqrt{m_{v,J}\lambda}\,P s)
+   \lesssim m/p+\sqrt{m\lambda}.
+\end{equation}
+Indeed $P s=p/v$ and $\sum_v v^2$ is bounded. This is a
+bound uniform in $J$. The factor $v^4/p$ follows from
+\eqref{jac} and $P^{-1}$.
+
+\paragraph{Transporting every reading.}
+Bisect down to lengths in $[1,2)$. On each child restart both
+the stellar prediction and the value $|h|$ from the actual
+state at its left endpoint. On the second child compare the
+two sums at the true and predicted midpoint of its parent,
+using the same labels. Call these two positions $Z,Z_0$ in
+the chart. Along the exact flow $g$ is unchanged. The change
+in $|h|$ is bounded by $C v^2|\Delta e|$ by the Lipschitz
+bound of the comparison at unchanged $\ell$. Thus if the
+parent length is $u$ the pointwise change in the weighted sum
+is bounded by
+\begin{equation}\label{delta}
+ C\min(1,\sigma/(\lambda s))\big(K(Z)+K(Z_0)\big),
+\end{equation}
+where $\sigma$ has stretch $1+uv^2$. For small separation
+interpolate in $e,\theta$ at fixed $z$. The arguments at all
+readings differ by $O(\sigma)$ by \eqref{coords} and the
+derivative bounds above apply in an enlarged layer.
+For larger separation use bounded height. In the last
+pieces compare each reading to its actual value in the same
+way, with $u$ comparable to one. The backward collar estimate
+ensures that the ensembles reaching either support qualify for
+Lemma~\ref{short}, also when the other test is zero.
+All maps to either position preserve volume.
+
+At a fixed level denote by $\av$ the sum over parents weighted
+by $u/N$, counting the last comparisons with bounded multiplicity.
+Thus $\av g_J^2\lesssim G_0^2$ with $J$ the enclosing top block,
+and $\av D_{\mathrm{parent}}^2\lesssim u d^6$. These follow
+from \eqref{budget} and $N=d^{-2}$. Put $y=uR$.
+By \eqref{ed}, Cauchy--Schwarz and $pG_0^{2/3}\le1$,
+\begin{equation}\label{mid}
+ \av\|\sigma\|_1/s
+ \lesssim G_0 y^{3/2}(1+v^{-2}/u).
+\end{equation}
+In particular this uses a mean of $g_J^{4/3}$, controlled by
+its second moment. No uniform local force budget on the
+short blocks is assumed.
+
+Use \eqref{inc} in \eqref{delta}, integrating the constant
+part directly and the repeated part by Cauchy--Schwarz, since
+$\min(1,z)^2\le z$ for $z\ge0$. After the normalization
+$v^4/y$ and \eqref{mid}, the two costs per speed and level are
+at most
+\begin{align*}
+ &C v^4(G_0/\lambda)y^{1/2}(1+v^{-2}/u),\\
+ &C v^3\sqrt{G_0}\,y^{3/4}
+ \left[(1+v^{-2}/u)
+       (1+v^{-2}\log(2+u)/u)\right]^{1/2}.
+\end{align*}
+In the second line the width in \eqref{inc} cancels the loss
+from interpolation. The square bracket to power $1/2$ is
+$O(v^{-2})$ on the bounded speed range. Sum first over levels
+$1\lesssim u\le P$ and then over speeds. The first line costs
+$C(G_0/\lambda)(\sqrt p+\sqrt R)$, the second
+$C\sqrt{G_0}\,p^{3/4}$. As $R\le p$, these costs are bounded
+by $C(m/p+\sqrt{m\lambda})$. Together with \eqref{start}
+this proves \eqref{layer}.
+\end{proof}
+
+The constant part of the count would cost a square root of
+phase mass if it were estimated like the repeated part.
+Using exact transport in \eqref{delta} allows the stronger
+$L^1$ estimate at the top of every block, with the same
+observation in \eqref{mass} for all blocks and all windows.
+
+\section{Signed work and the order of summation}
+
+Use a smooth dyadic partition in $r>0$ with multipliers $\chi_R$
+supported at $r\asymp R$ and $|\chi_R'|\lesssim R^{-1}$.
+Write $W_{N,R}$ for the same supremum as $\mathcal W_N$
+with this multiplier inserted. Only bounded radii matter.
+
+\begin{lemma}[Two shell bounds]\label{outer}
+For all shells and windows,
+\begin{equation}\label{universal}
+                    W_{N,R}\lesssim\min(L^2,L^{-1/4}) .
+\end{equation}
+Here and below $L=R/d$ also off the range of \eqref{emb}.
+\end{lemma}
+\begin{proof}
+We include the signed calculation of \cite[Lemma 6]{cycles}
+at bounded phase height. The first bound follows from
+\eqref{slab} and $|b|\lesssim r$. For $L$ large write the
+enclosed mass of $g-G$ as $M(t,r)=-r^2 b(t,r)$.
+Smooth it in radius by an even smooth probability kernel at
+width $\Delta=\lambda R$ with $\lambda$ small. Its value on
+the shell is bounded by $C R\Delta^{-1/2}\|b(t)\|_\X$.
+The corresponding work costs at most
+\begin{equation}\label{smooth}
+ C\sqrt N D_{I_N}/(R\sqrt\lambda)\le C L^{-1}\lambda^{-1/2}
+\end{equation}
+by \eqref{slab}, bounded speed and Cauchy--Schwarz with
+measure $|w|\dd t$.
+
+On any subinterval set $W_1=\chi_R w/r^2$. We have
+$\|W_1\|_\infty\lesssim R^{-2}$, $\|W_1\|_{L^1_t}\lesssim N/R$,
+and total variation $O(N/R^2)$. Indeed
+$\dot w=\ell/r^3+F$ for $\ell>0$, so integration bounds
+$\int\ell/r^3\dd t\lesssim N$ by bounded speeds. On a diameter
+the cutoff removes the center. Differentiate the other factors
+and use \eqref{slab}.
+
+The unsmoothed step minus its smoothing is
+$K((r-r')/\Delta)$ with a bounded compactly supported primitive
+$P_1$ by evenness. Primes indicate source variables. At relative
+velocity $u=w-w'$, the layer of possible source positions and
+velocities has volume at most $C\Delta R^2\dd u$ on a fixed
+velocity range. Thus $|u|\le2b_0$ costs at most
+$C N R^2\lambda b_0$. For the complement take a smooth
+cutoff $\eta(u)$ zero for $|u|\le b_0$ and one above $2b_0$ in
+modulus, and use
+\[
+ \eta(u)K((r-r')/\Delta)=\Delta\,\frac{\eta(u)}{u}
+                  \frac{\dd}{\dd t}P_1((r-r')/\Delta).
+\]
+This holds almost everywhere by transversality on the cutoff.
+Integrate by parts on transported volume. The endpoints and
+variation of $W_1$ cost $C N\Delta^2/b_0$. The same bound
+holds for differentiation of $\eta/u$ since its derivative
+has integral $O(1/b_0)$ and $|\dot u|\le C/R$ on the layer.
+The material derivative of $g-G$ is $-G'(E)w'b(t,r')$ with
+energy evaluated on the source, bounded by $CR$ there.
+Its contribution is at most $C(\Delta/b_0)(N/R)\Delta R^2 R$.
+All derivative terms are supported at bounded source velocities.
+Taking $b_0=\sqrt\lambda$, $\lambda=L^{-3/2}$ gives
+\eqref{universal}, including \eqref{smooth}. Bounded $L$ is
+covered by the first estimate with enlarged constant.
+\end{proof}
+
+\begin{proposition}[Changing the order]\label{order}
+For fixed $R$ the sum of $W_{N,R}$ over windows satisfying
+\eqref{emb} is at most $C(H_R^{1/15}+R)$, with a common
+observation $S$.
+\end{proposition}
+\begin{proof}
+Put $m=H_R$. As $N$ doubles, $L$ increases by $\sqrt2$.
+For $m\ge1$ use \eqref{universal} throughout. For smaller
+$m$ the ranges $L<m^{1/30}$ and $L>m^{-4/15}$ together cost
+$O(m^{1/15})$ by the same two geometric sums.
+
+On the remaining range split $g-G=h+(\psi_\ell-G)$.
+An enclosed mass from the static part has size $O(R^3)$ on
+the shell. Its signed work is the increment of a radial
+primitive of oscillation $O(R^2)$, also after convolution at
+width $\lambda R$. This is independent of the number of
+passages. There are $O(1+|\log m|)$ windows in this range and
+$m\ge R^\epsilon$, hence the sum of such terms is $O(R)$.
+
+For $L\le m^{-2/15}$ use the unsmoothed mass of $h$. On each
+unit cell choose the largest absolute mass bound from the full
+ball $r\le C R$ at a time in the cell. For measurable data
+one can use approximate suprema and take a limit. By
+\eqref{slab}, each cell costs at most $C/R$ times this mass.
+Thus \eqref{layer} with $\lambda=1$, multiplied by $NR^2=L^2$,
+bounds the cost per window apart from the primitive by
+\[
+                      C(m^{1/3}+L^2\sqrt m+L^2 m).
+\]
+The constant term summed $O(1+|\log m|)$ times and the geometric
+terms up to $L=m^{-2/15}$ are $O(m^{1/15})$.
+
+Finally, for $m^{-2/15}<L\le m^{-4/15}$ smooth the \emph{whole}
+mass as in \eqref{smooth}, with $\lambda=c m^{-2/5}L^{-3}$.
+The static part of the difference was just accounted for.
+Bound the remaining difference by $|h|$ on a layer of width
+$\lambda R$ around the probe radius. Take a maximizing time
+and radius on each unit cell. Again \eqref{slab} and
+\eqref{layer} apply. The cost apart from the primitive is
+bounded by
+\begin{align}
+ C\left(L^{-1}\lambda^{-1/2}
+       +m^{1/3}\lambda^{-2/3}+L^2\sqrt{m\lambda}+L^2m\right)
+ \ \lesssim\ 
+ m^{1/5}L^{1/2}+m^{3/5}L^2+m^{3/10}L^{1/2}+m L^2 .
+ \label{powers}
+\end{align}
+All four powers of $L$ are positive. At the upper limit the
+powers of $m$ are $1/15,1/15,1/6,7/15$, respectively. This
+proves the claim by geometric summation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Outside \eqref{emb} use \eqref{universal} and sum first in
+$R$ at fixed $N$. The cost is $O(d^{\epsilon/4})$, summable
+in the windows. On \eqref{emb} use Proposition~\ref{order}
+and sum in $R\le A^{-(1-\epsilon)/2}$. The floor $R^\epsilon$
+in $H_R$ gives a power saving. For $R=2^{-j}$ write
+\[
+ R^{-2}\int_0^{C_*R^2}m_S(\ell)\dd\ell
+       \le\sum_{n\ge2j-C_2}2^{2j-n}a_n(S)
+\]
+for a fixed integer $C_2$. Take the power $1/15$ subadditively
+and sum the geometric weights in $j$ for each $n$. For large
+$A$ only indices $n\ge\lfloor(\log_2 A)/2\rfloor$ occur.
+This proves \eqref{sum} including the later and limiting
+observations by Lemma~\ref{carry}. All changes of order are
+on nonnegative upper bounds.
+\end{proof}
+
+\paragraph{A finite observation.}
+For $S=T$ one can stop the sum in \eqref{sum} before
+$n_T=\lceil 2\log_2 T\rceil$ at the price of another $C A^{-c}$.
+Indeed $m_T(\ell)\le C$ by the guard and the innermost disk
+$\ell\le 2^{-n_T}$ contributes at most $C R^{-2}T^{-2}$ in
+\eqref{emb}. On the central range $R\ge T^{-(1+\epsilon)/2}$,
+so summation of its fifteenth root costs $O(T^{-(1-\epsilon)/15})$.
+Thus at a putative exit even this disk can be discarded using the
+known height bound. A nonzero discrepancy at zero at a finite observation
+does not make the finite test vacuous.
+
+\paragraph{A version with a quadratic measurement.}
+Use $b_j(S)$ defined as in \eqref{score} with the square of the
+difference. Under the guard at $S=T$, Cauchy--Schwarz on bounded
+radial area gives $a_j(T)\le C\sqrt{b_j(T)}$. Thus the finite
+test works with $\sum b_j(T)^{1/30}$. Only $\int g(T)\psi_\ell(E)
+\dd r\dd w$ needs to be measured since $\int g^2$ is invariant.
+For $S>T$ without a guard the same comparison holds if the
+area of $\supp g$ at $A$ is used, as that area too is invariant.
+The quadratic limits exist by applying the proof of
+\eqref{terms} to the square using the uniform height bound.
+
+\section{An intrinsic measurement and what a zero trace gives}
+
+One can remove the need to prescribe a comparison. Fix a height
+bound $B_0$ at least the initial supremum. On each annulus
+$2^{-j-1}<\ell\le2^{-j}$ define
+\begin{equation}\label{best}
+ b_S^*(\ell)=\inf_{\varphi}
+       \int |g(S,r,w,\ell)-\varphi(E)|\dd r\dd w,\qquad
+ a_j^*(S)=2^j\int_{2^{-j-1}}^{2^{-j}} b_S^*(\ell)\dd\ell ,
+\end{equation}
+where $0\le\varphi\le B_0$, $\varphi=0$ on $[e_3,\infty)$
+and $\operatorname{Lip}\varphi\le 2^{j/8}$ on $[U_c,\infty)$.
+Thus only variation in the occupied population that cannot be
+fitted by a function of energy at this resolution is charged.
+
+\begin{theorem}[A single observation without a prescribed profile]\label{opt}
+Theorem~\ref{main}, its finite truncation for $S=T$ and
+Corollary~\ref{exit} hold with $b_S^*,a_j^*(S)$ in place of
+$m_S,a_j(S)$ and constants depending on $B_0$. At infinity
+$b_\infty^*(\ell)=\lim_{S\to\infty} b_S^*(\ell)$.
+\end{theorem}
+\begin{proof}
+On each annulus the admissible functions form a compact metric
+space in uniform norm. The area with $E\le e_3$ is bounded.
+Choose from a countable dense list the first comparison within
+$\eta>0$ of the infimum, measurably in $\ell$. At infinity first
+take the limit for each comparison. Equation \eqref{terms}
+with an additional factor $2^{j/8}$ is uniform over this list,
+so the limit commutes with the infimum. This also gives joint
+access to the limiting integrals without asserting that the
+phase density converges.
+
+On a shell $R$ keep this comparison down to $\ell=R^4$, using
+zero below. The discarded portion costs $O(R^2)$ in
+\eqref{mass} by the support bound at the reading in $I_N$.
+The comparison now has Lipschitz constant $O(R^{-1/2})$.
+The extra transfer cost in \eqref{mass} is bounded by
+\[
+ C d R^{-2}\int_0^{C_*R^2}\ell^{-1/4-1/8}\dd\ell
+             \le C d R^{-3/4}\lesssim R^\epsilon .
+\]
+Take $\eta\le R^\epsilon$. In \eqref{delta} the height change
+costs $C R^{-1/2}v^2|\Delta e|$, still absorbed since
+$R^{-1/2}v^2\lambda s\lesssim1$. The static primitive needs
+only boundedness. Use the same choice for all windows at this
+radius. Thus the proof goes through with $H_R$ in \eqref{emb}
+formed from $b_S^*$, including the finite disk estimate.
+\end{proof}
+
+\paragraph{What is being fitted?}
+At a finite time the measurement in \eqref{best} can equivalently
+use the joint law of the launch height and the later stellar
+energy on each slice. For a comparison $\varphi$ the integral
+is exactly
+\[
+ \int g(A)\dd r\dd w+\int\varphi(E)\dd r\dd w
+       -2\int \min\{g(A),\varphi(E_S)\}\dd r_A\dd w_A .
+\]
+Here $E_S$ is obtained by following the true particle with label
+$(r_A,w_A,\ell)$. Only the last integral uses the motion. This
+reduction would fail for phase resets that preserve only spatial
+mass. No trajectory of maximal energy appears in this statistic.
+
+\begin{proposition}[One radial trace]\label{trace}
+Assume the guard and \eqref{budget} through infinity, and use a
+single fixed Lipschitz comparison $\psi(E)$ independent of $\ell$.
+For fixed classical data, if $m_\infty(0)=0$, then as $N\to\infty$
+\[
+              \mathcal W_N=O((\log N)^{-1/75}) .
+\]
+More generally $m_\infty(\ell)$ is continuous at zero with modulus
+$O((1+|\log\ell|)^{-1/5})$ there. The constants in this assertion
+may depend on the launch derivatives.
+\end{proposition}
+\begin{proof}
+The guarded version of Lemma~\ref{carry} defines $m_\infty(0)$
+and bounds the error from stopping at $t$ by $C t^{-1/5}$ uniformly
+in $\ell$. The Cartesian force is uniformly Lipschitz, so the
+Lipschitz norm of $g(t)$ is at most $C_A e^{C(t-A)}$ by the
+inverse flow. Compare the slices at $r\ge\ell^{1/4}$ by taking
+the same radial velocity and adding a transverse component
+$\sqrt\ell/r\le\ell^{1/4}$. Below this radius use the height
+bound. Both supports are in a common bounded radial phase box.
+Thus
+\[
+ |m_t(\ell)-m_t(0)|\le C_A e^{C(t-A)}\ell^{1/4}.
+\]
+Choose $t=A+c_1|\log\ell|$ with $c_1$ sufficiently small.
+This proves the modulus. With zero trace, on every central shell
+$H_R\le C_A(\log N)^{-1/5}=:m$ for large $N$. One can use
+this common upper bound in the layer lemma and split the shells
+at the same three powers of $m$ as in Proposition~\ref{order}.
+Now at fixed $N$ the ratio $L$ doubles with $R$, so the identical
+geometric sums apply. The primitive costs are summable in $R$
+and the other shells give a power of $d$. This gives the result.
+\end{proof}
+A vanishing per-window bound does not make the sum over dyadic
+windows finite. Even the zero trace is an extra condition here.
+
+\section{A test at launch if a regular weak limit is known}
+\label{limit}
+
+There is a case where the entire series in Theorem~\ref{opt}
+can be decided by one number on the radial slice. It requires
+no rate of approach to a weak phase limit. Here $t=0$ denotes
+the actual launch. We do not assume any late support bound.
+
+Assume \eqref{budget} on the full future dyadic windows from
+one fixed starting scale, say $N=1$. This implies the same
+bound with a fixed enlargement of $C_0$ from any larger starting
+scale by covering with two windows. Fix $\ell_0>0$.
+Assume that for some sequence $s_i\to\infty$ and every continuous
+test $\Phi$ compactly supported in $0<\ell<\ell_0$, $E<e_3$,
+\begin{equation}\label{weak}
+ \int g(s_i)\Phi(E,\ell)\dd Y\dd V\ \longrightarrow\
+ \int H_\ell(E)\Phi(E,\ell)\dd Y\dd V .
+\end{equation}
+Use bounded $0\le H\le B_0$, zero for $E\ge e_3$, uniformly
+H\"older in $E$ with exponent $0<\alpha\le1$ and
+$\|H_\ell-H_0\|_\infty\le C\ell^\alpha$. Only the indicated
+action measurements are needed. For example $H=G$ works if
+the star is a weak cluster point. There is no requirement on
+angular measurements at the times $s_i$.
+
+\begin{theorem}[One radial equality]\label{one}
+With the assumptions just stated, for compact classical data set
+\begin{equation}\label{rad}
+ \Delta_0=\int_0^\infty\int_\R
+    \big(g(0,r,w,0)^2-H_0(w^2/2+U_*(r))^2\big)\dd w\dd r .
+\end{equation}
+Then $\Delta_0\ge0$. The series $\sum_{j\ge1}a_j^*(\infty)^{1/15}$
+converges if and only if $\Delta_0=0$. In that case its tail
+from $j$ onward is $O(2^{-\beta j})$ for some $\beta>0$.
+A positive $\Delta_0$ means failure of this test only.
+
+In particular take launches supported at $E\le e_1$, with a
+fixed initial $C^1$ bound, $\Delta_0=0$ and
+$\|g(0)-G\|_\infty$ sufficiently small in terms of the fixed
+bounds, including those in \eqref{weak}. Then $E\le e_3$
+for every occupied label forever, and for some $c'>0$,
+\begin{equation}\label{tails}
+  \sum_{N\ge A}\mathcal W_N\le C A^{-c'},\qquad
+  \sup_{\rm occupied}|E(t)-E(\infty)|\le C t^{-c'}
+\end{equation}
+for large $A,t$, with the first sum on dyadic scales from $A$.
+The spatial force tends to the stellar force in $L^2$.
+For $H=G$ the radial equality compares just the squared launch
+height on diameters to the corresponding stellar integral.
+\end{theorem}
+
+\begin{proof}
+For each $\ell>0$ and Lipschitz energy test $\varphi$ vanishing
+above $e_3$, the mixed moment $\int g(t)\varphi(E)\dd r\dd w$
+has a limit by the argument of Lemma~\ref{carry}. This part uses
+only the velocity bound on the support of $\varphi'$. At fixed
+$\ell$ the functionals are uniformly bounded on continuous tests
+by the conserved area integral of $g$. We may thus first use a
+countable dense family of compactly supported energy tests.
+Multiply by continuous tests in $\ell$ and apply dominated
+convergence on closed subintervals of $(0,\ell_0)$ to
+\eqref{weak}. For almost every $\ell$ the limits are integration
+against $H_\ell(E)\dd r\dd w$ for the entire dense family.
+Uniform approximation extends this to every continuous
+$\varphi$ zero for $E\ge e_3$, including $H_\ell$ itself.
+The subsequence is now unnecessary for these tests.
+
+For such $\ell$ put
+\[
+ \Delta(\ell)=\int g(0,r,w,\ell)^2\dd r\dd w
+                    -\int H_\ell(E)^2\dd r\dd w .
+\]
+By exact transport, expanding the square gives
+\begin{equation}\label{variance}
+ \lim_{t\to\infty}\int |g(t)-\varphi(E)|^2\dd r\dd w
+   =\Delta(\ell)+\int |H_\ell(E)-\varphi(E)|^2\dd r\dd w .
+\end{equation}
+Thus $\Delta(\ell)\ge0$. For the lower bound on $b_\infty^*$
+use $|g-\varphi|^2\le 2B_0|g-\varphi|$ and the uniform
+convergence of the comparison integrals on each admissible
+list from Theorem~\ref{opt}. For the upper bound interpolate
+$H_\ell$ linearly on an energy mesh of step comparable to
+$2^{-j/8}$ ending at $e_3$. Its Lipschitz constant is at most
+$C2^{(1-\alpha)j/8}\le2^{j/8}$ for $j$ large and its uniform
+error is $O(2^{-\alpha j/8})$. The area of the union of the
+two supports is bounded by the sum of the launch area and
+the area below $e_3$. Cauchy--Schwarz and \eqref{variance}
+therefore give, on the $j$th annulus,
+\begin{equation}\label{both}
+  \Delta(\ell)/(2B_0)\ \le\ b_\infty^*(\ell)\
+     \le C\big(\sqrt{\Delta(\ell)}+2^{-\alpha j/8}\big).
+\end{equation}
+
+As $\ell\downarrow0$,
+$|\Delta(\ell)-\Delta_0|\lesssim\ell^{\min(1/4,\alpha/2)}$.
+Indeed below $r=\ell^{1/4}$ use bounded height in a bounded
+velocity range. Above it the launch changes by $O(\ell^{1/4})$
+by its Cartesian derivative bound, and the energy changes by at
+most $\sqrt\ell/2$ at fixed $r,w$. Apply the regularity assumptions
+on $H$. This proves the sign, the equivalence and the exponential
+tail in the index via \eqref{both}. The constants are uniform
+under the stated bounds on the initial box and derivatives.
+
+Finally pick a fixed large $A$ so the upper bound in
+Theorem~\ref{opt} with the limiting measurement is below
+$(e_3-e_1)/3$. Here one needs the global force hypothesis,
+including after a putative exit. Up to first exit on $[0,A]$,
+$\|b\|_\infty\le C\|g-G\|_\infty$ by the support ceiling
+and the mass formula. Along true paths the source for $g-G$
+is $-G'(E)w b$ at bounded velocities. Gronwall gives
+$\sup_{[0,A]}\|g-G\|_\infty\le C_A\|g(0)-G\|_\infty$
+up to that exit. Taking the launch error small keeps every
+occupied energy below $e_1+(e_3-e_1)/3$ through $A$.
+Theorem~\ref{opt} then excludes a later first hit. Applying the
+same estimate from all larger $A$ proves \eqref{tails}.
+For force convergence, $\partial_t F$ is $4\pi$ times the
+radial current by continuity, now uniformly bounded on a fixed
+ball and zero outside. Hence $\|b(t)\|_\X$ is uniformly
+Lipschitz in time. Its squared integral on $[t,t+1]$ is
+$O(t^{-2})$ by \eqref{budget}, so the value at $t$ is
+$O(t^{-2/3})$ by the one-sided cubic estimate.
+\end{proof}
+
+The equality in \eqref{rad} is automatic for $H=G$ if radial
+launch areas at all positive levels coincide with the stellar
+ones, for example under the velocity shift $V\mapsto V-\eta Y$.
+This observation alone gives neither \eqref{weak} nor
+\eqref{budget} for that launch. The weak input can also be
+taken in averages over intervals tending to infinity, since
+the limiting mixed moments used in the proof exist without
+passing to a subsequence. The power for energy convergence is
+only a sufficient one.
+
+\section{A limitation of any fixed energy regularity bound}
+
+The next example distinguishes the two versions of the
+measurement. It concerns a fixed upper bound for the energy
+Lipschitz constant, even when the comparison can vary on every
+angular momentum slice.
+
+\begin{proposition}[Exact stationary test]\label{example}
+There are arbitrarily small spherical phase $C^1$ perturbations
+of the star, with exactly stellar density, positive set, mass,
+center and momentum, for which $b=0$ for all time, yet
+$\liminf_{\ell\downarrow0}m_S(\ell)>0$ for every family with
+a fixed finite uniform Lipschitz bound. The same examples
+satisfy \eqref{lognorm} with the optimized measurement
+\eqref{best} for every finite $q$.
+\end{proposition}
+\begin{proof}
+Write $t=E-U_c$, $u=U_*(r)-U_c$, and let $D(u)=r^2$ be the
+inverse in squared radius near the center. This function is
+smooth with $D(0)=0$, $D'(0)>0$ by the central Lane--Emden
+expansion. Work below a small $b_1<e_0-U_c$. For $a>0$ set
+$I_a h(u)=\int_u^{b_1}(t-u)^{a-1}h(t)\dd t$. Choose
+$1/2<\gamma<1$ and
+\[
+ B(t)=t^{\gamma-2}\chi(t),\quad J=I_{5/2} B,\quad P=D J,\qquad
+ A(t)=-\frac8{3\pi}I_{1/2}P''(t),
+\]
+where $\chi$ equals one near zero and is smooth and zero in
+a neighborhood of $b_1$. Extend by zero above $b_1$.
+Velocity integration of $A(t)+\ell B(t)$ gives
+\[
+ 4\pi\sqrt2\big(I_{3/2}A(u)+\tfrac43 D(u) I_{5/2}B(u)\big)=0 .
+\]
+Indeed $\ell$ averages to $\tfrac43 r^2(t-u)$ on the velocity
+sphere and $I_{3/2} I_{1/2}=(\pi/2) I_2$ by the beta integral.
+$P$ and $P'$ vanish at the upper endpoint.
+
+For the singular endpoint, $J,J'$ are bounded and
+$J''=\tfrac34 I_{1/2}B\sim C t^{\gamma-3/2}$ with $C>0$.
+Substitution in the integral and differentiation with the
+lower endpoint translated to zero give
+$J'''\sim C(\gamma-3/2)t^{\gamma-5/2}$.
+For example the coefficients follow by scaling the kernel against
+$y^{\gamma-2}$ and $(\gamma-2)y^{\gamma-3}$ on $y\ge1$.
+Hence $P''$ is bounded and
+\[
+ P'''\sim C D'(0)(\gamma+3/2)t^{\gamma-3/2},\qquad
+ A'(t)=-\frac8{3\pi} I_{1/2}P'''(t)\sim-c_2 t^{\gamma-1},
+ \quad c_2>0 .
+\]
+The last scaled integral converges since $\gamma<1$.
+Thus $A$ has a continuous but non-Lipschitz endpoint.
+On phase space near the origin $t\asymp |Y|^2+|V|^2$,
+$\ell\lesssim t^2$ and $|\nabla\ell|\lesssim t^{3/2}$.
+The perturbation extends in $C^1$ with gradient
+$O(t^{\gamma-1/2})$, including the point $t=0$. The density
+identity extends there by continuity. Add a sufficiently small
+nonzero multiple to $G$. Positivity on this interior energy
+range, stationarity as a function of the stellar invariants,
+and the asserted normalizations follow.
+
+The radial trace of this stationary law is $G+A$ with the
+chosen coefficient on $A$. Its best fixed-Lipschitz radial
+area error is strictly positive. Otherwise a sequence of
+uniformly bounded comparisons has a uniformly convergent
+subsequence on $[U_c,e_3]$ which must agree with this continuous
+trace on the interior since every open subinterval of accessible
+energies has positive radial area. That contradicts the endpoint
+derivative. The same conclusion persists for $\ell\downarrow0$
+by dominated convergence on the bounded phase box and the same
+compactness argument. For \eqref{best}, instead freeze the
+energy dependence of the perturbation for $t<2^{-j/8}$ at
+its value at that threshold on the $j$th annulus. For all large
+$j$ its derivative elsewhere costs
+$O(1+2^{(1-\gamma)j/8}+2^{-j}2^{(3-\gamma)j/8})=o(2^{j/8})$.
+Clip to the height range if necessary. On accessible points
+the discarded part has size $O(2^{-\gamma j/8})$ by
+$\ell\lesssim t^2$. This proves the optimized assertion.
+\end{proof}
+
+This example rules out deducing the fixed regularity test just
+from a small $C^1$ launch and the force budget. It does not
+refute confinement under that budget or show failure of the
+optimized test. The latter measures how much angular variation
+and unresolved energy variation survive in the almost radial
+population. We have no argument making its series finite for
+general initial data. Nor does the proof supply the force bound
+from initial data. Without these steps it yields neither a
+forward theorem on an open set nor one uniformly localized
+classical solution with recurrent force differences.
+
+\section{What follows from the global force bound alone}\label{global}
+
+We now remove the support ceiling. Throughout the remaining
+sections take one global solution of the same stellar mass $M$,
+a fixed compact launch box and a fixed phase height bound.
+Assume \eqref{budget} on all future dyadic windows starting at
+one. Write $R_*$ for the stellar surface, $E_K=|V|^2/2-M/r$
+and $M_f(t,r)$ for the enclosed mass. These results do not
+use \eqref{weak}.
+
+\begin{theorem}[All positive angular momenta]\label{positive}
+There is a uniform velocity bound. In fact for all support labels,
+\[
+ |V|\le C,\qquad r(t)\le C(1+t)^{2/3},\qquad
+ E_K\le0\quad\text{when }w>0 .
+\]
+The force converges to the star in spatial $L^2$ at least as
+fast as $C t^{-2/3}$. The Hamiltonian must equal that of the
+star. For each $\ell>0$ represented in the support,
+$\ell\le M R_*$ and the energy has a limit on every such label,
+satisfying
+\begin{equation}\label{limbound}
+ E_\infty\le e_0+\frac{\ell}{2R_*^2}\le e_0/2,\qquad
+ \sum_{N\ge t}\osc_{[N,2N]} E
+      \le C(t\ell)^{-1/8}\quad(t\ge1).
+\end{equation}
+Here $N=2^i t$, and the oscillations concern the same label.
+Consequently
+\begin{equation}\label{outside}
+ \sup_{s\ge0}r(s)\le C(1+\ell^{-2/3})\quad(\ell>0),\qquad
+ E(t)\le e_0/4\quad\text{if } t\ell\ge C .
+\end{equation}
+There is no positive lower bound assumed on the mass near a
+support label.
+\end{theorem}
+
+\begin{proof}
+For any fixed $a>R_*$ the exterior mass satisfies
+\begin{equation}\label{tight}
+    M-M_f(t,a)\le C_a\|b(t)\|_\X .
+\end{equation}
+Integrate $(M-M_f(t,r))^2/r^2$ on $R_*<r<a$.
+In particular the left side is integrable over time by
+\eqref{budget}. A support point moving outward with positive
+$E_K$ would escape. While outgoing,
+$\dot E_K=w(M-M_f)/r^2\ge0$. At a first turn with positive
+$E_K$ one would have $\ell>2Mr$ and $\dot w>0$, impossible.
+A bounded asymptotic radius would imply $w\to0$ by bounded
+acceleration at radii bounded away from zero, giving the same
+strict outward acceleration eventually. Strict inequalities
+persist on an open neighborhood at the observation time. This
+neighborhood has positive mass by the definition of support.
+Fatou's lemma applied to the escaping labels contradicts
+\eqref{tight}. Integrating the resulting inequality
+$w\le\sqrt{2M/r}$ for outward motion gives the radius bound.
+
+We justify a uniform bound near the center independently of
+the support radius. Let $K$ denote the total kinetic energy,
+$W_g=-\|F\|_\X^2/2$ the potential energy. The conserved
+Hamiltonian is $\mathscr H=K+W_g$ by the transport equation
+and Poisson law. The normalization follows by integrating the
+spherical field energy, or integrating the enclosed mass by
+parts. Splitting velocities at $v_0$ bounds the spatial density
+by $C v_0^3+C v_0^{-2}\int |V|^2 f\dd V$. Optimization and
+H\"older give
+$M_f(t,r)\le C K^{3/5}r^{6/5}$. Combining with $M_f\le M$
+and splitting at $r=K^{-1/2}$ gives $|W_g|\le C\sqrt K$.
+Thus $K$ is uniformly bounded and
+\[
+ |F|\le C\min(r^{-4/5},r^{-2}),\qquad
+ \int_0^\infty\sup_t|F(t,r)|\dd r<\infty .
+\]
+On any monotone radial leg the individual kinetic energy varies
+by at most this integral. On an inward leg go backward to its
+start or the launch. At a start with $w=0$ followed by inward
+motion, $\ell/r^3+F\le0$, so the kinetic energy is at most
+$\sup r|F|/2$. Outward points have bounded speed at $r\ge1$
+by the Kepler test. If an outward speed below radius one were
+arbitrarily large, the energy variation bound would keep it large
+until reaching one. Indeed $(r^2)''=2|V|^2+2rF$ would stay
+uniformly positive, preventing a turn and forcing this passage.
+At $w=0$ a large speed forces strictly positive radial acceleration.
+At $r=0$ use continuity. This proves the speed bound for the
+entire support.
+
+Consequently the density and current are bounded uniformly.
+The current also has bounded spatial $L^1$, so $\partial_t F$
+is bounded in $\X$ by continuity. The stated field decay follows
+as in Theorem~\ref{one}. Integration of
+\[
+ \frac{\dd}{\dd t}\int Y\cdot V f\dd Y\dd V=2K+W_g=2\mathscr H-W_g
+\]
+now proves $2\mathscr H=W_{g,*}$ by time averaging, since the
+moment grows at most as $(1+t)^{2/3}$ and $W_g\to W_{g,*}$.
+The virial identity uses
+$\int r F\dd M_f=-\int (M_f/r)\dd M_f=W_g$.
+The stellar virial gives the Hamiltonian assertion. In
+particular a nonzero uncorrected uniform velocity shear of
+the star cannot meet this global force hypothesis, as it
+strictly raises the kinetic energy at unchanged density.
+
+For radii $r\ge a>R_*$, $|b(t,r)|\le C_a r^{-2}\|b(t)\|_\X$
+by \eqref{tight}. Work there on a window is $O(N^{-1/2})$.
+For the bounded radii the proof of Lemma~\ref{outer} uses only
+the velocity and height bounds, now established. It applies
+even when the probe spends part of the window arbitrarily far
+out. In particular, for positive $\ell$ the shells begin at
+$R\gtrsim\sqrt\ell$ by the speed bound. Summing $L^{-1/4}$
+there and then over the windows gives the second inequality
+in \eqref{limbound}. The energy limit is continuous in the
+launch labels on every closed region $\ell\ge\delta>0$ by
+uniform convergence.
+
+We explain carefully why this limit cannot put even a single
+positive-momentum support label on a stellar orbit penetrating
+the exterior. The stellar effective potential
+$V_\ell(r)=U_*(r)+\ell/(2r^2)$ decreases and then increases
+with one minimum at $r_c$ defined by $r_c M_*(r_c)=\ell$.
+This follows from strict increase of $r M_*(r)$.
+If $\ell>M R_*$, or if $\ell\le M R_*$ and
+$E_\infty>V_\ell(R_*)$, no stellar trajectory with this pair
+of invariants can remain in $r\le R_*$ for all future times.
+Indeed the only circular orbit is at the minimum and a
+noncircular trajectory in the ball reaches its outer side in
+finite time whenever the outer turn is strictly beyond it,
+including unbound motion. The minimum allowed energy is
+respected by taking limits of the true states.
+
+This exclusion persists for a small closed neighborhood of
+the pair and a slightly enlarged radius $a>R_*$. To see
+uniformity, a sequence of stellar trajectories from pairs
+tending to the given one, each staying in $r\le R_*+o(1)$
+for longer and longer intervals starting at zero, would have
+a convergent subsequence of initial points in a compact box.
+Its limit would stay in the closed ball forever. The same
+compactness argument gives constants $a>R_*$ and $B<\infty$
+such that every sufficiently late actual segment of length
+$B$ from a fixed neighborhood of the launch label reaches
+$r>2a-R_*$. Indeed the energies converge uniformly there
+and the true gravity converges uniformly on bounded balls
+to stellar gravity, by the spatial Lipschitz bound, vanishing
+at zero and convergence in $\X$. Otherwise shifting the
+segments to time zero would give the preceding forbidden
+stellar limit. Shrink $a$ once if necessary. By the uniform
+speed bound the segment with one extra unit of time spends
+a uniformly positive length in $r>a$. The launch neighborhood
+has positive mass. This contradicts \eqref{tight} on successive
+late segments. We have proved the first inequality of
+\eqref{limbound}. Taking $t\ell$ sufficiently large and using
+the radius growth bound at earlier times proves \eqref{outside}.
+\end{proof}
+
+A further consequence is convergence of spatial moments of
+order strictly below $9/4$. For $r\ge 4 R_*$ an occupied
+point with radius at least $r$ at time $t$ was outside $r/2$
+through the preceding $c r^{3/2}$ time units, using the outward
+speed bound, provided this interval lies after launch. The
+growth bound permits a uniform small $c$ so it lies in
+$[t/2,t]$ for all sufficiently large $t$ and nonempty tails.
+By \eqref{tight} at $2R_*$ and Cauchy--Schwarz on this interval,
+\begin{equation}\label{tighttail}
+      M-M_f(t,r)\lesssim t^{-1}r^{-3/4}.
+\end{equation}
+Sum dyadically to $C t^{2/3}$. For a power $p>3/4$ the outer
+moment is $O(t^{-3/2+2p/3})$, and at or below $3/4$ it is
+$O(t^{-1}\log(2+t))$ for $p\ge0$. On a fixed ball the
+enclosed masses converge by the field convergence and the
+uniform density bound. In particular the inertia converges.
+This still allows a vanishing mass fraction at large radii.
+
+\section{Removing the assumed spatial ceiling}\label{noguard}
+
+The estimates for $\ell>0$ leave a narrowing range
+$\ell\lesssim1/t$, including the diameter. We next prove
+that the series test on this range works even without a
+prior confinement interval. The new issue is a source
+particle that passes the center with energy above the
+negative ceiling of the stellar chart.
+
+\begin{theorem}[Global work without a prescribed support ceiling]\label{absolute}
+Under the hypotheses of Theorem~\ref{positive}, fix
+$e_0<e_3<0$ for the comparison functions only. Let
+$\widehat{\mathcal W}_N$ be the supremum of the oscillation of
+stellar energy on $[N,2N]$ over all occupied labels, including
+the boundary. For all sufficiently large $A$,
+\begin{equation}\label{globalwork}
+ \sum_{N\ge A}\widehat{\mathcal W}_N
+ \le C A^{-c}+C\sum_{j\ge\lfloor(\log_2 A)/2\rfloor}
+                                     a_j^*(\infty)^{1/15}.
+\end{equation}
+The fixed comparison version also holds. Finite series implies
+one compact support box throughout the future and uniform
+convergence of the stellar energies. In particular under
+\eqref{weak} and $\Delta_0=0$ these conclusions and
+\eqref{tails} hold without any launch smallness or initial
+negative energy margin. For a family with common launch box,
+height and $C^1$ bounds, common force and regularity bounds
+and the same star, the compact box is common as well.
+\end{theorem}
+
+\begin{lemma}[Fast sources at a small radius]\label{hot}
+Fix $e_a$ strictly between $e_0$ and $e_3$. For any list of
+times as in Lemma~\ref{layers}, on the central range
+\eqref{emb}, and any fixed $C_b$,
+\begin{equation}\label{hotbound}
+ \frac{1}{NR^3}\sum_i
+ \int_{r\le C_b R,\ E\ge e_a} g(t_i)\dd Y\dd V
+                                  \lesssim d^{1/1000} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Here we give the estimates with explicit slack in the
+exponents. Write $h_0=d^{1/1000}$ and $P=d^{-1/8}$.
+Theorem~\ref{positive} and the spatial Lipschitz bound give
+$\sup_{I_N}|b|\lesssim N^{-4/15}=d^{8/15}$, since a maximum
+of height $H$ costs at least $cH^5$ in squared $\X$ norm.
+The same holds through a fixed additional time. Energy
+variation throughout a block of length $P$ is therefore
+$o(h_0)$ on all occupied paths.
+
+\paragraph{Exit from the visible ball.}
+Choose $e_0<e_c<e_a$. At sufficiently small fixed $\ell_c>0$,
+stellar states with $\ell\le\ell_c$ and $E\ge e_c$ must
+visit outside some $a>R_*$ within bounded time, uniformly
+for the fixed speed bound. Indeed take a slightly larger
+radius whose effective potential is strictly below $e_c$
+for these momenta. There is no stellar trajectory remaining
+inside this larger radius forever. The compactness argument
+of Theorem~\ref{positive} applies also at $\ell=0$, using
+Cartesian coordinates. Starts outside the larger radius
+already qualify. Thus for sufficiently late $t$, uniformly
+in the actual labels with these instantaneous invariants,
+there is a time of length at least $c_1>0$ spent outside
+$a$ in $[t,t+B]$ with $B$ fixed. Consequently
+\begin{equation}\label{duty}
+ \int_N^{2N}\int_{\ell\le\ell_c,\ E\ge e_c} g\dd Y\dd V\dd t
+        \le C\int_N^{2N+B}(M-M_f(t,a))\dd t\le C d .
+\end{equation}
+This step transports the same population through each
+interval of length $B$.
+
+From a start in $r\le C_b R$, $E\ge e_a$, the stellar
+exit through the surface is outward and transverse with
+a fixed margin at a slightly larger radius. The actual
+path therefore reaches a point with $w>0$ outside the star
+within a fixed time, by the same compactness argument.
+At that point $E=E_K\le0$. The initial energy at the
+sample is at most $C d^{8/15}$. Thus $E\ge-2h_0$ at such
+a sample costs $O(h_0)$ after normalization, just by the
+velocity volume in a thin energy interval away from zero speed.
+
+\paragraph{Stellar angles up to the Kepler tail.}
+For $e_c\le E\le-h_0$ and $\ell\le C R^2$, in unscaled
+coordinates, we use
+\begin{equation}\label{kepler}
+  c h_0^{3/2}\le x\le C,\quad -x_E\ge c h_0^{1/2},
+  \quad |x_E|+|\theta_w|\le C h_0^{-5},\qquad
+  |\theta|_{\TT}\le C R\quad(r\le C_b R).
+\end{equation}
+Away from energy zero this is \eqref{coords}--\eqref{inner}
+on fixed collars. Near zero the period equals
+$2\pi M(-2E)^{-3/2}$ plus a bounded correction with
+bounded energy derivative. Indeed splice at a fixed radius
+outside $R_*$ met transversely. The inner flight time from
+the pericenter is continuously differentiable there by the squared-radius chart.
+For the Kepler portion the subtracted inner time is the
+integral in $r$ of $r/\sqrt{2E r^2+2Mr-\ell}$ from the
+small root to the splice. Translation by the root followed
+by a square substitution shows bounded energy derivatives.
+The period formula gives the first two frequency bounds
+and the upper derivative bound. To check the exterior angle
+derivative write $h=-E$, $\eta=\sqrt{1-2h\ell/M^2}$. With
+eccentric anomaly $a$ one has
+\[
+ \eta\cos a=1-2hr/M,\qquad
+ \eta\sin a=\sqrt{2h}\,r w/M,\qquad
+ t_{\rm Kep}=M(2h)^{-3/2}(a-\eta\sin a).
+\]
+These follow by substitution in the radial equation. Take
+local lifts on each leg. At $r\le M/h$, $|w|\le C$, $\eta$
+bounded below, differentiating the two trigonometric coordinates
+at fixed $r,\ell$ costs $O(h^{-3/2})$. The Kepler time derivative
+in $w$ costs at most $C h^{-3}$ on a bounded lift. Add the
+inner time correction with the appropriate sign on each leg
+and multiply by $x$. At the outer turn the two choices agree
+modulo $2\pi$ by the period formula. The interior derivatives
+and the last bound in \eqref{kepler} follow from the transverse
+section in the squared-radius coordinates. These estimates also
+hold on fixed lower and slightly enlarged upper collars.
+
+\paragraph{Counting over shorter blocks.}
+Keep full blocks $J$ of length $P$, losing $O(P/N)$ in
+\eqref{hotbound}. Select all labels contributing somewhere
+in $J$ with $e_a\le E<-2h_0$. They have $\ell\le C R^2$
+and stay in the preceding chart on $J$ by the block energy
+bound. Put $\dd\nu=R^{-2}\dd Y\dd V$ and let $m_J$ be their
+mass in this measure. Since they stay above $e_c$,
+\begin{equation}\label{avhot}
+       \frac PN\sum_J m_J\lesssim d^3/R^2
+\end{equation}
+by \eqref{duty}. This uses the full block, even if a label
+is counted at only one time.
+
+The largest distance in stellar angle from the free prediction
+from the block start is at most
+$C h_0^{-5}P\int_J|b(t,r_t)|\dd t$ by \eqref{kepler}.
+Using bounded velocity and $\ell\le C R^2$ as in the first
+part of \eqref{unit}, the $\nu$ integral of the latter time
+integral is $\lesssim R^{-1/2}\sqrt P D_J$.
+Discard labels with angular error greater than $R$. Even
+charging them at all $O(P)$ samples, their total normalized
+cost is at most
+\[
+ C h_0^{-5} P^2 d^3 R^{-5/2}
+\]
+by Markov and $(P/N)\sum_J D_J^2\le C P d^6$.
+
+For remaining labels count along the stellar flow with angle
+width $C R$. The count is at most a constant plus a term of
+$L^2(\nu)$ norm $C h_0^{-1}P R$. Indeed at fixed $\ell$ a
+first angle costs $C R$. At lag $a\ge1$ the second hit costs
+$C R$ in $x$ by counting periods, hence $C h_0^{-1/2}R$ in
+$E$. The density in $(E,\theta,\ell/R^2)$ is $4\pi^2/x$.
+Thus each separated pair costs $C h_0^{-2}R^2$ and the
+argument of \eqref{inc} applies. Use bounded height and
+\eqref{avhot} as in \eqref{start}. The two terms cost
+\[
+ C\left(\frac{d^3}{P R^3}
+       + h_0^{-1}\frac{d^{3/2}}{R}\right).
+\]
+With $R\ge d^{1+\epsilon}$ each of these and the discarded
+cost is $O(d^{1/1000})$. This proves \eqref{hotbound}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{absolute}]
+Use the fixed bounded radius shells of Theorem~\ref{positive}
+and its exterior estimate. In \eqref{mass} and the proof of
+Theorem~\ref{opt}, the slice $L^1$ mass and occupied area are
+bounded uniformly by their launch values regardless of the
+spatial excursion. The comparison has fixed compact support.
+Choose a smooth energy cutoff and any $e_3<e'<e''<0$. Set it to
+one for $E\le e'$ and zero for $E\ge e''$, and use a chart
+with an upper collar above $e''$.
+Use this cutoff in the sampled majorants of Lemma~\ref{layers};
+the proof on those charts is unchanged. The discarded term
+is bounded by Lemma~\ref{hot}, since $\psi$ vanishes there.
+Its additional work on a central shell is $C L^2 d^{1/1000}$.
+Even summed over all central shells this costs
+$O(d^{1/1000-2\epsilon})$ by the geometric range in $L$.
+Thus Proposition~\ref{order} and the global sum apply with
+an additional power saving. This proves \eqref{globalwork}.
+
+Finite series gives uniform convergence on the compact launch
+support. The limit is continuous there and satisfies
+$E_\infty\le e_0/2$ on positive angular momenta by
+Theorem~\ref{positive}. These labels are dense in the support
+of the continuous initial density. Therefore the same bound
+holds even on diameters. Uniform convergence makes $E\le e_0/4$
+eventually for the entire support. The earlier radius growth
+bound covers the remaining finite interval. Under the hypotheses
+of Theorem~\ref{one} the series tail and all constants used
+here have the stated uniformity, without its smallness argument.
+\end{proof}
+
+The global force budget alone already fixes the total energy,
+bounds every speed, and controls the signed sum on every
+positive angular momentum slice. A proof uniform at zero
+without the series test is missing. The integrated condition
+on the force itself is still a hypothesis on the evolution.
+
+\section{The limiting phase law without the series condition}
+
+The additional assumption in \eqref{weak} can now be localized.
+The global force budget selects an action law without any
+regularity input on that law.
+
+\begin{theorem}[One stationary average]\label{average}
+Under just the hypotheses of Theorem~\ref{positive}, there is
+a unique bounded spherical law $H_\ell(E)$ selected by all the
+energy and angular momentum measurements. It is supported,
+up to null sets, on stellar orbits contained in $r\le R_*$,
+is stationary in the weak sense and generates exactly the
+stellar field. For every $C^1$ test $\Phi$ of bounded norm,
+$t\ge1$, $B\ge1$,
+\begin{equation}\label{averagebound}
+ \left|\frac1B\int_t^{t+B}\int g(s)\Phi\dd Y\dd V\dd s
+                   -\int H_\ell(E)\Phi\dd Y\dd V\right|
+       \le C\|\Phi\|_{C^1}(B^{-1}+t^{-1/2}).
+\end{equation}
+The joint law of $(E,\ell)$ converges at individual times
+against bounded Lipschitz functions with error $O(t^{-1/2})$
+times the Lipschitz constant. For every fixed slice, including
+$\ell=0$, almost every occupied label in radial area has
+finite absolute work. More precisely \eqref{bulk} holds
+through infinity without the ceiling.
+\end{theorem}
+
+\begin{proof}
+The velocity bound suffices for the proof of \eqref{bulk} since
+$\int |b|\dd r\lesssim\|b\|_\X^{4/5}$ needed no radius bound.
+On full population volume we have the stronger estimate
+\begin{equation}\label{ensemble}
+ \int_t^\infty\int g(s)|b(s,r)|\dd Y\dd V\dd s
+  \le C\int_t^\infty\|b(s)\|_\X\dd s\le C t^{-1/2}
+\end{equation}
+by bounded mass and bounded spatial density. Along the same
+launch labels this controls the $L^1$ difference of $E(t)$
+from its limit. It proves the claim for joint laws, since
+$\ell$ is unchanged. The limiting law is the image of
+$g(0)\dd Y\dd V$ under $(E_\infty,\ell)$.
+By \eqref{limbound} it is supported at $E\le e_0/2$
+and the allowed pairs have stellar outer radius at most $R_*$.
+On this negative energy region the law is dominated by the
+height bound times the image of phase volume by $(E,\ell)$.
+Indeed this holds on compactly supported nonnegative tests
+at finite time and passes to the limit. Its density with
+respect to that image defines $H_\ell(E)$, uniquely up to
+null sets, extended by zero off this region. This is the
+asserted law on phase space. In particular the action
+measurement in \eqref{weak} holds at individual times for
+this $H$, without yet imposing any H\"older regularity.
+
+Here are the averaging details, including nearly circular
+orbits. Average $\Phi$ over simultaneous rotations, which does
+not change either pairing or increase its norm. Write $\phi_*^s$
+for the stellar flow and $\mathcal D_*$ for its generator.
+Choose a smooth energy cutoff $\chi$ one below and through a
+neighborhood of $e_0/2$, zero above a larger fixed negative
+energy. The discarded mass at time $t$ is $O(t^{-1/2})$ by
+\eqref{ensemble} and \eqref{limbound}, since the energies of
+the discarded labels differ by a fixed amount from their limits.
+
+The stellar radial period $P_*(E,\ell)$ and its first derivatives
+are bounded on this cutoff, including limits to the circular
+boundary. To verify this, use the divided-difference formula
+of Section~3 without rescaling. As a function of the two
+turning roots $a,b$ in squared radius the integral is symmetric
+and has bounded second derivatives since $B''$ is bounded
+below and $B^{(4)}$ bounded there, with $B$ here denoting
+the stellar function of Section~3. For $a<b$ the derivatives
+of the roots in either parameter are $O(1/(b-a))$, but the
+derivative of their sum is bounded. In fact the denominators
+$2E-B'(a),2E-B'(b)$ are respectively
+$\pm (b-a)B''(a)/2+O((b-a)^2)$ and the numerators are
+values of the same affine function at the roots.
+Symmetry gives a difference $O(b-a)$ of the period derivatives
+in the two root variables. This proves the bounds off the
+double root, with continuous period there. The period is also
+bounded below by the formula. The stellar Cartesian evolution
+for these bounded times has bounded first derivatives.
+
+Put $\Phi_0=\chi(E)\Phi$ and set
+\[
+ \Pi\Phi_0(z)=\frac1{P_*}\int_0^{P_*}\Phi_0(\phi_*^\tau z)\dd\tau,
+ \qquad
+ Q(z)=\frac1{P_*}\int_0^{P_*}\tau\,\Phi_0(\phi_*^\tau z)\dd\tau,
+ \qquad z=(Y,V) .
+\]
+Extend both by zero outside the cutoff. They are bounded with
+bounded velocity derivatives by $C\|\Phi\|_{C^1}$, and
+$\mathcal D_*\Pi\Phi_0=0$, $\mathcal D_*Q=\Phi_0-\Pi\Phi_0$
+because a simultaneous-rotation invariant test is periodic
+in the radial motion. The claims suffice almost everywhere.
+The period is locally Lipschitz even through the
+double root by the signed square-root coordinate justified
+below. The same holds in Cartesian phase space for both
+integrals including at the central orbit.
+
+The identities can therefore be integrated along
+true flow lines by absolute continuity and volume preservation.
+
+Differentiate the $g$ pairing with $\Pi\Phi_0$ along the
+actual flow. Only the force difference remains, so
+\eqref{ensemble} gives a limit with error
+$C\|\Phi\|_{C^1} t^{-1/2}$. This limit is the $H$ pairing
+by the joint law, since $\Pi\Phi_0$ is a continuous function
+of the invariants on the compact allowed range. For example
+evaluate at the outer root with tangential velocity, using
+continuity at the central orbit. The $H$ pairing with
+$\Pi\Phi_0$ equals its pairing with $\Phi$ by invariance
+and the cutoff. Apply the identity for $Q$ over $[t,t+B]$.
+Its endpoint terms cost $C\|\Phi\|_{C^1}/B$ and its force
+error costs $C\|\Phi\|_{C^1}t^{-1/2}/B$. This proves
+\eqref{averagebound}. Finally the spatial density of $H$
+equals the stellar one by testing in position, using Poisson's
+equation and the field convergence. A bounded function of the
+stellar invariants is invariant under their flow. This proves
+weak stationarity for its own gravitational field.
+\end{proof}
+
+In the preceding argument the double-root description may
+be made directly in squared radius. The function $2Ea-B(a)$
+has a unique nondegenerate maximum $a_c(E)$ on the allowed
+range. Its drop from the maximum equals $(a-a_c)^2$ times
+a positive $C^2$ factor by Taylor's integral formula. The
+two roots are therefore $C^2$ functions locally of $E$ and
+the signed square root of the drop, interchanged by changing
+its sign. The period is even and $C^2$ in that coordinate.
+This proves the claimed first-derivative control also when
+the roots meet, extending $B$ locally through zero if needed.
+
+Thus in the equal-mass global case choose $e_0/2<e_3<0$.
+If the selected action law has the regularity of Section~7
+near $\ell=0$, the only remaining condition for the optimized
+series to converge is the scalar equality \eqref{rad}. The average estimate itself requires no such equality.
+Theorem~\ref{average} concerns the rotation average in phase
+and intervals whose length grows. It gives no instantaneous
+phase convergence in general.
+
+\paragraph{Controlling deviations before averaging.}
+Oppositely signed phase errors could in principle cancel in
+\eqref{averagebound}. The next estimate controls their size.
+
+\begin{theorem}[Sparse exceptional times]\label{rare}
+In the setting of Theorem~\ref{average}, for every bounded $C^2$
+test with bounded derivatives,
+\begin{equation}\label{weak2}
+ \frac1N\int_N^{2N}
+   \left|\int (g(t)-H_\ell(E))\Phi\dd Y\dd V\right|^2\dd t
+         \le C\|\Phi\|_{C^2}^2 N^{-3/4}.
+\end{equation}
+In particular the measure of the times in this window with
+error above any fixed threshold is $O(N^{1/4})$ for each fixed
+test. This allows an infinite sparse sequence of exceptional
+times.
+\end{theorem}
+
+\begin{proof}
+Normalize the test norm to one. Keep the rotation average,
+cutoff and period of Theorem~\ref{average}. Its proof already
+bounds the discarded mass and the error in the $\Pi\Phi_0$
+pairing by $O(N^{-1/2})$ pointwise. Put
+$A=\Phi_0-\Pi\Phi_0$ and $x=2\pi/P_*$ on the bounded chart.
+The frequency has bounded density under restricted phase
+volume there. Indeed in squared turning radii $a<b$,
+\[
+ 2E=\frac{B(b)-B(a)}{b-a},\qquad \ell=2Ea-B(a)
+\]
+with the stellar function $B$ of Section~3.
+The absolute Jacobian is bounded above by bounded divided
+differences, and phase volume in $(E,\ell)$ has density
+$4\pi^2P_*$. The derivative of $x$ in the direction of
+increasing both $a$ and $b$ at fixed gap is negative with
+magnitude bounded below. Differentiate the simplex integral
+for the period and use $-B'''\gtrsim1$ on the bounded range.
+Integrate at fixed gap, enlarging to the compact root triangle
+if necessary. This proves the density bound including near
+the diagonal. In particular no sign of the fixed-$\ell$
+frequency derivative near circular motion is required.
+
+Define $\mathcal F(z,\theta)=A(\phi_*^{\theta/x(z)}z)$
+for $0\le\theta\le2\pi$. This is periodic by rotation invariance,
+with zero mean. Work on a slightly wider negative energy
+cutoff, extending the integrands by zero. The functions
+$\mathcal F$, $\partial_V\mathcal F$ at fixed $\theta$ and
+$\partial_\theta\mathcal F$ are bounded with bounded first
+angular derivatives. This follows by differentiating the
+bounded-time Cartesian flow and using the period derivative
+bounds. For $\partial_V\mathcal F$ the derivative of
+$\Pi\Phi_0$ is independent of angle. All three functions have
+mean zero, for the velocity derivative by differentiating the
+mean in periodic coordinates. Hence their $j$th coefficients
+are bounded by $C/|j|$ for $j\ne0$. The same holds after
+multiplication by bounded functions of $z$ alone.
+
+For each such periodic integrand $L$, Plancherel gives
+\begin{equation}\label{plot}
+ \left\|\int u(z)L(z,\tau x(z))\dd z\right\|_{L^2(\R_\tau)}
+                    \lesssim \|u\|_{L^2(\dd z)} .
+\end{equation}
+For the $j$th coefficient the image of $u L_j\dd z$ under
+$x$ has $L^2$ density of norm at most $C\|u\|_2/|j|$ by
+duality and the bounded frequency density. Time scaling
+gives another $|j|^{-1/2}$. Sum the norms, identifying the
+series by bounded Fej\'er approximation. This proof also
+works componentwise for vector amplitudes.
+
+For a block $J=[l,l+P]$ in the window, $P\ge1$, differentiate
+the pairing of $g(s)$ with $A\circ\phi_*^{t-s}$ for $l\le s\le t$.
+The initial term has $L^2_t(J)$ norm $O(1)$ by \eqref{plot}
+and the conserved square integral. The remaining term is
+\[
+ \int_l^t\int g(s,z)b(s,r)\frac Yr\cdot
+                      \partial_V (A\circ\phi_*^{t-s})(z)\dd z\dd s .
+\]
+The derivative equals the sum of $\partial_V\mathcal F$
+and $(t-s)\partial_V x\,\partial_\theta\mathcal F$, both
+evaluated at $(z,(t-s)x(z))$. By \eqref{plot} for each $s$,
+restriction to $s\le t\le l+P$, and Minkowski, the cost in
+$L^2_t(J)$ is bounded by
+\[
+ C(1+P)\int_J\|g(s)b(s)\|_{L^2(\dd z)}\dd s
+                       \lesssim P^{3/2}D_J
+\]
+by the uniform speed and height bounds. The same estimates
+follow by Lipschitz approximation of the tests or directly by
+the chain rule off the null circular and radial sets.
+Partition $[N,2N]$ into comparable lengths $P\asymp N^{3/4}$.
+Squaring and summing the block bounds gives
+$C(N/P+P^3D_{[N,2N]}^2)\lesssim N^{1/4}$.
+Division by $N$ proves \eqref{weak2}.
+\end{proof}
+
+\section{Signed work of the actual population}
+
+There is a version of the remaining test with no fitted profile
+and no late density measurements. All integrals below concern
+the same true characteristics. Define
+\[
+ Q(s)=\frac{k}{k+1}c_*^{-1/k}s^{1+1/k},\quad
+ D_\ell(t)=\int\!\left[Q(g)-Q(G)+(E-e_0)(g-G)\right]\dd r\dd w ,
+\]
+and let $z_t$ be the radial trajectory with launch point
+$(r_0,w_0,\ell)$. Write
+\begin{equation}\label{totalwork}
+ \mathcal P(\ell)=
+  \int g(0,r_0,w_0,\ell)
+    \left(\sum_{I}\int_I w_t b(t,r_t)\dd t\right)\dd r_0\dd w_0 ,
+\end{equation}
+where the partition is $[0,1]$ followed by all future dyadic
+windows. Set $P_0(\ell)=D_\ell(0)+\mathcal P(\ell)$.
+The sign of each work term is retained.
+
+\begin{theorem}[One weighted scalar test]\label{weighted}
+Under the hypotheses of Theorem~\ref{positive}, the sum and
+integrals in \eqref{totalwork} converge absolutely in weighted
+radial area on every slice, even at zero. One has
+\begin{equation}\label{workidentity}
+ P_0(\ell)\ge0,\qquad
+ 4\pi^2\int_0^\infty\mathcal P(\ell)\dd\ell
+                      =-\tfrac12\|b(0)\|_\X^2.
+\end{equation}
+For any $q>29$, a finite value of the single integral
+\begin{equation}\label{target}
+       \int_0^{1/2}(1+|\log\ell|)^q
+                  P_0(\ell)\frac{\dd\ell}{\ell}
+\end{equation}
+suffices for uniform convergence of stellar energies and a
+common compact box on the whole orbit. In particular failure
+of either conclusion forces divergence for every $q>29$.
+The integrand is formed by adding the signed work to the
+launch defect \emph{before} applying the singular weight.
+\end{theorem}
+
+\begin{proof}
+Absolute convergence in area follows from Theorem~\ref{average}
+and bounded height. This assertion does not put an absolute
+value inside the proposed test. On each slice $Q(g)$ and
+$g$ have conserved integrals. Thus
+\[
+  D_\ell(t)-D_\ell(0)=
+   \int g(0,r_0,w_0,\ell)\left(\int_0^t w_s b(s,r_s)\dd s\right)
+                                      \dd r_0\dd w_0 .
+\]
+The integrand defining $D_\ell$ dominates $c|g-G|^2$.
+Indeed $Q''$ is bounded below by a positive constant on
+the bounded positive height range, $Q'(G)=e_0-E$ in the
+star and $E-e_0\ge0$ off it. This proves nonnegativity of
+$P_0=\lim_t D_\ell(t)$. Integrating the identity over $\ell$
+with factor $4\pi^2$ gives the integral of the full radial
+current against $b$. Since $\partial_t b=4\pi j_r$ for
+radial current density $j_r$, this equals
+$\tfrac12(\|b(t)\|_\X^2-\|b(0)\|_\X^2)$. Use
+\eqref{ensemble} to pass to infinity. The sign in
+\eqref{workidentity} corresponds to the inward gravitational
+force convention.
+
+By Cauchy--Schwarz and the conserved occupied area,
+$m_\infty(\ell)$ in the fixed comparison $G$ is at most
+$C\sqrt{P_0(\ell)}$. Put
+$u_j=2^j\int_{2^{-j-1}}^{2^{-j}}P_0(\ell)\dd\ell$.
+Then $a_j(\infty)^{1/15}\le C u_j^{1/30}$.
+Finiteness of \eqref{target} implies
+$\sum_{j\ge1}(1+j)^q u_j<\infty$.
+H\"older with powers $30,30/29$ gives the required series,
+so Theorem~\ref{absolute} applies.
+\end{proof}
+
+For example if $g(0)=G$ on the radial slice, then
+$D_0(0)=0$ and $D_\ell(0)=O(\ell^{1/4})$ by the same
+small-radius split as for \eqref{rad}. Thus in this case it
+suffices that the truncated signed integrals of
+$\mathcal P(\ell)$ with the weight in \eqref{target} stay bounded
+above as the lower endpoint tends to zero. The nonsingular
+identity \eqref{workidentity} alone cannot give this conclusion.
+In Proposition~\ref{example} the work vanishes identically
+and $P_0(0)>0$, so the fixed stellar test diverges even for
+an exactly stationary solution. The optimized test allows a
+different stationary distribution.
+
+The outstanding issue is uniform control on the nearly radial
+population without imposing one of these extra tests. In
+particular an area estimate on every slice still allows
+exceptional individual labels. The force budget itself has
+not been proved for an open class of small launches. These
+results do not decide the general forward relaxation question.
+
+\begin{thebibliography}{1}
+\bibitem{cycles} \emph{Can one star keep producing the same central
+pulse?} Companion research draft, December 2026. Included as
+\texttt{inputs/pulses.pdf}.
+\end{thebibliography}
+\end{document}

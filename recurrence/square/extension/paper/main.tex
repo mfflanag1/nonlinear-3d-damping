@@ -1,0 +1,895 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.94in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15566B}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\color{ink}Force peaks and resonant levels}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dz}{\dd z}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\Om}{\mathcal O}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\Fz}{F_*}
+\newcommand{\fb}{\bar f}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\CC}{\mathcal C}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\scal}{\mathfrak b}
+\newcommand{\del}{\delta}
+\newcommand{\nn}{\mathbf n}
+\newcommand{\HHs}{\mathsf H}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\rot}{\operatorname{Rot}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\Dt}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\bV}{\mathcal V}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\bb}{\mathfrak b}
+\begin{document}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\pr}{\mathfrak p}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cE}{\mathcal E}
+\begin{center}
+{\small\color{ink}\textsc{Forward problem XXIII \quad / \quad 13 December 2026}}\\[8pt]
+{\LARGE\bfseries Force peaks and resonant levels}\\[5pt]
+{\large A weighted particle estimate for a counterrotating star}
+\end{center}
+\begin{abstract}
+For an exponentially localized excursion from a compact
+three-dimensional Vlasov--Poisson star we exclude a force
+peak comparable to the spatial envelope at amplitudes
+$B=O(\delta^{9/4})$, where $\delta$ is inverse duration.
+The result assumes local strong future visits near radial
+orbits. We keep the moving vacuum surface in the transport
+equation. A rotation matrix estimate controls the dual
+resolvent through radial passage. At the larger scale
+$B=O(\delta^2)$ we exclude regular nonzero frequency
+atoms in axial order zero and locate possible packets
+of other orders to first order in streaming.
+No symmetry of the excursion is assumed. Both conclusions
+are restrictions on proposed excursions.
+\end{abstract}
+
+\section{Results and conventions}
+We continue the manuscript \cite{XXII}, using its
+normalizations and the revised inputs indicated there.
+The project results used here await independent review.
+For the gravitational equation
+\[
+ f_t+v\cdot\nabla_x f-\nabla U_f\cdot\nabla_v f=0,\qquad
+ U_f=-|\cdot|^{-1}*\int f\dd v ,
+\]
+take the compact Lane--Emden star $G(E)=a_0(e_0-E)_+^k$,
+$E=|v|^2/2+U_*(|x|)$, $U_*=U_{G(E)}$, $e_0<0$,
+$1<k<7/2$. Write $L=x\times v$, $j=|L|$, $J=L_3$.
+The past law is $\fb=G(E)+\eps C$ with $C=w(E,j)J$,
+$w$ smooth and real, supported on a compact set of
+regular interior occupied actions, $\int wj^2\dz=0$,
+$z=(x,v)$. Use the global nonnegative classical
+solutions of \cite[Section 1]{XXII}, compactly supported
+on bounded time intervals, with uniform phase convergence
+to $\fb$ in the past and past support in a fixed negative
+sublevel strictly inside $E\le e_1$, $e_0<e_1<0$.
+Let $R_1$ enclose this latter collar in position with a margin.
+Write $W=U_f-U_*$, $F=-\nabla W$. Assume
+$\eps\downarrow0$, $\delta\asymp\eps^3$, and for fixed
+$K<\infty$ and $0<\alpha<1$,
+\begin{equation}\label{env}
+ \sup_{0<r\le R_1}
+ \big(\|F(t,r\,\cdot)\|_{C^{1,\alpha}(S^2)}
+          +r\sup_{|x|=r}|\nabla F(t,x)|\big)
+ \le B e^{-\delta|t|},\qquad 0<B\le K\delta^2 .
+\end{equation}
+Put $s=\delta t$, $H=e^{-|s|}$, $d=B/\delta$,
+$\sigma=d/\delta$, $V(s)=W(s/\delta)/B$,
+$\VV=\dot H^1$ with norm $\|\nabla\cdot\|_2/\sqrt{4\pi}$.
+A hat uses $\int e^{i\eta s}\cdot\dd s$, a tilde
+also inserts $e^{-s/2}$, and $x=\delta\eta$ denotes
+physical frequency when used as a scalar.
+
+\begin{theorem}[A time maximum]\label{peak}
+Strengthen the amplitude bound to $B\le K\delta^{9/4}$.
+Suppose (V) of \cite{XXII} holds. Then
+\[
+       \sup_t\|F(t)\|_{L^2(\R^3)}=o(B),\qquad
+       \int_\R\|F(t)\|_2^2\dd t=o(B^2/\delta).
+\]
+\end{theorem}
+Here (V) means that for each interior compact energy interval
+with margins there is a fixed sufficiently small $j_*>0$
+such that for each sufficiently late member every compact
+regular subband of $0<j<j_*$ there, with all phases and planes,
+has a strong phase $L^1$ limit along some sequence of future
+times tending to infinity. Limits and sequences can differ.
+Exact phase return suffices. The fast part of the proof uses
+no such condition. The result of \cite{XXI} at $O(\delta^3)$
+allows weaker spatial and visit hypotheses.
+
+Use spherical degree $l$ and axial order $q$ about the streaming
+axis. Define the measure $\mu_{lq}$ by pushing
+$\|\widehat V_{lq}(\eta)\|_{\VV}^2\dd\eta/(2\pi)$
+forward by $\eta\mapsto x$. Write $T_r$ for radial period,
+$\Delta$ for azimuthal advance, $\nu=\pi/T_r$,
+$\rho=(\Delta-\pi)/T_r$ and
+$\omega_{nm}=n\nu+m\rho$, $|m|\le l$,
+$n\equiv m\equiv l\bmod 2$.
+A nonzero frequency is called regular if every meeting
+channel on the closed occupied action set avoids the
+geometric exceptions in \cite[Section 9]{XXII}.
+In the turn variables $u=r_+^2$, $a=r_-/r_+$ this excludes
+central and corner values, critical values in the interior
+and critical values of restrictions to the edges, including
+the upper energy edge. Regularity does not assume inversion
+of the field response.
+
+\begin{theorem}[Regular frequencies at the square scale]\label{reg}
+Under \eqref{env}, without (V), $\mu_{l0}$ tends to zero
+on every compact set of regular nonzero frequencies.
+This includes the monopole. For any order $q$, near each
+regular singular point $x_0$ of the isotropic response,
+there is a finite set of real numbers $\mathcal D_{lq}(x_0)$
+defined in \eqref{split}. In a sufficiently small fixed
+closed interval about $x_0$, for every fixed $b>0$, the
+mass outside
+\[
+       \bigcup_{\lambda\in\mathcal D_{lq}(x_0)}
+       \{|x-x_0-\eps\lambda|<b\eps\}
+\]
+tends to zero. If the kernel in this order is zero the
+set of shifts is empty.
+\end{theorem}
+The order-zero conclusion concerns one projection of a
+fully nonlinear solution. The theorem leaves the geometric
+exceptional values and possible shifted packets at other orders.
+
+\section{The transported population estimate}
+Write $f=g+\eps(C+c)$ as in \cite[Section 5]{XXII},
+where $g=G(E_-)$, $C+c=C_-$ use past labels. The
+drift of $E,L$ is $O(d)$, so all occupied particles
+stay in $E\le e_0+C_0d$. Let $\Om_d$ be this last
+sublevel with $C_0$ increased for a margin. On it put
+\[
+ p=-G'(E),\qquad \pr=( (e_0-E)_++d)^{k-1}.
+\]
+All integrals involving $\pr$ are on $\Om_d$.
+Define $b_1=-v\cdot\nabla V$, $b_2=-(L/j)\cdot(x\times\nabla V)$,
+$b_C=\partial_v C\cdot\nabla V$. Denote the two-angle
+mean of $b_C$ by $b_C^0$ and the remainder by $b_C^\perp$.
+Set
+\[
+ c^0(s)=d\int_{-\infty}^s b_C^0(r)\dd r,\qquad
+ h=f-\fb-\eps c^0,\qquad H_-(s)=e^{\min(s,0)} .
+\]
+The mean is stellar invariant and
+$\|c^0(s)\|_{C^1}\le C d H_-(s)$.
+Define the size
+\[
+ Z=\sup_s \frac{\|(g-G)/\sqrt{\pr}\|_2}{d H_-(s)^{3/4}} .
+\]
+It is bounded by drift and the mean value theorem.
+
+\begin{proposition}\label{phase}
+For $B\le K\delta^{9/4}$,
+$\|e^{-s/2}h/\sqrt{\pr}\|_{L^2_{s,z}}=o(\delta^2)$.
+For the full range of \eqref{env} we use also
+$\|e^{-s/2}h\|_2=o(d\sqrt\delta)$ from
+\cite[Proposition 6 and (17)]{XXII}.
+\end{proposition}
+
+\begin{proof}
+We refine the ordered integration of \cite[Section 5]{XXII}.
+Use a compact regular action enlargement of the streaming
+support with margins and all angles and planes.
+For a block $I$ of length $h_I\le h_0$ use
+\[
+ M_I=\sup_I H,\quad L_I=\sup_I H_-^{3/4},\quad
+ X_I=Z L_I+\sqrt\delta M_I,\qquad
+ Y_I=Z L_I+\sigma\sqrt\delta M_I .
+\]
+In this proof $\sigma\le K\delta^{1/4}$.
+Use $B_i(J),B_i^f(J)$ for true and free integrals on
+$J\subset I$ from a common block entry, with $i=1,2,C$
+and $C$ indicating $b_C^\perp$. On these bands $p$ is
+bounded below. Subtracting the common past energy at
+the two endpoints and using phase volume preservation gives
+$\|B_1(J)\|_2\le C Z L_I$.
+
+\paragraph{Free inputs.}
+On nonzero angle pairs $k'=(n,m)$ with
+$|\omega_{nm}|\le c_* |k'|$ for small fixed $c_*$,
+each free integral costs $C M_I\sqrt{\delta h_I}$
+in phase norm by \cite[(9)]{XXII}. This uses the
+strict dilation derivative of $\Delta$ at fixed turn
+ratio and Plancherel after one action derivative.
+On the complementary pairs the $b_2/b_1$ symbol
+$m/\omega_{nm}$ is bounded. The $b_C^\perp/b_1$
+symbol there is
+\[
+        -J(w_E+w_j m/\omega_{nm})-wq/\omega_{nm}.
+\]
+Here $q$ ranges over all axial orders of the input.
+Keep the first term and truncate only the second at
+$|q|\le N |k'|$, with $N=\lceil\delta^{-3/10}\rceil$.
+The retained multiplier has norm $O(N)$.
+
+The discarded instantaneous input costs $C M_I N^{-3/2}$.
+To check this, at fixed radius decompose $V$ into spherical
+harmonics of degree $l$. An axial derivative costs at
+most $l$. The discarded orders require $l\ge N$ and
+$|m|\le l/N$. We can drop the restrictions in $n$ by
+orthogonality. At fixed radial time the in-plane variable
+is a circular rotation, so after averaging over planes
+the fraction of degree $l$ squared norm in order $m$ is
+\[
+ c_{lm}=\frac{(l-m)!(l+m)!}
+ {2^{2l}((l-m)/2)!^2((l+m)/2)!^2}
+\]
+for the right parity, zero otherwise. Indeed averaging
+the rank-one Fourier restriction over rotations gives
+a scalar by irreducibility. Its trace is the squared
+equatorial evaluation of the order $m$ harmonic,
+giving this formula by the associated Legendre value
+at zero and the addition formula. Cross degrees vanish
+under the same averaging. For $|m|\le l/2$ the central
+binomial bound gives $c_{lm}\le C/l$. Thus the total
+fraction is at most $C/N$. One may first project in
+axial order, which commutes with the angle projections.
+Summing uses $\sum_l l^4\|V_l(r\,\cdot)\|_2^2\le C M_I^2$
+by \eqref{env}. The squared tail is therefore $O(M_I^2/N^3)$,
+also after integration on the compact orbital band.
+
+\paragraph{Comparison on every block.}
+We claim uniformly on subintervals
+\begin{align}
+ \|B_i(J)-B_i^f(J)\|_2
+     &\le C M_I\sigma h_I(\delta+h_I)X_I,\label{compare}\\
+ \|B_1^f(J)\|_2 &\le C Y_I,\qquad
+ \|B_C(J)\|_2+\|B_C^f(J)\|_2
+       \le C(NY_I+M_I\delta^{9/20}).\label{block}
+\end{align}
+Indeed if $D_I$ is the supremum of the true $b_2$ prefix
+norms, action changes in $E,j$ cost $C d(ZL_I+D_I)$
+in norm. The direct angle and normal changes cost
+$C d h_I M_I$, and integrated changes of the free angle
+speeds cost $C\sigma h_I(ZL_I+D_I)$.
+By Lipschitz control of the full inputs the integral
+error is bounded by
+\[
+ C M_I h_I\big(\sigma(\delta+h_I)(ZL_I+D_I)+d h_I M_I\big)
+ \le C M_I\sigma h_I(\delta+h_I)(X_I+D_I).
+\]
+Apply the free $b_2$ bounds and the true $b_1$ estimate
+to absorb the term in $D_I$ for small fixed $h_0$,
+getting $D_I\le C X_I$. This proves \eqref{compare}
+even below block length $\delta$. Since $\sigma X_I\le C Y_I$,
+the free input estimates give \eqref{block}.
+
+\paragraph{The whole free triangle.}
+On the nonzero pairs the free inputs are commuting real
+multipliers of the potential after removing a common factor
+$i$. In particular for two free times $r,u$ the phase
+pairing of $b_C^\perp$ at $r$ with $b_1$ at $u$ is
+symmetric in the times. Indeed on each joint coefficient
+the symbols are $i(wq+J(w_E\omega+w_jm))$ and $-i\omega$,
+with the same free propagation on both inputs. Exchange
+of times complex conjugates the product, and the full
+pairing is real. One can first sum on bounded joint orders
+then use convergence of the inputs in phase $L^2$.
+This argument includes the low group without dividing
+by $\omega$. The free ordered triangle therefore costs
+at most $\|B_C^f(I)\|_2\|B_1^f(I)\|_2/2$.
+
+For clarity, transport and invariance give the exact identity
+\[
+ \int E c(s)\dz
+   =d^2\int_{r<u<s}\int b_C(r,Z_r)b_1(u,Z_u)\dz\dd r\dd u ,
+\]
+with $Z_t$ actual phase paths in scaled time. In fact
+$c'=d b_C$ along a path, and
+$(\int E c)'=d\int c b_1$ since $\int C b_1=0$.
+Replacing $b_C^0(r,Z_r)$ by $b_C^0(r,Z_u)$ annihilates
+its pairing by invariance at cost $O(d H_-(s)^2)$
+before the outer $d^2$. On a block of length $h_0$
+compare the remaining ordered product with the free one
+by dyadic bisection. At each parent of length $h'$
+restart both factors at the parent entry. Each product
+integral is unchanged by its own common restart by volume
+preservation, since the streaming support gives a margin
+for the full path. On the rectangle of ordered halves
+subtract the two products. By \eqref{compare}--\eqref{block}
+the cost is at most
+\[
+ C M_I h'(\delta+h')Y_I(NY_I+M_I\delta^{9/20})
+\]
+using the bounds of the original block $I$. At each depth
+there are $h_0/h'$ such rectangles. Stop below $\delta^2$,
+so the sum of $\delta+h'$ over depths is bounded and the
+remaining area costs $C M_I^2\delta^2$. This finer stopping
+length and the symmetry of the low group avoid an error
+of order $\delta$.
+
+Partition backwards from $s$ in blocks of length $h_0$
+up to $s=4|\log\delta|$, discarding later times at cost
+$O(\delta^4)$ in the normalized triangle by the envelope.
+For distinct blocks use \eqref{block} and the true
+$b_1$ estimate directly on the common labels. At each
+entry one can restrict the integral to paths visiting
+the streaming support in the earlier block and then
+enlarge to the regular band in Cauchy--Schwarz.
+With $L_\delta=1+|\log\delta|$ the sums of $M_I,L_I$
+are respectively at most $C H_-(s), C L_\delta H_-(s)^{3/4}$.
+Writing $Y=Z+\delta^{3/4}$ gives
+\begin{align*}
+ |\int E c(s)\dz|&\le C d^2 H_-^{3/2}L_\delta^2
+           (NY^2+\delta^{9/20}Y+d+\delta^2),\\
+ \|c-c^0\|_2&\le C d H_-^{3/4} L_\delta
+                   (NY+\delta^{9/20}+d).
+\end{align*}
+The second bound sums the true integrals and includes
+the drift error of the mean.
+
+Finally add the Casimir with $\Psi'(v)=(v/a_0)^{1/k}$
+to the conserved energy, as in \cite[Proposition 6]{XXII}.
+The pointwise convex remainder controls
+$c_1|g-G|^2/\pr$ with $c_1>0$. Indeed both values
+are at most $C((e_0-E)_++d)^k$ by drift, so
+$\Psi''\ge c_1/\pr$ between them, with the one-sided
+minimum at zero outside the vacuum boundary.
+The integral of the remainder including the linear
+term $(E-e_0)(g-G)$ is
+$\|W\|_{\VV}^2/2-\eps\int E c$. Hence
+\[
+ Z^2\le C\delta^2+C\eps L_\delta^2
+             (NY^2+\delta^{9/20}Y+d+\delta^2).
+\]
+Since $\eps N=O(\delta^{1/30})$ and
+$\delta^{9/20}\le C N\delta^{3/4}$, absorption gives
+$Z=O(L_\delta\delta^{23/30})$. On the compact streaming
+enlargement $\pr$ is bounded below. The contribution
+of $\eps(c-c^0)$ divided by $d H_-^{3/4}$ is
+$O(L_\delta\delta^{47/60})$ for small parameters.
+Since $d=O(\delta^{5/4})$ and $5/4+23/30=2+1/60$,
+the weighted estimate follows.
+\end{proof}
+
+\section{A Cartesian dual bound}
+Use $A=-i(v\cdot\nabla_x+F_*\cdot\nabla_v)$,
+$F_*=-\nabla U_*$, and spatial restriction $S$ to
+an invariant negative collar. For $\zeta=x+iy$,
+$y=\delta/2$, put $T_\zeta=(A-\bar\zeta)^{-1}S$.
+Define the response on the occupied region by
+\[
+ \cF_\eps(\zeta)=1-S^*(A-\zeta)^{-1}(pA-\eps R)S,\qquad
+ R=wM+J(w_E A+w_j N_j).
+\]
+Here $M,N_j$ are $-i$ times the axial and in-plane
+rotation generators. They commute with $A$, and $iRSU=
+\partial_v C\cdot\nabla U$. The adjoint uses phase
+volume and $\VV$. Use the degree blocks, compressed
+in degree one to potentials zero outside $R_1$, as in
+\cite[Section 6]{XXII}. The response preserves axial
+order. The unknown lies in the compressed space by the
+past center and momentum. Inner products are linear
+in the second entry.
+
+\begin{lemma}\label{matrix}
+For fixed $l$ and $0<y\le1$, on any of the invariant
+collars used here and with any bounded nonnegative
+rotation and flow invariant weight $b=b(E,j)\le C$,
+\[
+ \|\sqrt b\,\nabla_v T_\zeta U\|_2
+ \le \frac{C_l}{y}\left(\|U\|_{\VV}
+             +\|\sqrt b\,(1+|A|) T_\zeta U\|_2\right).
+\]
+\end{lemma}
+\begin{proof}
+The estimate is for the derivative before restriction
+or multiplication by the weight. Work first with a smooth
+radial coefficient times a unit degree $l$ harmonic.
+Use the vector $\mathbf U$ of all orthonormal harmonics
+with the same radial coefficient. For the periodic group
+\[
+ P_\theta=\exp(-2\theta[H_0 L]_\times)\Phi_{2\theta T_r},
+ \qquad H_0=(\Delta-\pi)/j ,
+\]
+of \cite[Section 6]{XVI}, let $\mathbf U_n$ be the Fourier
+coefficients of $\mathbf U(\pi_x P_\theta z)$ on $[0,1]$.
+The map $P_\theta$ preserves volume. Indeed it is a
+composition of commuting flows with times depending
+only on invariants, equivalently translations of the two
+angles on every regular torus. Its first phase derivative
+is uniformly bounded there and through the edges by the
+Cartesian return formulas. Parseval gives
+\[
+ \sum_n\|\nabla_z\mathbf U_n\|_2^2\le C_l\|U\|_{\VV}^2 .
+\]
+The actual flow at $t$ adds rotation by the vector
+$tH_0 L/T_r$ to $P_{t/(2T_r)}$. In the harmonic vector
+this rotation acts by $\exp(itD)$ for a Hermitian matrix
+$D$ linear in $H_0 L/T_r$. It has eigenvalues $m\rho$.
+Consequently the vector of resolvent tests is
+\[
+          \sum_n R_n\mathbf U_n,\qquad
+ R_n=(D_n-\bar\zeta)^{-1},\qquad D_n=n\nu\,1+D .
+\]
+The matrices $D_n$ have derivative $O_l(1+|n|)$,
+including near $L=0$. There is no derivative of $L/j$
+in this representation. Pointwise
+$\sum_n\|R_n\|^2\le C_l/y^2$ by the spacing $\nu\ge c$ for
+each fixed $m$. Differentiate using
+$\partial R_n=-R_n(\partial D_n)R_n$ and apply
+Cauchy--Schwarz in $n$. The derivative of the coefficients
+is handled by the preceding Parseval estimate. For the
+other term use
+\[
+ \sum_n(1+|n|)^2\|\sqrt b\,R_n\mathbf U_n\|_2^2
+       \le C_l\|\sqrt b\,(1+|A|)T_\zeta U\|_2^2 .
+\]
+Indeed $D$ is invariant along $P_\theta$, so the $n$
+spaces are orthogonal and $A$ acts by $D_n$ on these
+vector coefficients along the stellar flow. The bound
+uses $1+|n|\le C_l(1+|n\nu+m\rho|)$ and rotation
+invariance, which gives the same phase norm for each
+unit harmonic with that radial coefficient. These
+square sums also justify the weak differentiation by
+partial sums. Sum over the finitely many input harmonics
+using orthogonality of the right-side norms, then use
+density. In particular no angular momentum cutoff is needed.
+\end{proof}
+
+\paragraph{Comparison at the vacuum edge.}
+For fixed $|x|\le R$ we claim
+\begin{equation}\label{strip}
+ \|\sqrt{\pr}(1+|A|) T_\zeta U\|_{L^2(\Om_d)}
+ \le C_{l,R}\big(\|U\|_{\VV}+\|\sqrt p\,T_\zeta U\|_2\big).
+\end{equation}
+Outside $|E-e_0|\le C_2 d$ this follows by comparison of
+weights and $|\omega|\le|\omega-\bar\zeta|+|\zeta|$.
+Large $|n|$ cost only the ordinary restriction bound.
+For each remaining channel translate the strip in energy
+at fixed $a=r_-/r_+$ by $-C_3 d$ with $C_3>C_2+1$.
+In these coordinates the phase density is comparable to
+$a(1-a^2)$ times angular measure, by the turn determinant
+of \cite[Section 9]{XXII} and the strictly positive
+energy derivative in $u$. The outer squared turn $u$
+is separated from zero here. The frequencies vary by
+$O_{l,R}(d)$, so denominators are comparable since
+$d\le C y$. The translated weight $p$ dominates the
+original $\pr$ up to a constant. For the difference
+of the two coefficients the unweighted phase norm is
+at most $C_l d\|U\|_{\VV}$. In fact at fixed normalized
+angles the position has bounded energy derivative by
+the finite flow from the outer turn. Apply Jensen,
+integrate along the translation, and use the bounded
+phase integral of $|\nabla U|^2$ including the two
+degenerate sides by the density comparison. Division
+by $y$ is affordable for this error. This proves
+\eqref{strip} on the actual moving support enlargement.
+
+
+\section{The full time maximum}
+Fix $l$ and a smooth unit test $e$ of that degree,
+compactly supported, inside the ball in degree one.
+Let $\cJ$ be the physical line outside $|x|<A_l\eps$
+for even $l\ge2$, the whole line otherwise, with $A_l$
+sufficiently large. Write $U=(\cF_{\eps,l}(\zeta)^*)^{-1}e$.
+The integrated dual estimate of \cite[Lemma 10]{XXI} gives
+\begin{equation}\label{dual}
+ y\int_{\cJ}\big(\|U-e\|_{\VV}^2+
+                  \|\sqrt p\,T_\zeta U\|_2^2\big)\dd x\le C_l.
+\end{equation}
+Here we use the full occupied block. To see why the
+cut in that proof is unnecessary, its signed form outside
+the inner circle uses only the static margin and the joint
+bound $|R/p|\le C_l(1+|A|)$ on the channel orders.
+Both hold on the full block. On the inner arc use
+\cite[(22)]{XXII} at $|\zeta|=A_l\eps$ above height
+$\delta/2$ for a uniformly bounded inverse. The same
+estimate without the stationary term applies inside for
+odd degrees and degree zero. The horizontal integral
+on that inner piece uses
+$\|\sqrt p\,T_\zeta U\|^2\le C_l(1+y^{-1}+|\zeta|^{-2})$
+by the bounded nonstationary density there.
+For the exterior, for clarity, the signed identity gives
+\[
+ c_l y\left(\|U\|^2/|\zeta|^2+\|\sqrt p\,T_\zeta U\|^2\right)
+ \le \Im\frac{m(\zeta)}{\bar\zeta},\qquad
+ m(\zeta)=\la e,\cF_{\eps,l}(\zeta)^{-1}e\ra .
+\]
+Use $\Im(m/\bar\zeta)=\Im(m/\zeta)+2y\Re m/|\zeta|^2$
+and Young's inequality. Integrate $m/\zeta$ on the two
+horizontal pieces closed by the inner and outer arcs.
+The inner bound above and the limit of the response to
+identity at infinity for each fixed member bound the
+two arc integrals. Invertibility between the arcs follows
+from the same signed form at all greater heights.
+Finally $\|U-e\|\le C_l\|\sqrt p\,T_\zeta U\|$ by the
+adjoint equation. This proves \eqref{dual}.
+
+We require the strengthened estimate
+\begin{equation}\label{dualgrad}
+ \int_{\cJ}\big(\|\sqrt{\pr}\,T_\zeta U\|_2^2
+             + y^2\|\sqrt{\pr}\,\nabla_v T_\zeta U\|_2^2\big)
+                  \dd x\le C_{l,e}/y .
+\end{equation}
+On a bounded physical interval combine Lemma~\ref{matrix},
+\eqref{strip} and \eqref{dual}. We give details for the
+infinite tails, where one cannot integrate the norm
+of a constant test over the line.
+
+\paragraph{Two high-frequency estimates.}
+On $|x|>R$ with $R$ fixed sufficiently large, for
+arbitrary $D$ in the block,
+\begin{equation}\label{high}
+ \|(1+|A|) T_\zeta D\|_{L^2(\Om_d)}
+       \le C_l y^{-1/2}\|D\|_{\VV},\qquad
+             \|U-e\|_{\VV}\le C_{l,e}/|x| .
+\end{equation}
+For the first, the spectral measure of $(1+|A|)SD$
+has uniformly bounded density at high frequencies.
+Indeed by \cite[Section 8]{XXII} at fixed $a$ the
+derivative of $\nu$ with respect to $u$ is bounded
+above by a negative constant. The action measure
+is bounded by $C a u^2\dd a\dd u$ times normalized
+angular measure. For $|n|$ large the absolute orbital
+coefficient of a unit test is bounded by
+$C_l |n|^{-1}(a\sqrt u)^{-1/2}$ by radial and angular
+variation over two periods. These estimates hold on a
+small fixed enlargement by the negative collar geometry.
+After squaring and including $(1+|\omega|)^2$, changing
+$u$ to $\omega$ costs $C_l/|n|$. At frequency $v$ only
+$|n|\asymp |v|$ can meet it, so the sum is bounded.
+Integrate the Poisson denominator there, and use
+$\|(1+|A|)SD\|_2\le C\|D\|_{\VV}$ elsewhere.
+
+For the second bound use the uniform large-frequency
+inverse from \cite[(21)]{XXII}. It suffices to estimate
+$(1-\cF_{\eps,l}^*)e$. In pairing with a unit test the
+orders $|n|<c_l|x|$ cost $C_l/|x|$ by separation and
+boundedness of $(pA-\eps R)S$. For the rest repeat the
+density estimate in \cite[Lemma 9]{XXII} in variable
+$\omega/|n|$, dividing the numerator by $|n|$ also.
+The smooth coefficient of $e$ costs $C_{l,e}|n|^{-2}$
+by two integrations by parts along bounded-time motion.
+Thus the density has supremum $C_{l,e}|n|^{-3}$ by using
+the variation estimate on the other test. Its H\"older
+norm for some exponent $\beta>0$ is uniformly bounded
+independently of $n$. Explicitly one multiplies each
+evaluation by $u$, leaving the factor $a$ times a bounded
+Lipschitz Jacobian, with the vacuum factor of exponent
+$\min(1,k-1)$. The two modified evaluations have size
+$C_l a^{-1/2}$ and $1/2$-H\"older constant $C_l/a$ in $u$.
+The resulting difference cost $C_l a^{-1/2}$ is integrable.
+At the center the product vanishes, permitting zero
+extension, and the support is uniformly bounded.
+Interpolation gives exponent $\beta/4$ with norm
+$O_{l,e}(|n|^{-9/4})$. Subtraction at the real part
+bounds the Cauchy integral by this norm uniformly in height.
+The sum over the remaining orders costs $O_{l,e}(|x|^{-5/4})$.
+This proves \eqref{high}.
+
+Now apply Lemma~\ref{matrix} to $D=U-e$ using \eqref{high}
+and integrate $|x|^{-2}$. For the fixed $e$ alone,
+Plancherel in physical frequency applied to the half-line
+resolvent formula gives the required bound. Indeed the
+integrand before transformation is stellar propagation
+of $Se$ times an exponential of rate $y$, and the phase
+derivative of the propagated test has norm at most
+$C_e(1+|t|)$ by \cite[Section 6]{XVI}. Its squared
+integral costs $C_e y^{-3}$. This proves \eqref{dualgrad}.
+
+\begin{proof}[Proof of Theorem~\ref{peak}]
+Use the exact transformed equation of \cite[(18)]{XXII},
+\[
+ \cF_\eps(\zeta)\widetilde W/B
+    =-i S^*(A-\zeta)^{-1}
+           \operatorname{div}_v\widetilde{(F(h+\eps c^0))}/B .
+\]
+On the right use the enlarged invariant collar. In
+pairing with $U$ integrate by parts only for $h$.
+The tests in this identity can be approximated in
+energy for fixed $\zeta$ by the boundedness of
+the phase derivative from Lemma~\ref{matrix} with
+weight one. The support margin avoids boundary terms.
+By \eqref{dualgrad} and $\dd x=\delta\dd\eta$, the
+$L^2_\eta$ costs in phase norm of the weighted derivative
+and undifferentiated test are respectively $O_{l,e}(\delta^{-2})$
+and $O_{l,e}(\delta^{-1})$. Thus by Cauchy--Schwarz
+and Plancherel,
+\[
+ \int_{\delta\eta\in\cJ}|\la e,\widetilde W_l/B\ra|\dd\eta
+ \le C_{l,e}\left(\delta^{-2}\|e^{-s/2}h/\sqrt{\pr}\|_2
+                          +\delta^{-1}\eps d\right)=o(1).
+\]
+Here $\nabla_v c^0$ is supported on the fixed streaming
+enlargement. The factor $F/B$ costs at most $H$.
+
+For even $l\ge2$ subtract the smooth low pass of width
+$A_l\eps$ equal to one up to that width and zero beyond
+twice the width. In the other degrees subtract nothing.
+Fourier inversion gives uniform vanishing of the remaining
+weighted scalar component. On bounded scaled times the
+weight commutes with the low pass up to $o(1)$ since its
+kernel has width $\delta/(A_l\eps)\to0$ and Schwartz
+tails, and both inputs are uniformly bounded. The
+unweighted low pass tends uniformly to zero by
+\cite[Theorem 1]{XXII} under (V). Thus the full
+unweighted pairing vanishes there. The envelope controls
+the remaining times. The spatial precompactness of
+$V(s)$ in $\VV$ from \cite[Section 1]{XXII} and density
+of these fixed tests give the full norm uniformly.
+Dominated convergence yields the integral assertion.
+\end{proof}
+
+
+\section{A divided equation at a regular singularity}
+Return to $B\le K\delta^2$. Fix a regular $x_0\ne0$
+and an order block. Write
+\[
+ P=\mathbf1_{\{0\}}(A),\quad T=\sqrt p(1-P)S,\quad
+ B_0=1-T^*T,\quad \cK=\ker\cF_{0,lq}(x_0+i0).
+\]
+The static margin gives $B_0>0$ with a positive lower
+bound. By \cite[Lemmas 9--10]{XXII} the boundary response
+is a continuous compact perturbation of identity on a
+neighborhood, and $\cK$ is finite dimensional. For $U\in\cK$
+the same Hardy argument gives
+\begin{equation}\label{lift}
+ g_U=(A-x_0)^{-1}TU\in L^2,\qquad B_0U/x_0=T^*g_U .
+\end{equation}
+All two-angle coefficients of $SU$ vanish on their
+regular interior resonant levels. This follows also
+by taking the imaginary part of
+\[
+ \cF_{0,lq}(\zeta)/\zeta=B_0/\zeta-T^*(A-\zeta)^{-1}T.
+\]
+The spectral density is nonnegative and continuous there.
+These identities hold for all vectors in the isotropic
+degree kernel, including rotations of $U$.
+
+\begin{lemma}\label{row}
+For $U\in\cK$ fixed, on a sufficiently small interval
+about $x_0$,
+\begin{align}
+ \|T_\zeta U\|_{L^2(\Om_d)}
+        &\le C_U(1+|\zeta-x_0|/\sqrt y),\label{rowone}\\
+ \|\nabla_v T_\zeta U\|_{L^2(\Om_d)}
+        &\le C_U |\zeta-x_0|\,y^{-3/2}.\label{rowtwo}
+\end{align}
+Moreover the functional $Y\mapsto\la g_U,(A-\zeta)^{-1}TY\ra$
+has a norm limit at $x_0$ from above. On $Y\in\cK$
+its limit is $\la g_U,g_Y\ra$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{lift}, $U=T^*(TU+x_0 g_U)$. Thus $U$
+solves Poisson's equation with an $L^2$ right side
+on the ball by velocity Cauchy--Schwarz. Compression in
+degree one gives the same equation in the interior.
+Interior elliptic regularity gives $H^2$ on a neighborhood
+of all orbit positions under consideration. For fixed
+degree this yields
+\[
+ |\nabla U(X)|\le C_U |X|^{-1/2},\qquad
+ |\nabla U(X)-\nabla U(X')|
+ \le C_U |X-X'|^{1/2}/\min(|X|,|X'|)
+\]
+on that ball away from zero, by applying the radial
+energy evaluation bounds to the finitely many harmonics
+of the Cartesian derivatives after a cutoff.
+
+Near $x_0$ only finitely many $n$ occur and $u$ is
+bounded below. At fixed normalized angles the position
+from the outer turn has bounded first and second
+turn-parameter derivatives in the regular charts of
+\cite[Section 9]{XXII}, including their one-sided
+extensions. The average of $|X|^{-\beta}$ in normalized
+radial time is uniformly bounded there for $\beta<1$,
+by the sine substitution in squared radius. Thus each
+two-angle coefficient is $C^{1,1/4}$ in these coordinates.
+Indeed interpolate the last gradient difference with the
+size bound to get $C |X-X'|^{1/4}\min(|X|,|X'|)^{-3/4}$,
+then integrate. The same estimates justify differentiation
+by smooth approximation in $H^2$ preserving the degree.
+Also the Cartesian $\nabla_z\mathbf U_n$ of
+Lemma~\ref{matrix} is bounded on these actions by the
+first gradient estimate, the bounded derivative of
+$P_\theta$ and time averaging.
+
+In every relevant chart use frequency $v'=\omega_{nm}$
+and a transverse parameter. At either side keep $a$
+fixed. At the vacuum edge keep $e_0-E$ fixed. By trace
+vanishing and the derivative bound the corresponding
+coefficient is $O_U(|v'-x_0|)$ on occupied labels.
+On $\Om_d$ the same bound holds with an added $O_U(d)$,
+by bounded transverse derivative through the vacuum
+edge. It applies to each spectral component of the
+matrix vector $\mathbf U_n$ for the eigenvalue $m\rho$
+of $D$, since its components are in-plane projections
+of rotated harmonics in the same isotropic kernel.
+Explicitly the projector at fixed normal is the
+order-$m$ Fourier integral of the harmonic rotation
+matrix around that normal. Evaluating on $\mathbf U_n$
+performs exactly the second angle integral. This holds
+at $j>0$, which suffices in phase volume. The other
+harmonics with the same radial coefficient are in
+the degree kernel by rotation invariance and irreducibility.
+
+Write $r_n=\max_m|\omega_{nm}-\bar\zeta|^{-1}$.
+For the finite relevant indices we obtain
+\[
+ |R_n\mathbf U_n|\le C_U(1+|\zeta-x_0|r_n),\qquad
+ |\nabla_z(R_n\mathbf U_n)|
+               \le C_U(r_n+|\zeta-x_0|r_n^2)
+\]
+near resonance, using $d\le C y$ and the matrix derivative
+formula. In the first bound use only the orders present in the
+coefficient. When differentiating, the matrix on the
+full representation also contains the opposite parity
+of $m$. The following extension avoids any unallowed
+small divisor. For $j\ge c>0$ differentiate the allowed
+spectral projections directly, with bounded derivatives
+depending on $c$. Near $j=0$, if any order for this
+$n$ is close to $x_0$, then all orders are in a
+regular diameter chart after reducing $c$ and the
+frequency neighborhood. Indeed at $j=0$ their common
+frequency is $n\nu$, away from every corner, with
+nonzero derivative along the side. Use the maximum
+over \emph{all} $m$ there, with zero input coefficients
+in the unused orders. If no order is close the inverse
+and its derivative are bounded for this $n$.
+Thus the displayed bounds hold with this convention.
+The phase integrals of $r_n^2,r_n^4$ on the charts
+are $O(y^{-1}),O(y^{-3})$ by bounded density, also
+on the small enlargement. Away from the resonances the
+finite terms are bounded in $H^1$ using the same
+projection convention. For all large $|n|$, $R_n=O_l(1/|n|)$
+and $\nabla R_n=O_l(1/|n|)$, so the Parseval argument
+of Lemma~\ref{matrix} bounds the remainder uniformly.
+Since $|\zeta-x_0|\ge y$, this proves the two estimates.
+
+Finally in the occupied charts divide the coefficient
+of $SU$ by $v'-x_0$. This quotient is uniformly
+$1/4$-H\"older in $v'$ by the integrated derivative
+formula. In the functional of the lemma pair it with
+the coefficient of $SY$ and the weight $p$ times
+the phase density. The frequency difference estimate
+for the latter coefficient costs at most $C_l/a$
+in the radial-side chart for unit $Y$, compensated by
+the factor $a$ in the phase density. The vacuum factor
+is fixed along that chart's frequency variable at the
+vacuum edge, where $a$ is bounded below. Thus after
+integrating the transverse variables with smooth local
+cutoffs the density is H\"older in the dual norm.
+Subtract at the real frequency to get a norm limit of
+the Cauchy integral. On $Y\in\cK$ use
+$TY=(A-x_0)g_Y$ and vertical convergence to obtain the
+claimed value. Outside the charts the divisor is separated.
+\end{proof}
+
+Let $\cG(\zeta)=S^*(A-\zeta)^{-1}RS$ on this block.
+It has a continuous norm limit locally by the regular
+chart proof of \cite[Lemma 9]{XXII}, applied to the
+streaming coefficient alone. Define forms on $\cK$ by
+\begin{align}
+ D(U,Y)&=\la U,B_0 Y\ra/x_0^2+\la g_U,g_Y\ra,\notag\\
+ C_1(U,Y)&=\la U,\cG(x_0+i0)Y\ra/x_0,\qquad
+ \mathcal D_{lq}(x_0)=\operatorname{spec}(D^{-1}C_1).
+ \label{split}
+\end{align}
+Here $D$ is positive definite. The second form is
+Hermitian since the spectral multiplier of $R$ is
+real in the joint representation and the on-level
+traces vanish. In fact $R/p$ is bounded on the
+streaming support on bounded frequency windows in
+this degree. Consequently the generalized eigenvalues
+are real.
+
+\begin{proof}[Proof of Theorem~\ref{reg}]
+Write $Y=\widetilde W_{lq}/B$. On a small fixed
+neighborhood of $x_0$, for each $U\in\cK$,
+\begin{equation}\label{divide}
+ \left\|\frac{\la U,\cF_{\eps,lq}(\zeta)Y\ra}
+                   {\zeta-x_0}\right\|_{L^2_\eta}=o(1).
+\end{equation}
+Indeed use the exact divergence source again.
+By \eqref{rowtwo} the $h$ part costs
+$O(y^{-3/2})o(d\sqrt\delta)=o(1)$ by Proposition~\ref{phase}.
+By \eqref{rowone} the smooth stationary part costs
+$O(\eps d(y^{-1}+y^{-1/2}))=o(1)$ keeping its derivative.
+The estimate holds for each fixed kernel vector without
+choosing a moving basis of eigenfunctions.
+
+Subtract \eqref{lift} to obtain the exact row identity
+\[
+ \frac{\la U,\cF_{0,lq}(\zeta)Y\ra}{\zeta}
+ =-(\zeta-x_0)\left(
+ \frac{\la U,B_0Y\ra}{x_0\zeta}
+          +\la g_U,(A-\zeta)^{-1}TY\ra\right).
+\]
+On any shrinking window at $x_0$ the distance of $Y$
+to $\cK$ tends to zero in $L^2_\eta$. Indeed the
+fixed-test residual of \cite[Proposition 8]{XXII}
+and the spatial projection tail argument there give
+$\cF_{0,lq}(x_0+i0)Y=o(1)$ in that norm by norm
+continuity. The Fredholm operator is bounded below on
+the orthogonal complement of its kernel. Write $Y_K$
+for the kernel projection. By Lemma~\ref{row},
+\eqref{divide} and the row identity, on this window
+\[
+ \frac{[-(\zeta-x_0)D+\eps C_1]Y_K}
+                 {|\zeta-x_0|+\eps}=o(1)
+                       \quad\text{in }L^2_\eta(\cK^*).
+\]
+Diagonalize the two finite forms. Outside the stated
+windows each $|\zeta-x_0-\eps\lambda|$ is bounded
+below by a fixed positive multiple of $|\zeta-x_0|+\eps$.
+Thus the weighted mass there vanishes.
+
+In order zero the entire streaming response vanishes.
+Indeed reflect across a plane containing the third axis.
+This preserves $S,A$ and reverses $R$, since it reverses
+$J,M$ while preserving $j,N_j$. It fixes axisymmetric
+spatial functions and the response preserves axial order.
+Consequently one can divide the isotropic row directly
+by $\zeta-x_0$ in \eqref{divide}. Positive definiteness
+of $D$ forces $Y_K=o(1)$ on the whole shrinking window.
+
+Regular singularities are isolated by \cite[Lemma 10]{XXII}.
+On closed subintervals away from them the weighted mass
+vanishes by the invertible-block argument of that paper.
+A diagonal selection therefore transfers the conclusions
+from arbitrary shrinking windows to a fixed sufficiently
+small closed neighborhood with regular endpoints.
+To undo the time weight use a smooth time truncation,
+first reducing $b$ by half in the weighted estimate
+and leaving a fixed margin at the outer endpoints.
+The convolution leakage across a physical distance
+$b\eps/2$ is a Schwartz tail beyond $b\eps/(2\delta)$,
+which diverges in scaled frequency. The original time
+tails are uniformly small. Compact covering proves
+the assertion.
+\end{proof}
+
+\section{Limits of the result}
+The exponent $9/4$ is sufficient. No sharpness is
+claimed. At the square scale the shift calculation allows
+a packet of width $o(\eps)$, including a possible shift
+of zero in a nonzero order. The regular calculation gives
+no estimate at a critical value or a corner. Neither
+the existence of repeated excursions of one confined
+star nor convergence on an open set is established.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{XVI} Project manuscript, \emph{Instability of
+counterrotating stellar equilibria}, revised Forward XVI,
+Sections 2 and 6.
+\bibitem{XXI} Project manuscript, \emph{Force peaks of a
+returning star}, Forward XXI, Sections 2 and 8.
+\bibitem{XXII} Project manuscript, \emph{Excursions at
+the trapping scale}, Forward XXII, Sections 1 and 5--11.
+\end{thebibliography}
+\end{document}

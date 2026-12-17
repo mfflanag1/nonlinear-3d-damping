@@ -1,0 +1,599 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,mathrsfs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{234F78}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\color{ink}Confinement from a sorted comparison}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\,d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\TT}{\mathbb T}
+\setlength{\emergencystretch}{1.6em}\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}Confinement at the scale of a small potential\par}
+\vspace{6pt}
+{\large Averaging over admissible periods for a spherical star\par}
+\vspace{4pt}
+{\small Revised companion proof \enspace $\cdot$ \enspace December 2026}
+\end{center}
+
+\begin{abstract}
+A sorted change of the stellar population can be far larger
+than the potential it produces. We control every occupied
+trajectory on a time interval longer than the inverse of
+the potential scale, allowing an additional open set of
+initial errors. We use the full evolving population, with
+no derivative bounds on it after launch. The initial
+energy slope may vary rapidly. The stellar force response
+is used at a set of periods of positive measure chosen
+separately for each comparison. We impose no spectral
+exclusion on the star or on the changed distribution.
+\end{abstract}
+
+\section{Statement and inputs}
+
+Use the equations and notation of \cite{visits} for a
+compact isotropic Lane--Emden star $G(E_*)$ with
+$1<k<7/2$, without external mass. The field is spherical
+and $g$ is the transported simultaneous rotation average.
+We state the data explicitly. Set
+$E_*=|v|^2/2+U_*(r)$, $\ell=|x\times v|^2$,
+$w=x\cdot v/r$, $\dd z=\dd x\dd v$, $X=L^2(r^2\dd r)$.
+Let
+\[
+ g^0=\Phi(E_*,\ell),\quad \Phi(E,\ell)=G(E)+h(E,\ell),
+ \quad G(E)=C_*(e_0-E)_+^k,\qquad\|h\|_{C^1}\le\delta.
+\]
+Here $h$ is supported on a fixed compact set of regular
+occupied stellar actions with positive momentum and
+distinct turns, below $e_0<0$. The force of $g^0$ is
+$F^0=-\nabla U^0$, with $U^0=U_*+V$ normalized by
+$V(0)=0$. Set $E^0=|v|^2/2+U^0$ and let
+$\lambda=\|V\|_{L^2(I,\dd r)}$ for a fixed annulus $I$
+strictly in the star containing all the radii of the
+perturbed actions with both collars. Write
+\[
+ A_\ell(0)=0,\quad A_\ell'(y)=e_0-\Phi^{-1}(y,\ell),
+ \quad
+ D_{\rm in}=\int \big[A_\ell(g(0))-A_\ell(g^0)
+                     +(E_*-e_0)(g(0)-g^0)\big]\dd z .
+\]
+The inverse is in energy below cutoff.
+Take nonnegative compact classical data of bounded height
+supported in a common $E_*\le e_1$, $e_0<e_1<0$.
+The comparison need not be the actual initial law.
+Define
+\[
+   \eps=\lambda+\sqrt{D_{\rm in}},\qquad
+          L=1+\log(1/\eps).
+\]
+
+\begin{theorem}\label{box}
+For sufficiently small $\delta$ and $0<\eps\le\eps_0$
+there is a common compact phase box for the entire
+occupied support, including its closure, for
+\begin{equation}\label{time}
+              |t|\le c\,\eps^{-7/6}L^{-25/12} .
+\end{equation}
+All choices are uniform for the fixed data bounds above.
+No additional smallness of $\delta$ depending on $\eps$
+is required.
+\end{theorem}
+
+Under the small ratio condition on $D_{\rm in}/\lambda^2$
+of \cite{visits}, both the exclusion window from launch
+and the guaranteed derivative observation fit inside
+\eqref{time} for sufficiently small $\lambda>0$. Indeed
+$\eps\asymp\lambda\lesssim\|F^0-F_*\|_\infty$.
+No later visit is asserted. The estimate
+does not give confinement for all time. The exponent
+is a sufficient one. The question here concerns the
+choice of amplitude, not optimization of an exponent
+in the full phase error. The proof develops the period
+average of \cite{levels}. For finite-time nonlinear mixing about
+an external Kepler potential see \cite{CL}. The present
+argument concerns confinement in the self-generated field.
+It uses neither a uniform
+resolvent bound for the changed star nor a bound on
+the modulus of continuity of $h_E$.
+
+\paragraph{Inputs from the main proof.}
+By Sections 2, 5 and 9 of \cite{visits}, speeds and densities
+are bounded globally, and
+\begin{align}
+  q=(g-\Phi(E^0,\ell))/\eps,\quad q^0=(g^0-\Phi(E^0,\ell))/\eps,
+       \quad b=(F-F^0)/\eps=F_{q-q^0},\nonumber\\
+ \|q\|_2+\|q^0\|_2+\|b\|_X+\|\partial_r b\|_X+
+      \|\partial_t b\|_X\le C,\quad
+        |b(t,r)|\le C\min(r/\eps,r^{-1/2}),               \label{stable}\\
+   (\partial_t+\mathcal D^0)q
+        =p^0 w b-\eps b\partial_w q,\qquad
+      p^0=-\Phi_E(E^0,\ell).       \label{eq}
+\end{align}
+Here $\mathcal D^0=v\cdot\nabla_x+F^0\cdot\nabla_v$.
+For $\lambda=0$ the same energy proof applies verbatim
+with $V=0$. To verify the derivative bounds use the
+density and current of $q-q^0$, bounded in spatial $L^2$
+by the speed bound. Use the radial Poisson equation for
+the first derivative (or the $L^2$ Newton Hessian bound)
+and $\partial_t F=4\pi\int w g\dd v$ for the second,
+since the comparison current is zero. The pointwise
+bound follows by enclosed mass.
+
+Take a fixed smooth energy cutoff $\chi(E^0)$ equal to
+one through a fixed collar above $e_0$ and supported
+below a fixed strictly negative ceiling, with margins.
+Put $v_1=\chi q$. On the discarded region $g$ has mass
+$O(\eps^2)$ by the exterior penalty in \cite{visits},
+since $E_*>e_0+c_1$ there. As in that proof, the
+normalized field of this mass has norm $O(\eps^{2/3})$.
+Consequently, writing $C_0 y=F_y$ for the bounded map
+on phase $L^2$ restricted to the invariant negative
+sublevel, we have
+\begin{equation}\label{cut}
+ b=C_0 v_1-C_0 q^0+e_b,\qquad \sup_t\|e_b(t)\|_X\le C\eps^{2/3}.
+\end{equation}
+We always take the sublevel slightly larger than the
+cutoff support and use a common compact radial box for
+its orbits.
+
+\section{Periods on which inversion is possible}
+
+Write $S^0(t)=e^{-t\mathcal D^0}$ for comparison transport,
+$J_0 B=p^0 w B(r)$ and
+\[
+   M^0(t)=C_0 S^0(t)J_0,\qquad
+   \mathcal M^0(z)=\int_0^\infty e^{izt} M^0(t)\dd t
+                                     \quad(\Im z>0).
+\]
+We use $M^*,\mathcal M^*$ at $h=0$. The Hilbert--Schmidt norm
+is on $X$. We need
+\begin{equation}\label{avgM}
+ \|M^0-M^*\|_{L^2(\R;\mathrm{HS})}=o_\delta(1),\qquad
+ \sup_{\Im z=y}\|(\mathcal M^0)'(z)\|_{\mathrm{op}}\le C y^{-3/2}.
+\end{equation}
+Here $o_\delta(1)$ tends uniformly to zero as
+$\delta\to0$. Indeed use the harmonic formula
+of \cite[Section 3]{visits} for $U^0,p^0$, in the same
+turn coordinates $(s,d)$ and frequency $u$. The bounds
+on $W''$ and $-W'''$ there persist by the $C^3$ comparison
+on annuli, exact central force and the exterior formula.
+Thus $u\asymp1$, $-u_s\asymp1$ and the density of phase
+volume in $(u,d,\theta)$ is bounded by $C s^2 d$.
+Only these bounds and convergence are needed. At frequency
+$u$ the sine vectors $P_l$ of that formula have squared
+norm at most $[s(1-d)]^{-1/2}$. With the action density,
+this bound is integrable in $d$ uniformly. For each
+fixed $l$ the integrated tensor therefore converges in
+$L^2_u(\mathrm{HS})$ by dominated convergence and
+$p^0\to p(E_*)$ uniformly. The time harmonic contributions
+cost $C|l|^{-3/2}$ in $L^2_t$ by Plancherel. This gives
+the first assertion, and Cauchy--Schwarz in time with
+$t e^{-yt}$ gives the second.
+
+\paragraph{The fixed boundary inverse.}
+By Lemma 2 of \cite{visits}, $M^*$ is integrable in
+Hilbert--Schmidt norm. Its transform is compact and continuous
+on the closed upper half-plane, tending to zero at infinity.
+The last claim follows by approximation in $L^1$ on the
+half-line by smooth compactly supported functions away from
+zero and integration by parts. Hence $1-\mathcal M^*$ is
+invertible on the real line outside a compact null set.
+For a proof choose a common finite-rank orthogonal projection
+$P$ so $\|(1-P)\mathcal M^*\|<1/2$ on the entire closed
+half-plane, possible by compactness of the image including
+zero. Eliminate the complementary block by a Neumann
+series. The remaining finite determinant is bounded
+analytic in the upper half-plane, continuous up to the
+boundary and tending to one at infinity. Its real zero
+set has measure zero. Indeed map a nonzero interior point
+to the center of the disk and use the lower bound on the
+circular mean of the log modulus by its central value.
+Fatou applied to the log of an upper bound minus the
+log modulus excludes a boundary zero set of positive
+measure.
+
+Choose any compact interval of positive periods $p$
+for which $1-\mathcal M^*(n\omega)$ is invertible
+for all $n\ne0$, $\omega=2\pi/p$. On this interval the
+inverse norms are bounded by one common $K_0\ge1$, also
+on a slightly enlarged interval if the original is inside
+the open set. Such intervals exist inside every open
+period interval by the null set just proved and the high
+frequency bound.
+
+Set $T=\eps^{-1/3}L^{-1/6}$ and $z_n=n\omega+i/T$.
+Uniformly on compact period intervals bounded away from
+zero,
+\begin{equation}\label{measure}
+ \int\sum_{n\ne0}
+ \|\mathcal M^0(z_n)-\mathcal M^*(z_n)\|_{\mathrm{HS}}^2\dd p
+                                              =o_\delta(1).
+\end{equation}
+Changing to $n\omega$ gives Jacobian $O(1/|n|)$ and the
+sum of these factors over indices contributing at a fixed
+frequency is bounded. Apply Plancherel and \eqref{avgM}.
+On an interval as above call a period good if all the
+differences in \eqref{measure} have norm at most
+$1/(8K_0)$. Its complement has measure $o_\delta(1)$.
+For $p$ within $c_2 T^{-2}$ of a good period and
+$1\le|n|\le\sqrt T$, we have
+\begin{equation}\label{inverse}
+       \|(1-\mathcal M^0(z_n))^{-1}\|\le2K_0 .
+\end{equation}
+Indeed compare to the stellar value at the good period,
+using \eqref{avgM} for the displacement and uniform
+convergence of $\mathcal M^*$ to its boundary values.
+Take $c_2$ sufficiently small. We do not require any
+fixed interval of good periods for the perturbed problem.
+
+\section{Forcing averaged at a period}
+
+Take any origin, translated to zero, and a period $p$
+as in \eqref{inverse}. Choose an integer $N$ with
+$T\le Np<T+p$. For an evolving quantity $f$ write
+\[
+  f^\flat(s)=N^{-1}\sum_{j=0}^{N-1} f(jp+s),\quad 0\le s<p,
+       \qquad f_n=(Np)^{-1}\int_0^{Np} e^{in\omega t} f(t)\dd t .
+\]
+Thus $f_n$ are the coefficients of $f^\flat$ on the
+$p$-circle. Write $R_z=\int_0^\infty e^{izt}S^0(t)\dd t$
+on the negative sublevel.
+
+\begin{lemma}\label{fold}
+Uniformly in the origin and indicated period,
+\begin{align}
+ \|b^\flat-b_0\|_{L^2([0,p];X)}&\le C T^{-1/2},                \label{xest}\\
+ |b^\flat(s,r)-b_0(r)|&\le C r^{-1}T^{-1/2}\log(2+T)
+                       \quad(r\ge 2/T) .                      \label{rest}
+\end{align}
+The second estimate is needed only on fixed radial boxes.
+\end{lemma}
+\begin{proof}
+We record two radial point estimates for $n\ne0$.
+For any phase input $v_2$ on the sublevel and field $B$,
+\begin{align}
+  |(C_0R_{z_n}v_2)(r)|
+    &\le \frac{C\sqrt T}{r |n|}\|v_2\|_2 ,                    \label{pointa}\\
+  |(\mathcal M^0(z_n)B)(r)|
+    &\le \frac{C\log(2+|n|T)}{r |n|}\|B\|_X .                 \label{pointb}
+\end{align}
+Indeed in the ball formula the angle coefficient of
+$\ind_{r_{\rm orbit}\le r}$ at harmonic $l\ne0$ is
+bounded by $C/|l|$ and zero unless the orbit spans
+$r$. At fixed frequency $u$, the measure in the
+remaining action with the phase Jacobian included of
+such orbits is at most $C r^2$. For the smaller squared
+turn $s(1-d)\le r^2$ and $s\asymp u_{\max}-u$,
+use $C s^2d\dd d$ as above. Thus the norm of this
+functional including $r^{-2}$ on the frequency fiber
+is at most $C/(r|l|)$. This gives \eqref{pointa} by
+Cauchy--Schwarz since, on a fixed $0<u_-<u<u_+<\infty$,
+\[
+  \sum_{l\ne0}l^{-2}\int_{u_-}^{u_+}
+            \frac{\dd u}{|lu-z_n|^2}\le C T/n^2 .
+\]
+For $|l|\asymp |n|$ use $C T/|l|$ for the integral,
+and off a sufficiently wide comparable range use
+$C/(|l|+|n|)^2$. The zero harmonic costs
+$C r^{-1/2}/|n|$ on bounded radii by the phase volume
+of a ball. Beyond the radial box all nonzero harmonics
+vanish and the zero harmonic decays as $r^{-2}$, so
+\eqref{pointa} holds also as an $X$ bound with $1/r$
+removed. For \eqref{pointb}, $J_0 B$ has no mean and
+each harmonic has norm at most $C\|B\|_X$ on the same
+fiber by the sine formula used in \eqref{avgM}.
+Use
+\[
+ \sum_{l\ne0}|l|^{-1}\int_{u_-}^{u_+}
+                   \frac{\dd u}{|lu-z_n|}
+       \le C\log(2+|n|T)/|n| ,
+\]
+obtained by the same split. These arguments extend from
+smooth inputs by approximation.
+
+\paragraph{The nonlinear term.}
+For a bounded periodic family of phase inputs in the
+following formula we use no continuity across the seam.
+In particular, define
+$Y(s)= (b q)^\flat(s)$ by taking the product before
+averaging. The coefficients
+\[
+       e_n^{\rm nl}=-\eps C_0 R_{z_n}
+                         (\chi\partial_w Y_n)
+\]
+belong to a periodic function with
+\begin{equation}\label{nl}
+        \|e^{\rm nl}\|_{L^\infty_s X}
+                \le C\eps (1+T)^2\sqrt L\le C/T .
+\end{equation}
+In the last inequality we use $\eps T^3\sqrt L=1$. To verify
+the first, the function is the convolution
+\[
+ -\eps\int_0^\infty e^{-t/T} C_0 S^0(t)
+(\chi\partial_w Y(s-t))\dd t .
+\]
+For a smooth unit test
+$A'\in X$ take $A(\infty)=0$. Pairing with the force
+pairs against $A$ on phase space. After integration by
+parts in $w$ the differentiated test is
+$\partial_w(\chi A(r_t))$, where $r_t$ denotes the
+comparison trajectory. The cutoff derivative is bounded
+and $|A(r)|\le r^{-1/2}$.
+
+We use $|\partial_w r_t|\le C(1+t)$ on regular orbits.
+For bounded times use the Cartesian flow and the Lipschitz
+norm function. In differentiating for longer times keep
+fixed the integer number of periods removed at a given
+orbit. The period has bounded $w$ derivative. Indeed
+the two squared turns have derivatives bounded by
+$C a |w|/(c-a)$ and $C c |w|/(c-a)$ at fixed $r,\ell$.
+If $a<c/2$ use bounded speed, otherwise use
+$|w|\le C(c-a)/\sqrt a$. Now use the bounded period
+derivatives in the turns. No bounds on derivatives of
+the phase input are needed in this estimate.
+
+Put $D_\eps(r)=\min(\eps^{-2/3},1/r)$. By \eqref{stable}
+and Jensen, $\|Y(s)/\sqrt{D_\eps}\|_2\le C$ for all $s$.
+For $A_1=A$ or $A'=A_1$ the remaining averaged estimate is
+\begin{equation}\label{pass}
+ \int_0^\infty e^{-t/T}
+    \int_{\rm sublevel} D_\eps(r)|A_1(r_t)|^2\dd z\dd t
+                                                     \le C T L .
+\end{equation}
+In fact change to the terminal point by free transport.
+The time integral of $D_\eps(r_{-t})$ with the exponential
+weight costs at most $C T L/\sqrt e$, where now
+$e=E^0-U^0(0)>0$. The outer squared turn is comparable
+to $e$ by the secant formula. Over a period the time
+measure in $y=(r^2-a)/(c-a)$ is bounded by a constant
+times the arcsine weight, and $r^2\ge c y$, with $c$
+here the larger squared turn. Integrating the truncated
+inverse radius gives this logarithmic bound, also when
+the entire orbit is inside the truncated region.
+At a fixed terminal radius the integral of $1/\sqrt e$
+in velocity is bounded since $e\ge |v|^2/2$. This proves
+\eqref{pass}, using the bounded-box $X$ norm of $A$.
+Apply Cauchy--Schwarz in phase and time with
+$\int_0^\infty e^{-t/T}(1+t)^2\dd t\lesssim T^3$.
+This proves \eqref{nl}. The pairing calculation also
+justifies the convolution for nonsmooth tests by density.
+On a fixed finite time interval the original distributions
+are classical, so no unproved interchange involving a
+distributional time trace is necessary.
+
+\paragraph{Inversion.}
+Averaging \eqref{eq} after multiplication by $\chi$,
+and using \eqref{cut}, gives for $n\ne0$
+\begin{equation}\label{solve}
+ b_n=\mathcal M^0(z_n)b_n+(e_b)_n+e_n^{\rm nl}
+     +C_0R_{z_n}\left(\frac{(v_1)_n}{T}
+                    +\frac{v_1(0)-v_1(Np)}{Np}\right).
+\end{equation}
+Indeed $R_z=(\mathcal D^0-iz)^{-1}$ and the exponential
+damping contributes the $1/T$ term. The last term has
+$X$ norm at most $C/(\sqrt T|n|)$ by \eqref{pointa}.
+Parseval, \eqref{cut}, \eqref{nl} and \eqref{inverse}
+give \eqref{xest} for $1\le|n|\le\sqrt T$. For the rest,
+the derivative of $b^\flat$ on $(0,p)$ is bounded in $X$
+and its jump is at most $C/N$ in $X$ by telescoping.
+Subtract an affine function of size $O(1/N)$ to close
+the seam, then use derivative Parseval. This proves
+\eqref{xest}.
+
+\paragraph{Evaluation on a radius.}
+Use a Fej\'er mean in time of order $\lceil T^2\rceil$
+and a smooth spatial average on $[r-1/T,r+1/T]$ of mass
+one and height $O(T)$, for $r\ge2/T$. Both are positive.
+The time approximation in $X$ costs
+$C\log(2+T)/T^2+C/N\le C/T$ uniformly, using the same
+affine subtraction and the first absolute moment of the
+Fej\'er kernel (bounded by integrating
+$C\min(m,1/(m s^2))$ at order $m$).
+The spatial average costs $C\sqrt T/r$ as a functional
+on $X$, and changes the original reading by at most
+$C T^{-1/2}/r$ by \eqref{stable} and Cauchy--Schwarz.
+Apply the two averages to \eqref{solve} with zero modes
+discarded. The two error functions, also after subtracting
+their means, cost $C T^{-1/2}/r$ by \eqref{nl} and
+\eqref{cut}. The last term costs at most
+$C T^{-1/2}\log(2+T)/r$ by summing \eqref{pointa}
+to the time cutoff. The first term has the same bound
+by \eqref{pointb}, \eqref{xest} and Cauchy--Schwarz in
+$n$. This proves \eqref{rest}.
+\end{proof}
+
+\section{How an excursion meets the selected periods}
+
+All occupied angular momenta satisfy $0\le\ell\le\ell_{\max}$
+by the fixed launch box. For each such $\ell$ one can choose
+a closed energy interval strictly between $e_1$ and zero,
+with an enlarged collar there, of noncircular stellar orbits
+such that the period is regular with absolute energy derivative
+bounded below and the period range lies inside an open interval
+of stellar invertibility as in Section~2. These properties
+persist on a neighborhood of $\ell$.
+
+For fixed $\ell$ the squared turns are distinct for
+all negative energies sufficiently near zero. The
+period is $C^1$ on this interval by the divided
+difference formula, with one-sided momentum dependence
+at zero. As the energy approaches zero the exterior
+travel time diverges, by integration on radii between
+two fixed sufficiently small positive multiples of
+the mass divided by absolute energy. Thus the energy
+derivative is nonzero
+somewhere, and then one may choose the period subinterval
+as asserted. Continuity in momentum including zero follows
+from the squared turns and the period integral.
+Take a finite subcover and use a common stellar inverse
+bound on its finitely many closed period ranges before
+choosing $\delta$ and $\eps_0$. Enlarge the comparison
+radial box to include all the collars, independently of
+the cutoff used for the source estimates.
+By the same formulas comparison
+periods $p(E^0,\ell)$ retain these margins on slightly
+reduced intervals for small $\delta$. In particular the
+set of energies with good period from Section~2 has length
+bounded below in each such interval by \eqref{measure}.
+All choices here are uniform in the indicated neighborhood
+of each momentum. We can keep upper and lower energy
+collars of fixed positive lengths.
+
+\paragraph{Work through one block.}
+Follow an actual trajectory in such a band, including
+the collars. On any segment of length $v$ it obeys
+\begin{equation}\label{crudew}
+    \int (|w|+r)|b(t,r)|\dd t\le C(1+v).
+\end{equation}
+Indeed on $r\le R$ for small $R$ there are at most
+$C(1+v)$ visits of duration at most $C R$ each, counting
+the intersections with the segment. On a fixed small
+central ball,
+$(r^2)''=2|v_{\rm phys}|^2+2rF$ has a strict positive
+lower bound by the energy band, bounded density and
+$|F|\le C r$. Convexity gives the duration, and successive
+visits are separated by travel through the rest of that
+ball at bounded speed. Sum with weight $R^{-1/2}$ by
+\eqref{stable}. The same estimates hold on comparison
+orbits in the band. Thus over a block of length $Np$
+from the initial comparison period $p$, the actual
+$E^0$ changes by at most $C\eps T$ by
+$\dot E^0=\eps w b$.
+
+Write $R(s),W(s)$ for the comparison radius and radial
+speed from the actual start of the block. In the
+coordinates $X_1=r^2$, $Y=rw$ and $E^0$, the comparison
+flow has derivative bounded by $C(1+|s|)$ on the band.
+Indeed
+\[
+  \dot X_1=2Y,\qquad
+  \dot Y=2(E^0-U^0(0))-2 W_0'(X_1),\qquad
+     W_0(X_1)=X_1(U^0(\sqrt{X_1})-U^0(0)).
+\]
+For bounded times differentiate this regular system, and
+for long times remove whole periods with bounded derivatives
+in energy and in
+$\ell=2(E^0-U^0(0))X_1-2W_0(X_1)-Y^2$.
+The bound extends to diameters by continuity, or by
+smooth extension of the central $W_0$ across zero.
+The additional true terms in $\dot Y,\dot E^0$ are
+$\eps r b,\eps w b$. Vary the start along the true
+trajectory, holding the comparison terminal time fixed,
+and use \eqref{crudew}. We get
+\begin{equation}\label{diff}
+  |r^2-R^2|+|rw-RW|+|E^0(s)-E^0(0)|
+                        \le C\eps T^2=:\Delta\le C/(T \sqrt L).
+\end{equation}
+There is actually a bound $|r-R|\le C\Delta$
+even through the center. On the small ball use
+\[
+       r\sqrt{2(E^0-U^0(r))}=\sqrt{Y^2+\ell}.
+\]
+The left side has strictly positive radial derivative
+bounded below, with bounded energy derivative, and
+the right is Lipschitz in $Y$ uniformly. If one radius
+is sufficiently small the other is in this ball by
+\eqref{diff}. Away from zero use the squared radius.
+
+For sufficiently large $T$ on the complement of times
+where either radius is below $2/T$ they are comparable
+and $|w-W|\le C\Delta/r$. On the omitted times both
+radii are at most $3/T$, so their work costs
+$C T^{-1/2}$ in the block average after division by
+$\eps$, by the same dyadic count. Elsewhere
+\[
+ |w b(s,r)-W b(s,R)|
+ \le C\big(\Delta r^{-3/2}+\sqrt\Delta/r\big)
+\]
+by \eqref{stable}. Its block average is bounded by
+$C(\Delta\sqrt T+\sqrt\Delta\log(2+T))$ by that count.
+In particular $T\Delta=O(L^{-1/2})=o(1)$ suffices for the
+radius comparison and this error is $O(T^{-1/2}\log(2+T))$.
+A change of time origin in $b$ is understood here.
+
+If the initial period is within $c_2 T^{-2}$ of a
+good period, the comparison work divided by $\eps Np$
+equals
+\[
+           p^{-1}\int_0^p W(s)
+                    (b^\flat(s,R(s))-b_0(R(s)))\dd s .
+\]
+The mean has zero work over a period by integrating its
+radial primitive. On $R\ge2/T$ use \eqref{rest} and
+$\int_{R\ge2/T}|W|\dd s/R\le C\log(2+T)$ over one
+period. On the rest use \eqref{stable}. Thus
+\begin{equation}\label{gain}
+          |E^0(Np)-E^0(0)|
+                    \le C\eps T^{1/2}\log^2(2+T).
+\end{equation}
+This compares the two endpoints of a true block, irrespective
+of any changes of the phase derivatives during that block.
+
+\paragraph{Across an entire traversal.}
+Fix the momentum of the particle. In the chosen interval
+write $\mathcal A$ for the good energies and use the
+Lipschitz function $L_{\mathcal A}(E)=
+\int_{-\infty}^E\ind_{\mathcal A}(u)\dd u$.
+Take a traversal from the lower to the upper end staying
+in the enlarged band. Split it into full consecutive
+blocks, each with the comparison period from its own
+initial state, and a last portion of length $O(T)$.
+If a full block meets $\mathcal A$, its starting period
+is within $C\eps T$ of a good one, by \eqref{crudew}
+and the upper derivative bound. This is at most
+$c_2 T^{-2}$ for small $\eps$, since $\eps T^3=L^{-1/2}$.
+Thus \eqref{gain} bounds the change of $L_{\mathcal A}$.
+If the block misses the set then its change is zero by
+continuity of the actual energy. The last portion costs
+$C\eps T$. For a traversal of total duration $H$ this gives
+\[
+ 0<c_3\le |\mathcal A|\le
+      C\eps T+C H\eps T^{-1/2}\log^2(2+T).
+\]
+Since $\log(2+T)\asymp L$ and
+$\eps^{-1}\sqrt{T}\,L^{-2}=\eps^{-7/6}L^{-25/12}$,
+this proves \eqref{time} with a sufficiently small constant. Every launch starts below
+the corresponding band, since $V$ is uniformly small.
+Before a traversal completes, a common negative ceiling
+therefore holds in $E^0$, hence also in $E_*$, by the
+finite cover. This gives one common box, including
+the closed support by continuity. The argument in the
+opposite direction uses reversal. This proves
+Theorem~\ref{box}.
+
+\paragraph{Scope.}
+The time tends to infinity at fixed small bound on the
+slope change if the potential and additional error vanish.
+In particular it can be far longer than a power of the
+reciprocal phase distance. For each nonzero $\eps$ it
+is finite. A particle can in principle keep accumulating
+the remaining work on later blocks. We have no summability
+estimate through infinitely many such blocks.
+
+\begin{thebibliography}{9}
+\bibitem{CL} S. Chaturvedi and J. Luk,
+\href{https://arxiv.org/abs/2409.14626}{Linear and nonlinear
+phase mixing for the gravitational Vlasov--Poisson system
+under an external Kepler potential}, arXiv:2409.14626.
+\bibitem{visits} \emph{How often can a star revisit its
+initial force?} Main proof, December 2026, Sections 2, 3,
+5 and 9.
+\bibitem{levels} \emph{Material levels and repeated force
+pulses in a compact star}. Research manuscript,
+December 2026, Section 7.
+\end{thebibliography}
+\end{document}

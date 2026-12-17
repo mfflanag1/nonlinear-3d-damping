@@ -1,0 +1,1516 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.98in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,mathrsfs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{1C5463}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\color{ink}Recovering orbital harmonics}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\,d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\emergencystretch}{1.6em}\raggedbottom
+
+\newcommand{\Om}{\Omega}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\half}{\tfrac12}
+\newcommand{\ph}{\varphi}
+\newcommand{\bF}{\overline F}
+\newcommand{\rd}{\mathrm{rig}}
+\newcommand{\lin}{\mathrm{lin}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\suppop}{\operatorname{supp}}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ol}{\overline}
+\hypersetup{pdftitle={Recovering orbital harmonics from the gravity of a compact star}}
+\begin{document}
+\begin{center}
+{\LARGE\color{ink}\bfseries Recovering orbital harmonics from the\\[3pt] gravity of a compact star\par}
+\vspace{6pt}
+{\large Surface inversion and a power bound for nonlinear echoes\par}
+\vspace{4pt}
+{\small Manuscript for verification \quad $\cdot$ \quad December 2026}
+\end{center}
+\begin{abstract}
+In a compact isotropic polytrope of irrational kinetic index,
+one radial interval can distinguish arbitrary overlapping
+populations at the same nonzero temporal frequency, provided
+all their orbits traverse the interval. We prove injectivity
+for finite measures in energy and squared angular momentum,
+even with separate outward and inward amplitudes. The proof
+uses the irrational power in the surface equation to vary a
+coefficient analytically, then takes a singular limit to
+recover two families of moments. A second result concerns
+actual trajectories in a perturbed radial force of space-time
+size $O(1/T)$ over a duration of order $T$. Vanishing of the
+field observations transfers to time-square vanishing of
+each smooth orbital reading, with no bound on derivatives
+of the evolving density. Applied to prepared unforced
+Vlasov--Poisson solutions, this gives a power improvement
+over the square-root scale in a delayed force estimate.
+The last application uses earlier manuscript inputs
+specified below. It concerns different launches at different
+delays. Convergence and recurrence of one permanently
+confined launch remain open.
+\end{abstract}
+
+\section{The inverse problem}
+
+Let $U$ be the potential of a fixed three-dimensional
+Lane--Emden star without a point mass,
+\[
+ f_* = A_*(e_0-E)_+^k,\qquad E=|v|^2/2+U(r),\qquad
+ \Delta U=4\pi\int f_*\dd v,\qquad U(\infty)=0,
+ \quad r=|x_{\rm pos}| .
+\]
+Assume $A_*>0$, $e_0<0$, $1<k<7/2$ and $k$ irrational.
+Let $R$ be the surface radius and $\ell=|x_{\rm pos}\times v|^2$.
+The radial speed on the outgoing leg is
+\[
+ v_r(r;E,\ell)=\sqrt{2(E-U(r))-\ell/r^2}.
+\]
+Let $K$ be a compact set of bound orbits with simple
+positive turns $0<r_-<r_+<R$ and $E<e_0$.
+Suppose there is an open interval $I$ whose closure lies
+strictly between the turns of every orbit of $K$.
+Choose $r_0\in I$ and put
+$\tau(r)=\int_{r_0}^r v_r(z;E,\ell)^{-1}\dd z$ there.
+No ordering among the inner turns or among the outer turns
+is required.
+
+\begin{theorem}[One common radial interval]\label{inject}
+Let $\lambda$ be real. For two finite complex Borel measures
+$\mu_\pm$ on $K$, suppose
+\begin{equation}\label{reading}
+ \int_K\frac{e^{\ii\lambda\tau(r)}\dd\mu_+
+             +e^{-\ii\lambda\tau(r)}\dd\mu_-}{v_r(r;E,\ell)}
+                         =0\qquad(r\in I).
+\end{equation}
+For $\lambda\ne0$ both measures vanish.
+For $\lambda=0$ their sum vanishes.
+\end{theorem}
+
+The data in \eqref{reading} are radial density observations.
+At a single frequency the time-of-flight phases on the two
+legs have opposite signs. Any constants of phase and any
+smooth nonzero normalization on an orbit can be included in
+the measures. Knowledge of the radial gravitational field
+on $I$ suffices by the ball formula. The result is an
+injectivity assertion with no uniform inverse estimate.
+Its proof in Sections~\ref{surface}--\ref{moments} is
+independent of the companion manuscripts.
+
+\paragraph{Application to a free wave.}
+For example, take an integrable signed spherical distribution
+on $K$ times the angle circle, transported by the fixed
+stellar potential on the whole time line. If its density
+vanishes on $I$ for all times, the distribution vanishes.
+Indeed use phase volume in the actions and normalized angle,
+absorbing the action Jacobian in the mass measure.
+For the $j$th angular harmonic the time frequency is
+$\pm j\Om$, where $\Om>0$ is the radial frequency.
+The pushforward to radius on each leg has density
+$\Om/(2\pi v_r)$ and phase $e^{\pm\ii j\Om\tau}$
+times a nonzero orbit factor. On any bounded temporal band
+only finitely many $j$ occur since $\inf_K\Om>0$.
+Disintegrate their coefficient measures by frequency
+against the sum of their pushed-forward variations.
+Testing first with a countable dense set on $I$ gives
+\eqref{reading} at almost every frequency. This argument
+can be made first against smooth frequency tests, which
+kill all but finitely many harmonics exactly. For a fixed
+signed frequency the action sets for distinct $j$ are
+disjoint. Theorem~\ref{inject} recovers each coefficient,
+including the mean since the two legs then add.
+Fourier uniqueness in angle finishes the argument.
+
+\section{Turning the surface law into a parameter}\label{surface}
+
+Use $b=R/r-1$ and $Y(b)=2(e_0-U(R/(1+b)))$.
+The density inside the star is proportional to
+$(e_0-U)^{p}$ by radial velocity integration,
+$p=k+3/2\in(5/2,5)$. The radial Poisson equation gives
+\begin{equation}\label{star}
+ Y''=-c(1+b)^{-4}Y^p,\qquad Y(0)=0,\qquad Y'(0)=\gamma>0 .
+\end{equation}
+Here $c>0$ and $\gamma=2M_*/R$ for stellar mass $M_*$.
+In particular the potential is analytic strictly inside
+the surface at positive radius, by the analytic equation
+where $Y>0$. Write
+\[
+ Q=2(e_0-E)+\ell/R^2,\qquad
+ L(b)=(2+b)/R^2,\qquad \omega(b)=R/(1+b)^2 .
+\]
+Use $(Q,\ell)$ as coordinates on $K$. Then
+$Q\ge Q_0>0$ and $-v_r^2=Q+b\ell L(b)-Y(b)$.
+
+Continue \eqref{reading} from $r_0$ above all the outer
+turns to radii strictly between $\max_K r_+$ and $R$.
+Here are details concerning the joint continuation.
+Outside small neighborhoods of the turns the real
+radicands on compact segments are separated from zero.
+In each turn neighborhood they have a simple analytic
+factor times $r_+-r$, the other factor being positive
+on the real segment. These assertions are uniform by
+compactness and simplicity. There is only one outer
+root since $r^3 U'(r)=r M(r)$ is strictly increasing,
+where $M(r)$ is enclosed mass. Hence on any compact
+segment up to a chosen point beyond the turns, a thin
+upper strip free of zeros works for all the orbits.
+Use the positive root initially. On the far side the
+reciprocal root has boundary value $\ii/\sqrt{-v_r^2}$.
+The integral for $\tau$ can be taken up to the turn
+on the real line and from there with this factor, by
+a vanishing semicircle. All integrations with respect
+to the measures are holomorphic along the common path,
+and the bounds at a real endpoint beyond the turns are
+uniform. The final real interval up to $R$ is reached
+by ordinary continuation within $r<R$.
+
+Put
+\[
+ B=\int_{r_+}^R(-v_r^2)^{-1/2}\dd r,\qquad
+ \tau_+=\int_{r_0}^{r_+}v_r^{-1}\dd r,\qquad
+ \dd\mu_\pm' =e^{\pm\ii\lambda \tau_+\mp\lambda B}\dd\mu_\pm .
+\]
+These weights are continuous and nowhere zero on $K$.
+Set $C=\mu_+'+\mu_-'$, $S=\mu_+'-\mu_-'$.
+After division by $\ii$ the continued identity becomes
+\begin{equation}\label{cont}
+ \int_K
+ \frac{\cosh(\lambda b J)\dd C+\sinh(\lambda b J)\dd S}
+      {\sqrt{Q+b\ell L(b)-Y(b)}}=0,\qquad
+ J=\int_0^1
+ \frac{\omega(bu)\dd u}{\sqrt{Q+b\ell u L(bu)-Y(bu)}} .
+\end{equation}
+
+\begin{lemma}[Variable endpoint]\label{variable}
+For each fixed $0<h<Q_0/4$ and all sufficiently small
+$b>0$, identity \eqref{cont} holds with $Y(bu)$
+replaced everywhere by $bV(u)$ where
+\begin{equation}\label{art}
+ V''=z_b(1+bu)^{-4}V^p,\quad V(0)=0,\quad V'(0)=\gamma,
+ \quad bV(1)=h,\quad z_b>0 .
+\end{equation}
+The two measures in \eqref{cont} are unchanged.
+\end{lemma}
+\begin{proof}
+Replace $z_b$ temporarily by a complex parameter $z$ near
+zero, omitting the endpoint condition. The function $V(u)/u$
+on $[0,1]$ depends analytically on $(b,z)$ near zero. Indeed
+its equation is
+\[
+ W(u)=\gamma+z u^{-1}\int_0^u
+              (u-v)(1+bv)^{-4}v^p W(v)^p\dd v .
+\]
+Use the analytic power near $\gamma$ and a uniform contraction
+on a small closed ball there. The expression on the left of
+\eqref{cont} is consequently analytic in $(b,z)$.
+It vanishes at $z=-c b^{p+1}$ by \eqref{star}. Since $p+1$
+is irrational, the exponents $i+(p+1)j$ of distinct Taylor
+monomials are different and locally finite. A first nonzero
+coefficient would contradict vanishing as $b\downarrow0$,
+using absolute convergence to bound the tail.
+The two-variable germ therefore vanishes identically.
+
+For fixed small $b$ increase real $z$ from zero. The positive
+solution and its endpoint increase continuously and strictly
+for $u>0$ by the integral equation. The coefficient
+$(1+bu)^{-4}$ is bounded below by a positive constant.
+The constant-coefficient equation blows up in finite time
+for positive parameter, by its first integral, and the time
+tends to zero as the parameter tends to infinity. Thus the
+range of finite endpoint values extends to infinity, since
+a bounded endpoint bounds both function and derivative
+and allows continuation in $z$. Analytic dependence along
+this branch follows by the same contraction on a short
+initial segment, then ordinary analytic dependence away
+from $u=0$. Until $bV(1)=h$ all the radicands stay positive.
+Continuation of the zero germ proves the lemma.
+\end{proof}
+
+\section{The two families of moments}\label{moments}
+
+With the endpoint prescribed as in Lemma~\ref{variable},
+replace $b\ell$ by a separate variable $w$ in $J$.
+Write $J_b(Q,w;h)$ for the result and put
+\[
+ \nu=(p-1)/2\in(3/4,2),\quad
+ a_j=4^{-j}\binom{2j}{j},\qquad q=Q+w L(0).
+\]
+We have $\nu\ne1$. Fix a sufficiently small complex disk
+$|w|\le w_0$, so all denominators stay away from zero.
+
+\begin{lemma}[First nonintegral power]\label{singular}
+Uniformly for $Q$ on the compact range and $w$ in this disk,
+for each fixed $h$ as above,
+\begin{align}
+ J_b(Q,w;h)
+   &=J_{\rm reg}(b,Q,w)
+       + b^\nu c_1\sum_{j\ge1}
+          \frac{a_j h^{j-\nu}q^{-j-1/2}}{j-\nu}
+       +o(b^\nu),                                      \label{exp}\\
+ J_{\rm reg}(0,Q,w)&=\omega(0)
+             \int_0^1(Q+w u L(0))^{-1/2}\dd u .
+\end{align}
+Here $c_1>0$ is independent of $Q,w,h$.
+The regular term is analytic in $b,w$ near zero,
+and the expansion holds also for any fixed Taylor
+coefficient in $w$.
+\end{lemma}
+\begin{proof}
+Use $v=V(u)$ as the integration variable.
+Write $u_b(v)$ for the inverse on $[0,h/b]$. The first
+integral, retaining the variable coefficient, is
+\[
+ P_b(v)=u_b'(v)=
+ \left(\gamma^2+2z_b\int_0^v(1+b u_b(t))^{-4}t^p\dd t\right)^{-1/2}.
+\]
+Let $P_z^0(v)=(\gamma^2+2zv^{p+1}/(p+1))^{-1/2}$.
+Choose $z_*>0$ so $\int_0^\infty P^0_{z_*}=1$,
+and set $P_*=P^0_{z_*}$, $u_*(v)=\int_0^vP_*$.
+This choice is unique by the scaling of the integral
+as $z^{-1/(p+1)}$. For clarity, since $0\le u_b\le1$,
+$P^0_{z_b}\le P_b\le P^0_{z_b(1+b)^{-4}}$.
+Integrate to $h/b$. Comparison first at any two fixed
+parameters straddling $z_*$ puts $z_b$ in a compact
+positive interval. The omitted tails for the comparison
+functions are $O_h(b^\nu)$ uniformly there.
+Consequently
+\[
+ z_b=z_*+O_h(b+b^\nu),\qquad
+ P_b/P_*=1+O_h(b+b^\nu),\qquad
+ u_b-u_*=O_h(b+b^\nu)
+\]
+on the whole integration range for the last two bounds.
+Also $P_*(v)\sim c_0 v^{-1-\nu}$ as $v\to\infty$
+with $c_0>0$.
+
+Put $H_b(u,y)=\omega(bu)(Q+w u L(bu)-y)^{-1/2}$.
+First subtract $\int_0^1 H_b(u,0)\dd u$ from $J_b$,
+which is an analytic contribution. For $\nu>1$ also
+subtract
+\[
+     b\int_0^\infty \partial_y H_0(u_*(v),0)\,vP_*(v)\dd v .
+\]
+This integral converges. Over $v\le h/b$ replacing the
+subtracted integrand by the analogous one with $b$
+in place of zero, $u_b$ in place of $u_*$ and $P_b$
+in place of $P_*$ costs $O_h(b^2)=o(b^\nu)$,
+including the outside factor. The subtracted tail over
+$v>h/b$ divided by $b^\nu$ contributes in the limit
+\[
+              -c_0\partial_y H_0(1,0)\,\frac{h^{1-\nu}}{\nu-1}.
+\]
+In the remaining integral set $y=bv$. For each $0<y<h$
+we have $u_b(y/b)\to1$ and
+$b^{-1-\nu}P_b(y/b)\to c_0 y^{-1-\nu}$.
+The differences of the kernels are $O(y)$ for $\nu<1$
+and $O(y^2)$ for $\nu>1$ after subtracting the linear
+term in the latter case. Since $b^{-1-\nu}P_b(y/b)
+\le C y^{-1-\nu}$, the limit of the remaining integral
+divided by $b^\nu$ is
+\[
+ c_0\int_0^h
+ \frac{H_0(1,y)-H_0(1,0)-
+       \ind_{\{\nu>1\}}y\partial_y H_0(1,0)}{y^{1+\nu}}\dd y .
+\]
+The bounds and convergence are uniform in $Q,w$.
+Expand in $y$, adding back the signed tail above when
+$\nu>1$. This gives \eqref{exp} with $c_1=c_0\omega(0)$.
+Cauchy's formula on a smaller disk proves the coefficient
+assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{inject}]
+Denote the projections to $Q$ of $\ell^i C,\ell^i S$ by
+$C_i,S_i$. Write $D_b=(Q+w L(b)-h)^{-1/2}$.
+In \eqref{cont} the two multipliers now are
+\[
+ D_b\cosh(\lambda b J_b),\qquad
+ D_b\sinh(\lambda b J_b),\qquad w=b\ell .
+\]
+Expand in $w$ first. In both series the coefficient
+of $w^i$ after substitution pairs with the corresponding
+measure $C_i$ or $S_i$ and gains $b^i$. The geometric
+tails are uniform by analyticity on the fixed disk
+and bounded $\ell$. For the second series there is also
+an overall factor $b$.
+
+Taking $b\to0$ gives $\int(Q-h)^{-1/2}\dd C_0=0$
+for all the indicated $h$, hence $C_0=0$. We repeatedly
+use that vanishing of all sufficiently high moments in
+$1/Q$ with a fixed nonzero continuous weight implies
+vanishing of a measure on the compact positive range,
+by polynomial approximation. In particular this applies
+after Taylor expansion of the last identity in $h$.
+
+Suppose now $C_i=0$ for $i\le l$ and $S_i=0$ for $i<l$,
+starting at $l=0$. For $\lambda\ne0$ take the coefficient
+of $b^{l+1+\nu}$. To see that it is unambiguous,
+Lemma~\ref{singular} gives the first possible nonintegral
+power $b^{1+\nu}$ in the second multiplier and
+$b^{2+\nu}$ in the first, also coefficientwise in $w$.
+After the known vanishing only $S_l$ can therefore
+contribute to this order. All lower integral powers vanish
+successively by \eqref{cont}, since one can truncate both
+$w$ series past degree $l+3$. Up to the nonzero factor
+$\lambda c_1 L(0)^l/l!$ the resulting equation is
+\begin{equation}\label{mom}
+ \int \partial_Q^l\left[(Q-h)^{-1/2}
+       \sum_{j\ge1}\frac{a_j h^{j-\nu}Q^{-j-1/2}}{j-\nu}
+                     \right]\dd S_l(Q)=0 .
+\end{equation}
+Indeed both factors in the singular coefficient depend
+on $w$ through $q=Q+w L(0)$.
+
+Multiply by $h^\nu$ and read the coefficient of $h^r$.
+Before differentiation in $Q$ it is $B_r Q^{-r-1}$,
+where
+\[
+ B_r=\sum_{j=1}^r\frac{a_j a_{r-j}}{j-\nu},\qquad
+ (r-\nu)B_r=(r-\nu-\tfrac12)B_{r-1}+\frac{a_r}{2r-1},\qquad B_0=0.
+\]
+For the recurrence apply $z\partial_z-\nu$ to
+$(1-z)^{1/2}\sum B_r z^r$ and use the binomial series.
+For $r\ge3$ both coefficients of the $B$ terms are
+strictly positive. A zero is followed by strictly positive
+terms forever. Thus $B_r\ne0$ for all sufficiently large
+$r$, including when some low coefficients cancel.
+Equation \eqref{mom} gives $S_l=0$. Now the leading
+remaining order $b^{l+1}$ gives
+$\int(Q-h)^{-l-3/2}\dd C_{l+1}=0$ up to a nonzero
+factor, so $C_{l+1}=0$. This closes the induction.
+For $\lambda=0$ use just the leading orders for $C_i$.
+Polynomials in $\ell$ with continuous coefficients in
+$Q$ are dense on $K$ by Stone--Weierstrass. Hence
+$C=0$ and, when required, $S=0$. Undoing the nonzero
+weights gives the result.
+\end{proof}
+
+\paragraph{Ill-conditioning.}
+The proof supplies no uniform bound when the orbit
+distribution becomes more complicated. For example on
+a smooth arc of a frequency level with a common crossing
+interval, a smooth compactly supported coefficient
+times $e^{\ii N\ell}$ has fixed nonzero mass norm while
+the observation on a smaller closed interval tends to
+zero with all fixed derivatives by integration by parts,
+when $\ell$ is a parameter there. In the application below
+the delay limit will precede every change in the required
+resolution.
+
+\section{Measurements on moving orbits}\label{moving}
+
+We next resolve angular observations in a long but finite interval.
+Here $x$ denotes the radial frequency $\Om(E,\ell)$ and $\theta$
+the radial angle increasing from pericenter. Work on a compact
+regular action rectangle $K$ in $(x,\ell)$ with $\Om_E\ne0$,
+with room for an enlargement having the same properties and
+a common crossing interval $I$. Write $r=\mathcal R(x,\ell,\theta)$.
+Phase volume is $\dd\mu=J_0(x,\ell)\dd x\dd\ell\dd\phi$,
+$J_0=4\pi^2/(x|\Om_E|)$, with $\phi=\theta_a-a x$
+for initial time $a=cT$, $c>0$. Let the final time be
+$dT$, $d>c$ fixed. Labels in $K$ have a uniformly bounded,
+possibly $T$-dependent signed density $W$ against this volume.
+Follow them under the spherical acceleration $F_*+b_T(t,r)$,
+$F_*=-U'$. Write $x_t,\theta_t$ for their current frequency
+and angle in the stellar chart and $X=L^2(r^2\dd r)$.
+
+Assume paths stay in the enlarged chart, preserve phase volume and satisfy
+\begin{equation}\label{work}
+ T\|b_T\|_{L^2([a,dT];X)}\le C,\qquad
+ \sup_{a\le t\le dT}\|T(x_t-x)\|_{L^\sigma(\dd\mu)}
+                  \le C\quad\text{for some }1<\sigma<2 .
+\end{equation}
+The second bound uses the initial labels with the supremum
+outside the integral. For smooth $q$ and
+$\psi\in C_c^\infty((c,d))$ put
+\[
+ \mathcal O_T(q,\psi)(\lambda)=
+ \int_a^{dT}\!\psi(t/T)e^{-\ii\lambda t}
+       \int W\, q(x_t,\ell,\theta_t)\dd\mu\dd t .
+\]
+
+\begin{theorem}[Transfer of the measured signal]\label{transfer}
+Fix $\psi$. Suppose for every $V\in C_c^\infty(I)$
+and every compact frequency interval separated from zero,
+$\mathcal O_T(V\circ\mathcal R,\psi)$ tends to zero in $L^1$
+on that interval. Then for every $j\ne0$ and smooth
+amplitude $b(x,\ell)$,
+\begin{equation}\label{sep}
+ \left\|\psi(t/T)\int W b(x_t,\ell)e^{\ii j\theta_t}
+                            \dd\mu\right\|_{L^2_t}\longrightarrow0.
+\end{equation}
+The implication holds along sequences. If the hypothesis
+is given only on an open band away from zero, the conclusion
+holds in Fourier $L^2$ on compact subintervals of that band.
+\end{theorem}
+
+\begin{proof}
+Consider first a single harmonic and set $u=t/T$.
+With the ordinary Fourier transform in $u$ write
+\[
+ H_j(u)=\psi(u)b(x_{Tu},\ell)
+            e^{\ii j(\theta_{Tu}-Tu x)},\qquad
+ \mathcal O_T(b e^{\ii j\theta},\psi)=
+      \int W T\widehat H_j(T(\lambda-jx))\dd\mu .
+\]
+The equations $\dot\theta_t=x_t+b_T(t,r_t)\partial_{v_r}\theta$
+and $\dot x_t=\Om_E v_r b_T$ give
+\begin{equation}\label{sob}
+ \|H_j\|_\infty+\|\partial_u H_j\|_{L^\sigma(\dd u\dd\mu)}
+                  \le C_\psi(1+|j|)\|b\|_{C^1}.
+\end{equation}
+Here $v_r$ in time derivatives is signed. Indeed
+$\|T b_T(Tu,r_{Tu})\|_{L^2(\dd u\dd\mu)}
+ \le C\sqrt{T}\|b_T\|_{L^2_tX}$ by volume and the compact
+chart. The term $T(x_t-x)$ uses \eqref{work}.
+These bounds apply to zero extensions in $u$.
+
+Normalize the right hand side of \eqref{sob} to one.
+For $L\ge1$ dyadic,
+\[
+ \int\!\int_{L\le |z|<2L}|\widehat H_j(z)|^2\dd z\dd\mu
+                  \le C L^{-\sigma}.
+\]
+The time translation difference at step $1/L$ has
+$\sigma$th power integral $O(L^{-\sigma})$ and bounded
+height, so its square integral has the same bound.
+Use Plancherel and the lower bound on $|e^{\ii z/L}-1|$.
+For $j\ne0$ the part of the observation with
+$L\le |T(\lambda-jx)|<2L$, even with the absolute
+value inside the label integral, therefore has Fourier
+$L^2_\lambda$ norm bounded by
+\begin{equation}\label{tails}
+                    C |j|^{-1/2} L^{(1-\sigma)/2}.
+\end{equation}
+Indeed the $x$ set has length at most $4L/(T|j|)$.
+Cauchy--Schwarz there and integration in $\lambda$ give
+\eqref{tails}. This sums with a vanishing tail. The part
+$|T(\lambda-jx)|\le L$ has height at most $C L/|j|$.
+In particular the squares are uniformly integrable on
+bounded frequency sets. For $j=0$ and a band separated
+from zero, Cauchy--Schwarz on the whole label box gives
+squared norm $O(T^{1-\sigma})$ on that band.
+These estimates sum over the harmonics of a smooth radial
+test because its coefficients and their action derivatives
+decay faster than any specified polynomial. On a fixed
+compact band all rows except a fixed finite set thus have
+total norm tending to zero, by dominated convergence and
+\eqref{tails}.
+
+For a fixed $j\ne0$ one can replace $b(x_{Tu},\ell)$
+by $b(x,\ell)$ at vanishing $L^2_\lambda$ cost.
+For a fixed cutoff $L$ this follows by Cauchy--Schwarz
+as above and the $L^2(\dd u\dd\mu)$ convergence of the
+difference from \eqref{work} and boundedness. Then take
+$L\to\infty$ by \eqref{tails}. Define a complex measure
+$\nu_{j,T}(\lambda)$ on $K$ by projecting
+\[
+           W\,T\widehat H_j(T(\lambda-jx))\dd\mu
+\]
+to the actions with $b=1$. Its total variation has
+bounded $L^2_\lambda$ norm. For each fixed $\epsilon>0$
+the portion outside $|\lambda-jx|<\epsilon$ tends
+to zero in that norm. Write $v_j(V)$ for the $j$th
+angle coefficient of $V\circ\mathcal R$.
+
+On a compact band let $\mathcal J$ include every potentially
+active index, omitting zero. For any continuous
+$b$ on $K$, $j\in\mathcal J$ and $\varepsilon>0$ there
+are a finite list of radial tests $V_i$, a constant $C_\varepsilon$
+and an $\epsilon>0$ such that for arbitrary tuples of
+measures $\nu_l$ on $K$,
+\begin{align}
+ \left|\int b\dd\nu_j\right|
+ &\le\varepsilon\sum_{l\in\mathcal J}\|\nu_l\|_{\rm TV}
+      + C_\varepsilon\sum_i\left|\sum_{l\in\mathcal J}
+                                 \int v_l(V_i)\dd\nu_l\right|
+ \notag\\
+ &\qquad +C_\varepsilon\sum_{l\in\mathcal J}
+               |\nu_l|\{|\lambda-lx|\ge\epsilon\}.          \label{compact}
+\end{align}
+First take tuples supported on $\lambda=lx$.
+If all the radial readings are zero, change angles to
+radii on the two legs. The kernels are
+\[
+ v_l(V)=\frac{x}{2\pi}\int_I
+  V(r)\left[e^{-\ii l\theta(r)}+e^{\ii l\theta(r)}\right]
+                                      \frac{\dd r}{v_r}.
+\]
+Here $\theta(r)$ is the outgoing angle.
+On $\lambda=lx$ this gives \eqref{reading}, since
+$l\theta(r)=l\theta(r_0)+\lambda\tau(r)$.
+Theorem~\ref{inject} and disjointness of these action
+sets imply that every measure in the tuple vanishes.
+To prove \eqref{compact} normalize the sum of variations to
+one. If it fails, use the first $N$ tests of a countable
+dense family, coefficient $N$ and $\epsilon=1/N$.
+Extract a subsequence with convergent $\lambda$ and weak
+star convergent measures. The limits have the exact
+support just considered, all radial readings zero and
+a nonzero selected integral. This is a contradiction.
+
+By hypothesis the finite radial sums on the right
+for the actual measures tend to zero in $L^1$. They
+also tend to zero in $L^2$ by the uniform smallness of
+the tails in \eqref{tails} and bounded height at each
+fixed truncation. The last sum tends to zero in $L^2$.
+Use \eqref{compact} and then $\varepsilon\downarrow0$.
+This proves the band assertion. For a single nonzero
+harmonic choose a band containing $j x(K)$ in its
+interior and use \eqref{tails} off this band. Plancherel
+gives \eqref{sep}.
+\end{proof}
+
+\paragraph{The work hypothesis for gravitational forces.}
+We use Theorem 2 and Lemma 3 of \cite{win} on a small
+regular patch with the two strict inequalities
+$\Om_E<0$, $\partial_\ell\Om|_{r,v_r}<0$ there.
+Such patches exist on interior energy bands near
+positive small angular momentum by \cite[\S2]{pe}
+and \cite[\S3]{re}. The prescribed additional force must
+have a uniform spatial Lipschitz bound there, and we assume
+classical volume preserving characteristics.
+When $T\|b_T\|_{L^2_t X}\le S$ with $S$ sufficiently
+small, a slightly enlarged patch contains the paths.
+On its annulus the time integral of the force error in
+supremum is bounded by $C S^{2/3}$ by spatial Lipschitz
+interpolation and H\"older, and $\dot E=v_r b_T$.
+For any prefix of length at least one the free integral
+for $T(x_t-x)$ with multiplier $\Om_E$ has phase $L^2$
+norm $O(S)$ by the cited work theorem. Its difference
+from the true integral on a set of label volume $m_0$
+has absolute integral at most
+$C m_0^{1/4}(S+T^{-9/2})^{3/2}$, using a total length
+parameter comparable to $T$. This bounds its weak
+$L^{4/3}$ norm and proves \eqref{work} for
+$1<\sigma<4/3$. Short prefixes use volume and
+Cauchy--Schwarz directly. No future bound on phase
+gradients is used.
+
+\section{A power improvement for the delayed nonlinear force}\label{power}
+
+Here we use the companion manuscripts listed at the end.
+This part depends on their analytic inputs, in particular
+the construction of the incoming collision. It is separate
+from Theorem~\ref{inject} and the transfer given \eqref{work}.
+Take $A_*=1$ for the normalization of the launch.
+We consider
+\[
+ \partial_t f+v\cdot\nabla_{x_{\rm pos}} f+F_f\partial_{v_r}f=0,\qquad
+ F_f=-\partial_r U_f,\qquad
+ U_f=-|\cdot|^{-1}*\int f\dd v .
+\]
+Write $d_{\rm rig}$ for the infimum of the spatial vector
+$L^2$ distance over a translation and rotation of one field.
+The spatial norm for a radial acceleration is $\sqrt{4\pi}$
+times its $X$ norm.
+
+\begin{theorem}[Power gain, subject to the stated launch and work inputs]\label{main}
+Fix an irrational $1<k<7/2$ and any $1<d\le2$.
+One can choose a single spherical classical background
+$\bar f$ initially arbitrarily close in phase $C^1$
+to $f_*$, with force returning to $F_*$ at a stretched
+exponential rate. There are an exponent $0<\alpha_0<1/2$
+and unforced classical launches $f_T$ depending on
+$\delta,T$ with
+\[
+ \|f_T(0)-\bar f(0)\|_\infty\le C\delta/T,\qquad
+ \|f_T(0)-\bar f(0)\|_{C^1}
+     \le C\left(\delta+(\delta/T)^{\min(1,k-1)}\right).
+\]
+They are nonnegative, with connected positivity,
+stellar mass, zero center, linear and angular momentum
+and one compact initial support bound. Write
+$B=F_{f_T}-F_{\bar f}$, $U_T=T^{1/100000}$ and
+$J_T=[T+U_T,dT]$. For all sufficiently small fixed
+$\delta>0$ and then all sufficiently large $T$,
+\begin{equation}\label{gain}
+               T\|B\|_{L^2(J_T;X)}\ge \delta^{\alpha_0}.
+\end{equation}
+On this launch there are $s\in[T/2,3T/4]$, $t\in J_T$
+with
+\begin{equation}\label{gap}
+ d_{\rm rig}(F_{f_T}(s),F_{f_T}(t))
+                    \ge c_0\delta^{\alpha_0}T^{-3/2}
+\end{equation}
+for a fixed $c_0>0$, with every particle in a common
+compact phase box through $t$.
+\end{theorem}
+
+The exponent is existential. The gain over $\sqrt\delta$
+is a power for a fixed choice of background and incoming wave.
+The preceding result \cite[Theorem 1]{pre} gives an unbounded
+multiplier for all indices by using successively thinner
+rectangles. Here both waves can be single bumps. We work
+strictly inside the observation interval. Neither the
+endpoint continuation argument nor any uniform inverse
+bound is needed.
+
+\subsection{Inputs and order of limits}\label{data}
+
+Choose positive integers $m,n$ with $d_0=1+m/n<d$,
+multiplying both by a sufficiently large common factor.
+Put $p_*=n+m$. Use the regular chart after
+Theorem~\ref{transfer} and the waves
+\[
+ A=\chi(x,\ell)\cos(m\theta),\quad
+ g=g_0(x,\ell)\cos(p_*\theta),\quad
+ W=P\chi\cos(m\phi),\qquad P=k(e_0-E)^{k-1}.
+\]
+Take fixed, nonnegative compact Gevrey bumps as in
+\cite[\S\S2,5]{pre}, omitting the subdivision of $\chi$.
+Their supports can be as small as desired. The index
+$p_*$ is high enough for the high-band inverse of
+\cite[\S2]{re}. Denote by $Z\in L^1\cap L^2(\R;X)$
+the high-band response to the free force of $P g$.
+The background has winding amplitude $\alpha>0$ fixed
+sufficiently small. Put $a=T/2$. We use the following inputs.
+\begin{enumerate}
+\item The preparation \cite[Lemmas 4--6]{re}, with
+$\varepsilon=\delta/T$, and the incoming comparison
+\cite[\S8]{win} as in \cite[\S2]{pre}, give the data
+in Theorem~\ref{main}, a negative energy margin through
+the collision time, and
+\begin{align}
+ f_T(a)&=f_*+\alpha W+e_a,\qquad
+  \|e_a\|_1\le C\delta/T+C e^{-cT^\beta}, \notag\\
+ \|B\|_{L^2([a,T-v];X)}&\le (C\delta/T)e^{-c v^\beta}
+                             \quad(0\le v\le T/2),\notag\\
+ (T/\delta) B(T+\cdot)&=Z+o_{L^2([-U_T,U_T];X)}(1)
+                        \quad (T\to\infty,\ \delta\text{ fixed}).
+                                                       \label{arrival}
+\end{align}
+Here $0<\beta<1$. We use the low angular momentum bound at
+$a$ from the same inputs and the speed, stability and field
+regularity statements of \cite[Appendices A--B]{pe}
+and \cite[\S2]{re}. The auxiliary subtraction in the
+preparation acts only in defining the initial datum.
+\item Write $D=T(F_{f_T}-F_*)$ on $[a,dT]$, zero elsewhere.
+When $\|D\|_{L^2_t X}\le C S$ for a sufficiently small
+fixed $S$, the observations of $W$ in
+Theorem~\ref{transfer} satisfy its hypothesis as $T\to\infty$.
+This is the proof of \cite[Lemma 2]{pre}, with $dT$
+in place of its cutoff. For precision, the actual force
+tested against $V'$ costs $O(S/T)$ on each bounded band
+after subtracting the star. The advected $e_a$ costs
+$O(\sqrt T\|e_a\|_1)$. The source from transport of $f_*$
+has time-integrated phase square norm $O(S/\sqrt T)$,
+meaning the integral of the $L^2$ norm. The adjoint
+observation in that lemma costs $O(T^{1/2-c_1})$ for some
+$c_1>0$, using free blocks of length $T^{1/50}$.
+The negative disk for those tests is supplied by
+\cite[Proposition 7]{win} for small $S$, also for later
+test particles as in the cited lemma. Division by the
+fixed $\alpha$ is harmless. The work input following
+\eqref{compact} supplies \eqref{work}.
+\item We use the signed estimates and the dyadic proof
+in \cite[\S3]{pre}, from \cite[Theorem 2, Lemma 3]{win}.
+Section~\ref{quant} below supplies the additional
+quantitative argument. The qualitative convergence in
+measure of \cite[Proposition 3]{pre} by itself would
+be insufficient here.
+\end{enumerate}
+
+Suppose the force conclusion \eqref{gain} fails for every
+exponent below $1/2$. For integers $h\to\infty$ take
+$\alpha_h=1/(2+1/h)$. There are arbitrarily small
+$\delta$ at which \eqref{gain} with $\alpha_h$ fails
+for arbitrarily large $T$. Choose one for each $h$
+so that, writing
+\begin{equation}\label{hier}
+ S=\delta^{\alpha_h},\qquad \epsilon=S^{1/h},\qquad
+ \delta=\epsilon S^2 ,
+\end{equation}
+we have $\epsilon\to0$. Thus $S$ is smaller than every
+fixed positive power of $\epsilon$. By \eqref{arrival}
+the full input satisfies $\|D\|_2\le C S$. Once $h,\delta$
+are fixed take the large-delay limit along the violating
+delays. We may require any finite list of errors tending
+to zero in this limit to be at most $S^h$. In particular
+\eqref{sep} is available with this accuracy for any finite
+list of smooth amplitudes, harmonics and time cutoffs
+chosen before $T$. This is where the possibly very large
+cost of inverting the observations is absorbed. No list
+will depend on the unknown field at the chosen delay.
+In the remaining proof a polynomial bound means
+$C\epsilon^{-C'}$ with fixed finite exponents independent
+of $h$. Any fixed power of such a bound times $S$ tends
+to zero faster than every power of $\epsilon$.
+
+\subsection{A quantitative form of the expansion}\label{quant}
+
+In this subsection use $Y_t=(x_t,\ell,\phi_t)$ with
+$\phi_t=\theta_t-tx_t$. Write $y=(x,\ell,\phi)$ for the
+initial label. For an angular test $q=b(x,\ell)e^{\ii j\theta}$
+set $q_t=b(x,\ell)e^{\ii j(\phi+tx)}$. Use
+$\nabla=(T^{-1}\partial_x,\partial_\phi)$ at fixed $\ell$,
+let $[\ ]$ mean integration against
+$\psi(t/T)e^{-\ii\lambda t}\dd t$, and put
+\[
+ e_s=(1,-s/T),\quad
+ A_s=\Om_E v_r D(s,r),\qquad
+ g_s=e_s A_s+(0,T^{-1}\partial_{v_r}\theta\,D(s,r))
+\]
+evaluated on the free orbit at angle $\phi+sx$.
+Thus $g_s$ is the perturbation vector in $(T x,\phi)$.
+Define
+\begin{align}
+ O_0&=\left[\int W q_t\dd\mu\right],\qquad
+ O_1=\left[\int_a^t\int W g_s\cdot\nabla q_t\dd\mu\dd s\right],
+                                                       \label{linear}\\
+ O_2&=\frac12\left[\iint\!\int
+   \frac{\min(s,u)(t-\max(s,u))_+}{T^2}
+       \partial_\phi W\,\partial_\phi q_t\, A_s A_u
+                              \dd\mu\dd s\dd u\right] .\label{quad}
+\end{align}
+Both input times in \eqref{quad} run over $[a,dT]$.
+
+\begin{lemma}\label{expansion}
+On compact frequency intervals the norms in $L^1_\lambda$
+of $O_2$ and $\mathcal O_T(q,\psi)-O_0-O_1$ are $O(S^2)$
+for fixed tests. They cost at most a polynomial times
+$S^2$ if the interval length, $|j|$ and every required
+fixed test seminorm have polynomial bounds. For fixed
+tests with $j\ne0$ there are exceptional sets $E_T$ of length
+smaller than every fixed power of $\epsilon$ such that
+\begin{equation}\label{exception}
+ \|\mathcal O_T(q,\psi)-O_0-O_1-O_2\|_{L^1(E_T^c)}
+                                  \le C\epsilon^2 S^2
+\end{equation}
+on the interval.
+\end{lemma}
+
+\begin{proof}
+We give the quantitative details because mere convergence
+in measure at scale $S^2$ could swamp $\epsilon S^2$.
+We use the estimates in \cite[\S3, (12)--(21)]{pre}
+for single harmonics. The proofs there only use smooth
+amplitude bounds for the test and summability of its
+angular coefficients. Thus a single harmonic with an
+action amplitude is allowed. We detail the truncations
+and the error away from exceptional frequencies.
+
+For a time interval $J$ of either orientation put
+\[
+ D_J^2=\int_J\|D\|_X^2\dd s+T^{-10}|J|,\quad
+ G_J=\int_J e_s A_s\dd s,\qquad
+ \Delta_J=\text{actual displacement in }(T x,\phi)
+\]
+using positive integration in $D_J^2$ and an angular lift.
+The full free displacement differs from $G_J$ in $L^2$
+by $O(\sqrt{|J|}D_J/T)$. For $|J|\ge1$ we have
+\begin{align}
+ \|G_J\|_2+\|\min(1,|\Delta_J|)\|_2&\le C D_J,\notag\\
+ \int_E|\Delta_J-G_J|\dd\mu
+   &\le C |E|^{1/4}(|J|/T)^{3/8}D_J^{3/2}
+      +C |E|^{1/2}\sqrt{|J|}D_J/T .                      \label{restrict}
+\end{align}
+Here $|E|$ is label volume. The part of $G_J$ on
+angular band $N\le |l|<2N$ has norm at most
+$C N^{-1/2}D_J$. In the next paragraphs all intervals
+obtained with polynomially many pieces can be taken
+long by increasing $T$, ignoring zero lengths.
+We use the same estimates for the reversed intervals.
+
+\paragraph{Truncating observations and links.}
+The signed estimate (16) of \cite{pre} and the smooth
+partition argument after (20) there give the first
+bound on $\mathcal O_T-O_0-O_1$. Replacing the trajectories
+and the upper limits of the free increments on each
+observation piece of width $O(T/B)$ by their values at
+its anchor costs at most
+$C B^{-5/12} S^2+o_T(1)$ for this difference.
+The corresponding cost for $O_2$ is $C B^{-1/2} S^2$,
+using (21) there and the proof following it. For an
+anchor one uses both input times below the anchor with
+the positive part removed. The free test $q_t$ always
+retains its $t$ dependence. The constants depend
+polynomially on $1+|j|$ and fixed derivatives of
+$q,\psi$. Indeed the long levels use only derivatives
+through order three of the integrated test and the
+angular degree of the weight. The fixed-band threshold
+for angular orthogonality is at most $|j|+m+1$.
+The time kernel with any fixed number of scaled derivatives
+is bounded by a constant times
+\[
+           (T/B)(1+(T/B)|\lambda-jx|)^{-L}
+\]
+for any fixed $L$, with polynomial costs in the indicated
+parameters. The short levels have the separate error
+(17) there, vanishing as $T\to\infty$ for fixed $S$.
+The separated expansion of the weight in \eqref{quad}
+also gives the $O(S^2)$ norm bound directly by the
+two free work bounds. Take dyadic $B\asymp\epsilon^{-12}$.
+
+For each anchor $v$ the integrated test $q^v$ includes
+its partition cutoff and the time Fourier transform.
+The Taylor term linear in $\Delta_{[a,v]}$ minus the
+free linear term is calculated by bisecting $[a,v]$.
+At $b_1$ parents and band $N$ the two bounds on a level
+in the proof of \cite[(18)]{pre} give, in units $C S^2$,
+\[
+   \min\{N^{1/2} b_1^{-11/12},\,N^{-1/2} b_1^{1/2}\}
+\]
+above the fixed angular degree. For lower bands use
+the first bound. Summing in dyadic $N$ at fixed $b_1$
+gives $O(b_1^{-5/24})$ by splitting at $b_1^{17/12}$.
+The short levels cost $o_T(1)$ as above. Thus polynomially
+many parents suffice even after summing all anchors,
+and then polynomially many bands by the second bound.
+Throughout, a truncation with cost $O(\epsilon^2 S^2)$
+after all its repetitions suffices. A larger depth
+needed for the ordered diagonal below can be taken
+before fixing the final band cutoff.
+
+\paragraph{Quantitative localization.}
+For any polynomial list of increments and any fixed
+$A>0$, off a common union of bad $x$ cells of length
+$1/T$, we have
+\begin{equation}\label{tight}
+ \|\min(1,|\Delta_J-G_J|)\|_{2,\mathrm{good}}
+ +\|G_J\ind_{\{|G_J|>\epsilon^A\}}\|_{2,\mathrm{good}}
+                                      \le C_A\epsilon^A S .
+\end{equation}
+The total bad length can be made smaller than every
+fixed power of $\epsilon$, even with any polynomial
+enlargement in numbers of cells. We spell out this
+stronger version of \cite[(22)]{pre}.
+
+Subdivide each increment into $b_2$ equal parts.
+By \eqref{restrict}, volume preservation and summation,
+the error in summing the free increments evaluated at
+their actual starts on these parts has restricted integral
+at most
+\[
+ C|E|^{1/4}b_2^{-1/8}S^{3/2}
+              +C|E|^{1/2}S/\sqrt T .
+\]
+Its capped $L^2$ norm is at most
+$C b_2^{-1/12}S+o_T(1)$ by integrating the distribution
+bound up to height one. Indeed at height $z$ the first
+term gives $C b_2^{-1/6}S^2 z^{-4/3}$ in volume, and
+the second contributes at most $C S^2/(T z^2)$,
+capped by the finite volume. Choose $b_2$ polynomially
+large to reach $\epsilon^{2A}S$. Truncate to polynomially
+many harmonics on these pieces and the whole increment
+at the same $L^2$ accuracy by the band estimate.
+By \eqref{restrict} and the free bound, each displacement
+from the original starting point satisfies
+\begin{equation}\label{large}
+ |\{|\Delta|>R_1\}|\le C S^2(R_1^{-4/3}+R_1^{-2}),
+                                                   \qquad R_1\ge1 .
+\end{equation}
+Choose $R_1$ polynomially large so that the square root
+of the summed volumes is at most $\epsilon^{2A}S$.
+
+For every retained angular mode $l\ne0$ each coefficient
+of a free increment is the pairing of an $X$ vector of
+bounded norm with a time transform $\widehat{wD}(-l x)$,
+with $|w|\le C$ on the time interval. The $L^2_x X$
+norm of this transform plus $T^{-1}$ times that of
+its derivative is at most $C(1+|l|) S$ by Plancherel.
+The scaled Sobolev inequality on cells shows that
+the total length of cells where its supremum exceeds
+$S^{3/4}$ is at most a polynomial times $S^{1/2}$.
+Enlarge by $R_1+2$ neighbors. Away from these cells,
+and except for \eqref{large}, all retained values at
+the true starts cost at most a polynomial times $S^{3/4}$,
+uniformly in the angular variables and $\ell$.
+The second term of \eqref{tight} follows from the
+whole-increment truncation and the $L^2$ tail.
+For the first put $Z=\min(1,|\Delta_J-G_J|)$.
+On good starting frequencies it is bounded by a
+polynomial times $S^{3/4}$ plus an error of $L^2$
+norm at most $C\epsilon^{2A}S$. Multiply by $Z$ and
+integrate, using $\|Z\|_1\le C S^{3/2}+o_T(1)$ and
+$\|Z\|_2\le C S$. This gives \eqref{tight}, by
+\eqref{hier}. The choices were in the stated order
+and only polynomial enlargements were used.
+
+\paragraph{Taylor errors and the diagonal.}
+Here are details of the passage to \eqref{exception}.
+Every retained kernel and its first three scaled
+derivatives can be bounded by a polynomial times
+$T(1+T|\lambda-jx|)^{-4}$. Discard the images
+$\lambda=jx$ of the bad cells with polynomially
+many neighbors. For bounded displacement $|\Delta|\le R_2$
+this localizes the kernels also at displaced points
+after adding $O((1+|j|)R_2)$ cells. Choose $R_2$ a
+sufficiently large power of $\epsilon^{-1}$.
+For displacements larger than $R_2$ the integrated
+cost of a bounded test is $O(S^2 R_2^{-4/3})$,
+of a linear displacement $O(S^2 R_2^{-1/3})$,
+and of a factor of square norm $O(S)$ on that set
+$O(S^2 R_2^{-2/3})$, by \eqref{large}.
+For test differences below displacement one, use the
+second derivative against the squared displacement,
+or a first derivative against the product of a
+displacement and a square-norm factor of size $O(S)$.
+These integrated coefficients are $O(S^2)$ by
+\eqref{restrict}. Above one use separate terms and
+\eqref{large}. Kernel tails on the discarded labels
+therefore cost arbitrarily high powers of $\epsilon$
+times $S^2$ outside the enlarged images.
+Undisplaced squares of free integrals use the kernel
+tail directly.
+
+On good starting frequencies, in the second Taylor
+difference for $q^v$ we can now replace that difference
+by $\nabla^2 q^v[G_J,G_J]/2$, $J=[a,v]$.
+For $|\Delta|\le\epsilon^A$ the cubic error costs
+$C\epsilon^A S^2$ up to polynomial test costs,
+and the square replacement follows by \eqref{tight}.
+For larger displacements apply \eqref{tight} with
+$4A$ in place of $A$: the volume there is
+$O(\epsilon^{6A} S^2)$ by Chebyshev and the tail
+of $G_J$. Use \eqref{restrict} on that set for
+the untruncated linear term and the same tail for
+the square of $G_J$. This gives arbitrary powers
+of $\epsilon$ in the errors by choosing $A$ large.
+
+For a retained bisection link with children $J_1,J_2$,
+change variables to its two true evaluation points
+as in \cite[(25)]{pre}. The result to the same
+accuracy is
+\[
+  -\int G_{J_2,N}\cdot
+       ((G_{J_1}\cdot\nabla)(W\nabla q^v))\dd\mu .
+\]
+Indeed the two backward transports of $W\nabla q^v$
+have linear difference $-G_{J_1}\cdot\nabla(W\nabla q^v)$.
+Their errors in label $L^2$ after absolute integration
+of the kernels in $\lambda$ cost arbitrarily high
+powers of $\epsilon$ times $S$ on good frequencies.
+Use below $\epsilon^A$ the product of $\epsilon^A$
+with the capped displacement and \eqref{tight}, and
+above it the small volume and the free tail just
+proved. Pair with the $O(S)$ square-norm factor.
+The preceding localization applies on bad frequencies
+also for the reverse increments. The direct angular
+velocity term omitted from $G_J$ costs $O(S/\sqrt T)$
+at each retained occurrence.
+
+Finally use the ordered-pair cancellation of
+\cite[\S3, (26)]{pre}. For pairs in distinct terminal
+cells the Hessians cancel and the product left at
+$s<u$ is
+$-(e_s\cdot\nabla W)(e_u\cdot\nabla q^v) A_s A_u$.
+For pairs in one terminal cell the remaining error
+summed over cells costs
+\[
+ C\left(N_0^{-1/2}+C_{N_0}(b_1^{-1}+T^{-1})\right) S^2
+\]
+per anchor with $b_1$ terminal cells, up to polynomial
+test constants. In fact the high tail uses the separated
+square and the band estimate. For the retained modes
+integration by parts along $e_{\min(s,u)}$ kills the earlier
+phase, and the later phase costs $O(N_0|u-s|/T)$.
+Coefficient derivatives cost $1/T$ times the
+fixed-input bound (14) of \cite{win}, at most a
+polynomial in $N_0$. The time factors are continuous
+piecewise polynomials on the rescaled cell with bounded
+absolute Fourier sums as in \cite[(21)]{pre}. Thus
+$C_{N_0}$ is polynomial. Choose $N_0$ first for this
+error, then the depth, then the link cutoff, restoring
+the discarded free bands in the displayed link formula
+by their $N^{-1/2}$ tail. The amplitude derivatives
+in the remaining product cost $1/T$, giving exactly
+the anchored \eqref{quad} up to this error.
+All counts and derivative costs before \eqref{tight}
+are polynomial. Its accuracy and the kernel enlargements
+can be chosen last. This proves \eqref{exception}.
+\end{proof}
+
+\subsection{The measured first variations}\label{variations}
+
+Let $a_j[b](x,\ell)$ be the angular coefficient of
+$\Om_E v_r b(r)$ on the orbit, with phase $e^{\ii j\theta}$
+removed. Then $a_0=0$, and for $p>0$
+\begin{align}
+ v_p[b]&=-\int_{r_-}^{r_+}
+                  \frac{\sin(p\theta(r))}{\pi p}\,b(r)\dd r ,
+ &a_{-p}[b]&=-\ii p x\Om_E v_p[b].                      \label{av}
+\end{align}
+Here $v_p[b]$ is the coefficient of a primitive of $b$,
+by integration by parts on the two legs. Differentiating
+the primitive in time proves the second equality.
+For all nonzero $j$ these $a_j$ have bounded $X$ representers,
+with $1/2$-H\"older bounds in the actions at most $C(1+|j|)$
+by the simple turns and the vanishing of the sine there.
+
+Test with a single positive mode $r_1$ and smooth action
+amplitude $b_1$ supported on the enlarged patch. Put
+$p=r_1+m$ and $w(z)=z\psi(pz/r_1)$. In $L^1$ on a
+compact band containing the $r_1$ row,
+\begin{equation}\label{row}
+ O_1(\lambda)=\frac{2\pi^2\ii m}{r_1}
+    \int J_0 P\chi b_1\,
+        a_{-p}[\widehat{w(\cdot/T)D}(p x)](x,\ell)\dd\ell
+                       \bigg|_{x=\lambda/r_1}+o_T(1).
+\end{equation}
+This is \cite[(28)]{pre} for one harmonic. Indeed the
+leading angular derivative contributes
+$\ii r_1(t-s)/T$. The two phases are
+$(r_1 t-(r_1\pm m)s)x$. At fixed radius and radial
+speed the $\ell$ derivative of $x$ is bounded away
+from zero. Integrating by parts in $\ell$ against
+these phases bounds the spatial functional on $D(s)$
+by $C_L(1+|r_1t-(r_1\pm m)s|)^{-L}$, with constants
+allowed to depend on the fixed tests. The minus sign
+is negligible since $t\ge s\ge T/2$. For the plus sign
+use the weight at $t=p s/r_1$ and extend $t$ to the
+line. The first moment of the bound and the remaining
+$1/T$ derivatives cost $O(S/\sqrt T)$ after integration.
+Fourier inversion gives \eqref{row}, with $\pi$ from
+the angular pairing and $2\pi/r_1$ from the time
+integral. Also $O_0=o_T(1)$ to arbitrary inverse powers
+by integration in $x$.
+
+Consequently, for each polynomial list of $p>m$ and
+smooth time multipliers $w$ supported in
+$(0.6,d(1-m/p))$ and action tests $b_1$ with polynomial
+seminorms, one has
+\begin{equation}\label{direct}
+ \left\|\int J_0 P\chi b_1\,
+       a_{-p}[\widehat{w(\cdot/T)D}(p x)]\dd\ell
+                  \right\|_{L^1_x}\le C\epsilon^{-C'} S^2 .
+\end{equation}
+Indeed choose $\psi$ by the displayed relation defining
+$w$, and apply Theorem~\ref{transfer} and
+Lemma~\ref{expansion} on an interval of length $O(p)$
+away from zero. The fixed test errors before taking
+$T$ large can have arbitrary constants. The estimate
+remaining after that limit uses only the polynomial
+bounds of the expansion. Complex conjugation gives
+the positive input index as well, with conjugated
+multipliers, since $D$ is real.
+Unlike an estimate from the compact inverse applied
+to a first-order error, \eqref{direct} uses the inverse
+on the \emph{full} observation before estimating its
+nonlinear error.
+
+\paragraph{Incoming sign.}
+For the final reading take $r_1=n$ and $b_1=1$ near $K$
+with a smooth cutoff in the enlargement. Put
+\[
+ H(\lambda)=\zeta(\lambda)\frac{2\pi^2\ii m}{n}
+       \int J_0P\chi\, a_{-p_*}[\widehat Z(p_*x)]\dd\ell
+                          \bigg|_{x=\lambda/n}
+\]
+with a smooth nonnegative cutoff $\zeta$ selecting a
+smaller positive band in the row. Then
+$\int H\ne0$ for suitable fixed bumps. In fact the free
+field of $P g$ has transform at $p_*x$ equal to
+$(2\pi^2/p_*)\int J_0 P g_0 v_{p_*}\dd\ell$, viewing
+$v_{p_*}$ in \eqref{av} as an $X$ vector. These real
+vectors are nonzero and continuous near the chosen
+orbit. The transform of $Z$ is obtained by an operator
+within $1/100$ of the identity in norm on the high band,
+by \cite[\S2]{re} with frequency sign reversed.
+Shrinking the two supports therefore gives strictly
+positive real part of $v_{p_*}[\widehat Z(p_*x)]$
+on a common smaller rectangle, and $\Om_E$ has fixed
+strict sign. Keep $\chi$ and $\zeta$ there.
+In particular $H$ is fixed and bounded.
+
+\subsection{Testing cancellation before the final time}
+
+Fix $d_0<d_2<d$. Choose $d_0<d_1<d_2$ very close to
+$d_0$, and choose the final smooth $\psi$ equal to one
+near $d_0$ with support in $(1,d_1)$ so small that
+\[
+     n(d_1-\tau)<\tfrac12\min(1,d_2-d_1)
+                       \quad(\tau\in\supp\psi).
+\]
+Work on a fixed frequency circle with the support of
+$\zeta$ in its interior, using periodic extension
+after cutting off. Multiply the observed identity by
+$\zeta(\lambda)e^{\ii d_0 T\lambda}$.
+We claim it has the form
+\begin{equation}\label{split}
+           0=\delta H+P_T+R_T+E_T',
+\end{equation}
+where $P_T$ has only strictly negative circle modes,
+$\|E_T'\|_1=O(\epsilon^2 S^2)$, and $R_T$ is supported
+on a set of length smaller than every fixed power
+of $\epsilon$, with $\|R_T\|_1\le C\epsilon^{-C'}S^2$.
+
+Indeed the observed left hand side costs at most $S^h$
+in $L^1$ after increasing $T$ by Theorem~\ref{transfer}.
+Lemma~\ref{expansion} puts the remainder in the stated
+two errors: in \eqref{exception} the discarded sets were
+polynomial enlargements of sets of length bounded by a
+polynomial times $S^{1/2}$. In \eqref{row} the portion
+of $D$ through $T+U_T$ is $\delta Z(\cdot-T)$ up to
+$o_T(1)$ in time $L^2$, including the missing tails
+by \eqref{arrival}. The multiplier tends to one on
+this translated input. Plancherel gives $\delta H$ after
+modulation. The rest of \eqref{row} contributes only
+strictly negative modes up to vanishing $L^1$ error
+as $T$ increases with all parameters fixed.
+
+Here is the frequency argument for this last assertion
+and its use in the quadratic term. For a compactly supported
+H\"older $X$ vector $b_0(\lambda)$ inside the circle,
+the bilinear pairing
+\begin{equation}\label{negative}
+ \left(b_0(\lambda),
+      \int_{T+U_T}^{dT} D_1(s)
+         e^{-\ii c_2\lambda(s-T)}\dd s\right)_X ,
+                \qquad c_2>0,\quad\|D_1\|_{L^2_t X}\le C,
+\end{equation}
+is within $o_T(1)$ in $L^2$ of modes below $-c_3 U_T$
+for some $c_3>0$. Smooth $b_0$ at scale $U_T^{-1/2}$
+at vanishing cost by Plancherel. For each mode $j\ge
+-c_3 U_T$ integrate by parts $L$ times in $\lambda$.
+The coefficient costs at most
+$C_L U_T^{L/2}(U_T+\max(j,0))^{1/2-L}$
+by Cauchy--Schwarz in $s$ for small $c_3$. Sum squares.
+For \eqref{row} use $c_2=d_0$ and \eqref{av}. The same
+estimate applies uniformly in $\ell$ for bounded
+H\"older families with fixed cutoffs.
+
+\paragraph{Reduction to polynomially many products.}
+In \eqref{quad} discard terms involving either input
+through $T+U_T$. Their $L^1$ cost is $O(\delta S)+o_T(1)$
+by \eqref{arrival} and the separated time bound.
+Both remaining scaled times $s'=s/T,u'=u/T$ can be
+restricted to $[1+U_T/T,d_1]$. At the upper end insert
+a fixed smooth cutoff on each, equal to one through
+$\sup\supp\psi$ and zero near $d_1$. This is exact
+\emph{before} separation since the interaction weight
+vanishes when either time exceeds $\tau=t/T$. Expand
+$\min(s',u')(\tau-\max(s',u'))_+$, $\tau=t/T$,
+as a sum of products of unit exponentials in the
+three variables with summable coefficients. For
+precision, the minimum is a continuous piecewise
+linear function of two variables. The second factor
+is the minimum of the positive parts of
+$\tau-s'$ and $\tau-u'$. Localize each smoothly in
+its two arguments and periodize on a larger square.
+Each is in $H^{5/4}$ since the square integral of a
+translation difference of its gradient is $O(|h'|)$
+at shift $h'$, by measuring the strips along its edges.
+By Cauchy--Schwarz the absolute Fourier tail above
+radius $M$ is $O(M^{-1/4})$. Thus polynomially many
+products with polynomial frequencies suffice to cost
+$O(\epsilon^2 S^2)$ in $L^1$, by the two free work
+bounds and the integrated observation kernel.
+
+For each product that kernel is a translate of
+$T\widehat\psi(T(\lambda-nx))$ by a polynomial multiple
+of $1/T$. The other two factors on the same actions are
+\begin{equation}\label{factors}
+ a_j[\widehat{w_1D}(-j x)],\qquad
+ a_l[\widehat{w_2D}(-l x)] ,
+\end{equation}
+where each multiplier includes the sharp lower restriction,
+the smooth upper cutoff and a modulation in scaled time.
+The angular integration leaves $j+l=-n\pm m$.
+The coefficient is a fixed smooth multiple of $J_0 P\chi$
+including the angular derivatives. Neither index is
+zero by \eqref{av}. The part with either index above
+a polynomial cutoff in modulus can be discarded at
+cost $O(\epsilon^2 S^2)$ by the free dyadic bound after
+\eqref{restrict}, Cauchy--Schwarz in the labels and
+the integrated absolute kernel. The band estimate
+for the primitive time integral is uniform in the
+scalar multipliers of modulus one.
+
+\paragraph{Opposite signs.}
+Call the negative index $-p$ at $s$ and the positive
+one $q$ at $u$. Thus $p-q=n\pm m$.
+The phase in $x$ has coefficient $T(n\tau-p s'+q u')$.
+\begin{itemize}
+\item For $p-q=n+m$ the coefficient divided by $T$
+is bounded above by $n(\tau-d_1)<0$ if
+$s'\ge d_1(1-m/p)$.
+\item For $p-q=n-m$ it is bounded below by
+$n(\tau-d_1)+(q-m)(d_2-d_1)>0$ if $q>m$
+and $u'\ge d_2(1-m/q)$. If $q\le m$ use instead
+$n(\tau-d_1)+(m-q)d_1+q>0$ on the whole range.
+\end{itemize}
+These gaps are strict uniformly on the time support.
+For the first case multiply the $p$ input by a smooth
+cutoff equal to one from $1$ through the stated threshold,
+supported in $(0.6,d(1-m/p))$. In the second case use
+the corresponding cutoff on the $q$ input. A threshold
+below one requires no cutoff term. Otherwise the upper
+margin is bounded below in terms of $d-d_2$ and $m$.
+Thus the cutoff norms can be bounded uniformly.
+The complement with a phase gap is negligible.
+Indeed approximate the representers in \eqref{factors}
+by smooth ones in the uniform $X$ norm. The error is
+arbitrarily small times $S^2$ for each retained term
+by Plancherel in the two nonzero indices and the
+absolute kernel integral. For the smooth approximations,
+integration by parts in $x$ beats every power of the
+time lengths by the phase gap. Here the accuracy of
+approximation is fixed before taking $T$ large.
+
+On the cutoff term remove the sharp lower restriction on
+the selected factor at cost $O(\delta S)+o_T(1)$ per
+product by \eqref{arrival}. Keep the smooth upper cutoff.
+Thus the multiplier on this factor satisfies the support
+condition of \eqref{direct}, also when the second
+threshold exceeds $d_1$. The untested input may keep
+both restrictions.
+
+To use \eqref{direct} inside an $\ell$ integral we must
+account for the second factor, which depends on the
+unknown solution. Write this factor as
+$a_l[f(x)](x,\ell)$ with $f=\widehat{w_2 D}(-l x)$,
+interchanging inputs if necessary. Its transform satisfies
+\[
+ \|f\|_{L^2_x X}+T^{-1}\|\partial_x f\|_{L^2_x X}
+                         \le C(1+|l|)S .
+\]
+Choose a smooth partition of unity in $\ell$ with grid
+spacing $\epsilon^A$ on the patch and sample this factor
+at its grid points, leaving $x$ unchanged. By \eqref{av}
+the pointwise error is at most
+$C(1+|l|)\epsilon^{A/2}\|f(x)\|_X$. After taking the
+product, integrating the absolute kernel and applying
+Plancherel this costs at most a polynomial times
+$\epsilon^{A/2}S^2$, where that polynomial is independent
+of $A$. Choose $A$ for a summed error at most $\epsilon^2 S^2$.
+Now each partition weight times the smooth coefficient
+is an allowed test in \eqref{direct}, with polynomial
+cost depending on this fixed $A$.
+
+Discard cells of length $1/T$ where $\sup\|f\|_X>S^{1/2}$.
+Their total length is bounded by a polynomial times $S$
+by the scaled Sobolev inequality used in \eqref{tight}.
+Off these cells take the sampled factor outside the
+$\ell$ integral. Estimate \eqref{direct} bounds the
+resulting product in $L^1_x$ by a polynomial times
+$S^{5/2}$, including all samples and terms. On the
+discarded cells the $L^1_x$ cost is at most a polynomial
+times $S^2$ by Cauchy--Schwarz. Restrict the kernel to
+$|T(\lambda-nx)|\le\epsilon^{-A'}$ for a sufficiently
+large fixed $A'$, losing $O(\epsilon^2 S^2)$ in $L^1$
+by rapid decrease, including the polynomial shifts.
+Thus the latter contribution goes into $R_T$: its
+support lies in the images of the discarded cells with
+polynomially many neighbors. This proves the required
+estimate for opposite signs.
+
+\paragraph{Equal signs.}
+Since $n>m$, only two negative indices $-p,-q$ remain.
+For $p+q=n-m$ the gap is at least
+$n(\tau-d_1)+m d_1>0$. For $p+q=n+m$ set $\mu'=nx$
+and use a circle large enough to contain the whole
+$\mu'$ interval and the support of $\zeta$ in its interior.
+Insert smooth interior cutoffs on each factor of
+\eqref{factors} and absorb the smooth action weight in one.
+Multiply the factors by $e^{\ii (p/n)T\mu'}$ and
+$e^{\ii (q/n)T\mu'}$, respectively. Together these
+supply the modulation $e^{\ii d_0 T\mu'}$.
+By \eqref{negative} each is within $o_T(1)$ in $L^2$
+of modes below $-c_3 U_T$ for a suitable $c_3>0$,
+uniformly in $\ell$. Their product after $\ell$ integration
+is consequently within $o_T(1)$ in $L^1$ of modes
+below $-2c_3 U_T$. The convolution kernel in $\lambda-\mu'$
+carries the remaining modulation $e^{\ii d_0 T(\lambda-\mu')}$.
+Periodizing this kernel costs $o_T(1)$ between the compact
+interior supports by its rapid decrease for each fixed
+product. Its bounded $L^1$ norm and preservation of
+Fourier modes give the same conclusion after convolution.
+Approximate $\zeta$ uniformly by trigonometric polynomials
+of degree below $c_3 U_T$ to retain strictly negative
+modes up to vanishing $L^1$ error. All these limits are
+taken at fixed $h,\delta$ with finite lists. Increasing
+the violating delay if necessary proves \eqref{split}.
+
+\subsection{Removing concentrated frequencies and reading the force}
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+Use normalized measure on the circle and let $A_T$ be
+the exceptional support in \eqref{split}.
+There is a bounded multiplier $M_T$ with only nonpositive
+modes, modulus $e^{-1/\epsilon}$ on $A_T$ and one off it,
+and mean $e^{-|A_T|/\epsilon}$. Indeed take the Poisson
+extension of $-\ind_{A_T}/\epsilon$ in negative angular
+orientation, add the harmonic conjugate times $\ii$ with
+conjugate zero at the center, and exponentiate. The modulus
+is at most one. Parseval gives radial $L^2$ convergence,
+and an almost everywhere convergent subsequence together
+with the Poisson limit gives the claimed modulus.
+The center gives the mean. In particular
+$\|M_T-1\|_2^2\le2(1-e^{-|A_T|/\epsilon})\to0$.
+
+Take the mean of \eqref{split} times $M_T$, with no
+conjugation. The $P_T$ term gives zero by radial
+approximation and bounded convergence. The contribution
+of $R_T$ is at most
+$C\epsilon^{-C'}e^{-1/\epsilon} S^2=o(\delta)$,
+and the last error costs $O(\epsilon\delta)$.
+After dividing by $\delta$ this contradicts the nonzero
+mean of $H$. This proves \eqref{gain}.
+
+Stop at the first time after $T+U_T$ at which the
+accumulating $L^2_t X$ norm of $B$ from $T+U_T$ equals
+$\delta^{\alpha_0}/T$. By \eqref{gain} the stop occurs
+by $dT$. From $a$ to that time the norm of the force
+error from $F_*$ is bounded by
+$(\delta^{\alpha_0}+C\delta+o_T(1))/T$ by \eqref{arrival}
+and the background tail. The support margin and low
+angular momentum bound at $a$ from Section~\ref{data}
+therefore give confinement by \cite[Proposition 7]{win}
+with length parameter $3T$ for $\delta$ small.
+The compact box is independent of $\delta,T$.
+Select $t$ with distance to $F_*$ at least the root
+mean square on the stopped interval, and $s$ with distance
+at most the root mean square on $[T/2,3T/4]$. The former
+is at least $c\delta^{\alpha_0} T^{-3/2}$, the latter
+exponentially small. The local radial comparison of
+\cite[(35)]{re} on the common $H^1$ neighborhood
+(or the global comparison in Lemma 3 of the accompanying
+\emph{Confinement from late force measurements}) and
+the triangle inequality give \eqref{gap}.
+\end{proof}
+
+\begin{corollary}[Dependence on the initial distance]\label{endpoint}
+For the background of Theorem~\ref{main}, for every
+$\gamma>\alpha_0$, no phase $C^1$ neighborhood admits
+the estimate
+\[
+ d_{\rd}(F_f(t),G_f)
+ \le C(1+t)^{-3/2}\|f(0)-\bar f(0)\|_{C^1}^{\gamma}
+                    +o((1+t)^{-3/2})
+\]
+even through the stated common support bound, with a
+uniform remainder and a fixed template $G_f$ for each launch.
+\end{corollary}
+\begin{proof}
+For fixed $\delta$ take $T$ large enough that the
+initial distance is at most $C'\delta$. The triangle
+inequality through $G_f$ would bound the left hand side
+of \eqref{gap} times $T^{3/2}$ by $C''\delta^\gamma+o_T(1)$.
+Let $T$ tend to infinity first and then $\delta$ to zero.
+\end{proof}
+
+\begin{corollary}[Stellar neighborhoods at every index]\label{mass}
+Fix \emph{any} compact isotropic polytrope in the stated
+index range, also allowing arbitrary $A_*>0$ and rational
+$k$. In each phase $C^1$ neighborhood there is a fixed
+rapidly settling background with the mass and Hamiltonian
+of this star for which the obstruction of Corollary~\ref{endpoint} holds
+for some $\alpha_0<1/2$. One may restrict even to perturbations
+with these same two invariants, connected positivity, zero
+center and momenta, and confinement through both readings.
+The limiting star of the background may be a nearby
+polytrope. No inversion at a rational index is asserted.
+\end{corollary}
+\begin{proof}
+Use the exact symmetry
+\[
+ f^{a,b}(t,x_{\rm pos},v)=b^2 a\,
+ f((b/a)t,b x_{\rm pos},a v),\qquad a,b>0 .
+\]
+Indeed the potential is $a^{-2}U_f((b/a)t,b x_{\rm pos})$.
+Mass $M$ and Hamiltonian $\mathcal H$ (kinetic plus
+half the potential integral) become $M/(b a^2)$ and
+$\mathcal H/(b a^4)$. Rigid distances at corresponding
+times are multiplied by $b^{-1/2}a^{-2}$ by change
+of variables. Taking $a=1$ first allows arbitrary
+stellar coefficient since it is multiplied by $b^2$.
+Given target mass and energy $M_0,\mathcal H_0$, take
+\[
+   a^2=(\mathcal H/M)/(\mathcal H_0/M_0),\qquad
+   b=M/(M_0 a^2).
+\]
+The energy of a nonzero compact equilibrium is negative:
+the second derivative of its spatial second moment gives
+twice kinetic plus potential energy zero by symmetrizing
+the force integral.
+
+Approximate the target star by polytropes of irrational
+indices with the same central enthalpy and coefficient.
+For clarity, the enthalpy $y=e_0-U$ solves
+$(r^2 y')'=-c(k) r^2 y_+^{k+3/2}$ with $c(k)>0$
+continuous by the velocity integral. The integrated
+equation from zero is a uniform contraction on a short
+interval (the double integration costs $O(r^2)$).
+Continuous dependence thereafter and the simple first
+zero give convergence of radii, masses and enthalpies
+with first derivatives on compact sets. The velocity
+cutoff then gives convergence in phase $C^1$ with
+a common compact support, since $k$ stays away from one.
+Energies converge as well. The mass and energy adjustment
+above tends to the identity. Fix a sufficiently close
+adjusted irrational star and apply Theorem~\ref{main},
+using the coefficient change just described.
+
+The background has its limiting star's mass and energy.
+Indeed the asymptotic profile $f_*+\alpha P S(t)A$
+has the stellar mass and the same integral against
+the particle energy by zero angle mean. Here $S(t)$
+is free stellar transport. The error tends to zero
+in supremum on a common box by \cite[Lemma 4]{re}
+and the field tends to $F_*$. Equivalently the
+Hamiltonian difference is the particle energy integral
+of the difference minus $1/(8\pi)$ times the squared
+spatial field difference. Thus the background already
+has the target invariants. The launched laws have the
+same mass and an energy discrepancy $O(\delta/T)$
+by their initial height error on a fixed box.
+Adjust each launch by the displayed symmetry with
+$a,b=1+O(\delta/T)$. For fixed $\delta$ the adjusted
+initial phase distance to the fixed background is
+at most $C'\delta$ for all sufficiently large $T$,
+by boundedness of the scaling on $C^1$ and continuity
+of scaling on the fixed compactly supported background.
+The two times remain comparable to $T$ and the
+gap loses at most a constant factor. This gives the
+same contradiction, with a common box for this family.
+\end{proof}
+
+\paragraph{Scope.}
+The inverse theorem uses the irrational surface index.
+At rational index the restriction to the physical curve
+in two variables no longer determines an arbitrary analytic
+germ. The transfer uses fixed smooth harmonics, with no
+uniform inverse bound as angular or action resolution
+increases. The nonlinear application needs different
+initial data for different delays and only bounds the
+support through a finite stop. It gives neither an
+infinite sequence of separated readings of one permanently
+confined solution nor a convergence theorem in an open
+neighborhood.
+
+\begin{thebibliography}{9}
+\bibitem{win} \emph{Force amplification after an orbital echo in a
+compact star}. Companion manuscript, December 2026.
+\bibitem{re} \emph{Unbounded linearized force along a rapidly
+settling star}. Companion manuscript, December 2026.
+\bibitem{pe} \emph{Nonlinear gravitational echoes on the inverse
+amplitude time scale}. Companion manuscript, December 2026.
+\bibitem{pre} \emph{Can a compact star cancel its own orbital echo?}
+Companion manuscript, December 2026.
+\end{thebibliography}
+\end{document}

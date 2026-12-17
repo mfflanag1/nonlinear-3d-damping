@@ -1,0 +1,9 @@
+# Closed chains and orbital planes
+
+16 December 2026, Eastern time. Inputs pinned in the opening log. Prior packets are read-only.
+
+Fix a compact Lane–Emden star of kinetic index between 1 and 7/2. The final objective is one classical nonnegative connected launch per Cartesian phase-C1 tolerance in a common all-time box, with fixed positive force separation modulo independent rigid frames on arbitrarily late pairs. A double reflection of a nonrigid trajectory suffices. The separate plane problem asks for an exact second reflection at nonzero, fixed amplitude with an actual variation of the response modulo rotations.
+
+1. Screen particle returns using the true involutions. Self-paired cycles must cancel in the scalar forcing test. Test whether asymmetric cycles constrain or allow arbitrary even perturbations through the self-consistent field. Test a forced failure of regularity on a closed or nearly closed cycle by degree or a quantitative inequality robust under changes of all launch parameters.
+2. At fixed amplitude, inspect the forced rotation spread in Proposition 7 of Two reversals. An isolated periodic particle in the monotone band contradicts a regular invariant. A rational rotation alone does not. Test smooth continuation and alternatives, keeping the full polarization operator. Give an explicit scope for any bounded or singular construction.
+3. Attempt the gravitational correction itself. Require positive fixed-amplitude signals before claiming all-time recurrence. Keep finite tests and the two small parameters separate. Calibrate against the stellar equilibrium and a single wave, and include deliberately wrong controls for each computational check. Do not infer a smooth family from a finite cutoff or use the finite tests as a substitute for the actual phase identity.

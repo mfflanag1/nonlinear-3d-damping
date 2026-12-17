@@ -1,0 +1,246 @@
+--- a/clockwork/rate/main.tex
++++ b/clockwork/rate/main.tex
+@@ -554,12 +554,33 @@
+ the integral with $Q$, an $L^2_t X$ operator bound between
+ input and output unit intervals $m\ge n_1\ge0$ of
+ $C\eps(1+m)^{-1/20}(1+m-n_1)^4$.
+-The latter proof needs only a smooth mean-free angular packet
+-on compact patches with $\Om_\ell|_{r,w}\ne0$, precisely
+-\eqref{q} times $\eps P$. In particular its fixed-frequency
+-derivative, time sublevel estimate and integration by parts
+-use no equation for the equilibrium correction. End intervals
+-may be shortened.
++Here is the specialization of the latter proof. A smooth packet
++supported on a compact regular patch with
++$\Om_\ell|_{r,w}\ne0$ and zero angular mean suffices. In our case
++$\eps Pq$ in \eqref{q} has just two modes with smooth interior
++amplitudes. Put $\tau=s-t$, $Y=|\pi_x\Phi_{-\tau}z|$ and
++$D=\partial_w-(\Om_w/\Om_\ell)\partial_\ell$ at fixed $r$.
++In the test pairing after velocity integration by parts the factors
++are the packet, $B(r)$, the output test at $Y$, and $\partial_wY$.
++As $D\Om=0$, $J=DY$ is periodic in $\tau$ and
++\[
++ J''=(-3\ell/Y^4-U_*''(Y))J+(D\ell)/Y^3,\quad J(0)=0,\quad J'(0)=-1.
++\]
++Vanishing of $J,J',J''$ at once would force $D\ell=0$ and contradict
++uniqueness. Compactness over one period and bounded third derivatives
++give length $O(\sqrt d)$ for $|J|<2d$ in each interval of length two
++by subdivision and second divided differences. Write $L=1+m-n_1$.
++In Cauchy--Schwarz put this restriction on the input integral
++and use volume preservation on the output. The removed part costs
++$C\eps Ld^{1/4}$. With a smooth transition on $d<|J|<2d$, integrate the
++other part against either exponential using
++$\partial_\ell-(Y_\ell/J)D$. It fixes $r,Y$ and differentiates $\Om$
++to $\Om_\ell$. First and second derivatives of $Y$ cost $CL,CL^2$.
++The vector costs $CL/d$, its derivative $CL^3/d^2$ and the cutoff
++derivative $CL^2/d$. Including $\partial_wY$ and the inverse temporal
++phase derivative gives $C\eps L^4/(md^2)$ for $m\ge1$.
++Take $d$ a small fixed multiple of $(1+m)^{-1/5}$ and use the rough
++estimate at $m=0$. Restriction to subintervals preserves these bounds.
+ 
+ Use $D_1(t)=(1+t)^\gamma$ and the norm
+ $\|e^{\alpha D_1}B\|_{L^2_tX}$ for small fixed $\alpha>0$.
+@@ -593,6 +614,11 @@
+ In the coordinates $\Phi_{-s}z(s)$ of the true motion
+ the perturbing vector field has $C^1$ norm bounded by
+ $C(1+s)^6\|B(s)\|_{C^1}$ by \cite[Lemma 7]{traces}.
++Indeed the first and second derivatives of either stationary
++flow cost $C(1+s)$ and $C(1+s)^4$. Differentiating the product
++of $D\Phi_{-s}$ with the perturbation, evaluated at $\Phi_s$,
++therefore costs at most $C[(1+s)^5+(1+s)^2]\|B(s)\|_{C^1}$.
++Here the Cartesian radial field has this bound since $B(0)=0$.
+ With a cutoff on a larger box its flow from zero to $D$
+ is a map $Y_D$ differing from identity by $O(\eps)$ in
+ $C^1$. On all relevant points
+@@ -742,7 +768,12 @@
+ For a large fixed $C_L$ let
+ $Z_1=(\mathcal F+C_L\eps^4)^{1/2}$ so that
+ $d+\|b_1\|_X+\eps^2\le C Z_1$ by \eqref{gap}.
+-The derivative estimate of Lemma~\ref{extension} gives
++In the first integral of \eqref{modder} split $B=\eps b+b_1$.
++For $a=b,b_1$, Cauchy--Schwarz in the fixed phase box gives
++$\int |a|\,|f-f^a|\dd z\le C\|a\|_X\|f-f^a\|_2\le C\|a\|_X Z_1$.
++Use the derivative estimate of Lemma~\ref{extension}, the
++current bound for the second integral and divide by $2 Z_1$
++to obtain
+ \[
+  |Z_1'|\le C\eps(1+|t|)Z_1
+       + C\eps^2\{(1+|t|)\|b(t)\|_X+\eta_\eps(t)\}.
+@@ -952,8 +983,10 @@
+ solution by an angular momentum factor. For example, take
+ $1+\eps_i J_1J_2J_3$ where $\mathbf J=x\times v$.
+ This is uniformly positive on the common box for small $\eps_i$,
+-and is transported because the force is radial. Reversing
+-$v$ proves that the density and kinetic energy are unchanged.
++and is transported because the force is radial. At fixed $x\ne0$ rotate $v$ by $\pi$ around the axis of $x$.
++This keeps $w$ and $|v|$ fixed and reverses $\mathbf J$, so the
++odd cubic contributes zero to density and kinetic energy. At the
++origin $\mathbf J=0$.
+ The total momentum is zero by simultaneous inversion of
+ $x,v$, and the spin integral of the correction vanishes
+ by isotropy of the original angular momentum distribution.
+--- a/relay/paper/main.tex
++++ b/relay/paper/main.tex
+@@ -344,8 +344,11 @@
+ has length $\le C h^a$ with some $a>0$ uniformly in
+ the starting phase point. Indeed reduce to a bounded
+ time interval by the period. At each point some derivative
+-of finite order is nonzero by analyticity, so a finite cover
+-suffices. On an interval with an order-$n$ derivative bounded
++of finite order is nonzero by analyticity. The radius and its
++fixed-frequency derivative are jointly analytic in the initial chart
++variables and the delay. Use the compact closed patch times the
++bounded reduced delay range. A finite cover thus supplies a uniform
++finite maximum order and positive lower derivative bounds. On an interval with an order-$n$ derivative bounded
+ away from zero, $n\ge1$, a sublevel set of length $l$ contains
+ $n+1$ points separated by $c_n l$, and the divided difference
+ bound gives $l\le C_n h^{1/n}$. Order zero costs nothing
+@@ -1756,8 +1759,10 @@
+ nonzero $\zeta_1$, replace all the physical laws,
+ including the base, by
+ $(1+\zeta_1\psi) f$. The factor is positive and
+-transported in a radial field. Velocity reversal gives
+-zero density correction at each $x$. Phase inversion
++transported in a radial field. At fixed $x\ne0$ rotate $v$ through $\pi$ about $x$.
++This preserves $r,w,|\mathbf L|$ and reverses $\mathbf L$, so
++the density correction is zero even for laws with radial current.
++At $x=0$ the multiplier is one. Phase inversion
+ $(x,v)\mapsto(-x,-v)$ gives zero total momentum. Total
+ spin is unchanged by angular integration, since each
+ component of $\mathbf L L_1L_2L_3$ has zero mean on
+--- a/feedback_window/DEPENDENCIES.md
++++ b/feedback_window/DEPENDENCIES.md
+@@ -11,7 +11,7 @@
+ | [Nonlinear gravitational echoes](inputs/physical_echo.pdf), [source](inputs/physical_echo.tex), §2 | Radial period by divided differences, monotone dependence on squared turns, regular action chart with strict twist. The proof of Proposition 7 specifies the further estimates at low angular momentum, including the negative energy collar. |
+ | Same manuscript, Appendices A and B | Spherical continuation and speed bounds, relative energy stability, the strict static inequality and integrability of the causal kernel. These enter also through the next paper. |
+ | [Unbounded linearized force](inputs/relay.pdf), [source](inputs/relay.tex), §§2–3 | Causal inversion with bounded correction, high-frequency inverse and agreement, growth of the first two full flow derivatives on the negative disk, rapidly decreasing free packet fields, fixed-radius detuning. |
+-| Same manuscript, Lemmas 4–6 | The winding background and its gradient, the auxiliary terminal construction, estimates (14)–(15) and (19)–(21), the pre-collision weight and the small-angular-momentum estimate after (21). These supply the physical launch, the earlier support bound and (30)–(33) of this paper. |
++| Same manuscript, Lemmas 4–6 | The winding background and its gradient, the auxiliary terminal construction, estimates (14)–(22), the pre-collision weight and the small-angular-momentum estimate after (21). These supply the physical launch, the earlier support bound and (30)–(33) of this paper. |
+ | Same manuscript, Lemma 7, (34), (35), and the first part of Theorem 10 through (41) | Selection and nonzero sign of the moving test, leading harmonic for (35) here, lower bound for the phase reading, and the local comparison under arbitrary rigid motions. |
+ 
+ The proof does not use the previous two-transfer growth conclusion, its Hölder bound, or the time-integrated field estimate after the phase reading. In particular the estimate for the product of field and phase error in that earlier argument is replaced. Sections 2–5 and 11 concern prescribed radial accelerations. Proposition 7 uses transport and Poisson but no scattering construction. Theorem 1 needs the launch and response inputs. All constants concern a fixed star and a fixed regular patch. There is no assumption on exclusion of embedded modes, apsidal monotonicity, or a computer-assisted parameter certificate.
+--- a/stability/paper/main.tex
++++ b/stability/paper/main.tex
+@@ -372,7 +372,8 @@
+ shift tending to zero which leaves all constraints and distances
+ unchanged.
+ 
+-By global classical existence \cite[Theorem 1.1]{BBC}, solve
++By Pfaffelmoser's global classical existence theorem as stated
++in \cite[Theorem 1.1]{BBC}, solve
+ backwards from these data for any prescribed finite $T$.
+ For completeness, convergence to the star through that interval
+ as $z\to0$ at fixed $h,w,T$ follows by a bootstrap on a fixed
+--- a/lift_revision/folds/main.tex
++++ b/lift_revision/folds/main.tex
+@@ -1863,7 +1863,9 @@
+ absolute value is $O(\eps^{4/3})$ since the vertical
+ coefficient $-(i-J)\theta_w$ vanishes there. At two
+ points with the same final angle the unshifted angles
+-differ modulo a turn by $O(\eps^{2/3})$. Their radii
++differ modulo a turn by $O(\eps^{2/3})$ by
++\eqref{shiftbound} and bounded $\theta_w$ on the chart,
++independently of derivatives of the shift. Their radii
+ therefore differ by $O(\eps^{2/3})$, so the first terms
+ also differ by $O(\eps^{4/3})$, including at turns.
+ 
+@@ -2305,9 +2307,10 @@
+    |\bar v-u(J)|\le C(\sqrt\mu+\sqrt{\alpha/L}+1/L),
+    \qquad |v_j-\bar v|\le C\mu L .
+ \]
+-First take the launch thresholds small and then choose
+-$\alpha$ small enough for a strict uniform margin within
+-the tube, including between nodes by Lemma~\ref{steps}.
++Since $L$ is comparable to $\mu^{-1/2}$, the right sides tend to
++zero uniformly for $0<\alpha\le a_2$. Reduce the launch thresholds
++for a strict uniform margin within the tube, including between
++nodes by Lemma~\ref{steps}.
+ Thus limits of starts in $\mathscr U_*$ still stay in the tube
+ and retain $\kappa_*$. The set is closed, nonempty
+ and open in the launch circle, hence the whole circle.
+--- a/return_cost/drift/main.tex
++++ b/return_cost/drift/main.tex
+@@ -1464,7 +1464,9 @@
+ by monotonicity and the margin in the proof of Lemma~\ref{unique}.
+ Continuity gives the estimate on the axes. Integrate the
+ Lipschitz bound against any coupling and absorb the
+-higher power in \eqref{strict}.
++higher power in \eqref{strict}. Indeed the field at every time
++and its quiet limit are both uniformly close to the same stellar
++field by the box and stability, so their distance is small.
+ \end{proof}
+ 
+ The dichotomy does not produce a quiet sequence, prove
+--- a/square/twist/paper/main.tex
++++ b/square/twist/paper/main.tex
+@@ -1,3 +1,4 @@
++\newcommand{\DoNotLoadEpstopdf}{}
+ \documentclass[11pt]{article}
+ \usepackage[letterpaper,margin=.94in,headheight=14pt]{geometry}
+ \usepackage[T1]{fontenc}
+@@ -946,6 +947,20 @@
+ Otherwise the preceding estimate gives a positive
+ power of $d$.
+ 
++For explicit exponents take $A_2=5$. Indeed
++$\sqrt a$ costs $Ch^{-1}d^{1/2}$ in differences and
++$j/\sqrt a$ at most $Ch^{-3}d^{1/2}$. The flow on bounded
++times changes the constant only, including the change of period.
++The unit direction costs one further inverse power of $h$,
++since the instantaneous radius is at least $c_2 h$.
++The pointwise bound on $V$ is $C h^{-1/2}$ and its difference
++costs $Ch^{-5/2}d^{1/4}$ by the preceding radial inequality.
++Multiplication by $\sqrt j$ and the angular factor is thus covered
++by the stated exponent. With $h=d^{1/48}$ the smaller of the two
++resulting exponents is $1/192$. Consequently one may take
++$\beta=\min(1/192,\sigma,k-1)$ in \eqref{holder}, with constants
++depending on the fixed star and polynomially on $H+|p|$.
++
+ The product rule for rank-one forms in trace norm,
+ $C^{1,\sigma}$ inverse coordinates and H\"older
+ continuity of $p_0$ now give a H\"older density on
+@@ -989,6 +1004,27 @@
+ \]
+ by dyadic subdivision and $\sum_q w_{lq}=1$.
+ Uniform convergence proves the theorem.
++
++For clarity, on any closed upper half-disk $|\zeta|\le R_0$
++and at fixed $l$ the extension is even $\beta/2$-H\"older
++in trace norm with a constant depending on $l,R_0$ and the
++star. For $|p|>C(1+l+R_0)$ the denominators are uniformly
++bounded below by $c|p|$, since $\Omega_r$ has a positive
++minimum. The multiplier is Lipschitz with cost $C/|p|$,
++summable against the integrated bound \eqref{sup}.
++For each of the finitely many remaining nonzero channels
++it suffices to treat $\int D(y)/(y-z)\dd y$ for a compactly
++supported trace-valued $C^\beta$ density and $z=x+i b$ in a
++bounded region, $b\ge0$. Use $u=y-x$ on a fixed symmetric
++interval containing all translated supports with room.
++Subtract $D(x)$. The constant part has multiplier
++$2i\arctan(A/b)$ with $A$ the interval radius and the upper
++limit at zero. This multiplier is Lipschitz in $b$. If two
++arguments are distance $d<1/4$ apart, the two remainders on
++$|u|\le\sqrt d$ cost $C d^{\beta/2}$. On the rest, changing
++the numerator costs $C d^\beta\log(1/d)$ and changing the
++denominator costs at most $C d/\sqrt d$. This proves the
++assertion, including the physical height limit.
+ \end{proof}
+ 
+ \section{Implication for the forward problem}\label{application}
+@@ -1148,7 +1184,15 @@
+ Theorem~\ref{main}. The same line integration as in
+ Theorem~\ref{high} now has compact interior support
+ and H\"older density, so the Cauchy integral is
+-bounded. The zero channel costs only $1/|\zeta|$.
++bounded. More explicitly, the support has positive distance
++from the three edges, so the coefficient times the operator
++density extends by zero with a fixed H\"older exponent, for
++each of these finitely many channels and matrix entries.
++Parallel translation in the full plane preserves this estimate
++under line integration on a uniformly bounded support.
++The symmetric subtraction argument just given then bounds
++the integrals, with constants allowed to depend on $l$,
++the annulus and the stream. The zero channel costs only $1/|\zeta|$.
+ For the remaining $p$, $|\omega-\zeta|\gtrsim |p|$
+ absorbs the order-one growth of the numerator,
+ and Parseval on the compact stream support suffices.
