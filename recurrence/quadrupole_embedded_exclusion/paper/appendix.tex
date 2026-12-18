@@ -1,0 +1,60 @@
+\appendix
+\section{Profile and action inequalities}\label{app}
+\input{paper/profile.tex}
+For the bracket test one can use $s=r^2$, $z=\rho/A$, $v=sA$ away from zero. Multiplying $5(A_s+\rho_s)^2-3(A+\rho)(A_{ss}+\rho_{ss})$ by $4s^2y^2/(A\rho)$ gives
+\[
+ 20(z-3)y^2+p v\{y(24-13z+3z^2)+v[(2p+3)z-3(p-1)]\}.
+\]
+The derivative in the transition interval uses $r\pa_r(y,z,v)=(-v,z(3-z-pv/y),v(z-1))$. Elsewhere the direct derivatives or this identity suffice. Alternating signs through $H'''$ follow recursively from $y_s=-A/2$, the positive integral for $A$, and $p\ge3$. They extend in the monotonicity statements through the vacuum continuation. To determine the sign at fixed $L$ we use the inverse coordinate. In fact, at fixed $\xi$ differentiation gives
+\[
+ -\pa_h\log g_c=2\frac{d_0-(s-c_0)H(s)}{d_0^2}>0 .
+\]
+The numerator has this sign by monotonicity of $H$ with a removable quotient at $c_0$. The change of $B_c-\lambda$ at fixed $L$ decreases $T$ further since $(B_c)_h=-2c_0$. Consequently $\Om$ is smallest at $(h,L)=(0,0)$ and largest in the central limit. The radial period at the former point is bounded by $32768$ monotone rectangles in the turning angle, as $g_*$ increases with $s$. The lower bound on $\Om$ in \eqref{tw} follows. The same $4096$ profile cells verify $sA<1$ by endpoint bounds. The circular momentum satisfies $L_c=\sqrt{B_c}$ and is largest at $h=0$, where the check is $C^2\sqrt{A(C)}<3$.
+
+\subsection{Quantitative change of apsidal angle}
+The radial action $2\int_a^b\sqrt{2(y-h)-L^2/r^2}\dd r$ has derivatives $T,-\Delta$ in $E,L$. Thus $\Delta_h=T_L$. With $F_c=2(y-h)g_c$, the angle integral in the $\vartheta$ coordinate above is $\int LF_c/(B_c-\xi^2)\dd\vartheta$. Substitute $\tan t=(L/\sqrt{B_c})\tan\vartheta$. Then the measure multiplying $F_c$ becomes $\dd t/\sqrt{B_c}$ and $\pa_L\xi=-\xi(B_c-\xi^2)/(L(B_c-\lambda))$ at fixed $t$. Differentiating and returning to $\vartheta$ gives
+\[
+ \Delta_L=-\int\frac{\xi F_c'(\xi)}{B_c-\lambda}\dd\vartheta,\qquad
+ T_L=-L\int\frac{\xi g_c'(\xi)}{B_c-\lambda}\dd\vartheta.
+\]
+The check in \file{twist_arb.py} proves for $2(y-h)\ge0$
+\[
+ \frac1{4096}<-\tfrac12 F_c''=
+ g_c\{2A_sN+3AG-2(y-h)G_s\}<1,\qquad
+ |g_c''|/2=|g_c G_s|<1.
+\]
+The first lower bound improves to $1/16$ if $16s\le25c_0$. Subtract the derivatives at zero in the integrals. As $\int\sin^2\vartheta\dd\vartheta=\pi/2$ and the stronger curvature holds on the negative half, we obtain \eqref{tw}. If $4b\le5a$ the stronger bound applies throughout and $\Delta_L/\pi\ge1/16$. Finally $\Delta$ increases from $\pi$ at $L=0$ to $2\pi\sqrt{A/(A+\rho)}$ at the occupied circle. This also justifies the range of $\kappa$. All circular limits follow by the smooth inverse at $\xi=0$ or the confluent divided differences.
+
+For details of the rectangular test take the six moments of $H(c_0+t(s-c_0))$ with weights $1,1-t$ and their first two $s$ derivatives. Denote the pairs by $(a,e),(b,t_1),(f,g_1)$. Then $g_c=2\sqrt e/a$, $N=e/a^2$, $G=(t_1a-2eb)/a^3$ and $G_s=(g_1a^2-4t_1ba-2efa+6eb^2)/a^4$. Each moment is monotone in both nodes, by the signs through $H'''$. With $u=s-c_0$ the recurrences for the first pair are
+$a=(W'(s)-W'(c_0))/u$ and $e=(W(s)-W(c_0)-uW'(c_0))/u^2$. The others are
+\[
+ b=(H(s)-a)/u,\quad t_1=(a-2e)/u,\quad
+ f=(H'(s)-2b)/u,\quad g_1=(b-3t_1)/u .
+\]
+Within $|u|<1/100$ use the endpoint hulls times the integrals of the weights $1,1-t,t,t(1-t),t^2,t^2(1-t)$. The adaptive squares cover the radius rectangle up to outward bounds for $C,R$. Discard a square only if $2y+W'(c_0)<0$ throughout. Require the stronger comparison on every square that can meet its closed subregion. The derivative signs and bounds apply on interior actions, which suffice for integration.
+
+\section{Numerical implementation and checks}
+\paragraph{Turning boxes.}
+Each precision supplies dyadic endpoint enclosures of $W,W',H,-H'$ at $i/4096$ through radius ten, and of $\sin(\pi j/131072)$ on a quarter wave. A strip starts at the lower pericentre. Advance the outer radius until the lower corner has strictly negative $h$ or beyond the surface. Clip the upper corner by $a\le b$. Since $h_X=-P/2$ and $h_B=-U/2$ this covers every occupied point. All integrals use upper box areas, including at clipped boundaries.
+
+A divided difference is the simplex integral of the derivative of matching order. Thus $D_s^*$ and the three quantities $M_i=-\pa_i D_s^*$ for the independent nodes $i=X,s,B$ decrease in each node. The same is true of $m$. Use monotone corner values and difference recurrences, including $M_B=(D_s^*-U)/(B-s)$ and $M_X=(P-D_s^*)/(s-X)$. For $M_s$ replace the other endpoint by a repeated intermediate node, using the better separated pair. Near confluence enclose by repeated endpoints and the derivative range divided by its factorial. Interior $W,W'$ use Taylor bounds with local $H$. At fixed $x$ the derivative $(\log g_*)_B=(M_B+M_s\sin^2 x)/(2D_s^*)$ gives $p_T$ by time averaging. For $p_K$ integrate in $u$ from \eqref{polar}. The $s$ derivatives in the log-radius directions there are $2s\cos^2 x,2s\sin^2 x$ respectively. The code also bounds $(\log\kappa)_B$ above by
+\[
+ \frac{\kappa-1/2}{\kappa}
+ \left(\frac1{2B}+2\sup_x(\log g_*)_B+(\log g_0)_B\right)
+\]
+by dropping the nonpositive derivative of $m$ in \eqref{reg}. Time primitives intersect prefix and suffix sums. Product comparisons with the sine table certify the angular bracket proposed by arctangent. Cosine ranges include all intervening extrema.
+
+\paragraph{Precision and replay.}
+Arb computes profile inputs and final tests at 160 and 224 bits. Enclosed binary64 input endpoints are compared back to the balls. The interval pass uses strict round-to-nearest arithmetic without contraction. For an elementary rounded value $z$ we widen in the appropriate direction by $2^{-51}|z|+2^{-280}$, including rounding the padding and the last addition. The relative allowance exceeds the elementary error and the final rounding error, while the absolute allowance covers the small-number range. Exact dyadic mesh operations, interval intersections, combinatorial comparisons and arbitrary trial proposals need no extra padding. The only logarithms in the binary pass use an upper series. Reduce by powers of two, charging $0.693147180559946$ per power. With $v=(z-1)/(z+1)$ for $1\le z\le2$ use
+\[
+ \log z\le 2v\left(1+\frac{v^2}3+\frac{v^4}5+\frac{v^6}{7(1-v^2)}\right).
+\]
+The code uses runtime tests under \file{-DNDEBUG}. The final sums round upward to multiples of $2^{-36}$ before assembly. The two 160- and 224-bit ledgers agree byte for byte. A separate integer calculation checks each finite numerator, continuity, strip populations, both tails and the degree bounds using $\log4096<208/25$ and $\log 2<7/10$. This validates the assembly independently of the Arb arithmetic. It shares the orbit enclosures and does not constitute a second proof of them.
+
+\paragraph{Diagnostic and controls.}
+The first scan used 20 radial trial coordinates, $16\times18$ Gauss orbit samples, 1024 angular samples and radial indices through 306 and 503 respectively. At 577 tests per model it used interpolated crossings in either direction and up to six trace combinations on the input, with all twenty field equations on the output. The minimum singular residuals were about $0.6651,0.6725$. The static plus positive excess diagnostic peaked near $0.33752$ at $0.03$ and $0.32753$ at $5.18\cdot10^{-5}$. This scan has no enclosure role. The largest finite proof bounds instead occur on $[1352,1353]/8192$ and $[2,2+1/64]$.
+
+For an exact control on $[1,2]$ put $a=x^2-w^2$, $b=x-3/2$, $w=5/4$ or $4/3$. Tensor the multiplication operator $x^2$ minus $\alpha(a\otimes a+b\otimes b)$ with the five-dimensional harmonic representation of degree two. With $\alpha=(7/3-w^2)^{-1}$ the constant function in each component has eigenvalue $w^2$ in the continuum $[1,4]$. Its forcing vanishes at the pole and the second moment against $b$ is zero. Shifting $b$ keeps the first equation and destroys the second. Changing sign or coupling destroys the first. These are synthetic controls only. A separate trial with interior field $r^2$ checks failure of the static comparison at greatly increased coupling in both actual profiles. The replay also rejects damaged tables, endpoints and tail numerators.
+
+\paragraph{Provenance.}
+The local studies \file{mode_stability_all_degrees}, \file{nonradial_embedded_exclusion} and \file{dipole_embedded_exclusion} supplied the starting profile tests, comparison methods and parts of the exposition. This package includes its own derivations, code and numerical evidence. It uses no previous numerical ledger. The reproducibility guide is \file{verify/AUDIT.md}.

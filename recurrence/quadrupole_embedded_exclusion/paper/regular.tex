@@ -1,0 +1,60 @@
+\section{Comparison along a strip}\label{strip}
+Normalize $\|\psi\|=1$. Absorb the small pericentre into the quantity being bounded,
+\[
+ E_f=a|f|^2,\qquad \dd\mu'=\dd\mu/a=cTh^q(B-X)PU\,\dd a\,\dd B .
+\]
+For $j\le0$ or $n\ge0$ and $\nu>0$, formula \eqref{mon} makes $\nu$ strictly decreasing as $B$ increases, as long as it remains positive. We estimate only the part $\nu>\omega$. At fixed $a$, either the end $b_*(a)$ is reached without crossing the pole, or there is an interior pole at $B=Z$. In the latter case, with $\delta=Z-B$ and $p_*$ a lower bound for $p_\nu$ along the segment,
+\begin{equation}\label{mult}
+ D_\omega=\frac{\omega^2}{\nu^2-\omega^2}\le\frac1{2p_*\delta}.
+\end{equation}
+This follows by integrating \eqref{mon} and using $e^t-1\ge t$. If $\omega$ is at or above the circular maximum of a strip, that strip contributes no positive part. For harmonic series changing sign one ends the positive comparison at the pole, before the sign change.
+\input{paper/compare.tex}
+
+\paragraph{An absorption inequality.}
+Let $\mathcal A$ be a direct bound on $E_f$. If $\sqrt{E_f}\le Q\sqrt{\delta}+M\delta$ then
+\begin{equation}\label{absorb}
+ \frac{E_f}{\delta}\le
+ {\cal B}(\mathcal A,Q^2,M):=
+ \left(\frac{Q+\sqrt{Q^2+4M\sqrt{\mathcal A}}}{2}\right)^2
+ \le 2Q^2+2M\sqrt{\mathcal A}.
+\end{equation}
+Indeed multiplication by $\sqrt{E_f}/\delta$ gives a quadratic inequality. In \eqref{disp}, $2BQ^2\le J_b$ where
+$J_b=\int w(a/r)B\sin^2 x/s\,\dd x\le1$ on the starting orbit. For clarity, the scaled quadrature in \file{geometry.h} uses $B_{\rm lo}=b_{\rm lo}^2$ in the numerator in place of $B$, giving an upper bound for $2B_{\rm lo}Q^2$. This uses the lower corner for the denominator of $\sin^2x/s$, with the upper angle. The bound is divided by $2B_{\rm lo}$ only when $B_{\rm lo}>0$. When canceling with the actual $B$, the programs use $2BQ^2\le1$. We can therefore cancel the apparent singularity at $B=0$ against $B-X$ using \eqref{absorb}.
+
+\subsection{Quadrupole orbit functionals}
+Write $u(t)=2\psi(t)-t\psi'(t)$ temporarily for the field coordinate on the full half-line. Integration by parts gives
+\[
+ \int_0^\infty |u|^2\dd t=1,\qquad
+ \psi(r)=r^2\int_r^\infty u(t)t^{-3}\dd t .
+\]
+These identities follow first on compactly supported smooth fields and extend by energy convergence. In particular the endpoint term in the field norm is retained. With $\chi=d\theta-j\ph$ define
+$J_f(t)=\int_{r(x)\le t}r(x)^2 w(x)\cos\chi\,\dd x$.
+The representative of $f$ in this coordinate is $J_f(t)/t^3$. Direct upper bounds for $E_f$ include
+\begin{align}
+ &\frac15\min\left(\int w\,a/r\,\dd x,\ \left(\int w|\cos\chi|\dd x\right)^2\right),\nonumber\\
+ &a\int_a^b J_f(t)^2t^{-6}\dd t+\frac{aJ_f(b)^2}{5b^5}
+ =\frac{2a}{5}\int_0^{\pi/2}\frac{w\cos\chi}{r^3}J_f(r)\dd x .
+ \label{wave}
+\end{align}
+The equality also follows from the evaluation kernel. On the diagonal angular squares in its double integral we use the full interval range of the product on half the square. For the middle expression use $\dd r=(B-X)\sin x\cos x\,\dd x/r$.
+
+For sharper primitives use physical time $\tau$ from pericentre. Put $v_r=\dot r$, $v_t=L/r$, $Z_j=r^2e^{-ij\ph}$, $j=0,\pm2$. Then
+\[
+ e^{ij\ph}\ddot Z_j=2(v_r^2+\epsilon_j v_t^2-Ar^2-ijv_rv_t),
+ \qquad \epsilon_0=1,\quad \epsilon_{\pm2}=-1 .
+\]
+Twice integrating $e^{i\nu\tau}Z_j$ by parts gives
+\begin{equation}\label{twice}
+ \nu^2 J_f(r)=\frac{\Om}{\pi}
+ [(\nu r^2+jL)\sin\chi+2rv_r\cos\chi]
+ -\int_0^x w\,\Re(e^{i\nu\tau}\ddot Z_j)\dd x .
+\end{equation}
+At the two ends the square bracket is zero. We intersect this enclosure with the direct primitive, including at intermediate panel points. The signed primitive is needed again for the static estimate.
+
+\paragraph{A bound without oscillatory quadrature.}
+Set $t=a/b$, $e_i=\sqrt{(1-t^i)/i}/a^{(i-1)/2}$. In addition to the first integration by parts bound in \eqref{first} below we have
+\begin{equation}\label{third}
+ \pi d\sqrt{E_f}\le e_1+\frac{2\sqrt2\, e_3}{\nu}+
+ \frac{4e_5+2e_1/3+(2+8\pi\kappa/3)\sqrt{1-4t/5}}{\nu^2}.
+\end{equation}
+To prove it, use the $L^2$ norm of $\sqrt a\,J_f/r^3$. The first two boundary terms from integrating the primitive by parts use $|Z_j|=r^2$ and $|\dot Z_j|\le 2\sqrt2\,r$. The third uses $|\ddot Z_j|\le4+2r^2/3$ by the speed bound. The real boundary contributions at the initial point vanish since $Z_j,\ddot Z_j$ are real there and $\dot Z_j$ is imaginary. The same applies at $b$ after rotation by $e^{i\nu\tau}$. For the remainder, the Cartesian quadratic satisfies $Z_j'''=-4A\dot Z_j-2\dot A Z_j$. Since $A$ decreases, $\int|\dot Z_j|\dd\tau\le r^2-a^2+2L\tau$ and $L\tau\le r^2\pi\kappa$, we get $\int|Z_j'''|\dd\tau\le(2+8\pi\kappa/3)r^2$. Continue this bound constantly from $b$ to infinity. Its squared radial factor integrates to $1-t+t/5$ in the indicated norm, proving \eqref{third}.

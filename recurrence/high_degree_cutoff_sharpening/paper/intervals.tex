@@ -1,0 +1,108 @@
+\section{Numerical implementation and checks}\label{sec:num}
+\paragraph{Turning boxes.}
+Each precision supplies dyadic endpoint enclosures of $W,W',H,-H'$ at $i/4096$ through radius ten, and of $\sin(\pi j/131072)$ on a quarter wave. A strip starts at the lower pericentre. Advance the outer radius until the lower corner has strictly negative $h$ or beyond the surface. Clip the upper corner by $a\le b$. Since $h_X=-P/2$ and $h_B=-U/2$ this covers every occupied point. Closed boxes may include unoccupied points. We use the estimates only on their occupied portions.
+
+A divided difference is the simplex integral of the derivative of matching order. Thus $D_s^*$ and the three quantities $M_i=-\pa_i D_s^*$ for the independent nodes $i=X,s,B$ decrease in each node. The same is true of $m$. In this paragraph and below $M_B$ with a free intermediate node denotes the partial derivative, specializing to the drift quantity at $s=B$. Use monotone corner values and difference recurrences, including $M_B=(D_s^*-U)/(B-s)$ and $M_X=(P-D_s^*)/(s-X)$. For $M_s$ replace the other endpoint by a repeated intermediate node, using the better separated pair. Near confluence enclose by repeated endpoints and the derivative range divided by its factorial. Interior $W,W'$ use Taylor bounds with local $H$. At fixed $x$ the derivative $(\log g_*)_B=(M_B+M_s\sin^2 x)/(2D_s^*)$ gives $p_T$ by time averaging. For $p_K$ integrate in $u$ from \eqref{polar}. The $s$ derivatives in the log-radius directions there are $2s\cos^2 x,2s\sin^2 x$ respectively. The code also bounds $(\log\kappa)_B$ above by
+\[
+ \frac{\kappa-1/2}{\kappa}
+ \left(\frac1{2B}+2\sup_x(\log g_*)_B+(\log g_0)_B\right)
+\]
+by dropping the nonpositive derivative of $m$ in \eqref{reg}. Time primitives intersect prefix and suffix sums. 
+The rectangular steps in $a,b$ are $32/4096$, with 468 strips and 221827 boxes for $k=3/2$, and 625 strips and 401878 boxes for $k=2$. Both $x$ and $u$ use 256 equal panels on $[0,\pi/2]$. All angular integration uses ranges on whole panels. For the polar log derivative, $\pa_B s=(s/B)\sin^2x$ at fixed $u$ is bounded between zero and the product of the separate maxima of its factors. The maximum of $\sin^2 x=X\sin^2 u/(B\cos^2u+X\sin^2 u)$ uses the largest admissible $X/B$. At the radial boundary we use polar limits or the full bound one. For the O drift, $M_A,M_B$ use upper bounds at the lower corner, and the positive gap term uses the upper bound for $B-X$ in its denominator.
+
+\subsection{Local angular derivatives}
+For $i=a,b$ write $\partial_i^*=\partial_{\log i}$, with the other turning point fixed. Set $t=\sin^2 x$ and
+\[
+ t_a=X(1-t)/s,\quad t_b=Bt/s,\quad
+ G_a=X\frac{M_X+(1-t)M_s}{D_s^*},\qquad
+ G_b=B\frac{M_B+t M_s}{D_s^*}.
+\]
+Then $t_i=\partial_i^*\log r$ and $G_i=\partial_i^*\log g_*$ at fixed $x$. Put $l_a=P/D_0^*$, $l_b=U/D_0^*$, the log derivatives of $L$. With $\overline G_i$ the time average of $G_i$, the derivative at fixed $\theta$ of the turning angle is
+\[
+ x_i=-\frac1{g_*(x)}\int_0^x g_*(G_i-\overline G_i)\dd x .
+\]
+For $Y_i=(Lg_*/s)(l_i+G_i-2t_i)$ we have $\kappa_i=\partial_i^*\kappa=\int_0^{\pi/2}Y_i\dd x/\pi$. We also enclose $\kappa_i$ by differentiating \eqref{polar}, using $2s(1-t),2st$ for $\partial_i^*s$ and $l_i-1$ for $\partial_i^*\log\sqrt{D_0^*}$. Write
+\begin{align*}
+ R_i&=t_i+(B-X)\sqrt{t(1-t)}\,x_i/s,\\
+ F_i&=\int_0^x (Y_i-\pi\kappa_i w)\dd x+(Lg_*/s)x_i .
+\end{align*}
+These are the derivatives of $\log r$ and $\ph-\kappa\theta$ at fixed $\theta$. Thus $(\alpha_O,\beta_O)=(R_b,F_b)$ and $(\alpha_N,\beta_N)=v(R_b,F_b)-(R_a,F_a)$. The primitives in these formulas vanish at both ends. Each partial panel uses a length fraction in $[0,1]$, intersecting the integrals from the two ends. The combination for N is taken before the final absolute value. Store maxima of $g_*$ and the four absolute derivatives on 32 equal sectors in $t$ using every intersecting angular panel.
+
+\paragraph{Bounds at a radial endpoint.}
+Small $a/b$ can impair direct differentiation. With $o_i=\sup G_i-\inf G_i$ and $g_{\rm rel}=\sup g_*/g_0$ we have
+\[
+ |x_i|\le x o_i,\quad x\pa_x\log r\le1,\quad x\pa_x u\le\pi/2,
+ \qquad |R_i|\le1+o_i .
+\]
+Indeed $g_*$ increases with $x$, $x\cot x\le1$ and $s\ge ab\sin x$. For the latter, $s/(ab)=(a/b)\cos^2x+(b/a)\sin^2 x$, whose minimum over $b/a\ge1$ is $\sin(2x)$ below $\pi/4$ and one above. Use $\sin x\ge2x/\pi$. Also $|\partial_i^* u|\le 1/2$ at fixed $x$.
+
+For $i=b$ use \eqref{polar}. At fixed $u$, $0\le\partial_b^*\log g_*\le\sup G_b$, since $2st\le2Bt$. The log derivative of $g_*/g_0$ is bounded in magnitude by $D_b=\max(\sup G_b,1-l_b)$. For any primitive minus a fraction in $[0,1]$ of its total, the integral of the absolute integrand bounds the difference. Applying this to the differentiated integral gives
+\[
+ |F_b|\le g_{\rm rel}(1/2+\pi o_b/2)+\pi\kappa D_b .
+\]
+
+For $i=a$ we use the regular formula \eqref{reg} instead. The simplex formulas and \eqref{logH} imply at fixed $x$
+\[
+ -4X\le\partial_a^*\log m\le0,\qquad
+ G_a,\ \partial_a^*\log g_0\in[0,X],\qquad
+ 1-4X\le\partial_a^*\log(abF)\le1+2X .
+\]
+Indeed the derivative of the simplex argument is between 0 and $2X$ for $m$ and for the second differences. The log derivative of $g_*^2/(1+g_*/g_0)$ is a nonnegative combination of $G_a$ and $\partial_a^*\log g_0$ with coefficients summing to two. Consequently
+\[
+ |F_a|\le \tfrac12+\pi(\kappa-\tfrac12)\max(|1-4X|,1+2X)
+              +g_{\rm rel}\pi o_a/2 .
+\]
+These caps alone suffice for derivative enclosures on the first strip. Elsewhere take the minimum with direct bounds. For N the triangle inequality costs $v$ times the $b$ cap plus the $a$ cap.
+
+\subsection{Sharper local rate on energy slices}
+Use three lower bounds on $\eta/(abg)$ where available. The first uses \eqref{rateN} and Appendix~\ref{app}. Refine the curvature bounds on the actual radial range. Bracket $c_0\in[X,B]$ by $W'(c_0)=-2h$ on a radius mesh of step $1/32$. For each possible centre tile bound $-F_c''/2$ and $g_c''/2$ separately on each side, including the entire centre tile on both sides. Use the same moment recurrences as in Appendix~\ref{app} with dyadic tiles subdivided as needed down to $1/4096$ and direct derivative hulls for $|s-c_0|<0.02$. Here the additional $H''$ data use the profile recurrences at the grid points, with the central integral bounds up to radius $1/8$. If a tile is skipped, zero and $-1$ are valid lower bounds on its occupied part by the global tests. Each half contributes equally to the integral of $\sin^2\vartheta$. Averaging its two minima and then minimizing over possible centre tiles gives lower bounds $d_1,d_2$ for $\Delta_L/\pi$ and $-T_L/(\pi L)$. Retain the global bounds as well. For an upper bound $d_+$ on $d/j$ use
+\[
+ \frac{P}{\sqrt{D_0^*}}
+ \left(\frac{d_1}{2d_+}+\frac{\pi L d_2}{T}\right).
+\]
+The comparison is needed only for positive $d$. In the computed mesh the denominator upper bounds are positive even on boxes where a given index cannot contribute.
+
+Second, away from the axes and the diagonal the same rate equals
+\[
+ \frac{(\kappa_a-v\kappa_b)/(d/j)+v\overline G_b-\overline G_a}{abg}.
+\]
+Both numerator contributions are nonnegative by \eqref{tw}. Finally if $a\le5/16$ and the lower apocentre is positive, \eqref{reg} and the radial endpoint estimate give
+\[
+ \frac{\kappa_a}{ab}\ge(1-4X)\frac{\av F}{2},\qquad
+ \frac{v\kappa_b}{ab}=\frac{aP}{bU}\,2\kappa p_K .
+\]
+When their lower difference is positive, divide by $d_+$ and use $g\le1$. This bound for the rate avoids division of two nearly vanishing intervals. Only the reciprocal of a strictly positive lower bound is used for $b_N$.
+
+\subsection{Coarea bounds on a radial cell}
+Take cells of length $8/4096$ in $r$ through the upper endpoint of $R$, numbering 3532 and 4883. Group four successive cells by taking the larger coefficient separately for each term and extend the last group by zero beyond the mesh. At a given cell keep only boxes possibly meeting $a\le r\le b$. For $s$ in that cell bound $t=(s-X)/(B-X)$ by monotonicity in $s,X,B$, using zero or one if a turning endpoint can meet the cell. Use maxima over the intersecting sectors. In particular the time-density maximum uses only the relevant sectors.
+
+Write $X_\pm,B_\pm$ for box endpoints. The unweighted factors for integrating \eqref{coarea} in the two coordinates are
+\begin{align*}
+ I_X(s)&=2\{\sqrt{(s-X_-)_+}-\sqrt{(s-X_+)_+}\},\\
+ I_B(s)&=2\{\sqrt{(B_+-s)_+}-\sqrt{(B_--s)_+}\}.
+\end{align*}
+Their maxima on the $s$ cell use $X_+$ and $B_-$ clamped into that cell. Charge a common upper bound on $c r P U g_*/2$. For the ordinary integrands use $h^q I_X I_B$ with separate upper endpoints. The following rules remove the remaining singularities.
+
+\begin{itemize}[leftmargin=1.3em]
+\item Carry $B-X$ into each price. In \eqref{cO} use $(B-X)/B=g\le1-X_-/B_+$. At $B_-=0$ the current term of $(B-X)O$ is bounded by $b_O$, and later terms by the upper gap times their suffix maximum.
+\item For N, $(B-X)/(abg)=b/a$. Keep $1/a$ with $I_X$ when $X_-=0$. If $r_-$ is the lower radius and $a_+=\sqrt{X_+}$, the replacement is at most
+\[
+ 2\arcsin(\min(1,a_+/r))\le\pi\min(1,a_+/r_-),
+\]
+using $\pi$ at zero. For a positive lower pericentre divide by that lower endpoint.
+\item When the surface may meet a box, bound the maximum in \eqref{choiceO} by $C_O O/4+Z/h$. The surface term uses $h^{q-1}I_B$. For $q=1$ this is $I_B$. For $q=1/2$ put $\widehat B=\min(B_*(X),B_+)$ with $B_*$ the squared surface apocentre. Integrate $-h_B=U/2$ up to $\widehat B$ within the box to get $h\ge U_-(\widehat B-B)/2$ with $U_-$ the box lower bound. The remaining integral of $1/\sqrt{(\widehat B-B)(B-s)}$ is at most $\pi$, and also at most $2\sqrt{(B_+-B_-)/(B_--s_+)}$ when $B_->s_+$. Multiply by $\sqrt{2/U_-}$. For strictly positive $h_-$ one can instead use the ordinary maximum evaluated with $h_-$.
+\end{itemize}
+
+On regular terms take the maximum of the two classes after capping by the band excess. Singular terms can be added separately to that maximum. In particular on the first strip one can discard the N singular term if its regular excess cap is already covered, or use that cap in the maximum if it lies below the singular majorant even at $a_+$. All replacements give upper bounds. Activation decisions use lower bounds on the thresholds before multiplication by $B-X$, with the actual bin envelope bounded below by the current box value.
+
+\subsection{Arithmetic and verification}
+The profile balls, including the trigonometric knots, are exported as binary64 endpoint pairs and each containment is checked back in Arb. The binary part assumes IEEE binary64, round to nearest, gradual underflow and correctly rounded elementary operations including square root. Contraction and fast math are disabled. Elementary interval results are widened in the appropriate direction by $2^{-51}|x|+2^{-280}$ after rounding, which covers the operation, padding and final addition. Mesh coordinates, their squares and differences on the dyadic grid are exact. The sentinel $10^{60}$ for an infinite excess disables finite capping and never serves as a numerical upper bound on an unbounded quantity. Runtime checks are active under \file{-DNDEBUG} and Python optimization.
+
+Only the last nonnegative products and sums in the radial loop are accumulated without individual padding. Twelve partial arrays have a fixed assignment of strips, with at most 401878 contributing boxes to a cell. After the last directed inputs the dot products involve at most five ordinary products and six additions per box on a dependency path. With $u=2^{-53}$ and $m\le5\cdot10^6$, $(1-u)^{-m}<1+2^{-27}$. Subnormal absolute errors in these final products and additions are covered by $2^{-200}$, since each product is followed only by additions. The reduction of the arrays is upward widened. The guard precedes upward rounding to units of $2^{-32}$. Invalid operations, division by zero and overflow are checked in the workers and the main program.
+
+The finite comparison stores all coefficients by absolute angular order. For each degree use the weights from \eqref{mom} doubled for nonzero absolute orders. A floating proposal for $z_i$ is rounded to units of $2^{-32}$ and accepted only by \eqref{radtest}. Each precision checks the weighted sums and endpoints in Arb. An independent integer calculation uses denominator $1000\cdot4^\ell\cdot2^{32}$ for $e,Q,z_i$. It checks the two angular identities, all band and strip counts, the tail interfaces, both endpoints on each of 374392 and 517704 radial intervals, and the direct infinite comparison. The two precision runs agree exactly on the integers. This second calculation shares the interval exports.
+
+\paragraph{Controls and provenance.}
+Ball checks recompute chords and integrate in the polar angle on 80 orbits in 40 boxes at each precision. At 64 angles a further integration differentiates the direct time and azimuth primitives and checks the four fixed-time derivative bounds. These checks share the profile solver. They do not replace the interval cover. As a positive control on $[1,2]$, put $a=x^2-w^2$, $b=x-3/2$ and $\alpha=(7/3-w^2)^{-1}$. The operator $x^2-\alpha(a\otimes a+b\otimes b)$ has the constant eigenfunction at $w^2$ for $w=5/4,4/3$ by direct integration. The suite also tests wrong sign, strength, moment and deliberately corrupted production ledgers.
+
+The local studies of dipole and quadrupole exclusion supplied profile and action routines, orbit geometry and portions of the exposition. This package reruns its own inputs. It uses no predecessor numerical certificate. The offline reproduction guide and file map are in \file{verify/AUDIT.md}.

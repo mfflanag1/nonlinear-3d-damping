@@ -1,0 +1,58 @@
+\section{The finite cover}\label{finite}
+\subsection{The static comparison}
+Let $m_*=p y_+^{p-1}$. The right side of the first bound in \eqref{static} is at most $9/20$ in degree two. Here is the comparison checked in \file{sturm.py}. In $\xi=\log r$ the field $v=\sqrt r\,\psi$ has energy $\int (|v'|^2+25|v|^2/4)\dd\xi$ including the vacuum. An upper step function $M$ for $r^2m_*$ uses the right radius and left density derivative in each log step of length $1/512$ starting at $r=1/16$. Use $p/256$ earlier and zero after the first step reaching the exterior. Propagate the initially positive solution decaying at the left of
+\[
+ v''=(25/4-20M/9)v .
+\]
+On each step of length $d$ and constant coefficient $g$ the transfer matrix has diagonal entries $\cosh(d\sqrt g)$ and off-diagonal entries $\sinh(d\sqrt g)/\sqrt g$ and $g$ times this quantity, with trigonometric continuation. All endpoint signs are positive, $d^2|g|<1$ precludes two zeros, and $v'+5v/2>0$ at the last endpoint excludes a vacuum zero. Dividing a compactly supported trial function by this positive solution and integrating by parts gives nonnegativity of $-\pa_\xi^2+25/4-20M/9$, as required.
+
+\paragraph{Additional zeros.}
+For $3/16\le\omega\le9/8$ we sharpen the static test using the first four regular harmonics $(0,2),(1,0),(2,-2),(1,2)$. At pericentres $a=i/8<C$, $i\ge1$, take a row only with a strictly positive energy depth and strict frequency brackets for the whole cell. Bisection with one-sided tests at dyadic apocentres encloses the possible poles. For $2\sqrt{A(C)}<\omega<2/\sqrt3$ there is also a circular constraint $\psi(r_\omega)=0$ where $4A(r_\omega)=\omega^2$. Approach $r_\omega$ by smaller pericentres with circular frequency greater than $\omega$. At outer radius slightly larger than $r_\omega$ the frequency is smaller by \eqref{mon} and continuity. There are interior resonances converging to the circle, where the $(0,2)$ coefficient is evaluation. The program again uses strict brackets for the whole cell. It never infers a trace from contact with $h=0$ alone.
+
+\paragraph{The full static kernel.}
+In the field coordinate of \eqref{wave}, the majorant has kernel
+\[
+ \frac{J(\min(t,s))}{t^3s^3},\qquad J(x)=\int_0^x r^6m_*(r)\dd r .
+\]
+Use $d_0=1/128$, $N=\lfloor R/d_0\rfloor$, shells $I_i=[id_0,(i+1)d_0)$ for $1\le i<N$ and $I_N=[Nd_0,\infty)$. Let $\delta_i=\int_{I_i}t^{-6}\dd t$ and take the orthonormal shell functions $\mathbf1_{I_i}t^{-3}/\sqrt{\delta_i}$. In this basis a numerical calculation proposes sixteen columns $U_j$. To subtract $\sum U_j\otimes U_j$ from the kernel, bound its squared Hilbert--Schmidt error on $I_i\times I_l$, $i\le l$, by the squared maximum modulus of
+\[
+ \sqrt{\delta_i\delta_l}\,[J(id_0),J((i+1)d_0)]-\sum_{j=1}^{16}U_{ij}U_{lj}.
+\]
+Count off-diagonal cells twice. The last upper value is valid through infinity. On the omitted region $\min(t,s)<d_0$ use $J(t)\le4t^7/7$ and integrate first in the larger variable. This adds at most $8d_0^4/245$. The resulting Hilbert--Schmidt norm bounds $\epsilon_0$ are below $0.02341,0.02573$.
+
+Let $Y_e$ be the representatives of the verified traces, including $r_\omega^2\mathbf1_{t\ge r_\omega}/t^3$ for the circle when used. Their shell multipliers in the above normalization are enclosed pointwise, e.g.\ by $\sqrt{\delta_i}$ times the range of $J_f$ on the shell. All vanish below $d_0$. For any proposed real matrix $O$ and coefficients $b_{ie}$ put
+\[
+ X_i=\sum_j O_{ij}U_j-\sum_e b_{ie}Y_e .
+\]
+Verify $\|O^\top O-I\|_\infty\le\eta<1$ in maximum absolute row sum. If $G_{ij}\ge|\langle X_i,X_j\rangle|$ and $z>0$ componentwise, then the static test is
+\begin{equation}\label{gram}
+ S=\epsilon_0+(1-\eta)^{-1}\max_i (Gz)_i/z_i .
+\end{equation}
+Indeed the vector of $X_i$ tests on an eigenfield is just the rotation of the $U_j$ tests. Its squared norm is bounded by the Gram norm, hence by the displayed weighted row sum. Compute inner products by summing signed interval products in the probability measures $t^{-6}\dd t/\delta_i$ before taking absolute values. This covers variation inside each shell. A regularized fit, plane rotations and power iteration only select trial numbers. The bound applies to arbitrary unit eigenfields.
+
+\subsection{Positive excess and panel enumeration}
+For $\omega\le9/8$ use $\beta=9/8,\ \tau=0$ and pay $\beta S$, with $S=9/20$ through $3/16$ and \eqref{gram} above. For $9/8\le\omega\le2$ take $\beta=0,\ \tau=1/4$ and pay $\tau$ by kinetic Parseval. After this payment we need only
+\[
+ \sum_{n,j}\gamma_j\int_{\nu>\omega}
+       [D_\omega+1-\beta-\tau\nu^2]_+ E_f\,\dd\mu' .
+\]
+The slow term was bounded with no subtraction in Section~\ref{slow} and vanishes above its maximum. On each regular box let $o$ bound $1-\beta-\tau\nu^2$ above. Use the lesser of $[D+o]_+\mathcal A$ for any finite direct bound $D$ on $D_\omega$, and a displacement bound on $D_\omega E_f$ plus $[o]_+\mathcal A$. The latter uses
+\[
+ \frac{(Q+C_1\sqrt{\delta_{\max}})^2}{2p_*}
+\]
+or \eqref{absorb} at zero lower $b$. For the latter multiply by $B-X$ first, use $P,U\le1/3$ and bound $BC_1$ by \eqref{C}, with $B$ at the starting point. For terminal estimates integrate \eqref{surf} with the same additive rule. A direct estimate can also use the gap in squared radius in \eqref{mult}. If the excess is already nonpositive at an orbit, it vanishes at all preceding, higher frequency orbits.
+
+For each harmonic at each fixed pericentre the pole is unique when present. For each possible pole panel sum the preceding apocentre panels, including the containing panel, then maximize these sums over poles consistent with the frequency cell. Include a separate terminal sum whenever the frequency can be at or below the surface value, using the largest upper frequency on a panel meeting $h=0$. Only after this maximum do we add the different strips and harmonics. In the mesh of \file{ordinary.cpp} the two widths in radial knots are $64,32$. Every strip starts at its lower pericentre, and \emph{both} intersecting panels at the diagonal are enumerated whenever occupied. This gives $468$ and $625$ diagonal panels, including the truncated final strips. There is no restriction to the first panel for circular contact. No continuation above the circular frequency is needed in this positive test.
+
+For the static test excess vanishes at $\nu\ge3\omega$, and for the kinetic test at $\nu^2\ge\omega^2+4$. In groups $r=0,1,\ldots$ the three pairs are $(r,2),(r+1,0),(r+2,-2)$. All satisfy $\nu\ge r\Om$. The first 29 and 24 groups suffice on the two ranges respectively. The excess mesh is $1/256$. We intersect it with the finer meshes of the slow estimate or static trace test.
+
+\subsection{Frequency integration from 2 to 64}
+Take $\tau=1/8$, $\beta=0$. For a cell $[l,h_1]$ change variables along each strip to $s_*=\nu^2/\omega^2-1$. Since $|\dd s_*/\dd B|=2(1+s_*)p_\nu$, the positive excess after kinetic payment, before the angular weight and $\dd a$, is at most
+\begin{equation}\label{far}
+ \frac12\int_0^{1/\tau_0}
+ (1/s_*-\tau_0)\,\frac{cTh^q(B-X)PU E_f}{p_\nu}\dd s_*,
+ \qquad 0<\tau_0\le l^2/8 .
+\end{equation}
+Use zero outside the realized range and round $\tau_0$ down. Groups with $0.12r>65$ are free. The first 16 groups use \eqref{wave} through lower frequency 12. We can always take the minimum of \eqref{third}, the basic integration by parts bound in \eqref{first} and $\av_w(a/r)/5$, with $\av_w$ indicating time average.
+
+Start at a binary $\epsilon$ near $0.067/l^2$. On $[u,v]\subset[\epsilon,1/\tau_0]$ take the supremum of the second factor of \eqref{far} over boxes possibly meeting $[l\sqrt{1+u},h_1\sqrt{1+v}]$ and multiply by $\log(v/u)-\tau_0(v-u)$. Steps grow by a factor near $9/8$. The code rounds the last endpoint up to a number $c$ and decreases $\tau_0$ further to at most $1/c$. The resulting integrand is nonnegative throughout the extended integration range, and the actual positive part vanishes beyond it. On $0<s_*\le\epsilon$, a true pole implies $\delta\le s_* /(2p_*)$. Bound $E_f/s_*$ by the same displacement estimate with $\delta_{\max}=\epsilon/(2p_*)$, or by absorption. The path stays in the strip portion meeting $[l,h_1\sqrt{1+\epsilon}]$. In the terminal case \eqref{surf} gives $h^q/s_*\le (4p_0)^{-q}s_*^{q-1}$. Thus if the two bounds before the factor $1/2$ are $L_1$ and $L_2s_*^{q-1}$ on each box, take the maximum of $L_1\epsilon+L_2\epsilon^q/q$. Each term is nonnegative and the alternative is fixed for the strip at fixed $a,\omega$. This proves the finite estimates in the table.

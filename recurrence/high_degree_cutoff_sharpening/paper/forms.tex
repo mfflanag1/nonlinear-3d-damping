@@ -1,0 +1,80 @@
+\section{Summing the harmonics and testing the radial form}\label{sec:forms}
+\subsection{A single angular average for each direction}
+For fixed absolute order $j_0$ and frequency band, let $E_*$ dominate $\min(D_\omega,K)$ over all contributing signed indices in either class. For each direction $i=O,N$ use $c_i$ from \eqref{cO}, \eqref{cN}, setting it to zero when that class has no possible active index. All three bounds are common to both signs of $j$. Define
+\[
+ \alpha_i=\partial_z\log r\big|_\theta,\qquad
+ \beta_i=\partial_z(\ph-\kappa\theta)\big|_\theta ,
+\]
+using the ray for class $i$. Differentiating at fixed time angle gives the $n$th Fourier coefficient of
+\[
+ e^{ij(\ph-\kappa\theta)}
+   \{\alpha_i r\psi'(r)+ij\beta_i\psi(r)\}.
+\]
+For the purpose of Parseval use each of the two derivatives on the entire sequence, including indices assigned to the other class. The two derivative costs are added. The undifferentiated cost uses their common maximum since each index is assigned once. Reflection in the radial angle makes $\alpha_i$ even and $\beta_i$ odd, cancelling the mixed term even for complex fields.
+
+More explicitly, for each cost we may reflect the contributing index set by $(n,j)\mapsto(-n,-j)$ at a given orbit. The sets are disjoint by positivity of $\nu$. The squared coefficients, including each differentiated sequence separately, agree on opposite indices. Extending the doubled sum to all indices and dividing by two gives
+\begin{align}
+ K_\omega[\psi]\le\frac12\sum_j\gamma_j\int \dd\mu
+ \int_0^{\pi/2} w(x)\bigg[
+  &\left(1+E_*+j^2\sum_{i=O,N} c_i\beta_i^2\right)|\psi(r)|^2\nonumber\\
+  &+\left(\sum_{i=O,N} c_i\alpha_i^2\right)r^2|\psi'(r)|^2\bigg]\dd x .\label{par}
+\end{align}
+Here $E_*,c_i$ can depend on $j_0$ and the orbit. Equivalently one can first sum finitely many nonnegative costs and then pass to the limit. No derivative of a cutoff or of a moving index set occurs.
+
+\subsection{Frequency bands and active indices}
+For a closed band $[u,v]$, $u\ge0$, take only $\omega>0$. On each box a frequency enclosed by $[\nu_-,\nu_+]$ gives the excess upper bound
+\[
+ D^+=
+ \begin{cases}
+ 0&\nu_+\le u,\\
+ v^2/((\nu_--v)(\nu_-+v))&\nu_->v,\\
+ +\infty&\text{otherwise}.
+ \end{cases}
+\]
+For the O sequences it suffices to find the first interval with upper endpoint above $u$ for each sign. Start at $-m_{j_0}$ for $j>0$ and at 1 for $j\le0$. Earlier terms cannot contribute and all later frequencies are larger on each orbit. The loop has a checked stopping bound. For N take the maximum over $m_j<-n<j$. This permits a separate threshold for the negative radial indices without a multiplicity penalty. In each class a box lower bound on $K$ at least that maximum of $D^+$ removes the derivative. Otherwise retain it, and in either case bound the undifferentiated excess by the smaller of the two upper bounds. For $j=0$ the O plan with $\delta=0$ suffices and N is empty.
+
+\begin{center}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Degrees & Frequency coverage & Subintervals & $C_O$ & $C_N$\\
+\midrule
+3 & $[0,3/4]$ &192& $5/4$ &2\\
+3 & $[3/4,\infty)$ &1& $3/4$ &8\\
+4 to 10 & $[0,2]$ &32& $5/2$ & $7/2$\\
+4 to 10 & $[2,\infty)$ &1&3&8\\
+$\ge 11$ & $(0,\infty)$ &1&5&8\\
+\bottomrule
+\end{tabular}
+\end{center}
+Finite intervals are subdivided equally. In the two finite-degree tails we check that every N index lies at or below the left edge and always charge O. The infinite-degree calculation retains both derivatives everywhere and uses the two uncapped thresholds. Thus the only $j$ dependence in \eqref{par} is $j^2$, replaced by $\Lambda/2$ after summation by \eqref{mom}.
+
+\subsection{Integration at a given radius}
+Using \eqref{jac}, $w=2g_*/T$ and $\dd x=r\dd r/\sqrt{(s-X)(B-s)}$ gives
+\begin{equation}\label{coarea}
+ \tfrac12\dd\mu\, w\dd x
+  =\frac{c}{2}h^q r P U g_*
+      \frac{(B-X)\dd X\dd B\dd r}{\sqrt{(s-X)(B-s)}} ,
+      \qquad X<s=r^2<B .
+\end{equation}
+Integrate the coefficients in \eqref{par} with this density and the weights $\gamma_j$ at each $r$. Denote the respective upper bounds multiplying $r^2|\psi'|^2$ and $|\psi|^2$ by $\mathcal A$ and $\mathcal B$. The construction in Appendix~\ref{sec:num} includes the singular factors at $a=0$ and $h=0$. Outside the star one may extend the nonnegative upper bounds to the end of the last cell.
+
+For $\ell\ge11$ the coefficient $\mathcal A$ is common to all degrees. Before upward rounding, the upper bound for $\mathcal B$ on each fine cell is a sum of a nonnegative constant and a nonnegative multiple of $\Lambda$. Hence its ratio to $\Lambda$ is largest at $\Lambda=132$. The two rows of uniform data (one per star) verify $\mathcal A<\tau$ and $\mathcal B(132)<132\tau$ everywhere. This proves the required comparison in the infinite range.
+
+\subsection{Finite comparison by a radial square}
+For $\ell=3,\ldots,10$ put $e=\tau-\mathcal A$ and $Q=\tau\Lambda-\mathcal B$, piecewise constant. The radial cells have length $1/128$, with $R_*$ the last right endpoint. Each band has a continuous piecewise linear real witness $z(r)$ on these cells, unrelated to the ray parameter. We verify
+\begin{equation}\label{radtest}
+ e>0,\qquad e\{Q-(rz)'\}>z^2,\qquad z(R_*)>-\tau(\ell+1) .
+\end{equation}
+Indeed on writing $t=128r$ on $[i,i+1]$ with $z_i=z(i/128)$, the second test is
+\[
+ e\{Q-z(t/128)-t(z_{i+1}-z_i)\}-z(t/128)^2>0.
+\]
+It is concave in $t$, so both endpoints with the current cell data suffice. The identity
+\begin{align*}
+ e r^2|\psi'|^2+Q|\psi|^2
+ &=e|r\psi'-z\psi/e|^2+
+ \{Q-z^2/e-(rz)'\}|\psi|^2+(rz|\psi|^2)'
+\end{align*}
+then proves the comparison upon integration. There are no interface terms. The limit of $r|\psi|^2$ at zero exists by integrability of its derivative and vanishes since $\psi\in L^2(\dd r)$. The outer term combines with the exterior energy in \eqref{resp} using the last inequality of \eqref{radtest}.
+
+All radii and all bands therefore give $K_\omega[\psi]\le\tau\D_\ell[\psi]$. Equation \eqref{resp} forces $\psi=0$ and the homogeneous phase equation forces the perturbation to vanish. This proves Theorem~\ref{main} subject to the finite checks detailed below.

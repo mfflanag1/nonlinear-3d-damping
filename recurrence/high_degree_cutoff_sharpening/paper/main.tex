@@ -1,0 +1,118 @@
+\documentclass[11pt,letterpaper]{article}
+\ifdefined\pdftrailerid
+  \edef\hashfiles{\pdfmdfivesum file{paper/main.tex}\pdfmdfivesum file{paper/orbits.tex}\pdfmdfivesum file{paper/response.tex}\pdfmdfivesum file{paper/rays.tex}\pdfmdfivesum file{paper/forms.tex}\pdfmdfivesum file{paper/profile.tex}\pdfmdfivesum file{paper/appendix.tex}\pdfmdfivesum file{paper/intervals.tex}}
+  \edef\hashfiles{\hashfiles\pdfmdfivesum file{paper/figure.tex}}
+  \edef\draftID{\pdfmdfivesum{\hashfiles}}
+  \pdftrailerid{[<\draftID> <\draftID>]}
+\fi
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,enumitem,xcolor,tikz}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{174F56}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Angular degrees three and higher},
+ pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Angular degrees three and higher}}
+\fancyhead[R]{\small 17 December 2026}
+\fancyfoot[C]{\thepage}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]\raggedbottom
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\wt}{\mathfrak w}
+\newcommand{\ph}{\varphi}
+\newcommand{\Om}{\Omega}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\nn}[1]{\left\|#1\right\|}
+\newcommand{\pa}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\begin{document}
+\newcommand{\av}{\mathop{\rm av}}
+\newcommand{\D}{\mathcal D}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{ink}\textsc{Gravitational Vlasov--Poisson \quad / \quad Real point spectrum}}\\[10pt]
+{\LARGE\bfseries Angular degrees three and higher}\\[6pt]
+{\large A frequency-uniform exclusion for two gravitational polytropes}\\[5pt]
+{\small Computer-assisted research draft \quad $\cdot$ \quad 17 December 2026}
+\end{center}
+\begin{abstract}
+We give a computer-assisted exclusion of positive real eigenfrequencies in every angular degree $\ell\ge3$ for two isotropic Lane--Emden stars. A weighted square completion controls a resonant denominator where it exceeds a moving threshold. Two choices of orbit coordinate suffice for all radial harmonics. Parseval then reduces the comparison to a local radial energy. A single estimate works for $\ell\ge11$. For degrees three through ten we certify scalar differential inequalities on closed frequency bands, including the half-line above each finite grid. In degree three the radial derivative term is essential to the comparison.
+\end{abstract}
+
+\section{Result and normalization}
+Put $p=k+3/2$, $E=|v|^2/2-y(|x|)$, $G=c_*(-E)_+^k$, $\wt=-G'(E)$ and $D=v\cdot\nabla_x+\nabla y\cdot\nabla_v$. In the units of the numerical ledger,
+\[
+ \rho=4\pi\int G\dd v=y_+^p,\qquad y''+2y'/r=-\rho,\qquad y(0)=1,\quad y'(0)=0 .
+\]
+There is no central mass. With $R$ the first zero of $y$, let $A=-y'/r$ and use the exterior vacuum continuation. We consider the equations
+\begin{equation}\label{sys}
+ (D-i\omega)g=-\wt D\Psi,\qquad \Delta_x\Psi=4\pi\int g\dd v,
+ \quad g\in L^2(E<0,\dd x\dd v/\wt),\quad \Psi\in\dot H^1(\R^3).
+\end{equation}
+Extend $g$ by zero off the occupied region. The equations may be taken weakly. If $\int G\dd v=y_+^p$ is the physical density convention, set $x_{\rm ledger}=\sqrt{4\pi}\,x_{\rm phys}$, $\omega_{\rm ledger}=\omega_{\rm phys}/\sqrt{4\pi}$, and divide $G,g,\wt$ by $4\pi$ to pass to the ledger. The all-frequency conclusions are invariant under this conversion.
+
+\begin{thm}\label{main}
+For $k=3/2$ and $2$, every real $\omega>0$ and every $\ell\ge3$, the only solution of \eqref{sys} in that degree is zero. The conclusion includes interior resonances and limiting frequencies of boundary orbits.
+\end{thm}
+Complex conjugation covers negative frequencies. This result concerns eigenmodes in the occupied region. It leaves zero frequency, singular phase measures, time decay and the lower degrees outside its scope. The numerical proof uses no lower-degree spectral result. In particular, its validity is independent of the status of any separate quadrupole calculation.
+
+\paragraph{How the cutoff changes.}
+An earlier local calculation gave a sufficient threshold $2^{19}$. Here the infinite-degree argument begins at 11. The finite part has eight degrees per model and no uncovered band. Thus 3 is a sufficient cutoff for the combined argument. We make no claim about optimality of the infinite-degree estimate.
+\newpage
+\subsection*{Where the gain occurs}
+The two main losses in a count of near poles are the use of a worst orbit on a whole energy slice and an extra charge for each radial index. Instead we move in the direction of decreasing frequency until we reach a resonance or a boundary. We pay for a derivative only on the part of a ray where the singular excess exceeds a threshold. This allows one to sum squared Fourier coefficients before estimating the orbit integrals.
+
+A further gain comes from keeping the observation radius. High local costs at special turning points can be paid for by radial field energy. Write $\Lambda=\ell(\ell+1)$ and $\mathcal D_\ell$ for the squared field norm. The comparison has the form
+\[
+ K_\omega[\psi]\le\int_0^{R_*} \{\mathcal A(r) r^2|\psi'|^2+
+       \mathcal B(r)|\psi|^2\}\dd r\le\tau\mathcal D_\ell[\psi],
+ \qquad \tau=999/1000 ,
+\]
+where $R_*\ge R$ is a mesh endpoint. An eigenfield requires equality of the response $K_\omega$ with $\mathcal D_\ell$. The table gives separate upper bounds on the two coefficients over all radii and all bands. The last row uses $\Lambda=132$ and scales as explained in Section~\ref{sec:forms}.
+\begin{center}
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+& &\multicolumn{2}{c}{$k=3/2$}&\multicolumn{2}{c}{$k=2$}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+$\ell$ & Bands & $\mathcal A$ & $\mathcal B$ & $\mathcal A$ & $\mathcal B$\\
+\midrule
+3 &193&0.61270&16.897&0.58779&15.468\\
+4 &33&0.48528&17.704&0.46305&14.741\\
+5 &33&0.46459&24.474&0.44528&22.276\\
+6 &33&0.47775&29.206&0.45637&27.216\\
+7 &33&0.50180&29.144&0.47837&26.181\\
+8 &33&0.49638&37.524&0.47183&33.331\\
+9 &33&0.52933&43.039&0.49046&40.866\\
+10&33&0.52762&47.384&0.48736&44.084\\
+\midrule
+$\ge11$ &1&0.75955&119.174&0.79342&118.600\\
+\bottomrule
+\end{tabular}
+\end{center}
+In degree three a pointwise comparison with $\tau\Lambda$ fails on these upper coefficients for each model. The proof checks a continuous piecewise linear multiplier instead. The least multiplier values exceed $-2.459$ and $-0.866$, respectively. Only the outer endpoint is subject to the exterior condition.
+
+\paragraph{Verification.}
+The profile and action tests, orbit cover and final comparison are included in the package. Arb at 160 and 224 bits supplies the profile data and checks the last inequalities. The intermediate pass uses outward binary64 bounds. An integer verifier checks the same exported coefficients and every multiplier on both sides of each interface. The proof depends on the analytic inequalities and their interval implementation. Independent orbit samples and deliberate failures are diagnostics. The package awaits independent review.
+
+\begin{center}
+\input{paper/figure.tex}
+\end{center}
+\noindent\textbf{Degree three.} Each curve uses the band attaining the least multiplier for that star, \textcolor{ink}{$[109,110]/256$ for $k=3/2$} and \textcolor{orange!72!red}{$[112,113]/256$ for $k=2$}. The dashed line marks $12\tau$. Where $\mathcal B$ exceeds it, $rz$ must decrease. The plots sample every fourth cell. The proof checks every cell.
+\newpage
+\input{paper/orbits.tex}
+\input{paper/response.tex}
+\input{paper/rays.tex}
+\input{paper/forms.tex}
+\input{paper/appendix.tex}
+\input{paper/intervals.tex}
+\end{document}

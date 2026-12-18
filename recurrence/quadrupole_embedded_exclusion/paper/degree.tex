@@ -1,0 +1,136 @@
+\section{An effective angular cutoff}\label{degree}
+Assume $\ell\ge2^{19}$, $0<\omega\le54\ell$ and put $x=\log\ell$. We use positive representatives pointwise in action space, with no truncation of the spherical harmonics. Write $g=1-X/B$ for the relative squared-radius gap in this section and $w_m=\max g_*/\av g_*$. The profile check gives $\sup r^2m_*<5$, hence the total static contribution is at most $5/\ell^2$ by the angular energy.
+
+\subsection{Localization of the evaluation kernel}
+Put $J=1.30+0.41x$. For any $n,j$ and a unit field,
+\begin{equation}\label{loc}
+ E_f\le \min\left(\frac1{2\ell},\frac{w_m^2 J}{\ell^2g}\right).
+\end{equation}
+The first bound follows from \eqref{hardy}. In the double Green integral, the radial ratio to power $\ell$ is bounded by
+$\exp[-\ell g|\sin^2 u-\sin^2 v|/2]$ for two arguments $u,v$ of the turning angle. This follows by integrating the derivative of $\log r$ with respect to $\sin^2u$. Importantly the bound holds also for two arguments of the \emph{polar} angle by applying the same argument to $1/r^2$ in \eqref{polar}.
+
+Here is a uniform estimate of the double average of this exponential with $m=\ell g/2$. Rescale the angles by dividing by $\pi/2$, then take their sum $s$ and absolute difference $t$. Reflection about sum one reduces the integral to
+\[
+ 2\int_0^1\!\int_0^s e^{-m\sin(\pi s/2)\sin(\pi t/2)}\dd t\dd s
+ \le 2\int_0^1\min\left(s,\frac{s}{m\sin^2(\pi s/2)}\right)\dd s
+ \le J/m .
+\]
+The first comparison uses concavity. For the second, $\sin z\ge z(1-z^2/6)$ with $z^2\le 5/2$ gives $1/\sin^2 z\le 1/z^2+4/5$. With $c_1=41/100>4/\pi^2$ split at $\sqrt{c_1/m}$ for $m>c_1$. The bound is $[c_1(1+\log(m/c_1))+4/5]/m\le J/m$ since $\log(50/41)<1/5$. For smaller $m$ use the unit bound. The remaining factor of the normalized Green kernel is at most $1/(2\ell)$, proving \eqref{loc}.
+
+\paragraph{A second estimate when $\nu>\omega$.}
+Write $v_*=\omega/\ell$. In the integration by parts giving \eqref{first} retain the phase in the term integrated against $\dd\ph/\pi$. Its density with respect to uniform polar average is $g_*/(2g_0)\le1.6$. Use the same double integral with this density in each variable to obtain
+\[
+ d\sqrt{E_f}\le \frac1\pi+\frac{1.6|j|\sqrt J}{\ell\sqrt g}.
+\]
+As $w_m\ge1$, $\Om\le2/\sqrt3$ and $J>6.6$, we may multiply the second bound in \eqref{loc} by
+$\alpha=\min(1,4/v_*^2)$. Indeed $(2/\sqrt3)(1.6+1/(\pi\sqrt{6.6}))<2$.
+
+\paragraph{Ledger constants.}
+For each turning box let $Y$ and $D$ be upper bounds for
+\[
+ \frac{cTh^qP U B w_m^2}{(35/32)p_T},
+ \qquad
+ \Delta B\ \sup p_T\left(\frac{54\sqrt2}{\inf\Om}+0.45\right),
+\]
+respectively, where the extrema are taken on the box and $\Delta B$ is its squared outer-radius width. Define $A_0=\sum\Delta a\,Y$, $A_1=\sum\Delta a\,YD$. Partition $[0,1]$ in $h$ into 256 equal intervals and take the mean $A_2$ of the box maxima of $cTh^q b\sqrt{D_0^*}\,\kappa w_m^2$ over boxes meeting each interval. Thus $A_2$ bounds the integral in $h$ of the supremum over angular momentum. The exported strip sums and maxima in \file{degree.cpp} give
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$k$ & $A_0$ below & $A_1$ below & $A_2$ below\\
+\midrule
+$3/2$ & 13436 & 10853 & 11.80\\
+$2$ & 14713 & 13040 & 13.58\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Ordinary harmonics at fixed pericentre}
+Take $j\le0$ or $n\ge0$ on the positive branch. With $s_*=\nu^2/\omega^2-1$, pay twice the static form for $s_*>1$. For $0<s_*\le1$ use the whole multiplier. Its product with $|\dd B|$ is $\dd s_*/(2p_\nu s_*)$. Fix $a,j,s_*$. On a $B$ panel the relevant integers are values of
+\[
+ n=\omega\sqrt{1+s_*}/\Om-j\kappa .
+\]
+Their number is at most $1+\ell D$, by the derivative bound \eqref{geo}, and each occurs at most once by \eqref{mon}. In fact the count is at most $1+\ell D'$ where $D'$ uses $v_*$ in place of $54$. Then $\alpha D'\le D/22$, improving to $D/34$ for $v_*\le6/5$. To check, the product $\alpha(v_*\sqrt2+0.45\Om)$ is largest at $v_*=2$, and one uses $\Om\le2/\sqrt3$ in the ratio. These comparisons refer to the actual derivative majorants, before any upward rounding.
+
+In the integral of \eqref{loc} with $\dd\mu'$ the factor $g$ cancels. We have $2p_\nu\ge(35/32)p_T$, improving to $2p_T$ for $j\le0$. By symmetry the average of the resulting factors is at most $(1+35/64)/2<0.78$. Thus for $\ell^{-4}\le s_*\le1$, after summing with $\gamma_j$, the cost is at most
+\begin{equation}\label{regcost}
+ R(z)=(A_0/\ell+z A_1)\,J\,4x/\ell,
+ \qquad
+ z=\begin{cases}1/43&v_*\le6/5,\\ 1/28&v_*>6/5 .\end{cases}
+\end{equation}
+Here $0.78/34<1/43$ and $0.78/22<1/28$. This counts intervals independently even at a panel boundary.
+
+For $0<s_*\le\ell^{-4}$, there are at most $614\ell$ possible $n$ for each $j$, since $0<d\le54\sqrt2\cdot8\ell$ and $|j|\le\ell$. On the path to a true pole $d$ has the same upper bound by $\nu\le\sqrt2\omega$ and $\Om>1/8$. In \eqref{disp} take $Q^2\le1/(2B)$ and $C_1\le260\sqrt\ell/B$ by \eqref{geo} and \eqref{C}, using the starting $B$ in the denominator. By \eqref{absorb} and $\delta\le125s_*$ this gives $BE_f\le400\delta\le50000 s_*$. For a terminal path $h\le(250/12)s_*$ by \eqref{surf}, so $h^q\le5\sqrt{s_*}$. With $B\le100$, $cTPU<30$ and $C<5$ the two alternatives together cost at most
+\[
+ 614\ell\cdot 5\cdot30\cdot125
+ \left(50000\ell^{-4}+\frac{500}{\ell}\ell^{-2}\right)
+ \le \frac{6\cdot10^{11}}{\ell^3}+\frac{6\cdot10^9}{\ell^2}.
+\]
+This last estimate is uniform in $j$.
+
+\subsection{Negative radial indices at fixed energy}
+The remaining terms have $j>0,n<0$, $0<d<j$, so they can contribute only for $\omega<(6/5)\ell$. Put $t=n-x_*$ with $x_*=\omega/\Om-j\kappa$. The multiplier is at most $1+j\kappa/(2t)$ for $t>0$. Pay $1+\ell/2$ times the static form for $t>1$ and the unit part for $0<t\le1$. We may combine this payment with the previous twice-static payment by using $2+\ell/2$ for the entire static form. For fixed $h$,
+\begin{equation}\label{xd}
+ -\pa_L x_*=\frac{j\Delta_L-\omega T_L}{2\pi}\ge j/64 .
+\end{equation}
+On any contributing slice $\omega/j<\kappa\Om\le\sqrt{A(c_0)}$ at a contributing point because both $\kappa$ and $\Om$ increase with $L$ to their circular values. Here $A(c_0)$ denotes $A$ at squared radius $c_0$. On the entire slice, therefore, the derivative in \eqref{xd} is at most $j(1+\sqrt{A(c_0)}L_c)/2\le j$, by \eqref{tw} and the profile check $sA<1$.
+
+\paragraph{Counting near the circular endpoint.}
+At given $h,j,t$, order the contributing integer solutions by increasing gap $g$, starting at index $k'=0$. Along the slice $g$ decreases with $L$ by the turning equations. Factor the radial polynomial at the squared circular radius $c_0$ to get
+\[
+ L_c^2-L^2=(c_0-X)(B-c_0)D_{c_0}^*
+ \le (B-X)^2D_0^*/4,\qquad
+ L_c^2-L^2\le L_c^2 g^2/(2-g)^2.
+\]
+For the last inequality use $L^2=XB D_0^*$. Since $k'\le j(L_c-L)$ by the upper derivative and $L_c<3$, for $g\le17/20$ we have
+\[
+ k'\le\frac{3jg^2}{(2-g)^2(1+2\sqrt{1-g}/(2-g))}
+ \le (36/25)jg^2.
+\]
+For larger $g$ use $k'\le j$. Thus $\sum_{k'\ge1}1/g\le (6/5)\sqrt j\sum_{i=1}^j i^{-1/2}\le(12/5)j$.
+
+\paragraph{Integrating the pole.}
+Call the first and last solutions extreme, counting a single solution just once. Use the first bound of \eqref{loc} on these at $t\ge\ell^{-8}$, and the second on all remaining solutions at $t\ge t_0=\ell^{-4}/64$. Since $\dd\mu'=2cTh^q(L/a)\dd h\,\dd L$, $L/a=b\sqrt{D_0^*}$, the singular factor $j\kappa/(2t)$ and \eqref{xd} cost together at most $64 A_2$ times the sum of the bounds for $E_f/w_m^2$ integrated against $\dd t/t$. Moreover
+\[
+ \sum_{j>0}\gamma_j\le1/2,\qquad
+ \sum_{j>0}\gamma_j j/\ell\le\frac12\sqrt{\frac{\ell+1}{2\ell}}<0.354.
+\]
+Indeed the equatorial addition formula gives $\sum\gamma_j e^{ijv}=P_\ell(\cos v)$ for the Legendre polynomial with $P_\ell(1)=1$. Twice differentiating at zero gives second moment $\ell(\ell+1)/2$, then use Cauchy--Schwarz. Hence the averaged cost is bounded by
+\begin{equation}\label{angcost}
+ A_*=\frac{64 A_2}{\ell}\left(4x+0.85J(4x+4.2)\right)
+\end{equation}
+since $(12/5)0.354<0.85$ and $\log64<4.2$.
+
+\paragraph{The innermost interval.}
+Let $L'$ be the momentum at the interior resonance on the slice, or zero if none is reached by decreasing $L$. Equation \eqref{xd} implies $L-L'\le64t/j$ even in the latter case. We show
+\begin{equation}\label{micro}
+ E_f\le 4.096\cdot10^6\,\ell\sqrt{(L-L')/L}.
+\end{equation}
+To see this, compare to a vanishing orbit coefficient at the resonance or at a circle. The circular coefficient is zero for $n\ne0$ because $\ph=\kappa\theta$. If the sum of the two absolute log-radius changes is $\eta$, then $E_f\le1000\ell\eta$. For $\eta>1$ this is immediate. Otherwise interpolate in the turning radii along the slice. At fixed turning angle or fixed polar argument in \eqref{polar} each moving squared node has log speed at most two per unit of log-radius travel. By \eqref{logH} and the simplex formula, the log derivatives of $g_*$ and $g_0$ in either increasing radius lie in $[0,2]$. Thus the log derivative of $w$ is at most two in modulus, the derivative of $\theta$ at most $\pi/2$, that of $\kappa$ at most two and that of $\ph$ at most $1.6+2\pi$, using $|\pa_{\log a}u|,|\pa_{\log b}u|\le1/2$. The derivative of the signed weight has modulus at most $20\ell w$. As $|d|\le j$ even on the comparison path and radius ratios are at most $e<3$, \eqref{hardy} gives
+\[
+ \sqrt{E_f}\le\sqrt{3\eta}+20\ell\sqrt{3/(2\ell)}\,\eta .
+\]
+Its square is bounded by $1000\ell\eta$.
+
+Write $r_0=(L-L')/L$. For $r_0\ge1/2$ use the direct bound. Otherwise if $g\le\sqrt{r_0}$, the circle costs $\eta=\log(b/a)=-\tfrac12\log(1-g)\le 2\sqrt{r_0}$. If $g>\sqrt{r_0}$, compare to the resonance. The moduli of $\dd\log L/\dd\log a$ and $\dd\log L/\dd\log b$ on this path are $gP/D_0^*$ and $gBU/(XD_0^*)$, respectively. They are at least $g_{\rm start}/1024$ since $H\ge A(R)/2$, $D_0^*\le1/3$. Hence $\eta\le4096r_0/g_{\rm start}$, proving \eqref{micro}.
+
+Near radial orbits the time average of $a/r$ is at most $2\sqrt{a/b}$. Indeed $g_*$ increases in $x$ while $a/r$ decreases, and $a/r\le\sqrt{a/(b\sin x)}$. Use $\sin x\ge 2x/\pi$ in the uniform average. Thus
+\[
+ (L/a) E_f\le\sqrt L/\ell,\qquad
+ (L/a) E_f\le 6\cdot10^7\ell\sqrt{t/L}
+\]
+by $D_0^*\le1/3$, \eqref{micro}, \eqref{xd} and $L/a\le\sqrt2$. Their geometric mean is bounded by $10^4t^{1/4}$. Using $cT<255$, \eqref{xd}, the two extreme indices and their angular weights, the integral for $0<t<\ell^{-8}$ costs at most $64\cdot255\cdot10^4\cdot4\ell^{-2}<7\cdot10^8\ell^{-2}$.
+
+For any nonextreme solution let $i\ge1$ be its index counting from the radial end. Then $jL\ge i$ by the upper derivative. For $t<t_0$ this ensures an interior pole and $r_0\le64t/(jL)<1/2$. The same logarithmic displacement argument, comparing directly to that pole, gives
+\[
+ (L/a) E_f\le 4\cdot10^8\ell t/(j Lg),\qquad
+ \sum_{\rm nonextreme}\frac1{j Lg}\le (6/5)\sqrt\ell(1+x)
+\]
+by $k'\ge1$. Integrating to $t_0$ and using the angular weight at most $1/2$ yields at most $6.2\cdot10^{10}(1+x)\ell^{-5/2}$, since the coefficient is bounded by $64\cdot255\cdot4\cdot10^8(6/5)/(64\cdot2)$.
+
+\subsection{Conclusion}
+Put $B_0=5(2+\ell/2)/\ell^2+6\cdot10^{11}/\ell^3+6\cdot10^9/\ell^2$. Above $(6/5)\ell$ the test is $B_0+R(1/28)$. Below or at this split it is
+\[
+ B_0+R(1/43)+A_*+
+ \frac{7\cdot10^8+6.2\cdot10^{10}(1+x)/700}{\ell^2}.
+\]
+Here $\sqrt\ell>700$. Every term decreases from $\ell=2^{19}$ on. Using $x\le13.3$ at this starting point, the two tests are below $0.288,0.754$ for $k=3/2$ and $0.341,0.872$ for $k=2$, respectively. Together with Corollary~\ref{cone} this proves Theorem~\ref{main}.

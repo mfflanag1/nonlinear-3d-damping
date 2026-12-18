@@ -1,0 +1,122 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs,enumitem,xcolor,tikz}
+\usepackage{newtxtext,newtxmath,microtype}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{174F56}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Quadrupole modes and high angular degrees},
+ pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Quadrupole modes and high angular degrees}}
+\fancyhead[R]{\small 17 December 2026}
+\fancyfoot[C]{\thepage}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[2]\raggedbottom
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\wt}{\mathfrak w}
+\newcommand{\ph}{\varphi}
+\newcommand{\Om}{\Omega}
+\newcommand{\K}{\mathcal K}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\nn}[1]{\left\|#1\right\|}
+\newcommand{\pa}{\partial}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\begin{document}
+\newcommand{\av}{\mathop{\rm av}}
+\newcommand{\D}{\mathcal D}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{ink}\textsc{Gravitational Vlasov--Poisson \quad / \quad Real point spectrum}}\\[10pt]
+{\LARGE\bfseries Quadrupole modes and high angular degrees}\\[6pt]
+{\large Two compact isotropic Lane--Emden stars}\\[5pt]
+{\small Computer-assisted research draft \quad $\cdot$ \quad 17 December 2026}
+\end{center}
+\begin{abstract}
+We exclude every positive real quadrupole eigenfrequency in the attractive linearization at the isotropic polytropes with $k=3/2,2$. A comparison along fixed energy controls the slow precession harmonic near the circular maximum. The other harmonics admit a common comparison at fixed pericentre. We also give an effective cutoff in angular degree. Counting radial harmonics at a fixed distance from a resonance and using the radial Green kernel gives exclusion for $\ell\ge 2^{19}$. The intervening degrees remain a finite open problem.
+\end{abstract}
+
+\section{Result and normalization}
+Put $p=k+3/2$, $E=|v|^2/2-y(|x|)$, $G=c_*(-E)_+^k$, $\wt=-G'(E)$ and $D=v\cdot\nabla_x+\nabla y\cdot\nabla_v$. In the units of the numerical ledger,
+\[
+ \rho=4\pi\int G\dd v=y_+^p,\qquad y''+2y'/r=-\rho,\qquad y(0)=1,\quad y'(0)=0 .
+\]
+There is no central mass. With $R$ the first zero of $y$, let $A=-y'/r$ and use the exterior vacuum continuation. We consider the equations
+\begin{equation}\label{sys}
+ (D-i\omega)g=-\wt D\Psi,\qquad \Delta_x\Psi=4\pi\int g\dd v,
+ \quad g\in L^2(E<0,\dd x\dd v/\wt),\quad \Psi\in\dot H^1(\R^3).
+\end{equation}
+Extend $g$ by zero off the occupied region. The equations may be taken weakly. If $\int G\dd v=y_+^p$ is the physical density convention, set $x_{\rm ledger}=\sqrt{4\pi}\,x_{\rm phys}$, $\omega_{\rm ledger}=\omega_{\rm phys}/\sqrt{4\pi}$, and divide $G,g,\wt$ by $4\pi$ to pass to the ledger. The all-frequency conclusions are invariant under this conversion.
+
+\begin{thm}\label{main}
+For $k=3/2$ and $2$, equation \eqref{sys} has only the zero solution for every real $\omega>0$ in degree $2$ and in every degree $\ell\ge524\,288$. For every $\ell\ge3$ this also holds when $\omega\ge54\ell$ in ledger units. The ranges include all band edges and internal thresholds.
+\end{thm}
+The proof uses no dipole constraint. In particular we keep the exterior quadrupole energy. Among degrees at least two, the open checklist is $3\le\ell<2^{19}$, $0<\omega<54\ell$. The theorem concerns eigenmodes, with no assertion of pointwise field decay. Negative frequencies follow by conjugation. Zero frequency is outside the theorem.
+
+\newpage
+\subsection*{Bounds on the quadrupole response}
+A unit eigenfield must have response one. In the table each entry is a strict upper bound rounded up from its own computation. Each finite cell covers its closed endpoints where positive. There are $2\,596$ cells for each star. The first range includes $(0,1/256]$.
+\begin{center}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Range & Estimate & Cells & $k=3/2$ & $k=2$\\
+\midrule
+$(0,3/16]$ & Slow harmonic and static comparison & 1536 & 0.90798 & 0.92235\\
+$[3/16,9/8]$ & Static comparison with traces & 480 & 0.86254 & 0.93775\\
+$[9/8,2]$ & Kinetic comparison & 224 & 0.88504 & 0.91177\\
+$[2,64]$ & Integration in frequency & 356 & 0.90097 & 0.94121\\
+$[64,\infty)$ & Periodic integral & & 0.95550 & 0.97432\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\input{paper/bounds.tex}
+\end{center}
+\noindent\textbf{Figure 1.} Upper bounds for the two models, plotted from the finite ledgers. The red dashed line marks one. The left panels resolve the slow harmonic, including the maximum near the circular side. The right panels use a logarithmic frequency axis. Changes of estimate account for the jumps at the joins.
+
+\paragraph{Order of the checks.}
+First we tried to falsify the claim by a floating Galerkin calculation with all field tests retained. The finite cover uses only necessary consequences of the mode equations. For an eigenfield we may discard the negative part after pairing opposite frequencies. Close to a pole, a zero of the orbit coefficient replaces the singular denominator by an estimate on a displacement of turning radii. The static estimate also uses a finite list of certified zeros. The calculation in high degrees uses a separate count of near resonances and sums over the azimuthal weights only at the end.
+
+\input{paper/orbits.tex}
+\paragraph{Signs and regular coordinates.}
+The moment formulas in Appendix~\ref{app} give $T_L<0$ at fixed $h$ for $L>0$ and
+\begin{equation}\label{tw}
+ \pi/32\le\Delta_L\le\pi,\qquad |T_L|\le\pi L,\qquad
+ \Delta_h=T_L,\qquad 1/8<\Om\le 2/\sqrt3,\qquad 1/2<\kappa<1 .
+\end{equation}
+At a circle $\Om=\sqrt{A+\rho}$ and $\kappa\Om=\sqrt A$ by the double root limit. At fixed $a$ write $p_T=T_B/T$, $p_K=\kappa_B/\kappa$. Both are positive, the latter by \eqref{jac} and \eqref{tw}. Uniform interval bounds give
+\begin{equation}\label{geo}
+ p_T>1/132,\quad p_K<0.45p_T,\quad
+ B\max(G_1,G_2)<1/2,\qquad \sup_x g_*/g_0<3.2 .
+\end{equation}
+Here $G_1$ is the oscillation of $(\log g_*)_B$ at fixed $x$ and $G_2$ bounds $|\pa_B\log(g_*/g_0)|$ at fixed $u$. Further profile checks are
+\begin{equation}\label{logH}
+ 0<-H'/H<1,\quad H''/(-H')<2,\quad -sH'/H<2,\quad
+ A(R)>1/512,\quad R<10,\quad C<5 .
+\end{equation}
+
+Fix a spherical harmonic of norm one, writing $\Psi=\psi(r)Y_{\ell m}$. For general $\ell$ take $j=-\ell,-\ell+2,\ldots,\ell$ and integer $n$. Work on the positive part of each $\nu=(n+j\kappa)\Om$, reversing both indices for its negative. All positive level sets are regular in the interior. Indeed for $j\le0$ or $n\ge0$,
+\begin{equation}\label{mon}
+ p_\nu=-\pa_B\log\nu=p_T-j\kappa p_K/(n+j\kappa)\ge 0.55p_T>1/250 .
+\end{equation}
+For $j>0,n<0$ one has $\nu_L=(j\Delta_L-\nu T_L)/T>0$ at fixed $h$. These two comparisons will be used again in the degree cutoff.
+
+\input{paper/response.tex}
+For clarity, on an orbit with plane angle corrected by $-\kappa\theta$ the flow is translation with speeds $\Om,\kappa\Om$. Its Fourier multiplier in the transport equation gives $g_{nj}=-\wt\,\nu\Psi_{nj}/(\nu-\omega)$ off a null set. The volume formula follows by polar velocity integration and the two signs of radial velocity. Frame averaging diagonalizes the equatorial harmonics with symmetric weights $\gamma_j$ summing to one by the spherical harmonic addition formula. Equivalently, the plane normal is fixed and the in-plane origin is averaged uniformly. This derivation also applies to the weak equation by testing in the angles and against compactly supported action functions. It rules out a nonzero mode with zero field. The first inequality in \eqref{static} retains even the invariant part on the right, using $4\pi\int\wt\dd v=p y^{p-1}$.
+
+In fact the same exclusion applies to $g$ merely in unweighted $L^2$ on the occupied set. Localize to compact interior action sets to get the identical trace condition since $\wt$ is bounded above and below there. For absolute convergence of the field pairing, use unweighted Cauchy--Schwarz on the Fourier coefficients of $g$ and of the test field lifted to phase space, before pairing signs. The lifted field is square integrable since speeds are bounded and $\dot H^1$ embeds into $L^6$ on space. All later estimates use only the trace and the field identity. Singular measures on individual tori are outside these statements.
+
+\input{paper/regular.tex}
+\input{paper/slow.tex}
+\input{paper/finite.tex}
+\input{paper/infinite.tex}
+\input{paper/degree.tex}
+\input{paper/appendix.tex}
+\end{document}

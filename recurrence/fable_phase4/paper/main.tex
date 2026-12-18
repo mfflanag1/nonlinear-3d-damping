@@ -1,0 +1,182 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{conjecture}[proposition]{Conjecture}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\dd}{\,d}
+\newcommand{\norm}[1]{\lVert#1\rVert}\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\eps}{\varepsilon}\newcommand{\br}[1]{\langle#1\rangle}\newcommand{\om}{\varpi}
+\title{A model of the response operator of a time-dependent state:\\ a threshold at half a derivative}
+\author{Draft, phase 4 (\texttt{fable\_phase4})}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Phase 3 of this project excluded small time-periodic spherical solutions of the gravitational Vlasov--Poisson system near a star when their period is bounded. The next question is whether a solution that stays close to the star for all times must have a static force. This note does not answer it. It proves four statements about a model of an operator that one approach to the question must control, the response of a state that itself depends on time. The operator is bounded on $L^2$ in time, uniformly in the time horizon, if the state is bounded in $H^\sigma$ along the frequency variable with $\sigma>\frac12$. A state that is only bounded in $C^\beta$, $\beta\le\frac12$, can give a norm that is unbounded in the horizon, and for $\beta<\frac12$ it grows at least like a power of the horizon. A state that does not depend on time needs only a Dini condition, and the same holds for a state with an absolutely summable spectrum in time, without any condition on the frequencies. No theorem about solutions of the Vlasov--Poisson system is proved here.
+\end{abstract}
+
+\section{What is proved and what is not}
+In Phase 3 the force of a periodic solution $f=f_0+S$ was written as the response to itself, and the response was estimated with the factor $1+T$, where $T$ is the period. For a solution on all of $\R$ that is not periodic, the same idea is expected to lead to an equation $z=\mathcal L_0z+\mathcal N[S]z$ for the time derivative $z$ of the force, where $\mathcal L_0$ belongs to the star and $\mathcal N[S]$ is expected to resemble \eqref{N} below, with $G(s,\cdot)$ a first derivative of $S(s)$ along the direction $b$ in which the orbital frequency changes, and with the drifting phase of step 2 in Section \ref{sec:open} in place of $e^{-ib\tau}$. We did \emph{not} carry out this reduction, and \eqref{N} is a model. Section \ref{sec:open} lists what is missing.
+
+What we prove concerns the operator \eqref{N} alone, for the simplest frequency $\Omega(b)=b$:
+\begin{itemize}
+\item Proposition \ref{L2}: a bound in terms of $\sup_s\norm{G(s)}_{H^\sigma}$, uniform in the horizon if $\sigma>\frac12$. We expect that an estimate of this type, with $\sigma=s-1$, underlies the theorem of Lin and Zeng \cite{LZ} for the plasma problem on a torus: near a homogeneous state that is stable in the sense of Penrose, a solution that stays in a small ball of $L^2_xH^s_v$, $s>\frac32$, for all times has no electric field. We quote their result as it is described in \cite{P3} and did not compare the proofs.
+\item Proposition \ref{echo}: a family that is bounded in $C^\beta$, $\beta\le\frac12$, with fixed compact support, for which the norm is unbounded in the horizon. For $\beta<\frac12$ it grows at least like the horizon to the power $\frac12-\beta$.
+\item Proposition \ref{frozen}: if $G$ does not depend on $s$, a Dini condition suffices.
+\item Proposition \ref{sum}: the same for $G(s)=\sum_je^{i\lambda_js}G_j$ with a summable Dini norm, for arbitrary real $\lambda_j$.
+\end{itemize}
+So in this model, for families that are bounded and H\"older continuous with one compact support, the picture is as follows. A family that does not depend on time needs only a Dini condition. For a family that depends on time, a bound for all horizons follows from the H\"older bound if $\beta>\frac12$ and does not follow if $\beta\le\frac12$. In the scale $H^\sigma$ there is no such difference, since the extremal function in Proposition \ref{L2} does not depend on time. The family in Proposition \ref{echo} is not obtained from a solution of any equation. It limits this method, and it says nothing about the existence of solutions.
+
+\section{The operator}
+For $g\in L^1(\R)$ let $\hat g(\tau)=\int g(b)e^{-ib\tau}\dd b$. Let $\br\tau=(1+\tau^2)^{1/2}$ and
+\[
+ \norm g_{H^\sigma}^2=\frac1{2\pi}\int\br\tau^{2\sigma}\abs{\hat g(\tau)}^2\dd\tau\qquad(\sigma\ge0),
+\]
+so that $\norm g_{H^0}=\norm g_{L^2}$. A \emph{family} is a map $s\mapsto G(s)\in L^1(\R)\cap L^2(\R)$, $s\in\R$, for which $(s,b)\mapsto G(s,b)$ is measurable and $\sup_s\norm{G(s)}_{L^1}<\infty$. Then $\hat G(s,\tau)$ is measurable in $(s,\tau)$. For $0<T\le\infty$ let
+\begin{equation}\label{N}
+ (\mathcal N_Tz)(t)=\int_{t-T}^tz(s)\,\hat G(s,t-s)\dd s .
+\end{equation}
+Here $\hat G(s,\tau)=\int e^{-ib\tau}G(s,b)\dd b$ is the contribution at the time $s+\tau$ of the orbits that were pushed at the time $s$ and have rotated freely since then. All norms of functions of $t$ are norms in $L^2(\R)$, and $\norm{\mathcal N_T}$ is the operator norm on $L^2(\R)$. Let
+\[
+ I_\sigma(T)=\int_0^T\br\tau^{-2\sigma}\dd\tau .
+\]
+This is finite if $T<\infty$ or $\sigma>\frac12$.
+
+\begin{proposition}\label{L2}
+Let $\sigma\ge0$ and $0<T\le\infty$ with $I_\sigma(T)<\infty$, and let $G$ be a family with $\norm{G(s)}_{H^\sigma}\le K$ for all $s$. For $z\in L^2(\R)$ the integral \eqref{N} converges absolutely for almost every $t$, and
+\[
+ \norm{\mathcal N_Tz}\le K\bigl(2\pi I_\sigma(T)\bigr)^{1/2}\norm z .
+\]
+The constant cannot be improved: for every $\sigma\ge0$ and $T<\infty$ there is a bounded complex-valued function $G\in L^2(\R)$ with $\norm G_{H^\sigma}=1$ such that the operator \eqref{N} with $\hat G(s,\cdot)=\hat G$ for all $s$ has the norm $(2\pi I_\sigma(T))^{1/2}$.
+\end{proposition}
+\begin{proof}
+Let $\phi\in L^2(\R)$. By the Cauchy--Schwarz inequality in $\tau$ with the weight $\br\tau^{2\sigma}$
+\[
+ \int_0^T\abs{\phi(s+\tau)}\abs{\hat G(s,\tau)}\dd\tau\le\Bigl(\int_0^T\abs{\phi(s+\tau)}^2\br\tau^{-2\sigma}\dd\tau\Bigr)^{1/2}(2\pi)^{1/2}K .
+\]
+We multiply by $\abs{z(s)}$, integrate over $s$ and use the Cauchy--Schwarz inequality in $s$:
+\[
+ \iint_{0<t-s<T}\abs{\phi(t)}\abs{z(s)}\abs{\hat G(s,t-s)}\dd s\dd t\le(2\pi)^{1/2}K\norm z\Bigl(\int_0^T\!\!\int\abs{\phi(s+\tau)}^2\dd s\,\br\tau^{-2\sigma}\dd\tau\Bigr)^{1/2} .
+\]
+The last factor is $I_\sigma(T)^{1/2}\norm\phi$. So the integral \eqref{N} converges absolutely for almost every $t$, and the bound follows by duality.
+
+For the second statement let $T<\infty$ and let $G$ be the function with $\hat G(\tau)=c\br\tau^{-2\sigma}$ for $0<\tau<T$ and $\hat G(\tau)=0$ otherwise, where $c=(2\pi/I_\sigma(T))^{1/2}$. Then $G$ is bounded and in $L^2$ (it is not in $L^1$, and $\hat G$ is its Fourier transform in $L^2$), and $\norm G_{H^\sigma}^2=\frac{c^2}{2\pi}I_\sigma(T)=1$. The proof above used only that $\hat G(s,\cdot)$ is measurable and the bound in $H^\sigma$, so it applies. $\mathcal N_T$ is the convolution with the nonnegative integrable function $\hat G$. Its norm is the supremum of the Fourier transform of this function, which is its integral $cI_\sigma(T)=(2\pi I_\sigma(T))^{1/2}$.
+
+Two additions. If one takes $\hat G=c'\br\tau^{-2\sigma}\phi$ with $\phi\in C^\infty_c((0,T))$, $0\le\phi\le1$, then $G$ is a Schwartz function and a family in the sense above, and for $\phi$ increasing to $1$ on $(0,T)$ the norms tend to the same value by monotone convergence. For real-valued families the bound holds with $\pi$ in place of $2\pi$, since then $\abs{\hat G(s,-\tau)}=\abs{\hat G(s,\tau)}$ and $\int_0^\infty\br\tau^{2\sigma}\abs{\hat G(s,\tau)}^2\dd\tau=\pi\norm{G(s)}_{H^\sigma}^2$. The even function $\hat G(\tau)=(\pi/I_\sigma(T))^{1/2}\br\tau^{-2\sigma}$ for $0<\abs\tau<T$, $\hat G=0$ otherwise, shows in the same way that this is exact.
+\end{proof}
+
+\begin{lemma}\label{hoelder}
+Let $0<\sigma<\beta\le1$, and let $G$ vanish outside of an interval of the length $\ell$, with $\abs G\le K$ and $\abs{G(b)-G(b')}\le K\abs{b-b'}^\beta$ for all $b,b'$. Then $\norm G_{H^\sigma}\le CK$, where $C$ depends only on $\sigma,\beta,\ell$.
+\end{lemma}
+\begin{proof}
+For $0<\sigma<1$ we have $\int\abs{e^{ix\tau}-1}^2\abs x^{-1-2\sigma}\dd x=c_\sigma\abs\tau^{2\sigma}$ with $0<c_\sigma<\infty$. With Plancherel's identity for $G(\cdot+x)-G$ this gives
+\[
+ \frac1{2\pi}\int\abs\tau^{2\sigma}\abs{\hat G(\tau)}^2\dd\tau=\frac1{c_\sigma}\iint\abs{G(b+x)-G(b)}^2\dd b\,\frac{dx}{\abs x^{1+2\sigma}} .
+\]
+For $\abs x\le1$ the inner integral is at most $(\ell+1)K^2\abs x^{2\beta}$, and for $\abs x>1$ it is at most $4\ell K^2$. Both parts are integrable against $\abs x^{-1-2\sigma}$, since $\sigma<\beta$. Finally $\br\tau^{2\sigma}\le1+\abs\tau^{2\sigma}$ and $\norm G_{L^2}^2\le\ell K^2$.
+\end{proof}
+
+So for a family that is bounded in $C^\beta$ with one compact support and $\beta>\frac12$, Proposition \ref{L2} with $\sigma\in(\frac12,\beta)$ gives a bound for $\mathcal N_\infty$ that does not depend on any horizon. For $\beta\le\frac12$ there is no such bound.
+
+\begin{proposition}\label{echo}
+Let $0<\beta\le\frac12$ and $\chi\in C^\infty_c(\R)$ with $\chi\ge0$ and $\int\chi=1$. Let
+\[
+ G(s,b)=\br s^{-\beta}e^{-ibs}\chi(b)\quad\text{for }s<0,\qquad G(s,b)=0\quad\text{for }s\ge0 .
+\]
+Then $\abs{G(s,b)}\le\sup\chi$ and $\abs{G(s,b)-G(s,b')}\le(2\sup\chi+\sup\abs{\chi'})\abs{b-b'}^\beta$ for all $s$ and $\abs{b-b'}\le1$, and for $2\le T<\infty$
+\[
+ \norm{\mathcal N_T}\ge c_\chi\,I_\beta(T-1)^{1/2},\qquad c_\chi=\Bigl(\int_0^1\abs{\hat\chi(t)}^2\dd t\Bigr)^{1/2}>0 .
+\]
+Here $I_\beta(T-1)\ge2^{-1/2}(T-1)^{1-2\beta}$ and $I_{1/2}(T-1)\ge\log T$. So $\norm{\mathcal N_T}\to\infty$ for $T\to\infty$, and $\norm{\mathcal N_T}\ge2^{-1/4}c_\chi(T-1)^{1/2-\beta}$. In the other direction $\norm{\mathcal N_T}\le\norm{\hat\chi}_{L^2}I_\beta(T)^{1/2}$.
+\end{proposition}
+\begin{proof}
+We have $\abs{e^{-ibs}-e^{-ib's}}\le\min\{2,\abs s\abs{b-b'}\}\le2\br s^\beta\abs{b-b'}^\beta$, which gives the bounds for $G$. For $s<0$ we have $\hat G(s,\tau)=\br s^{-\beta}\hat\chi(\tau+s)$. Let $z(s)=\br s^{-\beta}$ for $-(T-1)<s<0$ and $z(s)=0$ otherwise. For $0<t<1$ the interval $(t-T,t)$ contains the support of $z$, so
+\[
+ (\mathcal N_Tz)(t)=\hat\chi(t)\int_{-(T-1)}^0\br s^{-2\beta}\dd s=\hat\chi(t)\norm z^2 .
+\]
+Hence $\norm{\mathcal N_Tz}\ge c_\chi\norm z^2$, and $\norm z^2=I_\beta(T-1)$. Since $\hat\chi$ is continuous and $\hat\chi(0)=1$, we have $c_\chi>0$. Finally $\br\tau\le\br{T-1}\le\sqrt2\,(T-1)$ for $0<\tau<T-1$, since $T-1\ge1$. So $I_\beta(T-1)\ge(T-1)\br{T-1}^{-2\beta}\ge2^{-\beta}(T-1)^{1-2\beta}$, and $2^{-\beta}\ge2^{-1/2}$. For $\beta=\frac12$ we have $I_{1/2}(x)=\log(x+\br x)\ge\log(x+1)$.
+
+For the upper bound let $z\in L^2(\R)$. Since $G(s)=0$ for $s\ge0$, we have $(\mathcal N_Tz)(t)=\hat\chi(t)\int_Jz(s)\br s^{-\beta}\dd s$ with $J=(t-T,t)\cap(-\infty,0)$. The function $\br s^{-2\beta}$ decreases in $\abs s$, and $J$ has at most the length $T$, so $\int_J\br s^{-2\beta}\dd s\le I_\beta(T)$. The Cauchy--Schwarz inequality gives $\abs{(\mathcal N_Tz)(t)}\le\abs{\hat\chi(t)}I_\beta(T)^{1/2}\norm z$.
+\end{proof}
+
+The mechanism is an echo. The pushes at all earlier times $s$ leave oscillations $e^{-ibs}$ in $b$ whose phases agree again at the time $0$. The family is bounded in $C^\beta$ because the amplitude $\br s^{-\beta}$ pays for the frequency $\abs s$. The same formula with $\frac12<\beta\le1$ gives a harmless family: the bounds for $G$ in the proof hold for every $0<\beta\le1$, and $\abs{G(s,b)-G(s,b')}\le2\sup\chi$ for $\abs{b-b'}>1$, so Lemma \ref{hoelder} and Proposition \ref{L2} apply.
+
+\begin{remark}
+The family of Proposition \ref{echo} obstructs a bound for the norm. It does not give a nonzero solution of the equation $z=\eps\mathcal N_\infty z$, for any $\eps\in\mathbb C$. Indeed, let $z$ be locally integrable such that $\Lambda(t)=\lim_{R\to\infty}\int_{-R}^{\min\{t,0\}}z(s)\br s^{-\beta}\dd s$ exists for all $t$, so that $(\mathcal N_\infty z)(t)=\hat\chi(t)\Lambda(t)$ is defined, and let $z=\eps\hat\chi\Lambda$ almost everywhere. Then $\Lambda'=z\br t^{-\beta}=\eps\hat\chi\br t^{-\beta}\Lambda$ almost everywhere on $(-\infty,0)$, so
+\[
+ \Lambda(t)=\Lambda(t_1)\exp\Bigl(\eps\int_{t_1}^t\hat\chi(s)\br s^{-\beta}\dd s\Bigr)\qquad(t_1<t\le0).
+\]
+The exponential is bounded by $\exp(\abs\eps\norm{\hat\chi}_{L^1})$, and $\Lambda(t_1)\to0$ for $t_1\to-\infty$. Hence $\Lambda=0$ and $z=0$. So in this example the equation has only the zero solution although the norm is unbounded. The example limits the method of small operator norms and nothing else.
+\end{remark}
+
+\section{States with a discrete spectrum in time}
+For a function $G\in L^1(\R)\cap L^\infty(\R)$ let $\om_G(x)=\sup\{\abs{G(b)-G(b')}:\abs{b-b'}\le x\}$ and
+\[
+ A(G)=\pi\sup\abs G+\norm G_{L^1}+\int_0^2\om_G(x)\,\frac{dx}x .
+\]
+If $A(G)<\infty$, we say that $G$ satisfies the Dini condition. Every H\"older continuous function with compact support does. The Fourier transform of such a function need not be integrable, so we define the operator with a damping factor: for $\eta>0$ and a family $G$ let
+\[
+ (\mathcal N^\eta z)(t)=\int_{-\infty}^tz(s)\,e^{-\eta(t-s)}\hat G(s,t-s)\dd s .
+\]
+Since $\abs{\hat G(s,\tau)}\le\sup_s\norm{G(s)}_{L^1}$, this is a bounded operator on $L^2(\R)$ for every $\eta>0$. The point is a bound that does not depend on $\eta$.
+
+\begin{proposition}\label{frozen}
+Let $G(s,\cdot)=G$ for all $s$, with $A(G)<\infty$. Then $\norm{\mathcal N^\eta}\le A(G)$ for all $\eta>0$.
+\end{proposition}
+\begin{proof}
+$\mathcal N^\eta$ is the convolution with $k(\tau)=e^{-\eta\tau}\hat G(\tau)$ for $\tau>0$, $k(\tau)=0$ for $\tau\le0$, and $k\in L^1$. So its norm is $\sup\abs{\hat k}$. By Fubini's theorem, which applies since $G\in L^1$,
+\[
+ \hat k(\omega)=\int G(b)\int_0^\infty e^{-(\eta+i(b+\omega))\tau}\dd\tau\dd b=\int G(b)\,\frac{\eta-i(b+\omega)}{\eta^2+(b+\omega)^2}\dd b .
+\]
+The first part is at most $\pi\sup\abs G$, since $\int\eta(\eta^2+x^2)^{-1}\dd x=\pi$. With $b=x-\omega$ the second part is $-i$ times
+\[
+ \int_0^\infty\bigl(G(x-\omega)-G(-x-\omega)\bigr)\frac x{\eta^2+x^2}\dd x .
+\]
+The integral over $x\le1$ is at most $\int_0^1\om_G(2x)\frac{dx}x=\int_0^2\om_G(x)\frac{dx}x$, and the integral over $x\ge1$ is at most $\norm G_{L^1}$.
+\end{proof}
+
+\begin{proposition}\label{sum}
+Let $\lambda_j\in\R$ and $G_j\in L^1(\R)\cap L^\infty(\R)$, $j\in\mathbb N$, with $A=\sum_jA(G_j)<\infty$, and let $G(s,b)=\sum_je^{i\lambda_js}G_j(b)$. Then $\norm{\mathcal N^\eta}\le A$ for all $\eta>0$.
+\end{proposition}
+\begin{proof}
+The series converges in $L^1(\R)$ and in $L^\infty(\R)$, uniformly in $s$, so $G$ is a family and $\hat G(s,\tau)=\sum_je^{i\lambda_js}\hat G_j(\tau)$ with uniform convergence. Let $\mathcal N^\eta_j$ be the operator of Proposition \ref{frozen} for $G_j$ and $(M_jz)(s)=e^{i\lambda_js}z(s)$. Then $\mathcal N^\eta=\sum_j\mathcal N^\eta_jM_j$, where the series converges in the operator norm, since $M_j$ is unitary and $\norm{\mathcal N_j^\eta}\le A(G_j)$.
+\end{proof}
+
+No condition on the numbers $\lambda_j$ is used. They may be the integer combinations of $d$ frequencies, and differences $\lambda_j-\lambda_{j'}$ may be arbitrarily small. The family of Proposition \ref{echo} has no such representation with a finite sum $A$. Indeed, with $z$ as in the proof of that proposition, $0<t<1$ and $\eta=1/T$ we have $e^{-\eta(t-s)}\ge e^{-1}$ on the support of $z$. So $\abs{(\mathcal N^\eta z)(t)}\ge e^{-1}\abs{\hat\chi(t)}\norm z^2$ and $\norm{\mathcal N^{1/T}}\ge e^{-1}c_\chi I_\beta(T-1)^{1/2}$, which is unbounded for $T\to\infty$.
+
+\section{What is missing for a theorem about solutions}\label{sec:open}
+The statement that we would like to prove, and did not prove, is the following. The notation is that of \cite[Theorem 1]{P3}: a static spherical star of mass $M$ in $\{\abs x\le R_0\}$ and a spherical solution $f=f_*+S$ with $S(t,x,v)=0$ unless $r_1\le\abs x\le r_2$ and $\abs v\le V$, where $R_0<r_1<r_2$.
+
+\begin{conjecture}\label{conj}
+Let $\beta>\frac12$. There is $\eps_1>0$, which depends only on $M,r_1,r_2,V,\beta$, as follows. If the solution is defined for all $t\in\R$ and the norm of $S(t)$ in $C^{1,\beta}(\R^6)$ is at most $\eps_1$ for all $t\in\R$, then the force of $f$ does not depend on $t$.
+\end{conjecture}
+
+This would exclude periodic solutions of every period, quasi-periodic and almost periodic solutions in this ball at once. The following steps are open. None of them has been written or checked.
+\begin{enumerate}
+\item \emph{The reduction.} With the orbits of the potential frozen at the time $t$ one expects an equation in which the time derivative of the force is the only source. We did not derive it, and we did not show that the operator has the form \eqref{N} up to terms that can be absorbed.
+\item \emph{Frequencies that drift.} In such an equation $e^{-ib\tau}$ is replaced by $\exp(-im\int_s^t\Omega(t',b)\dd t')$ with a frequency that changes by an amount of order $\eps$ in time. The phase then differs from the frozen one by an amount of order $\eps(t-s)$, which is not small. Proposition \ref{L2} uses Plancherel's identity and does not cover this. A weighted bound for such phases needs the uniform twist of \cite[Lemma 4]{P3} and has not been proved or tested.
+\item \emph{The past.} The contribution of the values of $f$ at the time $-\tau$ must vanish for $\tau\to\infty$.
+\item \emph{The harmonics and the force.} The sum over the harmonics $m$ of the orbital angle and the passage from the orbits to the force, which Phase 3 did in H\"older norms, must be done in $L^2$ in time.
+\item \emph{Perturbations that move the star.} Here $\mathcal L_0$ must be inverted on $L^2$ in time, which needs the absence of oscillating modes, and the center and the circular orbits need the care of \cite[Theorem 2]{P3}.
+\item \emph{The range $0<\beta\le\frac12$.} By Proposition \ref{echo} a bound for the model operator \eqref{N} cannot follow from a bound in $C^\beta$ for $G(s)$ alone. A proof along these lines would have to use that $S$ itself solves the equation, or an assumption on the spectrum of $S$ in time as in Proposition \ref{sum}. We do not know whether the statement of Conjecture \ref{conj} is true or false for such $\beta$. For the plasma problem Lin and Zeng \cite{LZ} construct travelling waves that are small in $W^{s,p}$ for $s<1+\frac1p$, exclude them for $s>1+\frac1p$ if the period in space is below a critical number, and prove the statement for all times in $H^s$, $s>\frac32$. We quote this as it is described in \cite{P3}. Whether the statement for all times holds in $W^{s,p}$ with $s>1+\frac1p$ and $p\ne2$ is, as far as we know, open.
+\end{enumerate}
+
+\emph{Quasi-periodic solutions.} In the model no Diophantine condition is needed: Proposition \ref{sum} holds for arbitrary real $\lambda_j$. For solutions $S(t)=\sum_jS_je^{i\lambda_jt}$ of the Vlasov--Poisson system nothing is proved here. If the reduction of step 1 can be done with the time derivative of the force as the only source, one would expect that no division by $\lambda_j$ occurs, but this has not been checked. The summability in Proposition \ref{sum} is an assumption that does not follow from boundedness in $C^{1,\beta}$, and steps 1 to 5 are open for such solutions as well.
+
+\section{Numerical checks}\label{num}
+The scripts and their outputs are in \texttt{verify/}. The proofs do not use them. \texttt{f01} was run before any proof was written, as an attempt to refute the expected statements. \texttt{f02} was run before the text of this note was written, and \texttt{f03} after the report of a referee.
+
+\texttt{f01\_operator\_threshold.py} discretises \eqref{N} on windows of the lengths $50$ to $800$ and computes the largest singular value. For a variant of the family of Proposition \ref{echo} (a Gaussian in place of $\chi$, which is not normalised and has no compact support, and the focus at the time $T-30$ instead of $0$) the slope of the logarithm of the norm against the logarithm of the window, fitted to the three longest windows, is $0.34$, $0.20$, $0.09$, $0.03$, $0.01$ for $\beta=0.2,\,0.35,\,0.5,\,0.65,\,0.8$. The predicted exponents are $0.30$, $0.15$ and $0$, with a logarithm at $\beta=\frac12$. The fitted slopes depend on the function in place of $\chi$ and on the windows. They are not asymptotic exponents. For families chosen to make the Cauchy--Schwarz inequality in the proof of Proposition \ref{L2} nearly sharp, normalised in $H^\sigma$, the slopes are $0.31$, $0.18$, $0.08$, $0.03$, $0.01$ for the same values of $\sigma$. As a control for Proposition \ref{frozen} the script uses a discrete analogue, integer times and the kernel $n^{-1/2-\beta}e^{in\log n}$ of a function of Hardy and Littlewood on the circle. For $\beta=0.2$ and the windows $50$ to $800$ the sum of the absolute values of the kernel grows from $8.0$ to $22.0$, and the norm of the operator is between $2.67$ and $2.69$. The norm is not constant on longer windows. \texttt{f03\_frozen\_control.py} continues to the window $12800$: the norm is $2.86$, $3.00$, $3.14$, $3.20$ for the windows $1600$, $3200$, $6400$, $12800$. It stays below the supremum of the symbol of the truncated kernel, which is $3.24$ for these four windows, while the sum of the kernel grows to $54.1$. Between the windows $800$ and $3200$ the slope of the norm is $0.080$, which is the limit that \texttt{f01} allowed for this control. So the fitted slope in \texttt{f01} is a weak criterion, and the comparison with the symbol is the meaningful one.
+
+\texttt{f02\_spectral\_sum.py} computes the discrete analogue of Proposition \ref{sum} with two such functions and four pairs $(\lambda_1,\lambda_2)$ on windows up to $1600$. In all $16$ cases the norm is below the bound. This is a check of the code and not a test of the proposition: the bound is a triangle inequality and cannot fail. The pair with $\lambda_2-\lambda_1=10^{-6}$ is not resolved by windows of this length, since the phases differ by at most $1.6\cdot10^{-3}$ over the window. The pair with the difference $10^{-3}$ is resolved only partly.
+
+A first version of the control in \texttt{f01} was wrong: a Hardy--Littlewood function cut off to a short interval of $b$ has a summable kernel and shows nothing. This is recorded in \texttt{NOTES.md}.
+
+\begin{thebibliography}{9}
+\bibitem{LZ} Z. Lin and C. Zeng, Small BGK waves and nonlinear Landau damping, Comm. Math. Phys. 306 (2011), 291--331.
+\bibitem{P3} Phase 3 of this project, Small time-periodic solutions near a star in the gravitational Vlasov--Poisson system, unpublished manuscript, \texttt{recurrence/fable\_phase3/paper/main.pdf}, 17 December 2026.
+\end{thebibliography}
+\end{document}
