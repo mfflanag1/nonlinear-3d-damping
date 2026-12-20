@@ -6,7 +6,7 @@ We study the attractive 3D gravitational Vlasov–Poisson system near a compact 
 
 ---
 
-## Programme Highlights (72 Audited Pre-Releases Live on [Releases](https://github.com/mfflanag1/nonlinear-3d-damping/releases))
+## Programme Highlights (75 Audited Pre-Releases Live on [Releases](https://github.com/mfflanag1/nonlinear-3d-damping/releases))
 
 ### 1. Core Foundation, Mode Stability & Independent FLINT/Arb Verification
 - **All-$\ell$ Mode Stability ($\ell = 0, 1, 2, \ge 3$) for $k = 3/2, 2$:** Complete embedded-eigenvalue exclusion across all $\omega \in (0, \infty)$ for [$\ell = 0$](https://github.com/mfflanag1/nonlinear-3d-damping/releases/tag/radial-embedded-exclusion-v0.1.0-rc.1), [$\ell = 1$](https://github.com/mfflanag1/nonlinear-3d-damping/releases/tag/dipole-embedded-exclusion-v0.1.0-rc.1), [$\ell = 2$](https://github.com/mfflanag1/nonlinear-3d-damping/releases/tag/quadrupole-embedded-exclusion-v0.1.0-rc.1), and [$\ell \ge 3$](https://github.com/mfflanag1/nonlinear-3d-damping/releases/tag/high-degree-exclusion-v0.1.0-rc.1), plus [analytic all-$k$ stability bounds](https://github.com/mfflanag1/nonlinear-3d-damping/releases/tag/general-k-analytic-stability-v0.2.0-rc.1).
@@ -33,12 +33,15 @@ We study the attractive 3D gravitational Vlasov–Poisson system near a compact 
 
 ---
 
-## Complete Release Index (72 Pre-Releases on [Releases](https://github.com/mfflanag1/nonlinear-3d-damping/releases))
+## Complete Release Index (75 Pre-Releases on [Releases](https://github.com/mfflanag1/nonlinear-3d-damping/releases))
 
-### Dec 18–20, 2026 Pre-Releases (Releases #26–#72)
+### Dec 18–20, 2026 Pre-Releases (Releases #26–#75)
 
 | Release Tag | Core Topic | Cross-Model Audit Report |
 | :--- | :--- | :--- |
+| [`frontier-c-11a-zero-lowband-binding-v0.2.0-rc.1`](https://github.com/mfflanag1/nonlinear-3d-damping/releases/tag/frontier-c-11a-zero-lowband-binding-v0.2.0-rc.1) | 11A v2 · Zero low-band and binding | [Audit](recurrence/independent_audit_frontier_c_11a_binding_v2_gemini_20261220/REVIEW_FRONTIER_C_11A_BINDING_V2.md) |
+| [`frontier-c-21b-dynamic-resonant-shielding-v0.3.0-rc.1`](https://github.com/mfflanag1/nonlinear-3d-damping/releases/tag/frontier-c-21b-dynamic-resonant-shielding-v0.3.0-rc.1) | 21B v3 · Dynamic resonant shielding | [Audit](recurrence/independent_audit_frontier_c_21b_v3_gemini_20261220/REVIEW_FRONTIER_C_21B_V3.md) |
+| [`frontier-c-screened-kepler-departure-v0.2.0-rc.1`](https://github.com/mfflanag1/nonlinear-3d-damping/releases/tag/frontier-c-screened-kepler-departure-v0.2.0-rc.1) | Departure from screened Kepler clouds on arbitrary late intervals | [Audit](recurrence/independent_audit_frontier_c_ultra_dipoles_v2_gemini_20261220/REVIEW_FRONTIER_C_ULTRA_DIPOLES_V2.md) |
 | [`frontier-c-10b-beat-clocks-v0.1.0-rc.1`](https://github.com/mfflanag1/nonlinear-3d-damping/releases/tag/frontier-c-10b-beat-clocks-v0.1.0-rc.1) | Shot 10B: Nonlinear Beat Clocks | [Audit](recurrence/independent_audit_frontier_c_alltime_neg_gemini_20261220/REVIEW_FRONTIER_C_ALLTIME_NEG.md) |
 | [`frontier-c-19a-vrr-nutation-v0.2.0-rc.1`](https://github.com/mfflanag1/nonlinear-3d-damping/releases/tag/frontier-c-19a-vrr-nutation-v0.2.0-rc.1) | 19A v2: Long-Lived Non-Rigid 3D VRR Nutation | [Audit](recurrence/independent_audit_frontier_c_19a_v2_gemini_20261220/REVIEW_FRONTIER_C_19A_V2.md) |
 | [`frontier-c-18a-edge-work-v0.2.0-rc.1`](https://github.com/mfflanag1/nonlinear-3d-damping/releases/tag/frontier-c-18a-edge-work-v0.2.0-rc.1) | 18A v2: Certified Condition (E) & Full-Feedback Resonant Work | [Audit](recurrence/independent_audit_frontier_c_18a_v2_gemini_20261220/REVIEW_FRONTIER_C_18A_V2.md) |
