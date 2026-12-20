@@ -1,0 +1,11 @@
+## Expository Polish Suggestions (ES-1 to ES-7) for Promoting Part I to a Formal Manuscript
+
+None of these are gaps or errors; addressing them will harden the formal paper against referee pushback:
+
+1. **ES-1 (§2, eq. `(9)`):** Lay out the 3-stage limit explicitly: fix $j\in[\varepsilon,j_*-\varepsilon]$, truncate $y\in[\delta,m(j)-\delta]$ to differentiate via flow-parameter variation (noting $Y_0\in C^1$ across $Y=0$ since $B_y(0,j)<0$, and $U_f\in C^3$ from $\rho_f\in C^1$), send $\delta\downarrow 0$ after time integration, then truncate $I\ge I_0>0$, integrate by parts so $IH_{Ij}$ cancels, send $I_0\downarrow 0$, and finally $\varepsilon\downarrow 0$.
+2. **ES-2 (§3, `Q_0`):** Include the 2-line excision of $B_\varepsilon(0)=\{I<\varepsilon\}$ verifying that Stokes for $Q_0'$ on $j=0$ cancels the inner circle between $D_y$ and $C_y$ (unlike `24A Theorem 3`'s annulus).
+3. **ES-3 (§4, `(19)` $\to$ `(1)`):** Write out the 1-line absorption $(1+C_L/2)(K(s)^2+K(t)^2)\ge c\eta^{5/2}(t-s)$ (using $K^2\ge 1$) so no reader mistakes $C_L=O_L(1)$ for needing an $O(\eta^{5/2})$ bound.
+4. **ES-4 (Theorem 1 statement):** Explicitly enumerate the two $k=2$ computer-assisted Arb inputs (`profile_arb.py`+`check.py` and `(R)` from `radial_embedded_exclusion`), and highlight that the qualitative middle-half proof avoids `17A Lemma 3` / eq. `(2)` entirely.
+5. **ES-5 (§4, `(14)`):** Add one sentence noting $|h_0(x+\Delta)-h_0(x)|\le\delta_0|\Delta|$ justifies $|\Delta(\theta)|\lesssim |h_0(x,\theta,j)|$ and Hölder $L^2\hookrightarrow L^{3/2}$ on $\tilde{\mathcal P}$ gives $\|B_0'\|_\infty+\|B_0'\|_{L^2(dr/r)}\lesssim \eta^{3/2}$ without any $\delta_0$ factor.
+6. **ES-6 (§4, spectral step):** Add two sentences explicitly noting the circular-cutoff corner ($j\to j_*$, where $I_0\asymp\omega(0,j)-\xi/n$ keeps $\log(1+m/I_0)$ integrable in $dj$) and radial-cutoff corner ($j\to 0$ continuum edge $w_0$, where $j\log(1/\Delta_m)\,dj=\frac12\log(1/\Delta_m)\,d(j^2)$ is integrable).
+7. **ES-7 (§1 & §5):** Clarify in §1 that $v_1\asymp 1$ is proved via $\partial_j T|_I = T_a a_j+T_c c_j$ (not $v_1=bd^a+\omega^2 T_j/(2\pi)$, which has competing signs), and note in §5 that $T_{j^2}>0$ genuinely occurs near exterior $S<0$ circular orbits, motivating `(5)`.
