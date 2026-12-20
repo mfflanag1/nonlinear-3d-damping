@@ -1,0 +1,1484 @@
+\pdftrailerid{}
+\newcommand{\DoNotLoadEpstopdf}{}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt,headsep=16pt,footskip=25pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{17354A}
+\definecolor{accent}{HTML}{00675B}
+\usepackage[bookmarks=false,colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdftitle={Departure from screened Kepler clouds on arbitrary late intervals},
+pdfauthor={Frontier C research draft}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Stellar dynamics\quad / \quad Frontier C}
+\fancyhead[R]{\small\sffamily\color{ink}Exterior clouds and self-gravity}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\,d}
+\newcommand{\dt}{\partial_\tau}
+\newcommand{\Om}{\Omega}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bL}{\boldsymbol L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Kep}{\mathcal K}
+\newcommand{\Vac}{\mathcal V}
+\newcommand{\SO}{\mathrm{SO}(3)}
+\newcommand{\ST}{\operatorname{STF}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\newcommand{\res}{\mathcal R}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{accent}FRONTIER C\quad / \quad v2\hfill ANALYTIC RESEARCH DRAFT\quad 20 DECEMBER 2026}
+\par\vspace{9pt}\hrule\vspace{13pt}
+\noindent{\LARGE\bfseries\color{ink}Departure from screened Kepler clouds\\[4pt]
+on arbitrary late intervals\par}
+\vspace{8pt}
+\noindent{\large A force estimate for classical gravitational Vlasov--Poisson flow\par}
+\vspace{12pt}
+
+We perturb a fixed compact isotropic star by two pairs of exterior
+clouds and a connecting atmosphere. Each pair produces a dipole field
+in its own radial band with zero dipole field inside and outside that
+band. Allow the pairs to turn independently at arbitrary rates, and
+allow arbitrary translations of the whole configuration. In every
+interval of length $S/\delta$, wherever it starts, the true force has
+mean spatial $L^2$ distance at least $c(S)\delta$ from this family.
+Here $\delta$ scales the cloud mass. We impose no future bound on
+the support or on the phase derivatives.
+
+The proof identifies which particles would have to carry the exterior
+density on a hypothetical interval of better agreement. A localized
+virial identity exhausts a conserved first-order energy budget.
+Kepler averaging then transports those particles under the inferred
+field, even if their phase distribution has arbitrary angular complexity.
+A constraint on orbits near the outer turning radius contradicts the
+measured mass there. A second construction with fixed smooth
+clouds uses cubic harmonics. Its spatial support would require
+circular orbits where the cubic forces eccentricity.
+Departure from the launch shape is compatible
+with relaxation to a different shape. Recurrence remains open.
+
+\section{The force estimate}\label{sec:main}
+
+Write $z=(x,v)\in\R^6$, $\rho_f=\int f\dd v$, and use
+\begin{equation}\label{eq:vp}
+ \partial_t f+v\cdot\nabla_x f+F_f\cdot\nabla_v f=0,\qquad
+ U_f=-|\cdot|^{-1}*\rho_f,\qquad F_f=-\nabla U_f .
+\end{equation}
+The same potential and field notation applies to spatial densities.
+The reference of mass $M$ and radius $R$ is
+\[
+ f_*=b_*(e_c-E)_+^k,\quad b_*>0,\quad 1<k<7/2,\qquad
+ E=\tfrac12|v|^2+U_*(r),\quad r=|x|,\quad e_c=-M/R .
+\]
+Here $U_*=U_{f_*}$, equal to $-M/r$ outside the star.
+There is no imposed central mass. Throughout, $\rho_*=\rho_{f_*}$.
+
+Choose two disjoint closed radial bands strictly outside $R$. In
+each, two separated annuli carry spherical and dipole densities with
+opposite first moments. Write $\rho_\ell$ for their sum over both
+bands, where $\ell=(\ell_1,\ell_2)\in(\mathbb S^2)^2$ are the axes.
+Its mass $m$ and radial average are independent of $\ell$.
+Let $\psi$ be a smooth probability density radial separately in
+$x,v$ and supported compactly in $\{E<e_c\}$. Put
+\begin{equation}\label{eq:comparison}
+ V_\ell=U_{\rho_\ell-m\rho_\psi},\quad
+ \mathcal F^\ell_\delta=F_*-\delta\nabla V_\ell,\quad
+ D_\delta(t)=\inf_{b_0\in\R^3,\,\ell}
+ \nn{F_{f(t)}-\mathcal F^\ell_\delta(\cdot-b_0)}_{L^2_x}.
+\end{equation}
+The axes are unrestricted at each time. In particular this infimum
+allows all simultaneous rotations of position and force.
+
+\newpage
+\begin{thm}[Every interval]\label{th:main}
+The densities of Section~\ref{sec:cloud} and the associated launches
+$f_{\delta,0}$ have the following properties.
+\begin{enumerate}
+\item For sufficiently small $\delta>0$ the launches are nonnegative
+$C^1_c$ functions with positivity set $\{E<e_b\}$ as in \eqref{eq:launch}.
+They converge to $f_*$ in phase $C^1$, have one common compact
+support bound, have mass $M$, zero center of mass, momentum and angular
+momentum, and have connected positivity. For prescribed initial axes
+$\ell^0$ their forces differ from $\mathcal F^{\ell^0}_\delta$ by $o(\delta)$
+in $L^2_x$.
+\item For every $S>0$ there exist $c_S,\delta_S>0$ such that the global
+classical solutions satisfy
+\begin{equation}\label{eq:main}
+ \inf_{t_0\ge0}
+ \int_{t_0}^{t_0+S/\delta}D_\delta(t)\dd t\ \ge\ c_S
+ \qquad(0<\delta<\delta_S).
+\end{equation}
+The conclusion holds, possibly reducing both $c_S$ and $\delta_S$, for distance
+to the family of actual launch forces with freely changed axes and center.
+\item For each fixed $S$ one can also use fixed smooth cloud laws
+independent of $\delta$, obtaining phase $C^1$ distance $O_S(\delta)$.
+These laws may depend on $S$ and replace the sharp laws in both
+the launch and the comparison fields.
+\end{enumerate}
+\end{thm}
+
+For $Q_0\in\SO$, use the action $F\mapsto
+Q_0 F(Q_0^{-1}(\cdot-b))$ and let $d_{\rm fit}$ be the infimum distance
+over this action. Two independent rigid fits give the same infimum by
+isometry. In particular for every sufficiently small \emph{fixed}
+$\delta$ there are arbitrarily late observations with
+\[
+ d_{\rm fit}(F_{f(t)},F_{f(0)})\ \ge\ c_S\delta/(2S).
+\]
+If an orbit also had arbitrarily late returns within
+$c_S\delta/(4S)$ of its launch in this metric, the triangle inequality
+would give two separated late sequences. No such return is assumed
+or proved here. If the orbit converges in fitted force, its limit
+must be separated from the comparison family by at least $c_S\delta/S$
+by \eqref{eq:main} and the Lipschitz property of distance.
+
+Theorem~\ref{th:early} gives a quantitative estimate from
+launch for fixed smooth dipole clouds. For a single fixed
+smooth family valid for every $S>0$, see
+Theorem~\ref{th:cubic} on two independently rotated bands
+with screened cubic harmonics.
+
+\paragraph{Context.}
+Orbit averaging and the vanishing acceleration of the focus of
+a time-filled Kepler ellipse appear in the secular theory of stellar
+systems \cite{Tremaine,ST}. Here the force comes from the full
+self-consistent isolated system. A companion draft \cite{first}
+uses a bound on the first variation in phase $L^2$ and a restriction
+to the first two angular degrees of its exterior limit. The present
+argument makes neither assumption. It asks for a specific spatial
+shape, permits arbitrary unseen angular components in phase, and
+works on intervals whose starting times need no bound in terms of
+$\delta$. We give the details independently.
+
+\section{Design of the launches}\label{sec:cloud}
+\subsection{Orbit geometry}
+
+On bound ellipses strictly exterior to the star use
+\[
+ a=-M/(2E),\quad \bL=x\times v,\quad J=|\bL|,\quad
+ e=\sqrt{1-J^2/(Ma)},\quad d=ae,\qquad p=a-d,\quad q=a+d.
+\]
+Off circles let $n=\bL/J$, $u=(v\times\bL/M-x/r)/e$ and $w=n\times u$.
+These are the normal, the periapse direction and its forward
+transverse direction. The eccentric anomaly $\alpha$ parametrizes
+\begin{equation}\label{eq:anomaly}
+ r=a-d\cos\alpha,\qquad
+ x=a\big[(\cos\alpha-e)u+\sqrt{1-e^2}\sin\alpha\,w\big],
+ \qquad d\mu=\frac ra\frac{\dd\alpha}{2\pi}.
+\end{equation}
+The last measure is uniform in time by the area law, hence uniform
+in mean anomaly $\alpha-e\sin\alpha$. The period is
+$P=2\pi a^{3/2}/\sqrt M$. Denote time averaging by $\Pi$. Then
+\[
+ \Pi x=-3du/2,\quad \Pi v=0,\quad
+ \Pi(x/r^3)=0,\qquad \Pi |v|^2=M/a=\Pi(rU_*').
+\]
+These follow by integration, periodicity of $x,v$, and averaging
+the derivative of $x\cdot v$. With probability Haar measure $\dd\nu$
+of the frame $(u,w,n)$ one has
+\begin{equation}\label{eq:volume}
+ \dd z=m_a d\dd d\dd a\dd\nu\dd\mu,\qquad
+ m_a=8\pi^2 P\,\frac{M^2}{2a^3}.
+\end{equation}
+Indeed polar coordinates give $8\pi^2 J\dd J\dd r\dd v_r$
+after angular integration. At fixed $J$ the last two variables
+give $\dd E$ times orbital time over both radial branches.
+Now $\dd E=M\dd a/(2a^2)$ and $|J\dd J|=Md\dd d/a$ at fixed $a$.
+Rotation invariance supplies Haar frames conditionally on radial phase.
+
+\subsection{Four annuli and a sharp outer edge}
+
+For $i=1,\ldots,4$ choose a rectangle of $(p,q)$ with separated
+closed sides $R<p_i^-<p_i^+<q_i^-<q_i^+$, in increasing order
+$q_i^+<p_{i+1}^-$. Set $I_i=[p_i^-,q_i^+]$, with the first two
+intervals in one band and the last two in the other. Write $j(i)=
+\lceil i/2\rceil$. Define the time-filled phase density
+\begin{equation}\label{eq:law}
+ h^\ell=\sum_i B_i(p,q)
+       \big(1+\lambda_i \ell_{j(i)}\cdot u
+                 +\sigma_i \ell_{j(i)}\cdot w\big),
+ \qquad |\lambda_i|+|\sigma_i|<1/2 .
+\end{equation}
+It is zero off these rectangles. Take positive smooth bumps in
+the first three open rectangles, extended smoothly by zero. In
+the fourth put $Q=q_4^+$ and take
+\begin{equation}\label{eq:edge}
+ B_4=B_p(p)B_q(q)(Q-q)^{-1/4}\mathbf1_{q<Q}
+ \quad\text{on the rectangle},
+\end{equation}
+where $B_p$ is a positive bump on the open $p$ interval and $B_q$
+is smooth, zero up to $q_4^-$, positive thereafter through $Q$.
+In particular $h^\ell\in L^1\cap L^2$. Its first spatial moment
+on the $i$th rectangle is
+\[
+ -\tfrac12\lambda_i\ell_{j(i)}
+ \int m_a d^2 B_i\dd d\dd a
+\]
+by \eqref{eq:anomaly} and frame averaging. Choose nonzero $\lambda_i$
+of opposite signs within each pair to cancel these moments.
+They may be arbitrarily small and fixed. The $\sigma_i$ may all
+vanish. Mean velocity and angular momentum vanish separately on
+each rectangle by periodicity and Haar orthogonality.
+
+Put $\rho_\ell=\rho_{h^\ell}$. At each radius the density is a
+monopole plus a dipole along the corresponding axis. Indeed the
+vector coefficient at a fixed position must be parallel to that
+position by rotational covariance, and the $w$ term integrates
+to zero by velocity reversal. The force at the origin of each
+cloud is zero by $\Pi(x/r^3)=0$. Its interior dipole potential,
+regular and harmonic there, is linear and thus zero. Outside a pair,
+the decaying dipole is zero by the first moment cancellation.
+Each pair has only a spherical effect outside its band. The
+monopole potential is spatially constant on the interior side.
+
+\subsection{Radial formulas and regularity}\label{sec:radial}
+
+For a single cloud omit the index, write its density and potential
+as $\rho_0+\rho_1\ell_j\cdot\theta$ and $U_0+W\ell_j\cdot\theta$,
+where $\theta=x/r$. Use
+\[
+ A(r)=4\pi r\rho_0(r),\qquad b(r)=2W(r)+rW'(r),
+\]
+and the two integral transforms
+\[
+ Tf=\int_{-1}^1 f(a+ds)\frac{\sqrt{1-s^2}}\pi\dd s,\quad
+ Lf=\int_{-1}^1\frac{f(a+ds)}{\pi\sqrt{1-s^2}}\dd s .
+\]
+For $p<r<q$ set $\Delta=(q-r)(r-p)$.
+\begin{lem}\label{lem:radial}
+With both label integrals restricted by $p<r<q$,
+\begin{equation}\label{eq:abel}
+ A(r)=\int \frac{m_a B}{\pi a}\frac d{\sqrt\Delta}\dd d\dd a,
+ \qquad b(r)=\int\frac{m_a\lambda B}{\pi a}\sqrt\Delta\dd d\dd a .
+\end{equation}
+For any noncircular exterior ellipse, write the orbit average of
+this potential
+as $G+\eta\ell_j\cdot u$. Then
+\begin{equation}\label{eq:avg}
+ G=L(rU_0)/a,\qquad G_J=-\frac JM TA,\qquad
+ \eta=-\frac da Tb ,
+\end{equation}
+where $J$ is differentiated at fixed $a$. At circles the average
+extends continuously with vanishing dipole term. Near $Q$, for the outermost
+cloud and small $s>0$,
+\begin{equation}\label{eq:powers}
+ A(Q-s)\asymp s^{1/4},\qquad
+ |b(Q-s)|\asymp s^{5/4},\qquad |b'(Q-s)|\le C s^{1/4}.
+\end{equation}
+All $V_\ell$ have uniformly bounded second derivatives and vary
+continuously with the axes in $C^2$.
+\end{lem}
+\begin{proof}
+Averaging a radial test divided by $r$ using \eqref{eq:anomaly}
+gives the first formula of \eqref{eq:abel}. Averaging the potential
+gives $G$ as stated. Integration by parts gives
+$\int_{-1}^1 s f(a+ds)\dd s/(\pi\sqrt{1-s^2})=dTf'$.
+Thus $G_d=dT[(rU_0)'']/a=dTA/a$ by radial Poisson.
+Use $d_J=-aJ/(Md)$. For the dipole, \eqref{eq:anomaly} gives
+$\eta=-dTW'-(d/a)LW$. Integrating the derivative of
+$s\sqrt{1-s^2}$ against $W(a+ds)$ gives
+$LW=(2+d\partial_d)TW$, proving \eqref{eq:avg}.
+
+For a compact smooth test $k_1$ on $r>R$ use
+$Z(r)=r^{-2}\int_0^r yk_1(y)\dd y$. Then $2Z+rZ'=k_1$.
+Expanding and integrating the cross terms, then pairing Poisson
+with $Z\ell_j\cdot\theta$, gives
+\[
+ \int b k_1\dd r
+ =\int (r^2W'Z'+2WZ)\dd r
+ =\int \frac{m_a d^2\lambda B}{a}Tk_1\dd d\dd a .
+\]
+In the second equality the angular integral contributes $4\pi/3$
+on the field side. On the source side $-4\pi$ multiplies the
+frame average $-\lambda(d/a)Tk_1/3$. The $r^{-2}$ tail of the
+test permits cutoff at infinity. This proves the second identity
+in \eqref{eq:abel} by substitution. One can first calculate
+for smooth cutoffs in $q$, then pass to distributions by $L^1$
+convergence of the sources and the locally integrable potential kernel.
+
+The two turning intervals are separated. At the upper end substitute
+$q=Q-s+st$, $0<t<1$, using $\dd d\dd a=\dd p\dd q/2$ in absolute
+value. The two integrals are $s^{1/4}$ and $s^{5/4}$ respectively
+times smooth factors nonzero at zero, by the integrable weights
+$t^{\mp1/2}(1-t)^{-1/4}$ and the nonzero $p$ bump. This proves
+\eqref{eq:powers}. Away from $Q$ the same formulas give smoothness
+by translating the local turning variable by $r$, keeping the
+far singularity at $Q$ in a separate integral. Poisson gives
+$4\pi\rho_1=(b/r)'$. Both density coefficients are therefore
+Hölder continuous, including across the edge. The radial Poisson
+equations give the asserted $C^2$ bounds, also for the smooth
+central subtraction.
+\end{proof}
+
+\subsection{Classical data and the tracked particles}
+
+Cut off $B_4$ by multiplying by $\zeta((Q-q)/\xi)$ with a smooth
+$0\le\zeta\le1$, zero on $(-\infty,1]$ and one on $[2,\infty)$.
+Retune $\lambda_3$ by the ratio of the new to the old radial
+integral for the fourth cloud in the first moment formula. Denote the
+result of \eqref{eq:law} by $h_\xi^\ell$, of mass $m_\xi$. Uniformly
+in the axes,
+\[
+ h_\xi^\ell\longrightarrow h^\ell\ \text{in } L^1\cap L^2,\qquad
+ \nn{h_\xi^\ell}_\infty\le C\xi^{-1/4},\qquad
+ \nn{h_\xi^\ell}_{C^1}\le C\xi^{-5/4}.
+\]
+The estimates follow from the separation of the turns, dominated
+convergence and differentiation of the cutoffs. Fix $e_b<0$ above
+all cloud energies and $e_c$. Let $P_b=P_b(E)$ be smooth as a
+function of energy, positive below $e_b$ and zero above and at
+$e_b$, with mass $m_b$ in phase. Velocity integration gives
+$\rho_*=C(e_c-U_*)_+^{k+3/2}$. Since $k>1$, the scalar power
+is locally $C^{2,1/2}$. Bootstrapping Poisson's equation gives
+$\rho_*\in C^{2,1/2}$ and $U_*\in C^{4,1/2}(\R^3)$ across $r=R$.
+Thus $P_b(E)\in C^4_c$ since $e_b<0$. Take
+\begin{equation}\label{eq:launch}
+ f_{\delta,0}= f_*-(\delta m_\xi+\delta^2m_b)\psi+
+             \delta h_\xi^{\ell^0}+\delta^2 P_b,\qquad \xi=\sqrt\delta .
+\end{equation}
+We will also allow $\xi\to0$ with $\delta\xi^{-5/4}\to0$.
+Since $m_\xi$ is bounded and $\min_{\supp\psi}f_*>0$, for small
+$\delta$ we have $(\delta m_\xi+\delta^2m_b)\psi<f_*$ on $\supp\psi$.
+The positivity set is then exactly $\{E<e_b\}$,
+connected since each velocity ball contains zero and the
+spatial base is a ball. This set is bounded independently of
+both parameters. Symmetry, the cancellations above and
+\eqref{eq:launch} prove the stated normalization and smallness.
+The force claim follows from the uniform $L^2$ convergence
+of the phase laws on a compact set and
+$\nn{F_\rho}_2\le C\nn{\rho}_{6/5}$ by the Sobolev inequality.
+
+We use global classical existence for nonnegative compact $C^1$
+data in three dimensions \cite{Pfa}. The support is bounded on
+each finite interval. The classical phase flow is a $C^1$
+diffeomorphism, so connectivity persists. Volume preservation
+conserves all integrals of functions of $f$ used below. Conservation of momentum and
+angular momentum follows by antisymmetry of the central forces.
+Let $h(t)$ be transported by this \emph{same} solution starting
+at $h_\xi^{\ell^0}$. This records the cloud of particles, with
+the factor $\delta$ removed. At every time,
+\begin{equation}\label{eq:tag}
+ 0\le\delta h\le f,\quad \int h\dd z=m_\xi,\quad
+ \nn{h}_2\le C,\qquad 0\le f-\delta h\le C\delta^2
+       \quad\text{on }\{h>0\}.
+\end{equation}
+The last assertion holds initially by disjointness from the star,
+and then along characteristics. No restriction is imposed on the
+later angular content of $h$.
+
+\section{What close forces imply about the particles}\label{sec:budget}
+
+Assume \eqref{eq:main} fails at some fixed $S>0$. Take a sequence
+$\delta\downarrow0$ and intervals $I=[t_0,t_0+S/\delta]$ such that
+\begin{equation}\label{eq:contr}
+ \eps(t)=D_\delta(t)+\delta^2,\qquad
+ \int_I\eps(t)\dd t=o(1).
+\end{equation}
+The start $t_0$ can depend arbitrarily on the sequence. All
+small errors below refer to this sequence. Write
+$\overline{X}=(\delta/S)\int_I X(t)\dd t$.
+
+\subsection{A conserved comparison quantity}
+
+Put $\mathcal C(s)=k b_*^{-1/k}s^{1+1/k}/(k+1)$ for $s\ge0$,
+and write $f_*^b(x,v)=f_*(x-b,v)$, $E^b=|v|^2/2+U_*(x-b)$.
+For any center $b$ define the pointwise cost
+\[
+ L_b=(E^b-e_c)(f-f_*^b)+\mathcal C(f)-\mathcal C(f_*^b).
+\]
+It is nonnegative since the strictly convex function
+$s\mapsto(E^b-e_c)s+\mathcal C(s)$ is minimized on $s\ge0$
+at $f_*^b$. For $|x-b|\ge R$ it dominates $|v|^2 f/2$.
+The Hamiltonian is
+$\mathcal H(f)=\int |v|^2 f\dd z/2-\nn{F_f}_2^2/(8\pi)$.
+Differentiating by transport gives conservation, since the kinetic
+work $\int F_f\cdot\int v f\dd v\dd x$ is the negative derivative
+of the potential energy by continuity and Poisson. Polarizing gives
+\begin{equation}\label{eq:budget}
+ \int L_b\dd z=\mathcal B+\frac1{8\pi}\nn{F_f-F_*^b}_2^2,\qquad
+ \mathcal B=\mathcal H(f)-\mathcal H(f_*)+
+  \int [\mathcal C(f)-\mathcal C(f_*)]\dd z ,
+\end{equation}
+where $F_*^b(x)=F_*(x-b)$ and mass equality removes the cutoff term.
+There is no stability or minimization assumption on $\mathcal H$.
+
+At launch with $b=0$ the force square is $O(\delta^2)$.
+On $\supp\psi$ Taylor expansion at the pointwise minimum costs
+$O(\delta^2)$ in total. Off this set the bridge changes the
+cost by $O(\delta^2)$ by boundedness of the derivative on the
+common launch box. On the clouds the nonlinear term has integral
+$o(\delta)$ since $\delta\nn{h_\xi^{\ell^0}}_\infty=o(1)$.
+Thus
+\begin{equation}\label{eq:budget0}
+ \mathcal B=\delta B_0+o(\delta),\qquad
+ B_0=\int (E-e_c)h^{\ell^0}\dd z
+     =\int (U_*-e_c+\tfrac12 rU_*')\rho_\ell\dd x .
+\end{equation}
+The last equality uses the time average on each ellipse and
+holds for \emph{every} choice of axes.
+
+\subsection{A slowly moving center}
+
+\begin{lem}\label{lem:fit}
+On the intervals in \eqref{eq:contr} one has $\sup_I\eps=o(1)$.
+There are a $C^1$ center $b(t)$ and measurable axes $\ell(t)$ such that
+\begin{align}
+ \nn{F_f(t,\cdot+b(t))-\mathcal F^{\ell(t)}_\delta}_2
+       &\le C\eps(t),\label{eq:fit}\\
+ |b'(t)|&\le C\sqrt{\eps(t)(\delta+\eps(t)^2)},\qquad
+ \int_I |b'|\dd t=o(1).\label{eq:center}
+\end{align}
+\end{lem}
+\begin{proof}
+First, mass, phase supremum and kinetic energy are bounded
+uniformly in time and amplitude. Indeed splitting the velocity
+integral at speed $L$ gives the bound
+$C L^3+L^{-2}\int |v|^2 f\dd v$ on density. Optimizing gives
+$\nn{\rho_f}_{5/3}\le C K^{3/5}$ for $K=\int |v|^2 f\dd z$.
+Interpolation with mass gives
+$\nn{F_f}_2^2\le C\nn{\rho_f}_{6/5}^2\le C K^{1/2}$, and
+energy conservation bounds $K$. The current has bounded $L^1$ norm.
+For a time increment $s$ the continuity equation gives
+$|\widehat{\Delta_s\rho_f}(k')|\le C|s||k'|$.
+By the Fourier multiplier of the field, for $N\ge1$,
+\[
+ \nn{\Delta_s F_f}_2^2\le C s^2N^3+C N^{-7/5}.
+\]
+Indeed the high part uses Hausdorff--Young into $L^{5/2}$
+and the $L^5$ norm of $|k'|^{-2}$ above $N$. This is a uniform
+time modulus, inherited by distance to a fixed set. A positive
+peak on $I$ would cost a fixed integral even at an endpoint,
+contradicting \eqref{eq:contr}.
+
+Select fits within $\eps(t)$ measurably by first success from
+a countable dense family. For their centers $b_0$ any smooth
+compact test $\phi$ satisfies
+\begin{equation}\label{eq:poissontest}
+ \left|\int\phi(x-b_0)\rho_f(x)\dd x-
+ \int\phi(\rho_*+\delta(\rho_\ell-m\rho_\psi))\dd x\right|
+ \le (4\pi)^{-1}\nn{\nabla\phi}_2\eps .
+\end{equation}
+This follows by taking the divergence of the force.
+All comparison densities are supported in one ball and have
+mass $M$ and zero first moment. A cutoff equal to one on that
+ball gives mass $O(\eps)$ outside a slightly larger ball about
+$b_0$ by positivity. Choose a smooth compact cutoff $\chi_0$
+equal to one on this larger ball with two more units of margin.
+For $P(y)=y\chi_0(y)$ solve
+\[
+ \Psi(t,b):=\int P(x-b)\rho_f(t,x)\dd x=0 .
+\]
+Classical regularity and compact support on finite intervals make
+$\Psi$ jointly $C^1$. At $b_0$ the left side is $O(\eps)$ by \eqref{eq:poissontest}.
+For $|b-b_0|\le1$ its derivative is $-M\,\mathrm{Id}+O(\eps)$.
+Contraction after adding $1/M$ times the left side to $b$
+gives a unique solution in the closed unit ball about $b_0$,
+with $|b-b_0|\le C\eps<1/4$.
+It follows that \eqref{eq:fit} holds since the comparison
+fields have uniformly bounded $L^2$ spatial derivatives by
+Poisson and the $L^2$ bounds on density.
+
+To see local consistency, translations of $F_*$ at distance
+at least $1/4$ apart have a positive lower bound on their
+$L^2$ separation. This follows by continuity, absence of
+a nonzero period for a nonzero $L^2$ function and decay of
+translation correlations at infinity by compact approximation.
+Hence nearby times have fitted centers within $1/4$ for small
+$\delta$, by the time modulus and uniform smallness of $\eps$.
+The local implicit branch $\tilde b$ through $b(t_*)$ moves
+by less than $1/4$ near $t_*$. Thus
+$|\tilde b(t)-b_0(t)|<1/4+1/4+1/4=3/4<1$ by the triangle
+inequality. Uniqueness identifies each branch with $b(t)$, giving
+a $C^1$ center. Differentiating, the right side for the equation
+for $b'$ is $\int (DP(x-b)-\mathrm{Id})v f\dd z$ since the total
+momentum is zero. This involves mass $O(\eps)$ outside the
+large ball, with kinetic energy $O(\delta+\eps^2)$ there by
+\eqref{eq:budget}--\eqref{eq:fit}. Cauchy--Schwarz gives the
+pointwise bound in \eqref{eq:center} and then its integral
+since $\int_I(\delta+\eps^2)\dd t=S+o(1)$.
+\end{proof}
+
+\subsection{Virial saturation on the exterior annuli}
+
+Use coordinates $y=x-b(t)$ with velocity unchanged. In integrals
+from now on $f,h$ denote their translated versions, $r=|y|$,
+$E=|v|^2/2+U_*(r)$, and $L_b$ is evaluated in these coordinates.
+Write $F(t,y)=F_{f(t)}(y+b(t))$ in terms of the original field.
+Transport in these variables has velocity $(v-b',F)$.
+Choose a smooth radial $0\le\chi\le1$ compactly supported in
+$r>R$ and equal to one on neighborhoods of the $I_i$, with
+the support of its derivative separated from the $I_i$.
+
+\begin{prop}[Identification of the exterior population]\label{prop:sat}
+Under \eqref{eq:contr} we have
+\begin{align}
+ \overline{\int (1-\chi)L_b\dd z}&=o(\delta),\label{eq:spent}\\
+ \overline{\int(1-\chi)h\dd z}&=o(1),&
+ \overline{\int\chi(f-\delta h)\dd z}&=o(\delta).
+ \label{eq:saturation}
+\end{align}
+In particular, for each smooth compact spatial test $\phi$,
+\begin{equation}\label{eq:measure}
+ \overline{\left|\int\phi(y)h\dd z-\int\phi(y)\rho_{\ell(t)}(y)\dd y\right|}
+ =o(1).
+\end{equation}
+\end{prop}
+
+\begin{proof}
+All applications of \eqref{eq:poissontest} now use $b$ and an
+extra constant by \eqref{eq:fit}. On $\supp\chi$ the total mass
+is $O(\delta+\eps)$, and on $\supp\nabla\chi$ it is $O(\eps)$
+by smooth majorants. Also
+\begin{equation}\label{eq:kin}
+ \int_{r>R}|v|^2 f\dd z\le C(\delta+\eps^2),\qquad
+ \overline{\int L_b\dd z}=\delta B_0+o(\delta)
+\end{equation}
+by \eqref{eq:budget} and $\overline{\eps}=o(\delta)$,
+$\sup\eps=o(1)$.
+
+Take $\kappa_K(v)=\kappa(v/K)$ with $\kappa$ smooth, one on
+the unit ball, zero above radius two and between zero and one.
+For fixed $K\ge1$, test the transport equation of $f$ against
+$\chi(y)(y\cdot v)\kappa_K(v)$. The endpoint values are
+$O_K(\delta+\sup_I\eps)=o_K(1)$, so the averaged derivative
+is $o_K(\delta)$. Here $o_K$ takes $\delta$ to zero first.
+The spatial derivative contributes $\chi |v|^2\kappa_K$,
+a transition term of integral bounded by $C_K\eps$,
+and terms from $b'$ bounded by $C_K M|b'|$. Their latter
+two averages are $o_K(\delta)$.
+In the velocity derivative replace $F$ by $F_*$.
+The $L^2$ error in \eqref{eq:fit} costs $C_K\eps$ by the
+bounded phase supremum and compact test support. The term
+$\delta\nabla V_\ell$ costs $C\delta(\delta+\eps)$ by the
+local mass estimate. Replacing
+$\partial_v((y\cdot v)\kappa_K)$ by $y$ against $F_*$
+then costs at most $C(\delta+\eps^2)/K^2$ by \eqref{eq:kin},
+since the derivative is bounded independently of $K$.
+Consequently
+\[
+ \overline{\int\chi |v|^2 f\dd z}
+ \ \ge\ \overline{\int \chi r U_*' f\dd z}
+       -o_K(\delta)-C\delta/K^2
+ =\delta\int rU_*'\rho_{\ell^0}\dd y-o_K(\delta)-C\delta/K^2 .
+\]
+In the last step we used a radial Poisson test. The same test
+with $\chi(U_*-e_c)$ gives the remaining linear part of
+\eqref{eq:budget0}. Dropping the nonnegative $\chi\mathcal C(f)$,
+subtracting from \eqref{eq:kin}, dividing by $\delta$ and then
+letting $K\to\infty$ gives \eqref{eq:spent}.
+
+Here is why the tracked cloud cannot hide in the core.
+Fix small $\gamma>0$. On $E\ge e_c+\gamma$ use
+$L_b\ge\gamma\delta h$ and \eqref{eq:spent}. The layer
+$|E-e_c|<\gamma$ has volume $O(\gamma)$, by integrating
+velocity balls in a fixed spatial ball and using the bounded
+derivative of $s_+^{3/2}$ on bounded intervals. Its $h$ mass
+is $O(\sqrt\gamma)$ by \eqref{eq:tag}. On $E\le e_c-\gamma$,
+$f_*\ge b_*\gamma^k$. Where $f\le b_*\gamma^k/2$, the cost
+is bounded below by a positive constant depending on $\gamma$
+by compactness and strict convexity. Here $\chi=0$, so the
+average phase volume of this region is $o_\gamma(\delta)$.
+Cauchy--Schwarz bounds its mean $h$ mass by $o_\gamma(1)$.
+Where $f>b_*\gamma^k/2$ and $h>0$, \eqref{eq:tag} forces
+$h\ge b_*\gamma^k/(4\delta)$ for small $\delta$, giving
+$O_\gamma(\delta)$ mass by the $L^2$ bound. Send $\gamma$
+to zero to obtain the first assertion of \eqref{eq:saturation}.
+Now $\int\chi f\dd z=\delta m+O(\eps)$, whereas
+$\overline{\int\chi h\dd z}=m+o(1)$. Subtraction proves the
+second assertion. Finally insert $\chi$ in the first integral
+of \eqref{eq:measure}, replace $\delta h$ there by $f$ using
+positivity, and apply \eqref{eq:poissontest} divided by $\delta$.
+\end{proof}
+
+\begin{rem}
+The argument spends the entire leading energy cost on a spatial
+measurement. It supplies no independent coercivity estimate for a
+general nonspherical perturbation of the star. It uses no information
+on the particle paths before $t_0$ beyond \eqref{eq:tag} and the
+conserved quantities.
+\end{rem}
+
+\section{Transport recovered from the fitted force}\label{sec:limit}
+
+Set $\tau=\delta(t-t_0)\in[0,S]$, writing $h_\delta,\ell_\delta$
+for $h,\ell$ on this scale. Write $\{a_1,a_2\}=
+\nabla_y a_1\cdot\nabla_v a_2-\nabla_v a_1\cdot\nabla_y a_2$
+and $D=\{\cdot,E\}$.
+By \eqref{eq:tag} take a weak star limit
+$h_\delta\rightharpoonup^* g$ in $L^\infty_\tau L^2_z$.
+In distributions
+\begin{equation}\label{eq:fast}
+ \partial_\tau h_\delta+\delta^{-1}D h_\delta
+      +\{h_\delta,V_{\ell_\delta}\}
+       =\operatorname{div}_{y,v}{\cal R}_\delta,\qquad
+ \nn{{\cal R}_\delta}_{L^1_{\tau,z}(K_0)}=o(1)
+\end{equation}
+on every compact phase set $K_0$ over the interval. Indeed the
+error flux is $h_\delta/\delta$ times the velocity errors
+$(b',F_*-\delta\nabla V_{\ell_\delta}-F)$.
+Cauchy--Schwarz on the compact set and $\dd\tau=\delta\dd t$
+reduce the estimate to \eqref{eq:contr} and \eqref{eq:center}.
+This use of the field norm requires only the $L^2$ bound
+on the tracked particles.
+
+\begin{lem}[Location of the limit]\label{lem:loc}
+Almost everywhere in time $g\ge0$, $Dg=0$, and its support
+is contained in the compact set $\mathcal K$ of exterior
+Kepler ellipses, including circles, lying entirely in one
+of the radial annuli $I_i$. Its mass is $m$.
+\end{lem}
+\begin{proof}
+Multiplication of \eqref{eq:fast} by $\delta$ and passage to
+the limit gives $Dg=0$, hence invariance for almost every
+time by testing against the reference flow. It is complete and
+$C^1$ since the regularity of $U_*$ above gives bounded force
+and bounded force derivative. More explicitly one may use countably many dense
+phase tests, then for each good time differentiate their pullbacks
+by the flow on finite time intervals. Positivity passes to the limit.
+The spatial masses are tight in time average by \eqref{eq:saturation}.
+The tail in $|v|>K$ where weighted by $\chi$ costs $O(K^{-2})$
+in average by $\delta h\le f$ and \eqref{eq:kin}. Thus the
+mass passes to the limit against bounded time tests and is $m$.
+By \eqref{eq:measure} the spatial support is in the closed annuli,
+using nonnegative tests off them. By invariance the whole
+reference orbit of every support point stays there, and by
+continuity stays in a single annulus. Such an orbit must be a
+bound ellipse or circle. Indeed a radial trajectory cannot
+stay in a compact positive radial interval, and for $J>0$
+the effective potential $J^2/(2r^2)-M/r$ has a single minimum
+and no outer barrier at nonnegative energy. The bounds on both
+turns make this a compact set separated from $J=0$, $E=0$
+and the stellar surface.
+\end{proof}
+
+\subsection{No averaging of the fitted axes}
+
+Weak convergence alone would allow a rapidly turning axis to
+average to zero. The needed compactness comes from variation
+of the Kepler frequency with $a$.
+
+\begin{lem}\label{lem:strong}
+For each compactly supported smooth phase test $\phi$,
+$\int\phi h_\delta\dd z$ converges strongly in $L^2(0,S)$
+to $\int\phi g\dd z$. For a bounded smooth spatial test
+the same holds in $L^1(0,S)$. After extraction
+$\ell_\delta\to\ell$ almost everywhere with unit axes, and
+\begin{equation}\label{eq:density}
+ \rho_g(\tau)=\rho_{\ell(\tau)}
+ \quad\text{for almost every }\tau .
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Choose an open neighborhood of $\mathcal K$ consisting of
+exterior bound ellipses, saturated by the fast flow and with
+compact closure in this region. Outside a smaller such
+neighborhood the tested contribution goes to zero in $L^1$
+by positivity and the weak limit, and in $L^2$ by uniform
+boundedness. Within it one may omit a small neighborhood of
+circles by the uniform phase $L^2$ bound and nullity of circles.
+Use finitely many local frame charts and the full mean anomaly
+circle. Write $Y$ for labels other than this angle, including $a$.
+A Fourier coefficient of $h_\delta$ of order $j$, localized
+by smooth compact label and interior time cutoffs and including
+the volume factor, satisfies by \eqref{eq:fast}
+\[
+ (\delta\partial_\tau+i\lambda(Y))u_\delta
+       =\delta(r_0+\operatorname{div}_Y r_1),\qquad
+ \lambda=j\sqrt{M/a^3},\qquad
+ \nn{r_0}_1+\nn{r_1}_1\le C_j
+\]
+in time and labels. This follows by moving the first derivatives
+onto the test, since the perturbing flux is bounded in local
+$L^1$. Also $\nn{u_\delta}_{L^2_{\tau,Y}}\le C$.
+For $j=0$ every smooth label moment has bounded variation and
+bounded supremum, hence is precompact in $L^2$.
+
+For $j\ne0$ Fourier transform in $\tau$ after zero extension.
+For a smooth compact label test split its pairing with
+$\widehat u_\delta(\sigma,Y)$ by a smooth cutoff on
+$|\delta\sigma+\lambda|\le 2\eta$, one below $\eta$.
+At fixed $\sigma$ the strip has label volume $O_j(\eta)$
+since $|\partial_a\lambda|$ is bounded below. Its contribution
+in $L^2_\sigma$ is $O_j(\sqrt\eta)$ by Cauchy--Schwarz and
+Plancherel. Off the strip divide by $i(\delta\sigma+\lambda)$
+and integrate the divergence by parts. The multiplier including
+$\delta$ and its first label derivatives have $L^2_\sigma$ norms
+bounded uniformly in $Y$ by
+$C_j\sqrt\delta(\eta^{-1/2}+\eta^{-3/2})$, by substitution
+$s=\delta\sigma+\lambda$. Apply Minkowski and the pointwise
+bound $\sup_\sigma|\widehat r_i(\sigma,Y)|\le
+\int|r_i(\tau,Y)|\dd\tau$. This part vanishes for fixed $\eta$.
+Let $\eta\downarrow0$. Truncation to mean-anomaly Fourier modes $|j|\le N$
+and deletion of short time endpoints cost arbitrarily little
+by the uniform $L^\infty_\tau L^2_z$ bound. The weak limit
+identifies every convergent subsequence. The spatial assertion
+follows by the tightness estimates of Lemma~\ref{lem:loc}.
+
+Take as spatial tests $y$ times smooth radial cutoffs equal to
+one on one annulus per pair and zero on all other annuli.
+By the first moment formula each target moment is a fixed
+nonzero multiple of its axis. The spatial convergence and
+\eqref{eq:measure} give strong $L^1$ convergence of both axes.
+Pass to a subsequence for almost everywhere convergence.
+Equation \eqref{eq:density} follows from \eqref{eq:measure}
+by a countable dense set of tests.
+\end{proof}
+
+\subsection{The limiting equation and its support}
+
+\begin{prop}\label{prop:transport}
+The axes have Lipschitz representatives. On a neighborhood of
+$\mathcal K$ the limit is transported by the Hamiltonian
+\begin{equation}\label{eq:limit}
+ \HH(\tau,z)=\Pi V_{\ell(\tau)}(z),\qquad
+ \partial_\tau g+\{g,\HH\}=0 .
+\end{equation}
+There is a weakly continuous representative whose support
+moves by the corresponding Hamiltonian flow and remains in
+$\mathcal K$ at every interior time. Invariance and
+\eqref{eq:density} hold at all such times.
+\end{prop}
+\begin{proof}
+By \eqref{eq:volume}, $\Pi$ is self-adjoint for phase volume
+on a saturated Kepler neighborhood, since it averages in a
+uniform angular variable. On the neighborhood used above, $\Pi$ is regular
+through circles in Cartesian coordinates. It integrates the
+smooth reference flow over $[0,P(E)]$ divided by $P(E)$.
+In particular it preserves $C^2$ locally on full orbits.
+For a compactly supported invariant test $B$ the fast term
+vanishes in \eqref{eq:fast}. We may pass to the limit in the
+perturbation since $\nabla V_{\ell_\delta}$ converges strongly
+in $L^1_\tau C^0$ by Lemmas~\ref{lem:radial} and \ref{lem:strong}.
+Thus the derivative of $\int B g\dd z$ equals
+$\int\{B,V_\ell\}g\dd z$. For any spatial test recovering an
+axis, multiply by a smooth invariant cutoff equal to one near
+$\mathcal K$ and apply $\Pi$. Such cutoffs are obtained by
+averaging cutoffs equal to one near this compact invariant set.
+By fast invariance the averaging leaves the moment unchanged.
+Its derivative is bounded, giving Lipschitz axes.
+
+For invariant $B\in C^2$ the smooth fast flow $\Phi_t$ is
+symplectic, so $(\Phi_t)_*X_B=X_{B\circ\Phi_{-t}}=X_B$ for
+the Hamiltonian vector field of $B$. Uniqueness for this $C^1$
+field gives commuting local flows. The $B$-flow also preserves
+$E$ and hence $P(E)$. Differentiating the orbit average along it gives
+$\Pi\{B,V_\ell\}=\{B,\Pi V_\ell\}$. Thus one may replace
+$V_\ell$ by $\HH$ in the tested equation. For a general compact
+test $\phi$ use $B=\Pi\phi$ and the same commutation with
+the invariant $\HH$ to obtain
+$\{\Pi\phi,\HH\}=\Pi\{\phi,\HH\}$. Fast invariance gives
+\eqref{eq:limit}. The projected test has compact support
+in the neighborhood since the union of the orbits of a compact
+set is compact there.
+
+Cut off $\HH$ smoothly outside a neighborhood of $\mathcal K$
+within this domain. The extended vector field is continuous
+in time, uniformly $C^1$ in space with bounded derivative and
+divergence free. The weak equation gives a continuous
+representative on smooth tests by integrating the bounded right
+side. Approximation extends it to compact continuous tests by
+the mass bound. Testing with final data pulled back by the
+$C^1$ flow (by $C^1$ approximation) identifies it with the
+pushforward from any interior time. The support thus moves
+by the flow. Starting at a good time and using volume preservation
+shows that the phase $L^2$ bound holds at every interior time.
+The closed support constraint, invariance and the
+spatial identity extend from almost every time by continuity.
+\end{proof}
+
+\section{The outer turning radius}\label{sec:edge}
+
+Consider only support trajectories in the last annulus. A
+continuous support trajectory cannot switch annuli. The
+interior monopoles, including the central subtraction, average
+to a function of $a$ alone. Any interior decaying dipole
+averages to zero by $\Pi(x/r^3)=0$. Therefore on this
+component, up to a function of $a$, the Hamiltonian is
+\[
+ \HH=G(a,J)+\eta(a,J)\ell_2(\tau)\cdot u
+\]
+with exactly the coefficients of the fourth cloud in
+\eqref{eq:avg}. All estimates below refer to this component.
+In particular $a$ is constant along the averaged motion by
+$\{E,\HH\}=0$.
+
+\subsection{A restriction on the orientations}
+
+For clarity we derive the equations off circles. The vector
+$\boldsymbol e=eu$ satisfies
+$M e_i=|v|^2y_i-(y\cdot v)v_i-My_i/r$ in component notation.
+The canonical bracket gives
+\[
+ \{L_i,L_j\}=\epsilon_{ijk}L_k,\qquad
+ \{L_i,e_j\}=\epsilon_{ijk}e_k,\qquad
+ \{e_i,e_j\}=-2E\,\epsilon_{ijk} L_k/M^2 .
+\]
+The first two follow by rotation, and the last by contracting
+the derivatives of $M e_i$ in $y_j,v_j$, respectively
+\[
+ (|v|^2-M/r)\delta_{ij}-v_iv_j+My_i y_j/r^3,\qquad
+ 2v_j y_i-y_jv_i-(y\cdot v)\delta_{ij}.
+\]
+In particular $\{u,J\}=w$ and $\{u_i,u_j\}=0$ by normalizing
+$\boldsymbol e$ (the cross product of two tangent vectors at
+$u$ is parallel to $u$, orthogonal to $\bL$). With
+$h_1=\eta\ell_2$ we obtain
+\begin{align}
+ \dot J&=-h_1\cdot w,&
+ \dot n&=J^{-1}(h_1\cdot n)w,\nonumber\\
+ \dot u&=(G_J+\partial_J h_1\cdot u)w,&
+ \dot w&=-(G_J+\partial_J h_1\cdot u)u-J^{-1}(h_1\cdot n)n .
+ \label{eq:motion}
+\end{align}
+Indeed $\dot{\bL}=h_1\times u$ and $w=n\times u$.
+Thus
+\begin{equation}\label{eq:drift}
+ \dot d=C_0(a,d)\ell_2\cdot w,\qquad
+ C_0=\frac{aJ}{Md}\eta=-\frac JM Tb .
+\end{equation}
+Here $b$ is the radial coefficient of the fourth cloud from
+Lemma~\ref{lem:radial}.
+
+\begin{lem}[Orientation restriction]\label{lem:strip}
+Fix an interior time $\tau_*$ and put $\beta=5/4$. At any point
+of $\supp g(\tau_*)$ with $Q-z_0\le q\le Q$ and $d\ge z_0$,
+for all sufficiently small $z_0>0$,
+\begin{equation}\label{eq:strip}
+ |\ell_2(\tau_*)\cdot w|\le C_{\tau_*}\sqrt{z_0/d^\beta}.
+\end{equation}
+\end{lem}
+\begin{proof}
+On this region
+\begin{equation}\label{eq:bounds}
+ |C_0|\asymp d^\beta,\qquad
+ |\partial_d C_0|+|G_J|+|\eta_J|\le C d^{\beta-1}.
+\end{equation}
+Indeed $J,a$ are bounded above and below. For small $d$ the
+distance from $a+ds$ to $Q$ is $Q-q+d(1-s)\le3d$.
+Use \eqref{eq:powers} for the upper bounds and integrate on
+$-1/2<s<0$ for the lower bound. The sign of $b$ is fixed by
+\eqref{eq:abel}. At larger $d$ compactness gives the lower
+bound too, since each such interval ending sufficiently near
+$Q$ contains a positive length of the region where $b$ has
+strict sign. For the derivatives use $T b'$ with the extra
+factor $s$ in the integrand when differentiating $Tb$ at
+fixed $a$, $J_d=-Md/(aJ)$, and
+$\eta_J=-(d_J/a)\partial_d(dTb)$.
+
+While the trajectory stays in this region,
+\eqref{eq:motion}--\eqref{eq:bounds} and the Lipschitz axis give
+$|\dot d|\le C d^\beta$ and
+$|\ddot d|\le C d^\beta$ almost everywhere. For the latter,
+$|\dot w|$ is bounded and the derivative of $C_0$ along the
+orbit is $O(d^{2\beta-1})$ with $2\beta-1\ge\beta$.
+Let $d_*$ and $V=|\dot d(\tau_*)|$ be the initial distance and
+speed. If $V=0$ the assertion follows. Otherwise choose the
+forward or backward direction in which $d$ starts increasing.
+Until its directed speed falls to $V/2$, one has
+$d_*\le d\le d_*+z_0\le 2d_*$ since $a$ is fixed and the
+support always has $q\le Q$. The bounds therefore hold along
+this whole segment. The time to halve the speed is at least
+$c V/d_*^\beta$. Decrease $c$ if necessary to fit this duration
+within the distance to both time endpoints, using
+$V/d_*^\beta\le C$. The displacement is at least
+$cV^2/(2d_*^\beta)$ and at most $z_0$.
+Divide by the lower bound on $|C_0|$ in \eqref{eq:drift}
+to obtain \eqref{eq:strip}.
+\end{proof}
+
+\subsection{Mass in the last radial layer}
+
+\begin{prop}\label{prop:edge}
+The invariant transported density of Proposition~\ref{prop:transport}
+cannot have the spatial density \eqref{eq:density}.
+\end{prop}
+\begin{proof}
+At $\tau_*$ let $P_{z_0}$ be the fraction of Kepler time in
+$Q-z_0\le r\le Q$. On the support it is zero unless
+$Q-z_0\le q\le Q$. For $d\ge z_0$,
+\[
+ P_{z_0}\le C\sqrt{z_0/d},
+\]
+since $q-r=d(1+\cos\alpha)$ and the time weight in
+\eqref{eq:anomaly} is bounded. For smaller $d$ use one.
+By fast invariance the mass there is $\int P_{z_0}g(\tau_*)\dd z$.
+The Haar fraction of frames allowed by \eqref{eq:strip}
+is at most $\min(1,C\sqrt{z_0/d^\beta})$, since $w$ is
+uniform on the sphere. This is a volume bound, with no
+uniformity assumption on the occupied frames. In
+\eqref{eq:volume} change variables from $(a,d)$ to $(q,d)$.
+Writing $K_{z_0}$ for the part of the support with $q\ge Q-z_0$
+and $D_0$ for a fixed upper bound on $d$ gives
+\begin{align}
+ \int_{K_{z_0}}P_{z_0}^2\dd z
+ &\le C z_0\left(\int_0^{z_0}d\dd d+
+        \int_{z_0}^{D_0}d\frac{z_0}{d}
+                 \sqrt{\frac{z_0}{d^\beta}}\dd d\right)
+ \le C' z_0^{5/2} .\label{eq:residence}
+\end{align}
+Here $\beta<2$ is essential to the displayed integral bound.
+The $L^2$ norm of $g(\tau_*)$ on $K_{z_0}$ tends to zero
+by absolute continuity, since $q=Q$ has zero volume.
+Cauchy--Schwarz now gives mass $o(z_0^{5/4})$. In contrast
+\eqref{eq:density} and \eqref{eq:powers} require mass
+\[
+ \int_{Q-z_0}^Q r A(r)\dd r\ \asymp\ z_0^{5/4}.
+\]
+This is the contradiction.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{th:main}]
+The failure sequence \eqref{eq:contr} led to the impossible
+limit in Proposition~\ref{prop:edge}. This proves
+\eqref{eq:main}. The triangle inequality and the uniform
+$o(\delta)$ launch error in Section~\ref{sec:cloud} give the
+version for the actual launch family. Reduce $\delta_S$ until
+the integrated error is below $c_S/2$ and use $c_S/2$.
+
+For precision about smoothing, let $D_{\delta,\xi}$ denote
+the distance defined using $\rho_{h_\xi^\ell}$ and $m_\xi$
+in the comparison fields. There are $c,\eta>0$ depending
+on $S$ such that the integral of $D_{\delta,\xi}$ on every
+such interval is at least $c$ whenever
+$0<\xi<\eta$ and $0<\delta\xi^{-5/4}<\eta$. Otherwise choose
+both thresholds and the integral less than $1/j$ along a
+sequence. The corresponding fields differ from the sharp
+comparisons by $o(\delta)$ uniformly, by compact support and
+$L^2$ convergence. All steps above hold on this joint sequence,
+giving the same contradiction. Now freeze any sufficiently
+small $\xi>0$ and take $\delta$ small. Only the smooth fixed
+clouds enter \eqref{eq:launch}, with $C^1$ cost $O_\xi(\delta)$.
+The actual fields at launch differ from the smooth comparisons
+by $O(\delta^2)$ from the bridge and its mass subtraction.
+\end{proof}
+
+\section{Other edge powers and a smooth launch estimate}\label{sec:variants}
+
+\begin{cor}[A range of edge powers]\label{cor:p}
+In \eqref{eq:edge} replace the power $-1/4$ by $\beta-3/2$.
+Theorem~\ref{th:main} holds for every $1<\beta<2$.
+If $3/2\le\beta<2$, the normalized launch clouds have a
+uniform phase supremum bound.
+\end{cor}
+
+\begin{proof}
+For $1<\beta<3/2$ use a finite $P_0\ge2$ such that
+\[
+ \beta-3/2>-1/P_0,\qquad \beta\le 2-3/(2P_0).
+\]
+Such a choice exists since
+$3/2-\beta<(2-\beta)2/3$ and $3/2-\beta<1/2$.
+For $3/2\le\beta<2$ use $P_0=\infty$.
+The launch laws converge in $L^2$, are bounded in $L^{P_0}$,
+and have $C^1$ norm $O(\xi^{\beta-5/2})$, so $\xi=\sqrt\delta$
+still works. Use the joint condition
+$\delta\xi^{\beta-5/2}\to0$ when freezing a smooth profile.
+The powers of $A$ and $b$ become $\beta-1$ and $\beta$ by
+the same substitution. The density stays Hölder continuous.
+Sections~\ref{sec:budget}--\ref{sec:limit} still apply.
+The transported $L^{P_0}$ bound passes to $g$ by weak compactness
+(or weak star compactness for the supremum) and volume preservation.
+Equations \eqref{eq:bounds} and \eqref{eq:strip} hold with
+the new $\beta$, since $\beta>1$.
+
+Put $s_0=P_0/(P_0-1)$, taking $s_0=1$ at infinity.
+Now the integral of $P_{z_0}^{s_0}$ on $K_{z_0}$ is bounded by
+\[
+ C z_0^3+C z_0^{(3+s_0)/2}
+         \int_{z_0}^{D_0} d^{1-(s_0+\beta)/2}\dd d .
+\]
+The integral is bounded since $s_0\le2$ and $\beta<2$.
+Hölder gives mass $o(z_0^{2-3/(2P_0)})$ for finite $P_0$
+by local absolute continuity, and $O(z_0^2)$ at infinity.
+Each contradicts the required mass comparable to $z_0^\beta$.
+\end{proof}
+
+\subsection{A rate of departure at launch}
+
+Here use any four fixed smooth bumps $B_i$ on compact regular
+ellipse patches in the four disjoint annuli, nonnegative and
+nonzero. Keep the moment cancellations with all $\lambda_i\ne0$. Take $\sigma_1\ne0$
+and $\sigma_i=0$ for $i>1$. Write $h_0=h^{\ell^0}$ for
+this fixed smooth law. Use \eqref{eq:launch} without smoothing.
+Alternatively replace the first two terms there by the scaled star
+\begin{equation}\label{eq:scaled}
+ \mu^{-1/2}f_*(x,v/\sqrt\mu),\qquad
+ \mu=1-(\delta m+\delta^2 m_b)/M .
+\end{equation}
+In the latter case the comparison subtraction $m\rho_\psi$
+in \eqref{eq:comparison} is replaced by $m\rho_*/M$, since
+the density of the scaled star is $\mu\rho_*$. This includes
+the smooth launches of the companion calculation \cite{first}.
+The scaled star lies in $E\le e_c$, converges in $C^1$ by
+uniform continuity and differs in supremum by $O(\delta)$.
+Both versions give $\mathcal B=O(\delta)$ by boundedness
+of the cost derivative on the initial compact box.
+
+\begin{thm}[Initial intervals]\label{th:early}
+For each such smooth choice there exist $c,s_*,T_*>0$
+such that for all sufficiently small $\delta$,
+\begin{equation}\label{eq:early}
+ \int_0^T D_\delta(t)\dd t\ge c(\delta T)^2
+ \qquad(T_*\le T\le s_*/\delta).
+\end{equation}
+This holds also for distance to the actual launch family,
+after adjusting the constants. No future confinement or
+bound on the full perturbation is required.
+\end{thm}
+
+\begin{proof}
+If false there are $T\to\infty$, $s=\delta T\to0$ and
+$\int_0^T D_\delta\dd t=o(s^2)$, by taking the proposed
+thresholds $T_*=j$, $c=s_*=1/j$ and decreasing the upper
+bound on $\delta$. Changing the fields by $O(\delta^2)$
+costs $O(\delta s)=o(s^2)$, so this reduction covers both
+versions. Put $\eps=D_\delta+\delta^2$. The proof of
+Lemma~\ref{lem:fit} applies since the integral is $o(s^2)$
+and $T\to\infty$. Take the centroid cutoff large enough to
+contain the bridge with a margin, so $b(0)=0$ by uniqueness.
+Now
+\begin{equation}\label{eq:fastshort}
+ \int_0^T(\eps+|b'|)\dd t=o(s^{3/2}),
+ \qquad \sup_{0\le t\le T}\nn{h(t)-h_0}_1=O(s)
+\end{equation}
+in moving coordinates. The first bound follows by Cauchy--Schwarz
+as in \eqref{eq:center} with $\int_0^T(\delta+\eps^2)\dd t=O(s)$.
+For the second, transport the difference with zero initial data.
+Its source has $L^1$ norm at most $C(\delta+\eps+|b'|)$ since
+$Dh_0=0$ and $\nabla h_0$ is bounded with compact support.
+Integrate along the volume preserving flow.
+
+Use $0\le B\le1$ smooth invariant, compact in the regular
+Kepler patches, one on a neighborhood of the cloud support.
+Choose its full selected ellipses inside the region $\chi=1$
+of Section~\ref{sec:budget}, with their radii in disjoint
+collars of the four annuli. For any fixed smooth compact
+invariant test $A_1$ the moving equation gives, on $0\le\tau
+=\delta t\le s$,
+\begin{equation}\label{eq:smallmoment}
+ \int A_1(h-h_0)\dd z=
+ \int_0^\tau\!\int \{A_1,V_{\ell_\delta(\tau')}\}h(\tau')\dd z\dd\tau'
+ +o(s^{3/2})
+\end{equation}
+uniformly, by \eqref{eq:fastshort} and \eqref{eq:tag}.
+For $A_1=B$ the bracket vanishes on the initial support.
+Thus $\int(1-B)h\dd z=O(s^2)+o(s^{3/2})=o(s)$ uniformly.
+By Poisson testing and $\delta h\le f$,
+\[
+ 0\le\int\chi(f-\delta h)\dd z\le C\eps+\delta\,o(s).
+\]
+For every fixed compact smooth spatial $\Phi$ it follows that
+\begin{equation}\label{eq:observeshort}
+ \int_0^s\left|\int\Phi h\dd z-\int\Phi\rho_{\ell_\delta}\dd y\right|
+ \dd\tau=o(s^2),
+\end{equation}
+since $\int_0^s\eps\dd\tau/\delta=o(s^2)$.
+Apply this to the axis tests of Lemma~\ref{lem:strong}
+and use \eqref{eq:fastshort} to get
+$\int_0^s|\ell_\delta-\ell^0|\dd\tau=O(s^2)$.
+Thus \eqref{eq:smallmoment} becomes
+\begin{equation}\label{eq:derivative}
+ \int A_1(h-h_0)\dd z=\tau\int\{A_1,V_{\ell^0}\}h_0\dd z+o(s)
+\end{equation}
+uniformly. The field depends linearly on the axes up to
+an axis-independent term.
+
+Take a smooth spatial test $\Phi$ equal to
+$r^{-2}\theta^t Q_1\theta$ on those collars with a compact
+radial cutoff in the exterior, where
+$Q_1=\ell_1^0(\ell_1^0)^t-\mathrm{Id}/3$.
+Its moment against every comparison cloud vanishes by
+angular orthogonality. Set $A_1=B\Pi\Phi$.
+In the integral over $[0,s]$ the tests $\Phi$ and $A_1$
+against $h$ differ by $o(s^2)$. Indeed insertion of $B$
+costs that much. For the rest take a smooth compact primitive
+$D\Psi=B(\Phi-\Pi\Phi)$ on the patches. Explicitly average
+$t' B(\Phi-\Pi\Phi)$ along the fast flow for $0<t'<P$
+using $\dd t'/P$. Differentiating along the flow gives the
+desired identity by parts. Testing transport in physical
+time, then multiplying by $\delta$, yields
+\[
+ \left|\int_0^s\int (B\Phi-A_1)h\dd z\dd\tau\right|
+ \le C\delta\left(\nn{h(T)-h_0}_1+
+       \int_0^T(\delta+\eps+|b'|)\dd t\right)=O(\delta s).
+\]
+Here $h(T)$ is the tracked density in the moving coordinates at
+physical time $t=T$ (slow time $\tau=s$). Since
+$\delta/s\to0$, the claimed error follows. In particular
+\eqref{eq:observeshort} and $\int A_1 h_0=0$ force the
+coefficient in \eqref{eq:derivative} to vanish upon integration
+and division by $s^2$.
+
+We finish by computing that coefficient. True anomaly $\nu_0$
+satisfies $\dd t'=r^2\dd\nu_0/J$ by angular momentum.
+Integrating the quadratic over the orbital plane gives
+$\Pi\Phi=-\pi n^t Q_1 n/(PJ)$ on the selected ellipses.
+In the bracket we may average $V_{\ell^0}$ by fast invariance.
+The monopole preserves $J,n$. In the $i$th annulus let
+$h_1=\eta_i\ell_{j(i)}^0$ as in \eqref{eq:motion}, since the
+other dipoles average to zero. Only the velocity-odd part
+$D_1\cdot w$ of $h_0$ contributes, with
+$D_1=\sigma_1 B_1\ell_1^0$ on the first patch and zero
+elsewhere. Indeed the bracket of two even functions is odd.
+The needed Haar average from \eqref{eq:motion} is
+\[
+ \ang{(D_1\cdot w)
+ [(h_1\cdot w)n^tQ_1 n+2(h_1\cdot n)w^tQ_1 n]}
+    =\frac{2}{15}D_1^tQ_1h_1 .
+\]
+Conditioning on $n$ gives $\ang{ww^t\mid n}=
+(\mathrm{Id}-nn^t)/2$. The second and fourth spherical
+moments give $\ang{nn^t}=\mathrm{Id}/3$ and
+$\ang{(n^tQ_1 n)nn^t}=2Q_1/15$ by rotation invariance
+and $\ang{n_1^4}=1/5$. The two contributions are thus
+$-1/15$ and $3/15$ times the contraction. The coefficient is
+\[
+ -\int m_a d\,\frac{\pi}{PJ^2}\,\frac{2}{15}
+       D_1^tQ_1 h_1\dd d\dd a\ne0 .
+\]
+On the open positive part of the first bump,
+\eqref{eq:abel} and \eqref{eq:avg} give $\eta_1$ strict sign
+opposite to $\lambda_1$, since nearby labels overlap.
+Also $(\ell_1^0)^t Q_1\ell_1^0=2/3$. This contradiction proves
+\eqref{eq:early}.
+\end{proof}
+
+\section{A fixed smooth screen for every interval length}\label{sec:cubic}
+
+We give an independent way to contradict
+Proposition~\ref{prop:transport}. It uses the closed support
+of the inferred distribution even at a radius of zero density.
+The nonspherical part now has degree three.
+
+\begin{thm}[Smooth screened bands]\label{th:cubic}
+There are two disjoint exterior radial bands with fixed
+nonnegative $C^\infty_c$ time-filled phase laws, freely rotatable
+in each band, such that the following assertions hold.
+\begin{enumerate}
+\item Each law has only spherical and cubic spatial harmonics.
+Its nonspherical potential is nontrivial in the band and vanishes
+on both sides. The superposition has genuinely different
+shapes modulo simultaneous rigid motions.
+\item Using their sum in \eqref{eq:launch} without smoothing gives
+the normalization, connectivity and launch properties of
+Theorem~\ref{th:main} with phase $C^1$ cost $O(\delta)$.
+For this single choice of laws, \eqref{eq:main} holds for every
+$S>0$ with the family of independent rotations in
+\eqref{eq:comparison}. It holds also for the actual launch fields.
+\end{enumerate}
+\end{thm}
+
+\subsection{Building the cubic field}
+
+Let $T$ be the symmetric trace-free tensor with
+$T(x,x,x)=x_1x_2x_3$ in an orthonormal basis. Allow its
+rotations and put $Y_T(\theta)=T(\theta,\theta,\theta)$.
+Take a smooth nonnegative nonzero radial label bump $B(a,d)$
+near a circular orbit, supported away from $d=0$, and form
+\[
+ B(a,d)\,[1+\lambda T(n,n,u)] .
+\]
+The absolute value of the perturbation in brackets will be less
+than $1/2$. The density is a monopole plus a radial multiple
+of $Y_T$. In fact at fixed $y$ the symmetric rank-three tensor
+integrated against $T$ is invariant under rotations about $\theta$.
+Its cubic polynomial is thus a combination of $(x\cdot\theta)^3$
+and $|x|^2(x\cdot\theta)$, and the trace drops out. The mass
+and radial law are unchanged. The first spatial moment vanishes
+by orthogonality, momentum by orbit averaging, and spin by
+velocity reversal.
+
+For $s=3,-4$, near circles one has
+\begin{equation}\label{eq:cubic}
+ \Pi[r^sY_T(\theta)]
+  =a^s\left[\frac{3(s+2)}{8} e\,T(n,n,u)+O(e^2)\right]
+\end{equation}
+uniformly in the frames. Indeed write
+$X=u\cos\alpha+w\sin\alpha$. Then
+$x/a=X-eu+O(e^2)$ and the radial weight including time
+is $(r/a)^{s-2}$. The constant term averages to zero.
+The two averages in the linear coefficient are
+\[
+ \ang{T(u,X,X)}=-T(u,n,n)/2,\qquad
+ \ang{(X\cdot u)T(X,X,X)}=-3T(u,n,n)/8 .
+\]
+These follow from the circle moments with projector
+$P_n=\mathrm{Id}-nn^t$, using $P_n/2$ at order two and
+the three paired products of $P_n$ divided by eight at order
+four. Multiplication by $-3$ and $-(s-2)$ gives
+\eqref{eq:cubic}.
+
+Consequently the two moments of the density against
+$r^s Y_T$ per unit $\lambda$ are both nonzero if all the
+eccentricities in the bump are sufficiently small and positive.
+Indeed the leading frame integral is a nonzero constant times
+$e\int T(n,n,u)^2\dd\nu$, with strictly positive square integral
+since the contraction is nonzero for some frame. The $s=3$
+moment determines the exterior coefficient of $r^{-4}Y_T$
+and the $s=-4$ moment the interior coefficient of $r^3Y_T$.
+For example, if the radial coefficient in the density is $D_3$,
+solving the radial Poisson equation with regular center and
+decay gives the potential coefficient
+\[
+ -\frac{4\pi}{7}\left[
+ r^{-4}\int_0^r z^5 D_3(z)\dd z+
+ r^3\int_r^\infty z^{-2}D_3(z)\dd z\right].
+\]
+This follows by differentiating and matching the two homogeneous
+powers. Each moment above includes the same factor
+$\int_{\mathbb S^2}Y_T^2\dd\theta>0$.
+
+Use four homologous copies at ordered scales
+$L_1<L_2<L_3<L_4$ in one band, with disjoint closed annuli.
+The base bump may be chosen as narrow as needed. Under
+$(y,v)\mapsto(Ly,L^{-1/2}v)$ use the pushforward density
+so each copy has the same mass. The Kepler labels $a,d$
+scale by $L$ and the frames stay fixed. The moments scale by
+$L^s$. Choose
+\[
+ \lambda_2=-\lambda_1(L_1/L_2)^3,\qquad
+ \lambda_4=-\lambda_3(L_3/L_4)^3 .
+\]
+Thus both subpairs have zero exterior cubic. Their interior
+coefficients are proportional, with the same nonzero multiplier,
+to $\lambda_i L_i^{-4}[1-(L_i/L_{i+1})^7]$ for $i=1,3$.
+Choose $\lambda_3$ to make these opposite and then make the
+common amplitude small and nonzero. This screens the entire
+band on both sides and gives a nonzero pure cubic potential
+$C T(y,y,y)$ in the intervening gap, up to radial terms.
+
+\subsection{A sphere in the spatial support}
+
+Choose $a_0$ strictly in the gap. Inside the gap insert
+a sequence of disjoint closed radial intervals of positive
+length accumulating from below at $a_0$, separated by open
+gaps, with no other accumulation radius. On compact regular
+ellipse patches strictly within their interiors take nonzero
+nonnegative smooth spherical phase bumps $P_j(a,d)$.
+Multiply each by a positive number at most
+$2^{-j}/(1+\nn{P_j}_{C^j})$, using the Cartesian phase norm
+of the zero extension. The sum is $C^\infty_c$ by convergence
+of every derivative on the common compact box. It preserves
+the nonspherical potential exactly. The spatial support
+contains the entire sphere $r=a_0$ by spherical symmetry
+and closure. The connected component of $a_0$ in the closed
+radial support is the singleton $\{a_0\}$ because of the
+intervening gaps. No positive mass on the sphere itself
+is required.
+
+Repeat the band construction at larger radii with independent
+orientation. Keep all four cubic bumps of each band in a
+common orientation within that band. The parameters in the
+comparisons are now the two rotated tensors $T_1,T_2$.
+The smooth clouds satisfy the asserted launch properties
+by the arguments for \eqref{eq:launch}. A common rotation
+cannot generally identify two choices of relative orientation.
+Indeed the density in one bump determines its tensor by its
+nonzero degree-three moment. The stabilizer of $x_1x_2x_3$
+is finite since its zero set is the union of the three
+coordinate planes which must be permuted. The total first
+moment fixes the translation. Thus varying only the second
+tensor gives inequivalent fields by Poisson, including pairs
+at strictly positive fitted distance by compactness of rotations
+and decay of translation correlations.
+
+\subsection{Forced eccentricity on the sphere}
+
+\begin{proof}[Proof of Theorem~\ref{th:cubic}]
+Suppose \eqref{eq:contr} holds with these comparisons.
+Sections~\ref{sec:budget} and \ref{sec:limit} apply with
+the following details. The exterior cutoff is one on both
+whole bands and compactly supported away from the star.
+In Lemma~\ref{lem:loc} take the two enclosing bands in place
+of the four annuli in the definition of $\mathcal K$. The
+finer support restriction will follow from the spatial identity.
+The radial law is fixed and \eqref{eq:budget0} holds since
+all the additions are time-filled. The moment test to recover
+a tensor replaces the dipole test in Lemma~\ref{lem:strong}.
+On one cubic bump in each band test with a radial cutoff
+times $r^3Y_{T'}$ for a basis of harmonic cubics $Y_{T'}$,
+with the cutoff one on that bump and zero on the other
+components. The moment vector is a fixed nonzero multiple of
+the spherical inner products with $Y_{T_i}$. The Gram matrix
+is invertible. These tests give strong convergence of tensors,
+and testing their orbit averages as in
+Proposition~\ref{prop:transport} gives Lipschitz representatives.
+No choice of a continuous rotating frame is necessary. The
+potentials depend smoothly on the tensors. Thus the same
+argument gives a transported, fast-invariant $g$ having the
+specified spatial density at every interior slow time.
+
+At such a time, every point of $r=a_0$ in the first band
+is the projection of some phase support point. Indeed the
+support is compact and its projection equals the support of
+the spatial marginal by positivity. All these phase points
+lie on circular orbits. The continuous radius along the fast
+orbit stays in the closed radial support, so it stays in the
+singleton component. Likewise the continuous trajectory under
+\eqref{eq:limit} of each such point stays at that radius, since
+the closed radial support is fixed in time. It must remain
+circular by fast invariance at every time.
+
+The averaged spherical part gives zero eccentricity derivative
+at circles. For example it is a smooth function of $a$ and
+$d^2$ there, by evenness of the radial average in $d$.
+In a neighborhood of the circle the only other potential
+term is $C T_1(y,y,y)$, $C\ne0$. By \eqref{eq:cubic} its
+average has linear term
+$(15/8)C a^3 T_1(n,n,\boldsymbol e)$, with smooth remainder
+of order $|\boldsymbol e|^2$ since the orbit integral is
+smooth through circles. At $\boldsymbol e=0$ one has
+$\{e_i,n_j\}=0$, $\{e_i,a\}=0$, and
+$\{e_i,e_j\}=\epsilon_{ijk}n_k/J$ by the component brackets
+of Section~\ref{sec:edge} and $J^2=Ma$. Hence at this instant
+\begin{equation}\label{eq:circle}
+ \dot{\boldsymbol e}=\frac{15 C a_0^3}{8J}
+                  T_1(n,n,\cdot)\times n .
+\end{equation}
+The vector field is continuous, so the derivative must vanish
+for every such support point.
+
+In the current basis of $T_1$ this condition says
+$(n_2n_3,n_3n_1,n_1n_2)$ is parallel to $n$. A zero coordinate
+forces a second zero. With no zeros the squared coordinates
+are equal by multiplication of the three equations by the
+respective coordinates. Thus the allowed normals are just
+six axis directions and eight signed diagonals. The positions
+on such circles lie in finitely many great circles, which
+cannot cover the sphere. This contradiction proves the result.
+The bridge changes the launch comparison by $O(\delta^2)$
+as before.
+\end{proof}
+
+\section{Robustness at fixed interval length}\label{sec:robust}
+
+The force estimate applies beyond the exact launch formulas.
+We state this for the two principal examples, using the sharp
+comparison in the dipole case.
+
+\begin{cor}[Perturbing a launch]\label{cor:robust}
+Fix $S>0$, a compact phase box containing the launches, and
+a uniform bound on the initial phase supremum large enough
+to include the launches. Let $f_{\delta,0}$
+be the launch of Theorem~\ref{th:main} with $\xi=\sqrt\delta$
+or of Theorem~\ref{th:cubic}. There exist $c,\eta,\delta_0>0$
+such that \eqref{eq:main} with lower bound $c$ holds for all
+$0<\delta<\delta_0$ and all nonnegative compact $C^1$ initial
+data $f^0$ in those bounds with mass $M$, zero momentum and
+\begin{equation}\label{eq:near}
+ \nn{f^0-f_{\delta,0}}_1<\eta\delta .
+\end{equation}
+The comparison fields are unchanged. In the smooth cubic example,
+the conclusion holds with the first $N$ spherical bumps in
+each band and the corresponding comparison fields for every
+sufficiently large $N$, allowing smaller positive constants.
+The threshold depends through $\eta,c$ on $S$, the fixed phase
+box and the initial $L^\infty$ bound.
+\end{cor}
+
+\begin{proof}
+Failure gives a sequence with $\delta\downarrow0$, the left
+side of \eqref{eq:near} equal to $o(\delta)$, and a window
+integral tending to zero. Use the same conserved quantity
+as in \eqref{eq:budget}. Its launch value changes by $o(\delta)$.
+The kinetic and Casimir terms have bounded derivatives on
+the specified ranges. The difference of potential energies
+pairs the density difference with half the sum of potentials,
+uniformly bounded by the initial box and supremum bound.
+
+Denote the original normalized initial cloud in either example
+by $h^0$. Track
+$h(0)=\min(h^0,f^0/\delta)$ under the perturbed solution.
+This continuous initial density has the same tested transport
+identity by change of variables along the classical flow.
+Then $\delta h\le f$, $\nn h_2\le C$, and its mass is
+$m+o(1)$ because the removed mass is at most
+$\nn{f^0-f_{\delta,0}}_1/\delta$. The pointwise last bound
+of \eqref{eq:tag} is replaced by
+\[
+ \int_{\{h>0\}}(f-\delta h)\dd z=o(\delta)
+\]
+at every time. Indeed it holds at launch by the perturbation
+bound and the $O(\delta^2)$ bridge mass on the cloud, then
+persists by transport. In the low-energy part of the proof
+of Proposition~\ref{prop:sat}, on $h>0$ with
+$f>b_*\gamma^k/2$, either $h>b_*\gamma^k/(4\delta)$ or the
+excess $f-\delta h$ exceeds $b_*\gamma^k/4$. The first set
+has small $h$ mass as before. The second has phase volume
+$o_\gamma(\delta)$, enough by Cauchy--Schwarz. All remaining
+steps of the corresponding contradiction use exactly the
+bounds retained here.
+
+For a finite truncation after index $N$ in both bands, adjust
+the central mass subtraction as in \eqref{eq:launch}. The
+launch difference in $L^1$ is at most twice $\delta$ times
+the discarded normalized mass. Its comparison fields differ
+uniformly from the full family by $\delta o_{N\to\infty}(1)$
+in $L^2_x$ by smooth convergence on a common compact box.
+Use the constants $\eta,c$ just obtained for the full family.
+For all sufficiently large $N$ the discarded normalized mass
+is less than $\eta/4$. Data within $\eta\delta/2$ in $L^1$ of
+the truncated launch thus qualify for the full estimate. By
+the triangle inequality the integrated comparison error is
+below $c/2$ after increasing this threshold for $N$. This gives
+the claimed estimate with $\eta/2,c/2$.
+\end{proof}
+
+In particular the obstruction at a prescribed $S$ survives
+on a relative neighborhood of the launch among data with the
+stated constraints. It excludes convergence into a specified
+force neighborhood, leaving other candidate limits available.
+
+\newpage
+\section{What the estimates leave open}
+
+A force that converges to a different equilibrium can obey
+both lower bounds. Equation \eqref{eq:main} provides repeated
+separation from a fixed comparison family, with no assertion
+that a second late observation lies close to that family.
+The estimates also give no compact phase box for the entire
+future. The smooth construction in Section~\ref{sec:cubic}
+uses a spatial support constraint on a single limiting cloud.
+The arbitrarily light components enter through closure of
+that support. No force of fixed size is attributed to a
+vanishing tail. The results leave open both a nonconvergent
+orbit satisfying the common support condition and qualitative
+convergence to an identified equilibrium on an open set.
+
+\begin{thebibliography}{9}
+\bibitem{Pfa} K. Pfaffelmoser,
+\href{https://doi.org/10.1016/0022-0396(92)90033-J}{Global
+classical solutions of the Vlasov--Poisson system in three
+dimensions for general initial data},
+\emph{J. Differential Equations} \textbf{95} (1992), 281--303.
+\bibitem{Tremaine} S. Tremaine,
+\href{https://arxiv.org/abs/astro-ph/0412311}{Secular stability
+and instability in stellar systems surrounding massive objects},
+arXiv:astro-ph/0412311.
+\bibitem{ST} S. Sridhar and J. R. Touma,
+\href{https://arxiv.org/abs/1509.02397}{Stellar dynamics around
+a massive black hole I. Secular collisionless theory},
+arXiv:1509.02397.
+\bibitem{first} Companion project draft, \emph{Screened dipoles and
+quadrupole generation outside a compact star}, 20 December 2026.
+Archived as edition 1 in the accompanying materials.
+\end{thebibliography}
+\end{document}
