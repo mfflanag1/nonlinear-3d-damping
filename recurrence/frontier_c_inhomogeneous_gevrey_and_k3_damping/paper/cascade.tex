@@ -1,0 +1,242 @@
+\section{Successive delayed observations}\label{sec:echo}
+
+The question here concerns the operator in the split equation,
+before any further causal inverse is inserted. We keep its entire
+harmonic sum, both signs of the low wave and the terms without
+a time factor. The input may be the full self-consistent
+\emph{linear} field. An adjoint time-window calculation avoids
+imposing a pointwise outgoing asymptotic on that field.
+
+Fix a regular patch and let $A\ge0$ be smooth with compact
+support there. Write
+\[
+ Q_s=\delta A(x,\ell)\cos(\theta-sx),\qquad
+ (\mathcal J_\delta F)(t)
+  =r\partial_r\int_0^t U_{S(t-s)N_0[U'(s)\partial_w Q_s]}\,ds,
+         \qquad F(s)=rU'(s).
+\]
+This is the raw operator of \cite{well,gem} in field variables.
+Here $w$ is the radial velocity, differentiated at fixed $r,\ell$.
+For $M\ge2$ choose a frequency $x_0$ in the patch and require
+\begin{equation}\label{eq:narrow}
+ x(\operatorname{supp} A)\Subset
+ \left(\frac{M}{M+1}x_0,\frac{M}{M-1}x_0\right),
+ \qquad A(x_0,\ell_0)>0 .
+\end{equation}
+Write $m_j=M-j+1$, $n_j=M-j$ and $b_j=n_j/m_j$.
+Define the spatial maps
+\begin{equation}\label{eq:L}
+ L_j=\frac{8\pi^2}{m_j n_j}\int
+    \mu\Omega_I A\, V_{n_j}\otimes V_{m_j}\,(x_0,\ell)\,d\ell ,
+ \qquad
+ C_r(q)=\prod_{j=1}^r b_j^{q+j}
+       =\frac{(M-r)^{q+r}}{M^q\prod_{j=1}^r m_j}.
+\end{equation}
+All quantities in the integral use the common $x_0$.
+We do not infer nonvanishing of a later observed coefficient
+from invertibility of a response operator alone.
+
+\begin{theorem}[A finite growing iterate]\label{th:echo}
+Let $1\le r\le M-1$. Use a real test $Z\in C_c^\infty(0,R_*)$.
+\begin{enumerate}
+ \item For a prescribed complex input
+ $F^{(0)}(s)=\delta(1+s)^q e^{-i M x_0 s}D$, with $D\in W$
+ smooth on the patch's radial range and real $q$,
+ \begin{equation}\label{eq:point}
+ (\mathcal J_\delta)^r F^{(0)}(t)=
+ \delta^{r+1}e^{-i n_r x_0 t}t^{q+r}
+  \big[C_r(q)L_r\cdots L_1D+O(t^{-1})\big].
+ \end{equation}
+ The error holds in $W$ and in each fixed spatial $C^d$ norm
+ on the output annulus. Take real parts for a real seed.
+ This assertion uses no spectral hypothesis.
+
+ \item Assume (L), \eqref{eq:noncollision} and $M x_0=P\Omega_0$.
+ Use the actual linearized field $F^{(0)}=\delta G$ of
+ Theorem~\ref{th:hardy}. With $q=-k-1$, any
+ $\chi\in C_c^\infty(0,\infty)$ gives
+ \begin{align}
+ &\frac1T\int_0^\infty\chi(t/T)e^{i n_r x_0 t}
+   (Z,(\mathcal J_\delta)^r F^{(0)}(t))\,dt\notag\\
+ &\quad=\delta^{r+1}T^{q+r}
+ \left[C_r(q)(Z,L_r\cdots L_1D_*)\!
+       \int_0^\infty\chi(v)v^{q+r}\,dv+o(1)\right].
+ \label{eq:actual}
+ \end{align}
+ No frequency or spatial cutoff is applied to the incoming
+ field in this formula.
+
+ \item If $(V_M(x_0,\ell_0),D)$ or respectively
+ $(V_M(x_0,\ell_0),D_*)$ is nonzero, a single nonnegative
+ $A$ concentrated near $(x_0,\ell_0)$ and tests $Z_r$ can
+ make all the corresponding coefficients nonzero. The choices
+ in Proposition~\ref{prop:excite} work for the second case
+ under its assumptions. With a nonzero nonnegative $\chi$,
+ \eqref{eq:actual} then gives a lower bound
+ $c_r\delta^{r+1} T^{r-k-1}$ for the supremum and the root
+ mean square of the output force on $T\operatorname{supp}\chi$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textup{\textbf{The vertex.}}
+At time $s$ write $\alpha_m$ for the $m$-th orbital Fourier
+coefficient of $U(s)$, before gliding. For $m\ne0$ it is
+$-(V_m,F(s))/(\pi m)$ by \eqref{int:orbital}. In
+$\{U,Q_s\}=\Omega_I(\partial_\theta U\partial_xQ_s-
+\partial_x U\partial_\theta Q_s)$ take $\sigma=\pm1$ and
+$n=m+\sigma\ne0$. After extracting $\delta$, the contribution
+to the field at $t$ is
+\begin{equation}\label{eq:vertex}
+ \frac{4\pi^2}{n}\int_0^t\!\iint
+  e^{-i(nt-ms)x}\mu\Omega_I V_n
+  \big[i m\alpha_m A_x+\sigma s m\alpha_m A
+                         -i\sigma A\,\partial_x\alpha_m\big]
+  \,dx\,d\ell\,ds .
+\end{equation}
+The term with $\partial_x\alpha_0$ is included.
+There is no extra factor $m$ at the secular vertex after
+conversion to fields. Its coefficient is $-4\pi\sigma/n$
+times $\mu\Omega_I A V_n\otimes V_m$.
+At fixed $s,t$ the whole map inside the time integral is
+bounded $W\to W$ by $C(1+s)$. In physical variables the
+multiplier $\partial_w(Q_s/\delta)$ costs $C(1+s)$ on compact
+velocity fibers. Use volume preservation and
+\eqref{int:field} for the output. Hence at any fixed depth,
+an error rapidly small in $T$ uniformly through $t\le C T$
+can absorb all integrations on that interval.
+
+\paragraph{Forward calculation for a smooth input.}
+Take one input frequency $m_0 x_0$ with $2\le m_0\le M$
+and a smooth spatial amplitude $D(s)$ admitting an expansion
+in powers $s^{q-l}$, $l=0,1,\ldots$, to arbitrary order with
+bounds in each spatial seminorm (after removing the time phase).
+The amplitude is bounded for bounded $s$. The orbital coefficients
+of the amplitude, with any fixed action derivatives, decrease
+faster than every power of $|m|$ by integration by parts in
+the smooth periodic angle. In \eqref{eq:vertex} integration
+in $\ell$ smooths the output turn at fixed radius. In detail,
+use $r_\pm(x,\ell)$ as coordinate near a turn. The kernel is
+the square root of the distance times a smooth factor there.
+After shifting the turn coordinate by the observing radius the
+derivatives of any fixed order cost only powers of $|n|$,
+by $\sin(n\theta)=\sin\theta\,U_{|n|-1}(\cos\theta)\operatorname{sgn}n$
+and polynomial derivative bounds on $[-1,1]$ for the Chebyshev
+polynomial $U_{|n|-1}$ of the second kind. Such bounds follow
+also from its finite cosine sum and the polynomial Markov
+inequality. All losses are summable against the input coefficients.
+Integrating by parts in $x$ now gives arbitrary decay in
+$u=nt-ms$ in each output seminorm, times the indicated polynomial
+in $s$. This proof smooths only one turning factor at a time.
+
+If $m=0$ or $n/m>1$, then $|u|\ge t$ on the simplex.
+The other possibility is $0<n/m<1$, with $|m|\ge2$,
+$|n|=|m|-1$. Substitute $s=(nt-u)/m$, with measure $du/|m|$
+after orienting the interval. For $|u|<t/4$ the integration
+is interior and $s\asymp t$ uniformly. The complement is
+rapidly small. Expand the amplitude powers there about
+$(n/m)t$ to any fixed order. The integrated remainder is
+bounded by the next power of $t$, since the Fourier estimates
+just proved are available with arbitrary $u$ moments.
+Extending each polynomial moment to the line gives Fourier
+inversion at $x=m_0x_0/m$ with the factor
+$e^{-im_0x_0 nt/m}$. All moments vanish off the action support.
+By \eqref{eq:narrow} the only possible harmonic is $m=m_0$,
+$n=m_0-1$. For example the next larger denominator gives a
+ratio at most $M/(M+1)$. The leading time factor is
+$(n/m)^{q+1}t^{q+1}$, and $2\pi/m$ from inversion gives
+\eqref{eq:L}. The other terms lose at least one power. This
+also proves the required expansion property of the output
+to every finite order. Induction establishes \eqref{eq:point}.
+
+\paragraph{Backward calculation for the linear field.}
+Pair the next output with
+$e^{i n_0 x_0 t}\chi(t/T) Z$, $1\le n_0<M$, and move the
+whole time integral onto the test by transposition with respect
+to $dt\,dr$. Omit $\delta$ for one step. Now $t\ge s\ge0$.
+The coefficients $(Z,V_n)$ and their derivatives decrease
+rapidly in $|n|$ by \eqref{int:orbital} applied to a smooth
+primitive of $Z/r$. Move $\partial_x$ off $\alpha_m$ by
+integration by parts in $x$, at cost at most one extra
+factor $u=nt-ms$ besides differentiating smooth coefficients.
+Then integrate in $\ell$ to smooth the \emph{input} sine.
+For $m=0$ the derivative of the mean potential can instead
+be kept in the form $\int U'(r(\theta))r_x(\theta)\,d\theta/(2\pi)$.
+Its kernel in $dr$ has inverse square roots at the turns,
+integrable and smoothed by the same shift. In particular the
+transposed spatial tests are smooth on a common compact annulus.
+These steps for smooth input extend to $W$ by the vertex bound.
+Arbitrary $u$ decay holds in their seminorms after $x$ integration,
+uniformly summable in the harmonics.
+
+Write $\operatorname{supp}\chi\subset[l,h]\Subset(0,\infty)$.
+If $|u|< lT/4$ on this support then $0<n/m<1$,
+$s\ge lT/4$, and $s\le hT$. The complement contributes
+$O_N(T^{-N})$ uniformly for $s\ge0$, in each fixed spatial
+seminorm. Substitute $t=(ms+u)/n$ with measure $du/|n|$
+and expand $\chi(ms/(nT)+u/(nT))$ to any prescribed order.
+The bounds with $u$ moments justify this with uniform remainder,
+also at support boundaries. The new moment integrals are over
+the line: for $s\ge lT/4$ the discarded causal boundary has
+$|u|\ge s$ and for smaller $s$ the Taylor terms vanish.
+Inversion at $x=n_0x_0/n$ forces $n=n_0$ and $m=n_0+1$.
+Thus the transposed test, with $b=n/m$ and the corresponding
+$L_j$, is
+\begin{equation}\label{eq:adj}
+ e^{im x_0 s}
+ \left[s\,b^{-1}\chi(s/(bT))L_j^{\mathsf t}Z
+       +\sum_{i=0}^{N}T^{-i} Z_i(s/T)\right]+O(T^{-N-1}).
+\end{equation}
+Each $Z_i$ is a finite sum of smooth compact time cutoffs
+in $(0,\infty)$ times smooth compact interior spatial tests.
+All remainders can be restricted to $s\le hT$.
+The leading Jacobian is $2\pi/n$, explaining the $b^{-1}$.
+Crucially no derivative acts on the incoming field.
+
+Apply \eqref{eq:adj} backwards $r$ times, taking the expansion
+order sufficiently large compared with $r+k+1$. Polynomial
+bounds from \eqref{eq:vertex} handle residual errors.
+Every retained term is at frequency $M x_0$, and
+Corollary~\ref{cor:demod} applies separately to each test.
+The lower terms have at least one fewer power of $T$.
+For a time density $v^p\,dv$, one leading transpose replaces
+$\chi(v)$ by $v b^{-1}\chi(v/b)$, giving
+$b^{p+1}\int v^{p+1}\chi(v)\,dv$. Restoring the $r$ factors
+of $\delta$ and the seed size proves \eqref{eq:actual}.
+
+\paragraph{Signs and visibility.}
+Concentrate $A(x_0,\cdot)$ to unit mass at $\ell_0$.
+Each $L_j$ converges in operator norm to its displayed
+rank-one integrand with $A\,d\ell$ removed, by continuity in
+$W$. Every linkage is then $\|V_{n_j}\|_W^2>0$ since
+$n_j=m_{j+1}$. The first slot is nonzero by hypothesis and
+one can test the last slot by a real smooth function of
+nonzero pairing. Concentration sufficiently close works for
+all finitely many steps. Cauchy--Schwarz yields the asserted
+window lower bounds.
+\end{proof}
+
+\begin{corollary}[Dependence on the index]\label{cor:indices}
+For the vacuum exponent $q=-k-1$ the first strictly growing
+order is $r=\lfloor k+1\rfloor+1$, provided $M\ge r+1$.
+There is an order with constant envelope precisely when $k$
+is an integer. In particular $k=3$ gives a constant envelope
+at four and linear growth at five, requiring $M\ge6$ for
+growth. For $3<k<7/2$ the fifth exponent is $4-k>1/2$.
+\end{corollary}
+\begin{proof}
+The exponent is $r-k-1$. The last possible positive outgoing
+harmonic is $M-r=1$. The next would be removed by $N_0$.
+\end{proof}
+
+The statement for prescribed $D$ holds for every $1<k<7/2$
+on a regular patch with the indicated overlap. For example one
+can choose $D$ smooth of nonzero pairing, independent of any
+spectral hypotheses. The actual vacuum profile $v_*$ restricted
+to that annulus is smooth and has the overlap in
+Proposition~\ref{prop:excite} for every index considered here.
+The profile is a standing spatial amplitude. Its time factor
+still oscillates. The size $\delta^{r+1}t^{r-k-1}$ balances
+across fixed orders when $\delta t$ is of order one. An
+estimate on a perturbative coefficient at that scale does
+not give a lower bound on the autonomous force.

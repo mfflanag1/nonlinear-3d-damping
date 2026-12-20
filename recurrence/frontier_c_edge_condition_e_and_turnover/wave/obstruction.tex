@@ -1,0 +1,139 @@
+\subsection{Two reconstructions fail the signed test}\label{sec:start}
+
+There is a rigorous way to test the computed trial without assigning
+any unverified precision to the computed response. We use the sampled
+coefficients only to \emph{prescribe} the trial wave. The residual
+uses the true stellar operator at the physical index and the exact
+unbounded cylinder transport, with all its incoming moments. A lower
+bound from a single row can disqualify a reconstruction.
+
+\paragraph{Two choices of labels.}
+In this subsection $a,b$ denote turn \emph{radii}, as in
+\cite[Sec.~2]{16B}. Use $t=a^2/b^2$ on the principal slice, where
+$t$ increases from zero to one. Put $\Delta=(1/20)/\widehat\alpha$
+and $S=240\Delta$ for the $D_0=24$ trial. Take the midpoint rows
+at $(i+1/2)\Delta$, $0\le i<240$, using the nodal data described
+below. Interpolate in time by a line through the first two samples
+up to the second sample, then by cubic Hermite pieces with the
+common first secant derivative at the second sample, centered slopes
+thereafter, and a final secant slope extended to $S$. In the
+label use the cubic $\mathscr L$ on the two nodes bracketing $t$
+and one additional node on either side, sliding the four-point
+stencil inward at the ends and using that same polynomial up to the
+endpoint. Compare
+\[
+ \tilde q=\mathscr L(q),\qquad
+ \tilde q^{\rm c}=(1-t)\mathscr L\big(q/(1-t)\big).
+\]
+The second rule enforces the circular trace. Only the principal ray
+will be needed. Other occupied rays may use the first rule with
+$t$ divided by its upper endpoint on the slice. A missing slice
+has no data to prescribe. Any admissible extension on the other
+rays and any admissible continuation past the second midpoint give
+the same conclusions.
+
+\begin{proposition}\label{prop:start}
+For $1<k\le1+10^{-14}$ within the scope of the stellar inputs,
+both reconstructions have $\rho_S^2>2^{-1086}$. In particular
+$\mathcal D(S)>1$ for both, even with exact cylinder solves.
+No upper bound on an outgoing field error is needed.
+\end{proposition}
+
+\begin{proof}
+The first two principal midpoint tables are fixed integers in
+\texttt{wave/start.dat}. Divide the time scale and the 24 label
+nodes by $2^{40}$, and the complex row components by $2^{48}$.
+For each time the order is local index $m=1,\ldots,12$, then
+increasing label, with real part first. The following elementary
+rational inequalities are checked by \texttt{wave/start.py}.
+One has $1/3<\widehat\alpha<2/5$, all nodal moduli below one,
+and spacing greater than $2^{-10}$ including both endpoints.
+At $s=\Delta/2$ the imaginary part of the first reconstruction
+for $m=1$ at $t=1$ lies between $2^{-33}$ and $2^{-31}$.
+For the second reconstruction write $\tilde q^{\rm c}_2=d+e s$
+on the initial interval. Then
+\[
+        \operatorname{Re} e(t)<-2^{-34}
+                    \qquad(0\le t\le 1/100).
+\]
+Indeed only the first stencil is used there. Form the real
+polynomial from the nodal difference divided by $\Delta$ using
+the second rule. For its coefficients $c_j$ the checked upper
+bound is $c_0+\sum_{j=1}^4|c_j|100^{-j}$.
+
+In the first case both $r_*$ and $Q_2\tilde M_2$ have zero limit
+at the circular endpoint. The field is continuous near this
+positive radius by the $X$ norm, so its first harmonic tends to
+zero as the orbit shrinks. The bare coefficient has the same
+property. Interior neighborhoods of the circle have positive
+measure. Hence $\rho(s)\ge 8|\tilde q_2(1,s)|$ by the essential
+supremum in $\mathcal C_2$. On the interval between the first
+two midpoints this trace is affine. Its integrated square is at
+least $\Delta/4$ times the squared modulus at the left endpoint,
+by minimizing over the slope. This proves much more than required.
+
+Here are coarse bounds for the second case, retaining the true
+stellar measure. In the notation of \cite[Sec.~2]{16B},
+$\lambda<1$, $b<3.2$ on the slice and the circular radius is
+greater than two. On $v\le29$ the profile satisfies
+$Y(v)\ge1-v/6$. Restricting the integral for
+$-2Y'(v)$ to $0\le z\le1/6$ gives
+$-2Y'(v)\ge(1-29/216)^3/(3\cdot6^3)$. Thus the second divided
+differences $Q,L,U$ are at least $2^{-13}$ by the formula for
+$\mathcal W''$. The third and fourth difference bounds there
+give $M_A,M_{B_o}\le2^{20}$ and
+$|(M_{B_o}-M_A)/(B_o-A)|\le 2^{34}$ using the diagonal estimate
+with $q_0=2^{-13}$. Substitution in the cancelled formula for
+the twist gives $|\nu|<2^{64}$. Also
+\[
+ \sigma_\lambda\{1/10\le a\le 1/5\}>2^{-52},
+ \qquad \sigma_\lambda(\text{whole slice})<36 .
+\]
+For the lower bound use $b^2-a^2>3$, $w/w_0>1/2$ and the bounds
+on $L,U,M_{B_o}$ in the slice density of \cite[(2.4)]{16B}.
+The upper bound is the field-independent arc mass estimate
+of that section. Since $b>2$, the indicated subarc lies in
+$t\le 1/100$, giving $\|e\|_{Y_2}>2^{-60}$.
+
+Set $h_0=2^{-320}$. On $[0,h_0]$ every principal-ray coefficient
+of the second reconstruction is bounded by $2^{46}$.
+Indeed each of the four cubic basis polynomials costs at most
+$2^{30}$ by spacing, the division by $1-t$ at a node costs at
+most $2^{10}$, and the initial linear extrapolation costs at
+most two. Thus $\|U_\psi\|_\infty\le2^{54}$. For the exact
+response to these prescribed coefficients, Plancherel on the
+free transport gives
+\[
+ \|u^{\rm lin}(s)\|_2\le 2^{52}\sqrt s,\qquad
+ \|\partial_y u^{\rm lin}(s)\|_2\le2^{55}s^{3/2}.
+\]
+Indeed the squared bounds use $4\pi s\sum_{m\le12}m\sup|q_{2m}|^2$
+and $4\pi s^3\sum_{m\le12}m^3\sup|q_{2m}|^2$, respectively.
+Transport the difference with the full force. Preservation of
+area gives
+\[
+ \|u(s)\|_2\le 2^{52}\sqrt s+
+ |\nu|\int_0^s\|U_\psi\|_\infty\|\partial_y u^{\rm lin}(v)\|_2\,dv
+ \le2^{53}\sqrt s .
+\]
+By \cite[(3.3)]{16B}, $|\tilde M_2(s)|\le
+|\nu|\int_0^s\|u(v)\|_2^2\,dv/2\le2^{170}s^2$.
+Unitarity of $1+2iQ_2$ implies $\|Q_2\|\le1$. The contribution
+of $Q_2\tilde M_2/\pi$ in $L^2([0,h_0];Y_2)$ therefore costs
+at most $2^{173}h_0^{5/2}$. Minimizing over the unknown constant
+$d-r_*$ in this same norm yields
+\[
+ \rho_S\ge\|g_2\|_{L^2([0,h_0];Y_2)}
+ \ge h_0^{3/2}\left(\frac{\|e\|_{Y_2}}{\sqrt{12}}-2^{173}h_0\right)
+ >2^{-63}h_0^{3/2}.
+\]
+Finally $S>30$ and $b_*^{\rm err}\ge256$ in the proof of
+\eqref{eq:tolerance}. This gives the assertion.
+\end{proof}
+
+The first failure comes from label extrapolation and the second
+from the initial time slope. They persist with arbitrarily accurate
+evaluation of the subsequent transports, quadratures and omitted
+rows. One may replace the first steps by a separate analytic germ.
+This proposition gives no lower bound for such a replacement or
+for the exact finite temporal solution.

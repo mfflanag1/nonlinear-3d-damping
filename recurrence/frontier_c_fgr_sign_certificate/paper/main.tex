@@ -1,0 +1,1300 @@
+\pdftrailerid{}
+\pdfinfoomitdate=1
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{12495B}
+\usepackage[colorlinks=true,citecolor=ink,linkcolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Coercivity at twice the radial gap frequency},pdfauthor={Frontier C research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\sffamily\small\color{ink}Coercivity at the second harmonic}
+\fancyfoot[C]{\sffamily\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\raggedbottom\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\om}{\omega}
+\newcommand{\Om}{\Omega}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\pa}{\partial}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\M}{\mathcal M}
+\newcommand{\A}{\mathcal A}
+\newcommand{\K}{\mathcal K}
+\newcommand{\bn}[1]{\left\|#1\right\|}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\pv}{\operatorname{pv}}
+\newcommand{\ph}{\varphi}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\tfracb}[1]{\tfrac{#1}{1000}}
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{ink}FRONTIER C \quad / \quad COMPUTER-ASSISTED ESTIMATES\hfill 18 DECEMBER 2026}
+\begin{center}
+{\LARGE\bfseries Coercivity at twice the radial gap frequency}\\[6pt]
+{\large A trace constraint, an invertible equation and the remaining source test}
+\end{center}
+
+\noindent
+At the second harmonic of the simple radial gap mode of a pure
+Lane--Emden star, an invisible homogeneous solution would obstruct
+the definition of the radiation coefficient. We exclude that
+obstruction throughout $1<k\le 1+10^{-4}$. In the radial field
+norm the real Poisson operator $P$ satisfies
+\[
+           (Pv,v)\ge \tfrac{3}{25}\|v\|^2\qquad (Tv=0)
+\]
+where $T$ records the resonant first orbital harmonic.
+A bounded correction $FT$ gives a real equation coercive on the
+whole field space with constant $1/10$. We give a quantitative
+test for the remaining inhomogeneous trace, and explicit
+continuum bounds for the omitted radial blocks of the
+finite Schur test. The estimates use exact polynomials,
+128-bit Arb enclosures and outward integer arithmetic.
+The independent mathematical review of this draft is pending.
+
+\medskip
+\noindent
+\textbf{Scope.} The coefficient for the prescribed quadratic
+source exists uniquely. Its strict positivity remains open.
+In particular the compressed form cannot decide whether the
+source lies in the cancellation range. We detail both a sufficient
+one-vector test and a dual test that would decide strict positivity
+given sufficiently accurate source enclosures.
+
+\section{Setting and conclusions}
+
+We consider the attractive equation
+$\partial_t f+\{f,|v|^2/2+U_f\}=0$,
+$\Delta U_f=4\pi\int f\dd v$ with $U_f(\infty)=0$.
+Use the bracket $g_x h_v-g_v h_x$ with the contractions understood.
+The isotropic reference is $f_0=\ph(E)=c_*u_+^k$,
+$E=|v|^2/2+U_0$, $U_0=U_{f_0}$, $u=E_0-E$.
+Throughout $1<k\le 10001/10000$, $p=k+3/2$.
+In central Lane--Emden units set
+\begin{equation}\label{eq:le}
+ y=E_0-U_0,\quad y(0)=1,\quad y_r(0)=0,\quad
+ -(r^2y_r)'=r^2\rho,\quad \rho=y_+^p,\qquad q=-y_r/r .
+\end{equation}
+Here $r=|x|$, $\rho=4\pi\int f_0\dd v$,
+$c_*=(16\pi^2\sqrt2\,{\rm B}(3/2,k+1))^{-1}$ by the
+velocity integral. Put $w=-\ph'(E)$, $D=\{\cdot,E\}$.
+Let $X=\dot H^1_{\rm rad}(\R^3)$ with squared norm
+$\int_0^\infty r^2|V'|^2\dd r$, and use complex inner products
+linear in the first entry. The coordinate $f=rV'$ is an
+isometry onto $L^2(\dd r)$. We also use the weighted phase
+norm with measure $w\dd x\dd v$.
+
+Write $\Om=2\pi/\mathcal T$ for the radial angular frequency,
+$m$ for orbital harmonics counted from pericentre, $\om$ for
+the lowest positive radial mode and $\lambda=2\om$.
+The notation $P,T,Y,c,b_*,\Gamma$ follows the real response
+problem in \cite{four,six}, defined precisely below.
+Our turn variables $a,b$ are \emph{radii}, so their squares are
+the turn variables used in those drafts.
+Decimals in inequalities denote exact rationals.
+
+\begin{thm}[Uniform homogeneous estimate, computer-assisted]\label{thm:main}
+In these units
+\begin{equation}\label{eq:freq}
+ .064<\om^2<.08775,\qquad
+ \Om^2\ge L_0(u):=.0987+.695u+.5u^2,\qquad
+ \max_{u=0}\Om^2<.142.
+\end{equation}
+For every $.505\le\lambda\le .5925$, including $2\om$,
+only $m=1$ resonates. Its level is a compact arc separated
+from the energy cutoff. The operators obey
+\begin{equation}\label{eq:coercive}
+ \|T\|_{\rm HS}^2\le4\pi,\qquad
+ (PV,V)_X\ge .12\|V\|_X^2\quad (TV=0).
+\end{equation}
+In particular $Z=\ker P\cap\ker T=0$. The operator
+$P-\ii T^*T$ is bijective. There is a bounded real
+$F:Y\to X$ for which
+\begin{equation}\label{eq:full}
+        S=P+FT,\qquad \re(SV,V)_X\ge .1\|V\|_X^2 .
+\end{equation}
+\end{thm}
+
+In Section~\ref{sec:consequences} this replaces the joint
+cancellation problem by the single trace
+$T S^{-1}(c-Fb_*)+b_*$. In Section~\ref{sec:tail} we
+obtain $D_N\le 60h$ in the unsplit version of
+\cite[Theorem 10]{six}. Thus an explicit radial mesh handles
+the first of the two Schur inequalities. The minimum singular
+value in the second inequality depends on the actual source.
+
+\section{Preliminaries and a sharper frequency interval}\label{sec:frequency}
+We give the details of the comparison argument, using the
+profile and coupled lower trial of \cite{four}.
+The integral equation for \eqref{eq:le} is a contraction near
+zero, then the ordinary equation continues through the first
+zero $R$ using the positive part. The function $q$ is
+$r^{-3}\int_0^r z^2\rho(z)\dd z$ and $0<q\le1/3$.
+Outside the surface the vacuum law sets $E_0=-R^2 q(R)$.
+
+\paragraph{Rational comparison.}
+Here $t=r^2/29$ is spatial, primes on functions of $t$ denote
+$t$ derivatives, and a list $[n_j]$ denotes $\sum_j n_j t^j$.
+Set
+\begin{align*}
+ N&=[1000000,-39450,-1239258,420577,-162871],\\
+ D_0&=[1000000,4793897,4409199,-1746383,807846],\\
+ Y_0&=N/D_0,\qquad Q_0=-2Y_0'/29,\qquad
+ H_0=-(6Y_0'+4tY_0'')/29,\qquad e_0=3/10^5 .
+\end{align*}
+On $[0,1]$ the polynomial tests in Section~\ref{sec:check}
+give $D_0>0$, $Y_0'<0$, $tY_0\le1/8$, $Y_0(1)<-1/500$ and
+\[
+ |H_0^2-Y_0^5|\le d_0(H_0+d_0/4),\qquad d_0=12/10^6 .
+\]
+Thus $H_0\ge-d_0/4$, $(Y_0)_+^{5/2}\le H_0+d_0/2$ and
+$(Y_0)_+^{5/2}\ge H_0-5d_0/4$ by squaring when the right side
+is positive. Since $\max_{[0,1]}x^{5/2}|\log x|<3/20$,
+$|H_0-(Y_0)_+^p|\le e_0$.
+With $v=r(y-Y_0)$ and the secant slope $A$ of $x_+^p$ between
+the profiles, $v_{rr}+A v=r(H_0-(Y_0)_+^p)$.
+The slope decreases because both profiles decrease.
+Differentiating $(v_r^2+A v^2+\eta)^{1/2}$ and then letting
+$\eta\downarrow0$ gives $|v_r|\le e_0 r^2/2$ and
+$|v|\le e_0 r^3/6$ from zero data. Hence $R<\sqrt{29}$ and
+\begin{equation}\label{eq:profile}
+ |y-Y_0|\le 5e_0 t,\quad |q-Q_0|\le 2e_0/3,\quad
+ |y'-Y_0'|\le29e_0/3,\quad |\rho-H_0|\le3e_0 .
+\end{equation}
+For the last estimate use
+$t\max(y_+,(Y_0)_+)\le1/8+5e_0$ in the power difference.
+
+\paragraph{Orbits.}
+Set $s=r^2$, $X_a=a^2$, $B_b=b^2$, $\sigma=x\cdot v$,
+$J=|x\times v|$, $W(s)=-2s y(\sqrt s)$. With divided differences
+including repeated nodes,
+\begin{align}
+ H=W''&=(q+\rho)/2,\qquad
+ Q(s)=W[X_a,s,B_b],\quad L=Q(X_a),\quad U=Q(B_b),\notag\\
+ \sigma^2&=-W(s)-2us-J^2=(s-X_a)(B_b-s)Q(s),\qquad Ds=2\sigma,\notag\\
+ \mathcal T&=\pi M,\quad
+ M=\int_0^1 Q(X_a+(B_b-X_a)\sin^2(\pi x/2))^{-1/2}\dd x,
+ \quad \Om=2/M .                                            \label{eq:turns}
+\end{align}
+The angle $\theta\in[0,\pi]$ on the outgoing leg is $\pi$
+times the cumulative fraction of this last integral. The
+second difference integrates $H$ over the barycentric simplex
+of volume $1/2$, by two integrations of a derivative.
+The function $H$ decreases strictly and is convex.
+Indeed $y_s=-q/2$, $q=\int_0^1 t^2\rho(st^2)\dd t$
+in squared radius. First $\rho,q$ decrease, hence $y$ is
+convex, then $\rho,q$ are convex. At zero the integral equation
+gives the limiting derivatives, with $\rho_s(0)=-p/6$.
+Thus $M$ increases strictly in each squared turn, with positive
+derivatives. Also $|H'|\le1$ with the prime here in $s$.
+These facts extend to the small vacuum interval used below.
+Writing $p_r=x\cdot v/r$, spherical phase volume is
+\[
+ 8\pi^2 J\dd J\dd r\dd p_r=
+ \dd\mu\,\frac{\dd\theta}{2\pi},\qquad
+ \dd\mu=4\pi^2\mathcal T\dd E\dd(J^2)=
+ \mathcal L\dd a\dd b,\quad
+ \mathcal L=8\pi^2\mathcal T\,ab(B_b-X_a)LU.
+\]
+The Jacobian follows from $-2u=W[X_a,B_b]$ and the turn
+equations. The occupied domain has $a\le b$, $u\ge0$,
+with $J^2\ge0$ automatic there. Degenerate orbits are null.
+The boundary $u=0$ is decreasing in $a,b$ since both turn
+derivatives of $E$ are positive off the axes.
+
+\paragraph{Orbital lower bound.}
+On the half period, use the positive Dirichlet test $\sigma F$
+and integrate twice against the first Dirichlet sine.
+The extremes of the quotient
+\begin{equation}\label{eq:barta}
+ \frac{-D^2(\sigma F)}{\sigma F}=\rho+q
+ -\frac{12(y-u+ty')F'+8t(y-u)F''}{29 F}
+ +\frac{4J^2 F''}{29^2 F}
+\end{equation}
+bound $\Om^2$. Here $F=F(t,u)$, with derivatives at fixed $u$.
+This follows from $D\sigma=-W'(s)-2u$.
+Take the positive increasing convex polynomial
+\[
+ F=\big([1000,2979,860,114,-10]+u[0,1200,3600,2800,-700]\big)/1000 .
+\]
+Put $B=Y_0+5e_0t-u$ and $C=B+t(Y_0'+29e_0/3)$.
+The verified inequality
+\[
+ (H_0+Q_0-11e_0/3-L_0(u))F>(12CF'+8tBF'')/29
+\]
+holds for $t\le1/2$, $0\le u\le1$, and for
+$t\ge1/2$, $0\le u\le1/4$. This covers all occupied labels
+by $Y_0(1/2)+5e_0<1/4$. Substitution proves the lower bound.
+At $u=0$ take $F=1+4t$. The comparison quotient with $Y_0,H_0,Q_0$
+is below $.14$ and \eqref{eq:profile} costs less than $40e_0$.
+Thus the entire stated frequency interval is above all
+surface frequencies and below $2\min\Om$. The upper central
+frequency $2/\sqrt3$ gives the claimed arc by monotonicity.
+
+\subsection{The coupled crossing}
+On odd spherical functions $g$ in the weighted transport
+domain put $\A(g)=\|Dg\|_w^2-\|U_{wDg}\|_X^2$.
+Parity refers to $p_r$. Orbit integration by parts and velocity
+integration by parts respectively give
+\begin{equation}\label{eq:flux}
+ (U_{wDg})'=4\pi\int w p_r g\dd v,\qquad
+     4\pi\int w p_r^2\dd v=\rho .
+\end{equation}
+Here the prime is radial. Write $\av{\cdot}$ for the
+probability with weight $w p_r^2$ at fixed radius.
+By polar integration, $\xi=u/y$ has beta law $(k,5/2)$
+and $\av{p_r^2\mid \xi}=6y(1-\xi)/5$.
+
+For a positive multiplier $\sigma G$ on the outgoing leg,
+expanding $(\sigma G)^2|D(g/(\sigma G))|^2$ bounds the
+transport energy below by the integral of \eqref{eq:barta}
+with $F=G$ against $|g|^2$. Start on compact interior tests
+and pass to the odd Dirichlet space by density, using reflection
+on the return leg. Weighted Cauchy--Schwarz in \eqref{eq:flux}
+bounds the field subtraction by
+$\int w\rho\av G |g|^2/G\dd x\dd v$.
+Use the comparison in \cite[Lemma 3]{four},
+\begin{align*}
+ G&=A_1-B_1u+.37u^2,\quad A_1=[1000,890,160,25]/1000,
+ \quad B_1=[640,800]/1000,\\
+ \mathcal C&=(q-.064)G+\rho(G-\av G)
+   -\{12((1-\xi)y+ty')G'+8t(1-\xi)yG''\}/29 .
+\end{align*}
+Here $G\ge .36$ and $G''\ge0$. The tilded value of
+$\mathcal C$, obtained by the profile substitution in
+\eqref{eq:profile} and replacing the moments of $\xi,\xi^2$
+by $2/7,8/63$, is above $50e_0$ by the polynomial check.
+Each moment changes by at most $e_0$ from the beta ratios
+$k/(k+5/2)$ and $k(k+1)/((k+5/2)(k+7/2))$.
+At fixed $\xi$ the changes in $G,G',G''$ are bounded by
+$11e_0,4e_0,0$. For $G-\av G$ use the expansion
+$B_1(\av{\xi}-\xi)y+.37(\xi^2-\av{\xi^2})y^2$,
+of modulus at most $6/5$, changing by at most $13e_0$.
+The first two terms of $\mathcal C$ therefore cost less
+than $5e_0,17e_0$, using $|G|\le5/2$, $|Q_0-.064|<.28$.
+The remaining cost is at most
+$[12(24+(5+29/3)1.3)+8\cdot5\cdot .47]e_0/29<19e_0$,
+using $|\widetilde G'|\le1.3$ and $|(1-\xi)y+ty'|<6$.
+This proves $\A(g)>.064\|g\|_w^2$ for $g\ne0$.
+
+\paragraph{A rational trial with a binding denominator.}
+Take $g=\sigma G$ now with
+\begin{equation}\label{eq:trial}
+ A=[100,163,49]/100,\qquad C=[1265,220,-403]/3000,\quad
+ F=A-C,\qquad G=C+\frac{F}{1+30u}.
+\end{equation}
+The preceding expansion with multiplier $\sigma$ alone is
+an equality with remainder $\int w\sigma^2 (2rp_rG'/29)^2$.
+Thus $\A(g)-\beta\|g\|_w^2$, $\beta=.08775$, divided by
+$29^{5/2}/2$, equals
+\begin{equation}\label{eq:signed}
+ \int_0^1 t^{3/2}\rho
+ \left[(q-\beta)\av{G^2}+\rho\operatorname{Var}(G)
+        +\frac{24ty}{145}\av{(1-\xi)(G')^2}\right]\dd t .
+\end{equation}
+Use zero for the integrand in the vacuum. Its certified
+upper bound is below $-3/10^7$.
+
+Here is the moment computation. Relative to the law at $k=1$
+the probability density is $\xi^{k-1}$ divided by its mean,
+hence at most $1.0003$ since
+$\av{-\log\xi}_1\le5/2$ and $\e^{-x}\ge1-x$.
+Use this upper factor for nonnegative averages and for
+the variance by centering at the old mean. Also
+$\av{G^2}\ge\av{G^2}_1-A^2/4000$ since $0<C<A$.
+The variable $x=\sqrt{1-\xi}$ at $k=1$ has density $5x^4$.
+Put $z=30y$ and $D_z=1+z-zx^2$. Write
+$I_j=\int_0^1 x^{2j}/D_z\dd x$, $J_j=\int_0^1 x^{2j}/D_z^2\dd x$.
+Direct integration and differentiation of $x^{2j-1}/D_z$ give
+\[
+ I_0=\frac{\operatorname{atanh}\sqrt{z/(1+z)}}{\sqrt{z(1+z)}},
+ \quad I_j=\frac{(1+z)I_{j-1}-1/(2j-1)}{z},
+ \quad J_j=\frac{1-(2j-1)I_{j-1}}{2z}.
+\]
+Use $j=2,3$ for the reciprocal moments with and without $x^2$.
+All moments decrease in $z$. For $z\le10^{-7}$ the reciprocal
+factors lie in $[.999999,1]$. The signed upper sum uses
+$32768$ equal $t$ cells, \eqref{eq:profile}, and
+$y_+^{5/2}-.000015\le\rho\le y_+^{5/2}$.
+
+\paragraph{From trials to a simple eigenfrequency.}
+For $0\le z<\min\Om$ use the compact form
+\[
+ K(z)[V]=\int w\sum_{m\ge1}\frac{2|V_m|^2}{1-(z/(m\Om))^2}\dd\mu .
+\]
+The field lift is Hilbert--Schmidt since $|V(r)|\le
+r^{-1/2}\|V\|_X$ and $\int w/r\dd x\dd v<\infty$.
+By sine expansion the form for real $V$ is the supremum
+over real odd $g$ of
+$-2(V,Dg)_w-\|Dg\|_w^2+z^2\|g\|_w^2$.
+At $z=0$ use \eqref{eq:barta} with multiplier one and
+$\rho\le3q$ to get $\|U_{wDg}\|_X^2\le 3\|Dg\|_w^2/4$.
+At $z=\sqrt\beta$, \eqref{eq:signed} with $V=U_{wDg}$
+gives a value strictly above $\|V\|_X^2$.
+The top eigenvalue is continuous and strictly increasing by
+testing its maximizing vector. The field equation at eigenvalue
+one is the linear mode equation since the phase coefficients
+are $-w m\Om V_m/(m\Om-z)$. Conversely a mode gives a field
+eigenvector. At such a root the maximizing odd test exists
+by the positive gap and satisfies $U_{wDg}=V$ by variation
+in the field. Therefore $z^2\|g\|_w^2=\A(g)$, giving the
+lower endpoint in \eqref{eq:freq}.
+
+For simplicity, the outgoing formula is
+\begin{equation}\label{eq:phi}
+ V_{\pm m}=-\frac1{\pi m}\int_a^b f(r)\frac{\sin(m\theta(r))}{r}\dd r ,
+ \qquad f=rV',\quad m\ge1 .
+\end{equation}
+This follows by parts on a half orbit. At $d=z/\Om\in(0,1)$
+the sine kernel with coefficients $1/(m^2-d^2)$ equals
+$\pi\sin(d\theta_<)\sin(d(\pi-\theta_>))/(2d\sin(\pi d))$
+by the scalar Dirichlet Green equation. It is positive on
+the open square. Every pair of strictly interior radii lies
+inside a positive-measure family of almost radial orbits.
+Taking absolute values of a sign-changing real field gradient
+strictly improves the form. This kernel argument follows first
+off zero, then by approximation for the positive kernel.
+The maximizing gradient thus has fixed sign and is nonzero
+almost everywhere on $(0,R)$ by applying the operator.
+Orthogonality excludes a second maximizer. Strict positivity
+of the frequency derivative on this eigenvector and compactness
+give a simple crossing.
+
+\section{Trace and forced equation}\label{sec:source}
+Write the resonance as $b=z(a)$, $0\le a\le a_c$, with
+$z(a_c)=a_c$. Use
+\begin{equation}\label{eq:d}
+ d=\lambda/\Om=\lambda M/2,\quad
+ Y=L^2([0,a_c],\,\pi w\mathcal L\,\dd a/d_b|_{b=z(a)}),\qquad
+ TV=V_1(a,z(a)).
+\end{equation}
+Indeed $|\Om_b|=\lambda d_b$ on the arc. Values on the open
+arc are continuous for fields in $X$ by \eqref{eq:phi}.
+Fix $h_0$ a real first field of norm one, now $\lambda=2\om$,
+and set
+\[
+ (D-\ii\om)S_0=h_0,\quad f_1=-w DS_0,\quad
+ B=\{h_0,S_0\}/2,\quad b_*=B_1|_{\rm arc},\quad
+ C[V]=-\tfrac12\int f_1\{\overline V,S_0\}\dd x\dd v .
+\]
+Here $B$ is a phase function so its opposite harmonics may
+differ. With the indicated frequency where relevant, define
+\begin{align}
+ \M(G,V)&=\pv\!\int w\sum_{m\ne0}
+      \frac{m\Om}{m\Om-\lambda}G_m\overline{V_m}\dd\mu,\notag\\
+ (PV,H)_X&=(V,H)_X-\M(V,H),\qquad
+ (c,V)_X=\M(B,V)+C[V],                                     \label{eq:def}\\
+ (P-\ii T^*T)W&=c+\ii T^* b_*,\qquad
+      \Gamma=\|TW+b_*\|_Y^2.                              \label{eq:forced}
+\end{align}
+The first line uses symmetric removal in frequency.
+Removal symmetric in $d-1$ gives the same value by smooth
+change of variable. Time reversal followed by conjugation
+negates $S_0$ and reverses the bracket, so the trace and
+the right side of the real equation are real data.
+
+For clarity, the regularity needed for these definitions
+can be obtained directly. Poisson regularity on the fixed
+phase box gives $h_0\in H^2_{\rm loc}$ and continuity.
+The characteristic formula
+\[
+ S_0(x,v)=\frac{\int_0^{\mathcal T}\e^{-\ii\om t}
+                 h_0(X_t(x,v))\dd t}{\e^{-\ii\om\mathcal T}-1}
+\]
+has separated denominator and $DS_0=h_0+\ii\om S_0$.
+The period is $C^2$ in phase on a small enlargement of the
+occupied set. At separated turns use the simple roots and
+\eqref{eq:turns}, with $W$ of class $C^{4,\alpha}$ for some
+$\alpha>0$. Near a double turn use the signed square root of
+the drop from the maximum of $-W(s)-2us$. Its inverse is
+analytic there, and averaging the derivative of that inverse
+against the arcsine measure removes odd powers of the width.
+All circular turns are strictly inside $R$. The analytic
+extension at $s=0$ follows by contraction on a small complex
+disk from
+$y(r)=1-r^2\int_0^1(t-t^2)y(rt)^p\dd t$.
+Consequently the continuous density of $f_1$ gives $C^2$
+regularity of $h_0$ by radial Poisson integration, then of
+$S_0$ by the formula. In particular $B$ is bounded and
+Lipschitz near the arc. The fixed-$a$ angular coefficients
+there can be evaluated from the outer turn with tangential
+velocity $J/b$ and angle $\pi$. This initial point is
+uniformly Lipschitz in $b$ including the radial limit, since
+$J^2=X_aB_b W[0,X_a,B_b]$. The weak functional $C$ is bounded
+on $X$ by the gradient norm.
+
+The pole in \eqref{eq:def} is only $m=1$. We will prove
+an integrable difference bound for its spatial vector below
+and use it also for the Fredholm argument. In particular
+the displayed upper boundary convention gives the sign of
+the imaginary part from
+$(x-\ii0)^{-1}=\pv(1/x)+\ii\pi\delta_0$.
+
+\section{A baseline form with three trace penalties}\label{sec:base}
+Subdivide $[.505,.5925]$ into the seven intervals with
+endpoints $(5050+125j)/10000$. In each interval with right
+endpoint $\lambda_+$ put
+\[
+ \beta_+=\lambda_+^2/4,\qquad
+ m(u)=\frac{1}{1-\beta_+/L_0(u)},\qquad
+ \mathcal B(V)=\min_{\deg P_2\le2}
+     \int w\,m(u)\,|V(r)-P_2(u)|^2\dd x\dd v .
+\]
+The minimum includes a constant. In particular the choice of
+representative of $V$ on the occupied ball is immaterial.
+All harmonics with $|j|\ge2$ have paired multiplier bounded by
+$2m(u)$. For $f=rV'$ put
+\begin{equation}\label{eq:avg}
+ \ell_i(V)=1024\int_{a_i}^{a_i+1/1024}
+       \int_a^{z(a)} f(r)\frac{\sin\theta(r)}{r}\dd r\dd a,\quad
+          (a_1,a_2,a_3)=(1/4,5/4,7/4).
+\end{equation}
+These are the negatives of $\pi$ times unweighted averages
+of $TV$. All three intervals are inside the open arc by
+the circular frequency checks in the computation. The
+corresponding map $\ell=J_0 T$ uses a bounded $J_0:Y\to\C^3$,
+since the trace density is strictly positive and continuous
+on those compact intervals.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$10^4\lambda_+$ & $1000\tau$ & $1000E$ & $1000H_+$ &
+ $10^6 E$ upper & $10^6 H_+$ upper\\
+\midrule
+5175 &334&27&315&26204&314631\\
+5300 &348&27&310&26647&309303\\
+5425 &368&28&304&27588&303055\\
+5550 &396&29&298&28505&297315\\
+5675 &434&30&292&29594&291910\\
+5800 &488&32&287&31113&286093\\
+5925 &565&33&281&32491&280443\\
+\bottomrule
+\end{tabular}
+\end{center}
+The central columns are rounded budgets. The last two give
+the upward rounded computed bounds before that relaxation.
+$H_+$ is the pole excess in Section~\ref{sec:excess}.
+
+\begin{lem}[Baseline enclosure]\label{lem:base}
+For $h=1/128$ the table gives
+\begin{align}
+ \mathcal B(V)&\le(\tau+E+.0002)\|V\|_X^2
+                                  &&(TV=0),\label{eq:base0}\\
+ \mathcal B(V)&\le1.01(\tau+4E/3)\|V\|_X^2+33|\ell(V)|^2
+                                  &&(V\in X).                \label{eq:base1}
+\end{align}
+\end{lem}
+\begin{proof}
+Let $R_*=11/2$, $U_V=r(V(r)-V(R_*))$ on $[0,R_*]$.
+It belongs to $H^1_0$ there and
+$\int|U_V'|^2=\int_0^{R_*}|f|^2$ by parts.
+At zero the boundary term vanishes by first using
+radial Cauchy--Schwarz up to a small fixed radius and then
+shrinking it. Interpolate $U_V$ linearly at nodes $r_j=jh$
+to obtain $U_h$ and write $f_h=U_h'-U_h/r$, extended by zero.
+This is the orthogonal projection in derivative norm for $U_V$,
+or equivalently on $f$ onto the span of
+$\mathbf1_{[r_j,r_{j+1}]}/r$ for $1\le j<704$.
+Indeed $f_h=0$ on the first cell, and on the others
+$\int(f-f_h)/r$ is the endpoint difference of the
+interpolation error divided by radius.
+The omitted part costs at most
+$\sqrt{24}\,h\|f-f_h\|_2/\pi$ in $\sqrt{\mathcal B}$
+by interval Poincar\'e, since
+$4\pi\int w m\dd v\le p y^{p-1}m(0)<24$.
+
+For the interpolant, the velocity measure after multiplication
+by $4\pi$ is bounded above in each cell by
+\begin{equation}\label{eq:weight}
+   \frac{15}{4}\,1.0003\,(y_j-u)_+^{1/2}m(u)\dd u
+                  \qquad (u\ge0).
+\end{equation}
+Here $y_j$ is the nonnegative upper endpoint for $y(r_j)$
+from \eqref{eq:profile}, taking zero in the known vacuum.
+Indeed the coefficient of the true measure before $m$ is
+$16\pi^2\sqrt2\,c_* k\,u^{k-1}$ on the occupied interval.
+Use $\mathrm B(3/2,k+1)\ge2/3-2k/5$ and $u\le1$.
+The bound acts on every nonnegative squared integrand, so
+one may take the minimum over $P_2$ after replacing the measure.
+Denote the moments of \eqref{eq:weight} by $m_i$ on each cell,
+$i=0,\ldots,4$.
+
+Let $s_{ij}$ be the midpoint of an enclosure of $\sin\theta$
+extended by zero off the orbit, on cell $j$ and the entire
+$i$th interval in \eqref{eq:avg}. Let $e_{ij}$ be the
+half-width, using zero for both numbers below $a_i$.
+Set
+\[
+ L_i(U_h)=\sum_{j\ge1}s_{ij}
+      (U_h(r_{j+1})/r_{j+1}-U_h(r_j)/r_j),\qquad
+ E_{\rm raw}=8\sum_{i,j\ge1}\frac{e_{ij}^2}{h j(j+1)} .
+\]
+The projection property and Cauchy--Schwarz give
+$8\sum |L_i(U_h)-\ell_i(V)|^2\le E_{\rm raw}\|V\|_X^2$.
+The verified bounds are $E_{\rm raw}\le E$ and
+\begin{equation}\label{eq:inertia}
+ \min_{c\in\C^3}\sum_{\rm cells}\int
+ \left(m_0|U_h|^2-2\re\sum_{i=0}^2 m_i U_h\,r\bar c_i
+ +\sum_{i,j=0}^2 m_{i+j}r^2 c_i\bar c_j\right)\dd r
+ \le \tau\|f_h\|_2^2+8\sum |L_i(U_h)|^2 .
+\end{equation}
+In the all-field estimate, use
+$8\sum |L_i|^2\le(4/3)E\|V\|_X^2+32|\ell(V)|^2$.
+Add the interpolation error in square root, then use
+$(x+y)^2\le1.01x^2+101y^2$ and
+$101\cdot24h^2/\pi^2<\tau$. This gives \eqref{eq:base1}.
+If $TV=0$ and $\|V\|_X=1$, put $y=\|f-f_h\|_2$.
+Apply Cauchy--Schwarz to
+$\sqrt{\tau+E-\tau y^2}+\sqrt{24}\,hy/\pi$,
+using the unit pair
+$(\sqrt{1-\tau y^2/(\tau+E)},\sqrt{\tau/(\tau+E)}y)$.
+The squared bound is
+$\tau+E+(24h^2/\pi^2)(1+E/\tau)<\tau+E+.0002$.
+\end{proof}
+
+\section{The first-harmonic excess}\label{sec:excess}
+For a fixed $a$ use the real $L^2(\dd r)$ vector
+$v_b=\mathbf1_{a<r<b}\sin\theta_b(r)/r$ and set
+$g_b=\sqrt a\,v_b$. We only need $a>0$ in integrations.
+Use the measure
+\begin{equation}\label{eq:nu}
+ \dd\nu=\frac{2w\mathcal L}{\pi^2 a}\dd a\dd b
+   =n(a,b)\dd a\dd b,\qquad
+ n(a,b)\le .423\,M\,2b(B_b-X_a)LU.
+\end{equation}
+The bound follows from the same beta comparison as
+\eqref{eq:weight}, since $8\pi c_* k<.423$.
+In particular $\|g_b\|^2\le1-a/b\le1$.
+The positive excess over the baseline has multiplier
+\[
+ \Delta=\left(\frac{1}{1-d^2}-m(u)\right)_+
+ \le \frac{3d^2}{(4-d^2)(1-d^2)}
+                 \quad(0\le d<1)
+\]
+by $m(u)\ge(1-d^2/4)^{-1}$.
+For $d<1$ a resonant outer turn $z=z(a)>b$ exists by
+the cutoff comparison. Choose $\alpha=\alpha(a,b)\in[0,2]$
+to minimize $\|g_b-\alpha g_z\|$. The clipped projection
+coefficient is measurable. We prove
+\begin{equation}\label{eq:excess}
+ \int_{d<1}\Delta\|g_b-\alpha g_z\|^2\dd\nu\le H_+
+\end{equation}
+with the table in Section~\ref{sec:base}. This estimate uses
+the whole omitted field norm. It involves no finite-dimensional
+spatial projection.
+
+\subsection{Uniform estimates on the pole strip}
+Here and below $M_B$ is the derivative of $M$ in the
+\emph{squared} outer turn with the squared inner turn fixed.
+\begin{lem}[Geometry and mass]\label{lem:strip}
+On $0\le a\le b\le4$ one has $M_B>1/10$.
+The strip $|1-d|\le.02$ has $1<b<4$ and
+\begin{equation}\label{eq:strip}
+ \int_0^4\sup_{\{b:\,|1-d|\le.02\}}
+       \frac{n(a,b)}{d_b}\dd a\le8.
+\end{equation}
+An empty supremum is taken as zero. For $a\le a_c$ and
+$b$ on the strip,
+$\|g_b-g_z\|\le11|1-d|^{1/2}$.
+For $a>a_c$ on the strip the same bound holds with $g_z=0$.
+\end{lem}
+\begin{proof}
+We specify how to check the finite geometry estimates.
+The derivative of a second divided difference in one node
+is the third difference with that node repeated, by the
+difference quotient identity. Hence at $s=X_a+(B_b-X_a)t$
+the negative derivative of $Q$ along the moving node is
+bounded below by $(1+t)D_*$, where
+\[
+ D_*=-W[X_a,B_b,B_b,B_b]\ge
+ \frac{-H'(B_b)}6,\qquad
+ D_*=\frac{U-H(B_b)/2}{B_b-X_a}\quad (b>a).
+\]
+This follows from monotonicity of $H'$ in the simplex
+formula. $D_*$ decreases as either turn increases.
+For each square of the $1/16$ mesh in $(a,b)$ use the
+upper corner for $D_*$ and the lower corner for $Q^{-3/2}$.
+Integrate $(1+t)D_*Q^{-3/2}/2$ by left sums on 32 equal
+intervals of $x$ in \eqref{eq:turns}.
+For a direct lower bound at the upper turn use
+\[
+ -H'(s)=\frac{3q-\rho}{4s}+\frac p4 q\,y^{p-1}.
+\]
+Here $y>1/10$ on the square, checked from
+\eqref{eq:profile}, so $y^{p-1}\ge .999 y^{3/2}$.
+The first term can always be bounded below by zero.
+The enclosed minimum of the lower sums exceeds $.1014$.
+
+Monotonicity and the checks $M(0,4)>4.32$, $M(1,1)<2.08$
+give the strip location. For \eqref{eq:strip} use the same
+mesh and take in each $a$ row the largest upper bound from
+the cells meeting the possible strip. Bound $M,B_b-X_a,L,U$
+by their respective upper endpoints in
+$.846 M(B_b-X_a)LU/.0505$, using $d_b=\lambda b M_B$.
+The upper sum is below $7.632$.
+
+For the difference estimate, as in \cite{radial}, fix inner turn $a$ and suppose
+$b<z$. Extend the angles by zero below $a$ and $\pi$ beyond
+the upper turn. Then $\theta_b\ge\theta_z$, since at fixed
+$s$ in the shared interior the speed squared
+$(s-X_a)(W[X_a,B_b]-W[X_a,s])$ increases and the period
+increases. Write $d=M(a,b)/M(a,z)$ for this comparison.
+Writing brackets for the orbit average in \eqref{eq:turns},
+the cumulative angle identity is
+\[
+ \int_a^\infty(\theta_b-\theta_z)r^{-2}\dd r
+       =\pi(\av{1/r}_b-\av{1/r}_z).
+\]
+At fixed $x$ the unnormalized angular density increases.
+Thus, with $t=\sin^2(\pi x/2)$,
+$\av{1/r}_z\ge d\av{(r^2+(z^2-b^2)t)^{-1/2}}_b$.
+Use the tangent inequality and
+$d(z^2-b^2)\le10(1-d)M(a,b)$.
+Since $t/r^2\le1/b^2$, this gives
+\begin{equation}\label{eq:coarse}
+ \|g_b-g_z\|^2\le (1-d)\frac{3\pi}{2}
+                      (1+5M(a,b)/b^2).
+\end{equation}
+Here $|\sin x-\sin y|^2\le 2(1-\cos(x-y))\le3|x-y|/2$.
+For the latter scalar inequality, only $s=|x-y|\le8/3$
+needs checking. The possible interior minimum of
+$3s/4-1+\cos s$ is at $\pi-\arcsin(3/4)>9/4$
+with cosine $-\sqrt7/4$. On the strip the smaller outer
+turn is at least one, $M\le2.04/.505$. If $b>z$ reverse
+the two turns, using $1-1/d\le d-1$. For $a>a_c$
+compare to the circular outer turn $a$, with vector zero
+and period ratio at least $1/d$. This proves the lemma.
+\end{proof}
+
+The trace formula \eqref{eq:d} gives
+$\|T\|_{\rm HS}^2=(\pi/2)\int n(a,z)\|g_z\|^2\dd a/d_b
+\le4\pi$.
+The same estimates give a direct justification of the principal
+value. At fixed $a$, use the $d$ coordinate. The coefficient of
+$g_b\otimes g_b$ including its Jacobian is Lipschitz on the strip,
+extending by zero at the diagonal because of $B_b-X_a$.
+Indeed the energy is separated from the cutoff, $b\ge1$, and
+the turn functions are smooth there. The vector difference
+in Lemma~\ref{lem:strip} gives half-H\"older variation at
+the pole in trace norm, uniformly in $a$. Subtract the
+slice at one and integrate the constant symmetrically.
+For the source the vector coefficient has the extra bounded
+factor $\sqrt a B_1$, Lipschitz in $b$. This proves absolute
+integrability of the differences and the boundary prescription
+in \eqref{eq:forced}. All other harmonics factor through the
+Hilbert--Schmidt lift with bounded multipliers.
+Thus $1-P$ is compact, $P$ is self-adjoint, and the upper
+boundary operator is Fredholm of index zero.
+
+\subsection{A smaller bound for close turns}
+The derivative estimate alone in \eqref{eq:coarse} loses
+accuracy near the pole. Put $X=X_a$, $B=b^2$, $Z_1=z^2$,
+$G=Z_1-X$, $p_1=(Z_1-B)/G$, $\xi=1-\sqrt{1-p_1}$ and
+$\delta=1-d$ for $a<b<z$. Let
+$H_b=1/(M(a,b)\sqrt{U(a,b)})$ and define $H_z$ analogously.
+For $0<p_1\le1/2$ set
+\begin{equation}\label{eq:L}
+ D_1=\frac{20p_1}{\lambda G(1+\sqrt{1-p_1})^2}
+                  \ \ge\ \xi^2/\delta .
+\end{equation}
+This inequality follows from $M_B\ge1/10$. Then
+\begin{align}
+ \frac{\|g_b-g_z\|^2}{1-d^2}
+ &\le \frac1{1+d}\left[
+  \left(\pi\sqrt{.172\delta}
+  +2H_b\sqrt{.193D_1(1+\log(10/p_1))}\right)^2
+  +10 H_z^2 D_1\frac ab\frac{G}{Z_1}\right].                \label{eq:close}
+\end{align}
+
+To see this, put $t=(s-X)/(B-X)$ in the shared interior.
+The density comparison at fixed $x$ now bounds the angle
+difference itself by
+\[
+ \delta\theta_b+
+ 2H_b(\arcsin\sqrt t-\arcsin\sqrt{(1-p_1)t}).
+\]
+The increasing time density gives $\theta_b\le\pi\sqrt t$
+and $\int_a^b a t\dd r/r^2=a(b-a)/(b(b+a))<.172$.
+The arcsine difference is bounded by both $\arcsin\sqrt{p_1}$
+and $\xi\sqrt{t/(1-t)}$. The first bound follows by maximizing
+at $t=1$, the second by the tangent inequality at $\sqrt t$.
+Also $a\dd r/r^2\le .193\dd t/t$ since
+$a(s-X)/(2s^{3/2})\le 1/(3\sqrt3)$.
+Writing $k=(\arcsin\sqrt{p_1}/\xi)^2$, integrate
+$\min(k,t/(1-t))\dd t/t$ by splitting at $k/(1+k)$.
+The integral is at most $1+\log(1+k)$ and
+$1+k\le10/p_1$ by $\arcsin x\le x/\sqrt{1-x^2}$.
+Use Minkowski on the shared part.
+On $b<r<z$, use
+$\pi-\theta_z\le\pi H_z\sqrt{(Z_1-r^2)/G}$. The integral of
+$(Z_1-r^2)a/r^2$ there is $a(z-b)^2/b$.
+Finally $(z-b)^2/G\le \xi^2 G/Z_1$ since
+$(\sqrt G+\sqrt{B-X})/(z+b)\le\sqrt G/z$.
+The two disjoint integrals yield \eqref{eq:close}.
+
+\subsection{Covering the positive region}
+In each $1/32$ turn square intersecting $a<b<z(a)$
+take the product of upper bounds for $n$,
+$3d^2/(4-d^2)$ and
+$\|g_b-\alpha g_z\|^2/(1-d^2)$. For a last partial square
+use the full area. The ratio in the third factor can use
+either movement estimate with $\alpha=1$. For \eqref{eq:close}
+use the upper bound $p_*$ for $p_1$ and the lower bound for $G$.
+The product $p(1+\log(10/p))$ increases on $(0,1]$.
+If $2^{-j}\le p_*$, use $3.31+.70j$ for
+$1+\log(10/p_*)$. We invoke this estimate only for
+$p_*\le1/2$, $b\ge1/2$ and $G\ge1/8$.
+
+For the direct bound use $\zeta=\sqrt{r^2-a^2}$,
+partitioned at spacing $1/64$ up to 4. On
+$[\zeta_j,\zeta_{j+1}]$, get intervals for the sines $x,y$
+of the two angles extended by zero outside the legs.
+An upper weight $w_j$ for the integral of $a\dd r/r^2$
+on the cell is the product of the separate maxima of
+\[
+ \frac{a}{\sqrt{a^2+\zeta_j^2}},\qquad
+ 1-\sqrt{\frac{a^2+\zeta_j^2}{a^2+\zeta_{j+1}^2}} .
+\]
+Use one for the first maximum at $\zeta_j=0$.
+For a candidate $k\in[0,2]$, sum
+$w_j\max(x_{\rm hi}-k y_{\rm lo},k y_{\rm hi}-x_{\rm lo})^2$.
+Take $k=0$ and a clipped regression using interval midpoints,
+and also the upper bound for $1-a/b$ with $k=0$.
+Since the true $\alpha$ minimizes the norm, any of these
+choices works. Divide by a lower bound for $1-d^2$ only if
+it exceeds $10^{-4}$. Take the smallest available estimate.
+The sums in \code{positive.c} give the last table column,
+including the radial limit by the scaled vectors and
+the circular end by \eqref{eq:coarse}. This proves
+\eqref{eq:excess} with the enclosures detailed in
+Section~\ref{sec:check}.
+
+\begin{proof}[Proof of \eqref{eq:coercive} and bijectivity]
+For $TV=0$ the positive part of the excess acts on
+$g_b-\alpha g_z$ exactly. On $d>1$ the paired first
+harmonic is nonpositive. Parseval, dropping the orbit
+mean after subtracting $P_2(u)$, gives
+\[
+  \M(V,V)\le\mathcal B(V)+H_+\|V\|_X^2.
+\]
+The omitted negative term is legitimate by the difference
+bound at the pole. Every table row has
+$\tau+E+.0002+H_+<.88$. Thus $Z=0$.
+The imaginary part of the upper boundary kernel equation
+forces $TV=0$, then $PV=0$, so the kernel is trivial.
+The Fredholm property proves existence and uniqueness.
+\end{proof}
+
+\section{A coercive real equation on the full space}\label{sec:correction}
+We now construct $F$ in \eqref{eq:full}. This also explains why
+it is useful to bound the positive excess with a free multiple
+of the resonant vector. At $a<a_c$ let $d_c=d(a,a)$ and
+$\eta(a)=10^{-10}(1-d_c)$.
+For an input spatial field in the real response replace
+the paired multiplier acting on $V_1$ by
+\begin{equation}\label{eq:shear}
+ \frac{2V_1}{1-d^2}-2j(a,b)TV(a),\qquad
+ j(a,b)=
+ \begin{cases}
+ (1-d^2)^{-1},&|1-d|\le\eta(a),\\
+ 2\alpha\Delta,&d<1-\eta(a),\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+Set $j=0$ for $a\ge a_c$. Values on the pole itself are null
+in ordinary integrals. Denote the new paired response
+by $\M_\circ$ and define
+\[
+ (SV,H)_X=(V,H)_X-\M_\circ(V,H)
+                         +33(\ell(V),\ell(H))_{\C^3}.
+\]
+
+\paragraph{The norm estimate.}
+Off the thin strip, the excess on $d<1$ is bounded by
+\eqref{eq:excess} even without a zero trace because
+\[
+ \re((x-2\alpha y)\bar x)=|x-\alpha y|^2-|\alpha y|^2.
+\]
+If the excess before taking its positive part is negative,
+no subtraction occurs. The $d>1$ contribution outside the
+strip is still nonpositive. Inside it the first harmonic has
+operator norm at most
+\[
+ 8\int_{-10^{-10}}^{10^{-10}}11|s|^{-1/2}\dd s=.00352
+\]
+by Lemma~\ref{lem:strip}, using $|1-d^2|\ge|1-d|$.
+In this step the baseline allowance for that harmonic is
+simply discarded. By \eqref{eq:base1} and the seven rows,
+\[
+ \re\M_\circ(V,V)-33|\ell(V)|^2
+ \le [1.01(\tau+4E/3)+H_++ .00352]\|V\|_X^2 < .9\|V\|_X^2
+\]
+for nonzero $V$. This proves the uniform norm estimate.
+
+\paragraph{Boundedness through the circular end.}
+The claimed correction is
+\begin{equation}\label{eq:F}
+ (F y,H)_X=2\pv\int_{a<a_c} w j(a,b)y(a)\overline{H_1(a,b)}\dd\mu
+                  +33(J_0y,\ell(H))_{\C^3}.
+\end{equation}
+We justify boundedness on all of $Y$, since division by the
+trace density without controlling the endpoint could fail.
+Write $l=z(a)-a$ near $a_c$. The trace density is comparable
+to $l$, and $1-d_c\asymp l$ by the positive turn derivatives.
+For $d<1-\eta$ the integrand vector multiplying $y(a)$ has
+integrated norm $O(l^{3/2})$ in $b$. Indeed
+$\mathcal L=O(l)$, $\|H\mapsto H_1\|=O(\sqrt l)$ by
+\eqref{eq:phi}, and $\int_{d_c}^{1-\eta}(1-d)^{-1}\dd d$
+is bounded independently of $l$.
+On the symmetric strip the first piece of \eqref{eq:shear}
+is used. Subtract the value at $d=1$ from the vector
+numerator after moving $1/(1+d)$ and the Jacobian inside it.
+The strip lies in the occupied range since the surface
+frequency is below $\sqrt{.142}$. The vector difference costs
+$O(l\sqrt{|1-d|}+\sqrt l\,|1-d|)$ by Lemma~\ref{lem:strip}
+and the smooth scalar factors. The symmetric constant
+contributes zero. Integration gives the same $O(l^{3/2})$
+bound. These estimates are uniform for symmetrically
+truncated integrals. Away from $a_c$ one can use
+$\mathcal L=O(a)$, $\|H\mapsto H_1\|\le1/(\pi\sqrt a)$
+and the scaled difference estimate near the pole.
+The integrated vector is then $O(\sqrt a)$ near the radial
+end, where the density is comparable to $a$.
+For the off-strip part there, $\eta$ is bounded below and
+the whole $b$ interval has bounded length.
+Thus its squared norm divided by the trace density is
+integrable at both ends. Cauchy--Schwarz proves boundedness
+of \eqref{eq:F}. The shrinking strip is used for this
+boundedness statement.
+
+It follows that $S=P+FT$, as claimed, and
+$\|S^{-1}\|\le10$ by coercivity. This completes the proof of
+Theorem~\ref{thm:main}. The operation on the source is
+$c-Fb_*$. In particular a change of the first harmonic
+on the spatial input must also change the phase source.
+For $B$ the first two terms before subtraction are
+$B_1/(1-d)+B_{-1}/(1+d)$, and the subtracted term is
+$2j b_*$. No evenness of $B$ was used.
+
+\section{Consequences for the prescribed forcing}\label{sec:consequences}
+
+\begin{prop}[One forced solve and two error tests]\label{prop:forced}
+Let $W_0=S^{-1}(c-Fb_*)$, $R(V)=SV-c+Fb_*$, and
+$r_0=TW_0+b_*$. Then
+\begin{equation}\label{eq:gain}
+ \Gamma=0\ \Longleftrightarrow\ r_0=0,\qquad
+ \sqrt{\Gamma}\ge\frac{\|r_0\|}{1+10\|T\|(\|F\|+\|T\|)} .
+\end{equation}
+For any approximate field $V$, test $y\in Y$ and dual
+field $g\in X$ we have
+\begin{align}
+ \|r_0\|&\ge \|TV+b_*\|-10\sqrt{4\pi}\,\|R(V)\|,\label{eq:direct}\\
+ \|r_0\|\|y\|&\ge
+ \big|(TV+b_*,y)-(R(V),g)\big|
+      -10\|R(V)\|\,\|T^*y-S^*g\|.                         \label{eq:dual}
+\end{align}
+\end{prop}
+\begin{proof}
+For the solution of \eqref{eq:forced} let $r=TW+b_*$.
+Then $S(W-W_0)=(F+\ii T^*)r$. This gives the inequality,
+and if $r_0=0$, $W_0$ itself solves \eqref{eq:forced}.
+For the error tests substitute $W_0=V-S^{-1}R(V)$.
+In the last estimate add and subtract the dual pairing
+with $S^*g$ before Cauchy--Schwarz.
+\end{proof}
+
+There is a separate test for an exact spatial lift $V_c$
+with $TV_c=-b_*$, as available by the Abel construction in
+\cite[Theorem 6]{four}. Let $\Pi$ project onto $\ker T$.
+The compressed equation has a unique solution in $V_c+\ker T$
+with $\Pi(PV-c)=0$. The difference from $V_c$ is bounded by
+$(25/3)\|\Pi(PV_c-c)\|$. If for any $g\in X$
+\[
+ |(PV_c-c,g)|>\tfrac{25}3\|\Pi(PV_c-c)\|\,\|\Pi P g\|,
+\]
+then $\Gamma>0$. This follows by testing that difference
+against $Pg$ under the hypothesis of an exact joint solution.
+None of these tests uses an inverse of $P$.
+
+\begin{cor}[Restriction on small tunings]\label{cor:tuning}
+Assume the norm convergence of the regular equations in
+\cite[Theorem 9]{six}. In particular use its hypotheses of
+spherical classical steady laws converging in phase $C^1$,
+the indicated common box and energy range, continuation of the
+simple field, and positivity on the open arc or explicit
+full-arc cancellation. Any sequence of exact cancellations
+forces $r_0=0$. The cancelling fields converge in $X$ to
+the unique pure cancelling field. A positive lower bound in
+either \eqref{eq:direct} or \eqref{eq:dual} would exclude all
+sufficiently small such tunings.
+\end{cor}
+\begin{proof}
+An unbounded sequence, normalized by the field norms on a
+diverging subsequence, would have a strongly convergent
+subsequence by compactness of the regular response and norm
+convergence. Its limit would be a unit element of $Z$.
+For bounded fields the same argument without normalization
+gives a pure joint solution on every converging subsequence.
+Uniqueness follows from $Z=0$. This gives convergence of the
+whole sequence and \eqref{eq:gain} gives the assertion.
+\end{proof}
+
+\section{An explicit radial Schur remainder}\label{sec:tail}
+We return to the original input-only subtraction of \cite{six},
+using the unsplit choice $X_i=X$. No exterior solve is needed.
+Let $\chi(d)$ be any smooth function in $[0,1]$ equal to one
+on $|1-d|\le .01$ and zero on $|1-d|\ge .02$.
+Define $K^\#,c^\#$ by using the ordinary integral in
+\eqref{eq:def} with $G_1$ replaced by
+$G_1(a,b)-\chi(d)G_1(a,z(a))$ for $a\le a_c$.
+Leave all other inputs, including $m=-1$, unchanged.
+On $TV+t b_*=0$ the regular response of $V+tB$ is the
+original response. In particular
+\[
+ \mathcal D(V,t)=((1-K^\#)V-t c^\#,\,TV+t b_*)
+\]
+has a nontrivial kernel exactly when $\Gamma=0$, by
+Theorem~\ref{thm:main}. For the pure star compactness follows
+from absolute rank-one integration near the strip by
+Lemma~\ref{lem:strip}, and from the Hilbert--Schmidt lift
+elsewhere.
+
+For an orthogonal projection $\Pi_N$ of rank $N$ on $X$
+write $Q_N=1-\Pi_N$. Define the blocks as in \cite{six},
+\begin{align}
+ s_N&=\inf_{\substack{V\in\Pi_N X,\ \|V\|^2+|t|^2=1}}
+  \left(\|V-\Pi_N K^\# V-t\Pi_N c^\#\|^2+
+                        \|TV+t b_*\|^2\right)^{1/2},\notag\\
+ D_N&=\|Q_N K^\# Q_N\|,\qquad
+ A_N^2=\|\Pi_N K^\# Q_N\|^2+\|T Q_N\|^2,\notag\\
+ B_N^2&=\|Q_N K^\#\Pi_N\|^2+\|Q_N c^\#\|^2 .             \label{eq:blocks}
+\end{align}
+
+\begin{thm}[Radial and angular tails together]\label{thm:tail}
+Take $h\le1/64$ with $11/(2h)$ integral. Assume the retained
+subspace contains the linear hat space for $U_V$ on the mesh
+of width $h$ on $[0,11/2]$, with zero endpoints and zero
+exterior gradients. Then
+\begin{align}
+ D_N&\le 60h<1,\qquad
+ A_N\le26\sqrt h\,(3.5+\log(1/h)),\notag\\
+ B_N&\le34\sqrt h+\|Q_N c^\#\| .                          \label{eq:tail}
+\end{align}
+Thus if the actual source vector $c^\#$ is also included, a
+sufficient remaining inequality for strict positivity is
+\begin{equation}\label{eq:remaining}
+ s_N>\frac{884h(3.5+\log(1/h))}{1-60h}.
+\end{equation}
+For $h=2^{-20}$ the right side is below $.015$.
+\end{thm}
+
+\begin{proof}
+For a unit omitted field the function $U_V$ vanishes at the
+mesh nodes. By interval Poincar\'e and the zero-endpoint
+evaluation norm,
+\[
+ \|U_V\|_{L^2}\le h/\pi,\qquad |U_V(r)|\le\sqrt h/2.
+\]
+Indeed integrating the derivative against the indicator of
+the partial interval minus its mean gives the pointwise bound.
+Constants on the star do not affect nonzero harmonics.
+Thus the sum over all nonzero harmonics of the weighted
+squared lift is at most $p h^2/\pi^2<.28 h^2$.
+For a general unit field it is at most $.75$ by the static
+comparison in Section~\ref{sec:frequency}. In the gradient
+coordinate,
+\begin{align}
+ \|Q_N g_b\|&\le x:=\pi\sqrt h/2<1.6\sqrt h\quad(b\ge1),\notag\\
+ \int |(f,g_b)|^2\dd\nu
+       &=2\int w|V_1|^2\dd\mu
+       \le\begin{cases}.28h^2&\text{omitted field},\\
+                            .75&\text{general field}.
+           \end{cases}                                       \label{eq:small}
+\end{align}
+For the first estimate, the angular density $Q^{-1/2}$ in
+\eqref{eq:turns} increases while $r^{-2}$ decreases.
+Their covariance for uniform $x$ is nonpositive by integrating
+the product of paired differences. Hence
+\[
+ \av{r^{-2}}_{\rm orb}\le
+ \int_0^1\frac{\dd x}{a^2+(b^2-a^2)\sin^2(\pi x/2)}
+       =\frac1{ab}
+\]
+by the tangent substitution. The coefficient of $U_V/r$
+therefore has modulus at most $\sqrt h/(2\sqrt{ab})$.
+Multiplication by $\pi\sqrt a$ gives $\|Q_N g_b\|\le
+x/\sqrt b$. We only use the uniform bound $x$ on the strip,
+including $b=z$. The same pointwise estimate
+gives $\|TQ_N\|\le\sqrt{4\pi}x<6\sqrt h$.
+The $m=-1$ term and all $|m|\ge2$ have multipliers bounded
+in absolute value by $10$ after pairing the latter.
+Together they cost at most $5h$ with one omitted side
+and $2.8h^2$ with both, by Cauchy--Schwarz.
+
+For $m=1$ the operator integrand is
+\[
+   \frac{g_b\otimes(g_b-\chi g_z)}{2(1-d)}\,\dd\nu ,
+\]
+with $g_z=0$ for $a>a_c$. On $|1-d|\ge\eta$,
+$0<\eta\le .01$, use \eqref{eq:small} for the raw part.
+This costs $\sqrt{.28\cdot.75}\,h/(2\eta)$ with one
+omitted side and $.14h^2/\eta$ with two.
+For the subtracted part use
+$\int_{|1-d|\ge\eta}\chi^2(1-d)^{-2}\dd\nu\le16/\eta$
+by \eqref{eq:strip}. Pair the output by \eqref{eq:small}
+and use $\|g_z\|\le1$ or $\|Q_N g_z\|\le x$ on the input.
+With both sides omitted this costs at most
+$2\sqrt{.28}\,xh/\sqrt\eta$.
+
+On $|1-d|<\eta$ the double omission costs at most
+$176x\sqrt\eta$, by the strip mass and difference estimates.
+Combining with the preceding terms and choosing $\eta=h/80$
+gives
+\[
+ D_N\le2.8h^2+.14h^2/\eta+
+       2\sqrt{.28}\,xh/\sqrt\eta+176x\sqrt\eta<60h .
+\]
+For the two cross terms use $\eta=.01$.
+With only the output omitted the inner bound is
+$17.6x$, and the outer terms plus the remaining harmonics
+cost at most $39h$. This gives $34\sqrt h$.
+With only the input omitted, integrate the minimum,
+\[
+  8\int_0^{.01}
+  \frac{\min(11\sqrt{s},\,2x)}{s}\dd s
+   \le26\sqrt h(2+\log(1/h)).
+\]
+The raw outer term and other harmonics cost at most $28h$,
+the subtraction at most $28\sqrt h$. Adding the trace
+estimate proves \eqref{eq:tail}.
+
+For a kernel vector, write the spatial component as $V+v$
+in retained and omitted parts. The omitted equation gives
+$(1-D_N)\|v\|\le B_N\|(V,t)\|$ and the retained rows give
+$s_N\|(V,t)\|\le A_N\|v\|$. Hence
+$s_N(1-D_N)>A_N B_N$ suffices, yielding
+\eqref{eq:remaining}. The numerical threshold uses
+$\log2<.70$.
+\end{proof}
+
+In particular $D_N<1$ already holds for the $351$ hats with
+$h=1/64$. The source inclusion in \eqref{eq:remaining}
+is a mathematical choice of subspace. For an actual
+approximation one must bound the source projection error
+as in \eqref{eq:tail} and validate every retained column.
+The homogeneous inertia computation \eqref{eq:inertia}
+does not supply the last column in \eqref{eq:blocks}.
+
+\section{Certificate details and reproducibility}\label{sec:check}
+The files under \code{verify/} constitute the finite
+calculation. The comparison polynomials use rational
+arithmetic in Python. The C programs use FLINT/Arb at
+128-bit working precision and exact integer endpoints for
+the orbit cover. No measured floating-point values are
+inputs. In particular the trials are the specified rationals
+and their usefulness is decided by outward tests. This
+computer-assisted certificate covers the displayed bounds
+only. The comparisons on the infinite-dimensional spaces
+are the arguments above.
+
+\paragraph{Polynomial signs.}
+For a polynomial $\sum p_{ij}t^iu^j$ of bidegree at most
+$(n,m)$, the coefficient at $(k,l)$ in the tensor Bernstein
+basis is
+\[
+ \sum_{i\le k,j\le l}p_{ij}
+ \binom ki\frac{\binom lj}{\binom ni\binom mj}.
+\]
+The basis is nonnegative and sums to one.
+\code{multiplier.py} clears powers of $D_0$ and subdivides by
+midpoint averaging, alternating the two axes until all
+coefficients are positive. It uses the two half-strips given
+after \eqref{eq:barta} for the orbital lower bound. For the
+coupled test the second variable is $\xi$. In detail
+$D_0^2Y_0'=N'D_0-ND_0'=A$ and
+$D_0^3Y_0''=A'D_0-2AD_0'$.
+The tested expressions include
+$D_0^6[d_0(H_0+d_0/4)\pm(H_0^2-Y_0^5)]$,
+$D_0^5(\widetilde{\mathcal C}-50 e_0)$,
+the lower and upper orbital inequalities after multiplication
+by $D_0^3F$, and the signs for $D_0,Y_0',D_0-8tN$.
+\code{trial.c} uses the endpoints and moment identities of
+\eqref{eq:signed}. Each signed cell value is rounded up
+before the sum. On partially occupied cells all positive-part
+estimates include zero density.
+
+\paragraph{Bordered elimination for \eqref{eq:inertia}.}
+In \code{static.c} the coefficient moments use
+$d_\pm=.695\pm g$,
+$g=\sqrt{.695^2-2(.0987-\beta_+)}$.
+Then $m(u)=1+(\beta_+/g)((u+d_-)^{-1}-(u+d_+)^{-1})$.
+For $y=y_j>0$, the integrals of $u^i\sqrt{y-u}$ on $[0,y]$
+start at $v_0=2y^{3/2}/3$ and satisfy
+$v_{i+1}=yv_i(2i+2)/(2i+5)$. With an additional divisor
+$u+d$ they start at
+$2(\sqrt{y+d}\operatorname{atanh}\sqrt{y/(y+d)}-\sqrt y)$
+and satisfy $q_{i+1}=v_i-dq_i$.
+
+Form the matrix of $\tau\int|U_h'|^2$ minus the quadratic
+integral on the left of \eqref{eq:inertia}, with the three
+polynomial coefficients retained. Add three border columns
+$L_i$ with diagonal block $-I/8$. The six-by-six combined
+border is negative definite by the positive polynomial
+moment Gram matrix. Eliminating it gives exactly the
+right minus left of \eqref{eq:inertia}. For example a cell
+has nodal mass matrix $h m_0\left(\begin{smallmatrix}2&1\\
+1&2\end{smallmatrix}\right)/6$, load vector
+$h^2m_i(3j+1,3j+2)/6$ and polynomial block entries
+$h^3m_{i+k}(3j^2+3j+1)/3$ before applying the indicated
+signs. Eliminate the 703 interior nodal rows in order,
+then the six border rows. At each pivot $p$ subtract
+the product of the two pivot-column entries divided by
+$p$ from the remaining upper triangle.
+All pivot balls exclude zero and exactly six are negative
+in each slab. Congruence proves strict positivity of the
+reduced matrix. Omitting the three trace penalties fails
+this check on the last slab.
+
+\paragraph{Dyadic enclosures.}
+The code in \code{orbits.h} uses endpoints in units of
+$2^{-40}$. Product and quotient intermediates have signed
+128 bits. The build enables signed-overflow traps. Bounds
+on conversion are checked. For square roots the last
+inequalities are integer comparisons of consecutive squares.
+Arb endpoints are converted by floor and ceiling after
+scaling. The sine table contains enclosures of
+$\sin(\pi j/(2\cdot16384))$ on the first quadrant.
+Reflection and inclusion of one when crossing the maximum
+enclose any interval in the half wave.
+
+To describe the divided differences in the code put
+$\widehat W=-2sY_0(s/29)$.
+The $s$ mesh is $1/2048$ up to $16$. At its nodes tabulate
+$\widehat W,\widehat W'$ and $H$ by \eqref{eq:profile},
+using $|y^p-y^{5/2}|\le .000015$.
+The error $|\widehat W''-H|$ is at most $55/10^6$.
+For an interior point with displacement $h$ from the left
+node use the Taylor enclosures with second derivative
+between the two endpoint bounds on $H$, widened by this
+error. This curvature is positive throughout.
+For a first difference of $\widehat W$, intersect the
+direct quotient with the endpoint derivative range.
+For a second difference, intersect the quotient of
+first differences with the corresponding curvature range
+divided by two. Enlarge the result by $55/(2\cdot10^6)$
+for the true difference. Use repeated-node limits
+when needed. An angular node rounded down in squared
+radius is corrected using monotonicity and
+$|\pa_s Q|\le1/6$ from the simplex formula for $H'$.
+Intersect also with the true range $[U,L]$ using
+their interval endpoints.
+
+Every flight calculation uses monotonicity of $Q$ in all
+three nodes. Thus on a box it suffices to use two turn
+corners and left and right angular sums. At each angular
+node, the lower cumulative fraction uses the lower forward
+sum divided by itself plus the upper backward sum.
+The upper bound exchanges the directions of rounding.
+For an interval of squared displacement $s-X_a$ find the
+bracketing angular cells from
+$(B_b-X_a)\sin^2(\pi x/2)$. Their endpoint cumulative
+fractions enclose the angles, including saturation at
+the turns. For poles use the monotonicity of $M$
+in each turn. Starting from the lower inner radius and
+$4$, advance a lower bracket only when the upper frequency
+parameter $\lambda M/2$ at the upper inner turn is below
+one and the proposed outer turn reaches that inner turn.
+Decrease an upper bracket only when the lower parameter
+at the lower inner turn exceeds one. Use separate bisections
+until each search window has width $2^{-16}$.
+The resulting two certified endpoints need not be that
+close to one another.
+
+The pole and trace calculations use 512 angular intervals.
+The positive cover uses 128, except for its pole brackets.
+For a diagonal turn square crossing $a=b$ the two extreme
+corners on the diagonal suffice. When the final square is
+cut by the upper pole bound, cap the upper inner turn also
+by that bound. For the direct difference sum of
+Section~\ref{sec:excess}, the regression candidate uses
+the weight sums of midpoint products divided by that of
+the second midpoint squares, with separate downward
+rounding and clipping to $[0,2]$. The cap is used also
+if the denominator vanishes. Only the resulting candidate
+enters the rigorous upper sum. The estimates for
+$M_B$ and \eqref{eq:strip} use \code{slopes.h} and
+\code{strip.c}. The angular sums locate entire cells
+in the orbit comparison. No turn, label or harmonic is
+excluded on the basis of a sampled frequency.
+
+\paragraph{Replay.}
+From the package root run \code{sh verify/reproduce.sh}.
+The mathematical inputs used in the program are written
+in this paper and the local sources. The optional
+\code{--with-inputs} also compares the historical context
+to its read-only digest list. The scripts use one thread,
+recompute the tables and exact assembly, test deliberate
+failures, and compare the rebuilt PDF byte for byte.
+The checks are scoped to these inequalities.
+No enclosure of a computed first eigenvector, $B$, $C$,
+$\Gamma$ or $s_N$ is part of this calculation.
+
+\clearpage
+\section{Contract audit and outstanding step}
+The campaign asks for the following fixed-launch distinction
+\cite{contract}.
+\begin{quote}\small
+The forward decision concerns classical gravitational Vlasov--Poisson in three space dimensions with no external point mass. Fix a pure isotropic compact Lane--Emden reference with kinetic index \(1<k<7/2\). Match mass and remove center and momentum drift. Use phase \(C^1\) initial smallness, connected positivity, one compact phase box common to the sequence and the entire future. A negative witness needs arbitrarily small data, each with two sequences of times tending to infinity on that same orbit with an absolute positive spatial \(L^2\) force gap after optimizing translations and rotations independently. The positive route requires actual convergence to an identified equilibrium on a stated open set of initial data.
+\end{quote}
+
+The reference here is pure, spherical and within the indicated
+kinetic range. The forcing is prescribed from its linear
+mode. The proof supplies the missing homogeneous exclusion and
+a unique compatible response. A strictly positive sign still
+requires a certified separation of the inhomogeneous trace
+from zero. It would suffice to enclose one pair of residuals
+in \eqref{eq:dual}. An exact cancellation, if found, would
+instead give the unique cancelling field. The universal exclusion
+of small $C^1$ cancellation tunings remains conditional on strict
+positivity under the hypotheses of Corollary~\ref{cor:tuning}.
+
+Even a positive coefficient would leave the time evolution
+of the fundamental and the nonlinear remainder to be estimated.
+There is no nonlinear amplitude theorem here. No family of
+small nonlinear launches, all-time phase box, late force gap
+on a single orbit or open convergence class is claimed.
+The campaign decision remains open.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{contract} Rung 7, \emph{Campaign contract},
+\path{angle_time/notes/CONTRACT.md}, line 3.
+\bibitem{four} Frontier C, Shot 4, \emph{A radial gap in
+the pure Lane--Emden star},
+\path{frontier_c_fgr_and_crossing/paper/main.tex}.
+\bibitem{six} Frontier C, Shot 6, \emph{A harmonic core
+and the crossing mantle},
+\path{frontier_c_harmonic_core_witness/paper/main.tex}.
+\bibitem{radial} \emph{Radial exclusion in two compact
+Lane--Emden stars},
+\path{radial_embedded_exclusion/paper/main.tex}.
+The fixed-pericentre comparison \eqref{eq:coarse}
+uses the argument of its moving-turn lemma.
+\end{thebibliography}
+\noindent{\small Paths are relative to the project's recurrence
+directory. These local drafts are provisional.}
+\end{document}

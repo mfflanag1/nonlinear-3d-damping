@@ -1,0 +1,1105 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\pdftrailerid{}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=16pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,amsthm,microtype,booktabs,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{193D58}
+\definecolor{sea}{HTML}{086650}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Finite trains of shape oscillations near a Lane-Emden star},
+pdfauthor={Track B, slow dynamics}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\sffamily\color{ink}Finite trains of shape oscillations}
+\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{.25pt}
+\raggedbottom
+\setlength{\emergencystretch}{1.8em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\I}{\mathcal I}
+\newcommand{\X}{\mathcal X}
+\newcommand{\B}{\mathcal B}
+\newcommand{\J}{\mathcal J}
+\newcommand{\G}{\mathcal G}
+\newcommand{\K}{\mathcal K}
+\newcommand{\V}{\mathcal V}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\T}{\mathcal T}
+\newcommand{\N}{\mathcal N}
+\newcommand{\D}{\mathfrak D}
+\newcommand{\E}{\mathcal E}
+\newcommand{\A}{\mathsf A}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,d}
+\newcommand{\pa}{\partial}
+\newcommand{\sg}{\sigma}
+\newcommand{\sph}{\mathbb S^2}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SO}{\mathrm{SO}(3)}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\pair}[1]{\langle #1\rangle}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{ink}TRACK B \quad / \quad ORIENTED PLANES\hfill RESEARCH DRAFT \quad 18 DECEMBER 2026}
+\begin{center}
+{\LARGE\bfseries Finite trains of shape oscillations\\[3pt] near a Lane--Emden star}\\[7pt]
+{\large Two quadrupole frequencies and nonlinear field tracking}
+\end{center}
+\noindent
+We construct exact three-dimensional slow solutions with arbitrarily
+many alternating field shapes. At each comparison one may rotate
+the field afresh. The two quadrupoles in the leading oscillation
+cannot close an exact dipole--quadrupole system. Their torque has
+a bounded odd primitive. Including it gives a controlled approximation
+on a slow interval of length $c\varepsilon^{-1}\log(1/\varepsilon)$,
+with field contrast comparable to $\varepsilon$.
+
+Prepared compact classical Vlasov--Poisson data track these solutions
+through $c\delta^{-1-b}\log(1/\delta)$ for small fixed $b>0$ when
+$\varepsilon=\delta^b$. Here $\delta$ measures the phase launch
+and $\delta^{1+b}$ the field. We also prove tracking through
+$c\delta^{-1}\log(1/\delta)$ for fixed regular profiles on compact
+action sets, including fixed examples with any prescribed finite
+number of alternations. The estimates require no common support ceiling
+at late times, spectral exclusion or computational bound.
+
+The long trains use a family of initial conditions. We leave open
+whether one fixed solution has persistent nonrigid recurrence or is
+periodic modulo rotations.
+
+\section{The two amplitudes}\label{sec:result}
+Let $1<k<7/2$. Take a compact isotropic star
+$f_*=c_*(e_0-E)_+^k$, $E=|v|^2/2+U_*(x)$, $e_0<0$, for
+\[
+ \pa_t f+\{f,|v|^2/2+U_f\}=0,\qquad
+ \Delta U_f=4\pi\int f\dd v,\qquad U_f(\infty)=0,
+ \qquad \{a,b\}=a_x\cdot b_v-a_v\cdot b_x .
+\]
+The active labels $s=(E,J)$ use $J=|x\times v|$ and the oriented
+normal $n=(x\times v)/J$. Slow time is $\tau=\delta t$.
+The static response $V=\RR A$ and its average $H=CV=-\G A$ are
+specified in Section~\ref{sec:input}. The closed slow equation is
+\begin{equation}\label{eq:slow}
+ \dot A=[A,\G A],\qquad
+ [a,b]=J^{-1}n\cdot(\nabla_n a\times\nabla_n b).
+\end{equation}
+Write $\HH=\dot H^1(\R^3)$ with norm squared
+$(4\pi)^{-1}\int |\nabla V|^2\dd x$. Use the quotient distance
+\[
+ d(V,W)=\min_{R\in\SO}\|V-R^*W\|_\HH,
+ \qquad R^*W(x)=W(Rx).
+\]
+
+\begin{theorem}[Arbitrarily many alternations]\label{thm:train}
+There are constants $P,c,c_0>0$ and a nonnegative rotation-invariant
+Lipschitz function $F$ on $\HH$ such that, for every sufficiently small
+$\varepsilon>0$, there are initial data with a unique global slow solution $A^\varepsilon$
+with field $V^\varepsilon$. On
+$|\tau|\le c\varepsilon^{-1}\log(1/\varepsilon)$ it satisfies
+\begin{equation}\label{eq:osc}
+ F(V^\varepsilon(\tau))=\varepsilon |\cos(\pi\tau/P)|
+      +O(\varepsilon^{3/2}),\qquad
+ \|V^\varepsilon(\tau)\|_\HH\asymp\varepsilon .
+\end{equation}
+In particular every $jP$ and every $(i+1/2)P$ in the interval give
+a pair at distance at least $c_0\varepsilon$. For any subinterval $I$
+of length at least $P$ there,
+\begin{equation}\label{eq:var}
+ \inf_{W\in\HH}\av_{\tau\in I}
+        d(V^\varepsilon(\tau),W)^2\ge c_0^2\varepsilon^2
+\end{equation}
+after decreasing $c_0$. The initial state is a dipole plus two
+quadrupoles on a compact rectangle of regular labels. An exact
+restriction to those quadrupole profiles and degree one would force
+rigidity, as proved in Proposition~\ref{prop:no}.
+Appendix~\ref{sec:odd-rigidity} treats smooth odd harmonics of
+arbitrary degree and gives a conditional three-direction construction.
+\end{theorem}
+
+We use $\av$ for a time integral divided by its length. A fixed slow
+solution obtained after prescribing the number of alternations has
+a strictly positive gap. One can also normalize the gap independently
+of that number by using $\varepsilon^{-1}A^\varepsilon(\tau/\varepsilon)$
+in \eqref{eq:slow}. This increases the dipole norm by
+$\varepsilon^{-1}$ and shortens the period of the leading observable
+to $\varepsilon P$.
+
+\begin{theorem}[Tracking by true launches]\label{thm:vp}
+There is $b_0>0$ with the following properties.
+\begin{enumerate}
+\item For $0<b<b_0$ put $\varepsilon=\delta^b$ and $A=A^\varepsilon$.
+For some $c_b>0$ the tracking estimate
+\begin{equation}\label{eq:vp}
+ \sup_{|t|\le T_\delta}\left(
+ \left\|\frac{f_\delta(t)-f_*}{\delta}-wq[A(\delta t)]\right\|_{L^2(dx\,dv)}
+ +\left\|\frac{U_{f_\delta(t)}-U_*}{\delta}-\RR A(\delta t)\right\|_\HH
+ \right)\le C\delta^{b+\eta}
+\end{equation}
+holds with $T_\delta=c_b\delta^{-1-b}\log(1/\delta)$ for some
+$\eta>0$. Here $w=-f_*'(E)$ and $q$ is the static phase profile
+in \eqref{eq:static}. The actual potentials have a fresh-rotation
+gap at least $c_1\delta^{1+b}$ between the two sets of times of
+Theorem~\ref{thm:train}, in physical time. The bound
+\eqref{eq:var} holds for the actual perturbation potentials on
+intervals of length at least $P/\delta$ in this horizon, with lower
+bound $c_1^2\delta^{2+2b}$.
+\item For fixed $A(0)$ supported on a compact regular label rectangle,
+$C^1$ up to its edges on the inside, with two continuous angular
+derivatives there and zero sphere means, one has \eqref{eq:vp}
+with $b=0$ and $T_\delta=c\delta^{-1}\log(1/\delta)$.
+This includes $A^\varepsilon$ with fixed small $\varepsilon$.
+\end{enumerate}
+In both cases the launches are nonnegative, $C^1$-small perturbations
+of the star with the same mass, compact support and the same connected
+positive set. They have zero first moments and are invariant under
+simultaneous inversion of position and velocity. No bound on their
+later support is assumed.
+\end{theorem}
+
+The tracking assertion for a fixed profile extends beyond the
+alternations certified by \eqref{eq:osc} once $\delta$ is small.
+The proof of the power window uses the additional small parameter.
+For a launch of full size $\delta$ it gives $o(\delta^{1+b})$
+field error. In units of the field amplitude $a=\delta^{1+b}$,
+the same horizon is $c_b(1+b)^{-1}a^{-1}\log(1/a)$.
+
+\section{Analytic inputs and normalization}\label{sec:input}
+The proof uses analytic slow and stellar estimates of \cite{D,B}.
+We specify these inputs to separate the new comparison from those
+arguments. Write $dz=dx\,dv$, $\B=\{E<e_0\}$ and
+$\X=L^2(\B,w\,dz)$. The invariant space is
+$\I=L^2(d\mu(s)\,d\sg(n))$, with probability area $\sg$ on $\sph$
+and $d\mu=8\pi^2w(E)JT(s)\,dE\,dJ$, where $T$ is the radial
+period. In particular changing $w$ to $1$ gives the invariant measure
+for unweighted integration over $\B$. Let $\Pi$ denote conditional
+averaging over the two orbital angles, $\J V=V(x)$, $C=\Pi\J$ and
+$\K q=U_{wq}=-\J^*q$. In degree $\ell$ the map $C$ takes the
+radial coefficient $v$ to $p_\ell Uv$ where
+\[
+ p_\ell=P_\ell(0),\qquad
+ Uv(s)=\int v(r)\,dp_s(r),\qquad
+ dp_s=\frac{2\,dr}{T\sqrt{2(E-U_*(r))-J^2/r^2}}
+\]
+between the turning radii. This follows by averaging on the great
+circle perpendicular to the normal and in radial time.
+The Legendre polynomials use $P_\ell(1)=1$.
+In particular $p_2=-1/2$ and all odd multipliers vanish.
+A regular label has $J>0$, $E<e_0$ and two distinct turns. All
+rectangles used below have closure in this open set.
+
+We work with inversion-even phase and spatial data. This removes
+translations. The projected coercivity of \cite{B}, from
+\cite{LMR}, makes
+\begin{align}
+ B(V,h)&=(V,h)_\HH-((1-\Pi)\J V,(1-\Pi)\J h)_\X,\nonumber\\
+ B(\RR A,h)&=-(A,Ch)_\I,\qquad
+ \G=-C\RR,\qquad q[A]=A-(1-\Pi)\J\RR A
+ \label{eq:static}
+\end{align}
+a coercive field form and well-defined maps on this slice.
+All functions of $(s,n)$ are inversion-even since $x\times v$ is
+unchanged. Oddness in $n$ separately implies zero field.
+One has $\Pi q[A]=A$, $\K q[A]=\RR A$. With
+$\mathcal W(A)=(A,\G A)_\I=B(\RR A,\RR A)$ and
+$2\E(A)=\|A\|_\I^2-\mathcal W(A)$,
+\begin{equation}\label{eq:orth}
+ \|q[A]+r\|_\X^2-\|\K(q[A]+r)\|_\HH^2
+ \ge 2\E(A)+\gamma\|r\|_\X^2\quad(\Pi r=0)
+\end{equation}
+for inversion-even $r$, some $\gamma>0$. Indeed
+$q[A]+\J\RR A=A-\G A$ is invariant, killing the cross term.
+The projected Hessian gap applies to $r$ since it is orthogonal
+to functions of energy and its field is centered.
+
+The operator $\G$ is nonnegative, compact, self-adjoint and commutes
+with rotations. For even $\ell\ge2$ its radial block is
+\begin{equation}\label{eq:rad}
+ G_\ell=p_\ell^2 U D_\ell^{-1}U^*,\qquad
+ D_\ell=S_\ell-W+p_\ell^2U^*U ,
+\end{equation}
+where $S_\ell(v)=\int_0^\infty(r^2|v'|^2+\ell(\ell+1)|v|^2)\dd r$,
+$W(v)=\int_0^\infty |v|^2 4\pi r^2\int w\dd v_{\rm vel}\dd r$
+(with $v_{\rm vel}$ the velocity variable), and stars denote adjoints
+with the indicated label measure. Forms in \eqref{eq:rad} are also
+viewed as maps to the dual. The nonlocal term in $D_\ell$ is retained
+even when the state occupies a small label set.
+
+We use three angular estimates of \cite[Sections 3--4]{D}. Let
+$\mathsf P_{\le N}$ denote angular truncation through degree $N$.
+For $H=-\G A$,
+\begin{align}
+ \|\nabla_n H\|_\infty&\le C\|A\|_\I,\qquad
+ \|\nabla_n^2 H\|_\infty\le C\|A\|_\infty,\label{eq:lip}\\
+ \|\nabla_n^2\mathsf P_{\le N}H\|_\infty
+    &\le C\log(2N)\|A\|_\I,\qquad
+ \|\nabla_n(1-\mathsf P_{\le N})H\|_\infty
+ \le C N^{-1}\sqrt{\log(2N)}\|A\|_\I.\label{eq:tail}
+\end{align}
+The estimates in \eqref{eq:tail} and the gradient bound also hold
+for $H=C\T g$ with $\|g\|_{L^2(dz)}$ on the right, where
+\begin{equation}\label{eq:T}
+ B(\T g,h)=-\int_\B g\,C h\dd z .
+\end{equation}
+Indeed the degree bound underlying \eqref{eq:tail} is
+$C\ell^{-3}\sqrt{\log(2+\ell)}$ times the degree input norm,
+in angular $L^2_\sg$ uniformly over regular labels.
+As explained in \cite[Section 9.4]{D}, this uses only an upper
+bound on the forcing weight. The unweighted version follows by using
+the unweighted projection of $g$ in the forcing of \eqref{eq:rad}.
+Another consequence, by summing squared degree bounds, is
+\begin{equation}\label{eq:neg}
+ \|\nabla_n\G e\|_\I\le C\|e\|_{-1},\qquad
+ \|e\|_{-1}^2=(e,(-\Delta_n)^{-1}e)_\I
+\end{equation}
+on zero sphere means. Finally \cite[Theorems 1.1 and 4.2]{D}
+give global uniqueness for data supported on our rectangles. The
+flow preserves all sphere laws, $\mathcal W$, the $\I$ norm and
+label support. It is transport by the angular Hamiltonian $H$,
+with fixed labels. In particular boundedness propagates.
+\section{Two active profiles and their torque}\label{sec:two}
+For a compact regular rectangle $D$ write $G^D=\ind_D\G\ind_D$
+and $G^D_\ell=\ind_D G_\ell\ind_D$, with inputs on $D$ extended
+by zero. The restriction here is exact. The slow equation transports
+only the angular variable. Fields are always computed on the entire
+star by \eqref{eq:static}.
+
+\begin{lemma}\label{lem:rank}
+A rectangle $D$ of positive area can be chosen so that $G^D_2$
+has two distinct positive eigenvalues $\lambda_1>\lambda_2$ with
+real orthonormal eigenfunctions $u_1,u_2$ in $L^2(D,d\mu)$,
+$u_1>0$ everywhere on $D$. Both functions are $C^1$ up to the
+boundary from the inside.
+\end{lemma}
+\begin{proof}
+On an interior compact annulus evaluation of a radial energy unit
+vector is uniformly bounded and $1/2$-H\"older in the radius.
+The turn substitution
+$r^2=(a+d)/2+((d-a)/2)\cos\theta$, with $a,d$ the squared turns,
+replaces the square roots at the ends by a smooth positive
+density in $\theta$ on compact regular labels. Thus $p_s$ is
+continuous in radial dual norm there. The kernel
+$p_2^2\pair{p_s,D_2^{-1}p_{s'}}$ is continuous and strictly
+positive on the diagonal by coercivity. Shrink a rectangle until
+it is positive on the entire square. There are points with distinct
+outer turns since varying $E$ at fixed $J$ changes that radius
+strictly. The corresponding functionals are independent by testing
+beyond the smaller radius. Their Gram determinant in the dual
+metric is positive, so approximating point masses by normalized
+bumps gives rank at least two. A maximizer of the positive compact
+operator has constant sign by the strict kernel inequality under
+absolute values, and strict positivity follows by its integral
+equation. Orthogonality proves simplicity. Hence a second positive,
+strictly smaller eigenvalue exists.
+
+The eigenfunctions are bounded by continuity of the kernel.
+For bounded $A$ the compactly supported phase lift $wq[A]$ is
+bounded. Indeed its spatial density is first bounded in $L^2$
+by \eqref{eq:static}, so its Newton potential is bounded and
+the formula for $q[A]$ applies. A bounded density then gives a
+$C^1$ potential by integrability of the Newton gradient on balls.
+Averaging this potential on the regular rectangle gives $C^1$
+profiles by the same turn substitution. Apply the eigenvalue
+equations.
+\end{proof}
+
+Throughout this section all slow states are supported on $D$.
+Write $x,y,z$ temporarily for components of $n$,
+$Q=x^2-y^2$, $X_2=2xy$, $Q_\theta=Q\cos(2\theta)+X_2\sin(2\theta)$.
+For rotation about the third axis this is $Q(R_{-\theta}n)$.
+Let $d_0=\ind_D Jz$. Its field vanishes. For states supported on $D$,
+\begin{equation}\label{eq:lin}
+ L a=[d_0,\G a]=-\pa_\phi G^D a,\qquad (a,La)_\I=0,
+\end{equation}
+where $\phi$ is azimuth. The last identity follows by rotation
+commutation and self-adjointness. The operator is bounded by
+\eqref{eq:lip} on this space.
+
+\begin{proposition}[Obstruction to low-degree closure]\label{prop:no}
+Suppose a slow solution on $D$ has only a possibly label-dependent
+dipole and a quadrupole $u_1 Q_1(\tau,n)+u_2 Q_2(\tau,n)$
+throughout a time interval. Each $Q_i$ is any real traceless
+quadratic. Then the dipole is constant in time and the field on
+that interval is rigid modulo $\SO$.
+\end{proposition}
+\begin{proof}
+Write $q$ for the even part. The degree-three component of
+$[q,\G q]$ must vanish since the bracket of a linear function
+with a quadratic has degree two. For two traceless quadratics
+$q_M=n^t M n$, $q_N=n^t N n$, their bracket is a homogeneous
+cubic restricted to the sphere. If only the linear harmonic
+remains, it vanishes on every vector in a principal orthonormal
+basis of $M$, hence vanishes identically. So the dipole is fixed.
+Moreover when $M\ne0$, vanishing of the entire bracket implies
+$N$ is proportional to $M$. Indeed for any unequal diagonal pair
+of $M$ use normals in that coordinate plane in
+$\det(n,Mn,Nn)=0$. The two off-diagonal entries of $N$ into the
+remaining coordinate vanish. Two such pairs suffice. The diagonal
+test then gives dependence of the three vectors of diagonal
+entries of $1,M,N$. Use tracelessness.
+
+Now $[q,\G q]=(\lambda_2-\lambda_1)u_1u_2[Q_1,Q_2]$ on $D$
+and $u_1u_2$ is nonzero on a set of positive measure. The two
+angular factors are proportional whenever both are nonzero.
+The conserved norm and $\mathcal W$ fix each of their norms
+separately. By continuity the ratio is fixed, so $q=u(s)Q_\tau$
+with $u$ fixed, including the one-profile case. If the field is
+nonzero pick a regular label with $u(s)\ne0$ where the equation
+holds. Then $\dot Q_\tau$ is a constant multiple of the bracket
+of the fixed dipole there with $Q_\tau$. This generates a rotation.
+For weak solutions the same argument applies by testing in angular
+coefficients. The bounded finite-profile factors give locally
+integrable derivatives of the dipole coefficients and of $Q_i$
+from the equation. Disintegration then permits a single good label
+on the interval. Equivariance gives rigidity of the field.
+\end{proof}
+
+\subsection{An oscillation with a bounded primitive}
+Let $\Delta=\lambda_2-\lambda_1\ne0$, $P=\pi/|\Delta|$ and set
+\begin{align}
+ B_1(\tau)&=u_1 Q_{\lambda_1\tau}+u_2 Q_{\lambda_2\tau},\nonumber\\
+ B_2(\tau)&=\frac{2u_1u_2}{J}z(1-z^2)(1-\cos(2\Delta\tau)),
+ \qquad
+ B^\varepsilon=d_0+\varepsilon B_1+\varepsilon^2 B_2 .
+ \label{eq:ansatz}
+\end{align}
+The functions on the right are zero off $D$. A direct calculation
+gives $J[Q,X_2]=4z(1-z^2)$ and
+\[
+ \dot B_1=LB_1,\qquad
+ [B_1,\G B_1]=
+ \frac{4\Delta u_1u_2}{J}z(1-z^2)\sin(2\Delta\tau)=\dot B_2 .
+\]
+In particular $B_2$ has a nonzero cubic harmonic at generic times.
+It is odd, so $\G B_2=0$. Therefore
+\begin{equation}\label{eq:res}
+ \dot B^\varepsilon-[B^\varepsilon,\G B^\varepsilon]
+   =-\varepsilon^3[B_2,\G B_1],
+ \quad \|\nabla_n(B^\varepsilon-d_0)\|_\infty\le C\varepsilon .
+\end{equation}
+All bounds here are uniform in $\tau$. The approximation is a
+periodic shape path because $B_1(\tau+P)$ is obtained by a common
+rotation, while $B_2$ and $d_0$ are axial.
+
+\begin{lemma}[Comparison near the dipole]\label{lem:comp}
+Let $Z$ start at $B^\varepsilon(0)$ and solve on $D$
+\[
+ \dot Z=[Z,\G Z]+[Z,K],
+ \qquad \|\nabla_n K\|_\infty\le e_0'
+\]
+with angularly Lipschitz velocity and bounded transported state.
+Then
+\begin{equation}\label{eq:st}
+ \|Z(\tau)-B^\varepsilon(\tau)\|_\I
+ \le C(\varepsilon^3+e_0')|\tau|\exp(C\varepsilon|\tau|).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $D_1=Z-B^\varepsilon$ the transported derivative along
+$\G Z+K$ (in the sign of the displayed equation) has source
+\[
+ [B^\varepsilon,\G D_1]+[B^\varepsilon,K]
+      +\varepsilon^3[B_2,\G B_1].
+\]
+Transport is skew in $L^2$. The contribution of $d_0$ in the
+first bracket drops out by \eqref{eq:lin}. The rest costs at most
+$C\varepsilon\|D_1\|_\I^2$ in the half squared norm identity by
+\eqref{eq:lip}, since $J$ is bounded below. The remaining sources
+cost $C(e_0'+\varepsilon^3)\|D_1\|_\I$. The same bounds hold
+backwards. Integration gives \eqref{eq:st}. The identity also
+follows along the area-preserving angular flow, requiring no
+label derivative at the rectangle boundary.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:train}]
+Use the exact solution from $A^\varepsilon(0)=B^\varepsilon(0)$.
+Apply Lemma~\ref{lem:comp} with $K=0$. For sufficiently small $c$
+the error is at most $C\varepsilon^{3/2}$ on the asserted interval.
+This holds for the field as well, and $\RR B^\varepsilon=
+\varepsilon\RR B_1$.
+
+Define bounded equivariant extractions
+\[
+ M_i V=-\lambda_i^{-1}\int_D u_i(s)\,(CV)(s,\cdot)\dd\mu(s),
+ \qquad F(V)=\frac{\|M_1 V+M_2 V\|_{L^2_\sg}}{2\|Q\|_{L^2_\sg}} .
+\]
+Thus $M_i\RR B_1=Q_{\lambda_i\tau}$. Each extracted norm is
+$\|Q\|_{L^2_\sg}>0$ and their inner product is
+$\|Q\|_{L^2_\sg}^2\cos(2\Delta\tau)$, proving \eqref{eq:osc}.
+The Lipschitz constant times $d(V,W)$ bounds $|F(V)-F(W)|$.
+On a period the variance of $|\cos(\pi\tau/P)|$ is
+$1/2-4/\pi^2>0$. Disjoint complete periods cover at least half of
+any interval of length at least $P$, starting at its left endpoint.
+Apply the variance bound on each, using the uniform error and
+the reverse triangle inequality after subtracting means. This proves
+\eqref{eq:var} as well as the pointwise gap.
+\end{proof}
+\section{A norm budget for the physical evolution}\label{sec:budget}
+We spell out the inputs from \cite[Sections 7 and 9]{D} that
+will be used on the long horizons. All $L^2$ phase norms without
+weights are written $\|\cdot\|_2$. For nonnegative $f$ put
+\[
+ s_*=e_0-E,\qquad
+ N(0)=0,\quad N'(y)=(y/c_*)^{1/k},\qquad
+ \D(f)=\int (N(f)-N(f_*)-s_*(f-f_*))\dd z.
+\]
+In particular the cost includes the exterior price.
+Write $g=(f_\delta-f_*)/\delta$, $u_\delta=U_g$,
+$V_\delta=\T g$ and
+$C_\delta=\delta^{-2}\D(f_\delta)-\|u_\delta\|_\HH^2/2$.
+The latter is constant by the energy, mass and power Casimir.
+Inversion fixes the center at the origin. Use the global classical
+solutions as in \cite{B,VP}.
+
+\paragraph{Preparation.}
+Let $A_0$ be one of the initial states in Theorem~\ref{thm:vp}.
+All estimates below use common bounds on these profiles inside
+the rectangle $D$. The function $q_0=q[A_0]$ is bounded by the
+potential argument in Lemma~\ref{lem:rank}. It has zero rotational
+mean and is inversion-even. Away from $\pa D$ and the singular
+labels it is $C^1$. On $s_*,J,d-a>h$ its first phase derivatives
+there are bounded by $Ch^{-m}$ for some finite $m$, using $a,d$
+for the squared turns here. Indeed the potential has uniformly
+bounded first derivatives. The smooth turn substitution for $C$
+and implicit differentiation at the two simple roots cost only
+powers of $h^{-1}$, by the stellar charts in
+\cite[Sections 8.1 and 9.1]{D}.
+
+Multiply $q_0$ by invariant smooth cutoffs away from these three
+strips and an $h$-neighborhood of $\pa D$, equal to one outside
+the strips enlarged by a fixed factor. Denote the result by
+$\psi_\delta$ extended by zero outside $\B$. Such cutoffs can
+use individual coordinate strips around the four edge lines.
+The omitted phase volume is $O(h)$ by the bounded period, the
+energy density and the turn-gap estimate of \cite[Section 8.1]{D}.
+Take $h=\delta^{a_*}$ with sufficiently small fixed $a_*>0$ and
+\begin{equation}\label{eq:launch}
+ f_\delta(0)=f_*+\delta w\psi_\delta .
+\end{equation}
+Angular averaging gives exact mass, and inversion gives zero
+position and velocity moments. Since $w/f_*=k/s_*$ the relative
+change is $O(\delta/h)$. The positive set remains $\B$, connected
+by the velocity balls and the radial potential well. The support
+is its compact closure. Derivatives of the cutoff and of $w$ on
+its support cost only further fixed powers of $h^{-1}$.
+Reducing $a_*$ makes the $C^1$ norm of the change tend to zero
+at a power rate. Taylor expansion using $N''(f_*)=1/w$ gives
+some $a_2>0$ such that
+\begin{equation}\label{eq:init}
+ \|g(0)-wq_0\|_2+
+ |C_\delta-\E(A_0)|+
+ |B(V_\delta(0),V_\delta(0))-\mathcal W(A_0)|
+ \le C\delta^{a_2}.
+\end{equation}
+Indeed the relative quadratic-coefficient error is $O(\delta/h)$
+and the truncation costs $O(\sqrt h)$ in $L^2$. The maps $g\mapsto
+U_g,\T g$ are bounded on the initial fixed box, and
+$\T(wq_0)=\RR A_0$.
+
+\paragraph{Imported estimates.}
+The launches meet the all-time hypotheses of \cite{B,D}. In
+particular the normalized phase and field norms and normalized cost
+are bounded independently of physical time. We use the following
+analytic consequences, with positive powers denoted by $a$ which
+may be decreased finitely many times.
+\begin{enumerate}
+\item Theorem 9.1 of \cite{D} gives, at $t=\tau/\delta$,
+\begin{equation}\label{eq:ad}
+ |B(V_\delta(t),V_\delta(t))-\mathcal W(A_0)|
+ \le C\delta^a(1+|\tau|).
+\end{equation}
+\item For any $p$ and $L_\delta=\delta^{-1/2}$ set
+$h_\delta=\delta L_\delta$. For a $C^2$ invariant test $P$
+on a fixed compact regular patch, supported there, write
+$\pair{g,P}=\int_\B gP\dd z$ and $H_p=CV_\delta(p)$.
+The block formula of \cite[Section 9.3, equation (50)]{D} gives
+\begin{equation}\label{eq:block}
+ \pair{g(p+L_\delta)-g(p),P}
+ =h_\delta\pair{g(p),[P,H_p]}+
+ O(h_\delta\delta^a\|P\|_{C^2}).
+\end{equation}
+Here and below the test norms use labels and angles of the normal.
+The weak equation for invariant tests in \cite[Section 9.1]{D}
+also gives, for $|t-p|\le L_\delta$,
+\begin{equation}\label{eq:short}
+ |\pair{g(t)-g(p),P}|\le C h_\delta\|P\|_{C^1}.
+\end{equation}
+These estimates are uniform in the test with the displayed norms.
+In particular a test can be chosen after a trajectory is given.
+\item The clipping estimates in \cite[Section 9.5]{D} give an
+inversion-even $q_1(t)\in\X$ and $A_1(t)=\Pi q_1(t)$ such that
+\begin{align}
+ \|q_1\|_\X^2+c_2\|g-wq_1\|_2^2
+ &\le 2\delta^{-2}\D(f_\delta)+C\delta^a,\nonumber\\
+ \|g-wq_1\|_1+\|u_\delta-\K q_1\|_\HH
+       +\|V_\delta-\RR A_1\|_\HH&\le C\delta^a .
+ \label{eq:clip}
+\end{align}
+Here $q_1=g/w$ on
+$\{s_*>\xi,\ |\delta g|\le\xi f_*\}$ and zero elsewhere,
+$\xi=\delta^\nu$ for small $0<\nu<1/(2(k+1))$.
+The cost estimate uses the quadratic coefficient there and
+strong convexity off that set. The discarded $L^1$ contributions
+are bounded by $C(\xi^{1/2}+\delta\xi^{-k-1}+\delta^{(k-1)/(k+1)})$
+from the stellar strip, the large interior errors and the exterior,
+respectively. Interpolation on a fixed box and the exterior field
+estimate in \cite[Sections 7 and 9]{D} give the potential bounds.
+These inputs do not assume a common late radius or velocity cap.
+\end{enumerate}
+
+\begin{lemma}[Comparison by a single pairing]\label{lem:budget}
+Let $Z\in\I$ be bounded with a uniform bound and
+$\|Z\|_\I=\|A_0\|_\I$. At any $t=\tau/\delta$,
+\begin{align}
+ &\|A_1-Z\|_\I^2+\|g-wq[Z]\|_2^2+\|u_\delta-\RR Z\|_\HH^2
+ \nonumber\\
+ &\hspace{12mm}\le
+ C\left(\left|\pair{g(t),Z}-\|A_0\|_\I^2\right|
+       +\delta^a(1+|\tau|)\right).
+ \label{eq:budget}
+\end{align}
+\end{lemma}
+\begin{proof}
+Apply \eqref{eq:orth} to $q_1=q[A_1]+r$. By \eqref{eq:clip},
+\eqref{eq:ad} and \eqref{eq:init},
+\begin{align*}
+ \|A_1\|_\I^2+\gamma\|r\|_\X^2+c_2\|g-wq_1\|_2^2
+ &\le 2C_\delta+\mathcal W(A_1)+C\delta^a\\
+ &\le \|A_0\|_\I^2+C\delta^a(1+|\tau|).
+\end{align*}
+The $L^1$ estimate replaces $(A_1,Z)_\I$ by $\pair{g,Z}$
+up to $C\delta^a$. Complete the square and use boundedness
+of the static maps, $w$, and \eqref{eq:clip} again. There is
+no division of the exterior phase variable by $w$.
+\end{proof}
+\section{An advected comparison state}\label{sec:carrier}
+The physical weak equation does not transport a closed invariant
+density exactly. To use Lemma~\ref{lem:budget} we transport a
+separate test profile by a smoothed version of the measured
+projected field. Its norm is exact. Its pairing with $g$ has a
+small accumulated error, even if the test has large label derivatives.
+
+\subsection{Regularizing only the prescribed velocity}
+Work on a slightly larger compact regular rectangle than $D$.
+Let $S_\rho$ be averaging by smooth probability densities over
+label shifts of size $\rho^{12}$ and rotations of size $\rho$,
+for $0<\rho\ll1$. Use fixed smooth bumps rescaled in a chart
+at the identity, normalized with respect to Haar measure.
+Take $\widehat H_p=S_\rho H_p$. On $D$ the following estimates hold,
+where $m$ is finite and may increase:
+\begin{align}
+ \|\widehat H_p\|_{C^3}&\le C\rho^{-m},\qquad
+ \|\nabla_n(\widehat H_p-H_p)\|_\infty\le C\rho^{1/2},
+ \label{eq:sm}\\
+ \|\nabla_n^2 S_\rho C\T f\|_\infty+
+ \|\nabla_n S_\rho C\T f\|_\infty
+ &\le C\log(2/\rho)\|f\|_2 .
+ \label{eq:log}
+\end{align}
+For the first bound, $V_\delta(p)$ is bounded in spatial $H^2$
+on fixed balls by \eqref{eq:T} and the $L^2$ phase bound. Indeed
+its Poisson source consists of the unweighted invariant projection
+of $g$ on the stellar box and the bounded $L^2$ lift correction
+from $B$. After velocity integration the density is in spatial
+$L^2$, and the field norm controls the lower orders locally.
+Hence $V_\delta(p)$ is bounded and $1/2$-H\"older there.
+Use the regular turn substitution to see that $H_p$ is bounded
+and $1/2$-H\"older in labels uniformly over normals. Derivatives
+of the smoothing kernels cost polynomial factors.
+For the gradient approximation first truncate to degrees
+$N=\lceil\rho^{-1}\rceil$. By \eqref{eq:tail} the omitted gradient
+costs $C\rho\sqrt{\log(2/\rho)}$ before or after averaging.
+Rotations change the low gradient by $C\rho\log(2/\rho)$.
+Label shifts change it by at most $C N^2 \rho^6$, by the
+$L^2_\sg$ to uniform gradient bound on degrees through $N$ from
+the addition formula. This proves \eqref{eq:sm}.
+For \eqref{eq:log} use \eqref{eq:tail} on the low degrees.
+For the high degrees put one derivative on the rotation kernel,
+costing $C/\rho$ in $L^1$, and use the omitted gradient bound.
+One may write the angular derivatives as infinitesimal rotations.
+Differentiating the remaining rotated basis vectors produces only
+lower order gradient terms. This proves \eqref{eq:log}.
+For bounded $Z$ one also has
+\begin{equation}\label{eq:goodstrain}
+ \|\nabla_n S_\rho\G Z\|_\infty+
+ \|\nabla_n^2 S_\rho\G Z\|_\infty\le C\|Z\|_\infty
+\end{equation}
+by \eqref{eq:lip} and isometry of rotations. No derivative of
+a label cutoff occurs in this angular estimate.
+
+\subsection{The tests and an estimate with explicit powers}
+On the successive slow blocks $[j h_\delta,(j+1)h_\delta]$,
+$j\in\mathbb Z$, solve
+\begin{equation}\label{eq:carrier}
+ \dot Z=-[Z,\widehat H_p],\qquad p=j L_\delta,\qquad
+ Z(0)=A_0 .
+\end{equation}
+This is ordinary area-preserving transport on the spheres over $D$.
+Use zero extension elsewhere. Starting at zero defines both time
+directions, since the physical trajectory is given. In particular
+$\|Z\|_\I=\|A_0\|_\I$ and the uniform bound on $Z$ is preserved.
+On $D$ put
+\[
+ K_p^*=\|\nabla_n\widehat H_p\|_\infty+
+       \|\nabla_n^2\widehat H_p\|_\infty .
+\]
+
+\begin{lemma}[Small cost of transporting the test]\label{lem:trans}
+There are fixed positive $b_*,r_*,q_*,\zeta$ such that the
+following holds with $\rho=\delta^{q_*}$. Suppose on a union of
+consecutive whole blocks from zero, of slow length at most
+$\delta^{-b_*}$, one has
+\begin{equation}\label{eq:ass}
+ \int K_p^*\,|d\tau|\le r_*\log(1/\delta).
+\end{equation}
+With $p$ constant on each block, throughout these blocks one has
+\begin{align}
+ \|g(t)-wq[Z(\tau)]\|_2+
+ \|u_\delta(t)-\RR Z(\tau)\|_\HH&\le C\delta^\zeta ,
+ \label{eq:agree}\\
+ \|\nabla_n(\widehat H_p+\G Z(\tau))\|_{L^\infty(D\times\sph)}
+ &\le C\delta^\zeta .
+ \label{eq:force}
+\end{align}
+At either endpoint $\tau_*$ of the block starting at $p\delta$,
+\begin{equation}\label{eq:strain}
+ K_p^*\le
+ \|\nabla_n S_\rho\G Z(\tau_*)\|_\infty+
+ \|\nabla_n^2 S_\rho\G Z(\tau_*)\|_\infty+
+ C\log(2/\rho)(\delta^\zeta+h_\delta\rho^{-m})
+\end{equation}
+with $m$ fixed and $h_\delta\rho^{-m}\le\delta^\zeta$.
+\end{lemma}
+
+\begin{proof}
+The estimates below hold on each one-sided interval. Set
+$S=\delta^{-b_*}$ and let $R_0=\exp(C\int K_p^*\,|d\tau|)$
+with $C$ sufficiently large, independent of all small parameters.
+To obtain compact $C^2$ tests take a smooth label cutoff
+$\chi$ inside $D$, equal to one except in a layer of width
+$2\rho$ at the boundary, with derivative bounds $C_j\rho^{-j}$.
+Smooth the initial $A_0$ in labels over radius $\rho/4$ in the
+interior containing $\operatorname{supp}\chi$, then multiply by
+$\chi$. Advect the result by \eqref{eq:carrier}, calling it $P$.
+The initial $C^1$ regularity, bounded angular derivatives and
+area preservation give
+\[
+ \|Z-P\|_\I+\|Z-P\|_{L^2(\B,dz)}\le C\sqrt\rho,\qquad
+ \|\nabla_n P\|_\infty+\|\nabla_n Z\|_{L^\infty(D\times\sph)}
+ \le C R_0 .
+\]
+There is a fixed $m$ such that, with one-sided time derivatives at
+block interfaces,
+\begin{equation}\label{eq:testbounds}
+ \|P\|_{C^2}+\|\dot P\|_{C^1}+\|\ddot P\|_\infty
+ \le C(1+S)^m R_0^m\rho^{-m}.
+\end{equation}
+For clarity, along the angular flow the first angular derivative
+obeys a linear equation with coefficient bounded by $C K_p^*$
+since $J$ is bounded below. A label derivative has in addition
+a forcing bounded by $C\rho^{-m}\|\nabla_n P\|_\infty$ by
+\eqref{eq:sm}, also allowing for differentiation of $1/J$.
+For second derivatives, first take two angular derivatives,
+then one angular and one label, then two label derivatives.
+At each stage the new terms with the same number of label
+derivatives at the top order have coefficients bounded by $C K_p^*$.
+All others use preceding bounds times fixed powers of $\rho^{-1}$.
+This follows directly by differentiating transport, for instance
+using rotation derivatives globally on the sphere. Integration
+gives \eqref{eq:testbounds} since there are only finitely many
+stages. The time derivatives follow from the equation on a block.
+In particular a large label derivative of the field does not enter
+the exponential.
+
+For a whole block use \eqref{eq:block} on its starting test $P_0$
+and expand the ending test as
+$P_0-h_\delta[P_0,\widehat H_p]+O(h_\delta^2\|\ddot P\|_\infty)$.
+In the linear term replace $g(p+L_\delta)$ by $g(p)$ by
+\eqref{eq:short} applied to $\dot P_0$. The change of the
+pairing over the block is
+\[
+ h_\delta\pair{g(p),[P_0,H_p-\widehat H_p]}+
+ O\big(h_\delta(\delta^a+h_\delta)
+       (1+S)^m R_0^m\rho^{-m}\big).
+\]
+By \eqref{eq:sm} its leading term is bounded by
+$C h_\delta R_0\rho^{1/2}$. Use \eqref{eq:short} and
+\eqref{eq:testbounds} on any last shorter interval. Summing in
+either direction, using the endpoint approximation only at zero
+and at the final observation, gives
+\begin{align}
+ \left|\pair{g(t),Z(\tau)}-\|A_0\|_\I^2\right|
+ &\le C\big(\delta^a+(1+S)R_0\rho^{1/2}\nonumber\\
+ &\hspace{10mm}+(\delta^a+h_\delta)
+       (1+S)^m R_0^m\rho^{-m}\big) .
+ \label{eq:sum}
+\end{align}
+Here \eqref{eq:init} and $\Pi q[A_0]=A_0$ give the pairing at
+zero. The endpoint error $O(\sqrt\rho)$ is included in the bound.
+
+Choose the common $m\ge1$ large enough for these estimates, including
+\eqref{eq:sm}. Decrease $a$ to at most $1/2$.
+Choose $q_*>0$ so small that $m q_*<a/4$. Then choose
+$b_*,r_*>0$ so that $b_*+Cr_*<q_*/8$ with the constant in
+$R_0$. Thus the right side of \eqref{eq:sum} and
+$\delta^a(1+S)$ are positive powers of $\delta$. Apply
+Lemma~\ref{lem:budget} to obtain \eqref{eq:agree}.
+
+At the left endpoint \eqref{eq:agree}, \eqref{eq:T} and
+$\T(wq[Z])=\RR Z$ give \eqref{eq:force} by the unweighted
+gradient bound and \eqref{eq:sm}. On a block the change of $Z$
+in $\I$ is at most $C h_\delta R_0$ by transport and the bounded
+angular gradient of $\widehat H_p$. This extends \eqref{eq:force}
+to the block, decreasing $\zeta$ as needed. Equation
+\eqref{eq:log} gives \eqref{eq:strain} by the same comparison,
+using $R_0\le \rho^{-1}$ and taking $\zeta>0$ sufficiently small.
+\end{proof}
+\section{Closing the comparison}\label{sec:close}
+We first work on the fixed-profile horizon. By \eqref{eq:strain}
+and \eqref{eq:goodstrain}, $K_p^*\le C$ on all intervals satisfying
+\eqref{eq:ass}, since $Z$ stays bounded. Hence the hypothesis
+continues up to slow length $c\log(1/\delta)$ for sufficiently
+small $c>0$. More precisely, include one extra block at the desired
+end. Before the comparison estimate, \eqref{eq:log} gives the
+crude bound $K_p^*\le C\log(2/\rho)$ on every block. If there
+were a first crossing of the threshold in \eqref{eq:ass}, the
+preceding whole blocks would contribute at most
+$C(c\log(1/\delta)+h_\delta)$ by the improved bound. The
+crossing block costs at most $C h_\delta\log(2/\rho)$. The sum
+is below the threshold for small $c,\delta$. This argument applies
+also to negative time with the blocks read backwards.
+
+\subsection{Fixed target}
+Let $A$ be the exact solution from $A_0$ and set $e=Z-A$.
+It has zero sphere means. Denote the area-preserving velocity
+for transport by $H$ by $Y(H)$, so $Y(H)\cdot\nabla_n P=[P,H]$.
+With $\psi=(-\Delta_n)^{-1}e$ we obtain
+\begin{equation}\label{eq:weakcomp}
+ \tfrac12(\|e\|_{-1}^2)^\cdot =
+ \int \big(eY(-\G A)+Z Y(\widehat H_p+\G A)\big)
+             \cdot\nabla_n\psi\dd\mu\dd\sg .
+\end{equation}
+This follows by subtracting the two transport equations, using
+the exact velocity on the difference. The angular Lipschitz bounds
+justify integration by parts, or one can first truncate in degree.
+In the first term substitute $e=-\Delta_n\psi$ and integrate by
+parts on each sphere. The Hessian contribution is the integral
+of a divergence by area preservation, leaving the bound
+$C\|e\|_{-1}^2$ by \eqref{eq:lip}. In the other term use
+bounded $Z$, \eqref{eq:neg}, \eqref{eq:force} and
+$\widehat H_p+\G A=\widehat H_p+\G Z-\G e$. Consequently
+\[
+ \|e(\tau)\|_{-1}\le C\delta^\zeta|\tau|\exp(C|\tau|).
+\]
+Both angular first derivatives are bounded by $C\exp(C|\tau|)$
+in $\I$, using the exact Lipschitz velocity from \eqref{eq:lip}
+and the improved bound on $K_p^*$. Interpolation,
+$\|e\|_\I^2\le\|e\|_{-1}\|\nabla_n e\|_\I$, gives a positive power
+of $\delta$ for $\|e\|_\I$ through $c\log(1/\delta)$ on reducing
+$c$. Use \eqref{eq:agree} and boundedness of the static maps.
+This proves the second part of Theorem~\ref{thm:vp}.
+
+\subsection{The longer interval for alternating shapes}
+Now $\varepsilon=\delta^b$. Choose
+$0<b_0<\min(b_*/2,\zeta/4)$ and $0<b<b_0$. On intervals satisfying
+\eqref{eq:ass}, use Lemma~\ref{lem:comp} for $Z$ with
+$K=-\widehat H_p-\G Z$ and $e_0'=C\delta^\zeta$.
+Then for $|\tau|\le c\varepsilon^{-1}\log(1/\varepsilon)$,
+\begin{equation}\label{eq:altcompare}
+ \|Z-B^\varepsilon\|_\I+\|A^\varepsilon-B^\varepsilon\|_\I
+      \le C\varepsilon^{3/2}
+\end{equation}
+for small fixed $c$, since $\delta^\zeta\le\varepsilon^4$.
+The length fits inside $\delta^{-b_*}$. At every block in such
+an interval, \eqref{eq:strain} gives $K_p^*\le C\varepsilon$.
+Indeed the contribution from $B^\varepsilon$ is $O(\varepsilon)$
+by \eqref{eq:goodstrain} and $\G d_0=\G B_2=0$. The difference
+is bounded by $C\varepsilon^{3/2}\log(2/\rho)$ by \eqref{eq:log}
+applied to the bounded map $Z-B^\varepsilon\mapsto wq[Z-B^\varepsilon]$.
+This is $o(\varepsilon)$ for each fixed $b>0$.
+
+As in the first crossing argument, the preceding blocks now cost
+at most $C c\log(1/\varepsilon)+O(h_\delta)$, with the same
+crude estimate for one additional block. Thus \eqref{eq:ass}
+persists through the desired interval, reducing $c$ if necessary
+and halving the endpoint to accommodate whole blocks.
+The estimates \eqref{eq:agree} and \eqref{eq:altcompare} give
+\eqref{eq:vp} with $\eta=b/2$ and an appropriate $c_b>0$.
+Apply $F$ to the normalized perturbation field. Its uniform
+difference from $\varepsilon|\cos(\pi\tau/P)|$ is
+$O(\varepsilon^{3/2})$. The pointwise and mean-square conclusions
+follow as in the proof of Theorem~\ref{thm:train}. Since $U_*$
+is radial, a rotation in the full field comparison cancels it.
+This completes Theorem~\ref{thm:vp}.
+
+\clearpage
+\section{What the windows decide}\label{sec:limits}
+The primary observable is a rotation-invariant scalar of the
+field. Its large and small values both recur throughout the
+proved trains. For example, between an interior high sample and
+its two adjacent low samples there must be an interior maximum,
+and vice versa for minima. The strict gaps persist for the true
+classical potentials. No truncation of the exact slow motion in
+angular degree or in the two orbital labels is made.
+
+For clarity, constants in the fixed-profile row below can depend
+on that profile. The contrast column refers to physical potentials.
+The times in the last column are slow times $\tau=\delta t$.
+\medskip
+
+\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.22\linewidth}
+ >{\raggedright\arraybackslash}p{.19\linewidth}
+ >{\raggedright\arraybackslash}p{.24\linewidth}
+ >{\raggedright\arraybackslash}p{.25\linewidth}@{}}
+\toprule
+Launch family & Contrast & Physical tracking time & Certified alternations\\
+\midrule
+Small fixed $\varepsilon$ &
+$\gtrsim\varepsilon\delta$ &
+$c\delta^{-1}\log(1/\delta)$ &
+Through $c'\varepsilon^{-1}\log(1/\varepsilon)$\\[5pt]
+$\varepsilon=\delta^b$,\newline $0<b<b_0$ &
+$\gtrsim\delta^{1+b}$ &
+$c_b\delta^{-1-b}\log(1/\delta)$ &
+Through $c_b\delta^{-b}\log(1/\delta)$\\
+\bottomrule
+\end{tabular}
+
+\medskip
+An arbitrarily long finite train does not decide the limiting
+dynamics of one fixed slow solution. In particular the estimate
+\eqref{eq:st} eventually loses control. The exact oscillations
+proved here do not settle periodicity, persistent recurrence or
+universal eventual locking modulo rotations. The existence of
+a power extension for a fixed nonrigid target and the fate of
+any one fixed-amplitude stellar launch remain open as well.
+The signed block formula and the adiabatic bound are analytic inputs
+from a research manuscript. Independent review of those estimates
+and the present comparison is still needed.
+
+\appendix
+\section{Rigidity with an arbitrary smooth odd part}\label{sec:odd-rigidity}
+
+This obstruction does not truncate the odd harmonics. It concerns
+the even part of the invariant state. Restricting just the spatial
+field to degree two would give a different hypothesis.
+
+\begin{proposition}\label{prop:odd-rigidity}
+Suppose that, up to sphere means, a solution has the form
+\[
+ A(s,n,t)=Q(s,n,t)+O(s,n,t),\qquad
+ Q=n^{\mathsf T}B(s,t)n,\qquad O(s,-n,t)=-O(s,n,t),
+\]
+with $B$ real symmetric and trace free. Here $t$ denotes slow time.
+Assume on almost every regular sphere a classical solution with
+$O$ smooth in angle and the coefficients of $Q$ and of its Hamiltonian
+continuously differentiable in time. Then $O$ and the eigenvalues of
+$B(s,t)$ are constant in time on almost every sphere.
+
+In particular let $B(s,t)=u(s)X(t)+v(s)Y(t)$ with fixed real
+profiles, continuous matrix paths and at least four distinct directions
+$[u:v]$ in the essential range on $(u,v)\ne(0,0)$. The entire even
+state, and hence its field, stays on one $\mathrm{SO}(3)$ orbit.
+For a single profile the same rigidity holds without a condition
+on directions.
+\end{proposition}
+
+\begin{proof}
+Fix a regular sphere. Absorb the sign and $1/J$ into the
+quadratic Hamiltonian $H$ and drop angular constants.
+For $\{f,g\}_0=n\cdot(\nabla f\times\nabla g)$ the equations read
+\[
+ \dot Q=\{O,H\}_0,\qquad \dot O=\{Q,H\}_0 .
+\]
+In particular $O$ is continuously differentiable in time with
+values in every angular $C^j$ since its derivative is a polynomial.
+
+Suppose first that $H$ has simple matrix eigenvalues
+$\lambda_1<\lambda_2<\lambda_3$. Use a local moving eigenframe,
+taking time derivatives in the fixed frame before expressing
+them in these coordinates. The quadratic $\dot Q$ vanishes on
+the three axes. The brackets $\{n_i,H\}_0$ are nonzero multiples
+of the three off-diagonal monomials. Thus, with a unique vector $d$,
+\[
+ O=d\cdot n+F,\qquad \{F,H\}_0=0 .
+\]
+The vector is $C^1$ in time by the first equation and the nonzero
+eigenvalue differences.
+
+Set $w=H-\lambda_2$. For small $w>0$ the two components of a level
+are distinguished by the sign of $n_3$, and for small $w<0$ by
+the sign of $n_1$. Each is a circle, by eliminating the coordinate
+of fixed sign on the sphere. The Hamiltonian vector field is
+nonzero there. By oddness and constancy along characteristics,
+$F=\operatorname{sgn}(n_3)f_+(w)$ on the positive side and
+$F=\operatorname{sgn}(n_1)f_-(w)$ on the negative side.
+Use $w$ as a transverse coordinate at regular points of $w=0$.
+Matching all derivatives at points with $n_3>0$ and opposite signs
+of $n_1$ forces both one-sided jets to vanish, including their
+values. Thus $F$ vanishes to every order at each such point.
+Follow one of these regular points smoothly in time. Differentiating
+each vanishing jet in fixed local coordinates shows that the jet of
+$\dot F$ also vanishes, since the term from motion of the point
+is zero. But $\dot F=\{Q,H\}_0-\dot d\cdot n$ is polynomial on the
+sphere. It vanishes identically by analyticity. The remaining linear
+function $\dot d\cdot n=\{Q,H\}_0$ vanishes at each principal axis
+of $H$, so $\dot O=0$.
+
+On an open interval of nonzero uniaxial $H$, write
+$H=c(t)(z^2-1/3)$, $z=a(t)\cdot n$, for a local $C^1$ unit
+axis. The quadratic $\dot Q$ vanishes on the equator and at the
+poles, so it has only azimuthal orders $\pm1$ about $a$.
+Since $\{\cdot,H\}_0$ is a nonzero multiple of $z\partial_\varphi$,
+integration in longitude gives
+$O=d(t)\cdot n+F(t,z)$, $d\perp a$. This holds through the equator
+by continuity. The coefficients are $C^1$ locally in time by
+longitude integration in a moving frame. In the fixed frame
+$\dot O$ therefore has only orders $0,\pm1$ about the current axis.
+The second equation excludes orders $\pm2$ in $Q$, giving
+\[
+ Q=b(t)(z^2-1/3)+z\,u(t)\cdot n,\qquad u\perp a .
+\]
+The only possible order-two term in its time derivative comes from
+$(\dot a\cdot n)(u\cdot n)$. Its order-two component is nonzero
+if both tangent vectors are nonzero, by multiplication of two
+first harmonics on the equator. Thus where $\dot a\ne0$ we have
+$u=0$ and $\dot O=0$. Where $\dot a=0$, the longitudinal mean of
+$\dot O$ vanishes by the second equation. Its remaining part is
+linear, hence zero by evaluation on a principal basis of $H$.
+At $H=0$ the assertion is immediate. Continuity covers all other
+times, which are limits of triaxial times.
+
+Now $\{Q,H\}_0=0$. Integrating the first equation against any
+power of $Q$ and using skewness proves constancy of every moment.
+In particular the second and third moments are
+$2\operatorname{tr}(B^2)/15$ and $8\operatorname{tr}(B^3)/105$
+with probability area measure, by integration of even monomials
+on the unit sphere. These traces fix the characteristic polynomial.
+
+For the two-profile assertion the binary forms
+$\operatorname{tr}((aX+bY)^j)$ for $j=2,3$ are time independent.
+Indeed their differences vanish on the essential directions and
+a nonzero binary cubic has at most three projective zeros.
+The quadratic form fixes the Gram matrix. Rank at most one reduces
+to rotation of a single matrix, proving also the one-profile case.
+In rank two a fixed change of basis makes $X$ simple at the initial
+time, hence always. Indeed if both original matrices have repeated
+eigenvalues, rescale them to $aa^{\mathsf T}-I/3$ and
+$bb^{\mathsf T}-I/3$ for nonparallel unit vectors. Their difference
+has eigenvalues $0,\ \pm\sqrt{1-(a\cdot b)^2}$.
+
+Diagonalize $X$ with ordered entries $x_i$. The diagonal $y_i$ of
+$Y$ is fixed by its trace and $\operatorname{tr}(XY)$,
+$\operatorname{tr}(X^2Y)$ by Vandermonde inversion.
+Write $w_i=Y_{jk}^2$ for cyclic $(i,j,k)$. The invariants
+$\operatorname{tr}(Y^2)$ and $\operatorname{tr}(XY^2)$ fix
+$\sum w_i$ and $\sum x_iw_i$. The remaining affine line has all
+three slopes nonzero since the $x_i$ are distinct. Finally
+\[
+ 4w_1w_2w_3=
+ \left(\det Y-y_1y_2y_3+\sum_i y_iw_i\right)^2 .
+\]
+This is a genuine cubic on that line. Only finitely many choices
+remain, including the signs of the off-diagonal entries. Orthogonal
+conjugation is proper orthogonal conjugation here by changing
+the sign of a conjugating matrix if needed. The resulting finite
+union of compact simultaneous rotation orbits contains the continuous
+path $(X,Y)$, so the path stays in just one. Equivariance and
+annihilation of odd states give the field conclusion.
+\end{proof}
+
+A nonconstant continuous ratio on a connected open patch of regular
+labels supplies the four directions automatically. In particular the
+eigenprofiles of Lemma~\ref{lem:rank} qualify by positivity of
+$u_1$, continuity and orthogonality.
+
+There is a second useful case. For two nonzero nonnegative profiles
+with disjoint supports in that same positive-kernel rectangle,
+$G_2v>0$ on the support of $u$. There the identity
+$\{Q,H\}_0=0$ forces the two angular quadratics to commute.
+By the principal-axis argument of Proposition~\ref{prop:no} they
+are proportional whenever both are nonzero. Their norms are fixed
+by the labelwise second moments, so continuity fixes the ratio.
+This reduces to the single-profile conclusion. Arbitrary signed
+profiles with separate supports are not covered by this argument.
+Generation of a higher even harmonic can leave this class immediately.
+
+\subsection{Three directions and a conditional periodic construction}
+\label{sec:three}
+
+The four-direction count has content. For three directions even the
+coupled angular equations allow a periodic deformation. We give an
+exact sufficient condition on the radial operator. Its solvability
+for a star remains open.
+
+Use indices $j=0,1,2$ modulo three. Take disjoint measurable sets
+$D_j$ of positive measure in a compact regular rectangle. Suppose
+bounded real profiles $f_j$ vanish off $D_j$ and are nonzero almost
+everywhere there. Put $g_j=G_2 f_j$ using the full block
+\eqref{eq:rad}. Assume on $D_j$ that
+\begin{equation}\label{eq:three}
+ g_{j+1}=g_{j-1},\qquad
+ h_j=g_j-g_{j+1}\ne0\ \text{a.e.},\qquad f_j/h_j\in L^\infty(D_j).
+\end{equation}
+Thus neither of the two other responses needs to vanish. Define
+\[
+ a_j=(\cos(2\pi j/3),\sin(2\pi j/3),0),\quad b_j=e_3\times a_j,
+ \quad d_j=b_j\cos\tau+e_3\sin\tau,
+ \qquad M_j=a_jd_j^{\mathsf T}+d_ja_j^{\mathsf T}.
+\]
+Writing $Q_j=n^{\mathsf T}M_j n$, set
+\[
+ A=f_j Q_j+J(f_j/h_j)\,a_j\cdot n\quad\text{on }D_j,
+ \qquad A=0\quad\text{elsewhere}.
+\]
+This is an exact $2\pi$-periodic solution under \eqref{eq:three}.
+Indeed $\sum M_j=0$ by $\sum a_j=0$ and
+$\sum a_ja_j^{\mathsf T}=\tfrac32(I-e_3e_3^{\mathsf T})$.
+Consequently $\G A=h_j Q_j$ on $D_j$. The even torque is zero
+there and $[Ja_j\cdot n,Q_j]=\dot Q_j$. No label derivatives enter.
+Outside the union, $A$ is identically zero, even where $\G A$ is not.
+
+A rotation relating two of the fields would, after applying $C$,
+simultaneously conjugate all three matrices by \eqref{eq:three}.
+But a direct multiplication gives
+\[
+ \operatorname{tr}(M_0^2 M_1)=
+ \tfrac{3\sqrt3}{2}\cos\tau\,\sin^2\tau .
+\]
+It separates $0$ and $\pi/4$. Compactness of $\SO$ gives strictly
+positive field distance. There are only two independent profiles
+$f_0-f_2,f_1-f_2$, with exactly three projective directions.
+If the sets are disjoint closed rectangles and $f_j,f_j/h_j$
+are $C^1$ up to their edges from the inside, the fixed-profile
+tracking argument applies by adding the three interior cutoffs.
+For now this construction isolates a radial existence problem.
+Equal off-diagonal entries of a three-by-three matrix would only
+verify the analogue for a finite model. Averages over rectangles
+do not give the almost-everywhere identities in \eqref{eq:three}.
+
+\begin{thebibliography}{9}
+\bibitem{D}
+Track B, \emph{Precession and deformation of the slow field of a star},
+local research draft, 18 December 2026,
+\texttt{track\_b\_slow\_drift/paper/main.tex},
+Sections 2--5 and 7--9.
+\bibitem{B}
+Track B, \emph{Oscillations and recoil of a Lane--Emden star},
+local research draft, 17 December 2026,
+\texttt{track\_b\_alltime/paper/main.tex}, Sections 1--4.
+\bibitem{LMR}
+M.~Lemou, F.~M\'ehats and P.~Rapha\"el,
+\emph{Orbital stability of spherical galactic models},
+Invent. Math. \textbf{187} (2012), 145--194.
+\bibitem{VP}
+K.~Pfaffelmoser, \emph{Global classical solutions of the
+Vlasov--Poisson system in three dimensions for general initial data},
+J. Differential Equations \textbf{95} (1992), 281--303.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,23 @@
+# 16A · Author verification record
+
+Run `sh verify/reproduce.sh --with-inputs` from the package root. The local-only form omits the option. This is an offline, sequential check requiring Python 3, pdfLaTeX, Poppler and `cmp`. There are 38 [read-only input pins](INPUTS.sha256). [STATUS.md](../STATUS.md) and [HANDOFF.md](../HANDOFF.md) distinguish conditional statements from the open forward decision.
+
+## Independent diagnostics
+
+- [signed.py](../diagnostics/signed.py) integrates polynomial histories exactly with rational arithmetic for three probability kernels, including a nonzero advective source. The corrected and direct delayed integrals both give \(1783/1200\). Deleting each of five separate terms in each version spoils the equality. It also checks the independent free pulse and both orientations of the moving cutoff, with an incorrect continuation of the occupied square through vacuum as a control.
+- The same script tests 9,696 separated frequency pairs, including negative harmonics. Allowing the diagonal or extending the separation to a long delay fails. It samples the dimensionless dyadic sum in floating point and checks the exponent budgets exactly. Losing the harmonic gain, using too many low modes, charging the old derivative globally on each interval or reverting to a constant exponential at the longer time fails a diagnostic. [The record](../diagnostics/signed.log) covers 22 rejected instances of 12 distinct changes.
+- [echo.py](../diagnostics/echo.py) independently expands the real Fourier signs and tests 72 exact two-circle averages for starting orders 2 through 9. Removing the offset, reversing the shear, keeping only a bounded derivative or deleting one conjugate changes the answer. It checks 594 time-center configurations through order 34, including the terminal mean and the preceding time center, and the rational phase and lag exponents. Keeping a terminal mean, allowing advanced responses, using too few intervals or losing localization of the old derivative each fails. [Eight controls are recorded](../diagnostics/echo.log).
+
+## Analytic review boundaries
+
+The fixed-direction proof uses the original phase and field budgets on a longer horizon and a new estimate for the short-delay interaction. It does not remove the exponential weight at power times. The single-return test and the finite chain use distinct decompositions of the low packet. For the latter the key checks are the extra free-field source, the nonzero old age at the launch, the weighted Volterra inverse, the error small compared with \(b\) and the vanishing of the final iterate on the chosen input. A positive lower bound for an independent test would not by itself imply any nonlinear lower bound.
+
+These diagnostics test formulas, exponents and packaging. The Vlasov estimates, injectivity of the slice argument and inherited results require mathematical review. No numerical simulation, computer proof of the spectral premise or external review is claimed.
+
+## Package and paper
+
+[check.py](check.py) reads [the local hash list](../PACKAGE.sha256) before and after the run. Every regular file except the hash list itself is included, including the [unfiled receipt](../milestone.json). The receipt covers all substantive package files and uses absolute original paths. The member and evidence tables must agree exactly. The checker rejects unlisted files, symlinks, hash mismatches, changed input lists and incorrect receipt state. These unsigned hashes check consistency with the supplied inventory. They are not external authentication.
+
+The offline script works in one package-local temporary directory and removes it on exit. It fixes time metadata and the TeX environment, disables shell escape, and produces two fresh three-pass builds. Each must stabilize its auxiliary file, match [the archived build report](build.log) and agree byte for byte with [the archived PDF](../paper/main.pdf) and the other build. The final log must contain zero warnings, bad boxes or missing characters. Six synthetic log defects exercise rejection. The script checks the included source files, labels, references, citations, consecutive statement and equation counters, page anchors, extracted text and nonempty grayscale rasters on every page. The separately tagged subequation in 16A is included in the label count. Use the same TeX Live, fonts, pdfTeX and Poppler tools for exact reproduction.
+
+The verification scaffolding follows the pinned 15A scripts. With `--with-inputs` each named predecessor is hashed in place and the third contract line must occur verbatim on its own line in the main TeX, status and handoff. No predecessor build runs. No registry or version-control operation is part of this process.

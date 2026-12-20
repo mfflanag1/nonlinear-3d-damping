@@ -1,0 +1,1103 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pdfinfoomitdate=1
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathrsfs,mathtools,microtype}
+\usepackage[hmargin=1.04in,vmargin=1in,headheight=14pt,headsep=16pt,footskip=28pt]{geometry}
+\usepackage{xcolor,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{144B69}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Frequency windows and exterior shell rigidity},
+pdfauthor={Rung 7 research project}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\sffamily Spherical Vlasov--Poisson flow}
+\fancyhead[R]{\small\color{ink}\sffamily Exterior shell rigidity}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlist{itemsep=2pt,topsep=5pt,parsep=1pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\,d}\newcommand{\eps}{\varepsilon}
+\newcommand{\an}[1]{\langle #1\rangle}
+\newcommand{\nm}[1]{\lVert #1\rVert}
+\newcommand{\ab}[1]{\lvert #1\rvert}
+\newcommand{\cF}{\mathcal F}\newcommand{\cL}{\mathcal L}
+\newcommand{\cS}{\mathcal S}\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}\newcommand{\cB}{\mathcal B}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\grad}{\nabla}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\YY}{\mathsf Y}
+\newcommand{\QQ}{\mathsf Q}
+\newcommand{\dlt}{\delta}
+\newcommand{\ang}{\partial_\psi}
+\newcommand{\sfrac}[2]{\tfrac{#1}{#2}}
+\newcommand{\cO}{\mathcal O}
+\DeclareMathOperator{\diam}{diam}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\newcommand{\op}{\mathcal M}
+\newcommand{\prj}{\mathcal P}
+
+\newcommand{\md}{\varpi}
+\newcommand{\wh}{\widehat}
+\newcommand{\rms}{\operatorname{rms}}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\No}{\mathfrak N}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\sm}{\mathfrak s}
+\newcommand{\angav}{\operatorname{av}_{\psi}}
+\newcommand{\MC}{\mathcal C}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\refmass}{\mathcal W}
+\newcommand{\dvd}{\mathfrak D}
+\newcommand{\lin}{\mathfrak c}
+\newcommand{\shifted}{\mathscr H}
+\newcommand{\cost}{\mathfrak b}
+\noindent{\color{ink}\sffamily\small PAPER 4B \hfill ANALYTIC DRAFT \enspace $\cdot$ \enspace V3 \quad 19 DECEMBER 2026}
+\par\vspace{8pt}\hrule\vspace{12pt}
+\noindent{\LARGE\bfseries Frequency windows and all-time rigidity\\[3pt]
+of exterior Vlasov--Poisson shells\par}
+\vspace{8pt}
+\noindent{\large A logarithmic modulus at one derivative\par}
+\begin{abstract}
+A classical spherically symmetric shell stays in a fixed compact region of phase space separated from a star of positive mass. We prove stationarity if the shell is uniformly small on a half-line in $C^{1,\beta}$ for any fixed $0<\beta\le1$. A logarithmic modulus of the full gradient also suffices. The proof averages the field transform on frequency intervals whose widths increase with frequency. The resulting loss in the transport equation is offset by oscillatory cancellation on nested orbits (Lemma~\ref{le:nest}). An estimate for spatial translations gives a quarter power of the orbit diameter on large changes of harmonic (Lemma~\ref{le:jump}). We use this gain in a repeated integration by parts and smooth the projected mass at a scale that varies with the diameter.
+\end{abstract}
+\section{Result}
+Use $f_t+v\cdot\nabla_x f-\nabla U\cdot\nabla_v f=0$,
+$\Delta U=4\pi\int f\,dv$ and $U(\infty)=0$. Spherical symmetry means invariance under simultaneous rotations. Norms of the shell include its zero extension. Write
+\begin{equation}\label{eq:log}
+ \md(h)=[\log(\mathrm e+1/h)]^{-100000}\quad(h>0),\qquad \md(0)=0 .
+\end{equation}
+The norm in $C^{k,\md}$ is the $C^k$ norm plus the supremum of the increments of order-$k$ derivatives divided by $\md$ of the distance.
+\begin{theorem}\label{th:shell}
+Let $f_*$ be a stationary spherical star of mass $M_\star>0$ supported in $|x|\le R_0$. Let $f=f_*+S$ be a classical spherical solution on $[0,\infty)$, $(-\infty,0]$ or $\R$, with
+\[
+ \supp S(t)\subset\{r_1\le |x|\le r_2,\ |v|\le V\},\qquad r_1>R_0 ,
+\]
+throughout the given time interval. For some $\eps_0>0$ depending only on $M_\star$ and the box, the condition
+\[
+                 \sup_t\nm{S(t)}_{C^{1,\md}}\le\eps_0
+\]
+implies that $S$ is stationary. In particular this holds under a sufficiently small uniform $C^{1,\beta}$ norm for each $0<\beta\le 1$, with smallness allowed to depend on $\beta$.
+\end{theorem}
+The power implication follows from boundedness of $h^\beta/\md(h)$ on $(0,1]$. As a consequence one can assume a fixed bound on the gradient modulus with log exponent strictly larger than $100000$ and sufficiently small $C^1$ norm, by splitting the increments at a small fixed length. We make no assertion for arbitrary Dini gradients.
+\begin{remark}[Size of the threshold]
+The smallness threshold is qualitative. The embedding constant includes $\sup_{0<h\le1} h^\beta/\md(h)$, which grows without bound as $\beta\downarrow0$. Even the comparison $\md(\sqrt h)\lesssim\md(h)$ requires a constant at least $2^{100000}$ by taking $h\downarrow0$. The proof also takes $L$ in \eqref{eq:scale} so large that $20000\log L\le L/2$. We give no effective value of $\eps_0$.
+\end{remark}
+
+\paragraph{Where the old balance changes.}
+The previous sufficient power in \cite{SB} was $(\sqrt{187}-13)/6$. There a pointwise estimate for the field transform forced a cost proportional to the width of an auxiliary denominator. Here we replace the frequency-weighted pointwise estimate by a bound on a mean square. With $T$ the duration and $H=1+|\omega|$, a width $H/T$ costs $\sqrt H$ after averaging. Lemma~\ref{le:nest} supplies the compensating factor $H^{-1/2}$ in \eqref{eq:normal}. In turn each differentiated pole, including an old pole in a long product, costs at most $CT$ up to logarithms. The small parameter is the angular amplitude times $T$.
+
+There is another issue. As the turns approach one another the velocity derivative can fall on the angular coordinate or on an oscillatory coefficient. We stop at the first such derivative. At diameter $d$ the truncation of the frequency increments has size about $T d^{3/2}$. Lemma~\ref{le:jump} then gains $d^{1/4}$ from spatial translations on large changes of harmonic. For the mean, both the discarded tail and the differentiated coefficients need this gain. The final shear test also shortens the time interval in inverse proportion to the harmonic number.
+
+\paragraph{Context and proof.}
+For related work on phase mixing in a Kepler potential see \cite{CL}, and for damping and oscillations of gravitational shells at the linear level see \cite{HRSS}. The question of rigidity under a uniform bound in time also occurs in the periodic plasma setting of \cite{LZ}. Here the occupied orbits are trapped in a spatial annulus. The mean field used to specify them is itself chosen from the solution.
+
+The chart, signed resolvents and endpoint strategy follow earlier project drafts \cite{SB,SD,P3,AS}. We derive the required estimates here. Sections~\ref{sec:boot}--\ref{sec:walk} give the window and transfer estimates, Sections~\ref{sec:mean}--\ref{sec:field} close the bounds and Section~\ref{sec:endpoint} obtains the contradiction. The proof is analytic.
+
+On the negative half-line we reverse the shell velocities with time. On the line we take the supremum over all times and test forward from a chosen time. Spherical symmetry makes the interior force from the shell zero. Only its own exterior equation and the mass of the star are used. Thus the conclusion covers periodic, quasiperiodic and recurrent solutions in this class, without a bound on any period.
+
+\paragraph{Modulus conventions.}
+Write $\eps=\sup_t\nm{S(t)}_{C^{1,\md}}$. We use $\md(Ch)\lesssim\md(h)$, $\md(\sqrt h)\lesssim\md(h)$ and $\md(r)\min(1,h/r)\lesssim\md(h)$ on compact ranges. For the last inequality split at $\sqrt h$ and use $\sqrt h\lesssim\md(h)$. These facts justify composition with uniformly Lipschitz maps, products, and inversion of matrices with determinant bounded away from zero.
+\section{A reference field at each time}\label{sec:chart}
+Write $q=r^2/2$, $u=x\cdot v$, $\ell=|x\times v|^2/2$. We may use a point mass for the star on an auxiliary compact annulus $q_-<r_1^2/2<r_2^2/2<q_+$ with $q_->0$. Only the shell is transported there. For a reference enclosed shell mass $\refmass(q)$, set $U_r=(M_\star+\refmass)/r^2$, $P=2qU$. For small $\refmass$ in $C^{2,\md}$ this is a small $C^{3,\md}$ perturbation of $-M_\star\sqrt{2q}$ modulo a linear term in $P$. In particular $P''$ and $-P'''$ are bounded above and below by positive constants.
+
+We recall the elementary chart of \cite{P3,AS}. Brackets denote divided differences. For $q_-<a<b<q_+$ set $d=b-a$, $\dvd(z)=P[a,b,z]$, and
+\begin{align}
+ 2E&=P[a,b],\qquad \ell=aP[a,b]-P(a),\qquad
+ w=d\dvd(a)\dvd(b)/2,\nonumber\\
+ Q&=a+d\sin^2(\theta/2),\quad
+ l=\sqrt{2\dvd(Q)},\quad u=(d/2)l\sin\theta,\nonumber\\
+ \Omega^{-1}&=\frac1{2\pi}\int_0^{2\pi}l^{-1}d\theta,\qquad
+ \psi=\Omega\int_0^\theta l^{-1}d\theta'.\label{eq:map}
+\end{align}
+Indeed $u^2/2=2EQ-P(Q)-\ell$ and $\dot q=u$. The lifted chart in reduced variables is denoted $\Phi$. Its flow is $\Omega\partial_\psi$. The phase measure after rotations is $4\pi^2dq\,du\,d\ell/q=8\pi^2(w/\Omega)d\psi\,da\,db$ by the absolute Jacobian $2w$ of $(2E,\ell)$ with respect to $(a,b)$. On the closed triangle the map, $w$ and $\Omega$ have uniformly bounded $C^{1,\md}$ norms by the simplex average of $P''$ for $\dvd$. Differentiating that average at fixed $\theta$ shows
+\begin{equation}\label{eq:tw}
+ -C\le\Omega_b,\Omega_a\le-c<0.
+\end{equation}
+Indeed the coefficient of each label in the simplex argument has positive integral bounded below. The Hermite--Genocchi formula averages $P''$ at convex combinations of $a,b,Q$, all affine in the labels at fixed $\theta$. It gives the same $C^{1,\md}$ bound on both sides of $a=b$, and $\theta\mapsto\pi-\theta$ modulo $2\pi$ gives $\Omega(a,b)=\Omega(b,a)$. Also $\ell$ stays bounded away from zero by Kepler comparison.
+
+All occupied points lie on orbits with a fixed margin at the two outer chart boundaries for sufficiently small shell and reference fields. Otherwise take a violating sequence as $\eps$ and the reference fields tend to zero, shift each observation time to zero and pass to a convergent subsequence of phase points in the compact box. Transport keeps the corresponding characteristics in the box for all forward times, and the shell force is uniformly $O(\eps)$ there. Continuous dependence on each bounded interval therefore gives a forward-confined Kepler characteristic. Radial motion reaches the origin or escapes, and unbound nonradial motion escapes, so both turns of the limiting orbit lie in the box, possibly coincident. Thus $2Eq-\ell-P(q)$ is strictly negative at $q_\pm$ and remains negative in fixed neighborhoods of both ends along the subsequence, a contradiction. For orbits meeting the data in a second such field, any additional point is reached within one uniformly bounded period by \eqref{eq:map}, so its limit lies on the same Kepler orbit. Below we use slightly nested buffers if necessary. All distributions considered in a chart vanish near its outer ends.
+
+Let $\prj_{\refmass}$ be angular averaging, pulled back to physical coordinates, and $\op$ enclosed shell mass. We need the following facts.
+\begin{lemma}\label{le:proj}
+At each time $s$ there exists $\refmass_s=\op\prj_{\refmass_s}S(s)$ with $\nm{\refmass_s}_{C^{2,\md}}\le C\eps$. The projected profile is bounded by $C\eps$ in $C^{1,\md}$. For two such small fields, with $\Delta=\nm{\refmass-\refmass'}_\infty$, the averages of the same shell data differ by at most $C\eps\Delta$ in sup norm. The absolute values of their individual angular coefficients, compared on the two orbits through the same physical point, differ by at most the same amount, uniformly in the harmonic.
+\end{lemma}
+\begin{proof}
+First the period is uniformly $C^{1,\md}$ as a function of the physical point through the circles. To see this let $z$ solve $P'(z)=2E$ and put
+\[
+ R^2=2Ez-P(z)-\ell
+    =u^2/2+(q-z)^2P[z,z,q].
+\]
+Near a circle put $x=y-z$ and $\Phi_0(y,z)=(y-z)\sqrt{P[z,z,y]}=x\sqrt{G(x,z)}$, where
+\[
+ G(x,z)=\int_0^1(1-s)P''(z+sx)\dd s,\qquad
+ \Phi_0(y,z)^2=P(y)-P(z)-P'(z)(y-z).
+\]
+Integration by parts in $s$ with weights $s(1-s)$ and $1-s$ gives, with $G_z$ taken at fixed $x$,
+\[
+ 2G+xG_x=\int_0^1 P''(z+sx)\dd s,\qquad
+ xG_z=\int_0^1 P''(z+sx)\dd s-P''(z).
+\]
+Since $P''\in C^{1,\md}$ and $G\ge c>0$, the gradient
+$\nabla_{x,z}(x\sqrt G)=(2G+xG_x,xG_z)/(2\sqrt G)$ is uniformly $C^{1,\md}$ even at $x=0$, with first component bounded below by a positive constant, so $\Phi_0$ and its local inverse $y=\iota(\zeta,z)=\Phi_0(\cdot,z)^{-1}(\zeta)$ are jointly $C^{2,\md}$ with uniform bounds.
+The turns are $\iota(\pm R,z)$. On both branches $u^2/2=R^2-\Phi_0(q,z)^2$, so substituting $\zeta=R\cos t$ in the travel time gives the period
+\[
+ \mathscr T(R,z)=\sqrt2\int_0^\pi \partial_\zeta\iota(R\cos t,z)\dd t .
+\]
+Differentiating under the integral and reflecting $t\mapsto\pi-t$ give joint $C^{1,\md}$ regularity and evenness in signed $R$. The extra derivative of $\Phi_0$ matters here.
+
+For our period, substituting $R=|(u/\sqrt2,\Phi_0(q,z))|$ preserves $C^{1,\md}$ regularity. Indeed $\mathscr T_R(0,z)=0$, so at displacement $h$ the change of direction contributes at most $C \md(r)\min(2,2h/r)\lesssim\md(h)$ for the smaller positive radius $r$. The center $z=(P')^{-1}(2E)$ is $C^{2,\md}$ in the physical point by $P''\ge c$. Away from circles use simple roots.
+
+The finite-time reduced flow is uniformly $C^{1,\md}$ by its variational equation. Integrating the data on the flow over a normalized period gives the asserted projection bound. The data vanish near the chart boundary, allowing zero extension. Since taking mass integrates once in radius, $\mathcal A(\refmass)=\op\prj_{\refmass}S(s)$ sends the closed $C^{2,\md}$ ball of radius $C\eps$ into itself. Arzel\`a--Ascoli gives relative compactness in $C^2$ of this convex ball, and the $C^{2,\md}$ norm is lower semicontinuous there because each second-derivative difference quotient passes to the limit before taking the supremum. Thus the ball is compact in $C^2$. If $\refmass_j\to \refmass$ in $C^2$, the reduced flows converge uniformly on bounded time intervals, and uniform convergence of $\Phi_0,\partial_y\Phi_0$ with $\partial_y\Phi_0\ge c$ gives convergence of $\iota,\partial_\zeta\iota$ near circles. There the period formula applies, and elsewhere the simple turns and \eqref{eq:map} give the same convergence of periods. Normalized averaging on the common buffer thus gives uniform convergence of $\mathcal A(\refmass_j)$ to $\mathcal A(\refmass)$, identifying every $C^2$ cluster point and proving $C^2$ continuity. Schauder's theorem gives a fixed point.
+
+For the comparison, start both orbits at the same point and use the reduced flow for bounded times. Their $(q,u)$ differ by $O(\Delta)$. Their centers $z$ differ by $O(\Delta)$ by strict convexity and the force formula, which is independent of potential constants. The distance of $(q-z,u)$ from zero is comparable to $d$ throughout the orbit by the display. If $d\lesssim\Delta$ both orbits remain within $O(\Delta)$ of the initial point. Otherwise the two continuous polar angles differ by $O(\Delta/d)$ over a bounded time, with compatible lifts. Their angular speeds in absolute value are bounded above and below since $\dot u=P'(z)-P'(q)$. One complete winding thus takes times differing by $O(\Delta/d)$. The reduced speed is $O(d)$, so matching normalized times costs $O(\Delta)$. Thus the two profiles on the normalized angle, with this common starting point, differ in supremum by $O(\eps\Delta)$, including the circular limit. More explicitly, if the starting angles in the two charts are $\alpha$ and $\alpha'$, the aligned profiles are $S(\psi+\alpha)$ and $S'(\psi+\alpha')$, where the prime denotes the second pullback. Their $m$th coefficients are $\mathrm e^{\ii m\alpha}S_m$ and $\mathrm e^{\ii m\alpha'}S'_m$. Integrating their difference against $\mathrm e^{-\ii m\psi}$ gives the mean estimate at $m=0$ and, by the reverse triangle inequality, $\big||S_m|-|S'_m|\big|\le C\eps\Delta$ for every $m$. On a circular orbit we can use any origin. By Parseval the $\ell^2$ norms of the nonconstant coefficients also differ by at most $C\eps\Delta$, since changing the angle origin preserves each norm.
+\end{proof}
+
+\begin{lemma}[Poisson regularity of the projection]\label{le:abel}
+For every reference fixed point of Lemma~\ref{le:proj}, $\refmass_s$ has $C^{2,1/2}$ norm $O(\eps)$. Thus $P$ has uniformly bounded $C^{3,1/2}$ norm after normalizing the potential, and the chart functions in \eqref{eq:map} have uniform $C^{1,1/2}$ bounds.
+\end{lemma}
+\begin{proof}
+Write $F=\prj_{\refmass_s} S(s)$ and $V(q,\ell)=(P(q)+\ell)/(2q)$.
+In the chart $F=\mathfrak f(E,\ell)$, with
+\[
+ E=V(q,\ell)+u^2/(4q).
+\]
+At a noncircular orbit take $q=z$ where $P'(z)=2E$. There $|u|\asymp d$ by strict convexity and the expression for $R$ above. At fixed $q,\ell$ the profile is even in $u$. Consequently $|F_u(q,u,\ell)|\lesssim\eps\md(|u|)$. The local change to energy on this leg gives
+\begin{equation}\label{eq:FE}
+ |\mathfrak f_E(E,\ell)|\lesssim\eps \md(d)/d.
+\end{equation}
+This is an orbital bound. At every crossing with this energy,
+\[
+ \left.\partial_q E\right|_{u,\ell}=
+          \frac{P'(q)-2E}{2q}=:\mathcal H(E,q),\qquad
+ |\mathcal H(E,q)|\lesssim d .
+\]
+The product $\mathfrak f_E \mathcal H$ is bounded by $C\eps$, and its difference between two observation radii at fixed $E,\ell$ with both crossings present costs $C\eps |q-q'|\md(d)/d$.
+
+By the physical volume formula $\refmass_s'(q)=4\pi^2 q^{-1}\int F\,du\,d\ell$. In $\refmass_s''$ the term from differentiating $q^{-1}$ is Lipschitz. Differentiate $F$ first in physical variables, then change to energy on the two legs. The remaining term, up to a fixed smooth factor, is
+\[
+ \int \mathfrak f_E(E,\ell)\mathcal H(E,q)
+        \frac{\one_{\{E>V(q,\ell)\}}}{\sqrt{E-V(q,\ell)}}\,dE\,d\ell .
+\]
+The label domain of integration can be kept fixed, with zero extension on the buffer. Indeed the crossing condition for an orbit in the triangle is exactly $E>V(q,\ell)$ by convexity. Circular labels have zero measure. The energies and angular momenta lie in fixed compact ranges.
+
+Writing $h=|q-q'|$, the $L^1_E$ difference of the two indicated kernels is $O(\sqrt h)$ uniformly in $\ell$. To see this integrate from the smaller threshold to the larger, then integrate the ordered difference above the larger threshold. The thresholds differ by $O(h)$. Use the bound on the product at a present crossing for this cost, including the regions where only one kernel occurs. On the common region the remaining difference costs $O(\eps h)$ since $d\gtrsim\sqrt{E-V(q,\ell)}$ and
+\[
+ \int_0^C \md(\sqrt x)\,\frac{dx}{x}<\infty .
+\]
+Here $\md(d)/d\lesssim \md(\sqrt x)/\sqrt x$ for $d\gtrsim\sqrt x$ by the modulus conventions. This proves the assertion on $\refmass_s$. The potential formula and the simplex integrals give the remaining bounds.
+\end{proof}
+
+\subsection{The witness}
+Use Fourier series in $\mathrm e^{\ii m\psi}$. Set
+\begin{equation}\label{eq:witness}
+ A=\sup_{s,\refmass_s,a,b}d
+    \Big(\sum_{m\ne0}|S_m(s,a,b)|^2\Big)^{1/2},
+\end{equation}
+where all fixed points from Lemma~\ref{le:proj} are included. If $A=0$, the distribution at every time equals its stationary projection in its actual field, so the Vlasov equation gives $\partial_t S=0$. Otherwise take a time $s$, fixed point and orbit attaining more than $A/2$, and translate $s$ to zero.
+
+Freeze this \emph{one} chart. Put
+\[
+ F=\prj_{\refmass_s}S(s),\qquad g(t)=S(s+t)-F,\qquad B=\op g .
+\]
+In all equations below $g$ can also denote its pullback. The reference equation gives
+\begin{equation}\label{eq:transport}
+ (\partial_t+\Omega\partial_\psi)g=\lin\,B(Q)+N,\quad
+ \lin=F_u/\sqrt{2q},\qquad N=B(q)g_u/\sqrt{2q},\qquad g_0(0)=0 .
+\end{equation}
+Indeed the change in $\dot u$ is $-B/r$. The coefficient $\lin$ is odd in $\psi$, is $C^{0,\md}$ of size $C\eps$ and $\lin B(Q)$ has zero mean.
+
+In physical variables
+\begin{equation}\label{eq:primitive}
+  N=\partial_u Z,\qquad Z=Bg/\sqrt{2q},
+\end{equation}
+where $q,\ell$ are held fixed. There is no derivative of $B$ in this identity. On the compact buffered region with $\ell>0$, the physical phase variables can be recovered smoothly by choosing the radial and a tangential velocity component. In particular $g$ has uniformly bounded $C^{1,\md}$ norm there. At fixed $q,\ell$, changing $u$ changes only radial velocity by a bounded multiple of the increment.
+
+\section{Mass tests with a velocity derivative}\label{sec:mass}
+\subsection{Mass and projected mass}
+Use $e_m(q;a,b)=(2\pi)^{-1}\int_{\{Q<q\}}\mathrm e^{\ii m\psi}d\psi$. For $m\ne0$ this is $\sin(m\psi_q)/(\pi m)$ on $a<q<b$, zero elsewhere. Here $\psi_q$ is the outgoing crossing. For a small $\alpha>0$ the weights $V_m=16\pi^3(w/\Omega)e_m$ satisfy
+\begin{equation}\label{eq:massbound}
+ \nm{V_m}_{C^\alpha_q}+[V_m]_{C^\alpha_b(C^\alpha_q)}
+       \lesssim |m|^{-1+4\alpha} .
+\end{equation}
+Indeed clip the crossing angle to $0,\pi$ beyond the turns. Its change in either $q$ or $b$ at displacements $h\le d/2$ is $O(\sqrt{h/d})$ from \eqref{eq:map}, by the half-angle formula. The factor $w=O(d)$ gives a uniform $1/2$-H\"older bound of the product even for larger displacements. Interpolate with $C/|m|$ to exponent $2\alpha$. The mixed difference is controlled by the smaller of the two separate bounds, hence by their geometric mean.
+
+We will use the following transfer of one derivative. For any compactly supported smooth $X$ on the buffered chart,
+\begin{equation}\label{eq:projmass}
+ \nm{\op\prj_{\refmass}(\partial_u X)}_{C^\alpha_q}\lesssim \nm X_\infty
+ \qquad(0<\alpha<1/2).
+\end{equation}
+By self-adjointness of the projection the test against $X$ is $-\partial_u e_0(q;a,b)$ at the physical input, since the physical measure in reduced coordinates is independent of $u$. Both $a_u,b_u$ are bounded by implicit differentiation, using $|u|\lesssim d$. At fixed labels the derivative of $e_0$ in either label is supported on $a<q<b$ and bounded by
+$C((q-a)(b-q))^{-1/2}$. Its observation derivative there is bounded by the same majorant times $C((q-a)^{-1}+(b-q)^{-1})$. These follow by differentiating the clipped angle integral in \eqref{eq:map} inside the interval. There is no jump in $e_0$ at a turn. The formulas hold weakly, for instance by smoothing in the observation radius, or by integrating in $u$ off the circular set and using continuity at the remaining isolated turns. In label measure $w\,da\,db\,d\psi$ the majorant has integral $O(\sqrt h)$ within $2h$ of either endpoint. Elsewhere integrate the observation derivative over a displacement $h$ for the same bound. This proves \eqref{eq:projmass}, also for $C^1$ data by approximation.
+
+\subsection{Both signs of the resolvent}
+Take $\mathcal Y=C([q_-,q_+];\mathbb C)$ with the supremum norm. For $\Re z\ne0$ put
+\[
+ R_z X=\sum_{m\ne0}\int_{a<b}\frac{V_m(\cdot\,;a,b)X_m(a,b)}{z+\ii m\Omega(a,b)}\dd a\dd b,\quad
+ \mathscr K_z B=R_z(\lin B(Q)),\quad \shifted_z=(1-\mathscr K_z)^{-1}R_z.
+\]
+All phase inputs are supported with the chart margin. We need a uniform bound on the space of \emph{continuous} fields, to avoid any power of the temporal frequency lost to a spatial seminorm.
+
+\begin{lemma}\label{le:res}
+For either sign of $\Re z$,
+\begin{align}
+ \nm{\mathscr K_z}_{\mathcal Y\to\mathcal Y}&\lesssim\eps,\qquad
+ \nm{\mathscr K_{z+\ii \vartheta}-\mathscr K_z}_{\mathcal Y\to\mathcal Y}
+     \lesssim\eps \sqrt{\md(|\vartheta|)}\quad (|\vartheta|\le1),\label{eq:K}\\
+ \nm{R_z f}_\infty&\lesssim
+ \frac{\mathfrak A_\sm}{\an{\omega}}\log(2+\an{\omega}/r_z),
+ \qquad
+ \mathfrak A_\sm=\sup_{m\ne0}\nm{d^\sm f_m}_\infty,\quad 0\le \sm<2 .\label{eq:R}
+\end{align}
+The absolute majorant satisfies the last estimate too. Here $\omega=\Im z$, $\an{\omega}=1+|\omega|$ and $r_z=\min(1,|\Re z|)$. For small $\eps$, $\nm{(1-\mathscr K_z)^{-1}}_{\mathcal Y\to\mathcal Y}\le2$ uniformly on each of the half-planes $\Re z>0$ and $\Re z<0$.
+\end{lemma}
+\begin{proof}
+In \eqref{eq:R} sum $1/|m|$ times the inverse denominator. For $|m|$ comparable with $\an{\omega}$, integrate first in $b$ by \eqref{eq:tw} at cost $C|m|^{-1}\log(2+|m|/r_z)$. In the low and high ranges the denominator is bounded below by a constant times $\an{\omega}+|m|$. The comparison interval can be enlarged by constants to cover bounded frequencies.
+
+For the weighted assertion change to $(y,a)$ with $y=\Omega$ first. At fixed $y$, $b_a=-\Omega_a/\Omega_b$ is negative with absolute value bounded above and below. Thus $\int d^{1-\sm}da$ is bounded and the same one-dimensional denominator estimate applies.
+
+For \eqref{eq:K} fix $a$, put $y=\Omega$ and extend the numerator
+$f(y)=V_m(\lin B(Q))_m/|\Omega_b|$ by zero. On each leg use $x=Q$ as variable, with density $\Omega/(l(x)\sqrt{(x-a)(b-x)})$. Then $B(x)$ stays fixed when $b$ changes. Put $h=|b'-b|<d/4$, $\eta=h/d$ and $M_m=\eps d\nm B_\infty/|m|$. We have $\nm{f(y)}_{\mathcal Y}\lesssim M_m$. Split the increment into three terms by first taking the change of measure and prefactors, then on the common interval changing the phases and finally $\lin$. In $\mathcal Y$ the bounds are
+\[
+\begin{aligned}
+ \nm{\Delta_{\rm measure}}&\lesssim M_m(\sqrt\eta+\eta+\sqrt h),\\
+ \nm{\Delta_{\rm phase}}&\lesssim M_m\min(2,|m|\sqrt\eta)
+     \lesssim M_m |m|^{1/4}\eta^{1/8},\\
+ \nm{\Delta_{\rm coefficient}}&\lesssim M_m\md(\sqrt\eta)
+     \lesssim M_m\md(\eta).
+\end{aligned}
+\]
+The first line includes the parts outside the overlap. The bare arcsine densities differ in $L^1$ by $O(\sqrt\eta)$ by ordering on the overlap and equality of their total integrals. The relative change of $w$ is $O(\eta)$, that of the smooth multipliers $O(h)$ and that of the inverse twist $O(\sqrt h)$. Both the input angle and clipped output angle change by $O(\sqrt\eta)$, as does the physical input point. This proves the last two lines. Since $d\md(h/d)\lesssim\md(h)$ and $\eta^{1/8}\lesssim\md(\eta)$, the $C^{0,\md}_y(\mathcal Y)$ bound is $C\eps |m|^{-3/4}\nm B_\infty$ by \eqref{eq:tw}. For $h\ge d/4$ both diameters are $O(h)$, so the pointwise bound suffices, also across the diagonal. The outer margin handles zero extension at the other end. The same argument applies to changes in $a$.
+
+For completeness, the Cauchy integral of a compactly supported continuous function $f$ at distance $\sigma\ne0$ from the line is bounded by
+\[
+ \nm f_{L^1}+\pi\nm f_\infty+2\int_0^1
+     \sup_{|y-y^\prime|\le h}\nm{f(y)-f(y^\prime)}\,\frac{dh}{h}.
+\]
+Subtract its value at the real center on the central unit neighborhood and integrate the constant symmetrically. For the translated difference with shift $\vartheta/m$ the increment modulus is bounded by twice the preceding constant for $f$ times $\sqrt{\md(|\vartheta|)\md(h)}$, using the smaller of the two increment bounds. Both Dini integrals converge. Sum with the denominator factor $1/|m|$ to prove \eqref{eq:K}. Local domination proves analyticity on both open half-planes.
+\end{proof}
+\subsection{Nested orbits on a level}
+On a fixed level $y=\Omega$ use $a$ as parameter, writing $b=b(y,a)$. The parameter interval is connected since the endpoint frequencies at $b=a$ and at the upper chart boundary both decrease with $a$. Moreover
+$b_a=-\Omega_a/\Omega_b$ lies between two strictly negative constants, so the intervals are nested and $d$ decreases at speed bounded above and below. In these variables phase volume is comparable to $d\,da\,dy\,d\psi$. One useful consequence is
+\begin{equation}\label{eq:fold}
+ \int_{a<q<b(y,a)}
+ \frac{b-a}{\sqrt{(q-a)(b-q)}}\,da\lesssim1 .
+\end{equation}
+Split $b-a=(q-a)+(b-q)$ and integrate each inverse square root separately. This estimate for absolute values has an oscillatory companion.
+
+\begin{lemma}[Two nested-orbit estimates]\label{le:nest}
+Restrict to $D\le d\le 2D$ at fixed $y$, $m\ne0$. The operator from $L^2_a$ to $L^2_q$ with kernel
+\[
+ \one_{a<q<b}\mathrm e^{\pm\ii m\psi_q}\,p(a,q)
+\]
+has norm at most $C D(\log(2+|m|)/|m|)^{1/2}$ if $p$ is bounded with bounded variation in $q$ uniformly in $a$. One may also take $p=D p_1(a,q)/u_a(q)$, with the same hypotheses on $p_1$ and $u_a(q)$ the outgoing speed. Bounds scale linearly with the size and variation bound.
+\end{lemma}
+\begin{proof}
+On the outgoing half write $u_a(q)>0$ for the speed through $q$ on orbit $a$ (the subscript here labels the orbit). Then $\partial_q\psi_q=y/u_a(q)$ and $u_a^2=2(2E q-P(q)-\ell)$. For $a<a'$ the difference $u_a^2-u_{a'}^2$ is affine in $q$. On the smaller interval it is bounded below by $c(a'-a)d$, with $d=b(y,a)-a$ the larger diameter. Indeed at the left endpoint $a'$ this follows from $u_a^2\asymp(q-a)(b-q)$ and $b-a'\gtrsim d$ by nesting and the two slope bounds. The right endpoint gives the same bound using $b-b'\gtrsim a'-a$.
+
+The reciprocal of the derivative of the phase difference, up to sign, is
+\[
+ \frac{u_a u_{a'}(u_a+u_{a'})}{y(u_a^2-u_{a'}^2)} .
+\]
+
+Its supremum and variation are $O(D^2/(a'-a))$ by unimodality of the speeds and monotonicity of the reciprocal affine factor. In the second case, multiplication by $D^2/(u_a u_{a'})$ cancels both speeds in the numerator and gives exactly the same bound. The remaining factors have bounded variation. Integration by parts on compact subintervals, then passage to the endpoints, bounds the adjoint product kernel by $C D^2/(|m||a-a'|)$ in both cases.
+
+There is also a bound $CD(1+\log(CD/|a-a'|))$ off the diagonal. For the singular kernel split the smaller interval near its midpoint. On the left, with $s=q-a'$, the product of absolute weights is at most $C D/\sqrt{s(s+a'-a)}$, and the right side is identical using $b-b'\asymp a'-a$. Integrate first up to the separation and then beyond it. This absolute bound also justifies the integral representation by Fubini for bounded inputs. Use it up to separation $D/|m|$ and integrate the oscillatory bound elsewhere. Both Schur integrals are $O(D^2\log(2+|m|)/|m|)$, proving the lemma by density.
+\end{proof}
+
+We use $\mathfrak J=w/\Omega$ as label density and $\EE_m=\one_{a<q<b}\sin(m\psi_q)$. At fixed $y$, for an input of size $F d^{-\sm}$ integrated with $\mathfrak J\,da/|\Omega_b|$, the costs on a diameter octave are
+\begin{equation}\label{eq:octave}
+\begin{array}{c|cc}
+ & L^\infty_q & L^2_q \\ \hline
+ \EE_m & C F D^{2-\sm}& C F D^{5/2-\sm}\Lambda_m\\
+ \nabla_{a,b}\EE_m,\ \partial_q\EE_m
+ & C |m| F D^{1-\sm} & C |m| F D^{3/2-\sm}\Lambda_m
+\end{array}
+\qquad \Lambda_m=\sqrt{\log(2+|m|)/|m|}.
+\end{equation}
+For the first column integrate the fold as in \eqref{eq:fold}, gaining $D$ there on a diameter octave. For the second, apply Lemma~\ref{le:nest} and the length $O(D)$ of the input interval. Indeed $u_a\partial_q\psi_q=y$, and $u_a\partial_\xi\psi_q$ for $\xi=a,b$ is uniformly bounded with bounded variation. To see the latter, differentiate $\psi(\theta;a,b)$ at fixed $q$. The fixed-$\theta$ derivatives are bounded with bounded $\theta$ derivative, and $u_a\theta_\xi=-l Q_\xi|_{\theta}$ with $Q_\xi|_\theta$ a half-angle square. There is no jump in $\EE_m$. For translations by $h$ the $L^2$ entry of the first row can therefore be multiplied by $C\min(1,|mh|/D)$. All entries apply also to complex amplitudes independent of observation radius.
+
+\section{Frequency windows}\label{sec:boot}
+\subsection{The bootstrap}
+For $I\subset[0,t_*]$, $t_*\le T$, write $\wh X_I(\omega)=\int_I \mathrm e^{-\ii\omega t}X(t)\,dt$. Use
+\begin{equation}\label{eq:scale}
+ L=\log(\mathrm e/A),\qquad T=A^{-1}L^{-20000},\qquad
+ H=\an{\omega}=1+|\omega|,\qquad r_\circ=T^{-1}L^{-40}.
+\end{equation}
+In particular $\log T\asymp L$. The symbol $r_\circ$ denotes the common narrow width. All constants are uniform as $A\to0$ and we may take $L$ arbitrarily large by reducing $\eps_0$. Write $\rms_\omega$ for the square root of the mean square over $|\tau-\omega|\le H/T$. For spatial functions $\Delta_h$ denotes translation by $h$ minus the identity. Fields are extended by zero beyond the chart. Indeed the total shell mass is conserved, the reference has this same mass and all the differences of enclosed masses used below vanish on the boundary buffers.
+
+With $B_0=\op\prj_{\refmass_s}g$ assume on $[0,t_*]$, for all times, labels and intervals, that
+\begin{align}
+ d|g_0(t)|&\le A,\qquad
+ \nm{B_0(t)}_\infty\le(A/T)L^{-100},\label{eq:boot}\\
+ \nm{\wh B_I(\omega)}_\infty&\le AL^4,\qquad
+ H\,\rms_\omega\nm{\wh B_I}_{L^2_q}\le AL^{20},\label{eq:bootB}\\
+ H\,\rms_\omega\nm{\Delta_h\wh B_I}_{L^2_q}
+ &\le AL^{20}\left((H|h|)^{1/4}+T^{-9/50}\right).
+ \label{eq:bootdiff}
+\end{align}
+The centers in the last two lines have $|\omega|\le T$, and we impose \eqref{eq:bootdiff} only for $|\omega|\ge 4$, $H|h|\le1$. We use the bounds also for larger translations by the triangle inequality. Intervals of frequencies of length at least $H/T$ and of comparable frequency size inside $[-T,T]$ have the same bounds up to a fixed factor, by covering them with these windows. We use $D$ for a dyadic diameter scale, $M$ for a dyadic mode size and $W$ for a test duration. These are distinct from the divided difference $\dvd$, the star mass $M_\star$ and the reference field $\refmass_s$.
+
+\paragraph{Continuity in the terminal time.}
+Fix $A>0$ and hence $T$. The classical solution on the compact box gives $B\in C([0,T];\mathcal Y)$ and continuous $B_0,g_0$ in the fixed chart, up to the closed label triangle. Parameterize $I=[u_0 t_*,u_1 t_*]$ by $0\le u_0\le u_1\le1$. At each frequency changing $t_*$ to $t_*'$ changes $\wh B_I$ in $\mathcal Y$ by at most $2|t_*-t_*'|\sup_{[0,T]}\nm B_\infty$. The same estimate up to a fixed constant holds in $L^2_q$, also after $\Delta_h$, by zero extension and the translation isometry. Write $\tau=\omega+zH/T$, $-1\le z\le1$. The window norm is now an $L^2(dz/2)$ norm, so its change satisfies the same bound by the reverse triangle inequality. The factor $H\le 1+T$ is bounded and the translation divisor is at least $T^{-9/50}$, even at $h=0$. Thus all normalized changes are uniform in endpoints, centers and shifts. For \eqref{eq:boot} use uniform continuity at times $u_0 t_*$ and take the supremum over $u_0$ and labels. The resulting suprema are continuous in $t_*$ and vanish at zero since $g_0(0)=B_0(0)=0$ and the intervals then have zero length.
+
+\subsection{Instantaneous estimates}
+In a reference chart chosen at the current time, the nonzero harmonics contribute at most $CA$ to the mass. Indeed the indicator coefficients have uniformly bounded square sum since they cost $C/|m|$. Cauchy--Schwarz on each orbit against the sequence in \eqref{eq:witness} thus costs $CA/d$, integrated with weight $O(d)$. Consequently the current and original reference masses differ by at most $\Delta_*=\nm B_\infty+CA$. Lemma~\ref{le:proj} bounds the change in the projection of the current data by $C\eps\Delta_*$. Taking mass and absorbing yields
+\begin{equation}\label{eq:snap}
+ \nm B_\infty\lesssim A+\nm{B_0}_\infty,\qquad
+ d\nm{(g_m(t))_{m\ne0}}_{\ell^2}\lesssim A+\eps\nm{B_0}_\infty.
+\end{equation}
+For the second estimate the diameters are comparable when $d\ge C\Delta_*$, by the center comparison in Lemma~\ref{le:proj}. Use its Parseval comparison. Otherwise the oscillation on the original orbit is $O(\eps d)\lesssim\eps\Delta_*$ by the Lipschitz bound on the current data.
+
+The first bootstrap bound in \eqref{eq:boot} gives $\nm{B_0}_\infty\lesssim A$ by the label volume $O(d)$. We allow an extra factor of $L$ hereafter to use one bound on all frequency bands. The full square sum at every time obeys
+\begin{equation}\label{eq:allharm}
+ d\nm{(g_m(t))_{m\in\Z}}_{\ell^2}\lesssim AL .
+\end{equation}
+
+For $I=[l_0,l_1]$, the exact transformed equation reads
+\begin{equation}\label{eq:fourier}
+ \ii(\omega+m\Omega)\wh g_{I,m}
+  =(E_I)_m+(\lin \wh B_I(Q))_m+\wh N_{I,m},\qquad
+ E_I=\mathrm e^{-\ii\omega l_0}g(l_0)-\mathrm e^{-\ii\omega l_1}g(l_1).
+\end{equation}
+
+We shall use two additional consequences. First,
+\begin{equation}\label{eq:local}
+ \sup_t\nm{g(t)}_{L^2_\psi}\lesssim
+ A L d^{-1}\mu_d,\qquad
+ \mu_d=\min(1,d/\sqrt A).
+\end{equation}
+For $d\le\sqrt A$, the oscillation is $O(d)$ and the mean is $O(\sqrt A)$ by moving from diameter $\sqrt A$ at bounded first derivative. Second, on any $I$ in the bootstrap range, $|I|\le W$, $W\ge1$,
+\begin{equation}\label{eq:fixedangle}
+ \sup_\psi\nm{g(\cdot,\psi)}_{L^2(I)}
+ \lesssim AL\sqrt W\,d^{-1}\mu_d .
+\end{equation}
+Divide into at most $2W$ pieces of length at most one. On each piece the free evolution of the left endpoint has the required unit time bound by rotation at speed bounded above and below. The difference is $O(AL)$ by \eqref{eq:transport}, \eqref{eq:snap} and the bounded velocity derivatives.
+
+The high field tail satisfies
+\begin{equation}\label{eq:high}
+ \nm{\wh B_I}_{L^2(|\tau|>T/8\,;\,L^2_q)}\lesssim AL^2/\sqrt T,\qquad
+ \nm{\wh B_I}_{L^2_\tau L^2_q}\lesssim AL^{21}.
+\end{equation}
+Indeed radial continuity gives $\partial_t B$ as a fixed smooth factor times $\int u g(q,u,\ell)\,du\,d\ell$. The stationary flux vanishes. Cauchy--Schwarz on the compact velocity range and \eqref{eq:local} integrated with measure $O(d)\,da\,db\,d\psi$ give $\nm{\partial_t B}_{L^2_q}\lesssim AL^2$, since $\int\mu_d^2\,dd/d\lesssim L$. Integrate by parts in time using \eqref{eq:snap} for the endpoints and Plancherel for the derivative. Other frequencies use \eqref{eq:bootB} on unit bands. On the entire line $\nm{\wh B_I(\cdot,q)}_{L^2_\tau}\lesssim AL\sqrt T$ by \eqref{eq:snap}.
+
+\subsection{Two product bounds}
+Write $\av$ for normalized angular integration and $\mathcal U_j=[j,j+1]$, $j\in\Z$. The arcsine density gives, for any spatial scalar or norm $b$,
+\begin{equation}\label{eq:foldB}
+ \av |b(Q)|\lesssim L^{1/2}d^{-1/2}\nm b_{L^2_q}
+           + T^{-50}\nm b_\infty .
+\end{equation}
+Discard a relative length $T^{-100}$ at each turn and apply Cauchy--Schwarz on the rest. On unit bands up to $T/2$, the angular average of the frequency $L^2$ norm of the field therefore costs $C AL^{22}d^{-1/2}/\an j$. Beyond $T/8$ the whole tail costs $C AL^3 d^{-1/2}/\sqrt T$. On a frequency interval of length $\lambda\ge H/T$ with comparable frequencies inside $[-T/2,T/2]$, the first bound holds with $\sqrt\lambda/H$ replacing $1/\an j$.
+
+In particular
+\begin{align}
+ \av\nm{\wh N_I(\cdot,\psi)}_{L^2_\tau}
+     &\lesssim AL^{23} d^{-1/2},\label{eq:N2}\\
+ \left\|\left(\sup_{\tau\in \mathcal U_j}\av|\wh Z_I(\tau)|\right)_j\right\|_{\ell^2}
+     &\lesssim A^2 L^{26}\sqrt W\,d^{-3/2}\mu_d .
+ \label{eq:Z2}
+\end{align}
+For \eqref{eq:N2} use bounded $g_u$ and Plancherel with \eqref{eq:high} and \eqref{eq:foldB}. For \eqref{eq:Z2} convolve in time frequency, with both factors restricted to $I$ and factor $1/(2\pi)$. At each angle, Cauchy--Schwarz on a unit field band $\mathcal U_i$ pairs its $L^2$ norm with the $L^2$ norm of $\wh g_I$ on at most three neighboring bands of $j-i$. Take the square sum in $j$ first and use \eqref{eq:fixedangle}. Sum the field norms after averaging over angle. Up to $T/4$ this costs a harmonic sum. Above $T/8$ the time integration by parts used for \eqref{eq:high} bounds the sum up to $T^{10}$ by $C AL^4 d^{-1/2}$ after angular averaging, using Cauchy--Schwarz on the derivative terms with weights $1/|i|$. The fold discard for each such band costs at most $CT^{-50}AL\sqrt T$.
+
+For the remaining field bands $|i|>T^{10}$, the same integration by parts and bounded flux give a whole-tail $L^2_\tau$ bound $O(T^{-4})$ at each radius. On every unit band $\mathcal U_j$ the fundamental theorem of calculus applied to $|F|^2$ from a point at or below its mean gives
+$\sup_{\mathcal U_j}|F|^2\le\int_{\mathcal U_j}(|F|^2+2|F||F'|)\,d\tau$.
+Thus with $F=\wh X$ for $X$ supported on $I\subset[0,T]$, summation, Cauchy--Schwarz and Plancherel with $\nm{tX}_2\le T\nm X_2$ give
+\[
+ \left\|\left(\sup_{\mathcal U_j}|\wh X|\right)_j\right\|_2
+          \lesssim\sqrt T\,\nm X_{L^2_t}.
+\]
+Apply this to the omitted inverse field transform times $\one_I g/\sqrt{2Q}$ to get a negligible error. In addition to \eqref{eq:Z2}, restricting just the field factor to $|\sigma|>T/8$ costs at most $C A^2 L^5\sqrt{W/T}\,d^{-3/2}\mu_d$ at each single output frequency by Cauchy--Schwarz and \eqref{eq:fixedangle}.
+
+\section{Changes of harmonic}\label{sec:odd}
+\subsection{Geometry of the odd coefficient}
+Write $\xi=a,b$ or $\Omega$ and let $\xi_u$ denote the physical derivative. Put
+$f_a=f_b=1$, $f_\Omega=\sqrt d$. At fixed $q,\ell$,
+\[
+ \xi_u=\frac{u}{q}\Gamma_\xi(a,b),\qquad
+ \Gamma_a=\frac{-a}{d \dvd(a)},\quad \Gamma_b=\frac{b}{d \dvd(b)},\qquad
+ \Gamma_\Omega=\Omega_a \Gamma_a+\Omega_b \Gamma_b.
+\]
+This follows by differentiating the turning equations. We have
+\begin{equation}\label{eq:geom}
+ |\Gamma_\xi|\lesssim f_\xi/d,\quad |\nabla \Gamma_\xi|\lesssim f_\xi d^{-2},\quad
+ |\xi_u|\lesssim f_\xi,\quad |\psi_u|\lesssim 1/d .
+\end{equation}
+For the frequency use symmetry and Lemma~\ref{le:abel}, which give $\Omega_a-\Omega_b=O(\sqrt d)$. In fact $|\nabla^2\Omega|\lesssim d^{-1/2}$ off the diagonal. At fixed $\theta$, the extension of $d\dvd(Q)=P[b,Q]-P[a,Q]$ is $C^{2,1/2}$ by integration of $P'$. Its second derivative on the diagonal equals the two product-rule terms with one derivative on each factor, by $\dvd\in C^{1,1/2}$. Subtract those terms off the diagonal. The remainder is $O(\sqrt d)$ by comparison with the diagonal, giving $|\nabla^2\dvd(Q)|\lesssim d^{-1/2}$. Differentiate the period formula. Since $\Gamma_a+\Gamma_b=O(1)$ with gradient $O(1/d)$, this proves the bound on $\nabla \Gamma_\Omega$ as well. The inverse chart Jacobian gives the angle bound. The same calculation gives $|\nabla^2 Q|\lesssim1$ at fixed $\psi$, since second derivatives of $\theta$ cost at most $C/d$ and $Q_\theta=O(d)$.
+
+Define for a spatial function $\cB$
+\[
+ C_m^\xi(\cB)=\av_\psi \xi_u \mathrm e^{\ii m\psi}\frac{\cB(Q)}{\sqrt{2Q}} .
+\]
+On the outgoing and returning halves $d\psi=\Omega\,dx/u$ with oriented $x=Q$. Hence
+\begin{equation}\label{eq:odd}
+ C_m^\xi(\cB)=\frac{\ii\Omega \Gamma_\xi}{\pi}
+       \int_a^b\sin(m\psi_x)\frac{\cB(x)}{x\sqrt{2x}}\,dx ,
+ \qquad C_0^\xi=0 .
+\end{equation}
+
+For each time interval $I$, $C_m^\xi(\sigma)$ abbreviates $C_m^\xi(\wh B_I(\sigma))$. We use $\Xi$ for the frequency size.
+
+\begin{lemma}[A quarter power on a large change]\label{le:jump}
+Let $d\gtrsim T^{-2/3}$ and let $\sigma$ range over a frequency interval of bounded length inside $[-T/2,T/2]$ with $\an\sigma\asymp \Xi$. For any subinterval of length $\lambda$, the $L^2_\sigma$ norm on it satisfies
+\begin{equation}\label{eq:coef}
+ \nm{C_m^\xi}_2+\frac{d}{\an m}\nm{\nabla C_m^\xi}_2
+ \lesssim \frac{A L^{25} f_\xi}{\Xi\sqrt d}\sqrt{\lambda+\Xi/T}\,
+ \begin{cases}d^{1/4}&|m|\gtrsim \Xi,\ m\ne0,\\1&\text{always}.\end{cases}
+\end{equation}
+The first estimate holds for any fixed positive comparison constant.
+\end{lemma}
+\begin{proof}
+Enlarge the subinterval if necessary to length at least $\Xi/T$. Write $\|\cdot\|_{\rm av}$ for the normalized $L^2_\sigma$ norm there. At fixed $x$, differentiate \eqref{eq:odd} in a label $\eta=a,b$. Both moving-limit terms vanish since the endpoint sines are $\sin(0)$ and $\sin(m\pi)$. The differentiated integrand is locally integrable up to the turns since $|\partial_\eta\psi_x|\lesssim ((x-a)(b-x))^{-1/2}$. This also proves the weak derivative formula by extending the sine by zero and applying Fubini.
+
+\paragraph{Angular weights.}
+Put $p(x)=1/(x\sqrt{2x})$. For a continuous spatial input $F$, fix the labels after taking the derivative and set $x=Q(\psi)$ on the outgoing leg, $dx=u\,d\psi/\Omega$. Define
+\[
+ A_0(\psi)=\frac{u}{d}p(Q),\qquad
+ A_\eta(\psi)=\frac{u}{d}\,d\,\partial_\eta\psi_x\big|_{x=Q} p(Q).
+\]
+Both weights and their first angular derivatives are bounded up to $0,\pi$, by the computation following \eqref{eq:octave}. The original coefficient is $\ii d\Gamma_\xi/\pi$ times
+\[
+ \mathscr S_m(F)=\int_0^\pi A_0(\psi)\sin(m\psi)F(Q)\,d\psi.
+\]
+The normalized derivative is exactly
+\[
+ \frac{d}{\an m}\partial_\eta C^\xi_m(F)
+ =\frac{\ii d^2\partial_\eta(\Omega \Gamma_\xi)}{\pi\Omega\an m}\mathscr S_m(F)
+ + \frac{\ii d \Gamma_\xi}{\pi}\frac m{\an m}
+       \int_0^\pi A_\eta(\psi)\cos(m\psi) F(Q)\,d\psi .
+\]
+The three prefactors cost $C f_\xi$ by \eqref{eq:geom}. With $F=\wh B_I(\sigma)$, \eqref{eq:foldB} and \eqref{eq:bootB} applied to $\|F\|_{\rm av}$ give the second estimate in \eqref{eq:coef} after restoring the length factor. This also covers large changes of harmonic if $d$ is bounded below.
+
+\paragraph{Large changes on small orbits.}
+Suppose $|m|\gtrsim\Xi$, $m\ne0$. For bounded $\Xi$ or $|m|\le d^{-1/4}$ use the spatial supremum $AL^4$ directly in both integrals. Indeed $\Xi\sqrt d\lesssim d^{1/4}$. Otherwise $|m|\ge d^{-1/4}$ and we can take all window centers of absolute value at least four. Smooth $F$ by convolution with a smooth compact probability kernel at length $h_m=d/|m|$, obtaining $F_{h_m}$. We do this \emph{after} writing the derivative formula, so $h_m$ is fixed in the two integrals. For $G=F-F_{h_m}$ and $G=h_m\partial_q F_{h_m}$,
+\[
+ \big\|\nm G_{L^2_q}\big\|_{\rm av}
+ \lesssim \frac{A L^{20}}{\Xi}\big((\Xi h_m)^{1/4}+T^{-9/50}\big)
+ \lesssim \frac{A L^{20}}{\Xi} d^{1/4}.
+\]
+Use \eqref{eq:bootdiff}, the zero integral of the derivative kernel, and $d\gtrsim T^{-2/3}$. Both choices of $G$ have spatial supremum $O(AL^4)$ for the fold discard. Thus the remainder is controlled as above.
+
+For the smooth part integrate once in $\psi$. In $\mathscr S_m(F_{h_m})$, including the prefactor derivative, the endpoint term is
+\[
+ \left[-\frac{\cos(m\psi)}m A_0 F_{h_m}(Q)\right]_0^\pi=0
+ \quad\text{since }u(0)=u(\pi)=0.
+\]
+For the differentiated sine the normalized integral instead gives
+\[
+ \frac m{\an m}\left[\frac{\sin(m\psi)}m A_\eta F_{h_m}(Q)\right]_0^\pi=0 .
+\]
+Here the primitive vanishes and $A_\eta$ need only be bounded. In the interiors the derivatives on the two weights gain $1/|m|\le d^{1/4}$. Those on $F_{h_m}(Q)$ are bounded by $C h_m|\partial_q F_{h_m}(Q)|$ since $|\partial_\psi Q|\lesssim d$. Apply the fold estimate once more, now with the displayed bound for the smoothed derivative. This proves both parts of \eqref{eq:coef}.
+
+\end{proof}
+
+\subsection{An elementary matrix bound}
+Write $y=\Omega$. Consider successive frequencies $(m,\tau')$, $(n,\tau)$ with $|\tau'+my|,|\tau+ny|\le2$ and $\sigma=\tau'-\tau$. Then $\an\sigma\asymp b_{mn}:=1+|m-n|$. A time window $W\in[1,T]$ gives $J=T/W$. Put
+\begin{equation}\label{eq:width}
+ w_n=(J+|n|)^{1/2},\quad \rho_n=w_n^2/T,\quad
+ D_n^{\rm in}(\tau)=\rho_n+\ii(\tau+ny),\quad
+ k_{mn}=b_{mn}^{-1}+(b_{mn}w_n^2)^{-1/2}.
+\end{equation}
+For $|m|,|n|\le N=\lceil CT\rceil$ put $R_N=1+2\sum_{j=1}^{2N}(1+j)^{-1}$. We have
+\[
+ \nm{k}_{\ell^2\to\ell^2}\le 2R_N,\qquad
+ \nm{(k_{mn}w_n/w_m)}_{\ell^2\to\ell^2}\le 3R_N,\qquad R_N\lesssim L.
+\]
+Indeed $b_{mn}^{-1}$ has row and column sums at most $R_N$. Also
+$\sum_{m,n}(b_{mn}w_n^2)^{-1}\le R_N\sum_n(J+|n|)^{-1}\le R_N^2$
+since $J\ge1$. Schur's test for the first term and the Hilbert--Schmidt estimate for the second give the first bound. Conjugation replaces $w_n$ by $w_m$ in the second term, and $w_n\le w_m+\sqrt{b_{mn}}$ bounds the conjugated first term by $b_{mn}^{-1}+(b_{mn}w_m^2)^{-1/2}$. The preceding checks now give the second bound.
+
+Let $\chi$ be a smooth cutoff equal to one on $[-1,1]$, zero outside $[-2,2]$, with bounded first derivative. For $d\gtrsim T^{-2/3}$ at fixed labels and preceding frequency, restricted to $|\sigma|\le T/8$, one has for $m\ne n$
+\begin{align}
+ \int_{|\tau+ny|\le2}\frac{|C^\xi_{n-m}(\sigma)|}{|D_n^{\rm in}|}\,d\sigma
+ &\lesssim A L^{27} f_\xi d^{-1/2} d^{1/4} k_{mn},\label{eq:k}\\
+ \left\|\one_{|\tau+ny|\le2} C^\xi_{n-m}(\sigma)
+                    \frac{\rho_n}{D_n^{\rm in}}\right\|_{L^2_\sigma}
+ &\lesssim A L^{27} f_\xi d^{-1/2} d^{1/4} k_{mn}\sqrt{\rho_n}.
+ \label{eq:kw}
+\end{align}
+Split into $|\tau+ny|\lesssim\rho_n$ and dyadic distances $\lambda\ge\rho_n$. At each scale the first integral uses Cauchy--Schwarz, \eqref{eq:coef} and $\sqrt{1+b_{mn}/(T\lambda)}\le1+\sqrt{b_{mn}}/w_n$. In the second use the same bound times $\rho_n/\sqrt\lambda$. A bounded width above one costs a fixed factor. Both bounds hold for the label gradient of $C$ at an additional cost $C b_{mn}/d$. They vanish for $n=m$ by \eqref{eq:odd}. We can therefore take the quarter power on the first coefficient even if subsequent coefficients are estimated without it.
+
+The same bound as \eqref{eq:k} holds with $|(\lin \wh B_I(\tau)(Q))_n|$ inserted and an extra factor $C AL^{22}d^{-1/2}/\an n$. Indeed $\lambda\ge\rho_n\gtrsim\an\tau/T$ and the fold estimate on this interval pairs with \eqref{eq:coef} by Cauchy--Schwarz. All such uses below have $|\tau|\le T/2$.
+
+\section{Repeated transfer in a weak test}\label{sec:walk}
+Write
+\[
+ U^\xi_m(\tau')=\av_\psi \xi_u \mathrm e^{-\ii m\psi}\wh Z_I(\tau'),\qquad
+ \cost_\xi=f_\xi/\sqrt d .
+\]
+Here $\xi$ indexes a label or the frequency and $\cost_\xi$ is a weight, distinct from $b_{mn}$. We first give the transfer with a general exterior multiplier. This permits separate treatment of derivatives of the mass kernel and of a localized endpoint test.
+
+\subsection{Exterior tests}
+Work on $D\le d\le 2D$ up to fixed factors, with $D\gtrsim T^{-2/3}$. In this section define
+\begin{equation}\label{eq:cut}
+ P_D=\max(1,T D^{3/2}/L^3),\qquad k_*=\lfloor L\rfloor .
+\end{equation}
+Use the test measure $\mathfrak J\,da\,db$ and begin with $U^{\xi_0}_{m_0}(\tau_0)$, $|\tau_0+m_0 y|\le2$. The frequency is either constant or $-m_0 y$. Assume $|m_0|\le C P_D$ and, in the second case, $|m_0|W\lesssim T\sqrt d$. We use a single $m_0$ with $J=1$ or a block of at most $C J$ indices $|m_0|\lesssim J$ with $\tau_0=-m_0y$. The initial interval $I\subset[0,W]\cap[0,t_*]$, $W$ and $D$ are common to the block. Tests are localized by smooth cutoffs if necessary, including the restriction $|\tau_0+m_0 y|\le2$. At the outer chart boundaries the data vanish on a fixed buffer.
+
+Write the multiplier as $\varphi_{m_0}\Pi_{m_0}\mathcal D_0^{-p_*}$ with the following conventions.
+\begin{enumerate}[label=(\alph*)]
+\item The smooth factor $\varphi_{m_0}$ can be differentiated repeatedly. For every label multi-index $\gamma$ of order $p\le k_*$,
+\[
+ |\partial^\gamma \varphi_{m_0}|\le G(C T\sqrt d\,L^{30})^p
+\]
+with a common majorant $G$. We use constants and rescaled bumps here.
+\item For constant $\tau_0=\omega$ we allow $p_*=2$ and
+$\mathcal D_0=r_H+\ii(\omega+m_0y)$ with $|m_0|/r_H\lesssim T L^{170}$. Otherwise set $p_*=0$ and omit this factor.
+\item $\Pi_{m_0}$ collects the remaining factors, such as cutoffs and observation kernels. A derivative reaching any one of them ends that branch. We state their first derivative bounds in each application.
+\end{enumerate}
+The estimates below use the common exterior majorant
+$G\max_{m_0}|\Pi_{m_0}\mathcal D_0^{-p_*}|$ at each label. For a differentiated factor in (c) use its gradient in this majorant, and sum over the fixed number of such factors. Take an absolute value for a singleton and the $\ell^2$ norm for a block. Define
+\[
+ \mathfrak V=\begin{cases}\sqrt{1+|m_0|}&\text{singleton with }J=1,\\1&\text{block}.\end{cases}
+\]
+The initial projection $\xi_0$ is also common to all entries. The multiplier $t/W$ in the initial product is allowed.
+\begin{lemma}[Transfer bounds]\label{le:walk}
+For exterior tests $\Phi_{m_0}=\varphi_{m_0}\Pi_{m_0}\mathcal D_0^{-p_*}$ as above, consider
+\[
+ \left(\int \mathfrak J\,\Phi_{m_0}\,U_{m_0}^{\xi_0}(\tau_0)\,da\,db\right)_{m_0}.
+\]
+After integration by parts the integrands at fixed labels satisfy the following bounds before including the exterior majorants. Multiply by those majorants and integrate against $\mathfrak J\,da\,db$ to bound the displayed vector.
+\begin{enumerate}[label=(\Alph*)]
+\item With (c) undifferentiated, the cost is at most
+\begin{equation}\label{eq:walk}
+ C L^{1000} A^2 \cost_{\xi_0} \mathfrak V d^{-3/2}.
+\end{equation}
+\item When a factor of (c) is differentiated, include its label gradient instead of its size. The cost before this gradient is at most
+\begin{equation}\label{eq:walkstop}
+ C L^{1000} A^3 \cost_{\xi_0} \sqrt W\,d^{-3/2}\mu_d .
+\end{equation}
+\end{enumerate}
+A single undifferentiated observation sine or its first derivative can be kept outside these estimates, with coefficients independent of observation radius.
+\end{lemma}
+\begin{proof}
+We first decompose one projection. Then we iterate this exact decomposition to depth $k_*$ and bound its partial sums. We differentiate only the original factors and bound each resulting term separately.
+
+\paragraph{One step.}
+Write $m,\tau'$ for the preceding harmonic and frequency, with $|\tau'+my|\le2$. Time convolution and angular Fourier expansion give $U_m^\xi(\tau')$ as
+\begin{equation}\label{eq:pair}
+ \frac1{2\pi}\sum_n\int_\R C_{n-m}^\xi(\sigma)
+                    \wh g_{I,n}(\tau'-\sigma)\,d\sigma .
+\end{equation}
+Both factors use $I$. The identity follows from Plancherel and angular $L^2$ duality. Cut first to $|\sigma|\le T/8$. Split using $\chi(\tau+ny)$, $\tau=\tau'-\sigma$, keeping the near part only for $|\sigma|\le P_D$. All retained harmonics have size $O(L P_D)$, since each frequency increment costs at most $P_D$ and $y$ is bounded below. Thus $|\tau'|\le T/8$ for large $L$, including at the last step.
+
+\paragraph{Terms ending without another velocity derivative.}
+For an array $X_n(\tau)$ at fixed labels set
+\[
+ X^\#_n=\sup_{|\tau+ny|\le2}|X_n(\tau)|,\qquad
+ \nm X_{\alpha}=\nm{(X^\#_n/w_n^\alpha)_n}_{\ell^2},\qquad \alpha=0,1 .
+\]
+When a cutoff is present, extend the array by zero outside the allowed indices. We claim that the sum of the absolute majorants of the terms ending without another derivative has $\nm{\cdot}_1$ norm, on $|m|\lesssim LP_D$, at most
+\begin{equation}\label{eq:terminal}
+ C L^{80} A^2 \cost_\xi d^{-3/2}/\sqrt J .
+\end{equation}
+For each fixed $I$ this estimate takes the frequency supremum inside the square sum. We use $\sum_{|m|\lesssim T}w_m^{-2}\lesssim L$ when only a uniform bound is needed.
+
+For $|\sigma|>T/8$ apply the single-frequency tail following \eqref{eq:Z2} with $|\xi_u|\lesssim f_\xi$. This costs $C A^2 L^5 \cost_\xi d^{-1}/\sqrt J$ uniformly. For $P_D<|\sigma|\le T/8$ on the near part, only a bounded number of $n$ occur at each $\sigma$. Over each unit $\sigma$ band the possible $n$ still number $O(1)$, and $\an\sigma\asymp b_{mn}$. Use \eqref{eq:coef} and sum squares of the field coefficients over these bands, gaining $d^{1/4}/\sqrt{P_D}$. Cauchy--Schwarz with the full angle and time Plancherel bound $C AL\sqrt W/d$ for $\wh g$ now suffices because
+\begin{equation}\label{eq:tailgain}
+ d^{1/4}\sqrt{T/P_D}\lesssim L^{3/2}d^{-1/2}.
+\end{equation}
+
+For the far part $1-\chi(\tau+ny)$ use \eqref{eq:fourier} directly, dividing by $\ii(\tau+ny)$. On $\tau\in \mathcal U_j$ the inverse with cutoff costs $C/(1+|j+ny|)$. The field factor in \eqref{eq:pair} has frequency $L^2$ norm at most $C AL^{25} \cost_\xi/(1+|j+my|)$ there, uniformly in $n$, by the second bound of \eqref{eq:coef}. The two endpoint sequences have square norm $O(AL/d)$ by \eqref{eq:allharm}. For the other two numerators use on $\mathcal U_j$ the angular average of their frequency $L^2$ norms, independent of $n$, bounded in $\ell^2_j$ by $C AL^{23} d^{-1/2}$ by \eqref{eq:N2} and \eqref{eq:foldB}. Cauchy--Schwarz on each unit interval followed by the row and column sums $O(L)$ of $(1+|j+ny|)^{-1}$ and $(1+|j+my|)^{-1}$ gives unweighted $\ell^2_m$ cost $C A^2 L^{54} \cost_\xi/d$. Here first keep $|n|\le T^{10}$. For larger $n$ the omitted angular sum of the transforms of $g$ before division is bounded by $C T T^{-5}$ by angular $H^1$ and Cauchy--Schwarz. Indeed $\sup_n|C^\xi_{n-m}(\sigma)|\lesssim f_\xi\av|\wh B_I(\sigma,Q)|$ pointwise. By \eqref{eq:foldB} integrating this majorant over the retained bands costs at most $C A L^{27} \cost_\xi$, so even the square sum of this remainder is harmless. This proves \eqref{eq:terminal} for the far part.
+
+For each remaining term use the exact identity
+\begin{equation}\label{eq:inner}
+ \wh g_{I,n}(\tau)=
+ \frac{(E_I)_n+(\lin \wh B_I(\tau)(Q))_n+\rho_n\wh g_{I,n}(\tau)}
+ {D_n^{\rm in}}+\frac{\wh N_{I,n}(\tau)}{D_n^{\rm in}}.
+\end{equation}
+Both endpoints of $I$ occur even for $n=0$. For the endpoints apply \eqref{eq:k} to the sequence $|g_n(l_0)|+|g_n(l_1)|$ and use \eqref{eq:allharm}. For the linear term apply the variant following \eqref{eq:kw}, using $(1/\an n)_n\in\ell^2$. In both cases use the unweighted matrix bound and $w_m\ge\sqrt J$. For the third use \eqref{eq:kw} paired with $\nm{\wh g_{I,n}}_{L^2_\tau}$. The latter sequence has norm at most $C AL\sqrt W/d$. After dividing by $w_m$, the matrix is bounded by a constant times
+\[
+ A L^{27} \cost_\xi \frac{1}{\sqrt T}\left(k_{mn}\frac{w_n}{w_m}\right).
+\]
+This proves \eqref{eq:terminal}. The square root of $\rho_n$ in \eqref{eq:kw} is crucial.
+
+\paragraph{The exact differentiation rule.}
+For the last term of \eqref{eq:inner} let $\mathscr M$ denote the product of the full exterior test, the accumulated coefficients and poles and the new $C^\xi_{n-m}\chi(\tau+ny)/D_n^{\rm in}$. Physical phase volume has no $u$ derivative in its density. Integrating by parts at fixed physical $q,\ell$, the new integrand against label volume after angle averaging is
+\begin{equation}\label{eq:move}
+ -\av \mathrm e^{-\ii n\psi}
+ \left[(\partial_u \mathscr M-\ii n\psi_u \mathscr M)\wh Z_I(\tau)
+               + \mathscr M(\partial_u\tau)\partial_\tau\wh Z_I(\tau)\right].
+\end{equation}
+Indeed at moving frequency the fixed-frequency derivative equals the total derivative of the composite minus $(\partial_u\tau)\partial_\tau\wh Z_I$. Integrating the total derivative by parts gives the first term in \eqref{eq:move}. There is no derivative of $\mathfrak J$.
+
+\paragraph{Induction on the partial sums.}
+Write $n_0=m_0$ and $\delta=0$ for fixed frequency, $\delta=1$ for $\tau_0=-m_0y$. Put
+\[
+ \tau_s=\tau_0-\sum_{i=1}^s\sigma_i,\quad
+ \nu_s=n_s-\delta m_0,\quad
+ \chi_s=\chi(\tau_s+n_s y),\quad
+ \mathcal D_s=D^{\rm in}_{n_s}(\tau_s)\quad(s\ge1).
+\]
+Use $\nu_0=m_0$ for the outer copies when present. In particular the physical derivatives of all $\tau_s$ are $-\delta m_0\Omega_u$ at fixed increments. We write $C^\xi_{n-m;I}$ and $U^\xi_{m;I}$ to exhibit the interval.
+
+Hereafter $j$ counts continuations and $s$ indexes positions in a history. For $0\le j\le k_*$, the initial integral is the sum of the terms already ended and a remainder indexed by the histories of $j$ continuations. For the latter, sum in $n_1,\ldots,n_j$, integrate each $\sigma_s$ over $[-P_D,P_D]$ with measure $d\sigma_s/(2\pi)$, and average the interval parameters as specified below. The integrand against $\mathfrak J\,da\,db$ for a given history is
+\[
+\begin{aligned}
+ &\Pi_{m_0}(-1)^{|\gamma|}\partial^\gamma \varphi_{m_0}
+    \mathcal D_0^{-p_0}
+    \prod_{s=1}^j
+    \frac{C^{\xi_{s-1}}_{n_s-n_{s-1};I_{s-1}}(\sigma_s)\chi_s}
+         {\mathcal D_s^{p_s}}\\[1pt]
+ &\hspace{20mm}{}\times
+    \prod_{s\in\mathscr P}(\ii\nu_{\alpha_s})
+    \prod_{s\in\mathcal T}(-\ii\delta m_0 W)
+    \ U^{\xi_j}_{n_j;I_j}(\tau_j).
+\end{aligned}
+\]
+Each history records exactly one continuation at each step. The set $\mathscr P$ records pole derivatives, with $\alpha_s\in\{0,\ldots,s\}$ the chosen pole. Absent poles are excluded. Copies are distinguished, so each choice carries coefficient one. Thus
+\[
+ p_i=p_i^{\rm init}+\#\{s\in\mathscr P:\alpha_s=i\},\qquad
+ p^{\rm init}_0=p_*,\quad p^{\rm init}_i=1\quad(i\ge1).
+\]
+The set $\mathcal T$ records time multipliers from the last term of \eqref{eq:move}. The remaining steps count the label derivatives of $\varphi_{m_0}$ in $\gamma$, so $|\gamma|+|\mathscr P|+|\mathcal T|=j$. The output projection $\xi_s$ is $\Omega$ for $s\in\mathscr P\cup\mathcal T$ and the chosen label $a$ or $b$ otherwise.
+
+At depth zero the product is empty, $\gamma=0$, $p_0=p_*$ and $I_0=I$. For an initial multiplier $t/W$ first average $I_0=I\cap[v_0,W]$ against $dv_0/W$ on $[0,W]$, using
+\[
+ \frac{t}{W}\one_I(t)=\frac1W\int_0^W\one_{I\cap[v,W]}(t)\,dv .
+\]
+This proves the initial assertion. For the step from $j$ to $l=j+1$, expand the last projection by \eqref{eq:pair} with $I_j$ on \emph{both} factors. Set aside the terms of \eqref{eq:terminal}. The last numerator in \eqref{eq:inner} adds the new coefficient on $I_j$, $\chi_l$ and one copy of $\mathcal D_l^{-1}$ to the multiplier in \eqref{eq:move}. Apply the product rule.
+\begin{itemize}
+\item On any copy of $\mathcal D_i^{-1}$, including $i=l$, the minus derivative produces the extra ratio $\ii\nu_i/\mathcal D_i$ and $\Omega_u$. This increments $p_i$ and appends $l$ to $\mathscr P$. On $\partial^\gamma \varphi_{m_0}$ it increments $\gamma$ in the chosen label, changes the sign and gives the corresponding $a_u$ or $b_u$. In both cases $I_l=I_j$.
+\item The frequency correction gives $-\ii\delta m_0 W$ times the projection with $\Omega_u$ and multiplier $t/W$. Append $l$ to $\mathcal T$ and average over $I_l=I_j\cap[v_l,W]$ with $dv_l/W$. Only the new terminal projection is restricted. The coefficient just created keeps $I_j$, and every earlier coefficient keeps $I_{s-1}$. At the next expansion both factors of that terminal projection will therefore use $I_l$.
+\item A derivative on $\Pi_{m_0}$, a coefficient, a near cutoff or the angular exponential ends the term with $\wh Z_{I_j}(\tau_l)$. No such factor is differentiated twice.
+\end{itemize}
+This exhausts \eqref{eq:move} and proves the partial-sum identity by induction. The scalars $v_s$ are time thresholds in a fixed cube with probability measure. For a given history fix them before estimating any sequence. The intervals are then independent of the indices and frequencies, including the single interval at the terminal position.
+
+All changes of variables and integrations by parts take place off the diagonal on a fixed diameter octave. The frequency limits, window length, $P_D$ and widths are independent of the labels on each test. The smooth cutoffs allow fixed finite index limits. As in \eqref{eq:projmass}, one may convolve a clipped observation sine in the observation variable before transferring, then pass to its first weak derivatives by the integrable fold bounds. The terminal band estimates, \eqref{eq:N2} and the finite retained ranges justify Fubini and passage through the interval averages.
+
+\paragraph{Backward estimates for the partial sums.}
+Here is the norm estimate used at each edge of a history. At fixed $I$ let $\mathcal L_{\xi,I}$ sum and integrate the absolute values of a single coefficient times $\chi(\tau+ny)/D_n^{\rm in}$ against $|X_n(\tau)|$, with $\tau=\tau'-\sigma$, $|\sigma|\le P_D$. For every $|\tau'+my|\le2$ the input on the support of the cutoff is bounded by $X^\#_n$. Equation~\eqref{eq:k} is uniform in that preceding frequency. Thus
+\[
+  (\mathcal L_{\xi,I}X)^\#_m
+   \le C AL^{27}\cost_\xi d^{1/4}\sum_n k_{mn} X^\#_n,\qquad
+  \nm{\mathcal L_{\xi,I}X}_\alpha
+   \le C AL^{28} \cost_\xi d^{1/4}\nm X_\alpha.
+\]
+In the second inequality the matrix is $k_{mn}(w_n/w_m)^\alpha$ by division at the output. This uses the supremum for each $n$ before the square sum and involves no sum over frequency centers. Starting with the last edge and applying the first inequality successively gives the positive matrix product. In particular the same bound allows a single change of weight at any specified index, as detailed below.
+
+To include the differentiated factors, strip out the exterior majorant. For a history of length $j$ we claim that the product of its additional pole ratios, time factors and smooth derivative costs, multiplied by $\prod_{s=1}^j \cost_{\xi_s}$, costs at most $(CT L^{170})^j$. For a pole, $\cost_\Omega=1$ and
+\[
+ \frac{|n_i|}{|\mathcal D_i|}\le T,\qquad
+ \frac{\delta|m_0|}{|\mathcal D_i|}\le\delta |m_0| W
+       \lesssim T\sqrt d\quad(i\ge1).
+\]
+The outer ratio is at most $CT L^{170}$ and the time factor at most $CT\sqrt d$. The remaining $p=|\gamma|$ weights are $d^{-1/2}$ each, canceling $(\sqrt d)^p$ in (a). This bound is on the entire derivative of order $p$. There is no division by a value of a bump or its derivatives.
+
+The Gevrey bumps used below have radius $\varrho$ fixed at the test center, $\varrho^{-1}\lesssim T d L^8$ on their support, and integral one against label volume. Their unscaled derivatives of order $s$ cost $C^{s+1}(s!)^2$ by the construction in Lemma~\ref{le:gzero}. For initial derivative order $\delta_*=0$ or $1$, choose $G=C/(d\varrho^{2+\delta_*})$ on the support disk, with any constant multiplier included. The order $p$ cost divided by this envelope is at most
+\[
+ (C/\varrho)^p\big((p+\delta_*)!/(\delta_*)!\big)^2
+ \le (C L^2/\varrho)^p\le (C T\sqrt d\,L^{10})^p ,
+ \qquad 0\le p\le k_* .
+\]
+Indeed the factorial ratio contains $p$ factors at most $L+1$, and the normalization is constant in the differentiated variables. This verifies (a) simultaneously for all label choices through the final step.
+
+At step $l$ there are at most $2+l+(l-1)=2l+1$ pole copies before differentiation. Choosing only among poles therefore gives at most $(2j+1)!!=\prod_{l=1}^j(2l+1)\le(3L)^j$ histories, with equality in the count for two initial copies and every step a pole derivative. The two smooth choices and one time choice increase the total to at most $\prod_{l=1}^j(2l+4)\le(CL)^j$. The number of possible stopping derivatives at the next step is $O(j+1)$.
+
+More precisely, replace each active projection at depth $j$ by $\cost_{\xi_j} X_{n_j}(\tau_j)$, allowing a measurable array, continuous in frequency, specific to the history and its fixed interval parameters, with $\nm X_\alpha\le1$. For that history the earlier indices and frequencies enter the array only through $n_j,\tau_j$.
+
+Fix any continuation history $\mathfrak h$ of length $j$ and let $d\pi(\mathbf v)$ be the product of $dv_s/W$ for its time restrictions, including $s=0$ if required. The empty product has mass one. For each $\mathbf v$ set $Y_j=|X|$ and, for $s=j-1,\ldots,0$, let $Y_s=\mathcal L_{\xi_s,I_s(\mathbf v)}Y_{s+1}$. These are the absolute suffixes after bounding the extra pole copies by $|\nu_i|/|\mathcal D_i|$ and extracting the preceding uniform costs. For every $0\le s\le j$ and every $n_s$, Fubini and the one-step bound give
+\[
+\begin{aligned}
+ \sup_{|\tau_s+n_s y|\le2}\int Y_s(n_s,\tau_s;\mathbf v)\,d\pi
+ &\le \int\sup_{|\tau_s+n_s y|\le2}Y_s(n_s,\tau_s;\mathbf v)\,d\pi\\
+ &\le \left(\prod_{i=s}^{j-1} C AL^{27}\cost_{\xi_i}d^{1/4}\right)
+   \int\!\big(k^{j-s}X^\#(\mathbf v)\big)_{n_s}\,d\pi .
+\end{aligned}
+\]
+The power of $k$ is a matrix product, with identity at $s=j$. Each backward step uses \eqref{eq:k} at fixed $\mathbf v$ and every preceding frequency. Dividing by $w_{n_s}^\alpha$ and applying Minkowski gives the same product with $L^{28}$ in place of $L^{27}$ times $\int\nm{X(\mathbf v)}_\alpha\,d\pi\le1$ as an $\ell^2$ bound. Now sum over histories. After removing the exterior majorant, the $\ell^2$ norm of the resulting absolute sum divided entrywise by $w_{m_0}^{\alpha}$ is at most $\cost_{\xi_0}(C AL^{220}T)^j$. At $j=0$ this follows by restriction to the initial indices. The $j$ edge weights $\prod_{s=0}^{j-1}\cost_{\xi_s}$ and the terminal $\cost_{\xi_j}$ leave only $\cost_{\xi_0}$ after the cancellation above. The logarithmic exponents per step sum to $27+1+170+1=199$, accounting for \eqref{eq:k}, the matrix norm, differentiation and choices. We have used $d^{1/4}\lesssim1$ on each edge and can retain this gain once on the first edge when $j\ge1$. The interval averages preserve the estimate. With room for all fixed constants the bound uses
+\begin{equation}\label{eq:contract}
+ \left(C L^{220} A T\right)^j\le L^{-19000j}.
+\end{equation}
+\par\smallskip\noindent\emph{Depth margin.} If $AT=L^{-\lambda_T}$, absorbing an arbitrary constant while retaining $L^{-19000}$ per step requires $\lambda_T>220+19000=19220$ in this normalization. Our choice $20000$ leaves $780$ logarithmic powers.
+
+\paragraph{Summing the terminal terms.}
+For \eqref{eq:terminal} use $\alpha=1$ and return to the original norm at the root by $w_{m_0}/\sqrt J\lesssim\mathfrak V$. Summing \eqref{eq:contract} over $0\le j<k_*$ gives \eqref{eq:walk} with $L^{80}$ here. At depth $k_*$ keep the unexpanded projection. By \eqref{eq:Z2}, $|\xi_u|\lesssim f_\xi$ and bounded overlap of $|\tau'+my|\le2$, its unweighted norm is at most $C A^2 L^{26}\sqrt W \cost_\xi d^{-1}$. The estimate with $\alpha=0$ now suffices, since
+\[
+ L^{-19000\lfloor L\rfloor}\sqrt T
+ =\exp\!\left(\tfrac12\log T-19000\lfloor L\rfloor\log L\right)
+ =o(L^{-N})
+\]
+for every fixed $N$. This uses $\log T=O(L)$.
+
+\paragraph{Stopping derivatives.}
+After $j$ continuations a stop at $l=j+1$ adds one coefficient and ends with $\wh Z_{I_j}$. The sequence of near-frequency suprema of $\av|\wh Z_{I_j}|$ has unweighted norm at most $C A^2 L^{26}\sqrt W d^{-3/2}\mu_d$ by the same overlap argument. For a derivative on (c), keep the indicated exterior gradient, bound $|a_u|+|b_u|$ by a constant and use the last edge with $\alpha=0$. Its $\cost_{\xi_j}$ supplies the terminal weight of the previous $j$ edges. Summing \eqref{eq:contract} gives \eqref{eq:walkstop}. Any observation sine or its gradient still depends only on the initial labels, mode and observation radius. Its coefficient is independent of that radius.
+
+For any other stop the extra cost in the product estimate is bounded by
+\[
+ C d^{-1}\sum_{\ell_*=0}^l(1+|n_{\ell_*}|).
+\]
+Indeed a coefficient at position $s$ uses the differentiated version of \eqref{eq:k} at cost $C b_{n_{s-1}n_s}/d$, including the first gain $d^{1/4}$ if $s=1$. For a cutoff replace it by a constant on the same support and use $|\nu_s\Omega_u|\lesssim(|n_s|+|n_0|)\sqrt d$. The angular derivative costs $C|n_l|/d$ by \eqref{eq:geom}. These are bounds for the differentiated integrals even if the original factors vanish.
+
+For each summand mark its index $\ell_*$. The reachable range gives
+\[
+ 1+|n_{\ell_*}|\lesssim\sqrt{L P_D}\,w_{n_{\ell_*}}.
+\]
+Writing $k_s=k_{n_{s-1}n_s}$, we have the identity
+\[
+ \frac{w_{n_{\ell_*}}}{w_{m_0}}\prod_{s=1}^{l} k_s
+ =\prod_{s=1}^{\ell_*}\left(k_s\frac{w_{n_s}}{w_{n_{s-1}}}\right)
+  \prod_{s=\ell_*+1}^{l}k_s .
+\]
+Apply the unweighted estimate on the suffix first, then the conjugated estimate on the prefix, with the empty product allowed at either end. Restoring $w_{m_0}\lesssim\mathfrak V\sqrt J$ gives $\sqrt{JW}=\sqrt T$ together with the terminal time norm. The extra edge costs $C AL^{28} \cost_{\xi_j}$, retaining the first gain in the full product. Beyond the geometric series the powers of $L$ cost at most $28+26+1/2+2$ for that edge, the terminal bound, the marked weight and the choices of stop and mark. Hence the total is bounded by
+\begin{equation}\label{eq:marked}
+ C L^{150} A^3 \cost_{\xi_0} d^{1/4} \mathfrak V
+       d^{-5/2}\sqrt{T P_D}\,\mu_d .
+\end{equation}
+Since $P_D\lesssim T d^{3/2}$ on the specified diameters, $A\sqrt{TP_D}\lesssim(AT)d^{3/4}$. This turns \eqref{eq:marked} into \eqref{eq:walk}. The common power $L^{1000}$ in the two stated bounds rounds up the $L^{80}$ and $L^{150}$ estimates so subsequent applications can use a single allowance.
+
+\end{proof}
+
+\begin{remark}[The unique diameter balance]
+The two powers $3/2$ and $1/4$ have different origins. For a general cutoff $T d^\kappa$ and a gain $d^\nu$, the losses beyond $d^{-1}$ for the mean test are $d^{\nu-\kappa/2}$ in \eqref{eq:tailgain} and $d^{\nu-3/2+\kappa/2}$ in \eqref{eq:marked}. Requiring each to be no worse than $d^{-1/2}$ gives $2-2\nu\le\kappa\le1+2\nu$. At $\nu=1/4$ the unique feasible corner is $\kappa=3/2$, with equality on both sides. Any loss of $d^{-\epsilon}$ for fixed $\epsilon>0$ in either estimate would break this balance. This is a constraint on these estimates alone.
+\end{remark}
+
+\section{Control of the mean}\label{sec:mean}
+\subsection{Pointwise labels}
+Under the bootstrap the map $(a,b)\mapsto g(t,a,b,\cdot)$ into $L^2_\psi$ has bounded $C^{1,\md}$ norm by the chart and Lemma~\ref{le:proj}. By \eqref{eq:local} its norm is $O(\sqrt A L)$. Take a one-sided difference of length $A^{1/4}$ in each label, moving away from the diagonal as needed. The support buffer supplies room. Thus
+\begin{equation}\label{eq:grad}
+ \sup_{t,a,b}\nm{\nabla g(t)}_{L^2_\psi}
+   \lesssim A^{1/4} L+\md(A^{1/4})\lesssim L^{-100000}.
+\end{equation}
+This includes the mean and extends to the diagonal by continuity.
+
+\begin{lemma}\label{le:gzero}
+Uniformly on the bootstrap interval, $d|g_0(t)|\lesssim AL^{-200}$.
+\end{lemma}
+\begin{proof}
+For $d\ge d_c=T^{-1/2}$ average with a nonnegative smooth bump $\phi$ of radius $\varrho=c/(Td)\le d/4$, normalized to integral one against $\mathfrak J\,da\,db$. Its values are bounded by $C/(d \varrho^2)$. We use a fixed rescaled bump with derivatives of order $j$ bounded by $C^{j+1}(j!)^2$ before rescaling. For instance use products of $\exp(-1/(1-x^2))$ on $(-1,1)$, extended by zero. On a complex disk of radius a small constant times the distance $s$ to the nearer endpoint the exponential has modulus at most $C\mathrm e^{-c/s}$. Cauchy's formula and optimization of $s^{-j}\mathrm e^{-c/s}$ give these bounds. Shrink the product support to a disk. The calculation in Lemma~\ref{le:walk} now verifies (a) for the bump and its first derivatives.
+
+By \eqref{eq:grad} the weighted change from the center is $O(d\varrho L^{-100000})$. Integrate the zero mode of \eqref{eq:transport} from zero, using oddness and $g_0(0)=0$. Transfer the derivative of $\wh Z_{[0,t]}(0)$ to $\phi$. The tests are $-\partial_\xi\phi$ against $U^\xi_0(0)$ for $\xi=a,b$, using $W=T$. Lemma~\ref{le:walk} gives weighted cost
+\[
+ C L^{1000} d \varrho^{-1} A^2 d^{-2}\lesssim A(AT)L^{1000}.
+\]
+For $d<d_c$ compare at fixed $a$ with $d_c$, using \eqref{eq:grad} once more. The weighted error is at most $C d_c^2 L^{-100000}$. All terms are $o(AL^{-200})$.
+\end{proof}
+
+\subsection{The projected mass}
+\begin{lemma}\label{le:meanmass}
+Uniformly in $t$ and $I$,
+\begin{align}
+ \nm{B_0(t)}_\infty&\lesssim (A/T)L^{-180},\label{eq:B0}\\
+ H\nm{\wh{B_0}_I(\omega)}_\infty
+ &\lesssim\begin{cases} A L^{-180}&|\omega|\le1,\\
+             A/T+A^2\sqrt T L^{27}&|\omega|>1 .
+ \end{cases}\label{eq:meanfreq}
+\end{align}
+\end{lemma}
+\begin{proof}
+At observation $q$ write $e_{0,h_D}$ for the convolution of $e_0(q;a,b)$ in $q$ with an even smooth probability kernel supported on $[-h_D,h_D]$. Replace $e_0$ by a smooth combination $E$ as follows. Use a smooth partition in $d$ into octaves $D\gtrsim d_c$ and one bottom interval $d\lesssim d_c$, with bounded overlap and derivatives through order two bounded by $C_j D^{-j}$, using $D=d_c$ on the bottom. Such a partition is obtained by differencing rescaled copies of a single cutoff. On each part use $e_{0,h_D}$ with
+\begin{equation}\label{eq:obs}
+                  h_D=L^{-200}/(T D).
+\end{equation}
+The following estimates are at fixed $d$, integrated in $a$ with $b=a+d$, and all label derivatives are taken before that restriction. On $d\asymp D$,
+\begin{equation}\label{eq:smooth}
+ \int |e_0-e_{0,h_D}|\,da\lesssim h_D^{3/2}/\sqrt d,\quad
+ \int|\nabla e_{0,h_D}|\,da\lesssim1,\quad
+ \int|\nabla^2 e_{0,h_D}|\,da\lesssim (d h_D)^{-1/2}.
+\end{equation}
+Indeed near either endpoint within $2h_D$ the first integrand is $O(\sqrt{h_D/d})$. Elsewhere use evenness and the second observation derivative bound $C d^{-1/2}s^{-3/2}$ on the interval, with $s$ the distance to the nearer turn. This follows from the angle density and its derivative. The first label derivative uses the integrable fold in Section~\ref{sec:mass}. For the second, away from those neighborhoods differentiate the angle twice. The derivatives of the half-angle variable there cost at most $C/\sqrt{ds}$ and $C/(\sqrt d\,s^{3/2})$, respectively, by differentiating $\sin^2(\theta/2)=(q-a)/d$. The remaining derivatives of $\psi(\theta;a,b)$ are bounded through first order and $O(1/d)$ at second order, which gives the same majorant up to constants. In the neighborhoods differentiate the averaged smoothed indicator twice using the bounds on $\nabla Q,\nabla^2 Q$ from Section~\ref{sec:odd}. This costs $O(h_D^{-2}\sqrt{h_D/d})$ since only that fraction of angles enters. Integration proves \eqref{eq:smooth}.
+
+On the bottom interval the error has integral $O(h_D)$ by monotonicity in the observation radius and the angle representation. More explicitly, for fixed $\theta$ the point $Q=a+d\sin^2(\theta/2)$ translates at unit speed, with a bounded angle weight. Also the two integrated derivative bounds are $C$ and $C/h_D$ on that interval. Use the smoothed indicator at fixed $\psi$ and the bounded derivatives of $Q$, then integrate the portion $|q-Q|\le h_D$ in $a,\psi$ using the same change to $\theta$. Combining the estimates gives
+\begin{equation}\label{eq:smooth2}
+ \int|\nabla E|\,da\lesssim1,\qquad
+ \int|\nabla^2 E|\,da\lesssim L^{200}\sqrt T .
+\end{equation}
+On a partition derivative subtract $e_0$ from each $e_{0,h_D}$ by the partition identity. This bounds the terms with one or two cutoff derivatives on the values by $C h_D/D$ or $C h_D/D^2$, respectively. The mixed terms cost $C/D$. All are admissible since $D\gtrsim T^{-1/2}$.
+
+Replacing $e_0$ by $E$ in $B_0(t)$ costs $O((A/T)L^{-199})$. Indeed $\mathfrak J|g_0|\lesssim A$. Each upper octave costs $C A D h_D^{3/2}/\sqrt D\le C(A/T)L^{-300}$, and the bottom one costs $C A d_c h_D$. Integrate the mean equation to $t$ and transfer once in physical volume to $E$. We obtain the pairings of $-\partial_\xi E$ with $U^\xi_0(0)$, up to a fixed multiplier. No term on the diagonal is needed. For example a cutoff removing $d<\delta$ before that first transfer has derivative cost $O(\delta)$ after integration for fixed $T$, by boundedness of the product and the volume factor $d$.
+
+On $d<2T^{-2/3}$ use \eqref{eq:Z2} directly. By \eqref{eq:smooth2} this costs at most
+\[
+ C A^2 L^{26}\sqrt T\int_0^{2T^{-2/3}}d^{-1/2}
+           (d/\sqrt A)\,dd\lesssim (A/T)L^{26}\sqrt{AT}.
+\]
+On the rest use a smooth octave partition, derivatives $O(1/d)$, inserted \emph{after} the transfer. Apply Lemma~\ref{le:walk} with $W=T$. The cost from \eqref{eq:walk} is $C A^2 L^{1000}\int_{T^{-2/3}}^{C}dd/d$. By \eqref{eq:walkstop} the remaining terms are bounded by
+\[
+ C A^3 L^{1200}\sqrt T\int_{T^{-2/3}}^C
+      \mu_d(\sqrt T+1/d)\,\frac{dd}{d}
+ \lesssim C A^3 L^{1201}\sqrt T(\sqrt T+1/\sqrt A).
+\]
+Both are $o((A/T)L^{-180})$. This proves \eqref{eq:B0}. At low frequencies multiply by $T$. Above unit frequency integrate in time by parts with $\partial_t B_0=\op\prj_{\refmass_s}\partial_u Z$. The transform of this derivative costs $C A^2\sqrt T L^{26}$ by one transfer to $e_0$, the fold bound for $\nabla e_0$ in $L^1_a$ at fixed $d$, and $\int_0^C d^{-1/2}dd<\infty$ in \eqref{eq:Z2}. This proves \eqref{eq:meanfreq}.
+\end{proof}
+
+\section{Field estimates}\label{sec:field}
+\subsection{Outer denominators}
+We prove strict improvements of \eqref{eq:bootB}--\eqref{eq:bootdiff}. For $H\le L^{120}$ we will also obtain, at $\rho=r_\circ,r_\circ/2$,
+\begin{equation}\label{eq:ends}
+ \wh B_{[0,W]}(\omega)=B^0_\rho(\omega)-\mathrm e^{-\ii\omega W}B^W_\rho(\omega)
+                  +O_{\mathcal Y}(AL^{-35}),\qquad
+ B^{t^\prime}_\rho(\omega)=\shifted_{\rho+\ii\omega}g(t^\prime),\quad 0\le t^\prime\le T.
+\end{equation}
+Only intervals within the bootstrap range are used here.
+
+Fix a compact interval $\cI\Subset(0,\infty)$ containing all orbit frequencies in its interior. At center $\omega$ call modes $cH\le|m|\le C H$ comparable, with constants broad enough that $|\tau+my|\gtrsim H+|m|$ elsewhere on the entire frequency window and all $y\in\cI$. For general $H$ use the widths
+\[
+ r_m=H/T\quad\text{on comparable modes},\qquad r_m=r_\circ\quad\text{elsewhere}.
+\]
+We call this the wide estimate. For \eqref{eq:ends} and the low-frequency spatial supremum use instead $r_m=\rho$ throughout, only at the center. Put $D_m^{\rm out}=r_m+\ii(\tau+my)$, and write $\mathcal R$ for the expression $R_z$ with these denominators. Equation \eqref{eq:fourier} gives exactly
+\begin{equation}\label{eq:resid}
+ \wh B_I=\wh{B_0}_I+
+ \mathcal R\left(E_I+\lin \wh B_I(Q)+\wh N_I+(r_m\wh g_{I,m})_m\right).
+\end{equation}
+We invert only in the common-width case.
+
+For any dyadic group $|m|\asymp M$, possibly intersected with either range,
+\begin{equation}\label{eq:dyadsum}
+ \sum_m\int_{\cI}\frac{dy}{|D_m^{\rm out}|}\lesssim
+      \log(2+M/r_\circ)\min(1,M/H).
+\end{equation} Integrate first in $y$ on comparable modes and use separation elsewhere. In the wide estimate $|D_m^{\rm out}|$ stays comparable to its value at the center. Thus one may apply \eqref{eq:octave} at each $\tau$, take mean squares at fixed $y$ and commute the $L^2$ integrals in $\tau$ and $a$ before the $y$ integration. This allows a mean-square input bound at fixed labels. For input bounded by $F d^{-\sm}$ in this sense, $\sm\le 1$, the group costs in the $H$-weighted spatial $L^2$ estimate, including its translation version divided by $(H|h|)^{1/4}$ for $h\ne0$, at most
+\begin{equation}\label{eq:normal}
+ C F \log^2(2+M/r_\circ)\, H M^{-3/2}
+                \min(1,M/H)\max(1,(M/H)^{1/4}).
+\end{equation}
+Use \eqref{eq:octave} with $e_m=\EE_m/(\pi m)$, losing at most $D^{-1/4}$ in the diameter sum. For inputs bounded pointwise by $F d^{-\sm}$ the spatial supremum cost of the group is at most $C F\log(2+M/r_\circ)M^{-1}\min(1,M/H)$. The sum in this last estimate is $O(FL/H)$ for $H\le 2T$ by the absolute resolvent argument, using $C/H$ per lower group before summation. Infinite tails with logarithms here and below are summed geometrically.
+
+\paragraph{Endpoints, linear terms and width residuals.}
+In the common-width supremum estimate the endpoints cost $C AL^2/H$, and the residual $\rho\wh g_I$ costs $C AL^{-38}/H$ by \eqref{eq:allharm}. In the wide estimate the same bounds hold off comparability. On comparable modes the residual pointwise bound is $C AL H/d$, giving spatial supremum cost $C AL^2$. Its frequency mean-square bound on each label is instead
+\begin{equation}\label{eq:outergain}
+ \frac HT\left(\frac{T}{2H}\int_{\R}|\wh g_{I,m}(\tau)|^2\,d\tau\right)^{1/2}
+       \lesssim AL\sqrt H/d .
+\end{equation}
+This is Plancherel and \eqref{eq:allharm}. The factor $\sqrt H$ cancels the $H^{-1/2}$ in \eqref{eq:normal} for $M\asymp H$. Hence the endpoints and residuals together cost $C AL^3$ in both weighted estimates of \eqref{eq:normal}.
+
+The linear term in the wide estimate costs $C AL^5/H$ in the supremum at the center and $C AL^6$ in the weighted estimates by \eqref{eq:bootB}. For windows crossing $|\tau|=T$ the pointwise bootstrap is only used at the center. For the frequency mean-square bound on the linear input there, use the field mean-square bootstrap on the very same window with \eqref{eq:foldB}. The discard uses $\sup_q\nm{\wh B_I(\cdot,q)}_2\lesssim AL\sqrt T$. The result $C AL^{22}/(H\sqrt d)$ suffices since $H\asymp T$. The mean term has \eqref{eq:meanfreq}, hence its translations satisfy the required floor wherever \eqref{eq:bootdiff} is imposed.
+
+\subsection{Splitting the nonlinear input}
+We estimate $\mathcal R\wh N_I$. In the following calculations a bound $C A L^{1400}T^{-1/5}$ in the weighted spatial $L^2$ estimate may also be used for translations by the triangle inequality, since $1/5>9/50$. In the spatial supremum we aim at $O(AL^{-100})$ for this entire input.
+
+Since $N$ is supported in $I$ after restriction, \eqref{eq:N2} gives the pointwise bound $C AL^{23}\sqrt T\,d^{-1/2}$ and the window bound $C AL^{23}\sqrt{T/H}\,d^{-1/2}$. Use these directly on comparable modes when $H>T^{3/5}$ and other dyadic groups when $M>T^{3/5}$. The supremum sum costs $C AL^{25} T^{-1/10}$. In \eqref{eq:normal} the frequency-dependent factor, including $\sqrt{T/H}$, is at most $C\sqrt T/M$, since for $M>H$ it has an additional $(H/M)^{1/4}$ and for $M<H$ an additional $(M/H)^{1/2}$. Thus the weighted bounds cost $C AL^{26}T^{-1/10}$ including the translation factor as in \eqref{eq:normal}.
+
+For the remaining modes insert a smooth diameter cutoff zero below $d_c=T^{-1/2}$ and one above $2d_c$. Its complement costs $C AL^{25}\sqrt T d_c^{3/2}\lesssim A L^{25}T^{-1/4}$ even in $H$ times the spatial supremum by integrating $d^{1/2}$ on each level and applying the absolute resolvent bound. On the cutoff portion transfer $\partial_u$ in physical phase volume to the test
+\[
+   \zeta(d)\,\frac{e_m(q;a,b)\mathrm e^{-\ii m\psi}}{D_m^{\rm out}}.
+\]
+Here $\zeta$ denotes the cutoff. When the derivative hits the cutoff or angular exponential the size, before the inverse denominator, is bounded by $C/d$ with observation factor $\EE_m$ retained. When it hits $e_m$ use the second row of \eqref{eq:octave} divided by $|m|$. The remaining derivative lands on $(D_m^{\rm out})^{-1}$, giving $-\ii m\Omega_u/(D_m^{\rm out})^2$. We keep this contribution separate until Section~\ref{sec:double}, equation~\eqref{eq:double}. For the cutoff, angular and crossing terms use \eqref{eq:Z2} with $W=T$.
+
+For clarity set $P_0=A^2\sqrt T L^{26}$. On each octave the first row uses $F=C P_0$, $\sm=5/2$, the second $F=C P_0$, $\sm=3/2$. The spatial supremum sum is at most $C P_0 L^3 d_c^{-1/2}$. The weighted $L^2$ cost per mode group, summed in diameter, is at most
+\[
+ C P_0 L^3 H M^{-1/2}\min(1,M/H)
+              \lesssim P_0 L^3 T^{3/10}.
+\]
+Here $M\lesssim T^{3/5}$. The total fits the $T^{-1/5}$ allowance. These are precisely the terms where we use the singular version of Lemma~\ref{le:nest}.
+
+\subsection{The remaining double pole}
+\label{sec:double}
+Up to a fixed scalar the term left after differentiating the denominator is
+\begin{equation}\label{eq:double}
+ \sum_m\int \mathfrak J\zeta(d)\EE_m(q;a,b)
+     \frac{U_m^\Omega(\tau)}{(D_m^{\rm out})^2}\,da\,db .
+\end{equation}
+The derivative cancels the divisor $m$ in the crossing. Off comparability we have $\sum_m\int_{\cI}|D_m^{\rm out}|^{-2}\,dy\lesssim M/(M+H)^2$. For comparable modes use $\chi(\tau+my)$, with $\chi$ as in Section~\ref{sec:odd}. The complement costs $O(1)$ for that sum by integration outside unit distance. In these two discarded parts use $|U_m^\Omega|\lesssim P_0 d^{-1}$ by \eqref{eq:Z2}. The spatial supremum costs $C P_0 L$, the weighted spatial $L^2$ cost is at most $C P_0 L^2(1+\sqrt H)$, with the $\sqrt H$ term needed only for comparable groups where $H\le T^{3/5}$. Indeed on other groups $H M/(M+H)^2\le1$. These costs again fit the floor.
+
+It remains to estimate \eqref{eq:double} with the near cutoff and comparable modes. Insert a smooth partition in diameter octaves after the first transfer. When $H>P_D$ use
+\[
+ |U_m^\Omega|\lesssim A^2 L^{28}\sqrt H\, d^{-7/4}
+\]
+by \eqref{eq:Z2} and $\sqrt{T/H}\lesssim L^{3/2}d^{-3/4}$. Otherwise use Lemma~\ref{le:walk} at fixed $\tau$ with $J=1$, $\xi_0=\Omega$ and two exterior copies with $\mathcal D_0=D_m^{\rm out}$. For the wide estimate $|m|/r_m\lesssim T$, and at the smaller common widths this ratio is at most $C T L^{160}$. The factors of type (c) are the diameter and near cutoffs and $\EE_m$. The undifferentiated estimate \eqref{eq:walk} is at least as strong as the preceding bound with $L^{1000}$ in place of $L^{28}$. The observation factor has survived. Since
+\[
+ \sum_{|m|\asymp H}\int_{\cI}|D_m^{\rm out}|^{-2}\,dy\lesssim 1/r_H
+\]
+with $r_H$ the width in use, the spatial supremum costs at most $C L^{1002} A^2\sqrt H/r_H$. This is $O(AL^{-100})$ at either choice of width in its range. In the wide estimate the weighted spatial $L^2$ norm, including translations divided by $(H|h|)^{1/4}$, costs at most
+\[
+ C L^{1003} A^2 H/r_H=C L^{1003}A^2 T.
+\]
+Indeed in \eqref{eq:octave} the diameter exponent is $5/2-7/4-1/4=1/2$ even for translations. This bound holds pointwise throughout the window.
+
+Finally a derivative of the cutoffs costs $C(1/d+H)$, and for the observation derivative use the second row of \eqref{eq:octave}. With \eqref{eq:walkstop} all such terms together cost at most
+\[
+ C L^{1004} A^3\sqrt T\, H d_c^{-1/2}/r_H
+ \quad\text{in supremum},\qquad
+ C L^{1004} A^3\sqrt T\, H^{3/2}/r_H
+ \quad\text{in weighted } L^2_q .
+\]
+For the latter, before summing diameters the exponent is at worst zero. The supremum estimate suffices also for the common widths at $H\le L^{120}$. In the wide estimate the second cost divided by $A$ is bounded by $C L^{1004}(AT)^2\sqrt{H/T}$, within the floor since $H\le T^{3/5}$. No spatial derivative of this last term is required.
+
+\subsection{Closing the interval}
+For $H\le L^{120}$ at the center and common widths apply Lemma~\ref{le:res} to \eqref{eq:resid}. The mean, nonlinear term and width residual together are $O_{\mathcal Y}(AL^{-38})$, the endpoints $O_{\mathcal Y}(AL^2/H)$. This gives \eqref{eq:ends} and the improved spatial supremum $C AL^2$. At $H>L^{120}$ the wide estimate gives the same global bound directly, since $AL^5/H$ is then negligible. The two wide mean-square estimates are bounded by $C AL^7$ after weighting and, for translations, dividing by the rightmost parenthesis in \eqref{eq:bootdiff}. Indeed the part charged to the floor has an additional factor $L^{1400} T^{-1/50}$ or smaller after division. Thus \eqref{eq:bootB}--\eqref{eq:bootdiff} improve strictly. Lemmas~\ref{le:gzero} and \ref{le:meanmass} improve \eqref{eq:boot}, so continuity gives the bounds up to $t_*=T$.
+
+\section{Recovering the angular oscillation}\label{sec:endpoint}
+Use $\rho=r_\circ,r_\circ/2$. For each dyadic $K\ge1$ write $\nm{\cdot}_K$ for the square norm over $K\le|m|<2K$. Put
+\begin{equation}\label{eq:correct}
+ \omega_m=-m y,\qquad
+ \mathfrak g^{t^\prime}_m=g_m(t^\prime)+(\lin B^{t^\prime}_\rho(\omega_m)(Q))_m,\qquad
+ p_K=(K L^{10}/T)^{1/2}.
+\end{equation}
+The superscript $t^\prime\in[0,T]$ denotes a time. By Lemma~\ref{le:res} with $\sm=1$ and \eqref{eq:allharm},
+\begin{equation}\label{eq:freq}
+ \nm{B^{t^\prime}_\rho(\omega)}_\infty\lesssim
+       AL\,\log(2+H/r_\circ)/H .
+\end{equation}
+
+\begin{lemma}\label{le:variation}
+Uniformly in $t^\prime,K$ one has $d\nm{\mathfrak g^{t^\prime}_m}_K\lesssim AL^2$, and for $d\le2p_K$ this improves to $C AL^{-10}$. If $d>2p_K$, moving the labels inside the triangle by at most $C_*/(Td)$ changes the block by at most $C AL^{-10}/d$ for each fixed $C_*$. In addition, for $|\vartheta|\le L^{110}/T$,
+\begin{equation}\label{eq:variation}
+ \nm{B^{t^\prime}_\rho(\omega+\vartheta)-B^{t^\prime}_\rho(\omega)}_\infty\lesssim AL^{-100}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The direct data have the stated general bound and shift bound by \eqref{eq:allharm} and \eqref{eq:grad}, since $1/T=A L^{20000}$. At $d\le2p_K$ and $K=1$ integrate \eqref{eq:grad} from the diagonal where all nonzero coefficients vanish. For $K\ge2$ we claim
+\begin{equation}\label{eq:circle}
+ \nm{g_m(t^\prime)}_K\lesssim
+       \frac dK\big(\md(d/K)+d K^{-1/2}\big).
+\end{equation}
+In angular $C^{1,1/2}$ the pair $(Q,u)$ equals a constant plus a first harmonic up to $O(d^2)$. Indeed $l(\theta)-l(0)$ has $C^{1,1/2}$ norm $O(d)$ by the simplex formula and the factor $d$ in $Q_\theta$. The same holds for $\theta(\psi)-\psi$ by the normalized angle formula. Substitute in \eqref{eq:map}. The third variable $\ell$ is constant. In differentiating the restriction of the physical data in angle, first replace the orbit derivative by that of its first harmonic. The discarded product has differences at angular distance $h$ bounded by $C d^2(h^{1/2}+\md(dh))$. For the remaining product subtract a constant physical gradient times that first harmonic derivative. Differences now cost $C d(\md(dh)+h\md(d))\lesssim d\md(dh)$ by the modulus conventions. The subtracted term has no modes in the block. Take $h=\pi/(2K)$ and use Parseval since $|\mathrm e^{\ii mh}-1|\ge\sqrt2$ on the block. This proves \eqref{eq:circle}. Here $d/K\lesssim L^5/\sqrt T$ and $d^3/K^{3/2}\lesssim L^{15}T^{-3/2}$, proving the small-diameter assertion for the direct data.
+
+To prove \eqref{eq:variation} take $y$ as integration variable at fixed $a$ in the $n$th resolvent numerator and translate it by $\vartheta/n$. Let $h=C|\vartheta/n|$. Including $1/|\Omega_b|$ in the weight, the integral in $a$ of the absolute numerator change at each $y$, uniformly in observation radius, is at most
+\[
+ C AL |n|^{-3/4} h^{1/8}
+       + C |n|^{-1} L^{-100000} h .
+\]
+Indeed where either diameter is $\lesssim h$ or the diagonal is crossed, the $a$ interval has length $O(h)$ by nesting and each full numerator is bounded by $CAL/|n|$. Elsewhere a shift in $b$ of size at most $h$ changes the crossing sine by $C|n|^{1/4}(h/d)^{1/8}$, by clipping and interpolation. The relative density change costs $C h/d$ and the inverse twist change $C\sqrt h$. Integrate these powers using comparability of the diameters and $\int d^{-1/8}da\lesssim1$. The data change uses \eqref{eq:grad}. The outer buffer allows zero extension. Integrate the denominator on the enlarged frequency interval at cost $C\log(2+|n|/r_\circ)/|n|$ and sum. The result is bounded by
+\[
+ C AL^2 |\vartheta|^{1/8}+ C L^{-99999}|\vartheta| .
+\]
+The inverse identity, \eqref{eq:K} and \eqref{eq:freq} give \eqref{eq:variation}.
+
+For the correction in \eqref{eq:correct} its weighted size is at most $C d AL\log(2+K/r_\circ)/\sqrt K$ by \eqref{eq:freq}. This suffices if $K\ge L^{26}$ or $d\le C L^{-40}$, including changed comparable diameters. It covers all small diameters in the assertion since $p_K$ is smaller than $L^{-40}$ for $K<L^{26}$. Otherwise the frequency change is at most $C L^{66}/T$. Apply \eqref{eq:variation}. At fixed frequency the orbit change in the angular integral costs at most
+\[
+ C\eps\nm{B^{t^\prime}_\rho}_\infty
+       \left(|m|^{1/4}(h/d)^{1/8}+\md(h/d)\right)
+\]
+for displacement $h\le C_*/(Td)$ by the arcsine argument in Lemma~\ref{le:res}. Even after multiplying by $C\sqrt K$ the two errors suffice. This proves the lemma.
+\end{proof}
+
+\subsection{One time and one shift for a block}
+\begin{lemma}\label{le:shear}
+For $\rho=r_\circ,r_\circ/2$, $\sup_{K,a,b}d\nm{\mathfrak g^0_m}_K\lesssim AL^{-6}$.
+\end{lemma}
+\begin{proof}
+It suffices to work at $d>2p_K$ on the support buffer. In particular $K\lesssim T d^2/L^{10}$. Set
+\[
+ W=Td/(C_d K),\qquad \varrho_*=(Td L^8)^{-1},
+\]
+where $C_d\ge1$ exceeds the maximal diameter. Thus $1\le W\le T$. Keep $W$ fixed. At fixed $a$ choose a second $b'>b$ within $C/(Td)$ so that the absolute change in $\Omega W$ is $\pi/(2K)$, by \eqref{eq:tw}. The outer margin allows this direction, so the second diameter also exceeds $2p_K$. Both labels are away from coalescence by the factor $Td^2\gtrsim K L^{10}$. The phases change by at least $\sqrt2$ in chord length for every index in the block. At each center use the bump of Lemma~\ref{le:gzero} at radius $\varrho_*$ with unit integral against label volume. The diameters stay comparable to $d$ on the two disks. All subsequent estimates there use this original $d$ up to constants.
+
+At the pole of \eqref{eq:fourier} we have
+\begin{equation}\label{eq:align}
+ \mathfrak g^0_m-\mathrm e^{\ii m yW} \mathfrak g^W_m=-(\wh N_{[0,W]}(\omega_m))_m+\mathcal E'_m,\qquad
+ d\nm{\mathcal E'_m}_K\lesssim AL^{-10}.
+\end{equation}
+For $K\le L^{44}$ this follows from \eqref{eq:ends}, paying $C\sqrt K$ for the errors. For $K>L^{44}$ the endpoint corrections themselves are within the error by \eqref{eq:freq}. We verify the same for the term involving the actual field.
+
+The improved window estimate gives, at each frequency $\omega_m$ in question,
+\begin{equation}\label{eq:sample}
+              \nm{\wh B_{[0,W]}(\omega_m)}_{L^2_q}\lesssim AL^7/K .
+\end{equation}
+To see this, multiply the time restriction by a smooth function of $t/W$, compactly supported and equal to one on $[0,1]$. The convolution kernel is bounded by $C_N W(1+W|\sigma|)^{-N}$ for each fixed integer $N$. Within distance $cK$ of the sampling point, with $c$ small, frequencies are comparable to $K$ and within the bootstrap range. Split into distances at most $1/W$ and dyadic multiples. Since $1/W\gtrsim K/T$, Cauchy--Schwarz and the window covering bound prove \eqref{eq:sample} there. Outside use the global frequency norm in \eqref{eq:high}, paying $C_N\sqrt W (W K)^{-N+1/2}$, negligible for $N=12$ since $WK\gtrsim\sqrt T$ and $K\lesssim T$. This argument is at fixed frequency as a spatial function, before restricting to any orbit. The fold estimate \eqref{eq:foldB}, with the pointwise bootstrap for its discarded part, gives weighted block cost $C AL^8/\sqrt K$. This proves \eqref{eq:align} in both ranges.
+
+Average the equation on each disk. In physical volume the test of $\partial_u Z$ is
+$\phi(a,b)\mathrm e^{-\ii m\psi}\mathrm e^{\ii m\Omega t}$ with the normalized bump $\phi$. Transfer the derivative. When it hits the angular exponential its cost is $C K/d$. By separation of $\omega_m$ and \eqref{eq:Z2}, the weighted block bound is
+\[
+ C L^{26} d(K/d) A^2\sqrt W\,d^{-3/2}
+      \lesssim C L^{26} A^2\sqrt{KT}/d
+      \lesssim C L^{26} A^2 T .
+\]
+For the remaining terms the multipliers are $\partial_\xi\phi$ against $U^\xi_m$ for $\xi=a,b$, and $\ii m W\phi$ against $U^\Omega_m$ with the multiplier $t/W$. Here $J=C_d K/d$, $K\lesssim P_D$ for $D\asymp d$, and $|m|W\lesssim Td$. Thus the block case of Lemma~\ref{le:walk} applies. The bump bounds of (a) hold since $\varrho_*^{-1}=Td L^8$ and the derivatives of order $j\le L+1$ of the unscaled bump cost at most $C^{j+1}(j!)^2$. No factor of type (c) is needed. The weighted cost in block norm is at most
+\[
+ C L^{1000}d A^2 d^{-3/2}
+                 (\varrho_*^{-1}d^{-1/2}+K W)\lesssim L^{1008}A^2 T .
+\]
+Minkowski applies because the bump and its majorant are common to the block. Both source costs are $o(AL^{-100})$.
+
+By Lemma~\ref{le:variation}, replacing the data in each averaged equation by their values at the center costs $O(AL^{-10})$ after weighting. The phase error costs $O(AL^2 KW \varrho_*)=O(AL^{-6})$. Use the same weight at both centers. Subtract the two equations, using the variation lemma once more for the two pairs of data, and divide by the phase differences. This bounds first $d\nm{\mathfrak g^W_m}_K$ and then $d\nm{\mathfrak g^0_m}_K$ by $C AL^{-6}$.
+\end{proof}
+\subsection{Recovering the physical endpoints}
+\begin{proof}[Conclusion of the proof of Theorem~\ref{th:shell}]
+For $\rho=r_\circ$ or $r_\circ/2$, write $B^\pm=\shifted_{\pm \rho+\ii\omega}g(0)$. Subtraction of the resolvent equations gives
+\begin{equation}\label{eq:jump}
+ (1-\mathscr K_{-\rho+\ii\omega})(B^+-B^-)
+   =(R_{\rho+\ii\omega}-R_{-\rho+\ii\omega})(g(0)+\lin B^+(\omega)(Q)).
+\end{equation}
+The difference kernel on harmonic $m$ is $2\rho/(\rho^2+(\omega+m\Omega)^2)$. In $|\omega+m\Omega|\le1/T$ the input is $O(d^{-1}AL^{-6})$ by Lemma~\ref{le:shear} and \eqref{eq:variation} for $|m|\le L^{24}$. Above that use \eqref{eq:freq} for both field values. Elsewhere use the global $O(d^{-1}AL^2)$ bound. The two kernel integrals in $y$ after integrating the $d^0$ weight in $a$ at fixed $y$ are $O(1/|m|)$ and $O(\rho T/|m|)$, respectively. Sum with the remaining factor $C/|m|$ from the crossing and apply \eqref{eq:K}. This gives
+\[
+ \sup_\omega\nm{B^+-B^-}_\infty\lesssim AL^{-6}.
+\]
+Cauchy projection gives
+\[
+ \shifted_{2\rho+\ii\omega}g(0)=\frac1{2\pi}\int_\R
+       \frac{\shifted_{\rho+\ii y}g(0)-\shifted_{-\rho+\ii y}g(0)}{\rho+\ii(\omega-y)}\,dy .
+\]
+Close the positive term below in the $y$-plane and the negative term above. Only the first encloses $y=\omega-\ii\rho$. On $y=\omega+R \mathrm e^{\mp\ii\theta}$, $0\le\theta\le\pi$, $R>2\rho$, we have $|dy|/|\rho+\ii(\omega-y)|\le2\,d\theta$ and $|\Re(\pm\rho+\ii y)|\ge\rho$. By Lemma~\ref{le:res} the norm of either arc integral is at most
+\[
+ C AL\int_0^\pi
+ \frac{\log(2+\an{\omega+R\cos\theta}/\rho)}
+      {\an{\omega+R\cos\theta}}\,d\theta=o(1)
+ \quad(R\to\infty).
+\]
+Indeed for fixed $\rho>0$ the integrand is uniformly bounded and tends to zero except at $\pi/2$. Cauchy's formula applies after any bounded linear functional. For $|y-\omega|\le T^{10}$ the integral costs $O(L)$ times the jump estimate. On the complement use Cauchy--Schwarz and the $O(AL^2)$ frequency $L^2$ norm from \eqref{eq:freq}. Taking $\rho=r_\circ/2$ shows $\sup_\omega\nm{B^0_{r_\circ}(\omega)}_\infty\lesssim AL^{-5}$. To recover the square norm of $g(0)$, sum by dyadic blocks up to $K\le T^2$. There are $O(L)$ such blocks. The correction $\lin B_{r_\circ}^0(\omega_m)$ in a block, in weighted norm, costs at most
+\[
+ C\min\{\sqrt K A L^{-5}, A L^2/\sqrt K\}\lesssim A L^{-3/2}
+\]
+by this last bound and \eqref{eq:freq}. Lemma~\ref{le:shear} thus gives a total square norm $O(AL^{-1})$ after weighting. For $K>T^2$, the bounded first angular derivative gives $O(T^{-2})=o(A)$ after summing. This contradicts the choice of witness in \eqref{eq:witness}.
+\end{proof}
+
+\section{Consequences and limits}
+\subsection{A quantitative tail obstruction}
+\begin{corollary}\label{co:fil}
+Let a nonstationary shell be forward confined as in Theorem~\ref{th:shell}, and put $A_0=\nm{S(0)}_\infty\le1$. For $0<\mu<\beta\le1$,
+\[
+ \limsup_{t\to\infty}\nm{S(t)}_{C^{1,\beta}}
+    \gtrsim A_0^{-(\beta-\mu)/(1+\mu)} .
+\]
+The reversed-time conclusion holds as well.
+\end{corollary}
+\begin{proof}
+The supremum is conserved by transport. The interpolation bound is
+\[
+ \nm S_{C^{1,\mu}}\lesssim
+ A_0^{(\beta-\mu)/(1+\beta)}
+ \nm S_{C^{1,\beta}}^{(1+\mu)/(1+\beta)} .
+\]
+Indeed estimate the gradient by a first difference plus its H\"older error, optimize the length, then split gradient differences at the same length. If the asserted lower bound failed with sufficiently small implicit constant, Theorem~\ref{th:shell} would give stationarity on a tail. Backward uniqueness on any finite interval follows by integrating the difference along characteristics, bounding the force difference by the sup norm of the distribution difference on the compact annulus and using Gronwall's inequality.
+\end{proof}
+This is a lower bound depending on the amplitude. It does not assert unbounded growth for each fixed nonzero amplitude.
+
+\subsection{Power ledger and limits}
+Here is the comparison with the earlier power constraint. In \cite[Section 8.2]{SB}, written at a candidate exponent $\gamma$, put $z=(1/2-(1+\gamma)\gamma)/2-\gamma$. For $z>0$, suppressing logarithms, an upper field allowance $T^\eta$, angular cutoff $T^{2v}$ and width $T^{-1+w}$ had to satisfy
+\[
+ \eta\ge z/2,\qquad v\ge z+\eta,\qquad w\le 2(\gamma-\eta),
+ \qquad \eta+v-w\le \gamma-z-\eta .
+\]
+Substitute the lower bound on $v$ and the upper bound on $w$. This gives $3\gamma\ge2z+5\eta\ge9z/2$, with
+\[
+ 3\gamma-9z/2=\tfrac38(6\gamma^2+26\gamma-3).
+\]
+At equality $\eta=\gamma/3$, $v=3\eta$, $w=4\eta$. Increasing the number of identical steps would not change these inequalities.
+
+Here the three free powers disappear. For an auxiliary width proportional to $H^{\lambda_H}/T$ the ratio of a differentiated frequency to its denominator at saturation is of order $T H^{1-\lambda_H}$. Using the same width for the frequency mean, the residual costs $H^{\lambda_H/2}$ before the gain $H^{-1/2}$ in the weighted spatial estimate. Requiring no positive power in either calculation forces $\lambda_H=1$. In particular each ratio $|n|/|D_n^{\rm in}|$ in the wide estimate is bounded by $T$, and in the narrow estimate the initial pole ratio costs at most an extra $L^{160}$. The matrices in \eqref{eq:width} implement this choice inside the product. Keeping the old pointwise residual would replace $\lambda_H/2$ by $\lambda_H$.
+
+\paragraph{Translation margins.} For a field split at $T^u$ the direct high estimate has margin $u-1/2$. The lower differentiated crossing estimate uses the translation floor and needs $(1-u)/2$ at least its exponent. The quarter power on diameters down to $T^{-2/3}$ needs a floor exponent at least $1/6$. Our choices $u=3/5$ and $9/50$ give $u-1/2=1/10$. The two margins for the floor are small and positive, namely $(1-u)/2-9/50=1/50$ for the crossing and $9/50-1/6=1/75$ for the quarter power. At the orbit scale the two diameter constraints following Lemma~\ref{le:walk} are equalities. The mean smoothing length $1/(TD)$ up to logarithms makes its second derivative cost just $\sqrt T$ on each upper octave. It is essential here that one estimates the error against the instantaneous mean before transferring any derivative.
+
+In this proof the time scale is $A^{-1}$ divided by a power of $L$. Thus $AT$ is small, while the logarithmic modulus in \eqref{eq:grad} still pays for a change of labels at that scale. The positive-power conclusion requires no logarithmic assumption beyond what follows from the given power. We do not identify a necessary exponent or an optimal logarithm. The assumptions include a fixed exterior gap, global confinement in one time direction and uniform regularity. The theorem gives no damping statement for general data. Bare $C^1$, arbitrary Dini gradients, rigidity in a connected stellar interior and the broader Rung~7 question remain open here.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{CL} S.~Chaturvedi and J.~Luk, \emph{Linear and nonlinear phase mixing for the gravitational Vlasov--Poisson system under an external Kepler potential}, \href{https://arxiv.org/abs/2409.14626}{arXiv:2409.14626}.
+\bibitem{HRSS} M.~Had\v zi\'c, G.~Rein, M.~Schrecker and C.~Straub, \emph{Damping versus oscillations for a gravitational Vlasov--Poisson system}, Arch. Ration. Mech. Anal. \textbf{249} (2025), article 45.
+\bibitem{LZ} Z.~Lin and C.~Zeng, \emph{Small BGK waves and nonlinear Landau damping}, \href{https://arxiv.org/abs/1003.3005}{arXiv:1003.3005}.
+\bibitem{SB} Rung 7, \emph{Modulation estimates and all-time rigidity of exterior Vlasov--Poisson shells}, analytic project draft, 18 December 2026. Sections 1--8.\newline
+Local source \texttt{alltime\_rigidity\_sub\_beta2/paper/main.tex}.
+\bibitem{SD} Rung 7, \emph{Signed double poles and all-time rigidity of exterior Vlasov--Poisson shells}, analytic project draft, version 2, 18 December 2026. Sections 2--8, in particular Proposition 12.\newline
+Local source \texttt{alltime\_rigidity\_signed\_double\_denom\_v2/paper/main.tex}.
+\bibitem{AS} Rung 7, \emph{All-time rigidity for spherical Vlasov--Poisson shells}, analytic project draft, 18 December 2026.
+\bibitem{P3} Rung 7, Phase 3, \emph{Small time-periodic solutions near a star in the gravitational Vlasov--Poisson system}, project draft, 17 December 2026.
+\end{thebibliography}
+\end{document}

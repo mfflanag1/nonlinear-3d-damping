@@ -1,0 +1,223 @@
+\section{An integrated estimate in spherical degree}\label{esc:section}
+
+The critical observation is that longitude and degree have different
+roles. The field gains derivatives in degree. At large degree, even
+a fixed longitude can carry a large phase index after conjugation.
+We use the axial transport to estimate exactly those components. The
+azimuthal symmetry will provide a lower bound on every nonzero
+longitude. In the following calculation all angular norms are in the
+conjugated frame.
+
+Put
+\[
+ M=1+\lceil m\rceil,\qquad r=100M,\quad
+ L=\varepsilon^{-5/2},\qquad W=\varepsilon^{-10M}.
+\]
+Here $L$ denotes a scalar degree scale. In this section $A$ and $T$
+are auxiliary operators on the spherical harmonic coefficients.
+Use $d$ even with $d\ge 10^4(r+1)^2$. For $x\ge1$ define
+\[
+ w(x)=\left(\frac{x}{x+L}\right)^r,\qquad
+ b(x)=w(x)\left(1+
+ \frac{\log((W+1)x/(W+x))}{\log(W+1)}\right).
+\]
+Write $w_l=w(l)$, $b_l=b(l)$, $a_l=b_l-b_{l-1}$. The factor in
+parentheses is between one and two. It keeps a positive difference
+up to $W$ even where $w$ is nearly flat. Here $b_l$ is unrelated to
+the launch exponent $b$.
+
+\begin{lemma}[A positive commutator for axial transport]\label{esc:positive}
+On a nonzero longitude $u$ divisible by $d$, write $y_l$ for the
+coefficients in orthonormal spherical harmonics. Define
+\[
+ q_l^2=\frac{(l+1)^2-u^2}{(2l+1)(2l+3)},\qquad
+ (Ay)_l=q_l b_l y_{l+1}-q_{l-1}b_{l-1}y_{l-1},\qquad
+ (Ty)_l=q_l y_{l+1}-q_{l-1}y_{l-1}.
+\]
+Use $l\ge |u|$, the nonnegative roots and $q_{|u|-1}=0$.
+The skew operator $A$ has norm at most two. The commutator
+$[A,z]=Az-zA$ satisfies
+\begin{equation}\label{esc:form}
+ c\,\mathcal P_u(y)\le (y,[A,z]y)\le C\,\mathcal P_u(y),\qquad
+ \mathcal P_u(y)=\sum_{l\ge |u|}
+ \left(a_l|(Ty)_l|^2+w_l\frac{u^2}{l^3}|y_l|^2\right).
+\end{equation}
+For any fixed real polynomial $h$, the form of $[A,h(z)]$
+is bounded in absolute value by $C_h\mathcal P_u(y)$, uniformly
+for bounded coefficients at fixed degree.
+\end{lemma}
+
+\begin{proof}
+The three-term recurrence for $z$ is that for $T$ with a plus
+in place of the minus. Multiplying the two matrices gives the
+identity
+\begin{align}
+ (y,[A,z]y)&=\sum_l a_l|(Ty)_l|^2+\sum_l R_l |y_l|^2,\nonumber\\
+ R_l&=(q_l^2-q_{l-1}^2)(2b_l-a_{l+1})
+       -q_{l-1}^2(a_{l+1}-2a_l+a_{l-1}).
+ \label{esc:jacobi}
+\end{align}
+In particular the link between $l$ and $l+2$ has entry
+$-q_lq_{l+1}a_{l+1}$. No term is lost at $l=|u|$.
+The coefficient difference is
+\[
+ q_l^2-q_{l-1}^2
+ =\frac{4(u^2-1/4)}{(2l-1)(2l+1)(2l+3)}
+ \asymp u^2/l^3 .
+\]
+The first three derivatives of $\log w$ have absolute values
+at most $(j-1)!\,r/x^j$ for $j=1,2,3$. For the logarithmic
+factor in $b$ the derivatives of orders $1,2,3$ have the same
+bounds with $r$ replaced by one for $W\ge2$. On $[l-2,l+2]$
+we have $w(x)\le 2w_l$. The product rule and the integral
+formula for differences give
+\[
+ 0<a_{l+1}\le 10(r+1)w_l/l,\qquad
+ |a_{l+1}-2a_l+a_{l-1}|\le 100(r+1)^3 w_l/l^3 .
+\]
+These bounds prove \eqref{esc:form} with the stated choice of $d$.
+In particular $a_l\le C_r w_l/l$ and for $l\le W$,
+$a_l\ge c w_l/(l\log(W+1))$. Adjacent differences $a_l$
+are comparable, as follows by integrating $b'$ using
+$w'/w=rL/(x(x+L))$ and the other factor's derivative
+$W/(x(x+W)\log(W+1))$.
+
+Multiplication by $z$ is bounded for the norm
+$\mathcal P_u^{1/2}$. Indeed it only shifts the indices by one,
+and $[T,z]$ is diagonal with entries $2(q_l^2-q_{l-1}^2)$.
+The square of this error weighted by $a_l$ is controlled by
+the second term of $\mathcal P_u$. Apply Cauchy--Schwarz to
+the positive form of $[A,z]$ and expand $[A,z^j]$ by the
+product rule. This proves the assertion about polynomials.
+\end{proof}
+
+\begin{proposition}[Integrated high degree estimate]\label{esc:integrated}
+In \eqref{trans} choose the positive coefficient $C_s$ in
+$s_0/\varepsilon^2=C_s z+H_2(s,z)+O(\varepsilon)$ large enough
+uniformly on the patches, after the leading polynomial $H_2$ is fixed.
+Let $\chi$ be a smooth function zero below a fixed positive
+constant and one above another, and put
+\[
+ x_h=\chi(\varepsilon^{11/4}\Lambda)\chi_0(\Lambda/W)x,
+\]
+where $\chi_0$ is smooth, one up to one and zero from two onwards.
+On every $[0,S']\subset [0,S]$, $S\le\varepsilon^{-M}$, write
+$X_0=\sup_{[0,S']}\|x\|$ and $v_h=|D|^{1/2}x_h$. Then
+\begin{equation}\label{esc:main}
+ \int_0^{S'}\left(\|v_h\|_{H_n^{-3/2}}^2+
+      \sum_{i=1}^2\|n_i v_h\|_{H_n^{-1/2}}^2\right)\,d\tau
+ \le C\varepsilon^{-2}\log(2/\varepsilon)(X_0+S F)^2 .
+\end{equation}
+Here $n_1,n_2$ are Cartesian coordinates on the sphere. In
+particular both vanish at each pole. The same proof permits
+a smooth cutoff starting at $L$ instead of $\varepsilon^{-11/4}$.
+The $H_n^{-3/2}$ bound alone holds without the upper cutoff.
+\end{proposition}
+
+\begin{proof}
+Extend $x$ by zero on the deleted tangent space. Use
+$\mathcal P(x)=\int\sum_{u\ne0}|u|\mathcal P_u(x_u)\,d\mu$
+and the self-adjoint multiplier $-{\rm i}\operatorname{sgn}(u) A$.
+In the derivative of its quadratic form the term from
+$s_0D$ is the form of $|u|[A,s_0]$. By
+Lemma~\ref{esc:positive} this is at least
+$c\varepsilon^2\mathcal P(x)$ after summation and integration.
+The higher terms of $s_0/\varepsilon^2$ are polynomials in
+$z$ of fixed finite degree and coefficient size $O(\varepsilon)$.
+Their constants may now depend on the added axial term. The
+compression correction $Qs_0 DQ-s_0D$ has smooth angular
+range and testing vectors, since it involves the fixed degree
+$d$ and multiplication by a polynomial. We treat it together
+with the smooth remainder of \eqref{trans} below.
+
+Here are bounds on the entire response in this derivative.
+For norm comparisons use the degree multiplier $w_l$, extended
+to degree zero by $w_1$. With $v=|D|^{1/2}x$,
+\begin{align}
+ \|w^{1/2}\Lambda^{-3/2}v\|^2&\le C\mathcal P(x),\nonumber\\
+ \|w^{-1/2}\Lambda^{-3/2} A v\|^2
+ &\le C\varepsilon^{9/2}\log(W+1)\mathcal P(x)
+                    +C\varepsilon^{20M}\|x\|^2 .
+ \label{esc:weighted}
+\end{align}
+For the second inequality, for $l<\varepsilon^{-9/4}$ the
+adjacent weights are at most $C_r\varepsilon^{r/4}$. The
+factor $w^{-1/2}$ only consumes half the weight in $A$.
+For $l>W$, use $|u|\le l$ and the bounded adjacent ratios to
+obtain the squared cost $CW^{-2}\|x\|^2$. In the middle range
+write
+\[
+ (Ay)_l=b_l(Ty)_l+q_{l-1}a_l y_{l-1}.
+\]
+After division by $w_l$ and multiplication by $l^{-3}$, the
+squared first term costs $C l^{-2}\log(W+1)a_l|(Ty)_l|^2$.
+The second costs $C_r l^{-5} w_{l-1}|y_{l-1}|^2$ whenever
+the link is present. These bounds give \eqref{esc:weighted}.
+
+Write the response between the two half powers as
+$\mathcal V=Q\sqrt a\,P G P^{-1}\sqrt a\,Q$. It satisfies
+\[
+ \|w^{1/2}\Lambda^{3/2}\mathcal V v\|
+          \le C_r\|w^{1/2}\Lambda^{-3/2} v\|.
+\]
+Indeed the norm with weight $w^{-1/2}\Lambda^j$ is equivalent
+to the sum of the $H_n^j$ norm and $L^{r/2}$ times the
+$H_n^{j-r/2}$ norm. The smooth angular maps, multipliers,
+projections and their adjoints act boundedly at all these
+fixed indices. Use duality for $w^{1/2}$, and the diagonal
+three-derivative gain for $G$. The signs commute with $A$
+and all degree weights. Thus the absolute response contribution
+to the derivative is at most
+\[
+ C\varepsilon^{9/4}\sqrt{\log(W+1)}\,\mathcal P(x)
+      +C\varepsilon^{10M}\|x\|^2,
+\]
+since $\mathcal P(x)\le C_r\|x\|^2$ by $|u|\le l$. For
+any operator uniformly smoothing to all fixed angular orders,
+its pairing against $Ax$ costs $C\varepsilon^{10M}\|x\|^2$.
+Use $b_l\le C\varepsilon^{r/4}$ below $\varepsilon^{-9/4}$
+and at least $10M$ derivatives above it. This covers both
+the compression and the finite rank terms. Integrating the
+derivative, absorbing the response and bounding the source by
+$C F\|x\|$ proves
+\begin{equation}\label{esc:time}
+ \int_0^{S'}\mathcal P(x)\,d\tau
+       \le C\varepsilon^{-2}(X_0+S F)^2 .
+\end{equation}
+All identities can first be applied to finitely many
+longitudes with the projection placed on the equation.
+The free part preserves each longitude. The bounded response
+and its pairing pass to the limit by strong convergence and
+the positive forms by summation. This also justifies the
+calculation for continuous mild solutions with integrable source.
+
+To extract the pole factors, for a single order use the exact
+identity
+\[
+ \sum_{i=1}^2\|n_i y\|^2=\|y\|^2-\|zy\|^2
+ =\|Ty\|^2+\sum_l (1-2q_l^2-2q_{l-1}^2)|y_l|^2 .
+\]
+The last coefficient is bounded by $C u^2/l^2$. Apply this to
+$y=\Lambda^{-1/2}v_h$ on each order. The differences of the
+cutoff times the degree multiplier are bounded by $C l^{-3/2}$
+and supported at $l\gtrsim L$, where $w_l\gtrsim_r1$.
+Moving this product past $T$ therefore costs a squared
+error at most $C\mathcal P(x)$. Moving $\Lambda^{-1/2}$
+past $n_i$ costs the same, since multiplication by $n_i$
+shifts degree by one and has norm at most one. Sum the two
+coordinate squares before summing over longitudes, or use
+$n_1\pm {\rm i} n_2$ separately. Up to $2W+2$ the same
+formula for $b'$ gives $a_l\ge c w_l/(l\log(W+1))$.
+Thus the total squared cost is at most
+$C\log(W+1)\mathcal P(x)$. This proves \eqref{esc:main}
+by \eqref{esc:time}. The $H_n^{-3/2}$ claim follows directly
+from \eqref{esc:weighted}.
+\end{proof}
+
+The upper cutoff discards no significant part of the original
+response form on this time scale. With one input above $W$,
+its $H_n^{-3/2}$ norm after the half longitude derivative is
+bounded by $C W^{-1}X_0$. Using the three-derivative gain and
+the ordinary $H_n^{-3/2}$ bound on the other differentiated input
+costs $C S W^{-1}X_0^2$ after time integration. This deletion
+can be made before any phase differentiation.

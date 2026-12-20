@@ -1,0 +1,1259 @@
+\pdftrailerid{}
+\pdfinfoomitdate=1
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1.03in,vmargin=1in,headheight=16pt,headsep=16pt,footskip=24pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{162F47}
+\definecolor{accent}{HTML}{006967}
+\usepackage[colorlinks=true,linkcolor=accent,bookmarks=false]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\sffamily\color{ink}The outgoing second harmonic}
+\fancyfoot[C]{\small\sffamily\thepage}
+\newcommand{\dd}{\,d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Om}{\Omega}
+\newcommand{\om}{\omega}
+\newcommand{\M}{\mathcal M}
+\newcommand{\J}{\mathcal J}
+\newcommand{\pv}{\operatorname{pv}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newtheorem{theorem}{Theorem}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{center}
+{\small\sffamily\color{accent} FRONTIER C \quad / \quad COMPUTER-ASSISTED PROOF \quad / \quad RESEARCH DRAFT}\\[13pt]
+{\LARGE\bfseries\color{ink} A primal bound for the outgoing field\\[4pt]
+and two signs on the resonant arc}\\[10pt]
+{\small 19 December 2026 \quad $\cdot$ \quad Independent review pending}
+\end{center}
+\begin{abstract}
+A bound on the full field in the radial energy norm gives both the
+radiation coefficient and the sign of the fifth-order correction to
+initial loss. We estimate the real part of the response using ten
+Jacobi gradients and a weighted inequality on their complement.
+A single set of odd transport solves supplies this compression and
+a complex residual. The numerical integration uses polynomial
+angular moments and analytic subtraction at a moving pole. We
+specify the inherited mathematical inputs separately from the
+inequalities checked in the accompanying C program.
+\end{abstract}
+\section{Result and premises}
+\begin{theorem}
+For the pure compact stars of Release 42 in central units, on
+$1<k\le 1+10^{-14}$, let $h$ be the real gap potential of unit
+$X$ norm and $\lambda=2\om$. Write $A_2=P_2-\ii T^*T$ and
+$W_{\rm u}=A_2^{-1}(c_{\rm u}+\ii T^* b_{\rm u})$. Then
+\[
+ \operatorname{Re}(A_2 V,V)_X\ge .22\norm V_X^2,\qquad
+ \norm{W_{\rm u}-W_{\rm app}}_X<.300 .
+\]
+Here $W_{\rm app}$ is exactly the field in (2.1) of 16B.
+In the physical normalization $N=2\lambda^2$ the coefficients obey
+\begin{align*}
+ .1085302&\le G\le .3378723,\qquad \Gamma=\lambda G/N>0,\\
+ -.0008846904&\le D_5\le -.0000099602 .
+\end{align*}
+\end{theorem}
+The sign theorem uses the following prior results as premises.
+All section references name the local manuscripts under
+\code{recurrence}. The file \code{verify/INPUTS.sha256} binds the
+exact versions and their computational evidence. No assumption on a
+primal or dual field error remains.
+\begin{itemize}
+\item Release 42 (\code{frontier\_c\_fgr\_sign\_certificate}),
+Theorem 1 and the response definitions, gives the clock bound,
+one occupied resonance, and bijectivity.
+\item In the \code{frontier\_c\_fgr\_gamma\_positive} series, v1
+(no suffix), Sections 2--5, supplies the gap, projection and
+normalization. We use v3, Sections 2--9, for the thin frequency
+interval, background, generator and arc estimates.
+\item We use v8, Sections 2--4, 6, 9, 11 and 12.1--12.7,
+12.13--12.14, for the specific geometric bounds, profile
+comparison, integral identities and divided frequency estimates
+cited below. Its two outstanding global tests play no role.
+\item We use the definitions and arc proof of 16B
+(\code{frontier\_c\_d5\_sign\_and\_beyond\_bounce}, Sections 1--2),
+including the normalization from 15B. We rerun the arc calculation.
+Interpretation as an ordered short-time asymptotic additionally
+uses the dynamical hypotheses and results there.
+\end{itemize}
+A replay checks the new finite inequalities. It does not repeat all
+predecessor computations or mechanically check the analysis.
+The theorem leaves nonlinear radiation decay and Rung 7 open.
+
+\section{Common operator and source}
+Use $u=E_0-E$, $s=r^2$, $y=E_0-U_0$, $q=-y_r/r$,
+$\rho=y_+^{k+3/2}$, $y(0)=1$, $3q+2sq_s=\rho$.
+The stellar radius is $R$. Write $w=-\varphi'(E)$, with
+$\varphi=c_*u_+^k$, $c_*^{-1}=16\pi^2\sqrt2\,{\rm B}(3/2,k+1)$,
+and $w_0=15/(64\pi^2\sqrt2)$. In particular
+$u^{k-1}\le w/w_0\le1+4\cdot10^{-14}$ on occupied states
+(by the beta integral, or v3). The potential space has zero value
+at infinity and $\norm V_X=\norm{rV'}_{L^2(dr)}$ on the full
+half-line. Inner products are linear in the first entry.
+Set $D=\Om\partial_\theta$ with pericentre at zero,
+$l=J^2$, $\sigma=rp_r$, $m=\sigma^2=2s(y-u)-l$,
+$t=2(y-u)-sq$. Then $Ds=2\sigma$, $D\sigma=t$.
+Use $dz_{\rm ph}=d\mu\,d\theta/(2\pi)$, $d\mu=4\pi^2\T\,dE\,dl$.
+With $\beta=\om^2$, $|\beta-\beta_0|<10^{-11}$,
+$\beta_0=.087112877324$, $x=1-\lambda/\Om$,
+\[
+ \M(F,g)=\pv\int w\sum_{n\ne0}
+ \frac{n}{n-1+x}F_n\overline{g_n}\dd\mu,\qquad
+ (KV,g)_X=\M(V,g),\qquad P_2=1-K .
+\]
+Here $F_n$ uses $e^{-\ii n\theta}$ in the average. The principal
+value deletes $|x|<h_0$ symmetrically. For inner and outer radii
+$a,b_o$ put $A=a^2$, $B_o=b_o^2$, $d_o=B_o-A$.
+As in v8 Section 2, $w\,d\mu=\gamma\,da\,|dx|$,
+$\gamma=\pi^2 a m_s/2$. At $x=0$,
+$\pi\gamma\,da=\pi\lambda w L_\mu\,dA/|\Om_{B_o}|$,
+since $dx=d\Om/\lambda$ there and $dA=2a\,da$.
+This is exactly the squared-turn convention of 16B.
+$TV=V_1$ in $L^2(\pi\gamma(a,0)\,da)$. The boundary value
+$(x-\ii0)^{-1}$ contributes $+\ii\pi\delta_0$ to the response.
+Thus the outgoing spatial operator is $1-K-\ii T^*T$.
+Release 42 bounds $P$ by $.12$ from below on $\ker T$,
+and obtains $.10$ for the modified operator $P+FT$.
+Neither constant directly estimates the inverse used here.
+
+For a real spatial $H_0$ put $S_{H_0}=(D-\ii\om)^{-1}H_0$,
+$D_{H_0}=\partial_{p_r}S_{H_0}$ at fixed $r,l$ and
+$B_{H_0}=H_0'D_{H_0}/2$. Write $\M^+$ for $\M$ plus
+$\ii\pi\int\gamma F_1\overline{g_1}\,da$ on the level.
+The unit right hand side pairs against $g$ as
+\[
+ \M^+(B_h,g)+C(h,g),\qquad
+ C(H_0,g)=\tfrac12\int w DS_{H_0}D_{H_0}\overline{g'}\dd z_{\rm ph}.
+\]
+Indeed the bracket for $B$ differentiates $h$ first in radius.
+For the pullback integrate $\{we,S_h\}/2$ against the test,
+using $e=-DS_h$. This identifies both the sign and the source
+of the stated problem with the outgoing equation in 16B.
+
+On odd amplitudes write
+\[
+ (-D^2-z)(\sigma Z)=\sigma L_z Z,\qquad
+ L_z Z=(q+\rho-z)Z-6t Z_s-4m Z_{ss}.
+\]
+For a source with even real part and odd imaginary part take
+$D\operatorname{Re}F-\lambda\operatorname{Im}F=\sigma Q$.
+Then
+\begin{equation}\label{odd}
+ \M^+(F,g)=
+ \int w[(-D^2-\lambda^2-\ii0)^{-1}\sigma Q]\,
+                    \overline{Dg}\dd z_{\rm ph}.
+\end{equation}
+Pair the two signs of each harmonic, using
+$D\cos(n\theta)=-n\Om\sin(n\theta)$ and the sine norm squared
+$1/2$. The residue at $n=1$ uses
+$(\Om^2-\lambda^2)_x=2\lambda^2$. In particular a spatial field
+has $Q=F'/r$. On invariant boxes the same calculation applies
+to piecewise smooth amplitudes. We use $\norm{Dg}_w\le\norm g_X$
+since $4\pi\int w p_r^2\,dv=\rho\le1$.
+
+\section{Upper bound on the real response}
+Let $z=s/(7+s)$ in this section. Use ten orthonormal gradients
+\[
+ V_j'/r=(1-z)^2P_j^{(1/2,3/2)}(2z-1)/N_j,\quad 0\le j<10 ,
+ \qquad N_0^2=7^{5/2}\pi/32 .
+\]
+Substitution gives the Jacobi weight $z^{3/2}(1-z)^{1/2}$ and
+$N_j^2/N_{j-1}^2=(2j+1)^2/(4j(j+2))$.
+Orthogonality to these gradients implies
+\[
+ \int\frac{28r^2}{(7+s)^2}|V-\bar V|^2\dd r\le\norm V_X^2/132
+\]
+with the corresponding weighted mean. Indeed the left measure
+is $2\sqrt7\,z^{1/2}(1-z)^{-1/2}dz$, and the derivative
+energy uses that measure times $z(1-z)|V_z|^2$.
+The Jacobi equation has eigenvalues $n(n+1)$. Differentiate the
+first ten nonconstant polynomials to obtain the displayed gradient
+space. Integration by parts, completeness of polynomials in the
+finite measure and Bessel's inequality give the assertion, first
+on smooth potentials and then by energy approximation
+($|V|\le\norm V_X/\sqrt r$).
+
+Subtract a constant before using Parseval. Write
+$L=.0987+.695u+.5u^2\le\Om^2$ by Release 42. All paired
+multipliers with $n\ge2$ are bounded above by $L/(L-.08712)$.
+Keep the positive first harmonic separately on $|x|\le2\cdot10^{-7}$.
+Its negative partner there costs at most the same baseline.
+The positive first term on the symmetric strip costs less than
+$.021$ in operator norm. Indeed v8 Sections 3--4 give the
+integrated variation at fixed $a$, after extension by zero,
+\[
+ |x|(1496+4896\sqrt{40+\log(12/(34|x|))}).
+\]
+Divide by $|x|$, integrate both sides taking the logarithm at
+$10^{-23}$ and add $8\cdot10^{-9}$ for the inner core.
+Outside the strip the first pair contributes a nonpositive
+multiple on $x<0$. For $x>0$ we must add at most
+$.34846/(L-.34846)$ for $u\ge.35$. For $u\le.15$ the positive
+side is absent (v8 Section 12.3).
+
+On $.15\le u\le.35$ use v8 Section 12.13. Put
+$\kappa=2s(1-z_v^2)$ for $z_v=|p_r|/|v|$ and
+$d=u-F(l)$ with $F$ given by \code{curve.h}, argument $2l/3-1$.
+Here and below
+\begin{equation}\label{div}
+ \Om^2-\lambda^2=b(d+e),\quad
+ 1.04<b<1.252,\quad |b_u|<.67,\quad |b_l|<.03 .
+\end{equation}
+We have $|d|<.12$, $|e|<1.8\cdot10^{-10}$, reduced to
+$4.3\cdot10^{-11}$ for $|d|\le.014$ and $3.9\cdot10^{-11}$
+for $|d|\le.004$. For $x\ge2\cdot10^{-7}$ this gives
+$d>1.1\cdot10^{-7}$. The excess over one is at most $.336/d$.
+Use $F(3.7)>.225$ and the support bounds, then $l<3$,
+$F(3)>.234$ and $s<12$. Along this ray $d_u=1+\kappa F'(l)
+\ge1-.0244s$ by the polynomial coefficients on $[0,3]$.
+The velocity measure $4\pi w\,dv$ is bounded by
+$3.751\sqrt{y-u}\,du\,dz_v$. Thus after removing $3.751$
+one can charge $4.704\sqrt{(y-.2339)_+}/(1-.0244s)$, using
+$\log(.12/(1.1\cdot10^{-7}))<14$.
+The other multipliers times $\sqrt{y-u}$ are decreasing separately
+on the intervals split at $.35$.
+\code{thresholds.h} takes 640 left energy endpoints and 384
+radius cells out to $5.36$, using the rational depth upper bound
+of v1 at the left radius and the larger radius in every increasing
+factor. The resulting local multiplier divided by $28/(7+s)^2$
+is below 73. The omitted compression is therefore bounded above
+by $73/132+.021<.58$.
+
+Write $\Pi$ for the ten-dimensional projection. Below we construct
+models $Y_j$ for $KV_j$ within $.006$ in $X$.
+With $G_{jk}=(Y_j,V_k)_X$ the finite checks, up to the quadrature
+allowances in Section~\ref{quad}, are
+\[
+ \tfrac12(G+G^\top)<.70 I,\qquad
+ \sum_j\norm{Y_j}_X^2-\sum_{jk}G_{jk}^2<.00385 .
+\]
+The second expression is exactly the squared Hilbert--Schmidt
+norm into the orthogonal complement. With $a_0=.006\sqrt{10}$,
+the symmetric two by two matrix with diagonal
+$.70+a_0,.58$ and off-diagonal $\sqrt{.00385}+a_0$ is strictly
+below $.78 I$ by its determinant test. Self-adjointness of $K$
+now proves the claimed real-part bound.
+
+\section{Transport certificates}
+Put $L_*=28.678975241883077$, $S_*=28.6789755$. The new field
+$W$ has gradient divided by $r$ given on $[0,R]$ by the two columns
+of \code{field.dat}, times $10^{-16}$, evaluated as first-kind
+Chebyshev series in $2s(30+L_*)/[L_*(30+s)]-1$.
+Set $H=\rho_c\sum_{j=0}^{63}10^{-17}h_j T_j(2s/L_*-1)$
+with \code{seed.dat} in file order, and $H_0'=rH$.
+Both gradients vanish beyond the star. These integers specify
+trials. No accuracy of their selection is used.
+
+\paragraph{Profiles.}
+We reconstruct $Y_c,q_c,\rho_c$ of v8 Section 12.1 by midpoint
+transforms at 144 roots in $2s/S_*-1$. The same 62 Taylor
+disks, order 114, and 600-root comparison per disk are checked in
+\code{profile.h}, \code{disks.h} and \code{proj.h}.
+Use the extension proof there, including the last collar, with
+errors in $(y,q,\rho)$ bounded by
+$(1.3,1.3,7)10^{-13}$ and through $r_e=5.355275458$ by
+$(9,1.2,480)10^{-15}$. In the velocity integration alone take
+$y_0$ from the first 40 depth coefficients and $q_0$ from the
+first 48 force coefficients. The discarded absolute sums are
+below $3\cdot10^{-15}$ and $2\cdot10^{-14}$. Thus
+$|y-y_0|<1.4\cdot10^{-13}$, reduced to $1.2\cdot10^{-14}$
+through $r_e$. Both $R$ and the zero of $y_0$ lie between $r_e$
+and $r_e+2\cdot10^{-9}$. Use the comparison through $R$ and
+the endpoint slope bounds in v8 also on this short overhang.
+For $y_0$ monotonicity follows by the 512 derivative intervals
+using $|T_j''|\le j^4/3$ in \code{domains.h}.
+
+\paragraph{Trials and equations.}
+For each row use products in the three arguments
+\[
+ X_s^*=(2/S+2/a_s)s/(1+s/a_s)-1,\quad
+ \eta=(\xi-\mu)/\delta,\quad \zeta=2l/l_m-1 .
+\]
+Here $\mu,\delta$ are center and half-width for
+$\xi=(1+14u)^{-1}$, except that row 4 uses $\eta=10(u-.25)$
+and no multiplier $\xi$ in the residual. Coverage including all
+turns follows from v8 Section 12.3 (split the last row).
+For an explicit rational check including the depth truncation, let
+$i=0,\ldots,43879$, $v=i^2/(29\cdot8192^2)$,
+$S_i=(i+1)^2/8192^2$. Form $a_i=N(v)/D(v)+.00015v+10^{-12}$,
+with the five numerator and denominator integers of
+\code{balls.h} in ascending powers, as in v8 Section 4.
+For each lower energy endpoint $u_1$ discard $a_i<u_1$.
+On the remaining cells direct cross multiplication gives
+$S_i<S$, $2S_i(a_i-u_1)<l_m$, with $S=29$ in row 1.
+The same tests give $(S,l_m)=(12,2.8),(10.82,2.48)$ at
+$u_1=.22,.25$. These inequalities use only monotonicity of
+the true depth and its comparison bound. In row 1 the zero
+of $y_0$ is checked separately. Extend the last box to $y_0(0)$
+if needed, an argument excess below $10^{-11}$.
+\begin{center}\small
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$u$&$S$&$l_m$&$a_s$&$N$&$N_u$&$N_l$\\\midrule
+$0$--$.015$&$S_*$&5.55&30&56&18&26\\
+$.015$--$.05$&27.2&5.4&25&49&20&22\\
+$.05$--$.15$&24&4.9&20&46&26&26\\
+$.15$--$.35$&17&3.7&14&38&34&24\\
+$.35$--$.55$&8&1.9&14&32&25&20\\
+$.55$--$.75$&5&.85&14&32&26&22\\
+$.75$--$1$&5&.85&14&30&34&24\\\bottomrule
+\end{tabular}
+\end{center}
+Let $j_t=\sigma Z$ and $\widetilde S=-j_t+\ii(H_0+Dj_t)/\om$.
+At fixed $r,l$ differentiate also through $u$. Directly
+\begin{align*}
+ I&=2Z+4sZ_s-tZ_u-2mZ_{su},\\
+ \partial_{p_r}\widetilde S&=r(-Z+p_r^2 Z_u)+\ii p_r I/\om,\\
+ B_Z&=H(-sZ+mZ_u+\ii\sigma I/\om)/2,\\
+ Q_Z&=H_s(mZ_u-sZ)+H(-3Z-5sZ_s+2tZ_u+3mZ_{su}).
+\end{align*}
+Then $D\operatorname{Re} B_Z-\lambda\operatorname{Im} B_Z=\sigma Q_Z$.
+The thirteen forcings $Q$ are $V_j'/r$, the two components of
+$W'/r$, and $Q_Z$. Use $d_f=u-f(l)$ in row 4, one elsewhere,
+where $f$ is a 20-coefficient trial level from a bordered radial
+solve at 38 nodes as in v8 Section 12.13. Reexpansion on 20
+roots including transform errors gives
+$|f-F|<7\cdot10^{-11}$ on $[0,3.7]$, and
+$|f-F|<5\cdot10^{-15}$, $|f'-F'|<9\cdot10^{-13}$ on $[0,2.8]$.
+\code{pencil.h} obtains $Z$ and thirteen amplitudes $V$ by
+collocation and transforms. Approximate solves only select dyadics.
+Validate the resulting functions anew via
+\[
+ E=L_{\beta}Z-H,\qquad R_V=L_{4\beta}V-d_f Q .
+\]
+Write a subscript $c$ for using the comparison profiles and
+$\beta_0$ throughout, leaving $H$ unchanged.
+
+\paragraph{Residual extension.}
+At 1260 roots in $X_s^*$, \code{residual.h} sums absolute
+coefficients in the invariant variables. For spatial right sides
+take every third root beginning with index one (zero based), i.e.,
+420 roots. The columns give sample ceilings in row order, with
+$e_c=\xi E_c$ and $r_c=\xi R_{V,c}$, omitting $\xi$ on row 4.
+\[
+\begin{array}{c|rrrr}
+ &e_c&\partial_\eta e_c&r_c\text{ (spatial)}&r_c\text{ (phase)}\\\hline
+1&6.1\,10^{-10}&2.5\,10^{-10}&3\,10^{-9}&1.1\,10^{-5}\\
+2&10^{-13}&2\,10^{-13}&4\,10^{-12}&9\,10^{-11}\\
+3&6\,10^{-15}&10^{-14}&2\,10^{-11}&10^{-11}\\
+4&1.5\,10^{-14}&10^{-15}&2\,10^{-15}&6\,10^{-14}\\
+5,6,7&10^{-15}&10^{-15}&10^{-14}&10^{-14}
+\end{array}
+\]
+Affine products shift indices, reflecting negative subscripts.
+In particular $u\xi=(1-\xi)/14$, $Z_u=-14\xi^2 Z_\eta/\delta$
+off row 4. The allocated $N_u+5$ and $N_l+21$ (or $N_l+3$)
+suffice even for the product with $f$ by the Chebyshev product rule.
+
+For clarity, the angular estimate in v8 Section 12.3 applies also
+with several fractional linear arguments. If
+$X_s^*=\cos\theta$, all other arguments, rescaled to their ranges,
+are cosines of increasing lifts $\phi_i$. For degree limits
+$n_i$ in the respective arguments the derivative of a real sum
+bounded by one is bounded by
+$(\sum n_i\phi_i')\sqrt{1-f_0^2}$ at value $f_0$.
+Scale strictly inside the unit ball and compare with a cosine
+of $\sum n_i\phi_i$ plus a phase chosen for equality. A steeper
+crossing gives at least two extra zeros in one period. Clearing the
+positive linear denominators to powers $n_i$ leaves trigonometric
+order at most $\sum n_i$ on both sides, by the half-angle formula.
+Integrating the inequality gives the sample factor
+$[1-(D\pi/(2n))^2/2]^{-1}$ on $n$ roots for angular rate $D$.
+Freeze maximizing signs for a coefficient sum.
+
+The lift for affine $s$ has derivative at most
+$\sqrt{1+S/a_s}<1.5$. For $s/(s+c)$ use the larger square
+root of the ratio of $1+S/c$ to $1+S/a_s$ or its reciprocal,
+below 2.3 for $c=7,30$. Differentiated radial amplitudes have
+degree at most 59 in $X_s^*$ (each $s$ derivative raises degree
+by at most one). The largest polynomial degree in $s$ is at
+most $354$ from the product of $H$ with a profile and explicit
+powers of $s$. Thus take $D=600$, sample factor $1.4$.
+For spatial forcings use $60+1.5(144)+2.3(11)<310$ for
+the Jacobi rows, or $60+216+1.6(18)<310$ for $W$,
+factor $3.3$. Single amplitude tests at 1260 or 420 roots cost
+$1.004$ or $1.03$ respectively. For $H,H_s$ take factor $1.1$.
+
+Here are further bounds following from \code{thresholds.h} and
+\code{major.h}, after extension. Throughout,
+$|H|<.73$, $|H_s|<.28$. In the following table the last row
+uses the pole box alone.
+\[
+\begin{array}{c|rrrrrrrrr}
+ &Z&Z_s&Z_{ss}&Z_u&Z_{su}&Z_{ssu}&V&V_s&V_{ss}\\\hline
+\text{all}&4.85&.151&.0021&211&7.2&9&254&33&38\\
+4&.90&.0161&.000131&2.11&.091&.27&2.45&.217&.711
+\end{array}
+\]
+Unweighted sums suffice for $Z,V$. For mixed jets use
+\code{jets.h}, bounding the first three argument derivatives
+by $j^2,j^4/3,j^6/15$ and differentiating the fractional map.
+The following rows combine the samples with profile errors.
+\begin{equation}\label{er}
+\begin{array}{c|rrrr}
+ & |E|&|E_u|&|R_V|\text{ (spatial)}&|R_V|\text{ (phase)}\\\hline
+1&1.12\,10^{-9}&8\,10^{-8}&4\,10^{-8}&2\,10^{-5}\\
+2,3,5,6,7&6\,10^{-11}&6\,10^{-9}&4\,10^{-8}&10^{-7}\\
+4&10^{-11}&3\,10^{-11}&1.1\,10^{-10}&1.1\,10^{-10}
+\end{array}
+\end{equation}
+Indeed use $E_{c,u}=14(e_c-\xi\partial_\eta e_c/\delta)$
+or $10\partial_\eta e_c$. For the coefficients $(q+\rho,t,m)$
+charge $(.84,4.1,10)10^{-12}$ globally by Section 4 and $(5,.6,4)10^{-13}$
+on row 4 as in v8 Section 12.3, plus $10^{-11}$ or
+$4\cdot10^{-11}$ in the frequency. For $E_u$ apply these
+shifts to $Z_u$. In $Q_Z$ charge the last two shifts against
+$2HZ_u$ and $H_s Z_u+3HZ_{su}$.
+
+\section{From the trial to the true fundamental}
+For now use the following numerical integral bounds proved in
+Section~\ref{quad}. Write $\J j$ for the potential with
+$(\J j)'=4\pi\int w p_r j\,dv$ and $\J_0$ for the version
+using $w_0,y_0$. On the model star the squared norm of $H_0$
+differs from one by less than $1.1\cdot10^{-10}$ and
+$\norm{\J_0j_t-H_0}_X<3.3\cdot10^{-11}$.
+For the physical law,
+\begin{equation}\label{proj}
+ |\norm{H_0}_X-1|<10^{-10},\qquad
+ \norm{\J j_t-H_0}_X<2.6\cdot10^{-10}.
+\end{equation}
+Indeed on the $2\cdot10^{-9}$ collar $|H|<10^{-10}$ by the
+density comparison and the seed sum below five. At fixed $u$
+the velocity average divided by $r$ integrates
+$7.5 z_v^2(y-u)_+^{3/2} Z$ in $du\,dz_v$, with weight ratio
+$w/w_0$. The depth derivative after angular integration costs
+at most $2.501(4.85)+5.56(5.66)$, using $2sy\le5.55$ and
+$|Z_l|\le2.4/.425$ from the angular coefficient sums.
+The weight change costs at most
+$2.501(4.85)(4+1)10^{-14}$ using $\int_0^1|\log u|du=1$.
+Multiply by $\norm{r^2}_{L^2(0,5.36)}<30$ and use the depth error.
+All velocity comparisons with zero speed use the zero extension.
+
+The same radial cells as in the tail test give
+$\int r^4 y^{5/2}dr<18$ and
+$\int r^4[y^{5/2}-(y-.015)_+^{5/2}]dr<1.45$.
+Thus $\int w\sigma^2 dz_{\rm ph}<19$, below $1.46$ in row 1.
+For the odd gap operator $\mathcal A=-D^2-D\J$ the cuts between
+boxes are invariant, so
+\[
+ \norm{(\mathcal A-\beta)j_t}_w
+ \le \norm{\sigma E}_w+\norm{H_0-\J j_t}_X<1.65\cdot10^{-9}.
+\]
+Here the two parts of $\norm{\sigma E}_w$ can be combined in
+quadrature. With $g_t$ the orthogonal projection of $j_t$ onto
+the gap eigenspace, v1 Section 5 gives
+$\norm{j_t-g_t}_w\le102\epsilon$,
+$\norm{D(j_t-g_t)}_w\le107\epsilon$, $\epsilon=1.65\cdot10^{-9}$.
+The same proof applies at $\beta$ by the $.097$ gap.
+Choose the mode sign by $h=\J g_t/\norm{\J g_t}_X$.
+The sine of the angle from $H_0$ is bounded by
+$(102\epsilon+2.6\cdot10^{-10})/\norm{H_0}_X$.
+The chord bound and \eqref{proj} give, with $V_0=h-H_0$,
+\[
+ \norm{V_0}_X<1.70\cdot10^{-7},\qquad
+ \norm{DS_{V_0}}_w<8.5\cdot10^{-7},\qquad
+ \norm{D_{V_0}}_w<.0011 .
+\]
+For the second bound use $DS_h=-(D+\ii\om)g_t/\norm{\J g_t}_X$,
+$\norm{DS_h}_w<2$ by the v1 normalization, and
+$D\widetilde S=-(D+\ii\om)j_t-\ii\sigma E/\om$.
+The derivative of the inverse costs $18.19$ on the error
+$\ii\sigma E/\om$, as in v8 Section 11. The last bound follows
+from $(165\sqrt{2.501}\norm{V_0}_X+330\norm{DS_{V_0}}_w)/.34$
+by the frozen-period estimate there.
+
+\paragraph{Replacing the phase.}
+Here are details to control this nonlinear step for arbitrary
+$\norm g_X\le1$. One has $|V_0'|<.055$. In fact the derivative
+is Lipschitz with constant $73$ inside the star by v8 Section 4
+(the Hessian bound 55 uses the global $|DS_h|\le13$) and the
+bounds on $H,H_s$. A peak of height $a$ starting from zero at
+the origin gives squared norm at least $a^5/(32\cdot73^3)$
+using the interval of length $a/146$ on its left.
+Consequently $\sup |V_0|\le 2(.055)^{1/3}(2\cdot10^{-7})^{2/3}$
+by splitting at radius $(2\cdot10^{-7}/.055)^{2/3}$.
+The period formula yields $|DS_{V_0}|<.0006$ using
+$1+\om(20.01)/.34$.
+
+Put $U=(h+H_0)/2$. On whole orbits v8 Section 11 gives
+\begin{align*}
+ \M^+(B_h-B_{H_0},g)+C(h,g)-C(H_0,g)
+ &=\M^+(V_0'D_U,g)\\
+ &\quad+\int w DS_{V_0}D_U\overline{g'}\dd z_{\rm ph}.
+\end{align*}
+The identity holds with a common invariant deletion. Indeed the
+remaining bracket contains $D-\ii\lambda$, cancelling the multiplier
+and vanishing on the arc. For $D_{H_0}-\partial_{p_r}\widetilde S$
+the frozen-parameter bound of v8 Section 12.4 is
+\[
+ \big[(165\sqrt S+330S/c)|E|+\sqrt2 S |E_u|/.295\big]/c
+\]
+with $c=.34$, or $1.98$ on $|x|\le.005$. This gives $.00014$
+globally, $8\cdot10^{-8}$ in row 4 (use $c=1$ by \eqref{div}) and $1.5\cdot10^{-8}$
+on that strip. From the explicit derivative, $|t|\le2$
+(use $sq\le2(1-y)$), $r p_r^2\le\sqrt{11.1}$, we get
+$|D_{H_0}|<2800$ globally and $<41$ in row 4.
+There is also $|D_U|<46$ on the strip by the centered
+$180\sup |V_0'|$ estimate of v8 Section 4.
+At each radius the velocity $L^2(4\pi w\,dv)$ norm of $D_{H_0}$
+is below 1900. Use $5.36(4.85)\sqrt{2.501}+\sqrt{5.55}(211)$
+for the real part and $(9.7+116(.151)+2(211)+11.1(7.2))/.295$
+for the imaginary part by the second velocity moment.
+The last integral in the polarization thus costs below $.0017$ by
+$D_U=D_{H_0}+D_{V_0}/2$ and $|DS_{V_0}|<.0006$.
+
+The mean-free spatial lift costs $\sqrt{.75}$ by v8 Section 2.
+Use multiplier 19 outside row 4 since $|x|>.1$ and
+$2/(2-1.89)<19$. On row 4 off the strip $|x|\le.005$
+use 200, and on all that row use
+$\norm{D_{V_0}}_w<.00034$ by the same frozen-time bound
+with denominator one (by \eqref{div}).
+The cost for $V_0'D_U$ off the strip is below
+\[
+ \sqrt{.75}\left[(19(1900)+200(41)\sqrt{2.501})(1.7\cdot10^{-7})
+ +.0275(19(.0011)+200(.00034))\right]<.0094 .
+\]
+For $B_{H_0}-B_Z$ use half the derivative error times $|H_0'|$.
+This costs below
+$.501\sqrt{.75(2.501)}(19(.00014)+200(8\cdot10^{-8}))<.0019$.
+
+On each slice of the strip, $\int\gamma|g_1|^2da\le4$ since
+$\norm{\phi_1}\le1/(\pi\sqrt a)$ for the derivative test vector
+$\phi_1=-{\bf1}_{a<r<b_o}\sin\theta/(\pi r)$ and
+$\int\sup m_s\,da\le8$. The velocity density in $x$
+is at most 43 by v8 Section 9. From $h_*=10^{-16}$ to $.005$
+on both sides including the imaginary trace, the first harmonic
+thus costs at most
+\[
+ 2\sqrt{43}\,[46(1.7\cdot10^{-7})+.501(1.5\cdot10^{-8})]
+ (2\log(.005/h_*)+\pi)<.0069 .
+\]
+All other multipliers there are bounded by 3 and cost below
+$.0001$ by the velocity mass bound at fixed radius.
+In the deleted piece estimate $B_h$ and $B_Z$ directly.
+For $B_h$, v8 Section 4 gives $|B_1|\le7$ and
+$|\partial_x B_1|<8.4\cdot10^7$. Use 40 and $10^8$ for both
+sources. For $B_Z$ differentiate its angular integral using
+$s=A+d_o\sin^2(\psi/2)$, $\sigma=d_o\sqrt{Q_o}\sin\psi/2$
+with $Q_o$ the turning divided difference in v8 Section 2.
+At fixed $a,\psi$, $|s_x|\le34$, $|u_x|\le6$, $|l_x|\le60$,
+$|\partial_x\log Q_o|\le22$, $|\theta_x|\le68$,
+$|\partial_x\log\theta_\psi|\le23$. The jets of the next section
+give $|\sigma_x|<40$, $|t_x|<60$, $|I_x|<20000$ and the
+stated derivative bound. Use $|H_0'|\le.545$ for the value.
+By zero extension through the circle,
+$\int\sup|(m_s)_x|da\le1904$,
+$\pi\sqrt a/2<3.15$ and
+$\pi\sqrt a\,\norm{\Delta\phi_1}\le11\sqrt{|x|}$
+from v8 Sections 3--4, the two symmetric cores together cost
+\[
+ 4(3.15)\big[(1904(40)+8\cdot10^8)h_*+
+                 8(40)(22)\sqrt{h_*}\big]<.001 .
+\]
+The pullbacks removed with this core cost below $.00001$ by
+$|DS_h|\le13$, the strip bounds and velocity slice estimate.
+Thus phase and polarized pullback replacement costs below $.0211$.
+
+\paragraph{The remaining pressure.}
+Write $j=(-D^2-\beta)^{-1}DH_0$ on odd functions and
+$d\tau=\varphi''(E)dz_{\rm ph}$. Integration by parts in $p_r$
+as in v3 Section 7 gives
+\[
+ C(H_0,g)=\tfrac12\int p_r\overline{g'}\,j Dj\dd\tau .
+\]
+The boundary term vanishes for $k>1$. We have
+$4\pi\int p_r^2\varphi''\,dv=(k+3/2)y^{k+1/2}=:P_1\le2.501$.
+Thus $\norm{\sigma E}_\tau<5.4\cdot10^{-8}$.
+For $j-j_t$ and its derivative multiply this by 87 and 28
+respectively from the odd inverse and $\Om^2\ge.0987$.
+Use $|Dj_t|=|tZ+2mZ_s|<12$,
+$|j|\le |DS_{H_0}|/\om<220$ (integrate $|DH_0|$ over the
+period and divide by $.34\om$). The pressure error is below
+$\sqrt{2.501}(12(87)+220(28))5.4\cdot10^{-8}/2<.00032$.
+
+The trial pressure gradient divided by $r$ is
+$P_1\mathbb E(ZDj_t)/2$. Under the expectation $u/y$ has
+law $\mathrm{Beta}(k-1,5/2)$ and $z_v$ has density $3z_v^2$.
+Set $u=0$, $y=y_0$, $q=q_0$, $P_1=2.5(y_0)_+^{3/2}$.
+This costs below $.00002$ in $X$.
+Above $u/y=10^{-11}$ the beta probability is below
+$6\cdot10^{-13}$ by integration of $1/a$ and the lower
+integral on $[0,1/4]$. Use $|Z Dj_t|<59$ there.
+In the remaining part $|\Delta l|,|\Delta m|<6.5\cdot10^{-11}$,
+$|\Delta t|<3\cdot10^{-11}$. Use
+$|Z_l|<.89$, $|Z_{sl}|<35$ in row 1, the latter by
+$\norm{Z_s}_\infty 25^2/2.775$.
+Then $|\Delta Z|<2.3\cdot10^{-9}$ and
+$|\Delta Z_s|<2.4\cdot10^{-9}$. Thus
+$|\Delta(ZDj_t)|<2\cdot10^{-7}$ and $|\Delta P_1|<10^{-12}$.
+Multiply by $\norm{r^2}_{L^2}<30$, including zero extension.
+
+\section{Transfer of the thirteen responses}
+In \eqref{odd} replace the odd inverse applied to $\sigma Q$ by
+$\sigma V$ outside row 4 and by $\sigma V/(d-\ii0)$ within it.
+Use $w_0,y_0$ in evaluating these model averages.
+For nonpole rows the inverse costs at most 23 by the detuning
+bound for the first sine and $4(.0987)-.34846$ for the others.
+By \eqref{er} the error in $X$ is below $.00001$ for spatial
+columns and below $.00059$ for the phase by the row 1 mass.
+The law change outside row 4 costs below $.00001$. The proof
+is the same as for \eqref{proj}, with $254$ and $370/.425$
+in place of $4.85$ and $5.66$.
+
+
+\subsection{Cancellation of the resonant residual}
+First keep the true velocity law. Put $\tilde d=d+e$ and
+\[
+ D_r=L_{4\beta}V-\tilde d Q=R_V+(F-f-e)Q .
+\]
+By \eqref{er}, $|D_r|<4\cdot10^{-9}$ on the pole box,
+and $<8\cdot10^{-10}$ for $|d|\le.014$.
+Indeed $|Q|\le15$ there and throughout row 4. For $Q_Z$ use
+the sample bound 3 with factor 1.4 and the profile correction.
+For the Jacobi gradients the polynomial maxima are at the left
+endpoint, bounded by 14.56 after normalization. To see the endpoint
+bound, use the Jacobi equation in $z$ and differentiate
+$P^2+z(1-z)P_z^2/[j(j+3)]$ for $j>0$. The sign changes only
+from negative to positive. The same argument applies to the
+derivative with shifted parameters. The two trial components
+have coefficient sums below six.
+
+Here are details for controlling the first sine where pointwise
+division of this small error would fail. On $s\le12$,
+\code{jets.h} checks at 1600 roots in $s/6-1$ the three identities
+of v8 Section 12.2 for the global polynomials, with sample errors
+\[
+\begin{array}{c|r}
+4\rho_c(\rho_c)_s+5Y_c^4q_c&6.2\cdot10^{-13}\\
+5(q_c)_s+2s(q_c)_{ss}-(\rho_c)_s&1.7\cdot10^{-13}\\
+2(Y_c)_s+q_c&2.1\cdot10^{-19}
+\end{array}
+\]
+The maximum degree is 715, factor below 1.34.
+Since $y>.21$, $\rho_c>.019$, the first identity gives
+$|\Delta\rho_s|<1.5\cdot10^{-11}$ using
+$|\rho_s|/\rho\le.626$ and the profile errors above.
+Integrating the second with factor $s^{3/2}$ gives
+$|\Delta q_s|<3.2\cdot10^{-12}$.
+In particular $|\Delta t_s|<4\cdot10^{-11}$ and
+$|\Delta m_s|<4\cdot10^{-14}$, where $\Delta$ denotes
+actual minus comparison. Also $|(\rho_c)_{ss}|<.60$.
+For this last estimate differentiate the first polynomial identity
+(Markov factor $715^2/6$ on its error), use
+$|\rho_s|^2/\rho\le .175$, $|q_s|\le .084$ by the integral
+for $q$, and $q\le1/3$. The seed sums with weights
+$1,2j^2/L_*,4j^4/(3L_*^2)$ are below $4.84,.67,.205$
+directly from the integers. Thus $|H_{ss}|<4$ here.
+
+The additional jet bounds checked on row 4 are
+\[
+\begin{array}{c|rrr}
+ &1&\partial_u&\partial_l\\\hline
+ V&2.45&37&3.25\\
+ V_s&.66&9&1\\
+ V_{ss}&1.1&12&1
+\end{array}
+\quad
+\begin{array}{c|rrr}
+ &\partial_l&\partial_{ul}&\partial_{uu}\\\hline
+ Z&.004&.072&89\\
+ Z_s&.001&.016&20
+\end{array}
+\qquad |V_{sss}|<3 .
+\]
+On $|x|\le.005$ we have $|\sigma|<1.7$, $s\le12$ by v8
+Section 2. Hence the product rule gives
+$|(Q_s,Q_u,Q_l)|\le(150,560,5)$ componentwise.
+For instance in $Q_Z$ use
+$|m_s|=|t|$, $|t_s|\le 2q+s|q_s|\le 7/6$,
+$m_u=-2s$, $t_u=-2$ and $m_l=-1$.
+For spatial gradients use the endpoint derivative formula
+$j(j+3)/2.5$ times the endpoint magnitude in $z$ for the
+Jacobi factor, or Markov on the two degree-18 fields.
+
+Let $L_1(Z)$ be the sine coefficient of $\sigma Z$. With
+$M=2/\Om$, the turning substitution gives
+\[
+ L_1(Z)=\frac{d_o}{\pi M}\int_0^\pi
+           \sin\psi\sin\theta\,Z\dd\psi .
+\]
+In particular
+\begin{equation}\label{cancel}
+ L_1(D_r)=\tilde d\big(b L_1(V)-L_1(Q)\big)
+\end{equation}
+by self-adjointness. Put $h_0=10^{-11}$.
+We claim that on $h_0\le|x|\le.0005$ and at the level,
+\begin{equation}\label{small}
+ |b L_1(V)-L_1(Q)|<2.1\cdot10^{-6}.
+\end{equation}
+
+Compare at fixed $A$ to the point at zero when present.
+Then $l=2A(y(a)-u)$, precisely the velocity ray with $\kappa=2A$.
+Use the following estimate from v8 Section 12.13 on $|d|\le.004$,
+where $e_*$ is frozen at $d=0$ or the nearest physical point,
+with the $vR$ term there omitted.
+\[
+ |e-e_*|\le1.85\cdot10^{-10}|d|+4\cdot10^{-26}.
+\]
+For $10^{-13}\le|x|\le.0005$ we have
+$.55|x|\le|\tilde d|\le.673|x|$, hence
+$|\Delta_x e|<2\cdot10^{-7}|x|$ even at the smaller endpoint
+by the displayed estimate. A sharper bound follows by freezing
+at the resonant point itself. In the proof there the part with
+$vR$ omitted has derivative below $1.25\cdot10^{-10}$ per unit
+$u$ on the ray, and the omitted term has magnitude at most
+$5\cdot10^{-12}(|d|+8\cdot10^{-15})$.
+Since $A<5$ and $d_u>.87$, first get $|\Delta_x u|\le.78|x|$
+from the coarse bound. Substitution gives
+$|\Delta_x e|\le 5\cdot10^{-9}|x|$ down to $10^{-13}$,
+and $<2\cdot10^{-10}|x|$ down to $h_0$.
+Here $\Delta_x$ compares to resonance at the same $a,\psi$.
+In particular $|\Delta_x l|\le7.8|x|$.
+
+We detail a bound for the difference of $D_r$ divided by $|x|$.
+For $R_{V,c}$ the angular change of $\arccos X_s^*$ costs at
+most 12 per unit $x$, using $|s_x|\le34\sin^2(\psi/2)$,
+$s\ge4\sin^2(\psi/2)$ and $S-s\ge5$. With the invariant
+Markov factors this costs at most
+\[
+ 8.4\cdot10^{-14}
+ [600(12)+10(38)^2(.78)+45^2(7.8)/1.85]<3\cdot10^{-9}.
+\]
+For the change of the operator correction applied to $V$, use
+$4.05\cdot10^{-11},6\cdot10^{-14},4\cdot10^{-13}$ on
+$V,-6V_s,-4V_{ss}$, respectively. Their coefficient derivatives
+in $s$ before the integer multipliers are bounded by
+$1.9\cdot10^{-11},4\cdot10^{-11},4\cdot10^{-14}$.
+These corrections are independent of $u,l$. Thus the jet table
+gives a cost below $2\cdot10^{-8}$ including the factor 34 in
+$s$. The correction $d_f(Q-Q_c)$ costs below $10^{-9}$
+by $|Q-Q_c|<10^{-12}$ and $|d_f|\le.673|x|+4\cdot10^{-11}$
+at the moving point, $4\cdot10^{-11}$ at the center.
+Finally $(F-f-e)Q$ costs below
+\[
+ 4\cdot10^{-11}[150(34)+560(.78)+5(7.8)]
+ +15[5\cdot10^{-9}+9\cdot10^{-13}(7.8)] .
+\]
+The total is below $3.4\cdot10^{-7}$. Since $L_1(D_r)$
+vanishes at zero, its quotient by $|x|$ is at most
+\[
+ 2.3(3.4\cdot10^{-7}+68(8\cdot10^{-10}))+10(8\cdot10^{-10}).
+\]
+Here $2d_o/(\pi M)<2.3$ and $|\theta_x|<68$.
+If the center is absent, $d_o\le34|x|$ suffices by itself.
+Divide by $.55$. To include $x=0$ evaluate also at
+$x=-10^{-13}$ and use the direct derivative bound $10^5$
+for $b L_1(V)-L_1(Q)$ from the jet bounds,
+$|u_x|\le6$, $|l_x|\le60$. This proves \eqref{small}.
+
+\paragraph{Cost on whole orbits.}
+For $|x|\ge h_0$ compare to $\sigma V/\tilde d$.
+The difference is the odd inverse on $-\sigma D_r/\tilde d$.
+Write $m_x=\int\gamma\,da$. On $|x|\le.005$ use $m_x\le160$,
+reduced to 32 on $|x|\le.0005$ by the value 12 at zero
+(v8 Section 6) and $|\Delta m_x|\le38080|x|$.
+In the first sine pairing the factor is
+$-\Om\overline{g_1}/(\Om^2-\lambda^2)$, bounded by
+$1.8|g_1|/|x|$. On $[h_0,.0005]$ and its reflection use
+\eqref{small}. From $.0005$ to $.005$ use
+$2.4(8\cdot10^{-10})/(.54|x|)$ instead.
+By $\int\gamma|g_1|^2da\le4$ the two costs together are below
+\[
+ 4(1.8)\left[
+ \sqrt{32}(2.1\cdot10^{-6})\log(.0005/h_0)
+ +\sqrt{160}\frac{2.4(8\cdot10^{-10})}{.54(.0005)}
+ \right]<.0023 .
+\]
+For higher sines use inverse bound 3, $\norm{Dg}_{w,x}\le\sqrt{86}$
+by the velocity density, and $\norm{\sigma D_r}_{w,x}\le
+2.36(8\cdot10^{-10})\sqrt{160}$. Integration with denominator
+$.54|x|$ costs below $.00006$.
+Beyond $.005$, $|d|>.0026$ and the full inverse costs at most
+$1/|d|$. In the velocity law per unit $d$ use
+$3.751/.58$ and integrate $r^2dr$ to $\sqrt{17}$, giving
+mass below 160. Thus Cauchy--Schwarz costs below
+\[
+ 2.36(1.1)\sqrt{320/3}
+ \left[\frac{8\cdot10^{-10}}{.0026^{3/2}}
+       +\frac{4\cdot10^{-9}}{.014^{3/2}}\right]<.00024 .
+\]
+
+In the core $|x|<h_0$ use the actual response directly.
+The higher sines cost below $10^{-6}$ by the preceding slice
+bounds with $15$ in place of $8\cdot10^{-10}$.
+For the positive and negative first pair write
+$J=-x\Om L_1(Q)/(\Om^2-\lambda^2)$, with removable value.
+By the direct derivative bounds $|J|<40$, $|J_x|<40000$.
+Use the variation argument for $\phi_1$ in v8 Section 4.
+In detail, with $\Delta=34|x|$ the integral of
+$\min(m_s(x),m_s(0))\pi\sqrt a\,\norm{\Delta\phi_1}$ is at most
+\[
+ 16\Delta+4(6)(6)\Delta\sqrt{40+\log(12/\Delta)}
+\]
+when the logarithmic estimate is used, including the small-gap
+alternative there. This is below $50000|x|$ for
+$10^{-23}\le|x|\le h_0$. Use $88\sqrt{|x|}$ below
+$10^{-23}$. The symmetric principal value costs less than
+\[
+ 2(3.15)\left[(1904(40)+8(40000)+40(50000))h_0+
+       40(176)\sqrt{10^{-23}}\right]<.00016 .
+\]
+In the imaginary part compare directly with the residue of
+$\sigma V/(\tilde d-\ii0)$ by \eqref{small}. The cost is at
+most $\pi(2)\sqrt{12}(2.1\cdot10^{-6})/(2\lambda)<.00004$.
+
+
+\subsection{Restoring the velocity pole}
+We still need to move the divisor and include missing speeds.
+Use the ray coordinates of v8 Section 12.14, with $p=|v|/\sqrt2$,
+$T_v=p^2=y-u$, $l=\kappa T_v$ and $D_*=1+\kappa F'(l)$.
+The model derivative divided by $r$, before changing $y$, has
+numerator in increasing $d$
+\[
+ B(d)=7.5 z_v^2 T_v^{3/2} V(s,u,l)/D_* .
+\]
+The physical comparison uses this numerator times $w/w_0$.
+We have $D_* >.58$, improved to $.70$ on $|d|\le D_0=.004$,
+where $s<12$, $l<2.8$. Extend by zero at missing speeds.
+There is no energy-box edge on this inner interval.
+There $|B|\le30z_v^2$, $|B'|\le2400z_v^2$ in $d$ by the
+jets and $|F''|<.00058$. The $3/2$ power ensures these bounds
+continue through zero. In what follows we include the angular
+integral in the bounds, giving 10 and 800.
+
+Here is the translation estimate with the deletion used here.
+Take $a_*=2\lambda^2 h_0/b_*$, freezing $b$ at the same point as
+$e_*$ (here the star subscript denotes freezing).
+Then $5.55\cdot10^{-12}<a_*<6.71\cdot10^{-12}$.
+The true cut and $|d+e_*|\le a_*$ can differ only where
+$||d+e_*|-a_*|\le 3\cdot10^{-9}a_*$.
+Indeed check only $|d|\le4.7\cdot10^{-11}$ using
+\eqref{div}, then apply the frozen error bound, $|b-b_*|\le
+1.4|d|/.70$ and the relative factor
+$(1\mp h_0/2)/(1\mp h_0)^2$ at the two cut levels.
+On the surviving union, $|d|\le8.1|d+e_*|$, hence the reciprocal
+change is below $1.6\cdot10^{-9}$ relative to the translated
+kernel. Its absolute mass is below 42. Including the weight ratio
+error below $10^{-13}$, this part costs less than
+$10[42(1.7\cdot10^{-9})+1.3\cdot10^{-8}]$.
+Subtract $B(0)$ on the full interval after zero extension and
+restore the translated logarithm. With $e_m=3.9\cdot10^{-11}$
+the additional cost is below
+\[
+ 10\log\frac{D_0+e_m}{D_0-e_m}+800(42e_m+2a_*) .
+\]
+This comparison still holds with a one-sided surviving interval.
+Outside use $|B|\le32z_v^2$ and the reciprocal difference
+directly. The cost is below
+$22(1.8\cdot10^{-10}/D_0+10^{-13}\log 30)/.999999$.
+Together the costs are below $4\cdot10^{-6}$ per radius.
+
+For the imaginary residue $B(d_{\rm res})/(1+e_d)$, before
+multiplication by $\pi w/w_0$, we give the Jacobian detail.
+The same bound applies if the pole has just disappeared by
+zero extension. In the notation of v8 Section 12.13,
+$e=F-f_{\rm old}+(\lambda_0^2-\lambda^2+[E_o+v_o R_o]/[W_o])/b$.
+The derivative in $u$ along a fixed ray of the expression without
+$v_oR_o$ is below $1.25\cdot10^{-10}$ there.
+At resonance $|v_o|<4\cdot10^{-11}$, $|R_o|<2.2\cdot10^{-12}$.
+For clarity, $|\partial_u R_o|<.001$ along the varying
+integration point suffices. For its comparison polynomial use
+the extended $1.65\cdot10^{-15}$ bound on the full box.
+The angular degree estimate there gives first derivative at
+most 261 times the bound, and second at most $10^6$ times it.
+Apply the same denominator argument to the derivative, a rational
+trigonometric polynomial with one additional linear denominator
+and numerator degree increased by at most two. Divide by
+$\sin\theta$ using the zero derivative at each endpoint and
+$\min(\theta,\pi-\theta)/\sin\theta\le\pi/2$.
+Alternatively, clearing only a local denominator uses Markov
+on a length $.01$ interval in $X_s^*$ with the denominator ratio
+to power 144 below four and degree below 200. The latter gives
+$|\partial_s R_{o,c}|<2\cdot10^{-8}$, and invariant Markov
+factors $10(48)^2,40^2/1.85$ suffice. For the profile correction
+only $L_{4\beta_0}A_o$ changes, with $A_o$ the amplitude there.
+Use $|A_o|,|(A_o)_s|,|(A_o)_{ss}|<2$, spatial degree at most
+41 in $X_s^*$ for these derivatives and the same invariant
+factors, with the profile differences above. Multiply spatial
+derivatives by 135 and momentum derivatives by 24. This gives
+the stated $.001$ bound. The logarithmic weight derivative is
+below 85, $W_o>.43$ and $|(W_o)_u|<17$ along the ray.
+Differentiating the ratio therefore gives $|e_d|<10^{-9}$
+at the pole. The imaginary change per radius costs less than
+$\pi(800e_m+10(1.1\cdot10^{-9}))$.
+
+To change $y$ to $y_0$ use the same $d$ inside $D_0$.
+The speed-square change is below $2\cdot10^{-14}$, the momentum
+change below $5\cdot10^{-13}$ and the energy change below
+$4\cdot10^{-14}$. The numerator change is below $10^{-10}$
+by the jets, also if one value vanishes. For $|d|<10^{-11}$
+use the Lipschitz bounds on both after symmetric subtraction.
+Elsewhere integrate the difference against $1/|d|$.
+Outside $D_0$ use fixed $u$ instead. In $du$ the numerator
+is $7.5z_v^2(y-u)_+^{3/2}V$. Its depth derivative is bounded
+by $7.5z_v^2[1.5(2.45)+34(3.25)]$.
+The denominator changes by less than $10^{-13}$ and moving
+the two inner endpoints costs at most
+$2(10)(10^{-13})/.00399$ in the $d$ coordinate.
+The combined depth change costs below $10^{-7}$ per radius.
+Multiplying by $\norm{r^2}_{L^2(0,\sqrt{17})}<16$, the entire
+ray adjustment in complex $X$ costs below $.00008$.
+
+\paragraph{Total per response.}
+Adding the preceding estimates gives less than $.0030$ in
+complex $X$ for each spatial column and $.0037$ for the phase.
+For example the spatial sum is bounded by
+\[
+ .00002+.0023+.00006+.00024+.000001+.00016+.00004+.00008
+ =.002901 .
+\]
+We may use the weaker $.006$ for the real compression columns.
+
+
+\section{Enclosing the model integrals}\label{quad}
+All numbers in the following calculations are rational bounds.
+The code uses outward FLINT balls and a short dyadic calculation
+with a separate error bound. Both translation units set and check
+one FLINT thread. The working precisions are 128 and 192 bits.
+
+\paragraph{Integrated rows.}
+At fixed radius the model gradient divided by $r$ for each amplitude
+is the sum over boxes of
+\[
+ 15\int_0^1 z_v^2\dd z_v\int_a^b p^4\,
+      V(s,y_0-p^2,\kappa p^2)\,L\dd p ,
+ \quad a=\sqrt{(y_0-u_2)_+},\quad b=\sqrt{y_0-u_1},
+\]
+omitting empty intervals. Here $L=1$ except in row 4, where
+$L=(d-\ii0)^{-1}$. The mode uses $Z$ with $L=1$ everywhere.
+The pressure row is
+$(15/4)y_0^{3/2}\int_0^1 z_v^2 Z(tZ+2mZ_s)\,dz_v$ at
+$u=0$ with $q_0$. Its direction polynomial has degree at most
+104 and uses a 56-point exact rule.
+For ordinary rows integrate each direction polynomial against
+$z_v^2$ once. For $T_j(X(1-z_v^2)-1)$ the moment polynomial
+in $X=4sp^2/l_m$ has constant $(-1)^j/3$ and ratio from
+coefficient $h$ to $h+1$ equal to
+$2(h^2-j^2)/[(2h+1)(2h+5)]$, by the Chebyshev equation
+and beta integration. Thus a single matrix of invariant moments
+applies to all columns at that radius.
+
+\paragraph{Subtraction in row 4.}
+Use $p=a+\tau(b-a)$. When $y_0>.25$ solve
+$T=y_0-F(\kappa T)$ even for $T<0$. Put
+$D(t')=1+\kappa F[\kappa t',\kappa T]$ using divided
+differences and $A_*=V(s,y_0-T,\kappa T)/D(T)$.
+The regular quotient is
+$(V/D(p^2)-A_*)/(T-p^2)$ with removable singularity.
+The omitted part integrates to $A_*$ times
+\[
+ (a^3-b^3)/3+T(a-b)+T^2\mathcal L
+       +\ii\pi T_+^{3/2}/2,\qquad
+ \mathcal L=\left[\frac{\log|(p+\sqrt T)/(p-\sqrt T)|}
+                         {2\sqrt T}\right]_a^b
+\]
+for $T>0$. At negative $T$ use
+$\mathcal L=-\arctan(b/\sqrt{-T})/\sqrt{-T}$.
+Near zero $a=0$ and
+$T^2\mathcal L=(T^2/b)\sum_{j\ge0}(T/b^2)^j/(2j+1)
+-\pi(-T)_+^{3/2}/2$. For $|T/b^2|<.001$ the tail after
+$j=6$ costs at most $.068|T/b^2|^7$ inside the sum.
+The four Newton iterations only propose the root. The code
+checks $|\kappa T|<5.9$ at the proposal and adds three times
+the absolute residual, using the contraction below.
+In the quadrature sum distribute the subtraction into the
+two terms and combine the subtracted coefficient with the exact
+primitive. Every actual direct divisor is separated from zero
+by an interval or integer test.
+
+\paragraph{Domains for quadrature.}
+We give the details of the changes to the continuation argument
+in v8 Sections 12.6--7. Only one coordinate at a time is complex.
+Radial cuts use depths
+\[
+ 1,\ .75,\ .55,\ .35,\ .29,\ F(0),\ .25,\ .15,\ .05,\ .015,\ 0 .
+\]
+The roots are bracketed by direct inequalities after bisection.
+Map each half from the adjacent endpoint using a squared parameter
+except at $1,.29,.25$, where the map is linear.
+Bisect in the parameter until the disk tests in \code{domains.h}
+pass. For a parameter interval of length $h$ use a disk of radius
+$h(3.5+1/3.5)/4$ about the midpoint. Enclose the maps to $r,s$
+by the triangle inequality and $y_0$ by its complete Taylor sum
+in $s$. The derivative test takes the first Taylor term minus
+the sum of higher absolute terms weighted by their orders.
+When a branch endpoint can be met, positivity gives univalence
+on the disk in $s$ by the half-plane criterion. The square map
+then continues the root analytically with the inward sign.
+The other preimage at negative radius is outside the parameter
+disk. Indeed the largest radial displacement in units of the half
+interval is $2(.947)(.5)+.947^2<1.85$ (for a proper dyadic
+subinterval use $2(.474)+.474^2$). For the first reversed
+piece the anchor radius is twice the half interval and all
+subsequent anchors are farther away relative to that length,
+or one may check the radius brackets directly. Other active branch values are excluded
+by the depth test. This also resolves both one-sided fractional
+powers at $F(0)$, without smoothing the transition.
+
+Here are useful details of the disk bounds. Denote the center
+depth by $Y$, its displacement by $e_Y$, and let
+$P=Y+e_Y-u_1$, $\Delta=u_2-u_1$. The tests give
+$P<1.25$, $|s|<35$, $|s|P\le l_m$ (below 2.99 in row 4).
+For $a=0$, $u-u_1=(1-\tau^2)(y_0-u_1)$ and
+$e_Y<.50\Delta$. For $a\ne0$ use
+\[
+ u-u_1=(1-\tau)\Delta+\tau(1-\tau)(b-a)^2 .
+\]
+Off the upper anchor both roots have arguments within $\pi/4$
+of zero. At the anchor $|a|^2<.08\Delta$ and
+$|b^2-\Delta|<.08\Delta$.
+Thus $|b-a|^2\le2\Delta$ and $\operatorname{Re}u\ge u_1-.50\Delta$.
+The argument displacement in $X_s^*$ is below $.8$.
+For speed and direction use ellipses of parameter two with real
+radius. Then $|\tau|,|1-\tau|\le1.125$,
+$\operatorname{Re}\tau^2>-.075$, $|1-\tau^2|<1.15$, also
+for the direction variable. For speed this gives
+$\operatorname{Re}u\ge u_1-.266\Delta$, $|u-u_1|<2.4\Delta$.
+Hence $|\eta|<23.98$ by substituting the rows in
+$1+2|u-u_1|(1+14u_2)/[\Delta(1+14\operatorname{Re}u)]$
+(use $1.5\Delta$ in the radial case).
+For the affine row use $|\eta|<5.8$ and $|\eta_*|<.905$
+at the continued root. We have $|\zeta|\le5$ in the continuations,
+and $|\zeta|\le1+12/3.7$ on the pole segments.
+
+For $|l|\le6$ the polynomial checks of v8 Section 12.7 give
+$|F[l,0]|<.012$, $|F[l,0]-F'(0)|<.00132$,
+$|F'|<.0133$, $|F''|<.00058$. With subtraction
+$|\kappa|<25$ and $|\kappa(y_0-F(0))|<6(1-.012|\kappa|)$
+by the radial tests, or $s<10.82$ and
+$2s|y_0-F(0)|<2.48$ for direction by v8.
+Consequently $\kappa T$ is analytic by contraction on the
+disk of radius six, $|D|>.66$, $|F(\kappa T)-F(0)|<.072$.
+Without subtraction the denominator stays above $.005$ in
+modulus by the same estimate as in v8. In radius use
+$Y+e_Y<.258$, $|s|<17$ and $|y_0-.15|<.108$ on row 4.
+In speed use
+$\operatorname{Re}[\tau^2(1+\kappa F[\kappa p^2,0])]>-.133$.
+For direction use $|\kappa|<40$ and $|y_0-.15|<.101$.
+
+Between depths $.25$ and $.29$ the radial test gives
+$|T/b^2|<.51/.70$. Factor $T$ into the depth difference and
+a nonzero analytic factor. Continue the two fractional terms
+on their own panels. Above $.29$, $e_Y<(Y-F(0))/2$.
+As in v8, $\operatorname{Re}T>0$, $|T|>.008$, and the logarithms
+can use $b+\sqrt T,\sqrt T+a,b^2-T,T-a^2$ with positive real
+parts (use $T$ for the last if $a=0$). The gaps when both endpoints
+are active have real parts above $.046,.009$. A reversal of $a$
+on its anchor has $|a|\le\sqrt{.016}$ and
+$\operatorname{Re}\sqrt T>.16$. This bounds the primitive by
+$10^4$ in modulus.
+
+\paragraph{Remainders.}
+For an argument bounded by $v$ use the coefficient weight
+$(v+\sqrt{1+v^2})^j$, or one on the real unit interval.
+\code{major.h} checks the following absolute sums. The three
+weights refer to the spatial, energy and momentum arguments.
+\[
+\begin{array}{c|c|c}
+ &\text{weights}&\text{bound}\\\hline
+\text{radius}&(4,48,11)\text{ or }(4,12,11)\text{ in row 4}&10^{58}\\
+\text{speed outside row 4}&(1,48,11)&3\cdot10^{49}\\
+\text{speed in row 4}&(1,12,11)&3\cdot10^{43}\\
+\text{direction in row 4}&(1,3,10)&5\cdot10^{22}
+\end{array}
+\]
+For the removable quotient use the segment to $T$,
+$|\eta_{p^2}|=10$, $|\zeta_{p^2}|<14$, and $j^2$ for the
+derivative of each basis polynomial with the same weights.
+Together with $|D'|\le25^2(.00058)$ this costs less than
+$10^7$ times the corresponding sum. Real endpoint evaluations
+in the overshoot of $y_0$ may use a factor 1.001.
+For pressure use the row 1 mode sum with $(4,1,11)$ below
+$5\cdot10^{36}$, including an extra $10^5$ factor for its
+spatial derivative. On radial disks $|2s/S_*-1|<1.16$,
+so weight 2.7 suffices for $q_0,H$ (bounds $10^6,2\cdot10^{61}$).
+The tiny change of scale to $L_*$ is covered by the same weight.
+The two fields and the Jacobi rows cost below $10^{60}$ each
+by their finite coefficients, $|\Delta s|<.58(s_{\rm center}+7)$
+and $|s|<35$. All integrated gradients divided by $r$ are below
+$10^{91}$ on radial disks, including the pressure product.
+For example in pressure use $|t|<4\cdot10^7$, $|m|<110$
+and $|y_0|<1.5$. Thus with $s^2$ and mapped Jacobian the
+products for the norm tests are bounded by $10^{192}$.
+
+A positive Gauss rule at order $n$ on $[0,1]$ has error at most
+$8M\rho^{-2n}$ for a bound $M$ on the ellipse of parameter
+$\rho\ge2$, by Chebyshev truncation and exactness.
+For the radial products this gives
+$90(8)10^{192}(3.5)^{-424}<10^{-34}$.
+For each velocity evaluation telescope the positive rules with
+$n=128,88$ in speed and direction. Including $15p^4 z_v^2(b-a)$
+and the primitive, the error is below
+\[
+ 8\big[6(10^3)(3\cdot10^{49})2^{-256}+
+ 10^{10}(3\cdot10^{43}\,2^{-256}+5\cdot10^{22}\,2^{-176})\big]
+ <10^{-18}.
+\]
+Use this in the discrete norm before squaring, with factor 30
+from $r^2$. The inner product errors follow by Cauchy--Schwarz.
+For the response Gram tests use the real ray bound directly.
+On $|d|<.004$ subtract the constant numerator on the whole
+interval as above, at cost $2(.004)(800)$ per radius, and on
+the complement use $22\log 30$. Outside the pole box use
+$254(1.001)$ by the velocity moment. This bounds the spatial
+columns in the discrete norm by $11000$. The tiny remainders are retained below
+by allowing $10^{-7}$ in the compression and off-block norms.
+
+\paragraph{Arithmetic details.}
+Each discarded midpoint ball in Clenshaw is charged as a
+coefficient perturbation, as in v8. For argument error use
+$2j^2$ through excess $10^{-6}$ up to order 80
+($10^{-17}$ in the longer recurrences) or $j^2(2.29)^j$
+for $|x|\le1.36$. Moment sensitivity costs at most $j^2$
+after integration against $z_v^2$.
+For separated pole terms \code{speed.h} works in signed units
+$2^{-60}$ with 128-bit products. The conversion error is less
+than two units by direct check. Here is a conservative accounting
+in these units.
+\begin{itemize}
+\item For $k'=\kappa/16\le2.125$, $p^2\le1$ the error in
+$4k'p^2=l/4$ is below 30. The fixed argument belongs to
+$[-100\cdot2^{-60},.93]$. Horner evaluation of $F(4x)$
+costs below $12(2+1)+30(4)(.0133)$ units, including the
+argument. The error in $y_0-p^2-F$ is below 55.
+\item The branch requires divisors above $.001$ in fixed
+magnitude. With angle and speed weights below $.02,.004$,
+respectively, the product divided by the detuning has error
+below 6000 units (numerator error below 1.05 and quotient below
+$.081$). The argument of $T_j$ has error below 160, including
+rounding of $37\lfloor2^{60}/80\rfloor$. The weighted recurrence
+costs at most $6000(1.001)+.081(160)(2)(23^2)+2(24)^2$
+units. This uses the second-kind impulse response of size at
+most $1.001(j+1)$ for each multiplication error. The code
+charges $4\cdot10^{-14}$ per summand.
+\item For the restored term the weight divided by $T-p^2$
+has error below 30000 units by the same calculation with
+denominator error four. Charge $3\cdot10^{-13}$ per summand.
+The branch uses arithmetic right shift on the specified target,
+traps signed overflow and checks division ranges. Products
+shifted to a word fit by the displayed argument and weight bounds.
+\end{itemize}
+The rest of the quadrature, including near terms, uses balls.
+The fixed branch accelerates evaluation of a subtracted rule.
+It does not approximate a singular integral by a rectangle sum.
+
+\section{Assembly and the two signs}
+For the ten real columns, \code{assemble.h} forms the compression
+and full squared norms and checks the off-block difference.
+Elimination of $.70I-(G+G^\top)/2$ checks strictly positive
+interval pivots. The radial and velocity remainders above can
+be added to the model at this step. More precisely the finite
+bounds are $.70$ and $\sqrt{.00385}$, with at most $10^{-7}$
+added to each for continuum quadrature. This addition fits within
+the difference between $.0030$ and $.006$ per column used in
+Section 3. The mode comparisons used in \eqref{proj} follow
+from the tested bounds $10^{-10}$ and $10^{-21}$ on the
+normalization error and squared discrepancy.
+
+Denote the complex model gradients for the real and imaginary
+trial columns by $Y_R,Y_I$ and that for $Q_Z$ by $Y_B$,
+all divided by $r$. With the pressure gradient $C_0$ in the
+same convention the two entries of
+\[
+ W'/r-Y_R-\ii Y_I-Y_B-C_0
+\]
+are squared and added with weight $r^4$. In particular
+$\operatorname{Im}Y_I$ has a plus sign in the real defect.
+The integral on the model star is below $.00036$ before the
+tiny quadrature charge. The same bound holds for the squared
+distance from the 84-term trial there. Neither trial cutoff is
+identified with a model zero. On the collar containing all three
+radii use $|W'/r|<.002$ by the interval field evaluation and
+$|F_*|<.003$ for the 84-term field by the endpoint test,
+the sums below six per component and $|T'_j|\le2j^2$.
+Even $2(29)(.005)\sqrt{2\cdot10^{-9}}<.000014$ suffices.
+The original coefficient pairs are used in order, scaled by
+$10^{-15}$ with full constant coefficient, as in 16B.
+
+Combining the estimates gives
+\begin{align*}
+ \norm{A_2W-(c_{\rm u}+\ii T^*b_{\rm u})}_X
+ &<.0191+2(.0030)+.0037+.0211+.00034<.060,\\
+ \norm{W-W_{\rm app}}_X&<.020 .
+\end{align*}
+This is a residual at an auxiliary rational field. The real-part
+inequality and the triangle inequality now give
+\[
+ \norm{W_{\rm u}-W_{\rm app}}_X<.060/.22+.020<.300 .
+\]
+Restriction to $0<r<3.2$ leaves more than $.050$ of the allowed
+$.350$. The real-part bound also gives invertibility independently
+by the coercive form theorem.
+
+\clearpage
+\subsection*{Physical normalization and signed integration}
+Put $R_{\rm u}=TW_{\rm u}+b_{\rm u}$ on the arc.
+The signed integral of 16B is
+\[
+ D_{5,\rm u}=\int\nu^2[(\operatorname{Re}R_{\rm u})^4-
+                  (\operatorname{Im}R_{\rm u})^4]\dd\sigma_\lambda,
+ \qquad G_{\rm u}=\norm{R_{\rm u}}^2 .
+\]
+The same binary calls the enclosed 16B arc kernel with radius
+$.35$, using its trace disks and signed twist at fixed angular
+momentum. For the projected v1 mode $g_*,H_*=\J g_*$ the
+unit energy is $2\om^2\norm{g_*}_w^2/\norm{H_*}_X^2$.
+With $\chi=4\norm{H_*}_X^2/\norm{g_*}_w^2$ scale the mode
+by $\sqrt\chi$. Thus $G=\chi^2G_{\rm u}$,
+$D_5=\chi^4D_{5,\rm u}$. The outward rounded bounds are
+\[
+ [1085302,3378723]/10^7,\qquad [-8846904,-99602]/10^{10}.
+\]
+These prove the theorem. In the ordered limit of 16B Section 2
+the coefficient $\lambda D_5/(120N)$ is negative. This is an
+initial enhancement of loss over the reciprocal law. It gives
+no control on growing slow intervals, no sign for $D_9$ and
+no conclusion about late turnover or recurrence.
+
+\subsection*{Reproducing the calculation}
+From the package root run
+\begin{center}
+\code{sh verify/reproduce.sh --higher --with-inputs}
+\end{center}
+The script checks the predecessor hashes and compiles the two
+translation units together at each precision. Both executions must
+agree byte for byte with \code{verify/caps.log}. The log records
+rational thresholds and the outward rounded arc bounds. The
+underlying approximate coefficients may differ between precisions.
+The following map locates the finite checks.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity & Principal source files in \code{native/}\\\midrule
+Profile and column construction & \code{proj.h}, \code{fields.h}, \code{pencil.h}\\
+Residual coefficients and derivatives & \code{residual.h}, \code{jets.h}, \code{thresholds.h}\\
+Continuation and moments & \code{domains.h}, \code{major.h}, \code{speed.h}\\
+Gram matrices and residual norm & \code{assemble.h}\\
+Complement and final form bound & \code{thresholds.h}, \code{main.c}\\
+Twist, trace disks and physical factors & \code{arc/sign.c}\\\bottomrule
+\end{tabular}
+\end{center}
+After the positive runs the script recompiles modified copies.
+It doubles the velocity factor, substitutes the restricted-space
+coercivity constant in the final division, changes the sign of
+the phase column and changes its mixed derivative coefficient.
+It also reverses the bare term and enlarges the trace disk to
+$.40$ in separate arc runs. Each change must fail at the
+specified check. These controls test sensitivity to mistakes.
+They cannot establish the analytic implications of the bounds
+or replace independent review.
+\end{document}
+

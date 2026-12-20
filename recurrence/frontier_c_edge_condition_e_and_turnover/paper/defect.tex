@@ -1,0 +1,174 @@
+\section{A work test for approximate transports}\label{sec:defect}
+
+We give another sufficient test. It has a scalar differential
+inequality with adjustable weights, includes a transport defect,
+and requires one derivative in the energy of the difference.
+It need not be smaller in every application. Its purpose is to
+test a reconstructed numerical trajectory directly, without
+first proving proximity to exact cylinder solves for the trial.
+
+Use $\xi=\psi/P$, $v=y/P$, $h=P u$, $c_r=\nu/P^2$ and write
+$f_n(\eta)$ for the Fourier coefficients in $\xi$ transformed in
+$v$ with $e^{-i\eta v}$ and no prefactor. Here $r$ labels a
+ray and a point of its slice. The angular index $n$ belongs
+to $P\mathbb Z$ and the full angle has normalized measure.
+Put $C=\sup_r|c_r|$. On the two half-lines
+\begin{equation}\label{eq:transport}
+ (\partial_s-n\partial_\eta)f_n
+ =-c_r\eta\sum_{l\ne0} l q_l f_{n-l},
+ \qquad f_p(0-)=M_p-2\pi i q_p,\quad M_p=f_p(0+)
+\end{equation}
+for positive $p$, with $f_{-n}(-\eta)=\bar f_n(\eta)$.
+This is the incoming trace formulation of \cite{17B}.
+An array norm $|\cdot|_p$ without a suffix means the $Y_p$
+norm, and $|\cdot|_{p,\infty}$ is the row supremum.
+
+\begin{lemma}[An unweighted row bound]\label{lem:row}
+For each fixed star the response norms satisfy
+\[
+ \beta_p=\|Q_p\|_{Y_p\to L^\infty}
+ \le C_{\rm star} p^{-3/2}\sqrt{\log(2+p)} .
+\]
+\end{lemma}
+\begin{proof}
+The squared norm of $T_p^*$ into $X$ is $O(1/p)$ by the sine
+bound of \cite[Lemma~2]{17B}. For its norm into radial total
+variation, bound each representing coefficient by
+$C/(j\sqrt a)$ on $a\ge p^{-3}$ as there. On smaller $a$
+use the average of $1/r$ along the orbit, bounded by
+$C b^{-1/2}(1+|\log(a/b)|)$ by the sine parameter, splitting
+the integral at $\sqrt{a/b}$. Here $a,b$ are squared turns.
+The slice density is $O(b-a)$ by the clock Jacobian and
+the uniform lower bound on $|\Omega_b|$ on the compact band.
+For each $j\asymp p$ the integral of the squared variation
+bound is therefore
+$O(p^{-2}\log(2+p)+p^{-3}\log^2(2+p))$.
+Cauchy--Schwarz over the $O(p)$ entries gives the variation
+norm $O(p^{-1/2}\sqrt{\log(2+p)})$.
+For $V=A_p^\dagger T_p^*g$ use
+$V=T_p^*g+K(p\omega)V$, the uniform inverse bound and the
+$X$ to variation estimate for $K(p\omega)$ from that lemma.
+One final sine integration gives the extra factor $p^{-1}$.
+\end{proof}
+
+Choose $a_0,b_0,\kappa>0$, $0<\gamma<1$. Define
+$\Lambda_n^2=1+a_0^2 n^2+b_0^2\eta^2$ and
+\begin{align*}
+ \|F\|^2&=\sum_r\int d\sigma\sum_n\int |F_n(\eta)|^2\,d\eta,
+ &I(z)^2&=\sum_{p>0}p\Lambda_p(0)^2|z_p|_p^2,\\
+ B_j(z)&=\sum_{p>0}p^j|z_p|_{p,\infty},
+ &K_j^2&=\sum_{p>0}\frac{p^{2j}\beta_p^2}{\pi^2p\Lambda_p(0)^2}
+ \qquad(j=1,2).
+\end{align*}
+Here the sum over $r$ is over reduced rays only, with the
+label integrated on each ray. Both $K_j$ are finite by
+Lemma~\ref{lem:row}. Thus $B_j(Qm/\pi)\le K_j I(m)$.
+
+Take a real trial in physical variables, or its conjugate-symmetric
+transform $\tilde f$. It must have the exact jump in
+\eqref{eq:transport} with its own coefficients $\tilde q$ and incoming
+$\tilde M$. Let $R$ be the left side minus the right side in the
+interior and $g=\tilde q-{\bf1}_{p=2}r_*+Q\tilde M/\pi$ at the
+boundary. Assume the transport identities on each half-line
+hold with ordinary $L^2$ traces and finite weighted norms below.
+For instance one may use piecewise smooth reconstructions with
+only characteristic jumps away from zero and integrable bounds
+allowing the energy identities by cutoff and passage to the limit.
+A jump across a noncharacteristic mesh face cannot be ignored.
+Set
+\begin{align*}
+ J_1&=\|\eta\Lambda\tilde f\|, & J_0&=\|\eta\tilde f\|,&
+ d_j&=B_j(g),& d&=I(g),\\
+ W&=2(1+\gamma)a_0/b_0+\gamma/\kappa, &
+ A_0&=(1+\gamma)b_0/a_0+\gamma\kappa .
+\end{align*}
+The symbol $J_0$ here denotes a norm only within this test.
+For $X\ge0$ define
+\begin{align*}
+ P(X)={}&[A_0+2C W(B_2(\tilde q)+d_2)]X^2+8\pi^2(1-\gamma)d^2\\
+ &+2(1+\gamma)X[\|\Lambda R\|+2C(J_1 d_1+a_0 J_0 d_2)],\\
+ B(X)={}&8\pi(1-\gamma)d+2C W K_2 X^2
+       +4(1+\gamma)C X(J_1 K_1+a_0 J_0 K_2).
+\end{align*}
+
+\begin{theorem}[Endpoint test with an interior defect]\label{thm:residual}
+Let $Y>0$ be absolutely continuous with
+$Y(0)>(1+\gamma)\|\Lambda\tilde f(0)\|^2$ and
+\begin{equation}\label{eq:super}
+ Y'\ge P(X)+B(X)^2/(16\gamma),\qquad X=\sqrt{Y/(1-\gamma)} .
+\end{equation}
+Assume locally integrable coefficients on the tested closed
+interval, including in the square. Then
+\[
+ \big|\sqrt{\mathcal H(s)}-\sqrt{\tilde{\mathcal H}(s)}\big|
+ \le e(s):=\frac{\sqrt\omega}{2\pi}X(s),\qquad
+ \tilde{\mathcal H}=\frac{\omega}{4\pi^2}\|\tilde f\|^2 .
+\]
+In particular if
+$L_a=(\sqrt{\tilde{\mathcal H}(a)}-e(a))_+$
+exceeds $U_b=\sqrt{\tilde{\mathcal H}(b)}+e(b)$ at $a<b$,
+the autonomous comparison gives a gain at least
+$(L_a^2-U_b^2)\eps^3/(2N)$ for sufficiently small $\eps$.
+Swapping $a,b$ in the test gives loss.
+\end{theorem}
+
+\begin{proof}
+Let $F=f-\tilde f$, $m=M-\tilde M$, $e_q=q-\tilde q=-Qm/\pi-g$,
+$T=I(m)$ and $x=\|\Lambda F\|$. Insert in $x^2$ the multiplier
+\[
+ b_n=1+\gamma\operatorname{sgn}(n\eta)
+          (1-\kappa|\eta|/|n|)_+\quad(n\ne0),\qquad b_0^{\rm mult}=1
+\]
+with value one at the zero harmonic, and call the resulting energy
+$y$. Thus $(1-\gamma)x^2\le y\le(1+\gamma)x^2$.
+By unitarity on the unweighted row the outgoing difference
+is $(1+2iQ_p)m_p+2\pi i g_p$. Both signs together give boundary
+loss at least
+\[
+ 2[(1+\gamma)T^2-(1-\gamma)(T+2\pi d)^2].
+\]
+On each open half-line,
+$|n\partial_\eta b_n|\le\gamma\kappa$ and
+$|\eta||b_n-b_j|\le\gamma |n-j|/\kappa$ by interpolation in the
+real index with value one near zero.
+The free derivative of $\Lambda_n^2$ relative to itself costs
+at most $b_0/a_0$ after multiplication by $|n|$.
+Moreover
+\[
+ |\eta|\,|b_n\Lambda_n^2-b_j\Lambda_j^2|
+   \le W|n-j|\Lambda_n\Lambda_j .
+\]
+Indeed multiply the difference of the $b$'s by the smaller
+square, and use
+$|\eta|(|n|+|j|)\le2\Lambda_n\Lambda_j/(a_0b_0)$.
+Symmetrizing the skew convolution with coefficients $lq_l$
+now costs $2C W B_2(q)x^2$, including negative shifts.
+For its difference applied to $\tilde f$, the inequality
+$\Lambda_n\le\Lambda_{n-l}+a_0|l|$ bounds the weighted source
+norm by $2C(J_1 B_1(e_q)+a_0 J_0 B_2(e_q))$.
+Use $B_j(e_q)\le K_jT+d_j$. Combining the estimates gives
+\[
+ y'\le P(x)+B(x)T-4\gamma T^2\le P(x)+B(x)^2/(16\gamma).
+\]
+Monotonicity and scalar comparison give $y\le Y$ since the
+right side as a function of $y$ is locally Lipschitz away from
+zero with integrable constants there. The norm triangle inequality
+proves the assertion, and the fixed-endpoint expansion gives the
+stated physical conclusion.
+\end{proof}
+
+\paragraph{What must be enclosed.}
+All norms and traces in this test are continuum quantities.
+For example if the trial uses approximants $\widehat Q,\widehat r$
+and an approximate incoming moment $\widehat M$, add
+\[
+ {\bf1}_{p=2}(\widehat r-r_*)+
+ \pi^{-1}\big((Q-\widehat Q)\widehat M+Q(\tilde M-\widehat M)\big)
+\]
+to the computed matching defect, after reconstructing on the same
+spaces. Truncated rows have $\tilde q_p=0$ there. A trial with
+vanishing transported modes above a second cutoff must pay for
+their generation in $R$. The test uses a lower derivative order
+than the exponent in \eqref{eq:tolerance} and works with residuals
+in the bulk. No evaluation of the full sequence of response norms
+is presumed.

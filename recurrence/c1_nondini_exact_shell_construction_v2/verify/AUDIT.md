@@ -1,0 +1,60 @@
+# Internal audit and falsification checks · v2
+
+18 December 2026 · Author checks · Independent v2 review pending
+
+The [manuscript](../paper/main.pdf) contains conventional analytic arguments. Nothing in a script, log, plot or sampled orbit is a premise. Agreement in the replay tests implementation details. It provides no certification of a mathematical theorem.
+
+## Scope and source control
+
+The [input manifest](INPUTS.sha256) binds the 16 files of [v1](../../c1_nondini_exact_shell_construction/STATUS.md), the [independent audit of v1](../../independent_audit_c1_nondini_exact_20261218/REVIEW_C1_NONDINI_EXACT.md), and the two contextual sources whose hashes v1 recorded below. The replay reads these only with `--with-inputs`. All of them are read-only. The [finding table](../STATUS.md#changes-from-v1) describes what changed.
+
+| Local predecessor under `recurrence/` | SHA-256 of `paper/main.tex` |
+|---|---|
+| `periodic_shell_c1_dichotomy` | `4701d6061d4848640058bac25b07fd34dc2d81a535e6bde4166bb1cb262907cc` |
+| `c1_periodic_integrability_obstruction` | `9b1090cfb7b259bf8544b918cb4c181caf2fd661bfa28f982fb77d8f556deac1` |
+
+The earlier inverse-logarithmic approximation is used as a target and comparison. Its exact linear oscillation has a different logical status from a nonlinear periodic orbit. The second paper's deliberate additional transition supplied a quadratic test. Here the extra pole is inside the same connected interval. The time convention follows the second paper. The coefficient \(a\) is the positive complex time coefficient after translation, so the first cosine has prefactor \(2a\).
+
+The public mathematical background was checked separately from the offline replay. [Kunze](https://arxiv.org/abs/2107.01541) and [Kunze and Ortega](https://arxiv.org/abs/2512.07746) provide context on transformed equilibria and the Kurth model. No claim of priority or exhaustive literature coverage is made. The external dynamical theorem used for the disc formulation is Birkhoff's invariant curve theorem, as developed in [Herman, Chapter I](https://www.numdam.org/item/AST_1983__103-104__1_0/), including [Fathi’s appendix](https://www.numdam.org/item/AST_1983__103-104__39_0/), and stated in [Arnaud, page 2](https://arxiv.org/pdf/1104.4929). Section 3.3 checks the full-cylinder extension, both signs of twist, exact symplectic flow, isotopy and the essential simple loop hypothesis. The estimate after the theorem gives uniform angular Lipschitz bounds using the two lifts. The proof from graphs onward can also be read with ordered graphs assumed.
+
+## Radial induction in Lemma 3
+
+At the induction step the return chart already has a uniform bound through order \(j-1\), since the field has that regularity. On the full integration rectangle \(s_L=c_Y'(L)-L/r^2\) stays negative with a fixed margin. The coefficient \(\mathfrak a=s_r/s_L\) is controlled through order \(j-2\). Each transfer in the recurrence costs one coefficient derivative and generates at most one further fixed-slot derivative of \(W\). Therefore \(q=j-1\) leaves bounded continuous coefficients and uses no more than \(j-2\) fixed-slot derivatives. The zero extension kills the endpoint terms for angular integration. Smoothing in the first variable, with the chart held fixed, gives uniform convergence at fixed \(w\) through every required order. The field primitive supplies the last radial derivative.
+
+## Analytic checks that matter
+
+1. **Local motion.** Differentiating the identity of an invariant along the commutator flow only uses one derivative of the distribution. The polynomial determinant uses an interval of momenta for each individual patch. In the coefficient of \(L^4\) the factor is \(A_p/r^6\). The forced dilation has vertical translation \((\dot\alpha+2\alpha^2)r\). Uniqueness uses strict decrease of \((3F+rF_r)/r\). Integrating a divergence in \(p\) gives the total radial flux. Only then can the physical continuity law force zero dilation. The proof would fail with an untransported remainder of the source.
+2. **Hyperbolicity.** Proposition 2 assumes a finite upper area density at the value in question. The neighborhoods need disjoint images for each fixed finite number of iterates, so the neighborhood radius may decrease after that number is fixed. The local stable arc uses a contraction on sequences tending to zero. There is no assertion that all critical values have bounded area density.
+3. **Labels.** The Jacobian in angle and action is one. The measure of the layer is \(\kappa W\,ds\) and the enclosed strip has action width \(u\). An extra factor \(1/y\) in (4.3) would count a change of variables twice. The fixed-\(s\) pushforward uses \((\psi,L)\) as the two variables. Uniform nonvanishing of the \(L\)-derivative at both turns is required in this argument. A cusp in \(s\) is never differentiated in the nonlinear mass expansion.
+4. **Change of variables.** The time-dependent generating function contributes \(+G_t\). Its angle-independent part must be adjusted to remove the time dependence in the average Hamiltonian. The Poisson residual is projected only off the two conjugate leading coefficients. The mean field is included. Keeping the old angle at degree \(K\) costs an extra \(O(a/w^3)\) relative to \(P=a^K w^{-2(K-1)}\).
+5. **Singular label dependence.** In (6.5) the cross product at two labels is zero only after angle and time averaging. Both level curves must obey the full transport law. Summing over partitions gives continuous Stieltjes integrals. The two Taylor defects in Section 6 have the same negative sign by strict concavity, one with \(dX\) and one with \(dJ\). For continuous increasing \(X\), pushing \(dX\) forward by \(X\) gives ordinary length on the image. Replacing \(dX\) by \(dJ\) without the change of variable is invalid. A jump at a missing interval produces a different signed term.
+6. **Trace and high modes.** The strip estimate uses \(W/d_J\lesssim1/w\). The primitive shift in the volume estimate uses integration in canonical area for a full power of the shift. At a single trace one uses only its square root. Monotonicity preserves at least half the graph displacement on a one-sided interval of comparable length. The trace uses the actual zero of \(\nu-n/m\), and hence never divides an uncontrolled linear error by a tiny amplitude. At fixed \(m\ne n\) the basic proof freezes only the field crossing, not the continuous weight. The tail is summed in \(m\) before using the time square norm. The comparison operator for \(|n|\ge K\) keeps only \(m=n\). Proposition 10 estimates all the omitted terms.
+7. **Nonvanishing.** At \(s=wx\) the only surviving products at top frequency are energy quadratics. The sign comes from \(y_J\to-3\) followed by division by \(-(y-1)\). The positive coefficients obey \(c_j=2^{1-j}\operatorname{Cat}_{j-1}\). The tested field contains the inverse \( (1-D_K/\lambda)^{-1}\). Aligned inner turns yield a logarithmic singularity of the second derivative of the pairing, while the second outer turn stays inside the first radial range. This proves nonidentity of the overlap, without assigning its sign on the whole interval. The narrow bump limit is taken in the limiting operators. A fixed smooth bump still covers the testing momentum when \(w\) tends to zero.
+8. **Normalized modulus.** Section 10 uses the normalized moment \(r_w^{-1}H_K^{-1}\int b_w(s)s^{1-2K}\,ds\). Comparable positive bounds suffice after subsequence extraction. The smallest retained field scale is \(\kappa r_w P\). Along the stated sequence \(r_w\ge w^{1/4}\) and \(\kappa\gtrsim1/\log(1/w)\). The cost \(O(\kappa w^{1/2}D)\) still has a positive power to spare. Off the diagonal, for \(j\le\log^2(1/w)\), distance at least \(1/j\) from one keeps the short reflection interval away from the lower cusp. This step cannot be replaced by the basic absolute logarithmic tail bound throughout.
+
+Independent review should first challenge the passage from exact transported discs to (6.6), the constants in the high-frequency error estimates, and the distinction between the two limits in Section 8. An error in any of those steps would affect Theorem 4(b). Theorem 1 and Proposition 2 are independent of that argument.
+
+## Offline diagnostics
+
+Each named mutation must exit unsuccessfully with the precise reason recorded in [reproduce.sh](reproduce.sh). The replay rejects an unexpected success or a failure for a different reason. No assertion depends on Python's optional `assert` mechanism.
+
+| Program | Check | Mutations |
+|---|---|---|
+| `motion.py` | Rational jet of a prescribed scaled field, commutator and transported flux | 4 changes to area, convective term, centrifugal power and continuity coefficient |
+| `levels.py` | Polynomial phase samples with mean-zero displacements, direct skew integral and the two-measure identity, sign at a jump | 5 changes to skew orientation, chain measure, curvature, factor two and endpoint term |
+| `area.py` | An exactly generated travelling graph and signed primitive strip | 4 changes to canonical angle, strip weight, total derivative and time shift |
+| `cascade.py` | The scalar square-root series and a separate rank-one linear solve | 5 changes to the detuning multiplier, quadratic coefficient, angular test, sign and inverse |
+| `powers.py` | First fraction in selected apertures, degree costs and positive error powers | 8 changes to aperture endpoints, core scales, shift, trace gain, taper and degree |
+| `orbits.py` | Kepler primitive averaging against the radial crossing and the local logarithmic coefficient | 5 changes to anomaly, measure, frequency, radial weight and sign |
+| `modulus.py` | Inverse logarithm integral, concavity cap and reflected deletion | 4 changes to the logarithm, cap, parity and deletion symmetry |
+| [transfer.py](transfer.py) | Angular momentum transfer through eight radial orders at three rational radii | 4 changes to the fixed-slot term, product rule, sign and vanishing at the lower endpoint |
+
+The orbit and modulus programs use floating arithmetic. The other six use integers and rational arithmetic.
+
+The transfer test takes \(z=L-1/2\in[0,1]\), \(u=1+r\), \(s=(1-z)u^2\), and \(W(x,L)=z^8(1-z)^8(x-1/3)_+\) on the sampled range. One computation integrates the law up to \(z=1-1/(3u^2)\) and differentiates the resulting Laurent polynomial. The other applies the recurrence with \(\mathfrak a=-2(1-z)/u\) and integrates at the end. The polynomial has sufficient endpoint vanishing for the finite test. It is a fixture for the recurrence alone.
+
+## Replay
+
+Run `sh verify/reproduce.sh --with-inputs` from the package directory, or omit the switch to replay without neighboring files. The local reference toolchain was Python 3.15.0 and pdfTeX 1.40.29 from TeX Live 2026. Python uses the standard library with isolated imports, warnings as errors and bytecode disabled. The script sets single-thread limits and runs each step serially. TeX uses Latin Modern, AMS packages, mathtools, microtype, geometry, xcolor, fancyhdr, enumitem, booktabs and hyperref. It runs three times with a fixed epoch, omitted PDF date and trailer ID, and shell escape disabled. Both later transcripts and the final log are checked for diagnostics, followed by a PDF byte comparison. The auxiliary labels must match the original 13 results and 42 equations in order, by name and number. The label lists were obtained by rebuilding the unchanged v1 source in v2 scratch and matching the original PDF. A different TeX distribution, font set or format can change the bytes. The 24 pages were checked through text extraction. Pages 2, 5–6, 8, 16–18 and 24 were also inspected visually.
+
+The inventory includes every deliverable except the manifest itself. The receipt binds the source, PDF, notes and verification files. The verifier ignores only its own temporary replay tree and compares hashes before and after. Build output, home and cache paths are private to that temporary directory, which is removed on exit. There are no network requests, external reviewers, repository operations or registry writes in the replay.

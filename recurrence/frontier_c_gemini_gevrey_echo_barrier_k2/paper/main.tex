@@ -1,0 +1,289 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\pdftrailerid{}
+\pdfinfoomitdate=1
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hmargin=1.04in,vmargin=1.0in,headheight=15pt,headsep=16pt,footskip=25pt]{geometry}
+\usepackage{xcolor,booktabs,array,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{17324B}
+\definecolor{sea}{HTML}{006E68}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,bookmarks=false,
+pdftitle={Gevrey-gliding obstructions, edge-to-interior echoes, and direct forward horizons at index two},pdfauthor={Frontier C research project}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\sffamily\color{ink}Gevrey-gliding obstructions and forward horizons}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlist{itemsep=3pt,topsep=4pt,parsep=1pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{2.5em}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{sea}FRONTIER C\quad / \quad GEVREY--EDGE BARRIER AT $k=2$\hfill RESEARCH DRAFT \quad 19 DECEMBER 2026}
+\par\vspace{10pt}\hrule\vspace{15pt}
+\noindent{\LARGE\color{ink}\bfseries Gevrey-gliding obstructions, edge-to-interior\\[3pt]echoes, and direct forward horizons at index two\par}
+\vspace{10pt}
+\noindent{\large Split interior--edge analysis of a spherical polytrope without backward preparation\par}
+\vspace{13pt}
+
+\noindent
+We test whether Mouhot--Villani / Bedrossian--Masmoudi--Mouhot
+Gevrey-gliding weights combined with a split interior--edge
+decomposition $f = f_{\mathrm{eq}}(P) + g_{\mathrm{int}} + g_{\mathrm{edge}}$
+can close global-in-time nonlinear damping for the three-dimensional
+spherical gravitational Vlasov--Poisson system around the pure compact
+isotropic Lane--Emden star $f_* = a_*(e_c - E)_+^2$ ($k = 2$).
+The answer to global closure via homogeneous Gevrey-gliding norms is
+rigorously negative at two independent structural levels, while the
+underlying spherical harmonic-twist gain nevertheless yields direct,
+unprepared forward damping horizons strictly beyond earlier
+finite-time bounds.
+
+\smallskip\noindent
+First, on a compact regular interior action patch $\mathcal{P}_{\mathrm{int}}$
+disjoint from radial orbits, circular orbits, and the vacuum surface,
+angular-momentum twist averaging improves the formal echo critical
+Gevrey index from flat-torus $s_{\mathrm{crit}} = 3$ to
+$s_{\mathrm{crit}} = 4$. Yet no degree-one homogeneous gliding
+Gevrey-$s$ norm ($s \ge 1$) closes even on the decoupled interior
+subsystem: pericenter turning-point focusing of a pure $k = 1$ datum
+creates an instantaneous $O(T)$ multiplicative frequency amplification
+upon pullback to interior-crossing orbits, hitting the potential map,
+the linearized propagator, and the pure quadratic iterate. Second, when
+coupled to the full $k = 2$ star, self-gravity excites the rank-one
+vacuum entrance corner $(E,\ell) = (e_c, 0)$, imprinting an exact
+one-sided Hardy singularity $-\delta^2\log|\delta| + i\pi\delta_+^2
+\notin C^{1,1}_{\mathrm{loc}} \cup H^{5/2}_{\mathrm{loc}}$ onto the
+interior linear scattering limit $h_{\mathrm{lin}}(\infty)$, forcing
+stretched-exponential blowup of all interior Gevrey-gliding norms for
+all large times, and driving an ordered edge-to-interior standing-wave
+echo cascade of size $\delta^{r+1} t^{r-3}$ ($r \ge 1$: non-decaying
+at $r = 3$, linearly growing at $r = 4$). By contrast, the slower
+radial-apocenter dispersive wave ($t^{-5/2}$ force) gains $t^{-2}$
+decay in $\mathcal{H}$ and decays stretched-exponentially weakly under
+the echo operator.
+
+\smallskip\noindent
+Finally, turning the spherical twist estimate and a new turning-point
+oscillatory Schur bound into a direct forward launch with zero
+backward PDE preparation, an explicit high-harmonic interior Gevrey-$s$
+packet $Q(t) = (\delta/K)\operatorname{Re}[A_1(x,\ell)e^{iK(\theta-(t+T_*)x)}]$
+of phase $C^1$ size $\delta$ contracts the echo operator by
+$K^{-2}\sqrt{\log(2+K)}\log(2+T)$ and confines every support label in
+a common compact box through $T = c\delta^{-2}(\log(1/\delta))^{-7/2}$
+in a $W^{3,\infty}$-small neighborhood (beating $\delta^{-4/3}$),
+$T = c\delta^{-3}(\log(1/\delta))^{-3/2}$ at bounded $W^{2,\infty}$,
+and arbitrary polynomial $T = c\delta^{-\gamma}$ or stretched-exponential
+$T = c\exp(\beta\delta^{-a})$ horizons at phase $C^1$ size $\delta$,
+together with visible-probe force tracking in both $\mathcal{F}$ and
+$\mathcal{H}$. Global damping on a fixed open class and Rung~7 remain open.
+
+\section{Setting, split decomposition, and summary of results}\label{sec:intro}
+We study classical spherically symmetric solutions in $\mathbb{R}^3$,
+with no external point mass, of the attractive gravitational
+Vlasov--Poisson system
+\begin{equation}\label{eq:vp}
+ \partial_t f + v\cdot\nabla_x f - \nabla U_f\cdot\nabla_v f = 0,\qquad
+ \Delta U_f = 4\pi\int_{\mathbb{R}^3} f\,dv,\qquad U_f(\infty) = 0 .
+\end{equation}
+Write $r = |x|$, $w = x\cdot v/r$, $\ell = |x\times v|^2$, and
+$dz = dx\,dv$. Fix a pure compact isotropic Lane--Emden star of
+kinetic index $k = 2$:
+\begin{equation}\label{eq:star}
+ E = \tfrac{1}{2}|v|^2 + U_*(r),\quad
+ f_* = \varphi(E) = a_*(e_c - E)_+^2,\quad
+ e_c < 0,\quad U_* = U_{f_*},\quad p = -\varphi'(E) .
+\end{equation}
+Thus $p(E) = 2a_*(e_c - E)_+$ vanishes linearly at the stellar energy
+cutoff $E = e_c$, while the unperturbed spatial density scales as
+$\rho_*(r) \propto (e_c - U_*(r))_+^{7/2} \in C^{3,1/2}$ at the
+stellar radius $R_*$. Denote differentiation along the stellar flow
+$\Phi_t$ by $D$, free streaming by $S(t)b = b\circ\Phi_{-t}$, and
+radial orbital time averaging by $\Pi$, with $N_0 = 1 - \Pi$. For
+radial potentials vanishing at infinity set
+\[
+ \|Z\|_{\mathcal{H}} = \|r Z'\|_{L^2(dr)},\qquad
+ \|Z\|_{\mathcal{F}} = \|Z\|_{\mathcal{H}} + \|Z'\|_\infty,\qquad
+ \|Z\|_{\mathcal{B}} = \|Z\|_{\mathcal{F}} + \|Z\|_\infty ,
+\]
+so $\langle U_b, Z\rangle_{\mathcal{H}} = -\int b\overline{Z}\,dz$
+and $\|Z\|_{\mathcal{H}} = (4\pi)^{-1/2}\|\nabla Z\|_{L^2(\mathbb{R}^3)}$.
+Write $W := L^2((0, R_*), dr)$ for the field-weighted radial Hilbert
+space. As in \cite{cutoff,well15a}, work inside nested fixed negative
+energy bands $e_c < e_a < e_b < 0$ chosen close enough to $e_c$ that
+circular orbits of energy $e_b$ remain strictly inside the star.
+
+\paragraph{Action--angle geometry on an interior patch.}
+For non-circular, non-radial orbits ($a < c$, $a > 0$), write $(a, c)
+= (r_-^2, r_+^2)$ for the squared turning radii, $T(E,\ell) =
+2\pi/\Omega(E,\ell)$ for the radial period, $x := \Omega(E,\ell)$ for
+the radial orbital frequency, and $\theta \in \mathbb{T} = \mathbb{R}/2\pi\mathbb{Z}$
+for the radial angle measured from pericenter. Fix a compact regular
+interior action patch
+\[
+ \mathcal{P}_{\mathrm{int}} \subset
+ \big\{0 < \ell_- \le \ell \le \ell_+,\;
+       E_{\min}(\ell) + \eta_0 \le E \le e_c - \eta_0\big\},
+ \qquad \eta_0 > 0,
+\]
+with radial projection $I_{\mathcal{P}} = [r_{\min}, r_{\max}] \subset
+(0, R_*)$ strictly away from the center and the stellar surface. On a
+neighborhood of $I_{\mathcal{P}}$, the Lane--Emden potential $U_*$ is
+real-analytic \cite{smooth}; on a neighborhood of $\mathcal{P}_{\mathrm{int}}$,
+$(x,\ell)$ and $(I,\ell)$ are real-analytic coordinates with
+$\partial_E\Omega|_\ell < 0$, $\partial_I\Omega|_\ell = \Omega\partial_E\Omega|_\ell \ne 0$,
+and $-\partial_\ell\Omega|_{r,w} \ge c_0 > 0$ \cite{cutoff,well15a}.
+Crucially, spherical symmetry conserves angular momentum $\ell$
+\emph{identically} along the nonlinear flow \eqref{eq:vp}. Writing
+$A := U_f - U_*$, $g := f - f_*$, and pulling back by free streaming
+via $h(t,\phi,x,\ell) := g(t,\phi + tx, x, \ell)$ and
+$\widetilde{A}(t,\phi,x,\ell) := A(t, r(\phi + tx, x, \ell))$, the
+exact nonlinear equation on $\mathcal{P}_{\mathrm{int}}$ contains no
+$\partial_\ell$ derivatives:
+\begin{equation}\label{eq:aa-vlasov}
+ \partial_t h + \Omega_I\big(\partial_\phi h\,\partial_x\widetilde{A}
+                           - \partial_x h\,\partial_\phi\widetilde{A}\big)
+ = -p x\,\partial_\phi\widetilde{A} .
+\end{equation}
+
+\paragraph{Split interior--edge question and global reduction.}
+In \cite[Prop.~3 and Cor.~4]{well15a}, the instantaneous equilibrium
+potential $P(t) = U_{\Pi_{P(t)} f(t)}$ reduces global confinement in a
+common box and weak convergence of $\Pi_{P(t)} f(t)$ to an identified
+stationary law to a single stopped decay bound
+$\|U_f(t) - P(t)\|_{\mathcal{F}} \le C\delta(1+t)^{-\beta}$ ($\beta > 1$),
+leaving the delayed interaction \cite[(7.1)]{well15a} whose raw test
+kernel $\mathcal{J}_Q^0$ exhibits linear lag growth
+\cite[Prop.~12]{well15a}. A natural alternative to Birkhoff normal
+forms is to split
+\begin{equation}\label{eq:split}
+ f(t) = f_{\mathrm{eq}}(P(t)) + g_{\mathrm{int}}(t) + g_{\mathrm{edge}}(t)
+\end{equation}
+(or around $f_*$), placing a Gevrey-$s$ perturbation $g_{\mathrm{int}}$
+inside $\mathcal{P}_{\mathrm{int}}$ where $U_*$, $f_*$, and the
+action--angle chart are real-analytic, while confining the moving
+vacuum boundary $\{\mathcal{E}(t) = e_c\}$ and radial-orbit locus
+$\ell = 0$ to $g_{\mathrm{edge}}$. Sections~\ref{sec:interior}
+and~\ref{sec:edge} prove rigorously why no homogeneous Gevrey-gliding
+bootstrap closes \eqref{eq:split} globally on $[0,\infty)$, while
+Section~\ref{sec:horizons} extracts the full direct forward horizon
+unlocked by the 3D spherical high-harmonic twist mechanism without
+backward preparation.
+
+\paragraph{Premises and provisional status.}
+We separate unconditional analytic results from conditional ones:
+\begin{itemize}
+ \item \emph{Unconditional (no spectral premise):}
+       Proposition~\ref{prop:scrit}, Theorem~\ref{thm:nogo},
+       Proposition~\ref{prop:extra}, Theorem~\ref{thm:cascade} (for
+       the raw operator $\mathcal{J}_Q^0$), Proposition~\ref{prop:free},
+       Lemma~\ref{lem:schur}, and Theorem~\ref{thm:echo}.
+ \item \emph{Occupied radial exclusion \textup{(R)}:}
+       No spherical nonzero generator-domain solution supported on
+       $E < e_c$ satisfies $(-i\xi + D)b = -p D U_b$ in
+       $L^2(p^{-1}\,dz)$ for $0 \ne \xi \in \mathbb{R}$, yielding the
+       causal inverse of \cite{launch,echo} as stated in
+       \cite[Lem.~1]{cutoff}. Used in
+       Theorem~\ref{thm:horizons} (no-probe direct horizons).
+ \item \emph{Linear period and spectral premises \textup{(H-Per)}, \textup{(H-BS)} at $k = 2$:}
+       Used for the dressed linear resolvent $K^\pm(\lambda) =
+       (I - M^\pm(\lambda))^{-1}$ and sharp linear decay
+       $\|L(t)\|_{\mathcal{H}} \lesssim \delta(1+t)^{-5/2}$ of
+       \cite[Thm.~A]{smooth} (and the radial certificate inputs of
+       \cite{radial} invoked in \cite[\S2.2]{cutoff}). Used in
+       Theorem~\ref{thm:linear-blowup}, the dressed remark of
+       Theorem~\ref{thm:cascade}, and the visible-probe
+       Theorem~\ref{thm:probe}.
+\end{itemize}
+As recorded in \cite{cutoff,well15a,smooth}, the earlier computer-assisted
+certificates are provisional and are not rerun here; no numerical
+calculation enters any proof in this manuscript.
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Result & Launch / preparation & Center reg. & Radius $\|u\|_{W^{3,\infty}}$ & Horizon $T$ & Norm \\
+\midrule
+\cite[Thm.~1]{well15a} & Direct fixed $H^{13}$ annulus & $W^{3,\infty}$ small & $\delta^2$ & $c\delta^{-1}\log(1/\delta)$ & $\mathcal{F}$ \\
+\cite[Thm.~10]{well15a} & Direct $\ell$-osc.\ ($M=\delta^{-1/4}$) & $W^{3,\infty}$ small & $\delta^{20}$ & $\delta^{-4/3}$ & $\mathcal{F}$ \\
+\cite[Cor.~14]{cutoff} & Backward solve ($L = o(\delta^{-m})$) & $W^{3,\infty}$ small & $e^{-4\delta^{1-m}}$ & $c\delta^{-m}$ & $\mathcal{F}$ \\
+\midrule
+Thm.~\ref{thm:horizons}(1) & Direct Gevrey-$s$, $K\asymp\delta^{-1/2}/\log$ & $W^{3,\infty}$ small & $\exp(-c_1 K^{1/s})$ & $c\delta^{-2}(\log\frac{1}{\delta})^{-7/2}$ & $\mathcal{F}$ \\
+Thm.~\ref{thm:horizons}(2) & Direct Gevrey-$s$, $K=\lfloor\delta^{-1}\rfloor$ & $W^{2,\infty}$ bdd & $\exp(-c_1 K^{1/s})$ & $c\delta^{-3}(\log\frac{1}{\delta})^{-3/2}$ & $\mathcal{F}$ \\
+Thm.~\ref{thm:horizons}(3) & Direct Gevrey-$s$, $K\asymp\delta^{-(\gamma-1)/2}\log$ & $C^1$ size $\delta$ & $\exp(-c_1 K^{1/s})$ & $c\delta^{-\gamma}$ ($\forall\gamma>1$) & $\mathcal{F}$ \\
+Thm.~\ref{thm:horizons}(4) & Direct Gevrey-$s$, $K=\lfloor e^{\beta\delta^{-a}}\rfloor$ & $C^1$ size $\delta$ & $\exp(-c_1 K^{1/s})$ & $c\exp(\beta\delta^{-a})$ & $\mathcal{F}$ \\
+Thm.~\ref{thm:probe}(a) & Direct + probe $\rho_p p H_1$ & $C^1$ size $\delta$ & $\rho_p^2$ & $c\delta^{-1}K^{1-\varepsilon}$ & $\mathcal{F}$ \\
+Thm.~\ref{thm:probe}(b) & Direct + probe $\rho_p p H_1$ & $W^{3,\infty}$/$C^1$ & $\rho_p^2$ & $c\delta^{-1}K^{4/3}$ ($\delta^{-5/3}$) & $\mathcal{H}$ \\
+\bottomrule
+\end{tabular}
+\caption{Comparison of direct and prepared forward horizons at $k = 2$ (all with phase $C^1$ size $\delta$, exact stellar mass, connected positivity, and a common compact box through $T$).}
+\label{tab:horizons}
+\end{table}
+
+\input{interior}
+\input{edge}
+\input{horizons}
+
+\section*{Scope of the forward decision}
+Line three of the campaign contract reads verbatim
+\begin{quote}\small
+Started 15 December 2026, 04:09 UTC. Target checkpoint 06:39 UTC. See the original project instructions in handoff/CODEX.md. The forward decision concerns classical gravitational Vlasov–Poisson in three space dimensions with no external point mass. Fix a pure isotropic compact Lane–Emden reference with kinetic index \(1<k<7/2\). Match mass and remove center and momentum drift. Use phase \(C^1\) initial smallness, connected positivity, one compact phase box common to the sequence and the entire future. A negative witness needs arbitrarily small data, each with two sequences of times tending to infinity on that same orbit with an absolute positive spatial \(L^2\) force gap after optimizing translations and rotations independently. The positive route requires actual convergence to an identified equilibrium on a stated open set of initial data.
+\end{quote}
+In Theorems~\ref{thm:horizons} and~\ref{thm:probe}, the first five
+clauses hold: isolated three-dimensional classical spherical dynamics,
+the pure compact $k = 2$ reference star, matched mass with zero center
+and momentum drift, phase $C^1$ launch smallness of order $\delta$,
+and connected positivity. For the sixth clause, the common compact
+phase box is proved only through the finite horizon $T(\delta)$, not
+on $[0,\infty)$. For the seventh clause, the launch centers vary with
+$K$ (and hence $\delta$), the open-ball radii shrink stretched- or
+double-exponentially in $K$, and no infinite-time convergence on a
+fixed open set (nor an all-time negative witness) is established.
+Conversely, Theorems~\ref{thm:nogo}, \ref{thm:linear-blowup},
+and~\ref{thm:cascade} rule out closing global $t \in [0,\infty)$
+damping via homogeneous action--angle Gevrey-gliding norms or
+perturbative edge-to-interior splits without proving an actual
+instability of the autonomous nonlinear flow. Both Target C-POS-HIGH
+and Rung~7 therefore remain open.
+
+\begingroup\small\begin{thebibliography}{9}
+\bibitem{pf} K.~Pfaffelmoser,
+\emph{Global classical solutions of the Vlasov--Poisson system in
+three dimensions for general initial data}, J. Differential Equations
+\textbf{95} (1992), 281--303.
+\bibitem{mv} C.~Mouhot and C.~Villani,
+\emph{On Landau damping}, Acta Math.\ \textbf{207} (2011), 29--201.
+\bibitem{bmm} J.~Bedrossian, N.~Masmoudi, and C.~Mouhot,
+\emph{Landau damping: paraproducts and Gevrey regularity},
+Ann.\ PDE \textbf{2} (2016), Art.\ 4, 71 pp.
+\bibitem{cutoff} \emph{Finite-time nonlinear damping at a moving
+stellar boundary}, project manuscript, Stream B, December 2026.
+\bibitem{well15a} \emph{Instantaneous stellar equilibria and longer
+forward damping intervals}, project manuscript, Frontier C 15A,
+December 2026.
+\bibitem{launch} \emph{Radiation and action transport from a spherical
+stellar launch}, project manuscript, Shot 12A, December 2026.
+\bibitem{echo} \emph{Frontier C, Shot 7}, version 2, delayed echo and
+spectral bridge, project manuscript, December 2026.
+\bibitem{radial} \emph{Radial embedded-eigenvalue exclusion},
+computer-assisted project manuscript, December 2026.
+\bibitem{smooth} \emph{Optimal polynomial gravitational Landau damping
+for smooth perturbations of isotropic polytropes without a point mass},
+project manuscript, December 2026.
+\end{thebibliography}\endgroup
+\noindent\small Project manuscripts are provisional. Read-only source
+identities are pinned in \texttt{verify/INPUTS.sha256}. Local
+diagnostic scripts supply zero proof inputs.
+\end{document}

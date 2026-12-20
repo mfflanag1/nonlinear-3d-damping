@@ -1,0 +1,365 @@
+\section{A conditional sign on the continuous arc}\label{sec:sign}
+
+For this section only, take $1<k\le1+10^{-14}$. The input estimates
+for the bare drive are available across the entire arc on this
+smaller interval. Use subscript $\mathrm u$ for a source with
+$\|h_{\mathrm u}\|_X=1$ and write
+\[
+ R=TW_{\mathrm u}+b_{\mathrm u},\qquad
+ G_{\mathrm u}=\int|R|^2\,d\sigma_\lambda,\qquad
+ D_{5,\mathrm u}=\int\nu^2\big((\operatorname{Re}R)^4-
+                           (\operatorname{Im}R)^4\big)\,d\sigma_\lambda .
+\]
+The last identity follows by multiplying $R^2$ by $|R|^2$.
+The imaginary part of the field therefore enters with a negative sign.
+
+\paragraph{An explicit center for the field estimate.}
+Put $L_*=28.678975241883077$. Let $(m_j,n_j)$ be the integer pairs in
+\texttt{native/cheb84.dat}, starting at $j=0$. With $T_j$ here denoting
+the Chebyshev polynomial, define
+\begin{align}
+ F_*(v)&=10^{-15}\sum_{j=0}^{83}(m_j+i n_j)T_j(2v/L_*-1),\nonumber\\
+ W_{\rm app}'(r)&={\bf1}_{r^2<L_*}\,rF_*(r^2),\qquad
+ W_{\rm app}(\infty)=0 .                                      \label{sign:center}
+\end{align}
+No identification of $L_*$ with a stellar endpoint is used.
+The optional fit in \texttt{native/fit.py} uses the outgoing
+Galerkin solve of \cite[\S10]{v3} at the comparison index $k=1$,
+with 84 spatial rows. Only the integers in \eqref{sign:center}
+enter the enclosure. No accuracy of that finite solve is assumed.
+
+\begin{theorem}[Sign under a local field estimate]\label{thm:sign}
+Take the preceding stellar inputs, the mode bounds of \cite{v1},
+and the arc and bare-drive estimates of \cite{v3} specified below.
+Assume the outgoing equation \eqref{outgoing} has a solution in
+unit source normalization satisfying
+\begin{equation}
+ \left(\int_0^{3.2}r^2 |(W_{\mathrm u}-W_{\rm app})'(r)|^2\,dr
+       \right)^{1/2}\le .35 .                              \label{sign:gate}
+\end{equation}
+Then the coefficients with $N=2\lambda^2$ in \eqref{btest} satisfy
+\[
+ .107<G<.339,\qquad
+ -9\cdot10^{-4}<D_5<-9.8\cdot10^{-6},\qquad |D_9|<4.6\cdot10^{-10}.
+\]
+Consequently, for sufficiently small fixed $s>0$, in the limit
+$\eps\downarrow0$ the mode loses more energy than the reciprocal
+law predicts at order $\eps^3$. The sign of $D_9$ is undecided.
+\end{theorem}
+
+The full estimate $\|W_{\mathrm u}-W_{\rm app}\|_X\le .35$ would
+suffice. The actual field estimate \eqref{sign:gate} is open.
+The field tests of \cite{v5,v7} concern a different object,
+the residual of a real dual trial $P_2 g_d-T^*y_d$. Their
+intended conclusion is a lower bound on $\|R\|$. Neither that
+scalar conclusion nor a bound on the dual residual alone supplies
+\eqref{sign:gate}.
+
+\subsection{Normalization of the source}
+
+We give the proof in stages. Let $g$ be the real odd projection
+of the trial $g_t$ of \cite{v1} onto the gap mode, and let
+$H=K(w Dg)$, so $h_{\mathrm u}=H/\|H\|_X$. By the eigenmode equation,
+\[
+ \|Dg\|_w^2-\|H\|_X^2=\omega^2\|g\|_w^2,\qquad
+ e_{\mathrm u}=(Dg+i\omega g)/\|H\|_X .
+\]
+Thus $[e_{\mathrm u},e_{\mathrm u}]_*=
+2\omega^2\|g\|_w^2/\|H\|_X^2$. To reach $N=2\lambda^2$ multiply
+the mode by $\sqrt\chi$, where
+\[
+ \chi=4\|H\|_X^2/\|g\|_w^2,\qquad .3012<\chi<.3015 .
+\]
+Indeed \cite{v1} gives $.14466<\|H\|_X<.14470$ and
+$\|g-g_t\|_w\le102\cdot151\cdot10^{-9}$. The thin interval
+calculation there gives $.27786<\|g_t\|_w^2<.27787$.
+For the upper bound use the main integral $<.277869$, the
+probability correction at most $3\cdot10^{-14}\cdot16\sqrt{11\cdot.277869}$
+and the surface tail in that calculation. Apply orthogonality.
+Both the bare term and the source in the outgoing equation are
+quadratic in the mode. Hence
+\begin{equation}
+ r_*=\chi R,\qquad G=\chi^2 G_{\mathrm u},\quad
+ D_5=\chi^4D_{5,\mathrm u},\quad D_9=\chi^6D_{9,\mathrm u}.
+                                                        \label{sign:scales}
+\end{equation}
+The last homogeneity also follows from the formula below for $D_9$.
+
+\subsection{The clock derivative at fixed angular momentum}
+
+To match the arithmetic of \cite[\S\S2,9]{v3}, in this section
+$a,b$ are the \emph{radii} of the turns. Denote their squares
+by $A,B_o$, set $d=B_o-A$, $v=r^2$ and put
+\[
+ Y(v)=E_0-U_0(\sqrt v),\quad q=-2Y',\quad
+ \rho=Y^{k+3/2},\quad \mathcal W(v)=-2vY(v).
+\]
+On the outgoing leg let $\tau=\sin^2(\psi/2)$, $v=A+d\tau$.
+Use divided differences and the mean
+$\mathbb E_\psi=\pi^{-1}\int_0^\pi\,d\psi$. Then
+\begin{align*}
+ Q&=\mathcal W[A,v,B_o],&
+ L&=\mathcal W[A,A,B_o],& U&=\mathcal W[A,B_o,B_o],\\
+ M&=\mathbb E_\psi Q^{-1/2},&
+ \Omega&=2/M,& \frac{d\theta}{d\psi}&=Q^{-1/2}/M .
+\end{align*}
+At fixed $J^2$ the relations
+$2\,dE=L\,dA+U\,dB_o$ and $d(J^2)=B_oL\,dA+A U\,dB_o$
+give $A_E=-2A/(d L)$ and $(B_o)_E=2 B_o/(d U)$.
+Consequently the twist and arc density are
+\begin{align}
+ \nu&=-\frac{\lambda^3}{d}\left(\frac{B_o M_{B_o}}{U}
+                                    -\frac{A M_A}{L}\right),\nonumber\\
+ d\sigma_\lambda&=\frac{15\pi^2}{8\sqrt2}\frac{2}{\lambda^2}
+            \frac{a d L U}{M_{B_o}}\frac{w}{w_0}\,da,\qquad
+ w_0=\frac{15}{64\pi^2\sqrt2}.                              \label{sign:twist}
+\end{align}
+For the second formula use the phase density
+$8\pi^3 M ab d L U\,da\,db$ and $|\Omega_b|=\lambda^2 b M_{B_o}$.
+The input bounds are
+$|\omega^2-.087112877324|<10^{-11}$, $|w/w_0-1|<10^{-9}$,
+$M_{B_o}>.1$ and $2.0759125255<a_c<2.0759125285$
+for the last circle. The outer radius $b$ decreases on the arc.
+
+Define three nonnegative third differences
+\[
+ D_i=-\mathcal W[A,A,v,B_o],\quad D_m=-\mathcal W[A,v,v,B_o],
+ \quad D_o=-\mathcal W[A,v,B_o,B_o].
+\]
+Differentiation at fixed $\tau$ yields
+\begin{align*}
+ 2M_A&=\mathbb E_\psi Q^{-3/2}(D_i+(1-\tau)D_m),\\
+ 2M_{B_o}&=\mathbb E_\psi Q^{-3/2}(D_o+\tau D_m).
+\end{align*}
+These formulas use the motion of the intermediate radius with
+both turns. With $\mathcal W''=(q+\rho)/2$, the function
+$\mathcal W''$ is decreasing and convex. In fact for $p=k+3/2$,
+$q(v)=\int_0^1 z^2\rho(vz^2)\,dz$ gives
+\[
+ |\rho'|\le p/6,\qquad |q'|\le p/30,\qquad
+ 0\le\rho''\le p(p-1)/36+p^2/60,\qquad
+ 0\le q''\le\|\rho''\|_\infty/7 .
+\]
+It follows that $|\mathcal W'''|<.251$ and
+$0\le\mathcal W''''<.2$. The integral representation of divided
+differences bounds $D_o\le D_m\le D_i\le d_3=.251/6$, each
+decreasing in every node, and bounds fourth differences by
+$d_4=1/120$.
+
+\paragraph{The diagonal.}
+When a panel approaches $d=0$, cancellation must precede division.
+Use
+\[
+ \frac{B_oM_{B_o}/U-A M_A/L}{d}
+   =\frac{M_{B_o}}U+\frac{A}{U}
+       \left(\frac{M_{B_o}-M_A}{d}+\frac{M_A}{L}\frac{L-U}{d}\right),
+ \qquad 0\le\frac{L-U}{d}\le d_3 .
+\]
+In $2(M_{B_o}-M_A)$ the first difference satisfies
+$|D_o-D_i|\le d\,d_4$. For $h=Q^{-3/2}D_m$ the remaining term is
+$\mathbb E_\psi(2\tau-1)h=2\mathbb E_\psi\tau(1-\tau)\partial_\tau h$,
+by integration by parts. Since $Q_\tau=-dD_m$ and
+$|\partial_\tau D_m|\le2d\,d_4$, whenever $Q\ge q_0$ we get
+\[
+ \left|\frac{M_{B_o}-M_A}{d}\right|
+ \le \frac{d_4+\frac12(3d_3^2/(2q_0)+2d_4)}{2q_0^{3/2}}.
+\]
+The code uses this bound on panels where the lower bound on
+$d$ is at most $.2$, verifying $d<.25$ and $U>.07=q_0$ there.
+
+\subsection{Trace and integration over the arc}
+
+For a potential $V$, integration by parts gives
+\[
+ TV=-\frac1\pi\int_a^b V'(r)\sin\theta(r)\,dr,\qquad
+ TW_{\rm app}=-\frac d4\mathbb E_\psi
+       \big(\sin\theta\sin\psi\,F_*(v)\big).
+\]
+Writing $y_v=-T(r^2/2)$, use the same formula with $F_*=1$
+and reverse the sign. For $b-a\ge.006$, \cite[\S5]{v3} gives
+\[
+ b_{\mathrm u}=\alpha(f(J^2)y_v+e_b),\quad
+ .999<\alpha<1.001,\quad .230<f<.248 .
+\]
+Here $f$ has the ten Chebyshev coefficients of line six of the
+model data in \cite{v3}, divided by $10^{16}$, at $2J^2/3-1$.
+Enclose $J^2$ in $[0,2.66]$ using
+$2AB_o(Y(A)-Y(B_o))/d$ when $d>.1$ throughout a panel.
+The error caps are $.00023,.00073,.0165$ on the successive
+intervals cut at $b-a=.1,.6$. For $a>0$ also use the bound
+from the first variation in the same proof,
+\[
+ |e_b|\le u_e(23.000012+90u_e)+.0000035,\qquad
+ u_e=.000103/\sqrt a+10^{-7}.
+\]
+This uses the uniform trial derivative bound $23$ and the
+spatial derivative error on $r\ge a$. Include the near-circle
+alternative $0\le b_{\mathrm u}\le .1d$ on panels meeting
+$b-a<.006$. The global cap $0\le b_{\mathrm u}<.50$ applies.
+
+\paragraph{The field uncertainty.}
+The code checks $b<3.2$ on every panel. By Cauchy--Schwarz,
+\begin{align}
+ |R-(TW_{\rm app}+b_{\mathrm u})|&\le .35\,\kappa,\qquad
+ \kappa^2=\frac{1}{\pi^2}\int_a^b\frac{\sin^2\theta}{r^2}\,dr .
+ \label{sign:disc}
+\end{align}
+For this integral use $dr/d\psi=d\sin\psi/(4r)\le\sqrt d/2$.
+Near the axis use $\sin\theta/r\le\pi/(M\sqrt{Ud})$, which
+follows from $\theta\le\psi/(M\sqrt U)$ and
+$r\ge\sqrt d\,\psi/\pi$. The resulting bound is $\kappa<.261$.
+
+Let $x_-\le x_+$ and $y_-\le y_+$ bound the absolute real and
+imaginary parts of $TW_{\rm app}+b_{\mathrm u}$. Cover the
+quadrant by 24 equal sectors $[\xi_j,\xi_{j+1}]$ and let $r_e$
+denote the right side of \eqref{sign:disc}. Then
+\[
+ (\operatorname{Re}R)^4-(\operatorname{Im}R)^4
+ \ \le\ \max_j\big[(x_++r_e\cos\xi_j)^4-
+                  (y_--r_e\sin\xi_{j+1})_+^4\big].
+\]
+Exchange $x,y$ and negate for the lower bound. This retains the
+joint constraint on the two component errors. Multiply by the
+nonnegative weight $\nu^2d\sigma_\lambda$ with both endpoint
+choices, including when the upper bound is negative. For $|R|$
+use the two triangle inequalities with $r_e$.
+
+\paragraph{Arithmetic and continuum coverage.}
+The program \texttt{native/sign.c} uses the following finite
+interval cover. The two numerical headers are identical to those
+of \cite{v3}. We describe the geometric operations to specify
+the remainder treatment.
+\begin{enumerate}
+\item Use width $1/512$ in $a$ through the upper bound on $a_c$,
+including zero in the last mass interval. Bracket $b$ at the
+extreme inner turns by monotone bisection on a $1/65536$ grid
+with the interval for $\lambda$. On a panel crossing the circle,
+its left inner radius is an admissible lower bracket. A strict
+advance uses only a one-sided bound on $M\lambda-2$.
+\item On 512 equal intervals in $\psi$, use monotonicity of
+$Q^{-1/2}$ in the turns and in $\tau$. Compute $\theta/\pi$ from
+the cumulative integral and its complement. The profile enclosure
+of \cite[\S9]{v3} uses its rational comparison $Y_0(v/29)$ with
+depth error $\le .00015 v/29$, $q$ error $\le .00002$ and
+$\mathcal W''$ error $\le .000055$. Its mesh in $v$ has width
+$1/2048$. Between mesh points integrate the comparison curvature
+within the physical curvature range enlarged by $.000055$.
+Second differences use half this error. The intermediate node
+rounding in $Q$ uses $|\partial_v Q|\le1/6$.
+Geometric endpoints are outer multiples of $2^{-40}$.
+\item Bound third differences at opposite corners using their
+monotonicity. For positive $d$ intersect with the common range
+\[
+ \left[\frac{U-\mathcal W''(B_o)/2}{d},
+       \frac{\mathcal W''(A)/2-L}{d}\right].
+\]
+Use $D_i=(L-Q)/(v-A)$, $D_o=(Q-U)/(B_o-v)$ and
+$D_m=(\mathcal W[A,v,v]-\mathcal W[v,v,B_o])/d$ where
+denominators are positive. Also $D_o\le(L-U)/d\le D_i$.
+\item Enclose $F_*$ on cells in $v$ of width $1/512$ using the
+midpoint derivative and $|T_j''|\le j^4$ on $[-1,1]$.
+Take the hull over all touched cells in each angular box.
+For the norm of \eqref{sign:center} use 169 Gauss--Legendre
+nodes in $r$ on $[0,\sqrt{L_*}]$. The squared integrand is a
+polynomial of degree at most 336, so this rule is exact.
+\end{enumerate}
+Thus no point-sampling inference about the true arc is required.
+The integral bounds checked at both precisions are
+\[
+\begin{array}{lcc}
+\toprule
+\text{Unit source} & G_{\mathrm u} & D_{5,\mathrm u}\\
+\midrule
+\text{Trial field with true bare term} &(2.08,2.47)&(-.042,-.029)\\
+\text{All fields satisfying \eqref{sign:gate}} &(1.19,3.72)&(-.108,-.0012)\\
+\bottomrule
+\end{array}
+\]
+The first row is a trial evaluation. The true arc has mass in
+$(34.09,35.47)$ and $\|b_{\mathrm u}\|\in(1.23,1.32)$.
+The trial has $\|W_{\rm app}\|_X\in(2.85669,2.85670)$.
+
+\paragraph{Independent identities.}
+Integrating the enclosed gradients gives a primitive for a direct
+cosine transform $\mathbb E_\psi[W_{\rm app}\cos\theta\,Q^{-1/2}]/M$.
+On the panels starting at $a=0,1$ both components overlap the
+answers by parts. A second check recovers an endpoint without
+differentiating the clock there. For $l=J^2$ along the arc,
+$l'=2a(B_o L-A U M_A/M_{B_o})$. Therefore
+\[
+ -\int\nu\,\frac{w_0}{w}\,d\sigma_\lambda
+   =8\pi^4w_0\lambda\,a_c^4 q(a_c^2).
+\]
+The integral enclosure $(18.60,20.92)$ overlaps the endpoint
+enclosure $(19.73,19.75)$. Both comparisons fail if the
+tested output is doubled or its sign reversed. At the trial center,
+reversing the bare term, deleting the imaginary field or deleting
+the entire field gives positive intervals. The modulus substitution
+$|R|^4$ gives a positive integral even with the full field uncertainty.
+Increasing the tolerance to $.40$ makes the signed interval straddle
+zero. This check provides no necessity claim for the chosen tolerance.
+
+\subsection{A bound including the first overtone}
+
+For clarity we retain all feedback terms of
+\cite[Prop.~10]{15B}. Put
+\[
+ g_1=\nu^2|R|^2R,\qquad g_2=\nu^3|R|^2R^2,\qquad
+ S_p=1+2iQ_p .
+\]
+The resolvent identity $Q_p-Q_p^*=2iQ_p^*Q_p=2iQ_pQ_p^*$
+on removing the common kernel makes $S_p$ unitary.
+Let $S_{4,2}$ denote the compression of $S_4$ to the orbital
+index two. This compression has norm at most one.
+The two coefficients in that proposition are
+\[
+ a_1=(1-S_2)g_1/96,\qquad a_2=(S_{4,2}-1)g_2/1440 .
+\]
+Set $A_-=1/6720$, $A_+=67/17920$, $B'=247/14336$,
+$C'=41/645120$. In this notation
+\[
+ D_{9,\mathrm u}=\operatorname{Re}\int
+ \left[-C'\nu^4|R|^4R^2+\nu^2(A_-\bar a_1R^3+
+       A_+|R|^2R a_1)-2B'\nu |R|^2 a_2\right]d\sigma_\lambda .
+\]
+The identity parts combine into the coefficient
+$-C'+a_*+b^\sharp$, with $a_*=(A_-+A_+)/96$ and
+$b^\sharp=B'/720$. For $M_j=\int |\nu|^{2j}|R|^{2j+2}
+\,d\sigma_\lambda$, Cauchy--Schwarz gives
+\[
+ |D_{9,\mathrm u}|
+ \le (|-C'+a_*+b^\sharp|+a_*)M_2+b^\sharp\sqrt{M_1 M_3}.
+\]
+Indeed the two pairings with $S_2g_1$ cost at most $\|g_1\|^2=M_2$
+each before their coefficients. The pairing with $S_{4,2}g_2$
+costs at most $\|\nu |R|^2\|\|g_2\|=\sqrt{M_1 M_3}$.
+Under \eqref{sign:gate} the code bounds $M_1<.174$, $M_2<.00917$,
+$M_3<.000520$ and $|D_{9,\mathrm u}|<6.1\cdot10^{-7}$
+using the unrounded moments.
+
+Applying \eqref{sign:scales} proves the bounds in
+Theorem~\ref{thm:sign}. By \eqref{btest},
+\[
+ \lim_{s\downarrow0}\lim_{\eps\downarrow0}
+ \frac{|z(s/\eps)|^2-(\eps^{-2}+2\Gamma s/\eps)^{-1}}{\eps^3s^5}
+ =\frac{\lambda D_5}{120N}<0
+\]
+under the same hypotheses. This proves the asserted initial
+enhancement. Since $.59<\lambda<.60$ and $N=2\lambda^2$, this limit
+lies in $(-6.4\cdot10^{-6},-6.8\cdot10^{-8})$.
+The two limits do not test a fractional loss at $t=c\eps^{-2}$.
+
+\paragraph{Precision check.}
+The executable writes the outer endpoints from the calculation
+as integers divided by fixed decimal scales. With
+\eqref{sign:gate}, both 128 and 192 bits give
+\[
+ G\in[.1085302,.3378723],\qquad
+ D_5\in[-.0008846904,-.0000099602] .
+\]
+The full serialized reports coincide byte for byte. The internal
+balls at different precisions need not coincide. The code checks
+the FLINT thread count at entry and exit. The binary audit rejects
+direct elementary math imports outside the permitted arithmetic
+libraries. The floating-point experiments in later sections
+are separate from this calculation.

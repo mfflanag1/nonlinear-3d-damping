@@ -1,0 +1,155 @@
+\section{A candidate pair on finite grids}\label{sec:experiment}
+
+We use the limiting index here only as a numerical diagnostic.
+The following scaled work values refer to a binary64 discretization.
+The interval proof for the edge operator does not enclose these
+values. The actual input to the sign test would be a trial on
+the continuous stellar slices at a fixed admissible $k$.
+
+\paragraph{Field and clock discretization.}
+The program \texttt{wave/star.py} integrates the radial profile at
+one from $r=.001$ with the central expansion through degree four.
+It tabulates $Y$ on a grid of squared radius of step $1/1024$.
+Use $a=t b$, $0\le t\le1$ for the squared turns and the notation
+$M=2/\Omega$, $L=Q_a$, $U=Q_b$ of the clock comparison, with
+$Q_a,Q_b$ endpoint differences. For every even temporal row
+$p=2n$ retain all positive $j$ with $x=n\lambda/j$ in the
+discrete orbital band. At $k=1$ the coarea weight at such a pole is
+\[
+ \frac{d\sigma_x}{dt}=\frac{8\pi^4 w b(b-a)LU}
+                       {x^2(M_b+tM_a)} .
+\]
+This follows from $da\,db=b\,dt\,db$ and $\Omega=2/M$.
+We evaluate the clock by midpoint samples of the sine
+parameter, its primitive by cosine interpolation and the twist
+by symmetric differences in both turns using the fixed angular
+momentum combination in \cite[Sec.~2]{16B}.
+
+Use a field basis with derivatives $r$ times shifted Jacobi
+polynomials of parameters $(0,3/2)$ on $[0,R^2]$, normalized
+in $X$. The sine formula gives the orbital coefficients. To form
+$P_p$, split the $t$ integral at intersections with the energy
+cutoff and use Gauss nodes in each piece. At fixed $t$ integrate
+in $b$ up to the cutoff $B$, grading quadratically there.
+Use $56$ and $72$ nodes in $b$ on the two grids. A $t$ panel of length
+$z$ uses $\max(10,\lfloor N\sqrt z\rfloor)$ nodes, with $N=28,36$,
+respectively. For a pole $b_0$ inside this interval subtract the simple pole
+matrix before quadrature and add back its residue times
+$\log((B-b_0)/b_0)$. The residue in the response $K$ is
+$-\pi^{-1}(d\sigma_x/dt)J_j^*J_j$ in these coordinates.
+Form the scattering matrix with slice quadrature weights on
+both sides in square-root coordinates.
+
+For the first row we use the 84 complex pairs of \cite{16B}
+and its ten bare-fit coefficients, with scale factor $.30135$
+and $\omega^2=.087112877324$. Project this central trace $d$
+to $(d+S_2\bar d)/2$ for the discrete scattering matrix.
+The maximum correction on the refined grid is less than
+$2.8\cdot10^{-6}$. This enforces the real-source symmetry of the trial.
+It does not solve the continuum outgoing equation. The refined
+first row is checked against the separate 24-label computation
+of \cite{16B}. The maximum discrepancies in the trace and
+unweighted feedback matrix entries are below $.00002$ and
+$.00035$, respectively.
+
+\paragraph{Cylinder discretization.}
+Reduce $n/j=r/l$ and write $m=n/r$. This is the primitive
+fraction relative to $\lambda$ on the even rows. Its angle
+is $l\theta-r\lambda t_{\rm phys}$ and its twist is
+$l^2x\partial_E\Omega$. When $l$ is even this groups the
+even angular multiples of the original reduced ray.
+In units $x_{\rm time}=\alpha_{\rm grid}s$ rescale detuning
+by $\alpha_{\rm grid}$ and displacement by its reciprocal
+change of detuning, preserving the moment. The twist in these
+variables is divided by $\alpha_{\rm grid}^2$. Use the half
+grid $(j+1/2)h$ for positive Fourier detuning and the conjugate
+extension on the negative side. Streaming by $m$ slots gives $m$
+crossings, whose mean supplies the incoming value. Compute all
+applied rows at the half step and insert the jump $-2\pi i q_m$
+on each crossing. Extrapolate the last two half steps to the
+integer time and apply the angular Fourier kick by multiplication
+with a unit-modulus phase. Remove the Nyquist mode.
+The discrete work is the integral of the crossing flux.
+Parseval gives a second accounting by the stored norm plus
+all squares lost at the detuning boundary and Nyquist mode.
+For ray $r/l$ the positive-half squared sum carries factor
+$r h/(4\pi^2 G_{\rm grid})$ with the label quadrature weights.
+This exact discrete balance checks signs and normalization.
+It does not estimate the influence of discarded coefficients
+on later flux.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+width=.99\linewidth,height=3.25in,xmin=0,xmax=12,ymin=0,ymax=9,
+xtick={0,1.5,3,4.5,6,7.5,9,10.5,12},ytick={0,2,4,6,8},
+axis lines=left,axis line style={ink!70},ymajorgrids,
+grid style={ink!13},tick style={ink!70},
+tick label style={font=\small\sffamily},label style={font=\small\sffamily},
+xlabel={Scaled time $\alpha_{\rm grid}s$},ylabel={Scaled work},
+legend columns=2,legend style={draw=none,font=\footnotesize\sffamily,
+at={(.97,.045)},anchor=south east,fill=white,cells={anchor=west}},
+no markers]
+\addplot[ink!65,dashed,thick] table[header=false,x index=0,y index=1] {../wave/work.dat};
+\addlegendentry{$D_0=2$, coarse}
+\addplot[rust,dotted,very thick] table[header=false,x index=0,y index=2] {../wave/work.dat};
+\addlegendentry{$D_0=4$, coarse}
+\addplot[tone,very thick] table[header=false,x index=0,y index=3] {../wave/work.dat};
+\addlegendentry{$D_0=24$, refined}
+\addplot[ink,thin] table[header=false,x index=0,y index=4] {../wave/work.dat};
+\addlegendentry{$D_0=24$, stored}
+\end{axis}
+\end{tikzpicture}
+\caption{Computed flux integrals on the limiting star. The stored
+curve omits the accumulated exits. Lines join samples at increments
+of $.15$ in scaled time. These are finite grids with no continuum
+error bars.}\label{fig:sample}
+\end{figure}
+
+The coarse response uses 16 nodes per ray, 28 field functions,
+42 orbital harmonics in the real part and 96 angle nodes for
+the clock. The refined response uses 24, 40, 64 and 128,
+respectively. Its sampled scale is $.354412$ and its sampled
+$G$ is $.2059675$. In the refined runs the principal cylinder
+has 128 angles and positive Fourier width 48. The other rays
+use 16 angles and width 6 through $D_0=12$, then 32 angles
+and width 9. The corresponding coarse grids are $64,18$ and
+$16,6$. Figure~\ref{fig:sample} shows the change when overtones
+are included. Table~\ref{tab:wave} separates the effects of
+the time step and temporal cutoff.
+
+\begin{table}[htbp]
+\centering
+\caption{Finite-grid work and cumulative exits through scaled time $12$.}\label{tab:wave}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Grid & $D_0$ & Rays & $h$ & $H(7.5)$ & $H(12)$ & Detuning & Nyquist\\
+\midrule
+Coarse &  2 &  1 & .075 & 7.92464 & 4.91210 & .88488 & .00003\\
+       &  4 &  2 & .075 & 7.05794 & 5.10245 & .98485 & .00006\\
+       &  8 &  8 & .075 & 7.05841 & 5.30981 & 1.00867 & .00013\\
+       & 16 & 31 & .075 & 7.05994 & 5.30854 & 1.00798 & .00010\\
+\midrule
+Refined & 12 & 17 & .050 & 7.09073 & 5.28979 & .42145 & .00737\\
+        & 12 & 17 & .025 & 7.08725 & 5.28512 & .41747 & .01158\\
+        & 16 & 31 & .050 & 7.09049 & 5.28685 & .40134 & .00716\\
+        & 24 & 63 & .050 & 7.09068 & 5.28762 & .40126 & .00719\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $D_0=24$ the 63 rays include all the discretely occupied
+branches of the retained even rows. Applying the feedback matrices
+at $p=26,28,30,32$ to sampled incoming traces gives maximum
+amplitudes of about $(3.29,2.61,1.75,1.51)\cdot10^{-5}$.
+These entries are diagnostic only. The work difference on the
+last grid is about $1.80306$. The stored norm also decreases,
+by $2.15191$, including the effect of the exits.
+The numerical flux balance at the final time closes within
+$2\cdot10^{-9}$ on all displayed grids. Neither these checks
+nor agreement as $D_0$ varies controls the quadratures, the
+outgoing input or the transport in the continuum norm of
+Theorem~\ref{thm:cost}.
+
+\input{../wave/obstruction}
