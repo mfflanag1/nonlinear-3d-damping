@@ -1,0 +1,1182 @@
+\pdftrailerid{}
+\newcommand{\DoNotLoadEpstopdf}{}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=15
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt,headsep=16pt,footskip=25pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{17354A}
+\definecolor{accent}{HTML}{00675B}
+\usepackage[bookmarks=false,colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdftitle={Screened dipoles and quadrupole generation outside a compact star},
+pdfauthor={Frontier C research draft}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Stellar dynamics\quad / \quad Frontier C}
+\fancyhead[R]{\small\sffamily\color{ink}Kepler orbits and self-gravity}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom\allowdisplaybreaks[2]
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\,d}
+\newcommand{\dt}{\partial_\tau}
+\newcommand{\Om}{\Omega}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bL}{\boldsymbol L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Kep}{\mathcal K}
+\newcommand{\Vac}{\mathcal V}
+\newcommand{\SO}{\mathrm{SO}(3)}
+\newcommand{\ST}{\operatorname{STF}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\newcommand{\res}{\mathcal R}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{accent}FRONTIER C\hfill ANALYTIC RESEARCH DRAFT\quad 20 DECEMBER 2026}
+\par\vspace{9pt}\hrule\vspace{13pt}
+\noindent{\LARGE\bfseries\color{ink}Screened dipoles and quadrupole generation\\[4pt]
+outside a compact star\par}
+\vspace{8pt}
+\noindent{\large A nonlinear obstruction on the Kepler time scale\par}
+\vspace{10pt}
+
+Every exterior cloud of Kepler ellipses populated uniformly in time has
+zero gravitational field at the focus. If its density has only spherical
+and dipole terms, the entire ball inside the cloud feels no force.
+Can such clouds change shape slowly under their own gravity?
+
+We prove a rigidity theorem for the first two angular degrees of the
+\emph{phase distribution}. We start with isolated gravitational
+Vlasov--Poisson solutions in a fixed phase box within $O(\delta)$
+of a compact isotropic star in phase $L^2$ on $0\le t\le S/\delta$.
+Suppose the weak first variation in the original vacuum has only
+angular degrees zero and one under joint rotations. Then the
+vacuum force divided by $\delta$ converges in space-time mean square
+to a stationary radial field. The core may have higher degrees.
+The argument allows grazing orbits and matter crossing the surface.
+It requires neither angular momentum monotonicity nor control
+of late phase gradients.
+
+We also construct connected periodic profiles with two independently
+oriented screened dipoles. Their Vlasov error has sharp order
+$\delta^2$ in the class specified below. For selected launches the
+true flow, if it stays in the stated box and size bound, produces
+an exterior quadrupole visible in a spatial measurement to first
+order in slow time. A second measurement of the tide transmitted
+to the core has zero first derivative. The long-time recurrence
+question remains open.
+
+\section{Statements and scope}\label{sec:main}
+
+Use the sign conventions
+\[
+ H_f=\tfrac12|v|^2+U_f,\qquad
+ U_f(x)=-\int\frac{f(y,v)}{|x-y|}\dd y\dd v,\qquad F_f=-\nabla U_f,
+ \quad \{b,c\}=b_x\cdot c_v-b_v\cdot c_x .
+\]
+Fix a pure compact Lane--Emden star
+$f_*=\varphi(E)=b_*(e_c-E)_+^k$, $b_*>0$, $1<k<7/2$,
+$E=|v|^2/2+U_*(|x|)$, $U_*=U_{f_*}$, of mass $M$ and radius $R$.
+Thus $e_c=-M/R$ and $U_*=-M/r$ for $r\ge R$. The only
+gravitating matter is the distribution itself. Put
+\[
+ \Vac=\{E>e_c\},\qquad
+ D=\{\cdot,E\},\qquad p=-\varphi'(E),\qquad \tau=\delta t .
+\]
+The vacuum denotes a fixed set of \emph{phase} points.
+All limits below take $\delta\downarrow0$ at fixed $0<S<\infty$.
+
+\paragraph{Size and defect.}
+Write $f_\delta$ in slow time, $z=(x,v)$ and
+\begin{equation}\label{eq:tube}
+ f_\delta=f_*+\delta g_\delta\ge0,\qquad
+ \supp f_\delta\subset B,\qquad
+ \sup_{0\le\tau\le S}\nn{g_\delta(\tau)}_{L^2_z}\le L .
+\end{equation}
+Here $B$ is one compact box, enlarged to contain the reference.
+For classical solutions the defect in
+\begin{equation}\label{eq:err}
+ \res_\delta=\delta\dt f_\delta+\{f_\delta,H_{f_\delta}\},
+ \qquad
+ \nn{\res_\delta}_{L^1([0,S]\times\R^6,\dd\tau\dd z)}=o(\delta^2)
+\end{equation}
+is zero. We also allow $C^1$ profiles satisfying this estimate.
+On a subsequence let $g_\delta\rightharpoonup^* g$
+in $L^\infty_\tau L^2_z$. Put $g^{\rm v}=\mathbf1_\Vac g$
+and use the same superscript before passage to the limit.
+
+\paragraph{Angular condition.}
+Degrees are for $b(x,v)\mapsto b(O^{-1}x,O^{-1}v)$ with $O\in\SO$.
+Degree zero means invariance. On an oriented orbit frame the
+sum of degrees zero and one consists of a constant and linear
+combinations of the entries of the frame. The coefficients may
+depend on every scalar label. This condition on the \emph{weak limit}
+allows arbitrarily fine structure before the limit.
+
+\begin{thm}[Rigidity of the exterior dipole]\label{th:main}
+Assume \eqref{eq:tube}--\eqref{eq:err}. If $g^{\rm v}$ has only
+degrees zero and one for almost every $\tau$, there is a
+time-independent spherical density $\rho_{\rm v}$ such that
+\begin{equation}\label{eq:force}
+ \int g^{\rm v}\dd v=\rho_{\rm v},\qquad
+ F_{g_\delta^{\rm v}}\longrightarrow F_{\rho_{\rm v}}
+      \quad\text{in }L^2([0,S]\times\R^3).
+\end{equation}
+The convergence holds along the selected subsequence.
+On the right $F$ acts directly on a spatial density.
+The radial density is obtained by orbit averaging the spherical
+part of a weak limit of the scaled vacuum launches, as in \eqref{eq:trace}.
+The theorem also holds if on the non-Kepler part of the vacuum
+only the \emph{spatial density} of its invariant limit is assumed
+spherical. On the exterior Kepler part the phase condition is retained.
+There is no angular assumption on the occupied stellar perturbation.
+\end{thm}
+
+\begin{cor}[A finite set of angular tests]\label{cor:finite}
+Fix $B,L,S$ and $\eta>0$. For all sufficiently small $\delta$
+an exact solution satisfying \eqref{eq:tube} whose normalized
+vacuum force has $L^2_{\tau,x}$ distance at least $\eta$ from
+the time-independent radial fields must satisfy
+\[
+ \max_{1\le j\le N}\left|\int_0^S\!\int_\Vac
+        g_\delta\,a_j\dd z\dd\tau\right|\ge c>0 .
+\]
+The finitely many smooth compactly supported tests in
+$(0,S)\times\Vac$ and $c$ depend only on the fixed parameters
+and star. Each test has angular degrees at least two.
+\end{cor}
+\begin{proof}
+Use a countable dense family in the degree-at-least-two subspace,
+obtained by projecting smooth tests and using rotation-invariant
+compact exhaustions. Failure for the first $N$ tests with $c=1/N$
+along $\delta\to0$ gives a weak limit annihilating all the tests.
+Apply Theorem~\ref{th:main}. This gives no numerical cutoff.
+\end{proof}
+
+For force comparisons use the infimum $d_{\rm fit}$ of the spatial
+$L^2$ distance after translations and rotations of both vector fields,
+with the vector components rotated too. By isometry one field can
+be fixed. For a smooth radial weight $\chi$ compactly supported in
+$r>R$, write
+\[
+ {\cal M}_\chi(f)=\int f(x,v)\chi(r)
+        (\theta\otimes\theta-I_3/3)\dd z,\qquad \theta=x/r .
+\]
+Use the Euclidean matrix norm.
+
+\begin{thm}[Sharp defect and a spatial signal]\label{th:examples}
+For each fixed star there are nonnegative periodic $C^1$ profiles
+in slow time, in one compact phase box, of mass $M$, with zero
+center, momentum and spin and connected positivity. Uniformly in
+phase they approach $f_*$ in $C^1$ and satisfy \eqref{eq:tube}.
+Their own fields have $d_{\rm fit}\ge c\delta$ between two fixed
+phase windows. Their defect is $O(\delta^2)$ in supremum.
+Even an $o(\delta^2)$ defect in \eqref{eq:err} is impossible on a
+period for any family in \eqref{eq:tube} with the same weak vacuum
+first variation.
+
+For a choice of these launches let the exact flow satisfy
+\eqref{eq:tube} on $[0,S]$ along a sequence. For suitable weights $\chi_j$ equal to $r^{-j}$ on both shell
+pairs, $j=2,3$, there is a fixed nonzero matrix $P$ such that
+\begin{equation}\label{eq:der}
+ \lim_{s\downarrow0}\limsup_{\delta\downarrow0}
+ \left|
+ \frac{1}{s^2}\int_s^{2s}
+   \frac{{\cal M}_{\chi_j}(f_\delta(\tau))}{\delta}\dd\tau
+   -\tfrac32\mathbf1_{j=2} P\right|=0,\qquad j=2,3 .
+\end{equation}
+Here $0<s<S/2$ and the inner limsup is along that sequence.
+In particular for every sufficiently small fixed $s$ and then every
+sufficiently small $\delta$ in that sequence there is a time
+$t\in[s/\delta,2s/\delta]$ with
+$d_{\rm fit}(F_{f_\delta(0)},F_{f_\delta(\delta t)})\ge c s\delta$.
+\end{thm}
+
+The time integral is of actual spatial observations. The truncated
+$r^{-3}$ test reads the shell contribution to the interior
+quadrupole tide. No estimate on the total stellar reaction is implied.
+
+\paragraph{Context.}
+Orbit averaging in nearly Keplerian systems and the neutral
+linear dipole of an empty loss cone are classical themes
+\cite{Tremaine,PPS,ST}. The coexisting dipole and monopole here
+are of the same order in the secular equation. We retain their
+quadratic interaction. In particular a linear displacement
+is not a positive finite cloud with the same angular truncation.
+Our variance identity below uses the nonnegative distribution
+itself as a weight, even when its angular momentum derivative changes
+sign or is a distribution. We do not assert linear stability.
+The project calculation of a dipole instability \cite{phase}
+and its eccentricity identity provide related linear context.
+
+Prior project tests address a radial periodic shell built from
+invariant tori \cite{four}, slow transport of orbital planes
+\cite{planes} and a rotating quadrupole with crossing matter
+\cite{cross}. Here the Kepler ellipse retains its periapse direction.
+No mode exclusion, linear absorption coefficient, numerical estimate
+or earlier project theorem is used in the proof.
+
+\section{Compactness and the slow equation}\label{sec:limit}
+
+Set $V_\delta=U_{g_\delta}$, $V=U_g$. On the box,
+\[
+ \sup_\tau \big(\nn{V_\delta}_{H^2_x(B_x)}
+               +\nn{\nabla V_\delta}_{L^2(\R^3)}\big)\lesssim 1.
+\]
+Indeed the density is bounded in $L^1\cap L^2$ by the box and
+Cauchy--Schwarz. In Fourier space the Hessian is an order-zero
+multiplier and the gradient costs $|\xi|^{-1}$, square integrable
+at zero in three dimensions. The local potential bound follows
+directly from the Newton kernel. The force map from phase $L^2(B)$
+to spatial $L^2$ is compact by local compactness and the common
+$O(|x|^{-2})$ bound at infinity. In distributions,
+\begin{equation}\label{eq:fast}
+ \delta\dt g_\delta+D(g_\delta+pV_\delta)
+       +\delta\{g_\delta,V_\delta\}=\res_\delta/\delta ,
+ \qquad D(g+pV)=0 .
+\end{equation}
+For the limit, move the velocity derivative in the nonlinear
+term onto the test. The product is bounded in $L^\infty_\tau L^1_z$.
+No derivative of $g_\delta$ enters.
+
+\subsection{The regular domains}
+Let $\bL=x\times v$, $J=|\bL|$ and $m(r)=r^2U_*'(r)$.
+Use bound regular labels $U_*(0)<E<0$, $0<J<J_c(E)$.
+The effective potential has one minimum since $r m(r)$ increases
+from zero to infinity. The circular radius $r_c$ is given by
+$E=U_*(r_c)+m(r_c)/(2r_c)$, a strictly increasing function of
+$r_c$, and $J_c^2=r_c m(r_c)$. Write $r_-,r_+$ for the turns,
+$w_r^2=2(E-U_*)-J^2/r^2$ and
+\[
+ P_r=2\int_{r_-}^{r_+}\frac{\dd r}{w_r},\qquad
+ \Delta=2J\int_{r_-}^{r_+}\frac{\dd r}{r^2w_r},\qquad
+ (\Om_r,\Om_\phi)=(2\pi,\Delta)/P_r ,
+\]
+using $w_r>0$ between turns. Put $\Kep=\{r_->R\}$ within these
+labels. The planes, turns and frequencies used here are those of
+the reference.
+
+\begin{lem}[Frequency levels]\label{lem:freq}
+On the regular interior and crossing domains every nonzero integer
+combination of the two frequencies is nonconstant and has null
+critical set and null level sets. In $\Kep$ the two frequencies are
+equal to $\Om=\sqrt{M/a^3}$, $a=-M/(2E)$.
+On the first two domains $g+pV$ is a function of
+$\tau,E,\bL$ almost everywhere. On $\Kep$, $g$ is independent of
+the fast Kepler phase.
+\end{lem}
+\begin{proof}
+For $e_c<E<0$ put $J_b=R\sqrt{2(E-e_c)}$. Crossing occurs for
+$0<J<J_b$. Above $J_b$ the orbits are interior for
+$E<-M/(2R)$ and exterior for $E>-M/(2R)$. These claims follow by
+evaluating $w_r^2$ at $R$ and locating the potential minimum.
+For $E\le e_c$ all regular bound orbits are interior. The open
+interior and crossing domains are each connected. Radial,
+circular, grazing and threshold labels are null.
+
+The stellar equation has density $C(e_c-U_*)_+^{k+3/2}$ by
+velocity integration, so the potential is analytic for $0<r<R$,
+$C^4$ across $R$ and regular at the center. In each open domain
+the frequency integrals are analytic in the two labels.
+At simple turns use the square root of distance from the turn,
+with the endpoint varying analytically. On fixed middle intervals
+$w_r^2$ stays uniformly positive locally, so analyticity in the
+labels is uniform even through $R$. At a circular limit divide
+$w_r^2$ by $(r-r_-)(r_+-r)$ and use the arcsine substitution.
+The quotient tends uniformly to the second derivative of the
+effective potential at its minimum. Thus on interior circles
+\[
+ \Om_\phi=\sqrt{m/r^3},\qquad
+ \Om_r=\sqrt{m/r^3+4\pi\rho_*}.
+\]
+As $r\uparrow R$ both derivatives tend to
+$-3\sqrt{M}/(2R^{5/2})$ since $\rho_*,\rho_*'$ vanish there.
+A constant combination would have opposite coefficients and
+then be zero, impossible in the interior unless both are zero.
+
+On the crossing domain take $E\uparrow0$ at fixed sufficiently
+small $J>0$. The radial time diverges, by integrating on
+$[M/(4|E|),M/(2|E|)]$. The angle is bounded by regularity of
+the inner integral and the full Kepler angle on the outer leg.
+A constant combination must therefore vanish. Yet
+$\Delta\to\pi$ as $J\downarrow0$ at fixed crossing energy, whereas
+$\Delta\to2\pi$ at grazing from below for $E>-M/(2R)$.
+For the first limit the part above a small fixed radius is $O(J)$
+in the half angle. Below it put $y=J/r$ to get the integral of
+$(2(E-U_*(J/y))-y^2)^{-1/2}$ from a lower endpoint tending to zero
+up to a simple root tending to $\sqrt{2(E-U_*(0))}$.
+The integrand is bounded on the lower half for a sufficiently
+small fixed radius, and the derivative of the radicand stays
+strictly negative near the upper root. The limit is $\pi/2$.
+For grazing, both limiting turns are simple and the divided
+quotient used above is continuous and strictly positive.
+Kepler's formulas give the remaining assertions on frequencies.
+Nonconstant real analytic functions have null level sets and
+a nonzero partial derivative off a null set.
+
+For clarity, local fast torus coordinates are $2\pi$ times the fraction
+of a radial period from periapse, modulo $2\pi$, and the in-plane orientation corrected
+by adding this fraction times $\Delta$ to the orientation at the
+preceding periapse. At a return the two descriptions agree.
+Equivalently integrate the radial trajectory from periapse and
+rotate back by the fraction times $\Delta$ before applying the
+orientation angle. The flows are translations at the stated
+frequencies. Local smooth frames suffice on the sphere of normals.
+The charts are at least $C^2$ on compact regular patches by
+transversality of the turn section and regularity of the force.
+Their volume is a positive $C^1$ label factor times Haar angle
+measure, by the radial area formula $\dd r\dd v_r=\dd t\dd E$
+at fixed $J$ and rotation invariance. Applying the angle Fourier
+series to \eqref{eq:fast} proves the invariant descriptions.
+For Kepler use just the mean anomaly and retain the periapse
+direction. The compactly supported invariant on unbound orbits
+vanishes, since these orbits leave every box and time translations
+preserve null sets. One can take countably many integer times.
+\end{proof}
+
+\subsection{Strong convergence of moments in the vacuum}
+\begin{prop}\label{prop:strong}
+For every $b\in L^2(B)$ the scalar moments
+$\int b\,g_\delta^{\rm v}\dd z$ converge strongly in $L^2(0,S)$
+to the moments of $g^{\rm v}$. The same conclusion holds with
+any compact linear observation into a Hilbert space. In the
+vacuum, products of $g_\delta$ with $\nabla V_\delta$ pass to
+the product of the weak limits against smooth compact tests.
+\end{prop}
+\begin{proof}
+In a compact torus chart in $\Vac$ write $y$ for all labels
+other than the fast angle or angles. In a nonzero Fourier row $j$,
+with $\lambda=j\cdot\Om$, the equation has the local form
+\[
+ (\delta\dt+i\lambda(y))b_{\delta,j}
+       =\delta(r_0+\operatorname{div}_y r_1),
+ \qquad \nn{r_0}_{L^1_{\tau,y}}+\nn{r_1}_{L^1_{\tau,y}}\le C_j .
+\]
+Here $b_{\delta,j}$ is the Fourier coefficient of $g_\delta$
+multiplied by smooth label and interior time cutoffs.
+This follows by transferring derivatives in
+$\{g_\delta,V_\delta\}$ in \eqref{eq:fast}, absorbing the volume
+factor into the tests, and using $\res_\delta/\delta^2=o_{L^1}(1)$.
+Choose patches on which some first partial of $\lambda$ is
+bounded away from zero, possible off a null set by
+Lemma~\ref{lem:freq}. After time Fourier transformation, split
+a smooth compact label test by a cutoff on
+$|\delta\sigma+\lambda|<2\eta$ equal to one below $\eta$.
+The near contribution has $L^2_\sigma$ norm $O(\sqrt\eta)$ by
+Cauchy--Schwarz in the strip of volume $O(\eta)$ and Plancherel.
+On the complement divide by $i(\delta\sigma+\lambda)$ and
+integrate by parts in the labels. For each $y$ the multiplier
+including $\delta$ and its label derivatives have $L^2_\sigma$
+norm at most $C\sqrt\delta(\eta^{-1/2}+\eta^{-3/2})$, by the
+substitution $u=\delta\sigma+\lambda$. The right hand side
+Fourier coefficients are bounded pointwise by their time $L^1$
+norms. Minkowski's inequality gives the same small bound after
+label integration. Send $\delta$ and then $\eta$ to zero.
+
+For the zero row the tested coefficient has uniformly bounded
+variation in time and a uniform supremum bound. Compactness in
+$L^1$ and interpolation give $L^2$ compactness. Time endpoints
+are removed by the uniform bound. Trigonometric approximation,
+exhaustion of the regular patches and phase $L^2$ approximation
+prove the claim on all bound labels. On unbound labels the limit
+is zero. Nonnegativity in the vacuum gives $L^1_\tau$ convergence
+of moments there by testing with the absolute value of the test,
+and the uniform bound finishes the argument.
+
+Finite rank approximation proves the compact observation assertion.
+For the product, approximate $\nabla V_\delta$ on the box by
+a finite spatial projection with uniformly small $L^2_x$ error,
+using its $H^1$ bound. The coefficients converge weakly in time,
+the paired vacuum moments strongly. Time-dependent tests follow
+by uniform approximation with sums of separated tests.
+\end{proof}
+
+Let $\Pi$ denote reference orbit averaging on the vacuum,
+over both angles on interior and crossing labels and over mean
+anomaly on Kepler labels. If $g_\delta(0)\rightharpoonup g_{\rm in}$
+in phase $L^2$, then
+\begin{equation}\label{eq:trace}
+ g^{\rm v}\in C_{\rm weak}([0,S],L^2),\qquad
+ g^{\rm v}(0)=\Pi(\mathbf1_\Vac g_{\rm in})\quad
+                 \text{on the bound labels}.
+\end{equation}
+Indeed for any $C^1$ compactly supported invariant vacuum test
+$b$, including tests on regular patches,
+\begin{equation}\label{eq:test}
+ \dt\int b\,g^{\rm v}\dd z=\int g^{\rm v}\{b,V\}\dd z .
+\end{equation}
+One can test by $C^1$ approximation at fixed $\delta$ before
+taking limits, retaining the exact identity $Db=0$ on the box.
+Before passage to the limit the formula uses
+$g_\delta^{\rm v},V_\delta$ on the two sides with an additive
+$o_{L^1}(1)$ from the defect. The product integral is uniformly bounded.
+Thus tested moments converge uniformly up to both endpoints by
+equicontinuity up to a vanishing error. Invariant tests are dense
+in the invariant subspace by patch exhaustion. This and the
+uniform bound give \eqref{eq:trace}, using zero for the limit on
+unbound labels. For $b=\psi(E)$ supported in $E>e_c$, use a
+spatial and velocity cutoff equal to one near the common box.
+The right side is zero by $Dg^{\rm v}=0$ and
+$\{E,V\}=-DV$, first by smooth approximation of $V$.
+Consequently the vacuum energy marginal is conserved, including
+its launch value. In particular no positive mass at unbound
+energies can occur in the weak limit of the scaled vacuum launches under these
+hypotheses. On non-Kepler vacuum patches the same argument for
+$b=\psi(E,J)$ works because $J$ generates rotations in the plane
+and $g^{\rm v}$ is invariant under them. These two marginals
+determine the spherical part there.
+
+\subsection{Kepler labels and the averaged bracket}
+In $\Kep$ use
+\[
+ I=\sqrt{Ma},\quad e=\sqrt{1-J^2/I^2},\quad d=ae,\quad
+ n=\bL/J,\quad u=\frac{v\times\bL/M-x/r}{e},\quad w=n\times u .
+\]
+At fixed $a>R$ the open interval is $0<d<a-R$.
+Write $\mathsf F(\tau,a,J,u,w,n)=g^{\rm v}|_\Kep$.
+With probability Haar frames and uniform mean anomaly, the volume
+factor is
+\begin{equation}\label{eq:volume}
+ 8\pi^2 J P_r\dd E\dd J=m_a d\dd d\dd a,\qquad
+ m_a=8\pi^2 P_r\frac{M}{2a^2}\frac{M}{a}.
+\end{equation}
+Here and below a bare $d$ denotes eccentric distance, $\dd d$
+its differential. Indeed the direction of $x$ and the tangential
+velocity angle give $8\pi^2$, the remaining factor is
+$J\dd J\dd r\dd v_r$, and $|J\dd J|=M d\dd d/a$.
+Frames are Haar by rotation invariance.
+
+For a spatial potential $V$ let $\HH=\Pi V$ on this patch.
+In \eqref{eq:test} one may replace $V$ by $\HH$ in the bracket
+with a Kepler invariant. The Hamiltonian flow of a $C^2$ local
+invariant commutes with the fast flow and preserves its period
+as it preserves $E$. Differentiating the orbit average along that
+flow proves the claim, extended by density for $H^2$ potentials.
+Consequently
+\begin{equation}\label{eq:secular}
+ \dt\mathsf F+\{\mathsf F,\HH\}_{\rm av}=0 .
+\end{equation}
+If $X_b$ rotates the frame about its current unit vector $b$
+with right-hand orientation, and $X_n=\partial_\gamma$,
+the bracket at fixed $a$ is
+\begin{equation}\label{eq:bracket}
+ \{f,H\}_{\rm av}
+ =f_\gamma H_J-f_J H_\gamma+
+       J^{-1}(X_u f\,X_w H-X_w f\,X_u H).
+\end{equation}
+For verification, canonical differentiation gives
+$\{L_i,L_j\}=\epsilon_{ijk}L_k$,
+$\{L_i,e_j^{\,v}\}=\epsilon_{ijk}e_k^{\,v}$ and
+$\{e_i^{\,v},e_j^{\,v}\}=-2E\epsilon_{ijk}L_k/M^2$
+for $\boldsymbol e^{\,v}=eu$. Specifically
+$M e_i^{\,v}=|v|^2 x_i-(x\cdot v)v_i-Mx_i/r$,
+whose $x_j,v_j$ derivatives are
+$(|v|^2-M/r)\delta_{ij}-v_i v_j+Mx_i x_j/r^3$
+and $2v_jx_i-x_jv_i-(x\cdot v)\delta_{ij}$.
+Substitution gives the brackets above. The right side of
+\eqref{eq:bracket} agrees on $\bL=Jn$ and $eu$, which are local
+generators with $a$ fixed. It preserves $J\dd J$ times Haar volume
+as also follows from canonical volume and averaging. All uses at
+low regularity are in the tested form \eqref{eq:test}.
+
+\section{What the core can impose}\label{sec:core}
+
+We now impose the angular hypotheses of Theorem~\ref{th:main}.
+On a non-Kepler vacuum torus invariance leaves only $E,J,n$.
+A degree-one term there is linear in $n$ and integrates to zero
+in velocity by reversal. On the Kepler region write
+\begin{equation}\label{eq:law}
+ \mathsf F=A+B_1\cdot u+C\cdot n+D_1\cdot w ,
+ \qquad |B_1|,|C|,|D_1|\le3A,\quad A\ge0 .
+\end{equation}
+All coefficients depend on $(\tau,a,J)$. The bounds follow by
+taking Haar moments of a nonnegative function. Only $B_1$ can
+produce a spatial dipole. The projection to spatial density
+commutes with rotations, and $C,D_1$ are odd under velocity reversal.
+
+\begin{lem}[Transmission]\label{lem:core}
+On the exterior Kepler region the averaged Hamiltonian is
+\begin{equation}\label{eq:H}
+ \HH=G(a,J)+h(a,J)\cdot u+\sum_{\ell\ge2,\ \ell\ {\rm even}} H_\ell .
+\end{equation}
+Time dependence is understood. The dipole comes solely from
+the Kepler cloud. The $H_\ell$ are averages of decaying exterior
+solid harmonics from the core. With $T_\ell$ a real symmetric
+trace-free tensor, independent of the orbital labels, they are
+\begin{equation}\label{eq:multipole}
+ H_\ell=\frac{2\pi M^{\ell-1}}{P_r} J^{1-2\ell}
+ \int_0^{2\pi}(1+e\cos\nu)^{\ell-1}
+ T_\ell[(u\cos\nu+w\sin\nu)^\ell]\,\frac{\dd\nu}{2\pi}.
+\end{equation}
+\end{lem}
+\begin{proof}
+In the core the invariant $g+pV$ is a function of $E,\bL$.
+Its velocity integral is even in $x$ by simultaneous inversion.
+Thus for odd $\ell\ge3$ the total potential coefficient $Y(r)$
+obeys
+\[
+ -(r^2Y')'+(\ell(\ell+1)-4\pi r^2 p_0)Y=0,\qquad
+ p_0=\int p\dd v.
+\]
+There is no exterior source of this degree. The strictly positive
+$y=U_*'$ solves the equation at degree one by differentiation.
+On compactly supported tests away from zero the degree-one
+form equals $\int r^2 y^2 |(Y/y)'|^2\dd r$ by integration by
+parts. It remains nonnegative on the finite energy domain
+$\int (r^2 |Y'|^2+|Y|^2)\dd r<\infty$ by cutoff and smoothing
+(use cutoffs with $r|\chi'|$ bounded). The potential has this
+energy and tests its own weak equation by the same approximation.
+The excess angular coefficient is positive, so $Y=0$.
+
+Any core dipole gives a multiple of $\theta/r^2$ outside.
+Its Kepler average vanishes because $\dd t=r^2\dd\nu/J$ in
+true anomaly $\nu$. This also proves that each uniformly populated
+ellipse exerts zero force at the origin. For a spherical plus
+dipolar cloud its interior potential has only a constant and
+a linear term, hence is constant throughout $r<R$.
+The remaining core multipoles decay as $r^{-\ell-1}$.
+Substitute $r=J^2/[M(1+e\cos\nu)]$ and the time element above.
+The expansion and its derivatives converge on compact exterior
+patches by separation of the Newton kernel. Equivalently one
+can first project onto the finitely many needed rotation types.
+\end{proof}
+
+\subsection{A quadrupole cannot be hidden by a fourth degree}
+We supply the angular calculation in detail. In particular we
+allow $A$ to occupy the entire open eccentricity interval up to
+grazing. Write $\odot$ for symmetric product with traces removed.
+On a frame, matrix coefficients of degree $\ell$ are pairings
+of spatial and frame trace-free symmetric tensors of rank $\ell$.
+We recall the elementary facts needed for these projections.
+Harmonic homogeneous polynomials of degree $\ell$ on $\R^3$
+realize the rank-$\ell$ tensors. Rotations about a fixed axis have
+weights $-\ell,\ldots,\ell$, each once (the azimuthal indices of
+the spherical harmonics). The two raising and lowering operators
+link successive weights with factors
+$\sqrt{(\ell\mp m)(\ell\pm m+1)}$ in orthonormal bases, proving
+irreducibility. Multiplying the weight sums for degrees $1$ and
+$\ell\ge1$ gives precisely the sum for $\ell-1,\ell,\ell+1$.
+The orthogonal decomposition follows by complete reducibility
+for rotations, or by removing the largest weight successively.
+The top map is harmonic projection of the polynomial product.
+The bottom map contracts a vector into one tensor slot. These
+nonzero equivariant maps are unique up to scalars by multiplicity
+one. Thus projecting a product of matrix coefficients applies
+the same map to spatial and body tensors up to a common nonzero
+factor. Independent body tensors give independent columns by
+orthogonality of matrix coefficients (average a rank-one map over
+rotations and use irreducibility). We use complex bilinear
+extensions, without conjugating tensor contractions. For example,
+$Q\odot b=0$ with a nonzero real trace-free quadratic $Q$ forces
+$b=0$, since $|x|^2$ is irreducible over $\mathbb C$ in three
+variables and divides neither nonzero harmonic factor.
+
+\begin{lem}[The third angular degree]\label{lem:three}
+At almost every time with $T_2\ne0$ one has $B_1=D_1=0$
+almost everywhere on $\Kep$.
+\end{lem}
+\begin{proof}
+Spatial inversion sends $(u,w,n)$ to $(-u,-w,n)$.
+The inversion-odd part of degree three in \eqref{eq:secular}
+is exactly the corresponding part of
+\[
+ \{B_1\cdot u+D_1\cdot w,H_2+H_4\}_{\rm av}.
+\]
+Indeed body derivatives preserve rotation type, and the scalar
+and dipole Hamiltonians cannot reach degree three. The term
+$C\cdot n$ has even inversion parity. The time derivative has
+no degree three. These equations therefore hold at almost
+every $(\tau,a)$ as distributions in the full open $J$ interval.
+
+Absorb nonzero factors depending on $a$ into the tensors and write
+$H_2=J^{-3}Q[n,n]$. Its angular velocity as a function of
+$\bL$ is $J^{-4}(2Qn-5Q[n,n]n)$, with $\dot J=0$.
+The terms containing $Qn\times u$ or $Qn\times w$ have degree
+at most two. The remaining terms are
+\begin{equation}\label{eq:q3}
+ -5J^{-4}Q[n,n](B_1\cdot w-D_1\cdot u).
+\end{equation}
+In particular they have body weights $\pm1$ about $n$.
+The projection to degree three pairs $Q\odot B_1,Q\odot D_1$
+with the independent body tensors $n\odot n\odot w$ and
+$n\odot n\odot u$.
+
+Set $z_+=u+iw$, $b=(B_1-iD_1)/2$, so that the odd term is
+$b\cdot z_++\overline b\cdot\overline z_+$.
+For this calculation abbreviate $z_+$ by $z$, and use primes
+for $\partial_J$. Equation \eqref{eq:multipole} gives
+\begin{equation}\label{eq:H4}
+ H_4=H_0^c T[n^4]+H_c\big(T[z,z,n,n]+T[\bar z,\bar z,n,n]\big),
+ \quad
+ \begin{cases}
+ H_0^c=J^{-7}(c_0+c_1 e^2),\\
+ H_c=c_2 J^{-7}e^2,\quad c_2\ne0 .
+ \end{cases}
+\end{equation}
+Here $T$ is the fourth tensor including the common prefactor.
+Indeed only $1+3e^2\cos^2\nu$ survives inversion in the integral.
+Expand the direction as $(z e^{-i\nu}+\bar z e^{i\nu})/2$ and
+replace a $z,\bar z$ pair by $-n,n$ under trace-free contraction.
+This gives $c_0=3/8$, $c_1=9/16$ and $c_2=-3/16$.
+
+Now $X_n z=-iz$, $X_u z=i n$, $X_w z=-n$,
+$X_u n=-w$, $X_w n=u$. The body weight $-3$ terms in the
+bracket with $H_4$ are
+\begin{equation}\label{eq:cubic}
+ i(2H_c b'-H_c'b)\cdot z\,T[z,z,n,n]
+       +\frac{2iH_c}{J}(b\cdot n) T[z,z,z,n] .
+\end{equation}
+For the last term use $(X_w-iX_u)z=0$ and
+$(X_w-iX_u)n=z$. Put $v_3=T\mathbin{\lrcorner} b$ for spatial
+contraction of one slot. On the body side the harmonic polynomial
+for $zznn$ is
+$(z\cdot x)^2(n\cdot x)^2-|x|^2(z\cdot x)^2/7$.
+Contracting with $z$ (differentiate and divide by four)
+gives $-z^{\otimes3}/14$. The polynomial for $zzzn$ is already
+harmonic and contraction with $n$ gives $z^{\otimes3}/4$.
+The component in \eqref{eq:cubic} of degree three must vanish.
+Hence
+\[
+ 2H_c v_3'-H_c' v_3-7H_c v_3/J=0,\qquad v_3=e\,v_0 ,
+\]
+with $v_0$ independent of $J$, since $H_c'/H_c=2e'/e-7/J$.
+This division is on compact subintervals with $e>0$.
+Connectedness gives the same integration constant throughout.
+
+For completeness consider all terms with body weight $-1$.
+Those from $H_4$ have spatial contractions of $b,\bar b$ or their
+derivatives with $T$. The possible scalar coefficients multiplying
+$v_3,\bar v_3$ are constant combinations of
+$(H_0^c)', H_c',H_0^c/J,H_c/J$. A derivative of $\bar v_3$
+can occur only multiplied by $H_c$, since the $n^4$ part has
+zero $\gamma$ derivative. These statements follow by applying
+the three terms in \eqref{eq:bracket} to weights $(-1,0)$ and
+$(1,-2)$, respectively. Body maps have constant coefficients.
+Using $Je e'=-(1-e^2)$, the result after substitution is
+$eJ^{-8}$ times a tensor affine in $e^2$ with coefficients
+independent of $J$. In contrast \eqref{eq:q3} contributes a
+nonzero constant times $J^{-4} Q\odot b$ in the same column.
+For $Q\ne0$ take a fixed left inverse of $b\mapsto Q\odot b$
+and then contract with $T$. We find that $J^4 v_0$ is affine
+in $e^2$. Since $J^4=I^4(1-e^2)^2$, this forces $v_0=0$.
+Both weight-one columns from $H_4$ now vanish, and \eqref{eq:q3}
+gives $B_1=D_1=0$. This also covers $T=0$.
+\end{proof}
+
+\subsection{The remaining equations}
+For $G+h\cdot u$, formulas \eqref{eq:bracket} give
+\begin{align}
+ \dot J&=-h\cdot w,&
+ \dot n&=J^{-1}(h\cdot n)w,\nonumber\\
+ \dot u&=(G_J+h_J\cdot u)w,&
+ \dot w&=-(G_J+h_J\cdot u)u-J^{-1}(h\cdot n)n .\label{eq:motion}
+\end{align}
+Dots in these equations mean the indicated Hamiltonian vector
+field. When $T_2=0$ the even-inversion degree-two diagonal
+coefficients of the transport equation give
+\begin{equation}\label{eq:diag}
+ D_1\odot h_J=(D_1)_J\odot h=J^{-1}D_1\odot h .
+\end{equation}
+Indeed the three terms have common minus sign and respective
+body columns $uu,ww,nn$, whose trace-free parts sum to zero
+with no other relation. The $B_1$ terms use the off-diagonal
+$uw$ column. Higher even degrees cannot contribute by the
+product rule for rotation types. All scalar terms from them
+also have those higher degrees.
+
+The dipole field comes from the weakly continuous exterior
+distribution by \eqref{eq:trace}. Its spatial potential is
+continuous in time with values in $C^0$ on compact sets by the
+compact local embedding from $H^2$. Consequently $h$ is jointly
+continuous, including the circular limit $h=0$.
+On regular patches it is $C^1$ in the actions with continuous
+first derivatives, by one-dimensional radial $H^2$ compactness
+in $C^1$ on exterior annuli for the spatial dipole coefficient.
+The same spatial regularity holds for the radial part at each
+time. Thus the products with first distributional derivatives
+in \eqref{eq:diag} are legitimate by integration by parts.
+
+On each connected component of $\{J:h\ne0\}$ at fixed $(\tau,a)$,
+$b\mapsto b\odot h$ is injective with a smooth left inverse
+as a function of nonzero $h$. Equation \eqref{eq:diag} first
+gives $D_1=Jb_0$ with a constant vector. If $b_0\ne0$, the other
+equality gives $h_J=h/J$. Then $h/J$ is constant and nonzero,
+impossible at the upper end of the interval, either a zero of
+$h$ or the circular boundary. Hence $D_1=0$ wherever $h\ne0$.
+Lemma~\ref{lem:three} handles the other times. It follows that
+$\dt D_1=0$ distributionally on the \emph{open space-time set}
+$h\ne0$, without any time regularity of the core tensors.
+
+Project next onto $w$. When $T_2\ne0$ its contributions in this
+column involve only $B_1,D_1$ and vanish by Lemma~\ref{lem:three}
+(the quadrupole flow has $\dot J=0$). The other higher degrees
+do not reach this column. In the dipole bracket the two products
+from $C$ have body factors $nw,wn$. Their antisymmetric parts
+belong to the $u$ column since $n\times w=-u$, and their symmetric
+parts cannot contribute to degree one. Thus
+\begin{equation}\label{eq:w}
+ G_J B_1=A_J h\quad\text{on }\{h\ne0\}.
+\end{equation}
+In particular $A$ has a locally integrable $J$ derivative there,
+by contracting with $h/|h|^2$. All these projected identities
+follow first for angular test functions with compact radial
+label support. Slicing identities without time derivatives uses
+a countable dense family of such tests. This argument does not
+differentiate a time-dependent branch of equilibria.
+
+\section{A variance identity with a grazing boundary}\label{sec:jensen}
+
+Suppress $\tau$. Write $\rho_0(r)$ for the spherical part of
+the vacuum density, $U_0$ for the spherical potential coefficient
+of $V$, and $W(r)\cdot\theta$ for the dipole potential of the
+Kepler population alone. Define
+\[
+ q=4\pi r\rho_0,\qquad b_g=2W+rW',\qquad
+ Tf=\int_{-1}^1 f(a+ds)\frac{\sqrt{1-s^2}}{\pi}\dd s,\quad
+ Sf=\int_{-1}^1 f(a+ds)\frac{\dd s}{\pi\sqrt{1-s^2}} .
+\]
+Here $S$ acting on a function denotes the arcsine average.
+Use $K=Tq$, $H=Tb_g$. Radial integrals are on $r>R$.
+The label domain is $a>R$, $0<d<a-R$. Occupied $a$ have a
+common upper bound by the apocenter and box.
+
+\begin{lem}[Radial formulas]\label{lem:rad}
+With $s_r=(r-a)/d$ we have
+\begin{align}
+ G_J&=-\frac JM K,\qquad h=-\frac da H,\label{eq:aver}\\
+ q(r)&=q_K(r)+q_b(r),\qquad q_b\ge0,\nonumber\\
+ q_K(r)&=\int \frac{m_a A}{\pi a}
+      \frac{\mathbf1_{|s_r|<1}}{\sqrt{1-s_r^2}}\dd d\dd a,
+ &
+ b_g(r)&=\int\frac{m_a B_1}{\pi a}
+          d\sqrt{(1-s_r^2)_+}\dd d\dd a .\label{eq:synthesis}
+\end{align}
+Here $q_b$ is from all non-Kepler vacuum labels. In particular
+$|b_g|\le C q_K$ almost everywhere.
+\end{lem}
+\begin{proof}
+In eccentric anomaly $\alpha$, $r=a-d\cos\alpha$,
+$x=a[(\cos\alpha-e)u+\sqrt{1-e^2}\sin\alpha\,w]$ and
+time probability is $(r/a)\dd\alpha/(2\pi)$.
+Thus $G=S(rU_0)/a$. The identity
+$\int_{-1}^1 s f(a+ds)\dd s/(\pi\sqrt{1-s^2})=d T f'$
+gives $G_d=dT[(rU_0)'']/a=dK/a$ by radial Poisson outside
+$R$. Here $\partial_J d=-aJ/(Md)$. For the dipole,
+$h=-dTW'-(d/a)SW=-(d/a)T(2W+rW')$, using
+\begin{equation}\label{eq:TS}
+ (2+d\partial_d)Tf=Sf .
+\end{equation}
+This follows by integration by parts with $s\sqrt{1-s^2}$.
+Smooth approximation justifies the formulas for the radial
+Sobolev coefficients on compact patches.
+
+Radial tests give $\int q_K\phi\dd r
+=\int(m_a d/a)A S\phi\dd d\dd a$. For a smooth compact vector
+test $k(r)$ in $r>R$ let $Z(r)=r^{-2}\int_0^r yk(y)\dd y$.
+Then $2Z+rZ'=k$. The field pairing with $Z\cdot\theta$ gives
+\begin{equation}\label{eq:pair}
+ \int b_g\cdot k\dd r
+ =\int \big(r^2W'\cdot Z'+2W\cdot Z\big)\dd r
+ =\int \frac{m_a d^2}{a} B_1\cdot Tk\dd d\dd a .
+\end{equation}
+The first equality integrates the cross terms by parts.
+The second uses the minus sign of the inverse Laplacian and
+$\ang{u_i u_j}=\delta_{ij}/3$, canceling the identical angular
+factor on both sides. The test has finite energy with a decaying
+tail, so cutoff is allowed. This proves \eqref{eq:synthesis}
+and the bound by \eqref{eq:law}.
+\end{proof}
+
+\begin{prop}[Saturation]\label{prop:sat}
+The only possible $b_g$ in \eqref{eq:synthesis} satisfying
+\eqref{eq:w} and the positivity bounds in \eqref{eq:law}
+is zero.
+\end{prop}
+\begin{proof}
+On $H\ne0$ we have $K>0$ and
+\begin{equation}\label{eq:B}
+ B_1=-A_d\,H/K .
+\end{equation}
+No sign of $A_d$ is assumed. Define $\zeta=b_g/q$ on positive
+$q$ and zero elsewhere. For $\epsilon>0$ let
+$Z_\epsilon=H/(K+\epsilon)$ and $P_\epsilon=|H|^2/(K+\epsilon)$.
+The vectors $Z_\epsilon$ are uniformly bounded. By \eqref{eq:TS},
+\begin{equation}\label{eq:square}
+ \partial_d(d^2P_\epsilon)=
+ d\left[2 Z_\epsilon\cdot S b_g-
+             |Z_\epsilon|^2 S(q+2\epsilon)\right].
+\end{equation}
+
+For a smooth nonnegative cutoff $\chi(a,d)$ supported away
+from both $d$ endpoints, integration by parts gives
+\begin{align}
+ \int\frac{m_a}{a}\chi d^2 B_1\cdot H\frac{K}{K+\epsilon}
+       \dd d\dd a
+ &=\int\frac{m_a}{a} A\left[
+ \chi\partial_d(d^2 P_\epsilon)+\chi_d d^2 P_\epsilon
+                         \right]\dd d\dd a .\label{eq:ibp}
+\end{align}
+Take all weights cut off above the occupied $a$ range.
+First insert a smooth factor
+$\xi(|H|^2/\eta^2)$ vanishing below one and equal to one
+above four, and use \eqref{eq:B} on its support. On compact
+patches $H$ is $C^1$ in $d$. The extra derivative times
+$P_\epsilon$ is bounded by $C\eta|\partial_d H|/\epsilon$.
+Also $K$ is continuous there by translation and dilation of the
+semicircle kernel in $L^2$, with weak derivative
+$(Sq-2K)/d$ by \eqref{eq:TS}. This is locally $L^2$ since
+$\nn{Sq(\cdot,d)}_2\le\nn q_2$ by translation, with zero
+extension. Thus one-dimensional Sobolev integration by parts
+and cutoff removal are valid. At $H=0$ both sides of
+\eqref{eq:square} vanish almost everywhere.
+
+Take $\chi=\xi_0(d/\lambda)\xi_0((a-R-d)/\lambda)$ on the
+occupied $a$ range, where $\xi_0$ is smooth and
+nondecreasing from zero to one on $[1,2]$. The latter derivative
+contributes a \emph{nonpositive} term. One need not prescribe
+a trace at grazing. The small-$d$ term tends to zero since
+$P_\epsilon\le C K$ and
+$\int d A K\dd d\dd a<\infty$. Indeed $K\le Sq$ and
+\[
+ \int (m_a d/a) A Sq\dd d\dd a=\int q_K q\dd r<\infty .
+\]
+This and integrability of $d A$ dominate the main integrals.
+Here $q\in L^2$ by the velocity box. Send $\lambda\to0$, then
+$\epsilon\to0$. Set $Z=H/K$ where $K>0$ and zero otherwise.
+The right side of \eqref{eq:pair} is bounded absolutely by
+$3d_{\max}\int q_K|k|\dd r$ with $d_{\max}$ any upper bound
+on occupied $d$. Thus we may take $k=b_g$ by density and get
+\begin{align}
+ \int |b_g|^2\dd r
+ &\le\int\frac{m_a d}{a} A
+       \big(2Z\cdot S b_g-|Z|^2 Sq\big)\dd d\dd a \nonumber\\
+ &=\int q_K q|\zeta|^2\dd r
+   -\int\frac{m_a d}{a} A
+          S\big(q|\zeta-Z|^2\big)\dd d\dd a .\label{eq:ineq}
+\end{align}
+Consequently
+\begin{equation}\label{eq:zero}
+ \int q_b q|\zeta|^2\dd r+
+ \int\frac{m_a d}{a} A S(q|\zeta-Z|^2)\dd d\dd a\le0 .
+\end{equation}
+
+If $b_g\ne0$, then by \eqref{eq:pair} there is a positive
+measure of labels with $A>0$ and $H\ne0$. For almost every
+such label, $\zeta$ equals a nonzero constant $c=Z(a,d)$
+almost everywhere for $q\dd r$ on $(a-d,a+d)$.
+For fixed generic $a$ in this projection take a point $d_0$
+of this kind with $A(a,d_0)>0$ in its continuous representative
+on $H\ne0$. This representative exists by \eqref{eq:B}.
+On the connected interval to the right on which $A>0$
+and $H\ne0$, the nested radial intervals contain the initial
+one with positive $q$ measure. Thus the same $c$ works almost
+everywhere and by continuity $H=cK$ there. We have
+$|A_d|\le3A/|c|$. At any larger finite endpoint $K$ stays
+positive by the initial overlap. Consequently $H$ and $A$
+cannot vanish there, the latter by Gronwall. The interval reaches
+$d_+=a-R$ with positive one-sided $A$ and with $K>0$, $H=cK$
+at the endpoint. Here the kernels for $K,H$ extend continuously in
+$L^2$ up to $d_+$ for fixed $a>R$.
+
+This contradicts the boundary term discarded above.
+Retain the negative of the upper-cutoff contribution on the left
+of \eqref{eq:ibp}. For each of the indicated $a$ the limit
+of this nonnegative integral in $d$ is
+$(m_a/a) A(a,d_+-) d_+^2 P_\epsilon(a,d_+)$ by continuity
+from the left. Fatou's lemma first in $\lambda$ and then in
+$\epsilon$ adds a strictly positive term to \eqref{eq:zero}
+since the set of these $a$ has positive measure.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{th:main}]
+The dipole satisfies $(r^2W)'=r b_g$ and vanishes in $r<R$,
+so $W=0$. In the secular equation the average flux in $J$ is
+the frame average of $-\mathsf F\HH_\gamma$.
+This vanishes by orthogonality since the only remaining
+nonspherical terms have even degree at least two. Hence
+$\dt A=0$ on the open Kepler domain. The invariant tests
+of Section~\ref{sec:limit} identify $A$ with the launch mean
+and likewise the spherical part of the other vacuum regions.
+The boundaries have zero phase measure. Proposition~\ref{prop:strong}
+gives \eqref{eq:force}.
+\end{proof}
+
+\section{Two exact screens and their transport cost}\label{sec:construct}
+
+Take four bounded radial intervals with disjoint closures ordered
+outside $R$. In each choose a smooth nonnegative nonzero bump
+$\beta_i(a,d)$ on a compact patch of noncircular ellipses strictly
+inside that interval, possible by taking small positive
+eccentricities. Pair intervals $1,2$ and $3,4$. Set
+\begin{align}
+ S_i&=\beta_i(a,d)\big(1+\alpha_i l_i\cdot u+\sigma_i l_i\cdot w\big),
+ \label{eq:shell}\\
+ l_1&=l_2=(\cos\tau,\sin\tau,0),\qquad l_3=l_4=(1,0,0)\nonumber
+\end{align}
+in reference Kepler coordinates and extend by zero. Take
+$|\alpha_i|+|\sigma_i|<1/2$. The time average of the position
+of an ellipse is $-3d u/2$ by eccentric anomaly. Hence the
+first spatial moment is
+$-\alpha_i l_i\int m_a d^2\beta_i\dd d\dd a/2$.
+Choose nonzero opposite signs of $\alpha_i$ within each pair
+to make the sum zero, shrinking both to satisfy the size
+requirement. Take $\sigma_1\ne0$ and all other $\sigma_i=0$.
+Each mean velocity is zero by integration along closed orbits.
+Spin vanishes by the Haar averages of $n,n u^t,n w^t$.
+The $w$ term integrates to zero in velocity by reversal.
+Each component has only a spherical and a dipolar spatial density.
+By the focus cancellation of Lemma~\ref{lem:core} each gives
+zero field inside its inner radius. Outside the component its
+dipole potential is $-\theta\cdot(\int x S_i\dd z)/r^2$
+by the Newton expansion. Thus the two pair dipole fields have
+disjoint radial supports and each is nonzero between the
+members of its pair.
+
+Let $S_{\rm cl}=\sum_i S_i$ and take a smooth nonnegative function
+$P_b(E)$ positive on all accessible energies below some $E_b<0$
+and zero above it, with $E_b$ strictly higher than all cloud energies.
+Cut it off below $U_*(0)-1$. Put
+\begin{equation}\label{eq:profile}
+ f_\delta=\mu^{-1/2} f_*(x,v/\sqrt\mu)
+            +\delta S_{\rm cl}+\delta^2 P_b(E),\qquad
+ \mu=1-\frac{\delta\int S_{\rm cl}\dd z+\delta^2\int P_b(E)\dd z}{M}.
+\end{equation}
+The first term has mass $\mu M$ and is stationary in
+$\mu U_*$. For small $\delta$, $0<\mu<1$ and the positive set
+is exactly $E<E_b$. Its velocity fibers are balls and the zero
+section over the spatial ball is connected. This verifies
+connectedness in phase space. The first moments, spin and mass
+have the advertised values. The box is fixed. The first term
+converges in $C^1$ by uniform continuity of the first derivatives
+including at the surface and differs by $O(\delta)$ in supremum.
+Its vacuum part vanishes. The perturbation therefore obeys
+\eqref{eq:tube}. The spatial field energy is constant
+by orthogonality to the monopole and disjointness of the two
+dipoles. The kinetic energy and every integrable height Casimir
+are also constant by independent rotations on the disjoint
+radial regions, where the remaining terms are spherical.
+
+Inside the star the clouds exert zero force and the bridge
+contributes $O(\delta^2)$. Each $S_i$ is transported by the
+reference at frozen $\tau$, so its time derivative and force
+correction in \eqref{eq:err}, including its prefactor, are
+$O(\delta^2)$. The bridge obeys the same bound. Thus
+$\nn{\res_\delta}_\infty\le C\delta^2$.
+The weak vacuum variation is $S_{\rm cl}$ with a nonzero
+dipole field. Theorem~\ref{th:main} excludes
+\eqref{eq:err} for this variation on any fixed interval of
+positive length, including along subsequences. In particular
+the integrated absolute defect on a period is bounded below by
+$c\delta^2$. This gives no shadowing time.
+
+\paragraph{Fitting the fields.}
+Suppose two distributions are centered, have mass $M$, and
+have support in the box and bounded density $L^2$ norm.
+For shifts smaller than four times the spatial box radius,
+test the difference of densities with the three coordinate
+functions cut off to agree on the union of both supports.
+Poisson's equation bounds $M$ times the length of the shift
+by $C$ times the shifted force distance in $L^2$, uniformly
+in the rotation. Undoing the shift in the force costs at most
+a constant times this distance since its derivative is bounded
+in $L^2$ by the density norm. For larger shifts a test equal
+to one on the first ball and zero outside twice the radius
+gives a fixed positive lower bound. Thus a small centered lower
+bound uniform over rotations survives both fits up to a fixed
+factor.
+
+For \eqref{eq:profile} a centered comparison sees the sum
+of two squared dipole differences, each equal to a strictly
+positive constant times $\delta^2$ times the squared distance
+of the corresponding unit vectors after rotation. This follows
+by radial separation, linearity in the vector, and rotational
+invariance. The dot product of the two unit vectors changes
+by a fixed amount between small windows around $0$ and $\pi/2$.
+Its difference is bounded by the sum of the two vector distances.
+The shift estimate proves the fitted gap of Theorem~\ref{th:examples}.
+
+\section{An observable made by the true transport}\label{sec:signal}
+
+Use \eqref{eq:profile} at time zero as launch. Assume
+\eqref{eq:tube} for its actual classical evolution.
+Here there is \emph{no} angular assumption on the later weak limit.
+Take a subsequence as in Section~\ref{sec:limit}. The launch
+trace in the vacuum is exactly $S_{\rm cl}(0)$. In particular
+it is supported on compact regular Kepler patches. We show that
+an exterior spatial observation has a first derivative in the
+limiting slow equation even with unknown fast motion of the core.
+
+Take a trace-free symmetric matrix $Q$ and
+$\Phi_j(x)=\chi_j(r)\theta^t Q\theta$, $j=2,3$. Both cutoffs
+are smooth, supported away from the closed star, and equal
+$r^{-j}$ on neighborhoods of all four intervals. Choose
+$0\le b\le1$ a smooth function of $a,J$ compactly supported
+in regular Kepler patches, identically one near all the launch
+clouds and with all its selected ellipses inside these
+neighborhoods. Then
+\begin{equation}\label{eq:probe}
+ b\,\Pi\Phi_j=b\,c_j(a)J^{-p_j} n^t Q n,\qquad
+ (p_2,c_2)=(1,-\pi/P_r),\quad (p_3,c_3)=(3,-\pi M/P_r).
+\end{equation}
+Indeed true anomaly cancels the inverse square. One further
+inverse radius adds $M(1+e\cos\nu)/J^2$ and the cosine term
+has zero integral against the quadratic. Choose the
+transition of $b$ where the launch cloud vanishes.
+
+\paragraph{The error from truncating in phase.}
+For compact invariant tests $\psi$ in the regular exterior the
+right side of \eqref{eq:test} can be split into the vacuum and
+core fields. As $\tau\downarrow0$, the vacuum part converges
+to its launch value by weak continuity and compactness of the
+Newton force. For the core part the field on the test patch
+lies in a relatively compact set of smooth fields by the box,
+separation and the $L^2$ bound. Consequently $g^{\rm v}$ there
+can be replaced in this pairing by its launch up to $o(1)$,
+uniformly over those fields. In particular the derivative for
+the test $b$ is $o(1)$ since its derivatives vanish on the
+launch. All derivative limits in this argument are essential limits.
+
+Choose a smooth energy cutoff $0\le\psi_0\le1$ in $E>e_c$
+equal to one on the energies of $b$ and of all observations
+$\Phi_j$ within the box. This is possible since their spatial
+supports have positive distance from the star. Conservation
+of the vacuum energy marginal gives
+\[
+ 0\le\int (\psi_0-b)g^{\rm v}(\tau)\dd z=o(\tau),
+\]
+as it is zero initially. Thus the $\Phi_j$ moment differs
+from the $b\,\Pi\Phi_j$ moment by $o(\tau)$ by positivity
+and invariance. This controls extra vacuum labels that
+might reach the observation.
+
+\paragraph{Which core fields enter the derivative?}
+In pairing the launch with the bracket of a test from
+\eqref{eq:probe} and a core potential, only degrees zero through
+three can enter. Indeed the test has degree two and the launch
+has degrees zero and one. A spherical term commutes with the
+test and a core dipole has zero average. For degree two the
+launch's inversion-odd terms do not contribute, and the
+bracket against the spherical law vanishes after integration
+since both the test and the averaged core quadrupole are
+independent of $\gamma$ and the angular bracket has zero mean.
+
+The odd degree three of the core tends to zero in exterior
+field energy as $\tau\downarrow0$. Indeed the argument of
+Lemma~\ref{lem:core} gives the same left side for the
+\emph{total} degree three with right side
+$-4\pi r^2\rho^{\rm v}_3$ from the vacuum density.
+Its form controls the full degree-three energy. It
+controls $\int |Y|^2\dd r$ by the excess angular coefficient,
+and the subtracted potential term is bounded by a constant
+times that integral. The vacuum field of degree three tends to
+zero in energy by compactness, weak continuity and the launch
+law. The right side in the form pairing is therefore $o(1)$
+in the energy dual norm by Poisson's equation. Testing with
+the solution shows its energy tends to zero. Subtract the vacuum
+field to obtain the assertion for the core. This justifies
+taking the derivative using just the vacuum launch field.
+
+\paragraph{The two different derivatives.}
+For \eqref{eq:probe} only $D_1\cdot w$ of the launch contributes
+to the dipole bracket in \eqref{eq:motion}, by velocity reversal, which fixes $u$ and negates $n,w$. At
+fixed labels and with $p_j=p$ temporarily, the relevant average is
+\begin{equation}\label{eq:haar}
+ \ang{(D_1\cdot w)
+ [p(h\cdot w)n^tQn+2(h\cdot n)w^tQn]}
+      =\frac{3-p}{15}D_1^t Q h .
+\end{equation}
+Indeed at fixed $n$, $\ang{ww^t\mid n}=(I_3-nn^t)/2$.
+Use $\ang{nn^t}=I_3/3$ and
+$\ang{(n^tQn)nn^t}=2Q/15$, by rotation invariance and the
+fourth moment of a uniform coordinate on $[-1,1]$.
+Thus the derivative of the untruncated limiting moment is
+\begin{equation}\label{eq:signal}
+ \int m_a d\, c_j(a) J^{-p_j-1}
+          \frac{3-p_j}{15} D_1^t Q h\dd d\dd a
+ \qquad\text{at the launch}.
+\end{equation}
+It is zero for $j=3$. For $j=2$, $D_1$ is supported on the
+first patch. There $B_1=\alpha_1\beta_1 l_1$ and
+$D_1=\sigma_1\beta_1 l_1$. The other three components contribute
+no dipole potential there. Formula \eqref{eq:synthesis} for
+the first patch gives a vector of strict sign along $l_1$ on
+the interior of each occupied radial interval since nearby labels
+overlap. By \eqref{eq:aver} $h$ has the opposite strict sign on
+that patch. Taking $Q=l_1l_1^t-I_3/3$ at launch makes
+\eqref{eq:signal} nonzero. This defines the asserted matrix $P$
+by duality on trace-free matrices.
+
+\begin{proof}[Completion of Theorem~\ref{th:examples}]
+Every subsequential limit has the same first-order expansion
+for these moments. The expansion is uniform over the limits
+for fixed box and size bound. Indeed \eqref{eq:test} gives
+a common Lipschitz bound for each fixed $C^1$ invariant test.
+Approximation by finitely many invariant tests gives a common
+modulus at zero on any compact family of phase $L^2$ tests
+after applying $\Pi$. This suffices for the core pairing and
+compact force convergence above, by finite nets or finite rank
+approximation. The degree-three estimate has a fixed constant.
+Thus the $o(1)$ errors in the derivative and the $o(\tau)$
+truncation error are uniform. The moments vanish at launch.
+At each fixed $s$, pass to a subsequence attaining the limsup
+and integrate the limiting expansion. This proves \eqref{eq:der}.
+A time in the interval therefore has matrix norm at least
+$c s\delta$ for $j=2$. The launch has zero quadrupole under
+every rotation. Each matrix component is bounded on differences
+by the force distance by testing Poisson with $\Phi_2$.
+Exact evolution preserves mass and momentum and hence the zero
+center by integration of the equation and antisymmetry of the
+Newton force. The translation estimate of Section~\ref{sec:construct}
+completes the proof.
+\end{proof}
+
+\section{What remains open}
+The profiles give exact interior and exterior shielding of their
+dipoles at each phase. They fail transport at the order that drives
+the secular dynamics. The obstruction concerns persistence of an
+angular restriction in the weak limit. A higher-degree phase
+component invisible to the density may enter the low moment
+equations. A concentrated family unbounded after division by
+$\delta$ in phase $L^2$ can also leave the argument.
+The exact spatial signal assumes the size and confinement bound
+on a finite interval. Its two limits cannot be interchanged to
+produce late observations on one fixed orbit. Neither a recurrent
+classical orbit in the common box nor convergence on an open set
+is proved.
+
+\begin{thebibliography}{9}
+\bibitem{Tremaine} S. Tremaine,
+\href{https://arxiv.org/abs/astro-ph/0412311}{Secular stability
+and instability in stellar systems surrounding massive objects},
+arXiv:astro-ph/0412311.
+\bibitem{PPS} E. V. Polyachenko, V. L. Polyachenko and I. G. Shukhman,
+\href{https://arxiv.org/abs/0710.1193}{Effect of angular momentum
+distribution on gravitational loss-cone instability in stellar
+clusters around massive BH}, arXiv:0710.1193.
+\bibitem{ST} S. Sridhar and J. R. Touma,
+\href{https://arxiv.org/abs/1509.02397}{Stellar dynamics around
+a massive black hole I. Secular collisionless theory},
+arXiv:1509.02397.
+\bibitem{phase} Project draft, \emph{Instability is open and dense
+among compact spherical equilibria of the gravitational
+Vlasov--Poisson system}, Phase 2, section on dipole modes.
+\bibitem{four} Project draft, \emph{Time-periodic shells around
+a star in the gravitational Vlasov--Poisson system}, Phase 2.
+\bibitem{planes} Project draft 19A, \emph{A periodic change of
+shape in orbital-plane transport}, December 2026.
+\bibitem{cross} Project draft 21A, \emph{A rotating quadrupole
+and a stationary shell}, December 2026.
+\end{thebibliography}
+\end{document}

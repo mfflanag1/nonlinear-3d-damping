@@ -1,0 +1,87 @@
+\subsection{An exact formula for the overtone coefficients}
+\begin{proposition}\label{closedcoeff}
+The ordered path constants in \eqref{leadingM} are
+\[
+ C_n=\frac{\binom{2n}{n-1}}{2^{n+1}(2n+2)!},\qquad n\ge1 .
+\]
+\end{proposition}
+\begin{proof}
+Write $N=n+1$ and eliminate $v_1$ by the delta constraint.
+The other variables $x_i=v_{i+1}$ decrease from $x_1$ to $x_N$,
+with $\sum x_i\le1$. Substitution gives
+\[
+ -D_{i+1}=(i-1)x_i+\sum_{h>i}x_h=\sum_{h\ne i}\min(x_i,x_h).
+\]
+The product is symmetric and homogeneous of degree $N$. Undo
+ordering and integrate over the total size by writing
+$e^{-\sum x_i}=\int_{\sum x_i}^\infty e^{-s}\,ds$.
+With $k(x,y)=\min(x,y)$, this gives
+\[
+ (2N)!\, C_{N-1}
+ =\frac1{N!}\int_{\mathbb R_+^N}
+     \prod_{i=1}^N\left(\sum_{h\ne i} k(x_i,x_h)\right)
+               \prod_{i=1}^N e^{-x_i}\,dx_i .
+\]
+Let $F(z)$ have these numbers as coefficients of $z^N$ for $N\ge2$,
+with constant term one and linear term zero. We work coefficientwise
+in formal series. Every fixed integral below is absolutely convergent
+by polynomial growth and the exponential densities.
+
+In the product each vertex chooses one other vertex. Following
+the arrows in any component gives one directed cycle of length
+at least two, with rooted trees feeding its vertices.
+Let $T(x)$ count the trees including their root with its position
+density, omitting the outgoing arrow at the root. Put
+$S(x)=\int_0^\infty k(x,y)T(y)\,dy$. The children form an
+unordered collection of trees, each with one edge to the root.
+Thus $T(x)=z e^{-x}\exp S(x)$. With
+\[
+ L_m=\int_{\mathbb R_+^m}\prod_{i=1}^m
+      k(x_i,x_{i+1})T(x_i)\,dx_i,\qquad x_{m+1}=x_1,
+\]
+we have $F=\exp(\sum_{m\ge2}L_m/m)$.
+Indeed, after division by the factorial of the total number of
+labels, assignments of disjoint labels to ordered parts give the
+product of the corresponding series by the multinomial formula.
+Unordering $q$ children or components divides by $q!$, and
+forgetting the first vertex of a directed $m$-cycle divides by $m$.
+This proves both recursions.
+
+Take the formal solution $a$ with zero constant term of
+$z=2a/(1+a)^2$. Then
+\[
+ S(x)=2\log\frac{1+a}{1+a e^{-x}},\qquad
+ T(x)=\frac{2a e^{-x}}{(1+a e^{-x})^2}.
+\]
+Indeed $S''=-T$, $S(0)=0$, $S'(\infty)=0$ give the integral
+formula for $S$, and the recursion uniquely fixes the coefficients.
+In particular $L_1=S(\infty)=2\log(1+a)$.
+
+For completeness evaluate $D=\exp(-\sum_{m\ge1}L_m/m)$ directly.
+Including one-cycles, expand permutations by cycles. Their signs
+with the factor $(-1)^q$ for $q$ vertices are $(-1)$ per cycle,
+so
+\[
+ D=\sum_{q\ge0}\frac{(-1)^q}{q!}
+     \int \det[k(x_i,x_j)]_{i,j=1}^q \prod_{i=1}^q T(x_i)\,dx_i .
+\]
+Order the variables increasingly. The determinant is
+$\prod_{i=1}^q(x_i-x_{i-1})$, $x_0=0$, by successive row
+differences starting with the last row, and the factorial cancels.
+Replacing $x_0=0$ by $x_0=x$ in this ordered integral and
+restricting $x_1>x$ gives a function $D(x)$ with $D(0)=D$.
+Taking out the first variable shows
+\[
+ D(x)=1-\int_x^\infty(y-x)T(y)D(y)\,dy .
+\]
+Its unique formal solution is $(1-a e^{-x})/(1+a e^{-x})$,
+as follows from $D''=-TD$, $D(\infty)=1$, $D'(\infty)=0$.
+Consequently
+\[
+ F=\frac{e^{-L_1}}{D(0)}=\frac1{1-a^2}
+    =\frac{(1-2z)^{-1/2}+2+(1-2z)^{1/2}}4 .
+\]
+The binomial theorem gives $[z^N]F=2^{-N}\binom{2N-2}{N-2}$
+for $N\ge2$, as claimed.
+\end{proof}
+

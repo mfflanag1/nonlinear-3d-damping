@@ -1,0 +1,1062 @@
+\newcommand{\DoNotLoadEpstopdf}{}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\pdfinfoomitdate=1
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1.03in,headheight=14pt,headsep=17pt,footskip=29pt]{geometry}
+\usepackage{xcolor,fancyhdr,enumitem,booktabs}
+\definecolor{sea}{HTML}{155466}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,
+pdftitle={The first additional resonance of an exterior Vlasov shell},
+pdfauthor={Exterior shell project}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea} Exterior Vlasov shells}
+\fancyhead[R]{\sffamily\small\color{sea} Integrability and the first additional resonance}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlist{itemsep=3pt,topsep=4pt,parsep=1pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\,d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\dist}{\operatorname{dist}}
+\DeclareMathOperator{\osc}{osc}
+\allowdisplaybreaks[2]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{sea} EXTERIOR SHELL PROJECT\hfill RESEARCH DRAFT V2 \quad 18 DECEMBER 2026}
+\par\vspace{7pt}\hrule\vspace{13pt}
+\noindent{\LARGE\bfseries The first additional resonance of an exterior Vlasov shell\par}
+\vspace{7pt}
+\noindent{\large Local changes of variables and an obstruction on a single transition\par}
+\begin{abstract}
+We prove two restricted nonexistence results for a small spherical shell outside a static star. First, local area-preserving motions common to an interval of angular momenta force stationarity. This works patch by patch, even for overlapping transported components. Second, for each fixed integer \(K\ge2\) we construct a connected interval of active energies whose first additional resonance occurs at temporal index \(K\). There is a simple linear mode. The order \(K\) field forced by Poisson violates the transport condition on the orbit of frequency \(K/(K-1)\). A weighted identity on ordered level curves excludes exact periodic motion in a specified force neighborhood for rearrangements with essential disc boundaries. It allows singular continuous dependence on the area label. The distributions can have inverse-logarithmic slopes. The estimate has no lower cutoff on the amplitude of a candidate solution. One period, box and angular momentum bump work for all fixed orders, with order-dependent upper energy edges. The order is fixed before the small parameter tends to zero. We also treat smallness in a prescribed concave non-Dini modulus along a sequence. The unrestricted \(C^1\) question remains open.
+\end{abstract}
+
+\section{Problem and scope}
+For the attractive Vlasov--Poisson system let the central star be stationary, spherical and supported in \(r\le R_0\), of mass \(M>0\). The nonnegative spherical shell \(S\) has a fixed compact box \(R_0<r_1\le r\le r_2,\ |v|\le V_*\). Its physical \(C^1_{x,v}\) norm includes the zero extension. With \(r=|x|,\ p=x\cdot v/r,\ L=|x\times v|\), the equations on the shell are
+\begin{equation}\label{physical}
+\begin{gathered}
+ S_t+pS_r+(L^2/r^3-F)S_p=0,\qquad F=M/r^2+\cM S,\\
+ \cM S(r)=\frac{8\pi^2}{r^2}\int_{r_-}^r\int_{\R}\int_0^\infty S(x,p,L)L\dd L\,dp\,dx .
+\end{gathered}
+\end{equation}
+We use a buffered exterior interval \([r_-,r_+]\). The star feels zero additional force. Time averages are denoted by a bar. Write \(a_F=\norm{F-\bar F}_\infty\), \(\eps=\sup_t\norm S_{C^1_{x,v}}\).
+
+Earlier project work gives Lipschitz examples and a small Dini norm exclusion, as summarized in \cite{D}. Small \(C^1\) norm alone allows large Dini integrals, even along a sequence of smooth functions. The approximate construction in \cite[Theorem 2]{D} uses a lower detuning \(w\) and usually an upper energy width \(\sqrt w\). At any fixed truncation order, that choice moves all additional poles out of the calculation. The obstruction in \cite[Proposition 8]{I} uses a second transition. We ask what happens when the first additional pole sits \emph{inside one connected transition}.
+
+Section~\ref{common} treats an exact integrability ansatz without a choice of transition. Sections~\ref{family}--\ref{moduli} give the single-transition result. In particular we will distinguish the following quantifiers.
+\begin{itemize}
+\item For every fixed \(K\) there are data for which the first additional pole is at \(K\), and the obstruction holds for all sufficiently small \(w\) for those data.
+\item We have no uniform theorem when the index grows with \(1/w\). In particular our proof does not apply directly to the sequence with upper width \(\sqrt w\).
+\end{itemize}
+The main statements are Theorems~\ref{local} and~\ref{main} and Corollary~\ref{thin}. The weighted identity is \eqref{skew}--\eqref{coercive}. No numerical estimates enter a proof.
+
+\paragraph{Notation by argument.}
+The shell variables \(r,p,L\) have the same meaning throughout.
+The following symbols are local to the indicated arguments.
+\begin{center}
+\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}p{.21\linewidth}p{.75\linewidth}@{}}
+\toprule
+Location & Notation\\
+\midrule
+Theorem~\ref{local} & \(X,D\) are transport fields, \(A,B\) the common velocity, \(\lambda=L^2\), \(\beta(t)\) a coefficient, \(D_0,J_0\) the radial mass and current per unit radius.\\
+Proposition~\ref{hyp} & \(P_{t,L}\) is the period map, \(\lambda\) its returning iterate's expanding multiplier after squaring, \(g,h\) the nonlinear remainders.\\
+Sections~\ref{family}--\ref{operatorsec} & \(\beta(L)\) is a moment, \(A_m\) a crossing functional, \(D_j\) a Kepler operator with \(D_0=0\), \(\lambda,\lambda_w\) leading eigenvalues, \(e_0,e\) corresponding unit fields. In logarithms \(e\) is Euler's number.\\
+Sections~\ref{finite}--\ref{hardy} & \(g\) shifts the angle via its derivative, \(P=a^KH_K\), \(X(J)=J+v\), \(B\) measures the field error and \(D,D_*\) include the forcing. The letter \(\sigma\) denotes a Taylor parameter or a bound for a displacement.\\
+Section~\ref{recover} & \(h\) is a deletion width, \(J_0\) a Fourier cutoff, \(g(L)\) a mode coefficient, \(X\) a cutoff in \(s/w\), \(\sigma\) a subsequential limit of \(\kappa\ell_w\).\\
+Sections~\ref{nonzero}--\ref{moduli} & \(A,B\) denote inner turns, \(h=B-A\), \(D(t,h)\) a smooth factor, \(J_0\) an implicit label and \(\sigma\) a distance in a modulus of continuity.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Local motions shared by angular momenta}\label{common}
+A time-dependent change of radial coordinates independent of \(L\) is a natural candidate for constructing an integrable band. Related global transformed-equilibrium questions arise for the Kurth model \cite{Ku,KO}. Here we allow arbitrary local area-preserving changes, with no initial equilibrium ansatz or conditional reflection hypothesis.
+
+\begin{theorem}[Common local motion]\label{local}
+Let a classical shell be a finite sum of nonnegative \(C^1\) populations \(S_i\), each transported by \eqref{physical} in the total field. Assume the total shell is sufficiently small in \(C^1\). At every point with \(L>0\) and \(\nabla_{r,p} S_i\ne0\), suppose on a neighborhood there exist \(C^1\) functions \(A,B\) of \(t,r,p\) alone such that
+\begin{equation}\label{motion}
+ A_r+B_p=0,\qquad (\partial_t+A\partial_r+B\partial_p)S_i=0 .
+\end{equation}
+The neighborhood is open also in \(L\). Each population and each patch can have its own functions. Then every population is stationary. There is no periodicity requirement.
+\end{theorem}
+For example a \(C^2\) family of local radial symplectic maps independent of \(L\), carrying a fixed law in the moving coordinates, gives \eqref{motion} by its Eulerian velocity. An \(L\)-dependent first integral need not have this property.
+
+\begin{proof}
+Use \(X=\partial_t+A\partial_r+B\partial_p\), \(D=\partial_t+p\partial_r+(\lambda/r^3-F)\partial_p\) with \(\lambda=L^2\), and \(Y=D-X\). Both \(Y\) and \([X,D]\) are radial phase vectors annihilating \(S_i\). For the bracket, take the commutator of the two local flows for a small time \(h\). It preserves \(S_i\), and its displacement divided by \(h^2\) tends to the bracket up to sign, by the first-order expansions of the vector fields. This only differentiates \(S_i\) once. Thus \(\det(Y,[X,D])=0\) on a smaller product patch. The bracket components are
+\[
+ B-A_t-pA_r-(\lambda/r^3-F)A_p,\qquad
+ -F_t-AF_r-3A\lambda/r^4-B_t-pB_r-(\lambda/r^3-F)B_p .
+\]
+The coefficient of \(\lambda^2\) in the determinant is \(A_p/r^6\). Since the polynomial vanishes on an interval, \(A=A(t,r)\) and \(B=-A_r p+b(t,r)\). The coefficient of \(\lambda\), multiplied by \(r^3\), now gives
+\[
+ (p-A)(A_r-3A/r)+2A_r p-b+A_t=0 .
+\]
+Consequently \(A=\alpha(t)r,\ B=-\alpha p+\beta(t)r,\ \beta=\dot\alpha+2\alpha^2\). The coefficients are \(C^1\) by evaluation at fixed phase points. The first bracket component is \(-2\alpha(p-A)\), whence \([X,D]=-2\alpha Y\) by continuity across \(p=A\). The second component yields
+\begin{equation}\label{fieldid}
+ F_t+\alpha(3F+rF_r)=-(\dot\beta+2\alpha\beta)r .
+\end{equation}
+
+Both \(F/r\) and \((3F+rF_r)/r\) decrease strictly in \(r\), since each equals \(M/r^3\) plus a \(C^1_r\) error of size \(O(\eps)\) by \eqref{physical}. Subtracting \eqref{fieldid} on overlapping \(t,r\) patches proves uniqueness of \(\alpha\) there, and hence of \(\beta\). These patches cover the occupied radii. Indeed nonzero compact momentum profiles have a point of nonzero \(p\)-derivative, and one can take \(L>0\). At fixed time there is one constant \(\alpha\) on each connected component of occupied radii. On that component \(Y S_i=0\) holds for every \(p\in\R,\ L>0\), including critical points by vanishing radial gradient.
+
+For clarity, integrate the divergence-free radial vector \(Y\) against all populations. Set \(D_0=8\pi^2\int S L\dd L\,dp\) and \(J_0=8\pi^2\int p S L\dd L\,dp\). We obtain \(\partial_r(J_0-\alpha rD_0)=0\). The constant is zero at a vacuum endpoint. This flux argument allows different populations, disconnected velocity sections and asymmetric local laws. Physical continuity gives \(F_t=-J_0/r^2=-\alpha r(F_r+2F/r)\). In \eqref{fieldid} this implies \(\alpha F/r\) is spatially constant locally. Strict decrease forces \(\alpha=0\) on the open occupied region, hence also \(\beta=0\). Equation \eqref{motion} gives stationarity on regular patches. At all other points use \eqref{physical} and continuity.
+\end{proof}
+
+\paragraph{What a dense set would have to mean.}
+For a \(T\)-periodic classical shell let \(P_{t,L}\) be the radial map from time \(t\) to \(t+T\). Periodicity and transport give \(S(t,P_{t,L}x,L)=S(t,x,L)\). Differentiation at \(P_{t,L}^q x=x\) gives
+\[
+ ((D P_{t,L}^q)^t-\Id)\nabla_{r,p}S(t,x,L)=0 .
+\]
+Its determinant-one property makes trace two necessary at a regular point. If points with trace different from two for their returning iterate, or flat open pieces, are dense throughout a proposed transition in phase space, continuity kills its gradient. More specifically, in a band of nested invariant graphs with a homeomorphic level parametrization, flattening open gaps dense in the label interval kills the radial gradient on the entire band by the same argument. A dense set of rational \emph{numbers} gives neither density assertion. The prescribed source in \cite[Proposition 12]{I} illustrates how all rational identities can hold under a nonstatic field. The flux step above uses the entire transported source.
+
+\begin{proposition}[A necessary singularity at a hyperbolic point]\label{hyp}
+Let \(S\) be a classical \(T\)-periodic shell, with \(T=2\pi\) in the normalized time units of Section~\ref{family}. At fixed time and \(L>0\) write \(f=S(t,\cdot,\cdot,L)\), and let \(c>0\). Suppose the area of the value strip satisfies
+\begin{equation}\label{density}
+              |\{|f-c|<\delta\}|\le C_c\delta\qquad(0<\delta\ll1).
+\end{equation}
+Then the level \(f=c\) contains no hyperbolic periodic point. More generally it contains no compact connected set of positive diameter with pairwise disjoint forward images under any one returning iterate. This conclusion applies also at points of zero phase gradient.
+\end{proposition}
+\begin{proof}
+For such a connected set \(E\), the open \(\delta\)-neighborhood lies in the value strip of width \(C\delta\) by the Lipschitz bound on \(f\). It has area at least \(2\delta\operatorname{diam}(E)\), by projecting onto the line through a diameter pair and slicing perpendicularly. For any finite number of disjoint images of \(E\), take \(\delta\) sufficiently small to keep these neighborhoods disjoint. A phase area preserving iterate maps them into the same strip with area unchanged. This contradicts \eqref{density} by taking sufficiently many images.
+
+For any finite list of iterates the argument only uses the flow on a neighborhood of the confined positive orbit set. For clarity, a hyperbolic point supplies such a set. Square the returning iterate to have positive multipliers \(\mu,\lambda\) with \(0<\mu<1<\lambda\). In local linear coordinates the map is \((x,y)\mapsto(\mu x+g(x,y),\lambda y+h(x,y))\), where the remainders vanish at zero and have arbitrarily small Lipschitz constant on a small square. For small \(x_0=a\), solve for a sequence converging to zero by the contraction
+\[
+ x_n=\mu^n a+\sum_{j<n,\ j\ge0}\mu^{n-1-j}g(x_j,y_j),
+ \qquad
+ y_n=-\sum_{j\ge n}\lambda^{n-1-j}h(x_j,y_j).
+\]
+On the closed small sup ball of null sequences the sums preserve convergence to zero, and the geometric bounds give contraction and invariance for \(|a|\) at most half the radius. Uniqueness gives a graph \(y_0(a)\) of small Lipschitz constant by comparison of the fixed points. The graph maps to itself locally by shifting the sequence. Its positive \(x\)-coordinate map is strictly increasing and strictly contracting toward zero, by the remainder bounds. A closed interval strictly between \(a>0\) and its image therefore gives disjoint iterated arcs. The level value on them is \(c\) by continuity and invariance.
+\end{proof}
+
+In particular, rearrangements preserving phase area at each \(L\) of a strictly decreasing energy law with nonzero slope at the tested energy satisfy \eqref{density} there by the area formula. This gives an obstruction to placing a hyperbolic orbit even at an isolated critical point of a rearranged law. The argument does not exclude an isolated elliptic extremum or a plateau value with an atom. A general \(C^1\) law need not obey \eqref{density} at every interior value.
+
+\section{A single active interval}\label{family}
+Choose the period so that the Kepler semimajor axis at frequency \(2\pi/T\) is sufficiently far outside the star. Use units of time \(T/(2\pi)\), length \((M(T/(2\pi))^2)^{1/3}\) and mass \(M\). Thus \(M=1,\ T=2\pi\). Fix an integer \(K\ge2\). Define
+\begin{equation}\label{aperture}
+ \xi=\frac K{K-1},\qquad
+ \xi<(1+2\Delta)^{3/2}<\frac{K-1}{K-2},
+\end{equation}
+where the last bound is infinite for \(K=2\). Choose \((1+2\Delta)^{3/2}\) irrational. The number \(\Delta\) is fixed and can be chosen arbitrarily close to the lower threshold from above. Take a compact interval \(\Lambda\) of positive momenta with
+\(\max\Lambda<(1+2\Delta)^{-1/2}\).
+All Kepler orbits of energies \(-1/2-s,\ 0\le s\le\Delta\) here are noncircular. Take the box and buffers to contain their closed energy discs with room to spare. The choices of \(\Lambda,\Delta\) will be refined in Section~\ref{nonzero}.
+
+\subsection{Slopes and the static chart}
+Put \(\ell_w=\log(1/w)\), \(H_j=w^{-2(j-1)}\). Our basic choice is \(W_w(s,L)=b_w(s)\beta(L)\), with a smooth bump \(\beta\) positive throughout the interior of \(\Lambda\) and zero outside. For \(0<w\ll\Delta\) take
+\begin{equation}\label{cusp}
+ b_w(s)=\chi(s/w)\tau(s)
+  \left(1-\frac{\zeta((s-4w)/w)}{2\log(e w/|s-4w|)}\right).
+\end{equation}
+The smooth function \(\chi\) vanishes up to 1, is positive above 1 and equals one from 2 on. The smooth function \(\tau\) equals one near zero, is positive below \(\Delta\) on the positive axis and vanishes from \(\Delta\) on. The smooth bump \(\zeta\) is supported inside \((-1,1)\) and equals one near zero. All cutoffs take values in \([0,1]\). Set the fraction to zero at its center and outside its bump. Deleting the fraction gives a smooth option.
+
+To allow changes of the weights we use only the following assumptions on \(W=W_w\).
+\begin{enumerate}[label=(\roman*)]
+\item It is continuous, zero outside \([w,\Delta]\times\Lambda\), nonnegative with strictly increasing primitive on \([w,\Delta]\) at each interior \(L\), smooth in \(L\) at fixed \(s\) with all these derivatives continuous and uniformly bounded. Also \(W\le C\min(1,(s-w)/w,\Delta-s)\) on the rectangle.
+\item With \(\beta>0\) in the interior and \(\gamma\ge0\), assume uniform convergence in \(L\)
+\begin{equation}\label{moments}
+ \ell_w^{-1}\int_w^\Delta W(s,L)\frac{\dd s}{s}\longrightarrow\beta(L),\qquad
+ H_K^{-1}\int_w^\Delta W(s,L)\frac{\dd s}{s^{2K-1}}\longrightarrow\gamma(L).
+\end{equation}
+\end{enumerate}
+In \eqref{cusp}, \(\gamma\) is a positive constant times \(\beta\) by setting \(s=wx\) in the second integral and using domination by \(x^{1-2K}\). Positive sums of overlapping layers are admissible when their total weight satisfies these conditions.
+
+For a static shell field \(Y\) let \(U_Y' =1/r^2+Y\) with the same potential convention at \(r_+\) for all \(Y\), and \(E=p^2/2+L^2/(2r^2)+U_Y(r)\). At zero shell use \(U_0=-1/r\). Write \(y=\Omega_Y(E,L)\) for the radial frequency, \(c_Y(L)\) for the energy at \(y=1\), and \(s=c_Y(L)-E\). Define
+\begin{equation}\label{static}
+ S_*=\kappa\int_{-\infty}^{s} W(x,L)\dd x,\qquad Y=\cM S_* .
+\end{equation}
+The law is used on the filled bound discs and extended by zero off them, also for \(L\notin\Lambda\). Through Section~\ref{approx}, \(\kappa\ell_w\) stays in a compact positive interval. The subscript \(*\) in this formula refers to the equilibrium shell alone.
+
+\begin{lemma}\label{equil}
+For sufficiently small \(w\), \eqref{static} has a solution with \(\norm{Y}_{C^j}\le C_j\kappa\) for every fixed \(j\). It depends continuously on \(\kappa\) for fixed \(w,W\) in these norms. On an enlarged transition tube, with constants uniform in \(w\),
+\[
+ -y_E\ge c>0,\qquad s_L|_{r,p}\le-c<0,\qquad
+ y-1=s(d+O(\kappa+s)),\qquad d=3 .
+\]
+The last formula is used near zero, and \(y-1\asymp s\) on the full positive tube.
+\end{lemma}
+\begin{proof}
+The Kepler frequency is \((-2E)^{3/2}\). On our compact noncircular set, start at the inner simple turn, and measure the return through \(p=0\) with positive acceleration after one revolution. Both scalar equations are transverse. The implicit function theorem and the ODE on bounded times give uniform \(C^j\) bounds on \(y,c_Y\) for bounded \(C^j\) fields near zero in \(C^1\), \(j\ge1\). Comparison of root positions and of the flows gives \(\norm{c_Y-c_{\widetilde Y}}_\infty\le C\norm{Y-\widetilde Y}_\infty\). Comparison including first derivatives with the smooth Kepler flow gives the first two strict inequalities, using \(c_0'=0\). The effective well has only one minimum there and on the filled discs, by strict increase of \(r+r^3Y\).
+
+Write \(B_w(s,L)=\int_{-\infty}^s W(x,L)\dd x\).
+On a closed ball of sufficiently small fixed radius in \(C^{1,1}\)
+the energies of the upper discs stay negative and all the discs
+fit in a common compact part of the buffer. Choose a common
+momentum cutoff \(p_*>0\) larger than the maximal \(|p|\) there.
+Use the same rectangle \(\mathcal D=[-p_*,p_*]\times\Lambda\)
+at every radius. The single well and the zero extension give
+\[
+ N_Y(r)=\int_{\mathcal D} L B_w(s(r,p,L),L)\dd p\,dL,\qquad
+ \Phi(Y)(r)=\frac{8\pi^2\kappa}{r^2}\int_{r_-}^r N_Y(x)\dd x .
+\]
+The bounds on \(W\) and \(\partial_L W\) give a uniform \(C^1\)
+bound on \(B_w\). In particular \(N_Y\) has uniformly bounded
+\(C^1\) norm. Comparison of \(c_Y\) as above and integration of
+the force difference at the common potential reference give
+\[
+ \|\Phi(Y)\|_{C^2}\le C\kappa,\qquad
+ \|\Phi(Y)-\Phi(\widetilde Y)\|_\infty
+ \le C\kappa\|Y-\widetilde Y\|_\infty .
+\]
+The ball is compact in \(C^1\) by equicontinuity and closure of
+the derivative Lipschitz bound. It is therefore complete in the
+sup metric. For small \(\kappa\) the map is a contraction into
+this ball. The fixed point has the indicated \(C^2\) bound. It is
+continuous in \(\kappa\) in sup norm at fixed \(w,W\), by
+subtracting the fixed point equations and absorbing the
+contraction term.
+
+\paragraph{Uniform radial induction.}
+We give the derivative transfer explicitly because a derivative
+of \(W\) in its first slot may fail even to be bounded. Suppose
+\(j\ge3\) and that the fixed point satisfies
+\(\|Y\|_{C^{j-1}}\le C_{j-1}\kappa\).
+The transverse return construction at order \(j-1\) gives
+uniform \(C^{j-1}\) bounds for \(c_Y\), hence for \(s\) on the
+buffer times \(\mathcal D\). Moreover
+\[
+ s_L=c_Y'(L)-L/r^2\le -c<0,\qquad
+ \mathfrak a=\frac{s_r}{s_L},\qquad \|\mathfrak a\|_{C^{j-2}}\le C_j .
+\]
+The inequality holds on this entire rectangle since
+\(\min\Lambda>0\) and \(c_Y'\) is uniformly small. In this
+paragraph \(W^{[l]}(x,L)=\partial_L^l W(x,L)\) differentiates
+at fixed \(x\). We claim that for \(1\le q\le j-1\),
+\[
+ N_Y^{(q)}(r)=
+ \sum_{l=0}^{q-1}\int_{\mathcal D}
+       C_{q,l}(r,p,L) W^{[l]}(s(r,p,L),L)\dd p\,dL ,
+ \qquad \|C_{q,l}\|_{C^{j-1-q}}\le C_j .
+\]
+For \(q=1\) this is the fundamental theorem of calculus with
+\(C_{1,0}=L s_r\). For the induction in \(q\), temporarily
+smooth \(W\) in its first variable, holding \(s\) fixed. If
+\(\partial_L^{\rm tot}\) differentiates the composite at fixed
+\(r,p\), the chain rule gives
+\[
+ \partial_r[W^{[l]}(s,L)]
+   =\mathfrak a\big(\partial_L^{\rm tot}[W^{[l]}(s,L)]-W^{[l+1]}(s,L)\big).
+\]
+Differentiate the formula for \(N_Y^{(q)}\) for \(q\le j-2\).
+The first term in parentheses integrates by parts in \(L\).
+With missing indices set to zero the coefficients become
+\[
+ C_{q+1,l}=\partial_r C_{q,l}
+           -\partial_L(\mathfrak a C_{q,l})-\mathfrak a C_{q,l-1}
+ \qquad(0\le l\le q).
+\]
+There is no boundary term. The \(L\)-smooth zero extension
+forces every \(W^{[l]}\) to vanish at both ends of \(\Lambda\),
+also after smoothing in the first slot. The recurrence loses at
+most one derivative on \(C_{q,l}\) and uses \(\mathfrak a\) through order at
+most \(j-1-q\le j-2\). The product rule proves the claimed bound
+at \(q+1\), independently of the smoothing. In particular only
+\(j-2\) transfers are needed at the top order.
+
+For rigor take a compactly supported smooth approximate identity
+in the first slot at fixed \(w\). Each smoothed \(W^{[l]}\) for
+\(0\le l\le j-2\) converges uniformly to its continuous extension.
+The primitives converge uniformly as well by common bounded
+support. Thus the approximating \(N_Y\) and all displayed
+derivatives converge uniformly. Successive use of the fundamental
+theorem of calculus gives the formulas for \(N_Y\) itself and
+\(\|N_Y\|_{C^{j-1}}\le C_j\). This computation integrates over a
+fixed rectangle. At \(s=w,\Delta\) the weight vanishes, and
+inside the filled disc \(s>\Delta\) the primitive is independent
+of \(s\). No moving-boundary term has been omitted.
+One radial integration in \(Y=\Phi(Y)\), with \(r_-\!>0\),
+now yields \(\|Y\|_{C^j}\le C_j\kappa\), closing the induction.
+The \(C^{j+1}\) estimate and sup-norm continuity give continuity
+in \(C^j\) by compactness. Finally \(y(c_Y(L),L)=1\), and
+comparison of the first variation with Kepler gives
+\(-y_E(c_Y(L)-s,L)=3+O(\kappa+s)\) near zero. Integrating in
+\(s\) proves the expansion. The uniform bounds above and below
+on \(-y_E\) give the full positive-tube comparison.
+\end{proof}
+
+Take action \(I\) equal to the enclosed radial phase area divided by \(2\pi\) and angle \(\psi\) increasing uniformly from pericenter. Thus \(I_E=1/y\), \(E=\mathcal E(I,L)\), \(\mathcal E_I=y\) and \(\dd r\,dp=\dd\psi\,dI\). These follow by differentiating the area under the two momentum branches and using Hamiltonian flow for the angle. Write \(R(\psi,I,L)\) for radius. The chart and inverse have uniform bounds at every fixed order on the enlarged tube by the return construction and the area identity. The map \((\psi,L)\mapsto R\) at fixed \(s\) is a uniform submersion. Away from the turns \(R_\psi\ne0\), and at the two turns the Kepler radii \(a(1\pm\sqrt{1-L^2/a})\), \(a=(1+2s)^{-1}\), have nonzero \(L\)-derivatives. These bounds persist by compactness.
+
+\subsection{The precise class of exact candidates}
+Use \(J=I(c_Y(L)-s,L)\) to label the levels, with interval \(\mathcal J_L=[J_-(L),J_+(L)]\) as \(s\) runs from \(\Delta\) to \(w\). A graph has the form
+\begin{equation}\label{graph}
+ I=J+u(t,\psi,J,L),\qquad \av_\psi u=0.
+\end{equation}
+All averages over circles are normalized. A shell in the class is the superposition of the interiors of these graphs with weight \(\kappa W(s,L)\dd s\) at fixed \(L\). This includes the full discs under the lowest graphs. Inside the tube this means that the layer at \(s\) contributes precisely where \(I<J+u\). The average condition labels each disc by its actual area. The class used below also allows a geometric specification at one time, without prescribing graphs. At each \(L\) inside \(\Lambda\), set
+\[
+    c(s,L)=\kappa\int_{-\infty}^s W(x,L)\dd x .
+\]
+Require at time zero, for every \(w<s<\Delta\), that
+\begin{equation}\label{neighborhood}
+ \{S>c(s,L)\}\text{ is a Jordan disc of area }2\pi J
+ \text{ with essential boundary in the tube.}
+\end{equation}
+The disc is in the radial phase plane at fixed \(L\). Essential means that its boundary goes around the central hole of the chart. The tube is a fixed compact noncircular annulus with a further chart margin, say \(-\delta<s<\Delta+\delta\) in static coordinates with small fixed \(\delta\). Require \(0\le S\le c(\Delta,L)\) and zero outside the stated momenta. These conditions fix the distribution of values at each momentum. In particular they apply to arbitrary area-preserving deformations of the equilibrium discs whose boundaries remain essential in the tube. The maps can depend on \(L\). No smallness of their derivatives or continuity of inverse derivatives at the edges is imposed. Our force neighborhood will be \(a_F\le w^{12}\).
+
+\begin{theorem}[First additional resonance]\label{main}
+One can fix the box, period, \(\Lambda\) and \(\beta\) simultaneously for all integers \(K\ge2\). For every fixed such \(K\) there are choices as in \eqref{aperture} and \eqref{cusp}, and a constant \(c_0>0\), with the following conclusions. Let \(\lambda>0\) be the Kepler eigenvalue defined in \eqref{operators} below. Take
+\begin{equation}\label{tuning}
+                |\lambda\kappa\ell_w-1|\le c_0 .
+\end{equation}
+For all sufficiently small \(w\) the following hold.
+\begin{enumerate}[label=(\alph*)]
+\item Some \(\kappa\) in this interval gives an exact simple fundamental field mode of the linearization on the transition. The equations for a \(2\pi\)-periodic graph and its own field can be solved through degree \(K-1\) in the amplitude, apart from one scalar fundamental equation. At the linear crossing the forced positive harmonic at degree \(K\) admits no continuous graph correction satisfying both equations.
+\item For every \(\kappa\) in \eqref{tuning}, the only classical \(2\pi\)-periodic shell satisfying \eqref{neighborhood} with the indicated weights and \(a_F\le w^{12}\) is \(S_*\). In particular this excludes arbitrarily small nonzero amplitudes without a branch assumption.
+\item With \(\kappa\) selected inside \eqref{tuning}, there are nonnegative \(2\pi\)-periodic profiles in the class, with their own exact Poisson fields, having \(a_F\asymp a=w^{20}\) and transport error bounded by \(C_K\kappa a^K H_K\) in sup norm. They and the equilibria can be chosen with genuinely non-Dini velocity derivatives, uniform modulus \(C_K/\log(e/\sigma)\) at distance \(\sigma\le1\), and \(\eps\asymp\kappa\).
+\end{enumerate}
+Parts (a) and (b) hold more generally for the weights of \eqref{moments} under the explicit nonvanishing test \eqref{test} below. In particular several layers may be tuned while preserving the two limiting moments and strict increase of the primitive. Individual slope zeros, even on a closed set of positive measure with empty interior in \(s\), are allowed.
+\end{theorem}
+
+The simultaneous choice concerns the basic family \eqref{cusp}. The scale in (c) satisfies \(e^{-C/\eps}\le a_F\le e^{-c/\eps}\) at fixed order. Constants, the choice of the aperture, and the threshold on \(w\) may depend on \(K\). The stationary and moving laws have equal distributions of phase values at each \(L\) for the same \(\kappa,W\). This and the topology of all intermediate superlevels are substantive restrictions.
+
+\subsection{Why the exact boundaries are graphs}\label{topology}
+For a solution in Theorem~\ref{main}(b) the period map at each
+time preserves each prescribed superlevel disc and its boundary,
+by transport and periodicity. The area of the disc is constant by
+Hamiltonian flow. The bound on \(S\) and the velocity box give
+\(\|Z\|_{C^1_r}\lesssim\kappa\) uniformly in time, where
+\(Z=\cM S-Y\). In the equilibrium chart the Hamiltonian is
+\(\mathcal E(I,L)+V_Z(t,R(\psi,I,L))\), with
+\(V_Z(t,r)=-\int_r^{r_+}Z(t,x)\dd x\). Thus the perturbation is
+\(O(\kappa)\) in \(C^2_{\psi,I}\). While inside the chart a
+boundary point has \(|\dot I|\lesssim\kappa\). Over the first
+period the change is at most \(2\pi C\kappa\), less than half the
+fixed chart margin. A first exit is impossible. Periodicity of
+each moving boundary keeps the entire family in this enlarged
+tube, and the boundary homotopy stays essential by continuous
+deformation inside it.
+
+At each \(L\), choose a smooth action cutoff equal to one on a
+neighborhood of this larger tube and zero outside a still larger
+closed subannulus of the chart. The action gaps are uniformly
+positive, so its first two derivatives are uniformly bounded.
+Multiply the perturbation by the cutoff and extend by zero.
+Extend \(\mathcal E\) to \(\mathbb T\times\R\) in the action
+variable by blending \(\mathcal E_{II}=y_E y\) with a fixed
+negative constant outside the visited collar and integrating
+twice, matching value and slope at an interior action.
+Denote the extended function by \(H_0\). We have
+\(-C\le H_0''\le-c<0\) and \(|H_0'''|\le C\). The flow is
+complete since the action velocity is bounded and the angular
+speed grows at most linearly. Uniqueness makes each original
+boundary orbit an orbit of this flow. In particular the modified
+period map at any initial time still preserves that simple loop.
+
+The extended return map is exact symplectic and isotopic to the
+identity by Hamiltonian flow. Over \(|\tau|\le2\pi\) its flow
+derivative \(\mathcal D(\tau)\) in lifted coordinates satisfies
+\[
+ \dot{\mathcal D}=
+ \left(\begin{pmatrix}0&H_0''(I(0))\\0&0\end{pmatrix}
+      +O(\kappa)\right)\mathcal D,\qquad
+ \mathcal D(0)=\Id .
+\]
+Indeed \(I(\tau)-I(0)=O(\kappa)\) and the perturbation Hessian
+is \(O(\kappa)\). Integrating the constant matrix equation and
+using Gronwall on the difference gives for the two lifted return
+angles \(\Psi_\pm\) at \(\tau=\pm2\pi\)
+\[
+ \partial_I\Psi_\pm=\pm2\pi H_0''(I(0))+O(\kappa),\qquad
+ \partial_\psi\Psi_\pm=1+O(\kappa).
+\]
+For fixed initial angle these are diffeomorphisms in action onto
+the whole angle line, by the uniform nonzero slopes. The backward
+map is the inverse by periodicity. Apply Birkhoff's graph theorem
+to this positive twist inverse \cite[Chapter~I]{He}, see also
+\cite[p.~2]{Ar}. Each invariant essential simple loop is a
+Lipschitz graph.
+
+Write the graph at fixed \(t,L\) as \(I=U(\psi)\).
+The lifts of both angle maps along it are increasing because the
+restrictions are circle homeomorphisms of degree one. For
+\(\psi_2>\psi_1\), if \(U_2=U(\psi_2)\ge U_1=U(\psi_1)\),
+\[
+ 0\le\Psi_+(\psi_2,U_2)-\Psi_+(\psi_1,U_1)
+ \le C(\psi_2-\psi_1)-c(U_2-U_1).
+\]
+Use \(\Psi_-\) for \(U_2<U_1\). This proves a uniform Lipschitz
+bound. Following a point over a short time and compensating its
+angular change by that bound gives uniform time Lipschitz control
+as well. Exact area labeling gives \(\av_\psi U=J\) by comparing
+to a lower horizontal circle and using canonical area between
+the two curves.
+
+Distinct levels are strictly nested by continuity of \(S\) and
+strict increase of the primitive. For two labels \(J_2>J_1\)
+let \(f=U(\cdot,J_2)-U(\cdot,J_1)\ge0\) and \(H=\|f\|_\infty\).
+Its Lipschitz constant is bounded, so \(f\ge H/2\) on an arc of
+length at least \(cH\) about a maximum, using boundedness of \(H\).
+Consequently
+\[
+  c H^2\le\av_\psi f=J_2-J_1 .
+\]
+This gives continuous dependence through the two one-sided edge
+limits. Measurability follows by taking action sections of the
+open superlevels. Integrating their indicators in the value
+variable yields the asserted layer law by the substitution
+\(dc=\kappa W(s,L)\dd s\), valid for the increasing \(C^1\)
+primitive even where its derivative vanishes.
+
+\begin{lemma}[Displacement from the force]\label{osc}
+Every such exact solution has \(\norm u_\infty\lesssim\sqrt{a_F}\).
+\end{lemma}
+\begin{proof}
+Let \(Y'=\overline{\cM S}\). The mean Hamiltonian with field \(Y'\) has a noncircular action-angle chart \(I',\psi'\) with uniform twist on the visited tube by the same transverse return argument as in Lemma~\ref{equil}, using only \(C^1_r\) smallness of \(Y'\). The angle lift differs from the old one by a bounded periodic correction. Moreover
+\[
+                 |I'-I|\le C\norm{Y'-Y}_\infty .
+\]
+Indeed the two Hamiltonians differ uniformly by this order on the buffered discs, so a new sublevel through a given point lies between the old sublevels with energies shifted by twice that bound. Use \(I_E=1/y\) for the area comparison.
+
+The same chart margins apply to the mean coordinates by
+\(C^1_r\) closeness of the mean and equilibrium fields. The
+perturbing potential has \(C^1\) norm bounded by \(Ca_F\) there.
+Hamilton's equations give \(\dot I'=O(a_F)\) and
+\(\dot\psi'=\Omega'(I',L)+O(a_F)\), where \(\Omega'\) is the
+mean frequency function. Thus for \(q\ge1\) periods and
+\(0\le t\le2\pi q\),
+\[
+ |I'(t)-I'(0)|\le Cta_F,\qquad
+ |\psi'(2\pi q)-\psi'(0)-2\pi q\Omega'(I'(0),L)|
+    \le C a_F\int_0^{2\pi q}(1+t)\dd t\le C' q^2a_F .
+\]
+Here \(\Omega'\) has uniformly bounded first derivative.
+Two points on the same graph can be lifted with old angular
+separation in \([0,2\pi]\). After the \(q\)-fold return this
+separation still lies in \([0,2\pi]\) by order and degree one.
+The old displacements therefore differ by at most \(2\pi\), and
+the mean-chart displacements by at most a fixed constant since
+the change of lifted angle is bounded. Using the lower twist
+bound on \(|\partial_{I'}\Omega'|\) gives
+\[
+  cq\,\osc_{\rm graph} I'\le C(1+q^2 a_F),\qquad
+  \|u\|_\infty\le C(q^{-1}+q a_F+\|Y'-Y\|_\infty).
+\]
+The second inequality uses the action comparison and zero angular
+mean of \(u\). The initial time here was arbitrary. For any
+radius the change in enclosed mass is bounded by the total
+weighted area of the symmetric differences of the discs. Thus
+\[
+ \|Y'-Y\|_\infty\le\|Z\|_\infty
+ \le C\kappa\sup_t\int_\Lambda L\dd L\int_w^\Delta
+     W(s,L)\int_\T |u(t,\psi,J,L)|\dd\psi\,ds
+ \le C'\kappa\|u\|_\infty .
+\]
+Absorb this term for small \(\kappa\) and take
+\(q=\lceil a_F^{-1/2}\rceil\) for positive \(a_F\). At zero
+amplitude let \(q\) tend to infinity.
+\end{proof}
+
+\section{The graph and the Poisson operator}\label{operatorsec}
+For a radial field \(v\in\cH=L^2([r_-,r_+],r^2\dd r)\) put \(V_v(r)=-\int_r^{r_+}v(x)\dd x\). Our inner products are linear in the first argument. Use Fourier coefficients with basis \(e^{\ii(m\psi-nt)}\) and subscripts \(m,n\), or \(n\) for time alone. At fixed \(s,L\) put
+\begin{equation}\label{crossing}
+ A_m(v)=\av_\psi V_v(R)e^{-\ii m\psi}
+ =-\int_{r_{\min}}^{r_{\max}}v(x)\frac{\sin(m\psi_x)}{\pi m}\dd x\qquad(m\ne0),
+\end{equation}
+where \(\psi_x\) is the outgoing angle. Integrate the indicator of \(R<x\) to obtain this equality. Then \(A_{-m}=A_m\), \(\norm{A_m}\lesssim 1/|m|\), and the primitive gives norm variation \(O(\sqrt{|\delta|})\) for label displacements of size \(\delta\). We also use \(A_m^0\) for the Kepler orbit at frequency one, and \(A_m^\xi\) for the one at \(\xi\), both at momentum \(L\).
+
+Write \(Z=\cM S-Y\), including any mean change. On a moving boundary \eqref{graph} transport gives the conservation law
+\begin{equation}\label{HJ}
+ u_t+\partial_\psi\big[\mathcal E(J+u,L)+V_Z(t,R(\psi,J+u,L))\big]=0 .
+\end{equation}
+Indeed \(\dot I=-\partial_\psi H,\ \dot\psi=H_I\) for the Hamiltonian inside brackets before evaluation at \(J+u\). Thus the derivative displayed is a total derivative in the graph angle. For Lipschitz graphs this holds in distributions. In fact the indicators of the transported discs satisfy the divergence form of Hamiltonian transport. Test it in the chart with a function of \(t,\psi\) times an action cutoff equal to one near all boundaries. Integrate in action, using \(H_I\) for the angular velocity and \(-H_\psi\) for the action velocity. The cutoff derivative terms cancel after integration in angle, leaving precisely \eqref{HJ}. The exact field map \(Z=\cP(u)\) has the weak formula, at each time,
+\begin{equation}\label{mass}
+ (\cP(u),v)=-16\pi^3\kappa\int_\Lambda L\dd L\int_w^\Delta W\,
+ \av_\psi\int_0^u\overline{V_v(R(\psi,J+x,L))}\dd x\,ds .
+\end{equation}
+This follows by interchanging the radius integrals in \eqref{physical} and using canonical area. The oriented strip has area measured by \(\dd x\,d\psi\), and the layer weight uses \(\dd s\), so no extra factor \(1/y\) occurs in \eqref{mass}. Denote the linear term by \(\cP_1\).
+
+For \(m\ne0\) linear transport gives \(u_{mn}=-A_m(Z_n)/(y-n/m)\), with zero \(m=0\) term. On the modes \(|n|<K\) there is no pole, by \eqref{aperture}, the buffer and Lemma~\ref{equil}. For \(n=K\) the only interior pole is \(m=K-1\), and it is bounded away from both ends in \(s\). Indeed the smallest fraction strictly above one with positive numerator at most \(j\) is \(j/(j-1)\) for \(j\ge2\), and \(K/(K-2)>(K-1)/(K-2)\) for \(K>2\). These statements persist for small \(w\) since the equilibrium frequency at \(s=0\) is exactly one and \(y_s>0\).
+For the comparison operator only, set \(\mathcal I_n=\Z\setminus\{0\}\) for \(|n|<K\) and \(\mathcal I_n=\{n\}\) otherwise. In the exact equation we will have to estimate every omitted summand.
+\begin{align}
+ (\cB_n u,v)&=16\pi^3\kappa\int_\Lambda L\dd L\int_w^\Delta W
+ \sum_{m\in\mathcal I_n}\frac{A_m(u)\overline{A_m(v)}}{y-n/m}\dd s ,
+ \nonumber\\
+ (D_j u,v)&=\frac{16\pi^3}{d}\int_\Lambda L\beta(L) A_j^0(u)\overline{A_j^0(v)}\dd L ,
+ \qquad \lambda=\norm{D_1},\quad j\ge1 .\label{operators}
+\end{align}
+We use \(D_0=0\) in this section.
+
+\begin{lemma}[Gap]\label{gap}
+These are compact self-adjoint operators and
+\begin{equation}\label{conv}
+ \sup_{n\in\Z}\norm{\cB_n-\kappa\ell_w D_{|n|}}\longrightarrow0 .
+\end{equation}
+The eigenvalue \(\lambda>0\) is simple with a real nonnegative unit eigenvector \(e_0\), and \(\sup_{j\ge2}\norm{D_j}<\lambda\). For \(c_0\) small, \(1-\cB_n\) is uniformly invertible on the complement of the leading unit eigenvector \(e=e_w\) at \(n=\pm1\), and on the entire space at other indices. Choose \(e\to e_0\).
+\end{lemma}
+\begin{proof}
+Continuity of the crossing vectors and norm summability give compactness by integration of rank-one forms. For \(m=n\ne0\) the term is bounded by \(C\kappa\ell_w/m^2\). For fixed \(m=n\) it has the claimed limit by \eqref{moments}, Lemma~\ref{equil} and norm continuity of the crossings. Split the integral at fixed small \(s_0\) and first take \(w\to0\), then \(s_0\downarrow0\). The other retained terms have denominators bounded away from zero and sum to \(O_K(\kappa)\). This proves \eqref{conv}.
+
+The representatives of \(-A_1^0\) are positive on the interiors of nested radial ranges. The integral kernel of \(D_1\) is strictly positive on the product of the open union with itself. Taking the absolute value strictly improves the quotient of a sign-changing real maximizer there, and a nonnegative maximizer is strictly positive on that union. This proves simplicity by orthogonality. For \(j\ge2\), apply \(|\sin(j\psi)|<j\sin\psi\) on \(0<\psi<\pi\) to a maximizer in \eqref{crossing}. This gives strict inequality, and \(\norm{D_j}=O(j^{-2})\) gives the gap for all \(j\). The rest follows by operator norm comparison and the spectral theorem.
+\end{proof}
+
+The top eigenvalue \(\lambda_w\) of \(\cB_1\) is continuous in \(\kappa\) at fixed \(w\) by Lemma~\ref{equil} and the separated denominators. It crosses one in \eqref{tuning}. A continuous real choice of \(e\) follows by projecting \(e_0\) and normalizing. At the crossing, the graph given by the linear formula for \(n=1\) and field \(e\) solves the coupled linearized equations. Indeed at a physical action \(I=J\) the linear distribution is \(\kappa W y\,u_1\), obtained by differentiating the layer threshold. Its derivative along the static flow exists since \(W\) is constant there. The conjugate frequency can be added to make it real. The linear distribution need only be continuous in the cusp case.
+
+\section{Finite elimination in action coordinates}\label{finite}
+We construct comparison fields and graphs, later applied to exact solutions. Let \(\Pi\) project in \(L^2_t\cH\) on \(e\) at \(n=\pm1\), zero elsewhere. We normalize the first positive coefficient to be \(a e\), so that the first real oscillation is \(2a e\cos t\). For coefficient extraction write \([a^j]\). Set
+\[
+ Z^a=\sum_{j=1}^{K-1}a^j Z_j,\qquad u^a=\sum_{j=1}^{K-1}a^j u_j,\qquad
+ Z_1=2e\cos t,\quad \Pi Z_j=0\quad(j\ge2).
+\]
+Use temporal degree at most \(j\) at step \(j\). Put
+\begin{align}
+ Q_j={}&[a^j]\big(\mathcal E(J+u^a,L)-\mathcal E(J,L)-y u^a
+       + V_{Z^a}(R(\psi,J+u^a,L))- V_{Z^a}(R(\psi,J,L))\big),\label{Q}\\
+ P_j={}&[a^j](\cP(u^a)-\cP_1 u^a) .\nonumber
+\end{align}
+The time argument is suppressed. Each uses only lower coefficients, and \(Q_1=P_1=0\). Equations through \(j<K\) are
+\begin{align}
+ (u_j)_{mn}&=-\frac{A_m((Z_j)_n)+(Q_j)_{mn}}{y-n/m}\quad(m\ne0),
+ & (u_j)_{0n}&=0,\label{rec}\\
+ (1-\Pi)(Z_j-\cP_1 u_j-P_j)&=0 .\nonumber
+\end{align}
+By Lemma~\ref{gap} these equations have unique solutions with the normalizations above. They have the symmetry of joint reversal \((t,\psi)\mapsto(-t,-\psi)\), by the real multipliers and even radius. Thus \(\Pi\) leaves a single real condition. Use \eqref{Q} through \(j=K\) even though \eqref{rec} stops at \(K-1\).
+
+Here are details of regularity and the sizes of the remainders. In the following bounds a fixed number of derivatives in \((\psi,L)\) at fixed \(s\), and in \(t\), can be added on the graph side. Derivatives of order \(l\) in \(J\) at fixed \(L\) cost an additional \(s^{-l}\) in a pointwise bound. The formulas for the graph coefficients extend to \(w/2\le s\le\Delta+\delta_*\) with a sufficiently small fixed upper collar.
+
+\begin{lemma}[Uniform coefficient bounds]\label{bounds}
+For every fixed \(l\), \(\norm e_{C^l_r}\lesssim_l1\), and for \(2\le j\le K\)
+\begin{align}
+ |Q_j|&\lesssim H_j (w/s)^2,\qquad
+ \norm{P_j}_{C^l_{t,r}}\lesssim_l \kappa w H_j .\label{pay}\\
+ \norm{Z_j}_{C^l_{t,r}}&\lesssim_l\kappa H_j \quad(j<K),\qquad
+ |u_i|\lesssim H_i/s\quad(1\le i<K). \nonumber
+\end{align}
+The derivative conventions above apply to \(Q_j,u_i\).
+\end{lemma}
+\begin{proof}
+We first explain two smoothing estimates. At fixed \(s\) the map
+\((\psi,L)\mapsto R\) is a submersion. On finitely many patches,
+with a smooth partition of unity, write the two variables as
+\(\alpha,\eta\) in the order for which
+\(|\partial_\alpha R|\ge c>0\). Compactness and the uniform chart
+estimates give these patches and constants uniformly, also for
+small \(C^1\) perturbations of \(R\) with bounded higher derivatives. Use the inverse
+\(\alpha=\alpha(r,\eta)\) at fixed \(\eta\) in each patch.
+For an amplitude \(f\) including the partition function and
+vanishing smoothly at the \(L\) endpoints the density there is
+\[
+ \mathcal P^{\rm den}_f(r)=\int
+    \frac{f(\alpha(r,\eta),\eta)}
+    {|\partial_\alpha R(\alpha(r,\eta),\eta)|}\dd\eta,\qquad
+ \|\mathcal P^{\rm den}_f\|_{C^l}\le C_l\|f\|_{C^l}.
+\]
+The integrand extends by zero past the patch support. Each
+\(r\)-derivative acts by
+\((\partial_\alpha R)^{-1}\partial_\alpha\) before substitution,
+so the estimate uses derivatives of \(R\) through \(l+1\).
+The factor \(W(s,L)\) in the amplitude is differentiated only
+at fixed \(s\), where all its \(L\)-derivatives vanish at the
+boundary of \(\Lambda\).
+
+For fixed \(|n|<K\) the inverse multiplier \(1/(y-n/m)\) on \(m\ne0\), after removing \(m=n\) when \(n\ne0\), is a bounded constant multiplier \(1/y\) plus a sequence \(O_K(1/|m|)\), also after fixed parameter derivatives. Hence it acts boundedly on each \(C^l_\psi\) by Cauchy--Schwarz and Parseval after commuting derivatives. The removed term costs \(C/s\) even with fixed \(L\)-derivatives at fixed \(s\), since \((y-1)/s=\int_0^1 y_s(\sigma s,L)\dd\sigma\) has uniform smooth bounds and a positive lower bound. Each \(J\)-derivative costs at most another \(C_l/s\). Finite-mode subtractions are harmless. In particular a field in \(\cH\) gives a graph bounded by \(C\norm v_{\cH}/s\) because the primitive is continuous and bounded. Its layer mass is bounded in sup norm by \(C\kappa\ell_w\norm v_{\cH}\), by \eqref{mass} or its indicator form. With field input in \(C^l_r\), the graph has \(l\) tangential derivatives at that cost with \(\norm v_{C^l}\) instead. The pushforward estimate and the radial mass primitive give
+\[
+ \norm{\cB_n v}_{C^{l+1}_r}\le C_l \kappa\ell_w\norm v_{C^l_r}.
+\]
+Indeed the linear density is the pushforward at \(R\) of \(L W\) times the graph. The estimates give continuity from field \(L^2\) to \(C^0\) by approximation. Bootstrap the eigenvector equation, and use \(v=f+\cB_n v\) with Lemma~\ref{gap} for the bounded inverse on the stated complement. Projection is bounded in these norms by the eigenvector bounds. All operations at fixed \(w\) are continuous in \(\kappa\) on smooth inputs by these estimates, compactness and uniqueness.
+
+For the nonlinear field at degree \(j\), a product of \(q\ge2\)
+graphs with indices summing to \(j\) is paired in \eqref{mass}
+with \(\partial_J^{q-1}[V_v(R)]/q!\). This is a sum of
+derivatives of \(v\) through order \(q-2\) at \(R\) with smooth
+factors. Include the factors, the graph product and \(LW\) in
+the amplitude \(f\). For \(0\le b\le q-2\) and smooth tests,
+\[
+ \int \overline{v^{(b)}(r)}\mathcal P^{\rm den}_f(r)\dd r
+    =(-1)^b\int \overline{v(r)}\partial_r^b\mathcal P^{\rm den}_f(r)\dd r .
+\]
+The radial support is strictly inside the buffer, so there is
+no boundary term. The represented field in \(\cH\) includes
+the smooth multiplier \(r^{-2}\). Its \(C^l\) norm is bounded
+by \(C_{l,b}\|f\|_{C^{l+b}}\), and density extends the pairing
+to every test in \(\cH\). For fixed tangential derivative orders
+the lower-order induction hypotheses give
+\[
+ \prod_{\nu=1}^q\frac{H_{i_\nu}}s
+   =H_j w^{2(q-1)}s^{-q},\qquad
+ \kappa H_j w^{2(q-1)}\int_w^\Delta s^{-q}\dd s
+   \le \frac{\kappa H_j w^{q-1}}{q-1}.
+\]
+This proves the claimed nonlinear mass bound. Since induction is
+in degree with all fixed regularities available at lower degrees,
+the extra \(b\) derivatives cause no loss.
+
+In \eqref{Q} the energy products have the same pointwise bound and are bounded by \(C H_j(w/s)^2\). A product with one field and \(q-1\ge1\) graphs costs \(C H_j w^{2(q-1)}s^{-(q-1)}\), also sufficient. The chain rule gives the asserted \(J\)-derivative bounds. The particular graph from \(Q_j\) costs \(C H_j w^2/s^3\) for \(j<K\), and its linear mass has every fixed \(C^l\) norm bounded by \(C_l\kappa H_j\) by integration. Apply the field inverse and then the graph multiplier. This proves the estimates by induction at all fixed regularities, starting with \(Z_1\).
+\end{proof}
+
+\subsection{An exact change of coordinates}
+Use \(0\le a\le w^{12}\) and let \(G\) be the zero-angle-mean primitive \(G_\psi=u^a\). The generating function \(\psi J+G(t,\psi,J,L)\) defines
+\begin{equation}\label{canonical}
+ I=J+G_\psi,\qquad \theta=\psi+G_J,\qquad
+ (\psi,I)=\cT(t,\theta,J,L).
+\end{equation}
+In the next sections \(J\) plays both the role of action coordinate in this chart and, for a horizontal graph, its area label. The transformation is exact symplectic at fixed time and momentum. In particular \(\oint I\dd\psi=\oint J\dd\theta\) on essential circles by differentiating the generating function. On a slightly smaller collar it and its inverse differ from the identity by \(O(a/w^3)\) in \(C^1_{\theta,J}\), by Lemma~\ref{bounds}. The Hamiltonian including the field \(Z^a\) becomes
+\begin{equation}\label{flat}
+ \mathcal E(J+u^a,L)+V_{Z^a}(R(\psi,J+u^a,L))+G_t
+   = k(t,J,L)+a^K Q_K(t,\theta,J,L)+\mathcal R(t,\theta,J,L).
+\end{equation}
+The left side uses the old angle from \eqref{canonical}. The term \(+G_t\) follows from the time differential of the generating function. Before angular substitution all terms of degree less than \(K\) are independent of \(\psi\) by \eqref{rec}. Their sum is \(k\). The order \(K\) coefficient before substitution is exactly \(Q_K\).
+
+We record uniform remainder bounds. Put \(P=a^K H_K\), with the unindexed \(P\) denoting a nonnegative scalar. In the following bounds all spatial derivatives of \(k-\mathcal E\) are at fixed \(L\).
+\begin{align}
+ \norm{\partial_J^l(k-\mathcal E)}_\infty
+   &\lesssim_l a w^{-l}\qquad(0\le l\le3),\nonumber\\
+ \norm{\mathcal R}_\infty+w\norm{\partial_J\mathcal R}_\infty
+  +\norm{\partial_\theta\mathcal R}_\infty
+   &\lesssim P a/w^3,\label{rem}\\
+ \norm{(1-\Pi)(\cP(u^a)-Z^a)}_{L^2_t\cH}
+   &\lesssim\kappa w P .\nonumber
+\end{align}
+The last estimate holds also in sup norm. To see the powers, set
+\(\eta=a/w^2\) so \(a^jH_j=a\eta^{j-1}\) and \(\eta\le w^{10}\).
+The finite sums in Lemma~\ref{bounds} give \(|u^a|\lesssim a/s\)
+and \(\norm{Z^a}_{C^l}\lesssim_l a\). Before angle substitution,
+the angular average of \(yu^a+G_t\) vanishes. The remaining
+positive-degree coefficients of \(k\) are averages of field terms
+and of \eqref{Q}, bounded at degree \(j\) by \(C H_j\).
+Each \(J\)-derivative costs at most \(C_l/w\). Summing
+\(a\eta^{j-1}w^{-l}\) gives the first bound.
+
+For the second, measure one derivative by \(w\partial_J\) or
+\(\partial_\psi\). Neither increases the order of the preceding
+product estimates since \(s\ge w/2\). Expand energy to power
+\(K\) of \(u^a\) and the perturbing potential to power \(K-1\).
+The resulting finite terms above degree \(K\) in \(a\) and the
+two Taylor remainders, including these weighted derivatives,
+are bounded respectively by constants times
+\[
+ \sum_{j>K} a^jH_j=\frac{P\eta}{1-\eta},\qquad
+ (a/w)^{K+1}=P a\,w^{K-3},\qquad
+ a(a/w)^K=P a\,w^{K-2}.
+\]
+For the Taylor bounds differentiate the integral remainder.
+The displaced argument \(J+\sigma u^a\) stays inside the smooth
+chart, and \(|w u^a_J|+|u^a_\psi|\lesssim a/s\).
+The inverse angular substitution satisfies
+\[
+ |\psi-\theta|+|\partial_\theta(\psi-\theta)|
+             +w|\partial_J(\psi-\theta)|\lesssim a/w^2
+\]
+by differentiating \(\theta=\psi+G_J\) and using
+\(|G_{J\psi}|\lesssim a/w^2\). Thus substitution preserves the
+bounds and changes \(a^KQ_K\) by \(O(Pa/w^2)\) in the weighted
+norm, using one extra angular derivative in \eqref{pay}.
+All these quantities are \(O(Pa/w^3)\).
+
+For the mass expand the strip integral through power \(K-1\)
+of \(u^a\). The remainder pairs \((u^a)^K\) with derivatives of
+the primitive at \(R(\psi,J+\sigma u^a,L)\), \(0\le\sigma\le1\).
+All fixed tangential derivatives of \(u^a\) are \(O(a/s)\).
+The perturbed map is therefore still a uniform submersion, and
+the density transfer in Lemma~\ref{bounds} gives a remainder at
+most
+\[
+ C\kappa a^K\int_w^\Delta s^{-K}\dd s
+ \le C_K\kappa a^K w^{1-K}
+ =C_K\kappa w^{K-1}P\le C_K\kappa wP .
+\]
+In the finite Taylor polynomial, degrees \(j\ge K\) must come
+from products of at least two graphs. Their total cost is at
+most \(C_K\kappa w\sum_{j\ge K}a^jH_j\lesssim\kappa wP\)
+by the same product estimate. Degrees \(j<K\) cancel after
+projection by \eqref{rec}. This proves \eqref{rem}.
+
+\paragraph{The time-dependent mean in the Hamiltonian.}
+Replace \(G\) by \(G+g(t,J,L)\), where \(g_t=\bar k-k\) with zero time mean, so \(k\) in \eqref{flat} is replaced by \(\bar k\). The substitution adds \(g_J\) to the new angle. Its bounds follow from the first estimate in \eqref{rem}. All of \eqref{rem} persists, with the induced angle shift of \(Q_K\) included in \(\mathcal R\). Use this adjusted transformation below, and set
+\begin{equation}\label{nu}
+ \nu(J,L)=\partial_J\bar k,\qquad
+ \norm{\nu-y}_\infty\lesssim a/w,\qquad -C\le \nu_J\le-c<0 .
+\end{equation}
+
+\section{An estimate for exact graphs}\label{hardy}
+Take an exact candidate satisfying \eqref{neighborhood} and \(a_F\le w^{12}\). By Lemma~\ref{osc}, \(\norm u_\infty\lesssim w^6\). Translate time to make \(a=(Z_{n=1},e)\) real nonnegative, where \(Z_{n=1}\) denotes the first time coefficient of the actual \(Z\). Thus \(a\le C a_F\). In \eqref{rem} a fixed factor multiplying the amplitude bound \(w^{12}\) is harmless. No assumption on the other coefficients is made. Define
+\begin{equation}\label{sizes}
+ b=Z-Z^a,\qquad \Pi b=0,\qquad B=\norm b_{L^2_t\cH},\qquad
+ D=B+P,\qquad D_*=B+\kappa P .
+\end{equation}
+Thus \(D=O(w^6)\), \(D_*\ge\kappa D\) for small \(w\). All estimates below are uniform as \(D\downarrow0\).
+
+Apply \eqref{canonical} with the final angle shift. The exact graphs in the new coordinates have the form \(J+v(t,\theta,J,L)\) at area label \(J\), and \(\av_\theta v=0\) by exactness. Indeed on each old graph the new angle differs from the old by a function with Lipschitz constant \(O(a/w^3)\), using the uniform Lipschitz bound in Section~\ref{topology}. The new graph remains Lipschitz in angle and time. Inclusion of discs and the area identity give a continuous ordered family. In particular with \(X(J)=J+v(t,\theta,J,L)\),
+\begin{equation}\label{newgraph}
+ \norm v_\infty\lesssim w^6,\qquad X\text{ is increasing and continuous in }J .
+\end{equation}
+In fact the first bound uses \(\norm{u^a}_\infty\lesssim a/w\). The new Hamiltonian is \(\bar k+\mathcal V\), where, writing \(R_{\cT}=R\circ\cT\),
+\[
+ \mathcal V(t,\theta,J,L)=V_b(t,R_{\cT})+a^K Q_K+\mathcal R .
+\]
+Set \(d_J=\min(J-J_-,J_+-J)\), the distance to the endpoints, and use unweighted \(L^2\) norms in \(t,\theta,J,L\) unless otherwise specified. Changes between \(s\) and \(J\) have bounded Jacobians in both directions.
+By \eqref{HJ} in the transformed coordinates, at every interior label, for all \(m\ne0,n\in\Z\),
+\begin{align}
+ (\nu-n/m)v_{mn}&=-U_{mn},\label{exactdivision}\\
+ U&=\mathcal V(t,\theta,J+v,L)
+      +\bar k(J+v,L)-\bar k(J,L)-\nu v .\nonumber
+\end{align}
+In particular the numerator vanishes on every rational slice of \(\nu\) with that pair. Here \(\nu\) is the frequency of a comparison Hamiltonian. Equation \eqref{exactdivision} uses exact transport and includes the moving graph error even at a pole.
+
+\begin{lemma}[Weighted division]\label{divide}
+With no derivative assumption in the level label,
+\begin{equation}\label{vbound}
+                    \norm{d_J v}_2\lesssim D .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix \(L\) and abbreviate \(\bar k=H\), \(d_J=d_0(J)\) in this proof. We use the equation at two different labels. Let \(f(J)=H(X(J))+\mathcal V(t,\theta,X(J),L)\). By \eqref{exactdivision} its coefficients on \(m\ne0\) are \((n/m)v_{mn}(J)\). Since \(v_{0n}=0\) and the multiplier is real, Parseval gives for every pair \(J_1,J_2\)
+\[
+ \av_{t,\theta}\big(v(J_1) f(J_2)-v(J_2) f(J_1)\big)=0 .
+\]
+All products of coefficients converge absolutely by Cauchy--Schwarz on \(v,f\). Use consecutive endpoints in a partition of \(\mathcal J_L\), multiply by \(d_0^2\) at the left endpoint and sum. The limit is
+\begin{equation}\label{skew}
+ 0=\av_{t,\theta}\int_{\mathcal J_L}d_0^2\big(v\dd f-f\dd v\big).
+\end{equation}
+These are Stieltjes integrals in \(J\). The functions are continuous of bounded variation since \(X\) is continuous increasing and the Hamiltonians are \(C^1\) in action. At each fixed solution the variation bounds are uniform in the angles. Thus the limit commutes with the average. The product and chain rules follow directly by partitions using uniform continuity, with no jump terms.
+
+Write \(\dd v=\dd X-\dd J\). For the \(H\) part of \eqref{skew}, subtract \(H(J)\) from \(f\), which contributes zero after averaging since \(\av_\theta v=0\) at all labels. The resulting expression in the integral is
+\begin{align*}
+ &d_0^2\big(v H'(X)-H(X)+H(J)\big)\dd X\\
+ &\hspace{15mm}{}+d_0^2\big(H(X)-H(J)-v H'(J)\big)\dd J .
+\end{align*}
+Both parentheses are at most \(-c v^2\) by strict concavity \eqref{nu}. This is the sign that eliminates any cost in the inverse level spacing. In the remaining part integrate the \(-\mathcal V(X)\dd v\) term by parts, using \(d_0=0\) at both edges. It becomes, together with the other potential term,
+\[
+    2d_0^2 v\,\mathcal V_J(X)\dd X+2d_0 d_0' v\,\mathcal V(X)\dd J .
+\]
+Integrate also in \(L\) and apply Cauchy--Schwarz separately for the two positive measures. With angle and \(L\) integration implicit, this gives
+\begin{equation}\label{coercive}
+ \int d_0^2 v^2(\dd X+\dd J)
+ \lesssim \int d_0^2 |\mathcal V_J(X)|^2\dd X+\int |\mathcal V(X)|^2\dd J .
+\end{equation}
+
+The last integral is \(O(D^2)\) by the sup estimate on the primitive at each time, \eqref{pay} and \eqref{rem}. For the first, the \(V_b\) part costs \(C B^2\). Indeed \(X\) sends its Stieltjes measure to ordinary action measure on its range. Change variables to \(X\), then use canonical area under \(\cT\) and the original chart and integrate over the bounded momentum box. The derivative of \(R_{\cT}\) is bounded. For \(a^K Q_K\) use \(d_0\lesssim s(J)\asymp s(X)\) and \eqref{pay}. The weighted derivative is \(O(P)\). For \(\mathcal R\) use \eqref{rem}, giving a bound \(C P a/w^4\) even without the weight. This proves \eqref{vbound}.
+\end{proof}
+
+\begin{lemma}[Comparison and traces]\label{traces}
+In the original static chart, using \(\theta\) in place of the angle variable in all comparison functions, we have
+\begin{align}
+ (y-n/m)v_{mn}
+  &=-A_m(b_n)-a^K(Q_K)_{mn}+E_{mn}\qquad(m\ne0),\nonumber\\
+ \norm{d_J E}_2&\lesssim w^5 D,\qquad
+ \norm{b-(1-\Pi)\cP_1 v}_{L^2_t\cH}
+                 \lesssim \kappa w D .\label{compare}
+\end{align}
+For any fixed pair with \(1<n/m<(1+2\Delta)^{3/2}\), let \(J^\circ(L)\) solve \(y=n/m\). Then
+\begin{equation}\label{smalltrace}
+ \int_\Lambda |A_m(J^\circ,L;b_n)|\dd L=o(D_*) .
+\end{equation}
+The notation \(o(D_*)\) means a bound by a quantity tending to zero times \(D_*\) as \(w\to0\), including for arbitrarily small \(D>0\).
+\end{lemma}
+\begin{proof}
+Use \eqref{exactdivision}. Changing \(\nu\) to \(y\) costs \(C(a/w)\norm{d_J v}_2\). The quadratic term in weighted norm costs \(C\norm v_\infty\norm{d_J v}_2\). The \(Q_K\) shift and \(\mathcal R\) cost \(CP(\norm v_\infty/w+a/w^3)\). The argument of the field primitive moves by at most \(\sigma=Cw^6\) from \(r=R(\theta,J,L)\). The squared difference of primitives is at most
+\[
+             C\sigma\int_{|x-r|\le \sigma}|b(t,x)|^2\dd x .
+\]
+At fixed \(t,L\), canonical area and bounded radial momentum
+give, by interchanging integrals,
+\[
+ \int\!\!\int_{|x-R(\theta,J,L)|\le\sigma}
+         |b(t,x)|^2\dd x\,dJ\,d\theta
+ \le C\int |b(t,x)|^2
+          \int_{|r-x|\le\sigma}\dd r\,dx
+ \le C'\sigma\|b(t)\|_{\cH}^2 .
+\]
+Thus the primitive difference has norm \(O(\sigma B)\).
+Combining terms and using Parseval,
+\[
+ \|d_J E\|_2
+ \lesssim (a/w+w^6)D +P(w^5+a/w^3)+\sigma B
+ \lesssim w^5 D .
+\]
+
+For the field, the image of a horizontal graph is \(J+u^a\)
+in the old chart. Subtraction of the two disc integrals leaves
+only their signed intervening region in the collar. By area
+preservation \(\cP(u)-\cP(u^a)\) therefore has formula \eqref{mass}
+with upper limit \(v\), angle \(\theta\) and radius \(R_{\cT}\).
+Throughout this strip the primitive of a unit test changes by at
+most \(C\sqrt\sigma\), by Cauchy--Schwarz in radius. The taper
+and \(dJ/ds=-1/y\) give \(W/d_J\lesssim 1/w\). Thus at each time
+the pairing error is bounded by \(C\kappa\sqrt\sigma\int W|v|\)
+with integration over \(\theta,s,L\). By Cauchy--Schwarz,
+\[
+ \|\cP(u)-\cP(u^a)-\cP_1 v\|_{L^2_t\cH}
+ \lesssim \kappa\frac{\sqrt\sigma}{w}\|d_Jv\|_2
+ \lesssim\kappa w^2D .
+\]
+Since \(b=\cP(u)-Z^a\) and \(\Pi b=0\), adding the projected
+mass residual in \eqref{rem} costs only \(C\kappa w P\). This
+proves the second bound of \eqref{compare}.
+
+For the trace use the actual zero \(J'(L)\) of \(\nu-n/m\), which differs from \(J^\circ\) by \(O(a/w)\) and is uniformly inside the label interval. At that point \(U_{mn}=0\). Shifting the primitive to \(J^\circ\) costs \(O(w^3 B)\) after integration, and the other potential terms cost \(O_{m,n}(w^2 P)\) by \eqref{pay} away from \(s=0\) and \eqref{rem}. For the quadratic term one needs a trace estimate. For fixed \(t,\theta,L\), \eqref{newgraph} gives
+\[
+ |v(J')|^3\lesssim_{m,n}\int_{|J-J'|<c_{m,n}} |v(J)|^2\dd J .
+\]
+Indeed monotonicity of \(J+v\) preserves at least half the
+magnitude for a distance \(|v(J')|/2\) to the right for positive
+values and to the left for negative ones. This interval fits
+inside the stated neighborhood by \eqref{newgraph}. Here
+\(d_J\gtrsim_{m,n}1\), so integration and H\"older give
+\[
+ \int |v(J')|^2\dd t\,d\theta\,dL
+ \lesssim\left(\int |v(J')|^3\dd t\,d\theta\,dL\right)^{2/3}
+ \lesssim_{m,n}\|d_Jv\|_2^{4/3}\lesssim_{m,n}D^{4/3}.
+\]
+At a fixed pair the absolute Fourier coefficient is bounded by
+the mean absolute value. For \(D>0\), \eqref{sizes} now gives
+\[
+ \frac{1}{D_*}\int_\Lambda |A_m(J^\circ,L;b_n)|\dd L
+ \lesssim_{m,n}\frac{w^3 B+w^2P+D^{4/3}}{D_*}
+ \lesssim w^3+\frac{w^2+D^{1/3}}{\kappa}
+ \lesssim w^3+w^2\ell_w .
+\]
+This tends to zero uniformly, proving \eqref{smalltrace}.
+At \(D=0\) the crossing vanishes identically. Testing at the
+shifted zero removes a term linear in \(v\) which would otherwise
+be evaluated at a single label before division by \(D_*\).
+\end{proof}
+
+\section{Recovering the coupled field}\label{recover}
+Let \(\mathfrak B\) be the diagonal operator with entries \(\cB_n\) of \eqref{operators}. Define a field \(q\) with temporal degree at most \(K\) by
+\begin{equation}\label{qdef}
+ (q_n,f)=16\pi^3\kappa\int_\Lambda L\dd L\int_w^\Delta W
+    \sum_{m\in\mathcal I_n}\frac{(Q_K)_{mn}\overline{A_m(f)}}{y-n/m}\dd s .
+\end{equation}
+It obeys \(\norm q_{L^2_t\cH}\lesssim\kappa H_K\) by \eqref{pay}. Indeed the diagonal \(m=n\ne0\) costs \(C\kappa H_K\int_w^\Delta w^2s^{-3}\dd s\). Separated terms cost \(C\kappa w H_K\) by Cauchy--Schwarz in \(m\) and \eqref{crossing}.
+
+\begin{proposition}[All time coefficients]\label{field}
+For exact candidates one has
+\begin{equation}\label{exactfield}
+  (1-\mathfrak B)b=a^K(1-\Pi)q+o_{L^2_t\cH}(D_*),\qquad
+  B\lesssim\kappa P .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use \eqref{compare} in the linear mass formula, with the following deletions before division. For every \(m\ne0\) at time frequency \(n\), omit \(|y-n/m|<h=w^3\). At a unit field test and fixed \(n\) the deleted integral is bounded by
+\[
+ \frac{C\kappa}{w}
+ \left(\sum_{m\ne0}\int_{\Lambda}\int_w^\Delta d_J^2 |v_{mn}|^2\dd s\,dL\right)^{1/2}
+ \left(\sum_{m\ne0} h/m^2\right)^{1/2}.
+\]
+This uses \(W/d_J\lesssim1/w\) and \(y_s\gtrsim1\). The \(\ell^2_n\) cost is \(O(\kappa\sqrt h D/w)=o(D_*)\). On the remaining region the \(E\) error in \eqref{compare} costs \(C\kappa\norm{d_J E}_2/(wh)=O(\kappa w D)\) by the same square sum over \(m\). Thus the retained pairs \(m\in\mathcal I_n\) give \(\mathfrak B b+a^K q\) exactly in the comparison terms.
+
+We now account for all pairs \(|n|\ge K,\ m\ne0,n\). For \(Q_K\) only \(n=\pm K\) can occur. In a fixed small neighborhood of \(s=0\) the denominators for these pairs are separated and the cost is \(O(\kappa w P)\). Elsewhere the numerator \(a^K Q_K\) is \(O(w^2 P)\). The bounded set of \(m\)'s with possible poles costs \(O(\kappa w^2 P(1+|\log h|))\), and the remaining denominators are separated with summation by Cauchy--Schwarz. These costs are \(o(D_*)\).
+
+For the terms with \(b_n\), the norm for each \(m,n\) is bounded by
+\[
+ C\kappa(1+|\log h|)m^{-2}\norm{b_n}_{\cH}.
+\]
+Therefore the tail \(|m|>J_0\) costs \(C B/J_0\) in \(\ell^2_n\). At fixed \(|m|\le J_0\), all but a bounded number of \(n\)'s have separated denominators, with total cost \(O_{J_0}(\kappa B)\). Among the remaining fixed pairs, the ones at a limiting interior pole have \(1<n/m<(1+2\Delta)^{3/2}\). There are no endpoint cases because \(n\ne m\) and the upper limit was chosen irrational. Freeze \(A_m(b_n)\) at \(J^\circ\). Its change is at most \(C\sqrt{|y-n/m|}\norm{b_n}\) and costs \(O(\kappa B)\). The frozen part costs at most
+\[
+ C\kappa(1+|\log h|)\int_\Lambda |A_m(J^\circ,L;b_n)|\dd L=o(D_*)
+\]
+by \eqref{smalltrace}. No principal value assumption was made
+on the continuous slope. To make uniformity explicit, write
+\(\mathfrak E=(1-\mathfrak B)b-a^K(1-\Pi)q\).
+The projections commute with \(\mathfrak B\) by the eigenvector
+choice. For each integer \(J_0\ge1\) and all \(w\) sufficiently
+small depending on \(J_0\), the estimates above give
+\[
+ \sup_{D>0}\frac{\|\mathfrak E\|_{L^2_t\cH}}{D_*}
+ \le \frac{C}{J_0}
+  + C_{J_0}\left(\sqrt w+w+w^2(1+\ell_w)
+                      +\kappa+w^3+w^2\ell_w\right).
+\]
+Here the supremum runs over exact candidates at fixed \(w,\kappa\)
+and is taken as zero for an empty class. The first constant
+is independent of \(J_0\) since
+\(\kappa(1+|\log h|)\) is uniformly bounded and \(B\le D_*\).
+The other constant absorbs the finite list of interior pairs.
+For each cutoff take the upper limit as \(w\to0\), uniformly in
+the tuning window. It is at most \(C/J_0\). Sending \(J_0\) to
+infinity proves the first assertion. At \(D=0\) every term
+vanishes. On the complement of \(\Pi\), Lemma~\ref{gap} then gives
+\[
+ B\le C\kappa P+\delta(w)(B+\kappa P),\qquad
+ \delta(w)\longrightarrow0 .
+\]
+Absorb the \(B\) term for \(\delta(w)\le1/2\) to conclude.
+\end{proof}
+
+If \(a=0\), then \(P=B=0\) and \eqref{vbound} gives \(v=0\), hence \(u=0\). For \(a>0\), \eqref{exactfield} and the trace estimate together imply
+\begin{align}
+ \frac{b_K}{\kappa P}
+   &=(1-\cB_K)^{-1}\frac{q_K}{\kappa H_K}+o_{\cH}(1),\label{jointone}\\
+ \int_\Lambda\left|A_{K-1}\left(J^\circ,L;\frac{b_K}{\kappa P}\right)\right|\dd L
+   &=o(1)\qquad (y(J^\circ,L)=\xi).\label{jointtwo}
+\end{align}
+Here \(b_K,q_K\) are positive temporal coefficients. The second line is \eqref{smalltrace}. In particular, all the other harmonics were allowed to vary before obtaining this forced response.
+
+\subsection{The leading contribution at the first additional pole}\label{leading}
+Set
+\[
+ c_1=1,\qquad c_j=\tfrac12\sum_{i=1}^{j-1}c_i c_{j-i},\qquad
+ g(L)=-A_1^0(e_0)/d .
+\]
+All \(c_j\) are positive. Define \(q^0\in\cH\) by
+\begin{equation}\label{limq}
+ (q^0,f)=-16\pi^3 c_K\int_\Lambda L\gamma(L)g(L)^K\,
+                    \overline{A_K^0(f)}\dd L .
+\end{equation}
+
+\begin{lemma}\label{limitq}
+One has \(q_K/(\kappa H_K)\longrightarrow q^0\) in \(\cH\).
+\end{lemma}
+\begin{proof}
+Use \(s=wx\), \(1\le x\le X\) with \(X\) fixed. For a time polynomial \(u_j\) write \((u_j)_{\cdot,j}\) for its top positive time coefficient as a function of angle. We claim
+\begin{equation}\label{cat}
+       \frac{w}{H_j}(u_j)_{\cdot,j}\longrightarrow
+        c_j g(L)^j x^{1-2j}e^{\ii j\psi},\qquad 1\le j<K ,
+\end{equation}
+uniformly on these sets. At \(j=1\) only \(m=1\) survives in the limit by \eqref{rec}, since \(y-1\sim dwx\). For a product with total degree \(j\) to contribute at time \(j\) every factor must contribute its top positive frequency. Divide \eqref{Q} by \(H_j\). The pure energy products of length \(q\ge3\) are \(O_X(w^{q-2})\) and the products with a field are \(O_X(w^{q-1})\), by the proof of Lemma~\ref{bounds}. The energy quadratic term has coefficient \(\mathcal E_{JJ}/2\to-d/2\), since \(y_J=y_E y\). By induction, for \(2\le j\le K\)
+\begin{equation}\label{qlocal}
+ \frac{(Q_j)_{\cdot,j}}{H_j}\longrightarrow
+       -d c_j g(L)^j x^{2-2j} e^{\ii j\psi}.
+\end{equation}
+Indeed \(H_i H_{j-i}=w^2 H_j\). For \(j<K\) the linear field at this step is \(O(\kappa H_j)\) and contributes \(O_X(\kappa)\) after rescaling in \eqref{cat}. All \(m\ne j\) are bounded by the separated inverse estimate before multiplication by \(w\). Dividing the \(m=j\) contribution by \(-(y-1)\) proves \eqref{cat}.
+
+In \eqref{qdef} for \(n=K\) only \(m=K\) was retained. On \(s\le Xw\), \eqref{qlocal} divided by \(y-1\), with \(\dd s=w\dd x\), gives the limiting factor \(-c_K g^K x^{1-2K}\dd x\). The replacement error tends uniformly to zero for unit tests by the crossing bounds and boundedness of \(W\). The actual tail after normalization is at most \(C\int_X^\infty x^{-3}\dd x\) by \eqref{pay}, and the corresponding model tail is bounded by \(C\int_X^\infty x^{1-2K}\dd x\). The second moment in \eqref{moments} now proves \eqref{limq}. This argument never differentiates the cusp.
+\end{proof}
+
+The two different projections are important. The forcing is created at angular index \(K\) close to the fundamental. Its field is tested at index \(K-1\) on another energy in the \emph{same} transition. Our nonvanishing condition is
+\begin{equation}\label{test}
+  \int_\Lambda\left| A_{K-1}^\xi\big((1-D_K/\lambda)^{-1}q^0\big)\right|\dd L>0 .
+\end{equation}
+By Lemma~\ref{gap} this inequality persists uniformly with \(D_K/\lambda\) replaced by \(\sigma D_K\) for \(|\lambda\sigma-1|\le c_0\), decreasing \(c_0\) if needed. Along any putative sequence of nonzero solutions extract \(\kappa\ell_w\to\sigma\). The crossings at \(J^\circ\) converge uniformly in dual norm to \(A_{K-1}^\xi\). Equations \eqref{conv}, \eqref{jointone} and Lemma~\ref{limitq} therefore contradict \eqref{jointtwo}. This proves Theorem~\ref{main}(b) under \eqref{test}.
+
+\subsection{The finite equation itself}\label{formal}
+For completeness, an inconsistent exact sequence would not by itself prove inconsistency of the formal equation. At degree \(K\) and positive time index \(K\), write \(f\) for the candidate field and \(U_m\) for the angular coefficients of the graph correction. Necessarily \(U_0=0\) and
+\begin{equation}\label{finiteproblem}
+ (y-K/m)U_m=-A_m(f)-(Q_K)_{mK}\quad(m\ne0),\qquad
+ f=\cP_1 U+(P_K)_{n=K}.
+\end{equation}
+Here \(\cP_1\) acts on the single time coefficient. All lower top harmonics are fixed by \eqref{rec}, irrespective of fundamental adjustments at orders \(2,\ldots,K-1\) that respect the temporal degree bound. At the linear crossing the first coefficient is the actual mode. The only new pole \(m=K-1\) forces the numerator to vanish at \(J^\circ\) for continuous \(U\). Away from \(s=0\), on a fixed neighborhood of this pole the numerator is bounded by
+\[
+ C\sqrt{|y-\xi|}\,\big(\norm f_{\cH}+H_K w^2\big)
+\]
+by \eqref{pay}, including its first derivative bound on \(Q_K\), and \eqref{crossing}. Thus the divided expression is integrable. The complement of the \(m=K\) summand costs \(O(\kappa\norm f+\kappa w H_K)\) in mass, by this estimate near the pole and the separated inverse on the rest as in Proposition~\ref{field}. Continuity excludes concentrated mass supported on a slice. Hence
+\[
+ (1-\cB_K)f=q_K+O_{\cH}(\kappa\norm f+\kappa w H_K).
+\]
+Absorption yields \(\norm f=O(\kappa H_K)\). Dividing by \(\kappa H_K\) gives the same limit as in \eqref{jointone}, while at the pole \(|A_{K-1}(f)|\lesssim w^2 H_K\). This again violates \eqref{test}. Together with the linear crossing and the recursion this proves (a).
+
+\section{Making the obstruction nonzero}\label{nonzero}
+We verify \eqref{test} for a genuine momentum interval with a positive weight throughout. The oscillations of the crossing kernels make a general pointwise positivity argument unreliable at high \(K\).
+
+\begin{lemma}[Two inner turns]\label{two}
+Let \(\rho=\xi^{-2/3}\), and take any \(0<L_0<\sqrt\rho\). Let \(v_K\) represent \(A_K^0\) at \(L_0\) in \(\cH\). There is \(L_1\in(0,L_0)\) such that \(A_{K-1}^\xi(L_1;v_K)\ne0\).
+\end{lemma}
+\begin{proof}
+Write \(A=1-\sqrt{1-L_0^2}\) for the inner radius of the first orbit. At semimajor axis \(a\), inner radius \(B\in(0,a)\) corresponds to \(L^2=2B-B^2/a\). In particular \(A<L_0^2<\rho\), and \(L_*=\sqrt{2A-A^2/\rho}\) belongs to \((0,L_0)\). For \(B=A+h\) with \(h>0\) sufficiently small the second orbit has momentum strictly between \(L_*\) and \(L_0\). Its radial interval \([B,2\rho-B]\) lies strictly inside \([A,2-A]\). Up to a nonzero constant the pairing as a function of \(h\) is
+\[
+ I(h)=\int_B^{2\rho-B}
+  \sin(K\psi^1(r))\,\sin((K-1)\psi^\rho(r;B))\frac{\dd r}{r^2}.
+\]
+Here the superscripts denote semimajor axes. At each simple turn the outgoing angle distance to \(0\) or \(\pi\) is the square root of radial distance times a smooth positive function, also smooth in the turn parameters. This follows by integrating the inverse radial speed after extracting its simple square-root singularity.
+
+Localize with a smooth cutoff equal to one near \(t=r-B=0\), supported in \(0\le t<\delta\) for small fixed \(\delta\). This part of the integral is
+\[
+        \int_0^\delta \sqrt{t+h}\sqrt t\,D(t,h)\dd t,\qquad D(0,0)>0
+\]
+with \(D\) smooth. Its second derivative in \(h>0\) is
+\[
+ -\tfrac14 D(0,0)\int_0^\delta \frac{\sqrt t}{(t+h)^{3/2}}\dd t+O(1)
+ =-\tfrac14 D(0,0)\log(1/h)+O(1).
+\]
+For the remainder use \(|D(t,h)-D(0,0)|\le C(t+h)\). Terms differentiating \(D\) are bounded by integration. The other part of \(I\) has bounded second derivative, since the second outer turn stays strictly inside the first interval and a change to distance from that outer turn extracts a single square root. Therefore \(I\) cannot vanish identically for all small positive \(h\). This proves the claim without a sign estimate for the interior oscillations.
+\end{proof}
+
+Take \(\Delta\) as in \eqref{aperture} close enough to the lower threshold that \(L_0<(1+2\Delta)^{-1/2}\). Choose \(\Lambda\) with \(L_0,L_1\) in its interior respecting that bound. Choose the period and box as in Section~\ref{family}. For \eqref{cusp} take smooth positive-interior bumps \(\beta\) such that \(L\beta(L)\dd L\) are probability measures approaching the point mass at \(L_0\). For example, add a vanishing positive multiple of a fixed full bump to a narrowing bump and normalize. In the limit \(D_j\) tends in norm to \(16\pi^3 v_j\otimes v_j/d\), with \(v_j\) representing \(A_j^0\) at \(L_0\). This follows by norm continuity of the crossings. The leading \(e_0\) tends to \(-v_1/\norm{v_1}\) and \(g(L_0)\) has a strictly positive limit. Since \(\gamma\) is a fixed positive multiple of \(\beta\), \(q^0\) tends to a nonzero negative multiple of \(v_K\). The inverse in \eqref{test} multiplies this limiting vector by
+\[
+                \left(1-\frac{\norm{v_K}^2}{\norm{v_1}^2}\right)^{-1}>0 .
+\]
+Thus Lemma~\ref{two} and continuity give \eqref{test} on a neighborhood of \(L_1\) for a sufficiently concentrated but \emph{fixed} smooth bump. It is essential that the primitive is strictly increasing through the tested energy on that neighborhood. No singular angular momentum law is used for the shell.
+
+There is also a density statement for these fixed \(K,\Delta,\Lambda\). Among smooth positive-interior normalized bumps in the separable choice \eqref{cusp}, the ones satisfying \eqref{test} are relatively open and dense in the smooth topology. Openness follows from norm continuity. For density interpolate linearly from any such input bump (possibly failing the test) to the successful bump just obtained. Along the segment the leading eigenvalue stays simple. The normalized nonnegative eigenvector depends real analytically on the interpolation parameter, locally by the resolvent Neumann series on an isolating circle, integration to obtain the rank-one projection and normalization against a fixed positive vector. These local choices agree by positivity. The inverse in \eqref{test} is real analytic as well, and so is the scalar at the fixed \(L_1\) by \eqref{limq}. It is nonzero at the successful endpoint. Hence nonzero values occur arbitrarily close to the starting point, giving the asserted density. This statement concerns the limiting test on weights, with no claim of generic resonance opening for time-periodic potentials.
+
+\paragraph{One momentum law for countably many orders.}
+Take \(L_0=1/2\), \(\Lambda=[1/4,3/5]\), and for each \(K\) choose \(\Delta<1/2\) just above its lower threshold with irrational upper frequency. Then \((1+2\Delta)^{-1/2}>3/5\), while \(\rho\ge 2^{-2/3}>1/2\) and \(L_*^2>A>1/8\) in Lemma~\ref{two}. The test point \(L_1\) can always be taken in the interior of this same interval. All the tubes fit in a common noncircular Kepler neighborhood, so one can use one period and one box. For each \(K\) the preceding relatively open dense set is taken in the same space of normalized smooth bumps, since the multiplier between \(\gamma\) and \(\beta\) is positive. The space of nonnegative smooth functions supported in \(\Lambda\) with \(\int L\beta\dd L=1\) is closed in the complete metrizable smooth topology. Positivity in the interior is the intersection of the open conditions of positive minimum on an increasing exhaustion by interior compact intervals. These conditions are dense by mixing with a positive-interior bump. Thus the space of bumps positive in the interior is a Baire space, and the countable intersection of successful sets is dense there. Equivalently one can nest closed balls with radii tending to zero inside the successive open conditions in the complete space. This proves the simultaneous choice. It gives no uniform control of the size of the tested projection.
+
+\section{Calibration on approximate profiles}\label{approx}
+We prove Theorem~\ref{main}(c). Use \eqref{cusp} and the fixed bump from Section~\ref{nonzero}, and choose \(a=w^{20}\). Use the actual finite graph \(u^a\) and the field \(\cP(u^a)\) of the nonnegative layer law. The graphs are nested and satisfy \eqref{neighborhood} by Lemma~\ref{bounds}. By joint reversal the component of \(\cP(u^a)-Z^a\) along the positive fundamental \(e\), divided by \(a\), is real and equals \(\lambda_w-1+o(1)\), uniformly under \eqref{tuning}. Indeed the rest costs \(O(\kappa a/w^2)\) by \eqref{pay}, the linear mass bound and the Taylor estimate for \eqref{rem}. All coefficients and the exact mass depend continuously on \(\kappa\). The endpoint signs are opposite by \eqref{conv}. Select a zero, possibly different from the linear crossing. Now \(\norm{\cP(u^a)-Z^a}_\infty\lesssim\kappa w P\). The first cosine has unit spatial \(L^2\) coefficient \(e\) with bounded sup norm, and all higher field terms are \(o(a)\) uniformly. This proves \(a_F\asymp a\).
+
+For graph transport in the old angle, the terms below degree \(K\) vanish, and the angular derivative of the remaining Hamiltonian after adding \(G_t\) is \(O(P)\) by \eqref{pay} and the Taylor proof of \eqref{rem}. Substitution of the actual Poisson field costs at most \(C\kappa w P\) since the angular derivative of the radius on the graph is bounded. At a physical point in the open transition let \(J_0(t,\psi,I,L)\) solve \(I=J_0+u^a(t,\psi,J_0,L)\). Implicit differentiation shows that the physical material derivative of \(J_0\) is minus the graph equation error divided by \(1+u^a_J\). The derivative of the layer value with respect to \(J_0\) is \(-\kappa y W\). This proves the \(C_K\kappa P\) transport bound also at the endpoints by continuity. Off the transition the value depends on \(L\) alone. The derivatives of \(W\) with respect to \(s\) are never needed.
+
+In the separable law the argument \(s(J_0,L)\) has bounded derivatives through order two in physical coordinates on the tube, by \eqref{pay}, \(a=w^{20}\), and the uniform smooth chart. Its difference from the static argument tends to zero in \(C^2\). For \(\sigma\le w\) the modulus of \(b_w\) is bounded by \(C/\log(e w/\sigma)\). This follows by concavity of \(1/\log(e/x)\) near zero, Lipschitz bounds away from zero, and the \(O(1/w)\) cutoff derivatives. For \(\sigma>w\) use boundedness. Multiplication by \(\kappa\asymp1/\log(1/w)\) gives the claimed modulus at all scales by \(1+x+y\le(1+x)(1+y)\) for \(x,y\ge0\). The remaining factors in the gradient are uniformly Lipschitz after removing \(\kappa\), or involve the uniformly Lipschitz primitive of \(b_w\). The law joins the plateaux in \(C^1\), and the same estimates extend across the edges by the smooth collar formulas and compact support in \(L\). At an interior momentum with \(\beta>0\) and a nonturning point of \(s(J_0,L)=4w\) with \(|p|\ge c\), vary \(p\) at fixed \(r,L\). Transversality gives a gradient change of at least \(c\kappa/\log(e w/\sigma)-C_w\sigma\) for all sufficiently small \(\sigma\). This has divergent Dini integral. The same transverse section away from the cusp gives the matching lower \(C^1\) bound. All assertions also hold for the static law with \(u^a=0\) except for the oscillation and defect statements.
+
+\section{Smallness in a prescribed non-Dini modulus}\label{moduli}
+The preceding example is small in \(C^1\), with a uniform inverse logarithmic modulus. A smaller modulus \emph{relative to the shell norm} changes the normalization of the field operator. We spell out the modification because the absolute tail bound used in Proposition~\ref{field} alone would lose a logarithm.
+
+\begin{corollary}\label{thin}
+Let \(\mu\) be a continuous increasing concave modulus on \([0,1]\) with \(\mu(0)=0,\ \mu(1)=1\) and \(\int_0^1\mu(s)\dd s/s=\infty\). For the simultaneous choices of box, period and bump in Section~\ref{nonzero}, take the same fixed-order apertures with \(\Delta<1/2\). In place of \eqref{cusp} take the separable law with
+\begin{equation}\label{thinlaw}
+ b_w(s)=\chi(s/w)\tau(s)
+ \left[\mu(s)-\tfrac12\zeta((s-4w)/w)\mu(|s-4w|)\right]
+ \qquad (w\le s\le\Delta)
+\end{equation}
+and zero outside. Put \(r_w=\mu(w)\), \(J_\mu(w)=\int_w^1\mu(s)\dd s/s\).
+Theorem~\ref{main}(a)--(c) holds for this law along \(w\downarrow0\) with \(r_w\ge w^{1/4}\), replacing \(\ell_w\) in \eqref{tuning} by \(J_\mu(w)\) and the modulus assertion in (c) by a bound \(C_{K,\mu}\eps\mu\). In particular \(\eps\asymp_{K,\mu}\kappa\asymp_{K,\mu}1/J_\mu(w)\) in (c). For an inverse logarithm near zero the restriction on \(w\) holds eventually and the approximate profiles have \(\log\log(1/a_F)\asymp_{K,\mu}1/\eps\).
+\end{corollary}
+\begin{proof}
+The indicated \(w\)'s accumulate at zero, since an eventual upper bound \(w^{1/4}\) would imply a Dini modulus. The bracket in \eqref{thinlaw} lies between \(\mu(s)/2\) and \(\mu(s)\). The lower cutoff, upper taper and cusp change the first logarithmic integral from \(J_\mu(w)\) by \(O_{K,\mu}(1)\). For \(s=wx\) the normalized slope obeys
+\[
+    0\le b_w(wx)/r_w\le x,\qquad
+    0<c_K\le \int_1^{\Delta/w}\frac{b_w(wx)}{r_w} x^{1-2K}\dd x\le C_K .
+\]
+Use concavity and, for the lower bound, \(2<x<3\) for small \(w\). Consequently along any sequence we can pass to a further subsequence on which the second moment in \eqref{moments} divided also by \(r_w\) converges to \(\gamma\), a positive multiple of \(\beta\) with multiplier bounded above and below. The test \eqref{test} and its persistence for small \(c_0\) are uniform over these multiples.
+
+Lemma~\ref{equil} and the graph geometry are unchanged. Lemma~\ref{gap} holds with the new logarithmic integral since \(\int b_w/s\lesssim J_\mu(w)\) and the mass of this integral above fixed \(s_0>0\) stays bounded. All estimates using \(\kappa\ell_w=O(1)\) in Lemma~\ref{bounds} use only \(\kappa\int b_w/s=O(1)\). The higher fields \(Z_j\), \(j\ge2\), even satisfy \(O_l(\kappa r_w H_j)\) in \eqref{pay}, since the particular graph mass uses \(\int b_w w^2/s^3\dd s\lesssim r_w\), while \(w\le r_w\). The remainders \eqref{rem} and the bounds through Lemma~\ref{traces} persist, now measuring field errors relative to
+\[
+                     D_*=B+\kappa r_w P .
+\]
+Indeed \(D_*\ge w^{1/4}\kappa D\), \(\kappa\gtrsim 1/\ell_w\) and \(D=O(w^6)\). Thus even the \(O(\kappa\sqrt{h}D/w)\) cost with \(h=w^3\) in Proposition~\ref{field} is \(o(D_*)\). The error from \(E\) is \(O(\kappa w D)\), and the discarded \(Q_K\) terms have the same absolute bounds as before. Also \(\norm q\lesssim\kappa r_w H_K\) by the particular mass estimate.
+
+We replace the off-diagonal estimate for \(b\) in Proposition~\ref{field}. For \(|m|>\ell_w^2\) the old absolute estimate costs \(O(\kappa B/\ell_w)\). For \(j=|m|\le\ell_w^2,\ m\ne n\), the center \(\alpha=n/m\) has \(|\alpha-1|\ge1/j\). We claim the operator norm for one such retained integral over \(|y-\alpha|\ge h\) is at most
+\begin{equation}\label{offdiag}
+              C\kappa(1+\log(2+j))/j^2 .
+\end{equation}
+At distances \(\ge c/j\) this follows by absolute integration. At smaller distances the support is empty for \(\alpha<1\). For \(\alpha>1\), any contributing \(s\) satisfies \(s\gtrsim1/j\gg w\), so the lower cutoff and cusp are absent. In the \(y\) variable the scalar weight \(b_w(s(y,L))/y_s\), extended by zero, has size \(O(1)\) and Lipschitz constant \(O(j)\) on this neighborhood, by concavity and the smooth upper taper. Extend the crossings by clamping to the endpoints. Reflect around \(\alpha\) using the symmetric deletion. The scalar difference costs \(O(jx)\) at distance \(x\) and the rank-one difference costs \(O(\min(j^{-2},\sqrt x/j))\). Integrating the former times \(C/j^2\) and the latter against \(\dd x/x\) up to \(c/j\) gives \eqref{offdiag}, splitting the latter at \(j^{-2}\). Thus all off-diagonal terms in question together cost \(o(B)\) by summation at each \(n\), followed by the time square norm. This replaces the entire tail and freezing step for those terms.
+
+We obtain \(B\lesssim\kappa r_w P\) and \eqref{jointone}--\eqref{jointtwo} with the extra factor \(r_w\) in both field normalizations. In Lemma~\ref{limitq} divide the limiting mass by this factor too. On \(x\le X\) the weight after division stays bounded at fixed \(X\) and the two tails now cost \(C\int_X^\infty(x^{-2}+x^{2-2K})\dd x\). Hence the same limit follows on the selected subsequence and contradicts the trace. For \eqref{finiteproblem} the absolute error \(O(\kappa w H_K)\) is \(o(\kappa r_w H_K)\) and \(w^2/(\kappa r_w)\to0\), so that contradiction holds as well.
+
+Finally, concavity gives subadditivity. A cutoff at scale \(l=w,\Delta\) multiplying size \(O(\mu(l))\) there contributes at most \(C\mu(l)\min(1,\sigma/l)\le C\mu(\sigma)\) to the modulus, using subadditivity for longer displacements. The same applies to the cusp cutoff. This gives \(C\kappa\mu\) after composition as in Section~\ref{approx}. The positive slope on a fixed subinterval gives the lower bound for \(\eps\). At \(4w\) the main term is locally Lipschitz for fixed \(w\), while the subtracted cusp along a transverse velocity section gives a difference bounded below by \(c_w\mu(\sigma)-C_w\sigma\). The Dini integral diverges. The other estimates in (c) used only the upper bounds on coefficients and remainders and the scalar crossing. This completes the proof.
+\end{proof}
+
+\clearpage
+\section{What remains undecided}\label{scope}
+Theorem~\ref{local} permits locally different area motions, including maps mixing \(r,p\) and distinct layers. It uses their independence of \(L\) on open patches. The physical characteristic flow itself depends on \(L\), so one cannot invoke the theorem merely from the presence of a first integral. A time-dependent conjugacy chosen separately on each radial annulus can also depend essentially on \(L\).
+
+Theorem~\ref{main} identifies a coupled obstruction even when the active slope reaches the testing resonance through a single interval. Three limitations matter for extending it.
+\begin{enumerate}[label=(\arabic*)]
+\item Keeping the original \(\sqrt w\) upper edge would put the first extra numerator at order comparable to \(w^{-1/2}\), by \(y-1\asymp s\). Our induction, orbital separation, nonvanishing and choice of \(c_0\) are for fixed \(K\). They provide no lower bound uniform in this increasing order.
+\item A general \(C^1\) distribution need not have single essential boundaries for all intermediate superlevels or the stated area distribution. Lemma~\ref{divide} permits singular continuous label dependence. A missing interval of labels would introduce jumps in the partition argument, and a plateau at the tested orbit could remove the trace entirely. Also, we use the upper bound \(a_F\le w^{12}\), which does not follow from physical \(C^1\) smallness alone by the arguments here.
+\item The two weight moments in \eqref{moments} can be varied. Their induced operator and forcing are linked by \eqref{test}. We have no proof that every admissible choice passes this nonvanishing test, nor that a vanishing test suffices for solvability. Opening gaps only at selected labels is distinct from using flat gaps dense in every active subband.
+\end{enumerate}
+Thus neither a universal exclusion nor an exact nonstationary example in bare \(C^1\) follows. The sharp regularity threshold for the exact exterior problem is undecided here. The separate fixed-launch question in Rung~7 remains open.
+
+\begin{thebibliography}{9}
+\bibitem{D} Exterior shell project, \emph{The \(C^1\) gap for periodic exterior shells}, local draft, 18 December 2026. See Theorem 2 and Sections 4--7.
+\bibitem{I} Exterior shell project, \emph{Resonant return maps for periodic shells}, local draft, 18 December 2026. See Section 3, Propositions 8 and 12.
+\bibitem{Ku} M. Kunze, \emph{A second look at the Kurth solution in galactic dynamics}, \href{https://arxiv.org/abs/2107.01541}{arXiv:2107.01541}.
+\bibitem{KO} M. Kunze and R. Ortega, \emph{Bifurcation from the Kurth solution in galactic dynamics}, \href{https://arxiv.org/abs/2512.07746}{arXiv:2512.07746}.
+\bibitem{Ar} M.-C. Arnaud, \emph{A non-differentiable essential irrational invariant curve for a \(C^1\) symplectic twist map}, \href{https://arxiv.org/pdf/1104.4929}{arXiv:1104.4929}, p.~2, statement of Birkhoff's theorem.
+\bibitem{He} M.~R. Herman, \href{https://www.numdam.org/item/AST_1983__103-104__1_0/}{\emph{Sur les courbes invariantes par les diff\'eomorphismes de l'anneau}}, vol.~I, Ast\'erisque \textbf{103--104} (1983), Chapter~I, with an \href{https://www.numdam.org/item/AST_1983__103-104__39_0/}{appendix by A.~Fathi}.
+\end{thebibliography}
+\end{document}

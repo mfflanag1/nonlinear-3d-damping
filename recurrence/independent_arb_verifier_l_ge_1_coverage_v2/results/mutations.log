@@ -1,0 +1,17 @@
+PASS private baseline, byte-identical coverage and strips
+M1 exit=1 REJECT 0 orbit-suffix index=400 left=6718750000000000 right=6718750000000000 unit=1e-15
+M2a exit=1 REJECT 0 strip-gap index=102 left=781250000000000 right=796875000000000 unit=1e-15
+M2b exit=1 REJECT 0 J-max index=624 left=4875000000000000 right=4882812500000000 unit=1e-15
+M4 exit=1 REJECT 0 frequency-gap index=1637 left=384765624999999 right=384765625000000 unit=1e-15
+M5 exit=1 REJECT 0 frequency-gap index=10 left=625000000000000 right=687500000000000 unit=1e-15
+M6 exit=2 ERROR src/orbits.c line 14: Arb knot not strictly inside source interval
+M8 exit=2 ERROR src/spec.c line 216: D joins
+M9 exit=2 ERROR src/spectra.c line 170: Q ledger
+P1 empty overhang, W difference > 1/1000 > 34*20/10^15
+P1 exit=1 REJECT 0 orbit-suffix index=400 left=6734374999999999 right=6734374999999999 unit=1e-15
+axis exit=2 missing ts.push_back(i==0?I(0):i==NT?I(1):unit(t*t));
+Q-count exit=2 missing constexpr int bins=256;
+Q-edge exit=2 missing for(int t=0;t<bins;t++)if(o.h.h>=double(t)/bins&&o.h.l<=double(t+1)/bins)
+H-count exit=2 missing constexpr int HN=512;
+H-clamp exit=2 missing il=max(0,int(max(0.,hl)*HN));ir=min(HN-1,int(h*HN));need(il<=ir,"h");
+PASS 9/9 audit probes and 5/5 source mutations rejected

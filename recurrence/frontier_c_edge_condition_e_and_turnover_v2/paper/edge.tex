@@ -1,0 +1,368 @@
+\section{Excluding the radial threshold}\label{sec:edge}
+
+We give a direct enclosure over the entire interval of stellar
+indices. The singularity that must be kept is in two labels. A
+bound using the binding energy alone would give a nonintegrable
+majorant at the limiting index.
+
+\begin{theorem}[Spectral separation at the first edge]\label{edge:main}
+For $1\le k\le1+10^{-4}$, $\mathcal K_k=K^{(k)}(\Sigma_k)$ is
+positive trace class. Its eigenvalues, ordered with multiplicity,
+satisfy
+\[
+ \lambda_1(\mathcal K_k)>1.05,\qquad
+ \lambda_2(\mathcal K_k)<.95,\qquad
+ \|(1-\mathcal K_k)^{-1}\|_{X\to X}<20 .
+\]
+In particular \eqref{eq:E} holds on $1\le k\le1+10^{-4}$. The value at
+one uses the interior derivative of the distribution and a limit
+of spectral parameters from below.
+\end{theorem}
+
+The argument is a singular version of the velocity comparison
+in \cite{v1}. We first prove a clock inequality up to and including
+the cutoff. We then integrate a positive majorant over velocity,
+subtracting a single invariant on all orbits. This leaves a
+one-dimensional finite element calculation with three additional
+coefficients. No truncation of orbital harmonics is used.
+
+\subsection{Profile bounds}\label{edge:profile}
+
+For this section put $s=r^2$, $Y(s)=y(\sqrt{s})$,
+$q(s)=-2Y'(s)$ and $\rho=Y_+^p$, $p=k+3/2$. Thus
+$q(s)=\int_0^1 z^2\rho(sz^2)\,dz$. The rational comparison
+from \cite{cross,v1} is checked again here. Use $x=s/29$, dots
+for $x$ derivatives, and coefficient lists in ascending order.
+\begin{align*}
+ N&=[1000000,-39450,-1239258,420577,-162871],\\
+ D&=[1000000,4793897,4409199,-1746383,807846],\\
+ Y_0&=N/D,\quad q_{\rm c}=-2\dot Y_0/29,\qquad
+ \rho_{\rm c}=-(6\dot Y_0+4x\ddot Y_0)/29 .
+\end{align*}
+For $\eta=12\cdot10^{-6}$ the polynomial tests on $[0,1]$ are
+\[
+ D>0,\quad \dot Y_0<0,\quad xY_0<1/8,\quad Y_0(1)<-1/500,\quad
+ |\rho_{\rm c}^2-Y_0^5|<\eta(\rho_{\rm c}+\eta/4).
+\]
+In \texttt{profile.h} multiply through by positive denominators.
+For a polynomial of degree $n$, monomial $x^j$ contributes
+$\binom{i}{j}j!(n-j)!$ to the $i$th Bernstein coefficient
+scaled by $n!$. Halve any inconclusive interval by de Casteljau
+subdivision, clearing powers of two. Exact integer arithmetic
+gives positive coefficients on twelve leaves in total, with the
+endpoint sign checked separately.
+
+In particular $\rho_{\rm c}>-\eta/4$. For $z=(Y_0)_+^{5/2}$
+the upper test gives $(\rho_{\rm c}-\eta/2)^2<z^2+\eta^2/2$,
+also when $Y_0<0$ since then $Y_0^5<0$. If $Y_0\ge0$ the
+other test gives $z<\rho_{\rm c}+\eta/2$. If $Y_0<0$ this
+last bound follows from $z=0$. Thus
+$|\rho_{\rm c}-z|\le 5\eta/4$. Since
+$\sup_{0\le u\le1}u^{5/2}|\log u|<.15$, the radial equation
+residual of $Y_0$ has modulus at most $e=3\cdot10^{-5}$.
+For $v=r(Y-Y_0)$ the equation is $v''+A v=r f$ in radius, with
+$|f|\le e$ and $A$ the nonnegative decreasing secant slope of
+the power. The central data vanish. Differentiating the energy
+$(v'^2+A v^2+\epsilon)^{1/2}$ and taking $\epsilon\downarrow0$
+gives $|v'|\le er^2/2$, $|v|\le er^3/6$. Hence on $0\le s\le29$
+\begin{equation}\label{edge:comparison}
+ |Y-Y_0|\le 5e x,\qquad |q-q_{\rm c}|\le 2e/3,\qquad
+ |\rho-\rho_{\rm c}|\le3e .
+\end{equation}
+The last estimate uses $x\max(Y_+,(Y_0)_+)\le1/8+5e$.
+Evaluation at the stated endpoints gives $28.65<R^2<28.71$.
+
+\subsection{Separating the corner in the orbital clock}
+
+\begin{lemma}[Two-label bound]\label{edge:clock}
+Write $h=E_0-E$, $\ell=J^2$, $c=.55$ and $d=.002$. On all
+occupied orbits, including the limiting circles and diameters,
+\begin{equation}\label{edge:divisor}
+ .0999<\Sigma_k^2<.1006,\qquad
+ \Omega^2-\Sigma_k^2\ge c h+d\ell .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppress $k$ on the clock. Set $W(s)=-2sY(s)$ and use divided
+differences with confluent nodes. For squared turns $0\le a\le b\le29$
+put
+\begin{align*}
+ L&=W[a,a,b],\qquad U=W[a,b,b],\\
+ h&=-W[a,b]/2,\qquad \ell=-W(a)-2ah,\\
+ (h_a,h_b)&=-(L,U)/2,\qquad (\ell_a,\ell_b)=(bL,aU).
+\end{align*}
+The formulas also define smooth extensions to unoccupied turns.
+On the outward leg set $t=\sin^2(\gamma/2)$,
+$s=a+(b-a)t$, $Q=W[a,s,b]$. With brackets denoting uniform
+average in $0\le\gamma\le\pi$ in the next formula, the radial
+period and squared frequency are
+\[
+ \mathcal T=\pi M,\qquad M=\langle Q^{-1/2}\rangle,\qquad
+ F=\Omega^2=4/M^2 .
+\]
+Indeed $(ds/dt_{\rm phys})^2=4(s-a)(b-s)Q$.
+
+Here $H=W''=(\rho+q)/2$ is positive, decreasing and convex.
+The integral for $q$ first gives $Y'\le0$, $q'\le0$ and
+$Y''\ge0$, then $\rho''\ge0$ and $q''\ge0$. It also gives
+$|H'|\le1$ using $q\le1/3$. The simplex integral formula for
+divided differences therefore makes $Q,L,U$ decreasing in each
+node, $F$ decreasing in each turn, and the negatives of the
+third divided differences nonnegative and decreasing in each
+node. These signs hold through the surface.
+
+\paragraph{Interval evaluation.}
+The program \texttt{clock.h} tabulates $W_{\rm c}=-2sY_0$,
+$W'_{\rm c}$ and a box for the actual $H$ at step $1/2048$ in
+$s$. The box uses $Y_+$ from \eqref{edge:comparison} raised
+to $5/2$, the value $q_{\rm c}$ and total radius enlargement
+$.0000175$. On a grid cell enclose $H$ by endpoint monotonicity.
+By \eqref{edge:comparison},
+$|W''_{\rm c}-H|\le.000055$. Integration once and twice from
+the left endpoint gives enclosures of $W'_{\rm c}$ and
+$W_{\rm c}$. Compute a secant by differencing and intersect
+with its derivative range. Use differencing once more for
+$W_{\rm c}[a,s,b]$, intersecting with the curvature range
+divided by two, and add error $.0000275$ to recover $Q$.
+For coincident nodes use the derivative or half-curvature
+range. In the height formula the bounds for $W_{\rm c}-W$
+and its derivative are $.0003s^2/29$ and
+$(.0003/29+.00002)s$, respectively.
+
+The table entries and $\sin^2(\gamma/2)$ at all angular
+endpoints are converted outwards from Arb to multiples of
+$2^{-40}$. The inner loops use signed integer intervals,
+128-bit products, directed division and integer square roots
+checked by squaring. Rounding a middle node down costs its
+displacement times $1/6$ by the simplex formula. On each
+angular panel use the two endpoint boxes for $Q$, bounding
+the whole panel. At the diameter use $a=0$, the two surface
+bounds and $8192$ panels. This gives
+\[
+ 2^{40}\Sigma_k^2\in[109922735809,110546515153].
+\]
+
+\paragraph{Nonsingular rectangles.}
+Outside $[0,3/4]\times[24,29]$, bisect turn rectangles, clipping
+the coordinate ranges to the triangle $a\le b$. Discard empty
+intersections and boxes where the lower vertex already gives
+$h<0$. Check
+\[
+ F(a_1,b_1)>\overline{\Sigma_k^2}+c\,\overline{h(a_0,b_0)}
+                                    +d\,\overline{\ell(a_1,b_1)}
+\]
+with subscripts zero and one denoting the lower and upper
+vertices. This is sufficient by monotonicity, even when the
+upper vertex is unoccupied. The program uses up to $1024$
+angular panels and accepts $1039$ rectangles.
+
+\paragraph{Corner derivatives.}
+On the remaining rectangle put $f_a=-F_a$, $f_b=-F_b$.
+The two interval tests are
+\begin{equation}\label{edge:signs}
+ f_b>cU/2,\qquad f_b/U-f_a/L>d(b-a).
+\end{equation}
+At fixed $a$, $F-ch-d\ell$ decreases in $b$ by the first sign.
+The outward secant test in \texttt{clock.h} checks
+$h(3/4,24)>0$ and $h(0,29)=Y(29)<0$. Since $h_a,h_b<0$,
+each $0\le a\le3/4$ has a unique $b=b_0(a)$ with $h=0$.
+Along this cutoff $b_0'=-L/U$, so the second
+sign gives a positive derivative in $a$ of $F-d\ell$.
+The minimum on the occupied corner is thus attained at
+$(0,R^2)$, where it equals $\Sigma_k^2$.
+
+For the interval calculations write $Q_s$ for differentiation in
+the independent middle node before substitution. The total turn
+derivatives satisfy
+\begin{align*}
+ -Q_s &= (W[a,s,s]-W[s,s,b])/(b-a),\\
+ -\partial_a Q &= (W[a,a,s]-Q)/(b-a)+(1-t)(-Q_s),\\
+ -\partial_b Q &= (Q-W[s,b,b])/(b-a)+t(-Q_s),\\
+ f_i&=4M^{-3}\langle Q^{-3/2}(-\partial_i Q)\rangle,\quad i=a,b .
+\end{align*}
+Each divided quotient in the first three lines is a negative
+third divided difference. Upper bounds use the lower vertex and
+the left angular endpoint with middle node rounded down. Lower
+bounds use the upper vertex and the right endpoint with middle
+node rounded up. Bound the factors $1-t,t$ separately. This
+gives an upper bound for $f_a$ and a lower bound for $f_b$
+by interval products. There are $1097$ accepted rectangles for
+\eqref{edge:signs}, using $128$ panels or, at the final depth,
+$2048$. All inequalities use strict outward comparisons.
+\end{proof}
+
+\subsection{A singular velocity integral and its finite rank subtraction}
+
+\begin{proof}[Proof of Theorem~\ref{edge:main}]
+Pairing the two signs on each nonzero orbital harmonic below
+the threshold gives the covariance multiplier
+$j^2\Omega^2/(j^2\Omega^2-\zeta^2)$ on both signs, since
+radial potentials are even in orbital angle. By
+Lemma~\ref{edge:clock} this multiplier is bounded, for
+$0\le\zeta\le\Sigma_k$, by
+\[
+ m(h,\ell)=1+\frac{\beta}{ch+d\ell},\qquad \beta=.101 .
+\]
+For any polynomial $P$ of degree at most two, set
+$R_*=11/2$ and $u(r)=r(V(r)-V(R_*))$. Parseval after
+subtraction of the orbit constant $V(R_*)+P(h)$ gives
+\begin{equation}\label{edge:maj}
+ (\mathcal K_k V,V)_X
+ \le\int_0^{R_*}\int |u(r)-rP(h)|^2\,d\mu_r\,dr,
+ \qquad d\mu_r=4\pi w m\,dv .
+\end{equation}
+The velocity integral is restricted to occupied velocities.
+Here $u\in H^1_0(0,R_*)$ and
+$\|u'\|_2^2=\int_0^{R_*}r^2|V'|^2\,dr\le\|V\|_X^2$
+by integration by parts and density.
+
+At fixed radius write $Y=Y(r^2)>0$ and
+$z=|v_r|/|v|$. In $(h,z)$ coordinates the measure is bounded by
+\begin{equation}\label{edge:velocity}
+ C\sqrt{Y-h}
+ \left(1+\frac{\beta}{ch+2dr^2(Y-h)(1-z^2)}\right)\,dh\,dz,
+ \quad 0<h<Y,\quad 0<z<1,\qquad C=3.751125 .
+\end{equation}
+Here $h^{k-1}\le1$ since $0<h\le Y\le1$. For $k\ge1$,
+Bernoulli's inequality $(1-t)^k\ge1-kt$ integrated against
+$t^{1/2}\,dt$ on $[0,1]$ gives
+$\mathrm B(3/2,k+1)\ge 2/3-2k/5$, hence
+$k/\mathrm B(3/2,k+1)\le C$.
+With $e_r=2dr^2$, the total mass $M_r$ satisfies
+\begin{equation}\label{edge:mass}
+ M_r\le C\sqrt Y\left[
+ \tfrac23 Y+\frac{\beta}{c-e_r}\left(1+\log(c/e_r)\right)\right].
+\end{equation}
+Indeed the denominator is at least
+$(c-e_r)h+e_rY(1-z)$, and we integrate first in $h$ using
+$\sqrt{Y-h}\le\sqrt Y$ in this term. This also proves that
+the operator in \eqref{edge:maj} exists as a trace-class limit.
+For $P=0$ the evaluation of $u(r)$ on $X$ has squared norm
+$r(1-r/R_*)$. Summing the bound over an orthonormal basis
+gives a finite trace by \eqref{edge:mass}, and the original
+positive multipliers increase to the asserted limit.
+For $\zeta=\Sigma_k+i\epsilon$ the paired multiplier has
+modulus bounded by its value at $\Sigma_k$, since the real part
+of the denominator increases by $\epsilon^2$. Dominated
+convergence of the rank-one integrals gives the same trace-norm
+limit from above the real axis.
+
+\paragraph{A common measure on each interior cell.}
+Write $A=1/128$, $B=341/64$ and $\Delta=1/256$.
+On each cell $[r_i,r_i+\Delta]\subset[A,B]$ enclose the
+depth by $0<Y_-\le Y\le Y_+$ using \eqref{edge:comparison} at
+the endpoints. For an angular bin ending at $z_1<1$, put
+$f=2dr_i^2(1-z_1^2)$. Then the true denominator in
+\eqref{edge:velocity} is at least
+\[
+ (c-f)h+fY\ \ge\ (Y_-/Y_+)\big((c-f)h+fY_+\big).
+\]
+Thus we may use the upper depth $Y_+$ throughout the
+integrand and range of integration, the lower angular factor
+$f$, and the enlarged numerator $\beta Y_+/Y_-$.
+This is a majorant of measures before integrating a square.
+Bounding the moments individually in a signed quadratic form
+would not justify the same step.
+
+Use the $63$ initial bins of width $1/64$ and halve the
+last bin toward $z=1$ a further $36$ times. On the last cap
+of width $\delta=2^{-42}$ use the lower denominator
+$2\sqrt{ch\,2dr_i^2(Y_+-h)(1-z)}$ after the depth replacement.
+For $j=0,\ldots,4$ put $v_j=\int_0^{Y_+}h^j\sqrt{Y_+-h}\,dh$,
+so $v_0=2Y_+^{3/2}/3$ and $v_{j+1}/v_j=Y_+(2j+2)/(2j+5)$.
+For each ordinary bin let $g=fY_+/(c-f)$ and
+\begin{align*}
+ I_0&=2\left(\sqrt{Y_++g}\operatorname{arctanh}
+             \sqrt{\frac{Y_+}{Y_++g}}-\sqrt{Y_+}\right),&
+ I_{j+1}&=v_j-gI_j .
+\end{align*}
+These are the moments with divisor $h+g$ by polynomial division.
+The majorant moments used in \texttt{velocity.h} are
+\[
+ M_{ij}=C\left[v_j+\frac{\beta Y_+}{Y_-}
+ \left(\sum_{\rm bins}\frac{|\mathrm{bin}|\,I_j}{c-f}
+ +\frac{2Y_+^j}{2j+1}\sqrt{\frac{\delta Y_+}{2cdr_i^2}}\right)\right].
+\]
+On all $1362$ cells $M_{i0}<20$.
+
+\paragraph{Keeping the invariant on the tails.}
+Set $P=\sum_{j=0}^2 p_jh^j$. Let $S_*=5.36$, which exceeds
+$R$, and $Y_B$ be the upper bound at $B$ from
+\eqref{edge:comparison}. The program checks $Y_B<.01$ and
+\begin{align*}
+ \int_0^A rM_r\,dr
+ &\le C\frac{A^2}{2}
+ \left[\tfrac23+\frac{\beta}{c-e_A}(2+\log(c/e_A))\right]<.001,\\
+ M_r&\le C\sqrt{Y_B}
+ \left[\tfrac23Y_B+\frac{\beta}{c-e_{R_*}}
+             (1+\log(c/e_B))\right]=:M_o<.20
+ \quad (B\le r\le S_*),\\
+ M_o(S_*-B)(R_*-B)&<.0015 .
+\end{align*}
+The first bound integrates the logarithm exactly. On both tails
+use $|u-rP|^2\le2|u|^2+2r^2|P|^2$ and
+$|u(r)|^2\le r(1-r/R_*)\|u'\|_2^2$.
+Their total contribution is bounded by
+\begin{equation}\label{edge:border}
+ .005\|u'\|_2^2+\mathcal P(p),\qquad
+ \mathcal P(p)=6\sum_{j=0}^2
+ \big[.001A+M_o S_*^2(S_*-B)10^{-4j}\big]|p_j|^2 .
+\end{equation}
+This uses $|P|^2\le3\sum_j h^{2j}|p_j|^2$ and includes the
+same invariant as in the interior.
+
+\paragraph{Certified inertia.}
+Let $u_\Delta$ be the continuous piecewise linear nodal
+interpolant on $[0,R_*]$, with both endpoint values zero.
+It is the orthogonal projection for the derivative norm. For an
+interpolant $v$ write $\mathcal B(v,p)$ for $\mathcal P(p)$
+plus the interior majorant integrated against $|v-rP|^2$.
+The real symmetric matrix of
+\[
+ .94\|v'\|_2^2-\mathcal B(v,p)
+\]
+has $1407$ interior nodes followed by three polynomial coefficients.
+The radial integration uses the ordinary element mass matrix
+$\Delta\left(\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right)/6$
+with moments $M_{ij}$, since $rP$ is also linear in $r$ for
+fixed $h$. Eliminate in nodal order with the three border columns
+retained, then in polynomial order, subtracting each pivot
+outer product divided by that pivot. All pivots exclude zero
+and exactly four are negative. These are nodes 307 and 770 and
+the first two polynomial pivots. The original three-dimensional
+polynomial block is negative definite by the penalty. Completing
+the square in $p$ leaves the nodal Schur complement
+$.94\|v'\|_2^2-\min_p\mathcal B(v,p)$. By Sylvester's law
+it has $4-3=1$ negative direction, so on a subspace of codimension one
+$\min_p\mathcal B(v,p)\le.94\|v'\|_2^2$.
+
+Take the preimage under interpolation and choose this minimizing
+$p$ for $u_\Delta$. Apply the triangle inequality to the
+interior square and the penalty jointly. The difference has
+zero penalty and vanishes at the mesh nodes in the radial
+variable, so interval Poincar\'e costs
+$20\Delta^2/\pi^2$ in squared norm. By Cauchy--Schwarz and
+orthogonality, \eqref{edge:maj} is bounded there by
+\[
+ \left(.005+.94+\frac{20\Delta^2}{9}\right)\|V\|_X^2
+ <.95\|V\|_X^2
+\]
+for $V\ne0$. The preimage has codimension at most one.
+Min--max, Lemma~\ref{hom:top} and the spectral theorem prove
+all assertions.
+\end{proof}
+
+\paragraph{Precision and failure tests.}
+The native calculation sets and checks one FLINT thread.
+At $128$ and $192$ bits the serialized outward bounds and
+counts in \texttt{edge.log} agree byte for byte. The replay
+checks the direct imports and libraries with \texttt{nm -u} and
+\texttt{otool -L}. No direct mathematical library calls outside
+FLINT were found. Tightening $\eta$ by a factor ten fails the
+exact profile test. Replacing $.002$ by $.005$ in
+\eqref{edge:divisor} is contradicted by the occupied turn pair
+$(2,20.75)$, using an upper clock enclosure there. Lowering
+the finite element threshold from $.94$ to $.82$ gives five
+negative pivots. This last failure concerns the majorant,
+with no converse claim about the true spectrum.

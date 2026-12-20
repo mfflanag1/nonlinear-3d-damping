@@ -1,0 +1,270 @@
+\pdftrailerid{}
+\pdfinfoomitdate=1
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1.02in,top=1.0in,bottom=1.02in,headheight=16pt,headsep=16pt,footskip=23pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,mathrsfs,booktabs,array,microtype,xcolor,fancyhdr,enumitem}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{rust}{HTML}{AF481A}
+\definecolor{ink}{HTML}{183148}
+\definecolor{tone}{HTML}{006A64}
+\usepackage[colorlinks=true,linkcolor=tone,citecolor=tone,urlcolor=tone,bookmarks=false]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\sffamily\color{ink}\runningtitle}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\eps}{\varepsilon}
+\numberwithin{equation}{section}
+\raggedbottom\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2.75em}
+\setlist{itemsep=3pt,topsep=4pt,parsep=1pt}
+\newcommand{\frontmatter}[3]{%
+\thispagestyle{plain}\noindent{\small\sffamily\color{tone}FRONTIER C\quad/\quad #1\hfill RESEARCH DRAFT\qquad 20 DECEMBER 2026}
+\par\vspace{8pt}\hrule\vspace{15pt}
+\noindent{\LARGE\bfseries\color{ink}#2\par}\vspace{9pt}
+\noindent{\large #3\par}\vspace{13pt}}
+\newcommand{\runningtitle}{The first radial threshold and resonant work}
+\hypersetup{pdftitle={The first radial threshold and resonant work in a pure star},pdfauthor={Frontier C research project}}
+\begin{document}
+\frontmatter{18A v2}{The first radial threshold and\\[3pt] resonant work in a pure star}{A spectral enclosure and two tests for a change of sign}
+
+\noindent
+For the centrally normalized isotropic polytrope we enclose
+the self-adjoint field response at the lowest occupied frequency.
+Uniformly for kinetic index $1\le k\le1.0001$ there is one
+eigenvalue above $1.05$ and all other eigenvalues lie below $.95$.
+A comparison of the orbital clocks resolves the singularity on
+the cutoff diameter. A velocity integral with three invariant
+subtractions then suffices for an inertia calculation.
+We also prove Lipschitz continuity of the edge response in trace
+norm at one. This removes the remaining edge hypothesis in the
+fixed-interval comparison of \cite{17B}. Its other analytical
+premises, including outgoing solvability, are retained.
+
+\smallskip\noindent
+For positive radiation a moving Fourier jump prevents complete
+recovery at any fixed positive slow time. The normalized work has
+long-window mean
+at least $1/\sqrt{12}$ in the limit inferior. A two-sided restart
+proves this for the coupled equations, with all overtones.
+We give a necessary accuracy bound for a proposed turnover test,
+an alternative using a bulk residual, and an arbitrary-order
+analytic trial proving early loss. A finite calculation shows
+a candidate drop. It does not certify a physical rebound.
+
+\section{Problem and normalization}\label{sec:setup}
+
+Use the three-dimensional spherical gravitational equation
+\[
+ f_t+\{f,|v|^2/2+U_f\}=0,\quad
+ \Delta U_f=4\pi\int f\,dv,\quad U_f(\infty)=0
+\]
+with $\{a,b\}=\nabla_x a\cdot\nabla_v b-\nabla_v a\cdot\nabla_x b$.
+For $E=|v|^2/2+U_0(r)$ and $h=E_0-E$ take
+\[
+ f_0=\varphi(E)=c_0(k)h_+^k,\quad
+ c_0(k)^{-1}=16\pi^2\sqrt2\,\mathrm B(3/2,k+1),\qquad
+ U_0=U_{f_0},\quad E_0-U_0(0)=1 .
+\]
+Thus $4\pi\int f_0\,dv=(E_0-U_0)_+^{k+3/2}$.
+Write $w=-\varphi'(E)$ on occupied phase space,
+$J=|x\times v|$, $D=\{\cdot,E\}=\Omega\partial_\theta$,
+with radial angle zero at pericenter. Write
+$d\mu\,d\theta/(2\pi)$ for phase volume after rotations. Thus for
+spherical $F$, $\int F\,dx\,dv=\int\langle F\rangle_\theta\,d\mu$,
+where $d\mu=8\pi^2 J(2\pi/\Omega)\,dJ\,dE$ and the angular
+average has mass one.
+Potentials vanish at infinity and
+$\|V\|_X^2=\int_0^\infty r^2|V'|^2\,dr$.
+Pairings are linear in the first variable.
+For the coefficient $V_j$ of $e^{ij\theta}$ define
+$K(\zeta)=K^{(k)}(\zeta)$ by
+\[
+ (K(\zeta)V,W)_X=\int w\sum_{j\ne0}
+       \frac{j\Omega V_j\overline{W_j}}{j\Omega-\zeta}\,d\mu .
+\]
+Let $\Sigma_k=\Omega(E_0,0)$ and $\mathcal K_k=K(\Sigma_k)$,
+taken from below. At $k=1$ use the interior value of the weight.
+The corner bounds below justify this definition and agree with
+the upper boundary value. In the notation of \cite{17B}, the
+condition to be tested is
+\[
+ V_1(E_0,0)=0\quad\text{for every }V\in\ker(1-\mathcal K_k).
+ \tag{E}\label{eq:E}
+\]
+Sections~\ref{sec:homology}--\ref{sec:transfer} concern the
+linear problem including $k=1$. The nonlinear results require
+$1<k\le1+10^{-4}$ fixed.
+
+\paragraph{Analytical premises for the nonlinear statements.}
+We use the simple lowest gap frequency $\omega$ and crossing
+of \cite{cross}, the canonical launch and quadratic coordinate
+of \cite{13A}, the clock, response and analytic matching of
+\cite{14A}, the estimates of \cite{15B,16B} and the continuation
+and comparison theorems of \cite{17B}. These are provisional
+project inputs. In particular take the solution of
+\[
+ (D-i\omega)S_1=H_1,\quad e=-DS_1,\quad U_{we}=H_1\ \text{real},
+ \qquad \|e\|_w^2-\|H_1\|_X^2=N=2\lambda^2,\quad\lambda=2\omega .
+\]
+The launch is $\exp(\eps\{S_1+\bar S_1,\cdot\})f_0$ with
+the collar extension of \cite{13A}. The modal observable is
+$|z_{\rm mode}|^2$ for the coordinate determined near zero by
+$z_{\rm mode}+\ell(X_2(t,z_{\rm mode}))=\ell(f-f_0)$,
+$\ell(F)=(i\omega/N)\int F\bar S_1$, with the quadratic
+profile $X_2$ of that paper.
+
+\paragraph{Outgoing equation and matching.}
+At $p\omega+i0$ put $1-K=P_p-iT_p^*T_p$ with $P_p$
+self-adjoint. In squared turns $a\le b$, $d\mu=L_\mu\,da\,db$,
+the row map $T_p$ takes every coefficient $V_j$ with
+$x=p\omega/j$ in the occupied band on $\Omega=x$.
+The row space $Y_p$ is the direct sum with
+$d\sigma_x=\pi x\rho_x\,da$, $\rho_x=wL_\mu/|\Omega_b|$.
+Use $Q_p=T_p(P_p-iT_p^*T_p)^\dagger T_p^*$, taking the
+inverse on the orthogonal complement of the common kernel
+and zero on the kernel. Only $j=1$ occurs at $p=2$. Write
+$T=T_2$, $B=\{H_1,S_1\}/2$, $C_*=\{we,S_1\}/2$ and
+$b_*=B_1|_{\Omega=\lambda}$. Define
+\[
+ (c_*,V)_X=\operatorname{pv}\int w\sum_{j\ne0}
+  \frac{j\Omega B_j\overline{V_j}}{j\Omega-\lambda}\,d\mu
+         +\int C_*\overline V\,dx\,dv .
+\]
+The hypothesis of outgoing solvability is existence of $W$ in
+\begin{equation}\label{eq:out}
+ (P_2-iT^*T)W=c_*+iT^*b_*,\quad
+ r_*=TW+b_*,\qquad G=\|r_*\|_{Y_2}^2 .
+\end{equation}
+The edge enclosure alone gives neither solvability nor $G>0$.
+On the narrower range $1<k\le1+10^{-14}$, a separate primal
+estimate \cite[Thm.~1]{primal} gives both under its own stellar
+and mode premises, with the same $N=2\lambda^2$. We keep
+\eqref{eq:out} and any strict sign hypotheses explicit throughout.
+
+At each reduced $x=P\omega/J_0$ use the cylinder
+$(\psi,y)\in\mathbb T\times\mathbb R$ and $s=\eps t$.
+Write $\nu=J_0^2\Omega\partial_E\Omega|_J$ and
+\begin{align*}
+ U&=2\operatorname{Re}\sum_{m>0}q_{mP,mJ_0}e^{im\psi},&
+ u_s+yu_\psi-\nu U_\psi u_y&=-U_\psi,\quad u(0)=0,\\
+ M_{mP,mJ_0}&=\int (u-u^{\rm lin})_m\,dy,&
+ q_p&={\bf1}_{p=2}r_*-Q_p M_p/\pi .
+\end{align*}
+Here $u^{\rm lin}$ drops the acceleration with the same input.
+A temporal cutoff sets higher applied rows to zero and retains
+the full transported law. The work is
+\[
+ \mathcal H(s)=\sum_{(P,J_0)}\frac{J_0 x^2}{2}
+ \int\rho_x\int_{\mathbb R}\langle u^2\rangle\,dy\,da ,
+\]
+where angle brackets use normalized angle. The matching and
+work are independent of the invisible components of the field.
+
+\input{homology}
+\input{edge}
+\input{transfer}
+
+\section{Autonomous comparison and the sign of a work change}
+
+\begin{corollary}\label{cor:auto}
+For every fixed $1<k\le1+10^{-4}$, with the nonlinear inputs
+of Section~\ref{sec:setup} including \eqref{eq:out}, all conclusions
+of \cite[Thm.~5]{17B} hold without an additional hypothesis at
+the first edge. In particular, on every fixed $0\le s\le S<\infty$
+and for $0<\delta<1/10$,
+\begin{align}
+ \|g-g_{\rm a}\|_2&=O_{S,\delta}(\eps^{2-\delta}),\nonumber\\
+ |z_{\rm mode}(s/\eps)|^2&=\eps^2-\eps^3\mathcal H(s)/N+
+          O_{S,\delta}(\eps^{7/2-\delta}).
+ \label{eq:aut}
+\end{align}
+Here $g,g_{\rm a}$ are the density in the moving frame and its
+matched approximation in that theorem.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{edge:main} gives zero edge kernel and hence
+\eqref{eq:E} with the same upper boundary value and pericenter
+convention as in \cite{17B}. Theorem~1 there supplies the full
+wave continuation. Its proof also treats every temporal cutoff
+$D_0\ge2$. Apply \cite[Thm.~5]{17B} to the full system with
+the launch of \cite[Thm.~3]{16B}. In particular the estimate
+(3.9) of \cite{17B} uses weights $3/10,7/10$ on the two
+radial bounds, giving radial power $17/20$ and field power
+$7/20$. The window factor in the proof of (3.13) tends to
+zero as $\eps^{7/40-\delta}$ for the entire stated range.
+\end{proof}
+
+For an applied trial $\tilde q$ and its exact incoming traces,
+the signed test of \cite[Thm.~8]{17B} uses
+\[
+ \tilde D_{ab}=\pi^{-1}\operatorname{Im}\int_a^b
+ (\tilde M_2,\bar r_*)_{Y_2}\,ds-G(b-a),\qquad
+ R_{ab}=\pi^{-1}\sqrt{2G(b-a)\mathcal D(S)} .
+\]
+With $\mathcal D(S)<1$ it encloses
+$(\mathcal H(a)-\mathcal H(b))/(2\lambda)$ by
+$\tilde D_{ab}\pm R_{ab}$. A positive lower endpoint gives
+a gain in modal square of at least
+$\lambda(\tilde D_{ab}-R_{ab})\eps^3/N$ for sufficiently small
+launch by \eqref{eq:aut}. A negative upper endpoint gives loss.
+The imaginary part uses the product $\tilde M_2 r_*$.
+\input{work}
+\input{defect}
+\input{trial}
+\input{computation}
+
+\clearpage
+\section{Scope of the conclusions}
+The threshold calculation removes \eqref{eq:E} as a separate
+premise. It does not exclude interior point spectrum, decide
+outgoing solvability or establish strict radiation. Under those
+last two assumptions where needed, the normalized work has a
+positive long-window lower bound. Its monotonicity after the
+initial interval is open. No positive margin for a physical
+O'Neil rebound is asserted here. None of the comparisons permits
+substitution of $S=c/\eps$.
+
+\paragraph{Campaign contract, line 3 verbatim.}
+\begin{quote}\small
+Started 15 December 2026, 04:09 UTC. Target checkpoint 06:39 UTC. See the original project instructions in handoff/CODEX.md. The forward decision concerns classical gravitational Vlasov–Poisson in three space dimensions with no external point mass. Fix a pure isotropic compact Lane–Emden reference with kinetic index \(1<k<7/2\). Match mass and remove center and momentum drift. Use phase \(C^1\) initial smallness, connected positivity, one compact phase box common to the sequence and the entire future. A negative witness needs arbitrarily small data, each with two sequences of times tending to infinity on that same orbit with an absolute positive spatial \(L^2\) force gap after optimizing translations and rotations independently. The positive route requires actual convergence to an identified equilibrium on a stated open set of initial data.
+\end{quote}
+The canonical launch uses the isolated classical equation and one
+fixed admissible pure star. Spherical symmetry and canonical
+transport give both centering conditions and preserve mass.
+The launch tends to the reference in phase $C^1$ and preserves
+connected positivity. The support control is on finite horizons.
+No same-orbit late force separation or open convergence set has
+been established. \textbf{Rung 7 remains open.}
+
+\begingroup\small\begin{thebibliography}{9}
+\bibitem{cross} \emph{A radial gap in the pure Lane--Emden star},
+Release 45.
+\bibitem{v1} \emph{A radial eigenmode and its bare second-harmonic trace},
+Frontier C, first enclosure.
+\bibitem{13A} \emph{Radiation loss and trapping in a collisionless star},
+Frontier C, 13A.
+\bibitem{14A} \emph{Resonant layers of a stellar gap mode},
+Frontier C, 14A.
+\bibitem{15B} \emph{A stellar gap mode on the bounce scale},
+Frontier C, 15B.
+\bibitem{16B} \emph{Radiation and folded resonant layers in a pure star},
+Frontier C, 16B v2.
+\bibitem{17B} \emph{Continuation of the resonant waves of a stellar gap mode},
+Frontier C, 17B v2.
+\bibitem{primal} \emph{A primal bound for the outgoing field and two signs
+on the resonant arc}, Frontier C, revision 2.
+\end{thebibliography}\endgroup
+\noindent\small Local research manuscripts, December 2026.
+Versions are listed in \texttt{verify/INPUTS.sha256}.
+Independent mathematical and enclosure review is pending.
+\end{document}

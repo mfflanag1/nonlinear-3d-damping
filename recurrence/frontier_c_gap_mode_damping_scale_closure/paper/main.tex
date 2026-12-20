@@ -1,0 +1,1424 @@
+\pdftrailerid{}
+\pdfinfoomitdate=1
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathrsfs,lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{103E51}
+\definecolor{linktone}{HTML}{006553}
+\usepackage[colorlinks=true,linkcolor=linktone,citecolor=linktone,urlcolor=linktone]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\sffamily\color{ink}Matching on a stellar bounce interval}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\raggedbottom\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\eps}{\varepsilon}
+\numberwithin{equation}{section}
+\hypersetup{pdftitle={A stellar gap mode on the bounce scale},pdfauthor={Frontier C research draft}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{ink} FRONTIER C \quad / \quad 15B
+\hfill ANALYTIC DRAFT \quad 19 DECEMBER 2026}
+\begin{center}
+{\LARGE\bfseries A stellar gap mode on the bounce scale}\\[6pt]
+{\large Inverting material levels in the resonant strips}
+\end{center}
+
+\noindent
+We study a radial mode of a self-gravitating collisionless star,
+excited by a canonical displacement of size $\eps$. Assuming the
+provisional stellar estimates specified below and solvability of
+the outgoing equation, we derive the matched work on the actual
+orbit for $0\le s=\eps t\le S$, with $S>0$ fixed and small.
+The squared mode loses $\eps^3\mathcal H(s)/N+O(\eps^{27/8})$.
+The function $\mathcal H$ accounts for all commensurate
+resonances. We also recover the second-order physical field on
+each resonant slice by averaging over intervals of length
+$\eps^{-2/5}$. The proof uses the material energy as the
+transverse variable in an inverse graph for each layer. A
+relative energy then controls the error without differentiating
+a pole against the unknown force.
+We obtain the complex secular shift of the projected carrier as well.
+Separately, a weighted resolvent estimate gives a sufficient
+occupation bound for a fitted force train through
+$c\eps^{-9/7}\log^{-4}(2/\eps)$. This bound is automatic in the absence of
+certain discrete couplings, whose absence is open for the star.
+Allowing those couplings, a different criterion yields
+$c\eps^{-1.201}$ if no integer multiple of the minimum radial
+frequency is a point frequency.
+The first nonlinear work correction depends on a weighted phase
+of the outgoing trace. Neither its sign nor the work at
+$t=c\eps^{-2}$ follows from the positive trace hypothesis alone
+by these arguments.
+
+\section{The star and the limiting observables}\label{setup}
+
+Consider the classical spherical flow
+\[
+ f_t+\{f,|v|^2/2+U_f\}=0,\qquad \Delta U_f=4\pi\int f\,dv,
+ \qquad U_f(\infty)=0,
+\]
+with $\{a,b\}=a_x\cdot b_v-a_v\cdot b_x$, no external mass,
+and a fixed isotropic equilibrium
+\[
+ E=|v|^2/2+U_0,\quad U_0=U_{f_0},\qquad
+ f_0=\varphi(E)=c_0(E_0-E)_+^k,\quad
+ w=-\varphi',\qquad 1<k\le1+10^{-4}.
+\]
+Take central binding one and
+$4\pi\int f_0\,dv=(E_0-U_0)_+^{k+3/2}$.
+Write $D=\{\cdot,E\}$, $KZ=U_Z$, $J=|x\times v|$,
+$\theta$ for radial angle from pericenter and
+$D=\Omega(E,J)\partial_\theta$. Use coefficients of $e^{ij\theta}$.
+For a single test $F$ the full harmonic $\Pi_j F=F_j e^{ij\theta}$ is defined by
+the normalized one-period flow integral, also on limiting orbits.
+The measure after spatial rotations is $d\mu\,d\theta/(2\pi)$.
+Write $X=\dot H^1_{\rm rad}$, with squared norm
+$(4\pi)^{-1}\int|\nabla V|^2$. Pairings are linear in the first
+argument. The energy inner product on zero orbit means is
+$[u,v]_*=\int wu\bar v-(K(wu),K(wv))_X$.
+
+\paragraph{Inputs.}
+We use the gap, mode and crossing of Release 45 \cite{cross},
+the energy space and outgoing convention of Release 50 \cite{out},
+the launch and projection of 11B \cite{eleven}, the exact moving
+frame of 13A \cite{thirteen}, and the clock, boundary operators,
+analytic matching theorem, endpoint identity and finite-time
+support estimates used or proved in 14A \cite{fourteen}.
+All project inputs are provisional. We use no computer-assisted
+proof and no numerical value or sign of a spectral coefficient.
+Write $\omega$ for the lowest positive gap frequency and
+$\lambda=2\omega$. In particular
+$\omega<\min\Omega<\lambda<\min(2\min\Omega,\max\Omega)$
+on the star and $\max_{E=E_0}\Omega<\lambda$.
+Use the normalization
+\[
+ (D-i\omega)S_1=h,\qquad e=-DS_1,\quad f_1=we,\quad
+ Kf_1=h\ \text{real},\qquad [e,e]_* = N=2\lambda^2 .
+\]
+Extend the generator through a small energy collar, cutting it
+off outside a larger one as in 13A. Put
+$S_t^{\rm mov}=e^{-i\omega t}S_1+\mathrm{c.c.}$,
+$h_t=e^{-i\omega t}h+\mathrm{c.c.}$ and
+$T_t=\exp(\eps\{S_t^{\rm mov},\cdot\})$. The launch and exact
+moving variables are
+\begin{equation}\label{launch}
+ f(0)=T_0 f_0,\qquad g=T_t^{-1} f=f_0+Z,\qquad
+ K_t=T_t^{-1}K T_t,\qquad
+ g_t+\{g,E+V^b_t+K_t Z\}=0 .
+\end{equation}
+On the fixed slightly enlarged energy band,
+\begin{align}
+ B_t&=\tfrac12\{h_t,S_t^{\rm mov}\},&
+ C_t&=\tfrac12\{e^{-i\omega t}f_1+\mathrm{c.c.},S_t^{\rm mov}\},
+ &d_t&=B_t-KC_t,\nonumber\\
+ V^b_t&=\eps^2 d_t+O_{C^1}(\eps^3),&
+ U_{T_t f_0}&=U_0+\eps h_t-\eps^2 KC_t+O_{C^1}(\eps^3).
+ \label{frame}
+\end{align}
+Each subscript $t$ in these coefficients refers to the fast time.
+The time-independent and frequency-$\lambda$ coefficients
+of $B_t,C_t$ are $B_0,B$ and $C_0,C$, respectively,
+with the convention $e^{-i\lambda t}$.
+The field bounds in 13A include
+\[
+ \|K_t Z\|_{H^1}+\eps^{-1}\big(\|(K_t-K)Z\|_{H^1}+
+ \|(\partial_t K_t)Z\|_{H^1}\big)\le C\|Z\|_2
+\]
+on the phase box. Unless otherwise indicated, phase norms are
+unweighted. Write $z$ for the projected coordinate defined by
+$z+\ell(X_2(t,z))=\ell(f-f_0)$ in 13A, Section 1, with
+$\ell(F)=(i\omega/N)\int F\overline{S_1}$ and $X_2$ the quadratic
+profile there. We use its endpoint identity below.
+
+\paragraph{The matched problem.}
+Here is the input from 14A in full notation for the quantities
+we shall observe. For $p>0$ let
+\begin{align*}
+ (K(p\omega)V,F)_X&=\int w\sum_{j\ne0}
+       \frac{j\Omega}{j\Omega-p\omega-i0} V_j\overline{F_j}\,d\mu,
+ & A_p&=1-K(p\omega)=P_p-iT_p^*T_p .
+\end{align*}
+The notation $K(\zeta)$ denotes this field response with complex
+frequency $\zeta$, as distinct from $KZ$ for a phase density.
+For each $j>0$ with $x=p\omega/j$ in the occupied clock range,
+$T_{p,j}V$ is the trace $V_j$ on that slice, and $T_p$ collects
+them. In squared turns $a\le b$ set
+$d\mu=L_\mu\,da\,db$, $\rho_x=wL_\mu/|\Omega_b|$ on the
+slice and $d\sigma_x=\pi x\rho_x\,da$. Use the direct sum $Y_p$
+of these slice $L^2$ spaces. The common kernel of $P_p,T_p$
+is denoted by $\mathcal N_p$. At $p=2$ only $j=1$ occurs.
+Put $T=T_2$, $b_*=B_1|_{\Omega=\lambda}$, where the index here
+is the orbital harmonic, and
+\[
+ (c,F)_X=\operatorname{pv}\int w\sum_{j\ne0}
+ \frac{j\Omega B_j\overline{F_j}}{j\Omega-\lambda}\,d\mu
+                  +\int C\overline F .
+\]
+Our compatibility premise is solvability of
+\begin{equation}\label{sign}
+ A_2 W=c+iT^* b_*,\qquad r_*=TW+b_*,\quad
+ G=\|r_*\|_{Y_2}^2,\qquad \Gamma=\lambda G/N .
+\end{equation}
+Strict radiation requires the additional premise $G>0$.
+The trace is independent of the choice on $\mathcal N_2$.
+
+For each reduced ratio $x=P\omega/J_0$ at an occupied slice,
+$P,J_0>0$, let $\nu=J_0^2\Omega\,\partial_E\Omega|_J$ there.
+All multiples $(p,j)=(mP,mJ_0)$ share one cylinder.
+At a label of that slice let
+\begin{align}
+ U(s,\psi)&=\sum_{m>0}q_{mP,mJ_0}(s)e^{im\psi}+\mathrm{c.c.},
+ \nonumber\\
+ u_s+y u_\psi-\nu U_\psi u_y&=-U_\psi,\qquad u(0,y,\psi)=0 .
+ \label{cylinder}
+\end{align}
+The argument $y$ is detuning in units of $\eps/J_0$,
+and $\psi=J_0\theta-P\omega t$.
+The linear solution $u^{\rm lin}$ omits $-\nu U_\psi u_y$.
+Set $M_{mP,mJ_0}=\int_{\mathbb R}(u-u^{\rm lin})_m\,dy$
+for $m>0$. Use arrays $M_p,q_p$ of the orbital entries. The
+analytic germ of 14A solves
+\begin{equation}\label{matching}
+ A_pW_p={\bf1}_{p=2}(c+iT^*b_*)-\pi^{-1}T_p^*M_p,\quad
+ q_p=T_pW_p+{\bf1}_{p=2} b_*,\qquad W_p\perp\mathcal N_p .
+\end{equation}
+Odd lines vanish. Put $d_0=B_0-KC_0$ and
+$u_{\rm st}=-(1-\Pi_0)(d_0+K(wu_{\rm st}))$ as in 13A.
+Define the target moving Hamiltonian coefficient and the static
+physical field by
+\begin{align}
+ H(s,t)&=\sum_{p\in\mathbb Z} e^{-ip\omega t}H_p(s),&
+ H_0&=d_0+K(wu_{\rm st}),&
+ W_0&=K(wu_{\rm st})-KC_0,\nonumber\\
+ H_p&=W_p+{\bf1}_{p=2}B\quad(p>0),&
+ H_{-p}&=\overline{H_p},&
+ W_{-p}&=\overline{W_p} .
+ \label{target}
+\end{align}
+All sums indexed by reduced ratios count each positive ratio once.
+In the following cost $\langle\cdot\rangle$ denotes normalized
+angle average,
+\begin{equation}\label{cost}
+ \mathcal H(s)=\sum_{(P,J_0)}\frac{J_0 x^2}{2}
+         \int \rho_x(a)\int_{\mathbb R}\langle u(s,y,\cdot)^2\rangle
+                                    \,dy\,da .
+\end{equation}
+
+\begin{theorem}[Physical work and resonant trace]\label{main}
+Assume compatibility in \eqref{sign}. There is a fixed $S>0$
+such that on the autonomous orbit \eqref{launch}, uniformly for
+$0\le s=\eps t\le S$,
+\begin{equation}\label{square}
+ |z(t)|^2=\eps^2-\eps^3\mathcal H(s)/N+O(\eps^{27/8}).
+\end{equation}
+A phase approximation $g_{\rm a}$ defined below satisfies
+$\sup_t\|g-g_{\rm a}\|_2=O(\eps^{15/8})$ there.
+For each fixed nonnegative integer $p$ and every subinterval $I$
+of this time interval of length $L=\eps^{-2/5}$ put
+\[
+ V_{p,I}=\frac1{\eps^2 L}\int_I e^{ip\omega t}
+                       (U_f-U_0-\eps h_t)\,dt .
+\]
+Uniformly for $t_I\in I$,
+\begin{equation}\label{trace}
+ \|\operatorname{proj}_{\mathcal N_p^\perp}
+        (V_{p,I}-W_p(\eps t_I))\|_X=O_p(\eps^{3/40}).
+\end{equation}
+Constants in $O_p$ may depend on the fixed line $p$.
+At $p=0$ use $\mathcal N_0=0$. In particular
+$\|T_pV_{p,I}-T_p W_p(\eps t_I)\|_{Y_p}=O_p(\eps^{3/40})$ for $p>0$.
+Thus for $p=2$ one adds $b_*$ to the measured trace to recover
+the full drive $q_2$.
+\end{theorem}
+
+The average concerns the actual physical force in its field
+norm. A full instantaneous second-order expansion, including
+point-frequency transients, would be stronger. The time $S$
+lies within the analytic germ and before loss of the inverse
+graph used below. It need not contain a full pendulum period.
+
+\input{slices}
+
+
+\section{An inverse graph in material energy}\label{graph}
+
+Write $Z_{\rm ph}=(x_{\rm sp},v)$ for the phase point, abbreviated
+to $\xi$. Use a positive compact interval $[d,D_+]$ containing the
+clock range of the enlarged box in its interior. Include every
+reduced ratio $x_r=P\omega/J_0$ in this interval, indexing it
+by $r=(P,J_0)$. Thus $P\asymp J_0$, and for each $P$ there
+are $O(P)$ choices. Some of the ratios may miss the occupied
+band. This convention avoids any cutoff depending on their
+distance to a boundary. In estimates $c_r$ denotes a bound of
+the form $C e^{-\sigma P}$, where $\sigma>0$ may decrease from
+one estimate to the next. Polynomial losses in $P,J_0$ are
+always allowed in such bounds.
+
+For this section the cylinder parameters are extended to
+\emph{every} phase point using
+\begin{align}
+ \nu_r(\xi)&=J_0^2\Omega\Omega_E|_J,\qquad
+ U_r(s,\psi;\xi)=
+       \sum_{m>0}(\Pi_{mJ_0}H_{mP})(s,\xi)e^{im\psi}
+                                            +\mathrm{c.c.}
+ \label{extended}
+\end{align}
+The pericenter phase is already included in the coefficient.
+Consequently we evaluate at $\psi_r=-P\omega t$. On a regular
+orbit this gives the same expression as the usual angle
+$J_0\theta-P\omega t$ with scalar harmonic coefficients. The
+extension uses bounded Cartesian derivatives of the normalized
+projections, including on circles. Let $u_r$ solve \eqref{cylinder}
+with these parameters. At fixed $\xi$ define $v_r$ by
+\begin{equation}\label{inverse}
+ v_r(s,Y,\psi)=u_r(s,Y+\nu_r v_r(s,Y,\psi),\psi),\qquad
+ (v_r)_s+(Y+\nu_r v_r)(v_r)_\psi=-(U_r)_\psi .
+\end{equation}
+Indeed $Y=y-\nu_r u_r$ is conserved along the cylinder
+characteristics. The two equations in \eqref{inverse} follow by taking the
+angle and time derivatives at fixed $Y$.
+This change makes the transport in the original
+material label a scalar equation with a speed depending on the
+solution.
+
+\begin{lemma}[Uniform graphs]\label{estgraph}
+On a sufficiently short common interval $[0,S]$ the inverse
+exists, and both $u_r$ and $v_r$ satisfy, with $y$ denoting
+their respective transverse argument,
+\[
+ |u_r|+|\partial_\psi u_r|+|\partial_y u_r|
+       +|\nabla_\xi u_r|\le\frac{c_r}{1+|y|},
+ \qquad
+ |\partial_y u_r|\le c_r s^2 ,
+\]
+and the same estimates hold for $v_r$. The difference
+$u_r-u_r^{\rm lin}$ and its first $\xi$ derivatives are bounded
+by $c_r/(1+y^2)$. Here all phase derivatives hold the transverse
+argument and $\psi$ fixed.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{slice} all fixed numbers of angular derivatives
+of $U_r,\partial_s U_r$ have $C^1_\xi$ bounds $c_r$.
+The same clock regularity as in 13A gives a polynomial
+$C^1_\xi$ bound on $\nu_r$. In the backward flow
+$\dot\psi=y,\ \dot y=-\nu_r(U_r)_\psi$ from $(y,\psi)$ at time $s$,
+the velocity and angle differ from the free path by $O(c_r s)$
+and $O(c_r s^2)$ respectively. The differentiated integral
+equations give uniformly bounded first derivatives in the
+terminal variables and parameters, since the force and its
+derivatives are bounded. In particular the derivative of the angle
+in the terminal velocity is $O(s)$, by integrating the derivative
+of the velocity. Integration of $-(U_r)_\psi$ along the path
+therefore gives the bound $c_r s^2$ on $(u_r)_y$. Shrink $S$
+so that $|\nu_r(u_r)_y|\le1/4$ everywhere. Then
+$y\mapsto y-\nu_r u_r$ is an increasing bijection and
+differentiation proves \eqref{inverse}.
+
+For large $|y|$, write $(y_v,\psi_v)$ for the backward flow at
+time $v$. Energy with time-dependent potential gives
+\[
+ y_v^2-y^2=2\nu_r\left(U_r(s,\psi)-U_r(v,\psi_v)
+                 -\int_v^s(\partial_s U_r)(a,\psi_a)\,da\right).
+\]
+Thus $y_v-y$ and its first derivatives are $O(c_r/|y|)$ by
+division by $y_v+y$ and the preliminary derivative bounds. The
+angle difference from the free path has the same estimate.
+For $u_r$ use
+\[
+ \frac{2}{y+y_0}\left(U_r(0,\psi_0)-U_r(s,\psi)
+                  +\int_0^s(\partial_s U_r)(a,\psi_a)\,da\right).
+\]
+The linear solution has prefactor $1/y$ and the free angles.
+The estimates on the differences, also after differentiating
+in $\xi$, give the stated decay. At bounded $y$ use the
+undivided characteristic integral. The implicit equation gives
+all the bounds for $v_r$. These arguments include uniformity
+when some coefficients vanish.
+\end{proof}
+
+\paragraph{Nonresonant terms.}
+Partition the positive temporal lines into $(p,j)=(mP,mJ_0)$
+in the preceding rays and the remaining indices, denoted by
+$\mathcal E$. On $\mathcal E$ the divisor dominates
+$c(p+|j|)$. Define
+\[
+ b_{\rm reg}=\eps^2\left(
+ u_{\rm st}-2\operatorname{Re}\sum_{(p,j)\in\mathcal E}
+ e^{-ip\omega t}\frac{j\Omega}{j\Omega-p\omega}\Pi_j H_p(s)\right).
+\]
+This and its first phase derivatives are $O(\eps^2)$.
+Indeed for fixed $p$ subtract the constant multiplier one on
+all $j$. The remaining coefficients, including the finitely
+many deleted indices, and their clock derivatives have
+$\ell^2$ norm bounded polynomially in $p$ by the $O(p/|j|)$
+tail. Apply Parseval to the normalized flow projections and their
+first derivatives as in 13A. This also works for the slow
+derivative. With $s=\eps t$, $(\partial_t+D)b_{\rm reg}$
+is $-\eps^2 D$ applied to the corresponding portion of $H$,
+including $H_0$, up to $O(\eps^3)$.
+
+\paragraph{Implicit displacement.}
+Use $h'$ for a material energy, distinct from the mode $h$.
+Extend $\Omega(h',J)$ in energy below the circular minimum
+by the tangent line there, and above the collar in the same
+way. Only a Lipschitz bound at fixed $J$ is needed away from
+the physical band. Near a physical energy this extension has
+a uniform quadratic Taylor remainder, by the clock regularity
+in \cite{cross,thirteen}. The extended clock is constant along
+all spherical Hamiltonian motions at fixed $h'$, since $J$ is.
+Define
+\begin{align}
+ Y_r(h')&=J_0(\Omega(h',J)-x_r)/\eps,\qquad
+ y_r=Y_r(E),\nonumber\\
+ b(t,\xi,h')&=b_{\rm reg}+\sum_r
+       \eps J_0\Omega\,v_r(s,Y_r(h'),\psi_r;\xi),
+                                                        \label{b}\\
+ h_{\rm a}&=E-b(t,\xi,h_{\rm a}),\qquad
+ b_{\rm a}=E-h_{\rm a},\qquad
+ g_{\rm a}=\varphi(h_{\rm a}),\qquad Z_{\rm a}=g_{\rm a}-f_0 .
+                                                        \label{app}
+\end{align}
+By Lemma~\ref{estgraph},
+$|\partial_{h'} b|\le C s^2$ and $|b|\le C\eps$,
+so \eqref{app} defines a unique graph after reducing $S$.
+Moreover $b$ has first phase derivatives $O(\eps)$
+when $h',J$ in the transverse argument are held fixed.
+All Poisson brackets with spherical functions can use those
+derivatives. Lipschitz extensions or chain rules along the flow
+at fixed $J$ suffice at exceptional orbits. Use the band with
+a fixed margin around both supports. The actual margin follows
+on $[0,S/\eps]$ from the support estimate used in 14A, and
+the approximate density vanishes near the outer boundary.
+
+Put $D_r=(1+|\Omega-x_r|/\eps)^{-1}$. Since
+$|h_{\rm a}-E|\le C\eps$, the arguments $Y_r(h_{\rm a})$ and
+$y_r$ differ by at most $CJ_0$. Thus each layer term in $b_{\rm a}$
+is bounded by $c_r\eps D_r$, as are the corresponding terms
+with $v_r$ replaced by its first angle derivative. We will use
+\begin{equation}\label{separate}
+ D_rD_l\le C\eps J_0 J'_0(D_r+D_l)\qquad(r\ne l).
+\end{equation}
+Indeed the two reduced ratios are separated by at least
+$\omega/(J_0 J'_0)$, and at least one detuning is half that
+large. This is an estimate of products, with no assertion that
+infinitely many fixed-width strips are disjoint.
+
+\begin{lemma}[Evaluation and transport]\label{eval}
+Uniformly on $[0,S/\eps]$,
+\begin{align}
+ b_{\rm a}&=b_{\rm reg}+\sum_r\eps J_0\Omega\,
+               u_r(s,y_r,\psi_r;\xi)+R_{\rm a},&
+ |R_{\rm a}|&\le C\eps^2\sum_r c_r D_r ,              \label{euler}\\
+ \mathcal R(t,\xi,h')&=(\partial_t+D)b(t,\xi,h')+\eps^2 DH(s,t),
+ &
+ \|\mathcal R(\cdot,h_{\rm a})\|_\infty&\le C\eps^3 .
+                                                        \label{freedef}
+\end{align}
+Here and below the notation $(\cdot,h_{\rm a})$ means evaluation
+at the graph after the indicated derivatives. For all material
+energies in a fixed bounded range,
+\begin{equation}\label{lipdef}
+ |\mathcal R(\xi,h')-\mathcal R(\xi,h_{\rm a})|
+                         \le C\eps |h'-h_{\rm a}| .
+\end{equation}
+\end{lemma}
+\begin{proof}
+At the graph define, for each ray,
+\[
+ d_r=Y_r(h_{\rm a})+\nu_r v_r(s,Y_r(h_{\rm a}),\psi_r;\xi)-y_r .
+\]
+Taylor expansion at $E$ gives
+\[
+ |d_r|\le C J_0\Big(\eps+\sum_{l\ne r} c_l D_l\Big)
+\]
+since $\nu_r=J_0^2\Omega\Omega_E|_J$ cancels the contribution of
+that ray to $-J_0\Omega_E b_{\rm a}/\eps$. By \eqref{inverse}
+the value of $v_r$ is $u_r$ at $y_r+d_r$. Use the derivative
+bound of Lemma~\ref{estgraph} on this segment, at cost $c_r D_r$
+after absorbing powers of $J_0$. Equation~\eqref{separate}
+then gives \eqref{euler}.
+
+By covariance of \eqref{extended} under the stellar flow, $D$
+on the cylinder coefficient at fixed argument gives
+$J_0\Omega\partial_\psi$. The explicit fast time gives
+$-P\omega\partial_\psi$. Thus for the contribution of this ray
+to $\mathcal R$ at $h'$ we get exactly
+\[
+ \eps^2J_0\Omega\big(y_r-Y_r(h')-\nu_r v_r\big)(v_r)_\psi ,
+\]
+using \eqref{inverse}. At the graph the parenthesis is $-d_r$,
+so \eqref{separate} bounds the sum by $C\eps^3$.
+Off the graph, take the difference of the parentheses first,
+at cost $C J_0|h'-h_{\rm a}|/\eps$ up to polynomial factors.
+The other term has the graph factor $-d_r$ times the difference of
+angle derivatives. The mixed derivative $\partial_y\partial_\psi v_r$
+is bounded by $c_r$ by the same differentiated characteristic
+equations as in Lemma~\ref{estgraph}, using two angle derivatives
+of the force. This proves \eqref{lipdef}.
+\end{proof}
+
+
+\section{Poisson error of the graph}\label{poisson}
+
+Below $\alpha=15/16$, and $L_\eps=\log(2/\eps)$.
+Put $P_{\rm a}=V^b_t+K_t Z_{\rm a}$. We shall need both
+\begin{align}
+ \|\nabla_{\xi}P_{\rm a}\|_\infty&\le C\eps^2 L_\eps ,
+                                                     \label{appgrad}\\
+ \|K Z_{\rm a}-\eps^2(H-d_t)\|_X+
+ \|P_{\rm a}-\eps^2 H\|_{H^1_{\rm ph}}
+ &\le C\eps^2\big((1+t)^{-\alpha}\log(2+t)
+                             +\eps^\alpha L_\eps\big).
+                                                     \label{appfield}
+\end{align}
+The first norm on the left in \eqref{appfield} is meaningful
+because $H-d_t$ is a spatial potential. The estimate uses the
+full causal layer, including its transported mean.
+
+\paragraph{Pullback and Taylor errors.}
+By \eqref{app} and the velocity bound of Lemma~\ref{slice},
+\[
+ \|Z_{\rm a}\|_2+\|b_{\rm a}\|_2\lesssim\eps^{3/2},
+ \qquad
+ \sup_{x_{\rm sp}}\int (|Z_{\rm a}|+|b_{\rm a}|)\,dv
+                                      \lesssim\eps^2 L_\eps .
+\]
+These bounds persist under $T_t^\delta$ for $|\delta|\le1$,
+since the clock moves by $O(\eps)$. The radial Newton formula
+for bounded density gives \eqref{appgrad}, and a local $H^2$
+norm $O(\eps^2 L_\eps)$ for each spatial potential formed from
+these displaced sources. As in the change of variables proof
+in 13A, differentiation of the source in $\delta$ gives the
+spatial divergence of a current bounded in $L^2$ by
+$C\eps^3 L_\eps$, using the absolute velocity integral just
+proved. Differentiating the pullback costs one spatial derivative
+and an $\eps$ factor. Hence
+\[
+ \|(K_t-K)Z_{\rm a}\|_{H^1_{\rm ph}}+
+ \|U_{T_t Z_{\rm a}}-K Z_{\rm a}\|_X\lesssim\eps^3 L_\eps .
+\]
+Apply Lemma~\ref{slice:edge} with $b=b_{\rm a}$, and bound
+$K(wR_{\rm a})$ by the absolute velocity integral in
+\eqref{euler}. This reduces the first norm in \eqref{appfield}
+to the field of the explicitly evaluated part of \eqref{euler},
+with error $O(\eps^3 L_\eps)$. The second norm will then follow
+from \eqref{frame} and the local spatial $H^1$ bound by $X$.
+
+\paragraph{The linear integral.}
+Keep $b_{\rm reg}$ and first replace $u_r$ by $u_r^{\rm lin}$.
+For $p=mP,j=mJ_0$, $m>0$, the positive component of this last
+expression in \eqref{euler}, divided by $\eps^2 e^{-ip\omega t}$,
+is, with $\Delta=j\Omega-p\omega$,
+\begin{equation}\label{linear}
+ -j\Omega\left[
+    R_t(\Delta)\Pi_j H_p(0)
+    +\int_0^s R_{(s-v)/\eps}(\Delta)\Pi_j\partial_v H_p(v)\,dv
+             \right],\qquad R_t(u)=\frac{1-e^{-itu}}{u}.
+\end{equation}
+This follows by integrating the free cylinder along its
+characteristics and writing the amplitude as initial value plus
+integral of its derivative.
+
+In $K$ applied to the $w$-weighted expression we may replace
+$R_\tau(\Delta)$ by $(\Delta-i0)^{-1}$ with error per test
+amplitude $F$ bounded by
+\[
+ C(1+j)^C\|F\|_{C^1}(1+\tau)^{-\alpha}\log(2+\tau).
+\]
+Indeed use Lemma~\ref{slice} on $A_j[F]$, multiplied by
+the smooth clock. In the variable $\Omega-x_r$ subtract the
+value at zero times a smooth fixed symmetric cutoff.
+The subtracted numerator is $C^\alpha$ with zero at the origin.
+In the oscillatory integral of this difference divided by the
+variable, shift by $\pi/(j\tau)$ and average using the sign
+change of the exponential. The inner interval of twice this
+width costs $O((j\tau)^{-\alpha})$. Outside it the shifted
+difference is bounded in integral by a constant times
+\[
+ \int_{2h}^{C}\left(h^\alpha/u+h u^{\alpha-2}\right)\,du,
+                   \qquad h=\pi/(j\tau).
+\]
+Use this for large $j\tau$ and the elementary bounded-parameter
+estimate otherwise. The constant part is the sine integral with
+its $i\pi$ jump, with error $O((j\tau)^{-1})$ at large parameter.
+The zero extension in Lemma~\ref{slice} allows resonances
+arbitrarily close to the band endpoints.
+
+After integrating the error of the second term of \eqref{linear}
+in $v$ its time factor is $O(\eps^\alpha L_\eps)$. All the
+polynomial constants sum by the exponential bounds, since for a
+given $p$ only $O(p)$ such $j$ occur. The replacement thus gives
+the entire linear outgoing response to $H_p(s)$, including the
+regular complement, with the error in \eqref{appfield}. This
+step uses the causal denominator once.
+
+\paragraph{Nonlinear part.}
+Put $n_r=u_r-u_r^{\rm lin}$. For the field of the corresponding
+term of \eqref{euler}, divided by $\eps^2$, change variables
+from $\Omega$ to $y=J_0(\Omega-x_r)/\eps$. The result is
+\[
+ \int_{\mathbb R}
+   A[\Omega n_r(s,y,\psi_r;\cdot)](x_r+\eps y/J_0)\,dy.
+\]
+By Lemmas~\ref{slice} and \ref{estgraph}, evaluation at $x_r$
+instead costs at most
+$C c_r\eps^\alpha\int |y|^\alpha/(1+y^2)\,dy$.
+The angular mean of $\int n_r\,dy$ is zero. Indeed the angle
+mean of \eqref{cylinder} is a $y$ derivative of a flux vanishing
+at both infinities and the initial value is zero. Integration
+first over finite intervals and then passage to the limit is
+justified by the uniform tail bounds. On an occupied slice the
+parameters in \eqref{extended} agree exactly with those in
+\eqref{matching}, including the orbital phase. Thus the positive
+$p$ coefficient of the sum of the frozen integrals equals
+$-\pi^{-1}T_p^* M_p$, by the sign of the Newton pairing
+$(KZ,V)_X=-\int Z\overline V$ and the factor $\pi x$ in
+$d\sigma_x$. The sums may also be read coefficientwise by
+angular integration. The frozen series agrees pointwise in
+fast time by continuity and the exponentially summable matched
+coefficients.
+
+Adding this correction to the linear response gives
+$W_p+{\bf1}_{p=2}KC$ by \eqref{matching}, since
+$(KC,F)_X=-\int C\overline F$. The static answer is
+$K(wu_{\rm st})$. These are exactly the coefficients of $H-d_t$,
+which proves \eqref{appfield}.
+
+\section{A relative energy that follows the graph}\label{relative}
+
+Let $\mathfrak e(q)=E_0-(q/c_0)^{1/k}$ for a scalar distribution value $q$. Define
+\begin{align}
+ R&=g-g_{\rm a},\qquad V_R=K_t R,\qquad
+ \Phi(\xi,h')=E-h'-b(t,\xi,h'),\nonumber\\
+ \mathcal E_{\rm kin}&=\int\!\int_{g_{\rm a}}^g
+                       \Phi(\xi,\mathfrak e(q))\,dq\,d\xi,\qquad
+ \mathcal E=\mathcal E_{\rm kin}+\tfrac12\langle R,K_tR\rangle .
+                                                        \label{rel}
+\end{align}
+The inner product without subscript in field energies is the
+real phase integral. Since $\Phi(\xi,h_{\rm a})=0$ and
+$|\partial_{h'}b|\le CS^2$, the kinetic term is within factors
+$1\pm CS^2$ of
+\begin{equation}\label{kin}
+ \mathcal D=\int\!\int_{g_{\rm a}}^g(h_{\rm a}-\mathfrak e(q))\,dq\,d\xi .
+\end{equation}
+The integrand with orientation has constant sign even when
+$g_{\rm a}=0$, since then $h_{\rm a}\ge E_0$. Uniform convexity
+of $j(q)=k c_0^{-1/k}q^{1+1/k}/(k+1)$ on the bounded height
+range implies $\mathcal D\gtrsim\|R\|_2^2$.
+
+\begin{lemma}[Coercivity]\label{coerc}
+After reducing $S$ there are positive constants such that with
+$A_*=\eps^{15/8}$ and a fixed large $C_*$,
+\[
+ c(\mathcal D+A_*^2)\le\mathcal E+C_* A_*^2
+                      \le C(\mathcal D+A_*^2).
+\]
+\end{lemma}
+\begin{proof}
+By 14A, Theorem 16, $\|Z\|_2=O(\eps^{3/2})$.
+For $\|R\|_2<A_*$ the assertion follows directly by boundedness
+of the field form. Otherwise set $a_*=\|R\|_2\ge A_*$ and
+pass to a weak limit $R/a_*\rightharpoonup Q$ on a sequence
+$\eps\downarrow0$. It suffices to consider
+$\mathcal D/a_*^2$ bounded, since the field term costs
+$O(a_*^2)$. Convex duality gives
+\[
+ Q=wu,\qquad
+ \liminf\mathcal D/a_*^2\ge\tfrac12\int w|u|^2 .
+\]
+Indeed testing the pointwise dual of \eqref{kin} at $a_*\phi$
+for a smooth bounded test gives an upper cost
+$\frac12 a_*^2 w(h_{\rm a})\phi^2+O_\phi(a_*^{k+1})$,
+where $w(h_{\rm a})=-\varphi'(h_{\rm a})$.
+This follows by integrating
+$\varphi(h_{\rm a}-v)-\varphi(h_{\rm a})$ in $v$ from zero
+to $a_*\phi$, including the vacuum. Use $h_{\rm a}\to E$
+uniformly and maximize over $\phi$. The joint equimeasurability
+of $(g,J)$ and $(f_0,J)$ at positive heights gives
+$\int Z\Psi(f_0,J^2)=O_\Psi(\|Z\|_2^2)$ by a primitive in height.
+Also $\|Z_{\rm a}\|_1\lesssim\eps^2 L_\eps=o(A_*)$.
+Thus $u$ has zero orbit means by density in the occupied
+interior. This avoids imposing equimeasurability on the
+approximation.
+
+Compactness of $K$ on the box and \eqref{frame} with the
+pullback bounds imply convergence of the negative field term
+in magnitude after normalization to $\|K(wu)\|_X^2/2$.
+By stellar coercivity on zero means this is bounded by
+$(1-c_0')\liminf\mathcal D/a_*^2$ for some $c_0'>0$.
+Taking $CS^2<c_0'/4$ gives a uniform positive fraction of
+$\mathcal D$ in \eqref{rel}, by contradiction along sequences.
+The upper bound is immediate.
+\end{proof}
+
+\paragraph{The derivative estimate.}
+With $h'$ fixed in differentiation let
+\[
+ \mathcal R_{\rm a}(\xi,h')=
+       (\partial_t+D)b+D P_{\rm a}+\{b,P_{\rm a}\}.
+\]
+There is a function $r(t)\ge0$ with
+$\int_0^{S/\eps} r(t)\,dt\lesssim A_*$ such that
+\begin{align}
+ |\mathcal R_{\rm a}(\xi,h')|
+      &\le r_0(t,\xi)+C\eps |h'-h_{\rm a}|,\qquad
+                              \|r_0(t)\|_2\le r(t),\nonumber\\
+ \|(\partial_t+\{\cdot,E+P_{\rm a}\})g_{\rm a}\|_2&\le C r(t).
+                                                     \label{transport}
+\end{align}
+For the first bound take $r_0$ to be
+$C\eps^3 L_\eps+|D(P_{\rm a}-\eps^2 H)|$, using
+\eqref{freedef}, \eqref{lipdef} and \eqref{appgrad}.
+The bracket costs $O(\eps^3 L_\eps)$ because $J$ is conserved
+and the remaining derivatives of $b$ at fixed $h'$ are
+$O(\eps)$. Equation~\eqref{appfield} gives the required time
+integral, since $\eps^{1+\alpha}L_\eps=o(A_*)$.
+Differentiate $\Phi(\xi,h_{\rm a})=0$ on an approximate
+trajectory. The material derivative of $g_{\rm a}$ equals
+$w(h_{\rm a})\mathcal R_{\rm a}(\xi,h_{\rm a})/
+(1+\partial_{h'}b(\xi,h_{\rm a}))$, proving the second bound.
+
+Differentiate the inner integral in \eqref{rel} along the
+\emph{true} flow. The top endpoint is constant and the lower
+endpoint term vanishes wherever $g_{\rm a}>0$ by the graph
+identity, and elsewhere by the zero derivative of $\varphi$
+at and beyond the cutoff. Thus
+\begin{align*}
+ \mathcal E_{\rm kin}'={}&-\int R\,D V_R
+ -\int\!\int_{g_{\rm a}}^g
+     \big(\mathcal R_{\rm a}(\xi,\mathfrak e(q))+
+                    \{b(\xi,\mathfrak e(q)),V_R\}\big)\,dq\,d\xi .
+\end{align*}
+The bracket is taken at fixed $q$. Integration at fixed material
+energy is the reason that a potentially order-one transverse
+derivative of $b_{\rm a}$ does not appear here.
+The double integral costs at most
+$C(r(t)\|R\|_2+\eps\mathcal D+\eps\|R\|_2^2)$, using
+$\|\nabla V_R\|_2\lesssim\|R\|_2$. No derivative of $\mathfrak e(q)$
+is needed at zero. These identities also follow by the
+fundamental theorem along characteristics and bounded
+convergence on the support collar.
+
+For the field term, with
+$L_{\rm a}g_{\rm a}=(\partial_t+\{\cdot,E+P_{\rm a}\})g_{\rm a}$,
+symmetry and volume preservation give
+\begin{align*}
+ \tfrac12\partial_t\langle R,K_tR\rangle={}&
+ \int R D V_R+\int R\{V_R,P_{\rm a}\}
+       -\int V_R L_{\rm a}g_{\rm a}
+       +\tfrac12\langle R,(\partial_t K_t)R\rangle .
+\end{align*}
+The additional transport by $V_R$ disappears since
+$\{V_R,V_R\}=0$. The first terms cancel. Equations
+\eqref{appgrad}, \eqref{transport} and the moving operator
+bounds therefore yield
+\[
+ |\mathcal E'|\le C\eps\mathcal D+C r(t)\|R\|_2 .
+\]
+Initially the cylinder displacements vanish and
+$b_{\rm reg}=O(\eps^2)$, so $\mathcal D(0)=O(\eps^4)$ by
+\eqref{kin} and the Lipschitz bound on $\varphi$. Apply
+Lemma~\ref{coerc} and Gronwall to
+$(\mathcal E+C_* A_*^2)^{1/2}$. We have proved
+\begin{equation}\label{strong}
+ \sup_{0\le t\le S/\eps}\big(\mathcal D^{1/2}+\|R\|_2\big)
+                  \le C\eps^{15/8}.
+\end{equation}
+
+
+\section{Recovering the physical trace and work}\label{recover}
+
+\paragraph{Sliding averages.}
+Write $\langle F\rangle_{p,I}=L^{-1}\int_I e^{ip\omega t}F\,dt$
+with $L=\eps^{-2/5}$. To extract the trace, the phase error
+\eqref{strong} still exceeds $\eps^2$. Use the equation for
+that error, with $P_{\rm a}$ as before,
+\begin{align}
+ (\partial_t+D)R+wD K R
+   &=-L_{\rm a}g_{\rm a}-wD(K_t-K)R
+              -\{R,P_{\rm a}\}-\{Z,V_R\} .           \label{error}
+\end{align}
+In particular the last two terms are phase divergences with
+flux bounded in phase $L^2$ by
+\[
+ C\left(\eps^2L_\eps\|R\|_2+\|Z\|_2\|R\|_2^{2/3}\right)
+                                      \lesssim \eps^{11/4}.
+\]
+Indeed $T_tR$ has bounded height and density $L^2$ norm
+$O(\|R\|_2)$, so its radial force is bounded by
+$C\min(r,\|R\|_2/\sqrt r)$, hence by $C\|R\|_2^{2/3}$,
+also after pullback.
+
+Take $\widehat R=\langle R\rangle_{p,I}$,
+$\widehat V=K\widehat R$, $\zeta=p\omega+i/L$.
+Averaging \eqref{error} gives
+\[
+ (D-i\zeta)\widehat R+wD\widehat V=F+\operatorname{div}G_1,
+ \quad
+ \|F\|_2\lesssim (L^{-1}+\eps)A_*,
+ \quad \|G_1\|_2\lesssim\eps^{11/4},
+\]
+by the endpoint bound and \eqref{transport}. On nonzero orbit
+harmonics the free adjoint resolvent acting on a unit spatial
+field has phase norm $O_p(L^{1/2})$ and gradient norm
+$O_p(L^{3/2})$, by the free resolvent estimate in 14A,
+Section on localization in physical time. In brief, for a
+possible pole use the bounded squared slice norm of a unit
+field harmonic and integrate the second and fourth powers of
+the reciprocal in $\Omega$. Derivatives of the projections
+cost $O_p(L)$ by Parseval on the differentiated short flow,
+and the other multipliers have a summable squared tail.
+For $p>0$ the mean divisor is separated from zero and
+$\Pi_0$ is bounded on phase $H^1$. Thus applying $K$ after
+the free inverse, with the jump approached from above, gives
+\begin{equation}\label{Aerror}
+ \|(1-K(\zeta))\widehat V\|_X
+ \lesssim_p L^{1/2}(L^{-1}+\eps)A_*+L^{3/2}\eps^{11/4}
+              =O_p(\eps^{83/40}).
+\end{equation}
+The two limiting powers are $83/40$ and $43/20$.
+The coefficients of the flux vanish near the phase boundary,
+so integration by parts uses no boundary trace.
+
+At $p=0$ first remove the orbit mean in the free inverse.
+Its extra contribution is $K\Pi_0\widehat R=O_X(\eps^{9/4})$.
+Indeed the orbital mean estimate of 14A, from the approximation
+lemma of \cite{angle}, gives
+$\|K\Pi_0 Z\|_X\lesssim\mathcal F_t^{3/4}=O(\eps^{9/4})$
+with
+\[
+ \mathcal F_t=\int [j(g)-j(f_0)+(E-E_0)Z]
+                         +\tfrac12\langle Z,K_t Z\rangle .
+\]
+Equivalently, approximate a unit field's orbit mean by an
+energy-Lipschitz invariant with phase error $C/L'$ and Lipschitz
+constant $CL'$, as in that lemma. Equimeasurability bounds the
+pairing by $C(\|Z\|_2/L'+L'\mathcal F_t)$, with
+$L'=\eps^{-3/4}$. For $Z_{\rm a}$ the proof of
+\eqref{appfield} applies after retaining only the orbit mean.
+In detail, the linear terms have zero mean, while the nonlinear
+terms have vanishing frozen mean. For the error in freezing,
+use $A[\Pi_0(\Omega n_r)]$ in Lemma~\ref{slice}. The Taylor
+estimate of Lemma~\ref{slice:edge} still holds after averaging,
+since its absolute majorant depends only on $E,\Omega$ and
+orbital averaging does not change the integrated unit test
+bound. The same argument handles $w R_{\rm a}$ from
+\eqref{euler}. The latter errors together cost $O_X(\eps^{2+\alpha}L_\eps)$.
+This proves \eqref{Aerror} also at zero.
+
+We recall precisely the inverse information needed from 14A,
+the lemma on isolated inverse failures. The boundary operators
+are norm continuous. The compression of $A_p$ on
+$\mathcal N_p^\perp$ is invertible there, and for $V\in\mathcal N_p$
+\[
+ \|(1-K(\zeta))V\|_X\le C_p|\zeta-p\omega|\|V\|_X .
+\]
+At zero the static operator is invertible. Since
+$\|\widehat V\|_X\lesssim A_*$ and $A_*/L=O(\eps^{91/40})$, the
+kernel column can be removed at this cost in \eqref{Aerror}.
+Inverting the compression gives
+$\|\operatorname{proj}_{\mathcal N_p^\perp}\widehat V\|_X
+=O_p(\eps^{83/40})$.
+
+For the physical field, $U_{T_t R}-K R$ costs $O_X(\eps A_*)$
+by the source differentiation estimate of 13A.
+Use \eqref{appfield}, the improved pullback bound for
+$Z_{\rm a}$ and \eqref{frame}. Averaging \eqref{appfield}
+costs $O_X(\eps^2 L^{-\alpha}L_\eps)$, uniformly even for intervals
+abutting zero, by integration of the tail bound.
+The remaining second-order expression is
+$H-d_t-KC_t=H-B_t=\sum_p W_p(s)e^{-ip\omega t}$.
+Freezing at $s=\eps t_I$ costs $O_X(\eps L)$ after division
+by $\eps^2$, by Lemma~\ref{slice}. The other lines contribute
+$O_X(1/L)$ by integration of exponentials. This proves
+\eqref{trace}.
+
+\paragraph{Endpoint work.}
+Since $\mathcal D=O(\eps^{15/4})$, expansion of the convex
+part of $\mathcal F_t$ about $g_{\rm a}$ gives
+\[
+ \int [j(g)-j(f_0)+(E-E_0)Z]
+ =\int[j(g_{\rm a})-j(f_0)+(E-E_0)Z_{\rm a}]
+                      +\mathcal D+\langle R,b_{\rm a}\rangle .
+\]
+This identity uses \eqref{kin}, including the term
+$h_{\rm a}-E_0$ on the vacuum side. The last two terms together
+cost $O(\eps^{27/8})$ by \eqref{strong} and
+$\|b_{\rm a}\|_2\lesssim\eps^{3/2}$. The first term on the right is
+$\tfrac12\int w b_{\rm a}^2+O(\eps^4)$. Indeed its integrand
+is the oriented integral of $v w(E-v)$ from $0$ to $b_{\rm a}$.
+Integrating by parts, the remainder is bounded by
+$2|b_{\rm a}|$ times the supremum of
+$|\varphi(E-v)-f_0-wv|$ on that segment. The absolute bound
+in Lemma~\ref{slice:edge} integrates to $O(\eps^3)$ also for
+this supremum, using a unit-sized constant test on the box.
+The field energy costs $O(\eps^{15/4})$ by \eqref{strong}
+and the bounds for $Z_{\rm a}$.
+
+In the square of \eqref{euler}, terms involving the regular
+part or the remainder cost $O(\eps^{7/2})$ by Cauchy--Schwarz.
+Products of distinct rays integrate to $O(\eps^4 L_\eps)$ by
+\eqref{separate} and the velocity slice bound. For each diagonal
+term use $\Omega=x_r+\eps y/J_0$. The density including $w$
+is $\eps\rho_\Omega\,da\,dy/J_0$ times normalized angle measure,
+and the displacement factor is $\eps J_0\Omega$.
+For the error in freezing the frequency use Lemma~\ref{slice}
+with $H=\Omega^2 u_r(s,y,\psi_r;\cdot)^2$, tested against a
+smooth spatial function equal to one on the box.
+Its $C^1$ norm is at most $c_r/(1+y^2)$ by
+Lemma~\ref{estgraph}. Hence the error after division by $\eps^3$
+is bounded by
+$C\sum_r c_r\eps^\alpha\int |y|^\alpha/(1+y^2)\,dy$.
+This includes ratios missing or touching the occupied range
+by zero extension. On each surviving slice the angle change
+has integer degree $J_0$, so the fast phase disappears in
+the angle average. We have proved
+\[
+ \mathcal F_t=\eps^3\mathcal H(s)+O(\eps^{27/8}).
+\]
+We also have $|\ell(Z)|\lesssim A_*+\eps^2 L_\eps=O(\eps^{15/8})$.
+The endpoint identity of 13A used in 14A gives
+\begin{align*}
+ N\big(|z(t)|^2-|z(0)|^2\big)
+ &=-\mathcal F_t+N|\ell(Z)|^2\\
+ &\quad+O(\eps^4+\eps^2\|Z\|_2+\eps\|Z\|_2^2+\|Z\|_2^3).
+\end{align*}
+With $z(0)=\eps+O(\eps^3)$ this proves \eqref{square} and
+completes the proof of Theorem~\ref{main}.
+
+\begin{corollary}[Resolved distribution in an individual strip]\label{strip}
+Fix a reduced ratio $x_r$ with a regular occupied arc.
+Use an interior compact subarc in $a$, bounded $y$, and
+$\Omega=x_r+\eps y/J_0$. Write $\theta=\vartheta+x_r t$.
+In these moving coordinates, uniformly for $s=\eps t\in[0,S]$,
+\[
+ \frac{g(t)-f_0}{\eps}
+ \longrightarrow J_0 x_r w_*\,u(s,y,J_0\vartheta)
+               \quad\text{in }L^2(da\,dy\,d\vartheta),
+\]
+where $w_*$ and the cylinder on the right are evaluated on the
+arc. Away from the union
+$|\Omega-x_r|<\delta(1+P)^{-3}$ over all the ratios in
+Section~\ref{graph}, for fixed $\delta>0$, we have
+$\|Z\|_2=O_\delta(\eps^{15/8})$.
+\end{corollary}
+\begin{proof}
+On the indicated subarc the measure change is comparable to
+$\eps\,da\,dy\,d\vartheta$. Thus \eqref{strong} gives an error
+$O(\eps^{3/8})$ after rescaling. Use \eqref{euler} and the
+uniform differentiability of $\varphi$. All other fixed ratios
+have detuning bounded away from zero in this limit, and their
+tails in the sum are uniformly small by exponential summability.
+The surviving term converges by continuity of the extended
+coefficients in the labels and their phase covariance. On the
+stated exterior the sum in $b_{\rm a}$ is bounded by
+$C_\delta\eps^2$ using \eqref{b} and the bound by $c_r\eps D_r$.
+The removed set has phase volume $O(\delta)$ by the velocity
+slice estimate and the $O(P)$ count. Apply \eqref{strong} again.
+\end{proof}
+
+
+\begin{corollary}[The first departure from linear radiation]\label{bend}
+Write $\nu=\lambda\Omega_E|_J$ on $\Omega=\lambda$ and set
+\[
+ D_5=\operatorname{Re}\int \nu^2|r_*|^2 r_*^2\,d\sigma_\lambda .
+\]
+Then the limiting loss satisfies
+\begin{equation}\label{fifth}
+ \mathcal H(s)/N=2\Gamma s-\frac{\lambda}{120N}D_5s^5+O(s^9)
+                         \quad(s\downarrow0).
+\end{equation}
+If $D_5\ne0$, the reciprocal law fails at order $\eps^3$ for
+every sufficiently small fixed $s>0$. If $G>0$, infinitely many
+higher physical resonant traces have nonzero leading coefficients
+in their respective expansions at $s=0$.
+\end{corollary}
+\begin{proof}
+By the work identity of 14A, the unforced rows cancel upon summing
+their slices. Thus
+$\mathcal H'=2\lambda(\|q_2\|^2-\pi^{-1}\operatorname{Im}(M_2,q_2))$
+in $Y_2$. The ordered paths of 14A give
+$M_2=i\pi s^4\nu^2|r_*|^2r_*/48+O(s^8)$.
+Here $M_2$ refers to the temporal row at $2\omega$.
+The order-four integral is
+$\int_0^{1/2}v^2(1-2v)\,dv=1/96$.
+The first path with a generated row can only enter this
+coefficient function at order eight or later. Put
+$Q=T A_2^\dagger T^*$, with the inverse on the common
+complement. Then $q_2=r_*-\pi^{-1}Q M_2$.
+By the real-data resolvent identity of 13A,
+$\mathcal S=1+2iQ$ is unitary and
+$\mathcal S\overline{r_*}=r_*$. Indeed
+$Q-Q^*=2iQ^*Q=2iQQ^*$ and subtracting the conjugate outgoing
+equation gives the second identity. The order-four coefficient
+in $\mathcal H'/(2\lambda)$ is therefore
+$-\operatorname{Re}(\mathcal S(\nu^2|r_*|^2 r_*),r_*)/48=-D_5/48$.
+Integration proves \eqref{fifth}. At $t=s/\eps$ the reciprocal
+prediction is $\eps^2-2\Gamma s\eps^3+O_s(\eps^4)$.
+The last assertion follows from \eqref{trace} and the nonzero
+$T_{2n,n}W_{2n}$ coefficient at order $s^{2n+2}$ for all
+sufficiently large $n$ in the analytic matching theorem of 14A.
+The small interval of nonvanishing for each such coefficient
+function may depend on $n$.
+\end{proof}
+
+In particular the phase of $r_*$ matters even at the first
+nonlinear order. The positivity of $\|r_*\|^2$ supplies no
+estimate of the signed integral $D_5$ in this proof. The limits
+in \eqref{fifth} take $\eps\downarrow0$ at fixed $s$ before
+$s\downarrow0$. A discrepancy at this resolution need not
+change the leading fractional loss on the longer damping scale.
+
+
+\subsection{A ninth-order test including the first overtone}
+
+The next coefficient of the work tests a different combination of
+trace phases. In this subsection all functions inside the integrals
+are on the principal arc, $r=r_*$ and $\nu$ is as in
+Corollary~\ref{bend}. Define
+\begin{align*}
+ Q_{4,2}&=T_{4,2}A_4^\dagger T_{4,2}^*,&
+ a_1&=-\tfrac{i}{48}Q(\nu^2|r|^2r),&
+ a_2&=\tfrac{i}{720}Q_{4,2}(\nu^3|r|^2r^2),\\
+ A_-&=\tfrac1{6720},&
+ A_+&=\tfrac{67}{17920},&
+ B'&=\tfrac{247}{14336},\qquad C'=\tfrac{41}{645120}.
+\end{align*}
+Here $Q=T A_2^\dagger T^*$ as above. The two $a$'s are the
+$s^4$ coefficient of the fundamental and the $s^6$ coefficient
+of its first overtone on this arc. Put
+\begin{align}
+ L_8&=-C'\nu^4|r|^4r+
+ \nu^2\left(A_-\overline{a_1}r^2+A_+|r|^2 a_1\right)
+                 -2B'\nu\bar r a_2,\nonumber\\
+ D_9&=\operatorname{Re}\int L_8 r\,d\sigma_\lambda .
+                                                        \label{D9}
+\end{align}
+
+\begin{proposition}[Ninth-order test]\label{ninth}
+After the two terms in \eqref{fifth}, the next term of
+$\mathcal H(s)/N$ is
+$-4\lambda D_9 s^9/(9N)+O(s^{11})$. In particular
+$D_5=0$, $D_9\ne0$ also implies a departure from the reciprocal
+prediction at order $\eps^3$ on short fixed slow intervals.
+\end{proposition}
+\begin{proof}
+The unitary identity used in Corollary~\ref{bend} gives exactly
+\[
+ \mathcal H'/(2\lambda)
+   =G-\pi^{-1}\operatorname{Im}(M_2,\bar r)_{Y_2}.
+\]
+Indeed terms quadratic in $M_2$ cancel by
+$\operatorname{Im}(M_2,Q M_2)=-\|Q M_2\|^2$.
+We claim the coefficient of $s^8$ in $M_2$ is $2\pi i L_8$.
+
+Use the integrated path formula of 14A. For increments $m_i$
+of length $l$ it gives, after dividing by $2\pi i$, the integral
+over $1\ge v_1\ge\ldots\ge v_l\ge0$ of
+\[
+ -s^{2l-2}\delta_0\Big(\sum_i m_i v_i\Big)
+   \prod_{i=1}^l m_i q_{m_i}(s(1-v_i))
+   \prod_{i=2}^l\left(\nu\sum_{h<i}m_h(v_h-v_i)\right),
+\]
+where each sum in the last product is a separate factor,
+$q_m=q_{2m,m}$ for positive $m$ and
+$q_{-m}=\bar q_m$. For $(-1,1,1)$ put $v_2=u$, $v_3=v$.
+Insertion of $a_1$ in the first or in either later slot gives
+$A_-$ or $A_+$, respectively, from integrating
+\[
+ v^2(1-u-v)^4,\qquad v^2\big((1-u)^4+(1-v)^4\big)
+ \quad\text{over }0\le v\le1/2,\quad v\le u\le1-v .
+\]
+The path $(-1,2)$ gives the last term in $L_8$ with
+$B'=\int_0^{1/2}v(1-v)^6\,dv$.
+These are all shorter paths at this order by the leading
+degrees of the higher rows in 14A and the requirement of
+visiting both signs of the partial sum.
+
+For $l=5$ only unit steps occur. The contributing lists of
+steps, writing signs alone, are
+$--+++$, $-+-++$, $-++-+$, $-+++-$, $+--++$.
+The integrals of the products of the four partial phase factors
+without $\nu$ are $1/64512$ for each of the first four and
+$1/645120$ for the last. For detail put $t_i=v_i-v_{i+1}$
+with $v_6=0$ and $n_i=\sum_{h\le i}m_h$.
+The delta sets $\sum n_i t_i=0$. In each list eliminate the
+unique index $k$ of the minority strict sign among the $n_i$,
+for which $|n_k|=1$. The simplex becomes
+$\sum_{j\ne k}(1+|n_j|)t_j\le1$ and the product becomes
+\[
+ \prod_{i=2}^5\left(\sum_{j\ne k}
+     n_j({\bf1}_{j<i}-{\bf1}_{k<i}) t_j\right).
+\]
+Each monomial $\prod_{j\ne k}t_j^{d_j}$ integrates to
+$\prod_{j\ne k}(d_j!/(1+|n_j|)^{1+d_j})/8!$.
+Expansion gives the stated fractions, with total $C'$.
+The overall sign of this term is negative. This proves the
+coefficient claim and integration proves the proposition.
+\end{proof}
+
+\paragraph{Resolution on shrinking slow intervals.}
+Let $d=5$ if $D_5\ne0$, and $d=9$ if $D_5=0$ and $D_9\ne0$.
+For any $s=s(\eps)\to0$ with $\eps^{3/(8d)}=o(s)$,
+the difference of the actual square and the reciprocal prediction,
+divided by $\eps^3s^d$, tends to $\lambda D_5/(120N)$ or
+$4\lambda D_9/(9N)$, respectively. Indeed the two residual costs
+after subtraction are $O(\eps^{27/8}+\eps^4s^2)$ from the
+physical and reciprocal expansions, besides the higher powers
+in $s$ from the analytic germ. The order of limits matters when
+a signed coefficient is small.
+
+\paragraph{A limit of the algebraic sign argument.}
+One cannot force a nonzero value of either test from just the
+outgoing algebra and unitarity. For an example of those identities
+in two real channels before complexification take counting measure,
+$\nu=-1$, $T=T_{4,2}=I$, $P_4=0$ and
+$P_2=\operatorname{diag}(\cot\phi_j)$ with
+$\phi_1=\phi\in(0,\pi/2)$, $\phi_2=\pi/2-\phi$.
+Take $b_*=0$ and $c_j=1/\sin\phi_j$. Then $r_j=e^{i\phi_j}$,
+$G=2$, $\mathcal S_{jj}=e^{2i\phi_j}$ and $Q_{4,2}=iI$.
+Direct substitution gives $D_5=0$ and
+\[
+ D_9=-(A_-+A_+\cos(4\phi))/48 .
+\]
+In particular $\cos(4\phi)=-8/201$ makes both tests vanish.
+This finite-dimensional example makes no claim of realization
+by a stellar Poisson operator. Establishing a sign for the star
+requires information beyond these identities.
+
+
+\section{The complex carrier on the same interval}\label{carrier}
+
+The measured square does not describe the phase shift. We give
+the full leading shift of the projected coordinate on the
+short slow-time interval. In this section $(\cdot,\cdot)_2$
+is the unweighted phase pairing. For a spherical $C^2$ test
+$\Psi$ put
+\begin{align}
+ m_0(\Psi)&=(wu_{\rm st},\Psi)_2,\nonumber\\
+ m_2(s;\Psi)&=-\int w\sum_{j\ne0}
+ \frac{j\Omega (H_2)_j\overline{\Psi_j}}
+                  {j\Omega-\lambda-i0}\,d\mu
+                +\pi^{-1}(M_2,T\Psi)_{Y_2}.           \label{phaseM}
+\end{align}
+Here $T\Psi$ means its first orbital coefficient on the
+principal slice. Define $d=B-KC$, $\mathcal A_t=\{S_t^{\rm mov},\cdot\}$
+and $\mathcal B_t=-\mathcal A_t K+K\mathcal A_t$,
+with signed coefficients $\mathcal B^{(\pm)}$ at $\pm\omega$.
+Then
+\[
+ \mathcal B^{(+)} f_1=2d,\qquad
+ d_-=\mathcal B^{(-)} f_1=\{h,\overline{S_1}\}
+                                    -K\{f_1,\overline{S_1}\}.
+\]
+Both $d$ and $d_-$ are $C^2$ by the generator and cutoff
+regularity in 13A. In particular, the bracket densities have
+continuous velocity integrals by the integrable edge power
+$k-2>-1$.
+
+For the purely kinematic cubic coefficient set
+\begin{align*}
+ \nabla V_{3,t}&=\frac{4\pi}{3}\int C_t\nabla_v S_t^{\rm mov}\,dv,
+                      & V_{3,t}(\infty)&=0,\\
+ E_{3,t}&=V_{3,t}+\mathcal A_t K C_t+\tfrac13\mathcal A_t^2 h_t,
+                      &D_3&=\operatorname{avg}_t
+                            e^{i\omega t}(E_{3,t},f_1)_2 ,
+\end{align*}
+where the average is over one fast period. The gradient defining
+$V_{3,t}$ is radial.
+
+\begin{theorem}[Carrier shift]\label{phase}
+Under Theorem~\ref{main}, uniformly for $0\le s=\eps t\le S$,
+\begin{align}
+ e^{i\omega t} z(t)&=\eps+\eps^2 a(s)+o(\eps^2),\nonumber\\
+ a(s)&=-\frac{i\omega}{N}\int_0^s
+       \big(D_3+2m_2(v;d)+m_0(d_-)\big)\,dv .
+                                                    \label{carrierlaw}
+\end{align}
+In particular $2\operatorname{Re}a(s)=-\mathcal H(s)/N$.
+\end{theorem}
+
+\begin{proof}
+We first verify the two averaged moments on every window of
+Theorem~\ref{main},
+\begin{align}
+ \eps^{-2}(\langle Z\rangle_{2,I},d)_2
+             &=m_2(\eps t_I;d)+o(1),&
+ \eps^{-2}(\langle Z\rangle_{0,I},d_-)_2
+             &=m_0(d_-)+o(1).                        \label{twom}
+\end{align}
+For $Z_{\rm a}$ repeat Section~\ref{poisson} with the Newton
+pairing replaced by integration against $\overline{\Psi}$.
+The $C^\alpha$ bound for this scalar slice follows by using
+Lemma~\ref{slice} on the product with $\overline\Psi$ and
+pairing with a smooth radial function equal to one on the box.
+The absolute Taylor bound in Lemma~\ref{slice:edge} works
+unchanged. This gives exactly \eqref{phaseM} after averaging,
+since the minus sign of the Newton pairing has been removed.
+The estimates for extracting a line hold also here. In detail,
+the linear coefficients and their slow derivatives are
+exponentially summable by the same pole subtraction. For the
+frozen nonlinear coefficients use the exponential bounds of
+14A on $M_p$ and their slow derivatives, and the bounded slice
+tests. The transported mean of the nonlinear correction has
+zero frozen integral.
+
+For $R$ use \eqref{error} in its averaged form. At $p=2$ put
+$V_*=\operatorname{proj}_{\mathcal N_2}\widehat V$ and let
+$u_*$ be the corresponding eigenvector of 14A, so that
+$(D-i\lambda)u_*=-D V_*$ with zero mean and $K(wu_*)=V_*$.
+At $p=0$ use $V_*=u_*=0$. By the estimate after \eqref{Aerror},
+$\|\widehat V-V_*\|_X=o(\eps^2)$ and
+$\|wu_*\|_2\lesssim A_*$ by finite dimension. Subtracting
+$wu_*$ in the phase equation replaces the linear field by
+$\widehat V-V_*$ and adds $i(\zeta-p\omega)wu_*$ to the
+right. Apply the free adjoint inverse to $\Psi$, with the
+mean removed at zero frequency. The same bounds $C L^{1/2}$
+and $C L^{3/2}$ apply for this fixed smooth test. The extra
+source costs $O(A_* L^{-1/2})=o(\eps^2)$. The linear field
+pairing costs $C_\Psi\|\widehat V-V_*\|_X$ with no loss of
+$L$. Indeed at a possible nonzero pole its numerator in the
+clock variable is, up to conjugation and smooth factors,
+$A_j[\Psi]$ tested against $\widehat V-V_*$. Subtract at the
+real pole using Lemma~\ref{slice}. The regular multipliers
+are bounded and Parseval suffices. Finally
+$(wu_*,d)_2=0$ by compatibility, since
+$(d,wu_*)_2=-(c,V_*)_X$ by the eigenvector formula and
+$V_*\in\ker P_2\cap\ker T$.
+
+At zero frequency the remaining mean pairing with $Z_{\rm a}$
+is $o(\eps^2)$ by the frozen mean argument. For $Z$, the orbit
+mean of a spherical $C^2$ test is uniformly $1/2$-H\"older in
+energy at fixed $J$. To see this let $b$ here denote the squared
+outer turn. Along apocenter starts $(\sqrt b,J/\sqrt b)$
+the phase derivative of the normalized flow average has size
+$O(\sqrt b)$, since the test has zero first derivative at
+central rest by symmetry, $J\lesssim b$, and the bounded-time
+flow fixes zero. The derivative of the starts in $b$ at fixed
+$J$ is $O(b^{-1/2})$. Hence the mean is Lipschitz in $b$.
+At fixed $J$, $b$ is $1/2$-H\"older in $E$ by the simple and
+double turn formulas of 14A. Explicitly,
+$2q(E-U_0(\sqrt q))-J^2$ has second derivative bounded above
+by a strictly negative constant. At the larger root $b_2$ the function for the smaller energy
+takes the value $-2b_2|\Delta E|$, which by concavity is
+at most $-c|\Delta b|^2$. Extend the mean
+constantly below the circular minimum. The primitive in height
+and equimeasurability then bound the pairing by
+$C(\int\eta(Z))^{1/2}\|Z\|_1^{1/2}=O(\eps^{9/4})$, with
+$\eta(Z)=j(g)-j(f_0)+(E-E_0)Z$. This proves \eqref{twom}.
+
+\paragraph{Projection and endpoint subtraction.}
+We record the cubic expansion
+$V^b_t=\eps^2d_t+\eps^3E_{3,t}+o_{C^0}(\eps^3)$.
+Indeed for $F_\delta=\exp(\delta\mathcal A_t)f_0$, the radial
+identity of 13A gives
+$\partial_\delta\nabla U_{F_\delta}
+=-4\pi\int F_\delta\nabla_v S_t^{\rm mov}\,dv$.
+The expansion
+$F_\delta=f_0+\delta(\mathcal A_t f_0)-\delta^2 C_t
++o(\delta^2)$ holds in the supremum over position of the
+absolute velocity integral of the error. The strip of width
+$O(|\delta|)$ about the edge contributes $O(|\delta|^{k+1})$.
+Off this strip use the integrable majorant
+$C(1+|E-E_0|^{k-2})$ after division by $\delta^2$, first
+discarding an arbitrarily thin fixed edge collar and using
+uniform Taylor convergence on its complement. The bounded
+velocity density in energy makes the discarded integral uniformly
+small. Integrate in $\delta$ and substitute into the exact
+expression of 13A,
+\[
+ V^b_t=T_t^{-1}(U_{T_tf_0}-U_0)
+           -\eps\int_0^1 T_t^{-v}h_t\,dv .
+\]
+Expansion of the pullbacks gives the stated $E_{3,t}$.
+
+Let $v_{\rm lin}$ be the zero-initial-value solution of
+$\partial_t v_{\rm lin}+D(v_{\rm lin}+K(wv_{\rm lin}))=-Dd_t$,
+combining all three forced lines of 13A. In the quadratic
+subtraction defining $z$,
+$X_2(t,\eps e^{-i\omega t})=\eps^2(wv_{\rm lin}-C_t)$.
+Expand $\ell(T_t f_0-f_0)$ through second order and transfer
+$T_t$ to the test in $\ell(T_t Z)$. The latter change costs
+$O(\eps\|Z\|_2)$, and the projected quadratic has bounded
+coefficients by 11B. Since $z-\eps e^{-i\omega t}=O(\eps^{3/2})$
+by 14A, we obtain
+\[
+ z-\eps e^{-i\omega t}=\ell(Z-\eps^2 wv_{\rm lin})+o(\eps^2).
+\]
+The projection identity $e+h=-i\omega S_1$ now gives
+\begin{align*}
+ (\partial_t+i\omega)\ell(Z-\eps^2wv_{\rm lin})
+ =-\tfrac{i\omega}{N}\left(
+     \eps^3(E_{3,t},f_1)_2+\eps(\mathcal B_t Z,f_1)_2\right)
+                                +o(\eps^3).
+\end{align*}
+Here we used $K_t=K+\eps\mathcal B_t+O_{2\to2}(\eps^2)$
+from 14A. The nonlinear bracket against the fixed test costs
+$C\|Z\|_2\|\nabla(P_{\rm a}+V_R)\|_2
+=O(\eps^{27/8})$ by \eqref{strong}.
+By self-adjointness,
+$e^{i\omega t}(\mathcal B_t Z,f_1)_2=
+2 e^{i\lambda t}(Z,d)_2+(Z,d_-)_2$.
+Integrate using \eqref{twom} on consecutive full intervals
+of length $L$. The final remainder interval contributes at most
+$C\eps^{-1}L\eps^{3/2}=o(1)$ to the rescaled moment integral.
+The remaining sums converge uniformly to the integrals in
+\eqref{carrierlaw}. The initial difference is zero for the
+projected expression. The real-part identity follows from
+\eqref{square}.
+\end{proof}
+
+
+\begin{corollary}[Smooth realizations on finite intervals]\label{smooth}
+The limits in Theorems~\ref{main} and \ref{phase} hold also
+for a sequence of nonnegative spherical $C_c^\infty$ launches
+of the same mass with connected positivity, converging to $f_0$
+in phase $C^1$. They retain the fitted force gap of 14A
+through $c\eps^{-6/5}$ up to a fixed factor and a common box
+through the finite support horizon stated below.
+\end{corollary}
+\begin{proof}
+For each fixed $\eps$ convolve the launch in six dimensions
+with a radial smooth probability density supported in a small
+ball and positive in its interior. The positivity set is the
+sum of the original connected open set and the open ball,
+and both first moments remain zero.
+Use the continuity argument of 14A, Corollary 15, through the
+finite support horizon from \cite{angle}. On a box with a fixed
+buffer the force difference is controlled in supremum by the
+phase supremum difference. Transporting the difference and using
+the finite supremum of the original solution's velocity derivative
+gives a Gronwall bound with an $\eps$-dependent constant.
+Comparing characteristics to the original ones then excludes
+exit from the buffer for small smoothing radius. Choose that
+radius so the launch error in $C^1$ and the phase supremum
+error on the whole interval are each at most $\eps^4$.
+This controls the field difference in $X$, the projected
+coordinate difference by the uniformly bounded quadratic
+coefficients, and the phase difference in the moving frame
+by $O(\eps^4)$. It preserves the fitted gap by the triangle
+inequality and the limits by their displayed normalizations.
+The radius is chosen separately at every $\eps$. This argument
+gives no infinite-time shadowing.
+\end{proof}
+
+
+\input{power}
+
+\section{Limit of the comparison and campaign decision}
+
+The inverse graph has an exact geometric restriction.
+On a cylinder, parameterize by the incoming $(Y,\psi_0)$.
+While the angle map $\psi_0\mapsto\psi(s;Y,\psi_0)$ has
+positive derivative, the incoming energy labels form graphs
+over angle. The derivative $a=\partial_{\psi_0}\psi$ obeys
+\[
+ a''=-\nu U_{\psi\psi}(s,\psi(s))a,\qquad a(0)=1,\quad a'(0)=0.
+\]
+A fold can occur even for a prescribed constant wave.
+At an equilibrium with $\nu U_{\psi\psi}>0$ and zero incoming
+velocity the solution is a cosine and first vanishes at
+$\pi/(2\sqrt{\nu U_{\psi\psi}})$. This example only concerns
+the imposed cylinder. In the proof above, uniform bounds on
+the graph and the small derivative in the height argument enter
+both coercivity and transport. Even keeping such a graph,
+the estimate of Section~\ref{relative} costs an exponential in
+$\eps t$. Control over a diverging number of bounce intervals
+requires a different stability or cancellation estimate and
+longer control of the physical support. Uniform bounded variation
+of all matched waves as in 14A would control the model cost.
+It has yet to be derived from the autonomous evolution.
+
+At $t=c\eps^{-2}$ the proposed reciprocal law
+$(\eps^{-2}+2\Gamma t)^{-1}$ loses a fraction
+$2\Gamma c/(1+2\Gamma c)$ of the launch square. The fixed
+slow-time work here is on the smaller absolute scale $\eps^3$.
+Neither persistent saturation of the autonomous work nor its
+restoration by later waves has been established.
+
+\subsection*{Which estimates resolve the work?}
+The table compares absolute errors in the square with the size
+of the reciprocal prediction for $G>0$. Set $L_0=\log(2/\eps)$.
+The first error is measured from the matched value in
+\eqref{square}. The later bounds measure change from $\eps^2$.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Time & Proved bound & Predicted loss scale\\
+\midrule
+$s/\eps$, fixed $0<s\le S$ & $O(\eps^{27/8})$ & $\eps^3$\\
+$c\eps^{-6/5}$, 14A & $O(\eps^{12/5})$ & $\eps^{14/5}$\\
+$c\eps^{-1.201}$, Theorem~\ref{pw:nonedge}
+ & $O(\eps^{2.397})$ & $\eps^{2.799}$\\
+$c\eps^{-9/7}L_0^{-4}$, Theorem~\ref{power}
+ & $O(\eps^{15/7}L_0^{-12})$ & $\eps^{19/7}L_0^{-4}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last two rows require the distinct extra hypotheses of
+the indicated theorems. They resolve the fitted force separation,
+since the force errors there are $o(\eps)$. They allow both
+a continuation of linear radiation and a much smaller net loss.
+Even a nonzero short-time correction in Corollary~\ref{bend}
+or Proposition~\ref{ninth} would leave open the leading law
+for $\eps^{-2}|z(c\eps^{-2})|^2$.
+
+\clearpage
+\paragraph{Campaign contract, line 3.}
+\begin{quote}\small
+Started 15 December 2026, 04:09 UTC. Target checkpoint 06:39 UTC. See the original project instructions in handoff/CODEX.md. The forward decision concerns classical gravitational Vlasov–Poisson in three space dimensions with no external point mass. Fix a pure isotropic compact Lane–Emden reference with kinetic index \(1<k<7/2\). Match mass and remove center and momentum drift. Use phase \(C^1\) initial smallness, connected positivity, one compact phase box common to the sequence and the entire future. A negative witness needs arbitrarily small data, each with two sequences of times tending to infinity on that same orbit with an absolute positive spatial \(L^2\) force gap after optimizing translations and rotations independently. The positive route requires actual convergence to an identified equilibrium on a stated open set of initial data.
+\end{quote}
+
+The canonical preparation has (1) classical isolated flow in
+three dimensions, (2) a fixed pure star, (3) equal mass and
+zero first moments by canonical transport and symmetry,
+(4) phase $C^1$ convergence since $f_0$ is $C^1$ and the
+displacement tends to the identity in $C^1$, and
+(5) connected positivity by transport.
+For (6) the support horizon from \cite[Theorem 7]{angle}
+is finite, of order $\eps^{-9/7}\log^{-4}(2/\eps)$.
+For (7) the fitted force train in 14A lasts at least to
+$c\eps^{-6/5}$ under compatibility. Theorem~\ref{power}
+extends this to $c\eps^{-9/7}\log^{-4}(2/\eps)$ with the stated extra
+condition. Theorem~\ref{pw:nonedge} gives $c\eps^{-1.201}$
+under a different spectral condition. The number of tested
+cycles on a fixed launch remains finite. The same limitation
+applies to smooth approximations on finite windows obtained
+by 14A's convolution and continuous dependence argument.
+No open basin of convergence to an identified equilibrium is
+proved either. \textbf{Rung 7 remains open.}
+
+\begin{thebibliography}{10}
+\bibitem{angle} \emph{Energy transfer and force fluctuations in a
+compact star}. Project manuscript, Theorem 7 and Lemma 11.
+\bibitem{cross} Frontier C, Release 45, \emph{A radial gap in the
+pure Lane--Emden star}, Shot 4 v2.
+\bibitem{out} Frontier C, Release 50, \emph{Outgoing orbits and
+the second harmonic}, Shot 3 v2.
+\bibitem{eleven} Frontier C, Shot 11B,
+\emph{Initial radiation loss and a moving resonance in a pure
+collisionless star}.
+\bibitem{thirteen} Frontier C, Shot 13A,
+\emph{Radiation loss and trapping in a collisionless star}.
+\bibitem{fourteen} Frontier C, Shot 14A,
+\emph{Resonant layers of a stellar gap mode}.
+The input manifest identifies the local versions and the
+campaign contract.
+\end{thebibliography}
+\end{document}
+

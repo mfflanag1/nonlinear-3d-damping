@@ -1,0 +1,1212 @@
+\pdftrailerid{}
+\pdfinfoomitdate=1
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=16pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor,array,fancyhdr}
+\definecolor{ink}{HTML}{16394D}
+\definecolor{sea}{HTML}{00665F}
+\usepackage[colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,bookmarks=false,
+pdftitle={Smooth annular beats on prescribed finite time intervals},pdfauthor={Frontier C research draft}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Gravitational Vlasov--Poisson}
+\fancyhead[R]{\small\sffamily\color{ink}Smooth annular beats}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\raggedbottom\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2.8em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\B}{\mathcal B}
+\newcommand{\dd}{\,d}
+\newcommand{\pa}{\partial}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\sph}{\mathbb S^2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sg}{\sigma}
+\newcommand{\SO}{\mathrm{SO}(3)}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\V}{\mathcal V}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{sea}FRONTIER C\quad / \quad 17D\hfill ANALYTIC DRAFT \quad 19 DECEMBER 2026}
+\par\vspace{9pt}\hrule\vspace{15pt}
+\noindent{\LARGE\color{ink}\bfseries Smooth annular beats on prescribed\\[3pt]finite time intervals\par}
+\vspace{9pt}
+\noindent{\large Tidal screening and a phase error for interior profiles\par}
+\vspace{13pt}
+
+\noindent
+For a fixed pure isotropic Vlasov--Poisson star we construct a
+three-dimensional beat of prescribed finite duration $T\ge\delta^{-1}$.
+The launch has phase $C^1$ size comparable to $\delta$, a fixed interior
+dipole with coefficient $\delta$, and two smooth exterior bands with
+frequency splitting $\delta$. Every peak and every trough in the interval
+have spatial $L^2$ force distance at least $cT^{-55/8}$ after independent
+translations and rotations. One box contains all particles through $T$.
+The launch increment may have any fixed Gevrey order above one.
+The price of choosing an arbitrarily long interval is a smaller signal,
+narrower bands and increasing angular degree. A second version keeps
+degree two at an exponential cost in the signal. We use only the
+self-gravity of the distribution, with a positive bridge joining the
+bands to the core.
+
+The construction changes the location and the clock of the signal in
+the earlier interior beat problem. We also show why smoothing a label
+edge alone leaves a phase error there. A test at small angular momentum
+works for arbitrary ratios of the forcing and radial time scales.
+
+\section{Statement}
+
+Use
+\[
+ \pa_t f+v\cdot\nabla_x f+F_f\cdot\nabla_v f=0,\qquad
+ F_f=-\nabla U_f,\qquad \Delta U_f=4\pi\int f\dd v,\qquad U_f(\infty)=0.
+\]
+Fix a purely stellar reference, of mass $M$ and radius $R$,
+\[
+ f_*=F_*(E)=c_*(e_0-E)_+^k,\quad
+ E=|v|^2/2+U_*(|x|),\quad U_*=U_{f_*},\quad
+ c_*>0,\quad e_0<0,\quad 1<k<7/2 .
+\]
+Use $dz=dx\dd v$, $L=x\times v$, $J=|L|$, $n=L/J$ when $J>0$.
+The force distance is
+\[
+ d_{\rm fit}(F,G)=\inf_{a\in\R^3,\ Q\in\SO}
+ \|F-QG(Q^{-1}(\cdot-a))\|_{L^2(\R^3)} .
+\]
+This allows two independent rigid motions by isometry.
+
+\begin{theorem}[Two frequency bands]\label{thm:main}
+There are a compact phase box $\K$, a fixed nonzero smooth
+$H=\chi(E,J)L_3$ supported on regular interior labels and positive
+constants $c,C,C_0,\kappa$ with the following property. Given any
+sufficiently small $\delta>0$ and any finite $T\ge\delta^{-1}$, choose
+either row of the table.
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Sectoral degree $d$ & Mass $A$ of the two bands & Guaranteed force gap\\
+\midrule
+$2\lceil C_0\sqrt T\rceil$ & $T^{-6}$ & $c T^{-55/8}$\\[2pt]
+$2$ & $T^{-6}\exp(-\kappa T)$ & $c T^{-6}\exp(-\kappa T)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+There is a global nonnegative classical solution of mass $M$ with
+zero position, momentum and angular momentum moments and connected
+positivity. Its launch increment is smooth, compactly supported and
+\begin{equation}\label{launch}
+ \|f(0)-f_*-\delta H\|_{C^1_{x,v}}\le C T^{-2}.
+\end{equation}
+Put $\nu=\min(1,k-1)$. For the whole interval $[0,T]$ one has
+\begin{equation}\label{box}
+ \supp f(t)\subset\K,\qquad
+ \|f(t)-f_*-\delta H\|_{C^1_{x,v}}\le C(T^{-1}+T^{-7\nu/2}).
+\end{equation}
+On any fixed band $E\le e_0-\eta_0$, $\eta_0>0$, $J\le j_0$ with $j_0>0$ sufficiently
+small the last bound improves to $C T^{-3/2}\log T$ and $H=0$.
+For all nonnegative integers $j,l$ for which the two times lie in
+$[0,T]$,
+\begin{equation}\label{gap}
+ d_{\rm fit}\big(F_f(2\pi j/\delta),F_f((2l+1)\pi/\delta)\big)
+           \ge c A d^{-7/4}.
+\end{equation}
+A rotation-equivariant spatial observation of the true density is a
+pair of rotating sectoral harmonics up to relative error $o(1)$ on
+the scale of the peak as $\delta\downarrow0$, uniformly for
+$T\ge\delta^{-1}$ and $0\le t\le T$, as specified in \eqref{observation}.
+\end{theorem}
+
+Thus $T=\delta^{-3}$ gives a gap at least $c\delta^{165/8}$ in the
+first row. In the notation $c\delta\eps$ the guaranteed contrast at
+$T=\delta^{-p}$ is $\eps=\delta^{55p/8-1}$ in that row. The same box works for $T=\delta^{-p}$ with arbitrary
+$p>1$, $\exp(\delta^{-p})$, or any larger finite choice. The number of
+cycles is $\lfloor\delta T/(2\pi)\rfloor$. The parameter $\delta$ is
+both the initial dipole coefficient and the splitting of the two
+temporal frequencies. The dipole is invisible to gravity in the free
+central flow. The frequency splitting is prescribed by the two bands
+and does not arise from torques on the dipole.
+
+\paragraph{Scope.}
+The earlier construction \cite{sixteen} superposes two interior
+eigenmodes, each of individual temporal frequency of order $\delta$
+at fixed degree. Here both temporal frequencies approach the same
+positive value. The occupied sublevel at launch extends beyond the
+star. The exterior central force is exactly Keplerian for the
+\emph{reference} by spherical symmetry. The proof estimates the
+difference from that force for the actual solution, including the
+response of the core. There is no external point mass or imposed
+force. At a fixed $\delta$, demanding longer times changes the data
+and decreases the guaranteed gap. In particular Theorem~\ref{thm:main}
+gives no lower bound independent of $T$, no long interval at the
+earlier contrast allocation and no infinite train on a single orbit.
+
+\section{Three estimates for the stellar core}
+
+We supply the estimates for the positive result. The only general
+evolution theorem used is global classical existence and uniqueness
+for compact nonnegative $C^1$ data \cite{pf}. We include the stability
+argument since a bound growing exponentially in time on every angular
+component would lose the first row of the theorem.
+
+\subsection{An energy estimate with a small change of the height law}
+
+Let $\|V\|_{\HH}^2=(4\pi)^{-1}\int|\nabla V|^2 dx$,
+$\B=\{E<e_0\}$, $w=-F_*'(E)$. Denote by $P_E$ the orthogonal
+projection onto functions of $E$ in $L^2(\B,w\dd z)$. For even
+spatial $V$ there is a constant $\gamma>0$ such that
+\begin{equation}\label{antonov}
+ \int_\B w|(1-P_E)V|^2\dd z\le(1-\gamma)\|V\|_{\HH}^2 .
+\end{equation}
+This is the even part of the generalized Antonov estimate
+\cite{lmr}. We recall a proof.
+
+For angular degrees $l\ge 2$ use harmonics of norm one for
+probability area $d\sg$ on $\sph$. On the radial coefficient $a$
+the forms for the right norm and the unprojected left norm are
+\[
+ S_l(a)=\int_0^\infty(r^2 |a'|^2+l(l+1)|a|^2)\dd r,\qquad
+ W(a)=4\pi\int_0^R r^2 |a|^2\int w\dd v\dd r .
+\]
+Differentiation of Poisson gives a positive solution $u=U_*'$ of
+$(S_1-W)u=0$ in form notation. Substitution of $a=u b$ leaves
+$\int r^2 u^2 |b'|^2\dd r\ge0$. Hence
+$S_l-W\ge(l(l+1)-2)\int |a|^2\dd r$ and
+$W\le C\int|a|^2\dd r$, giving a uniform gap. Compact tests away
+from zero suffice by density. Inversion symmetry omits degree one.
+
+For smooth radial $V$, fix $U_*(0)<E<e_0$, write
+$s=(2(E-U_*))^{1/2}$ and integrate over $0<r<r_E$ where $s>0$.
+Put $a=r^2s$, $\bar V=P_E V$ and
+$g(r)=\int_0^r a(V-\bar V)\dd r'$, with integrand evaluated at $r'$.
+The energy-shell measure is $16\pi^2 a\dd r\dd E$, so $g$ vanishes
+at both ends. The positive function $g_0=r^3s^3$ satisfies
+\[
+ -\frac{(g_0'/a)'}{g_0}
+    =\frac{3(U_*'/r+4\pi\rho_*)}{r^2s^3},
+ \qquad \rho_*=\int f_*\dd v .
+\]
+Substitution of $g=g_0 b$ and integration by parts give
+\[
+ \int a|V-\bar V|^2\dd r=\int\frac{|g'|^2}{a}\dd r
+ \ \ge\ \int \frac{3(U_*'/r+4\pi\rho_*)}{r^2s^3}|g|^2\dd r .
+\]
+Indeed $g=O(g_0)$ at each endpoint and $g_0'/a$ is bounded.
+The left side equals $-\int gV'\dd r$. Apply Cauchy--Schwarz
+after integrating in $16\pi^2 w\dd E$, using the displayed weight
+and $\int ws^3\dd E=3\rho_*/(4\pi)$ at each $r$ by parts.
+This gives \eqref{antonov} with radial factor
+$\sup_{[0,R]}4\pi\rho_*/(U_*'/r+4\pi\rho_*)<1$. Approximation
+and the angular orthogonality give the full estimate.
+
+Write $\mathcal E(g)=\int |v|^2 g\dd z/2-\|U_g\|_\HH^2/2$,
+$N(y)=k c_*^{-1/k}y^{1+1/k}/(k+1)$ for $y\ge0$, and
+\[
+ \mathcal D(g)=\mathcal E(g)-\mathcal E(f_*)
+   +\int \big(N(g)-N(f_*)-e_0(g-f_*)\big)\dd z .
+\]
+Choose a fixed smooth nonnegative $p(E,J)$ of unit integral on
+regular compact interior labels. Put $g_0^b=f_*-b p$ for small
+nonnegative $b$.
+
+\begin{lemma}[Coercivity up to the mass adjustment]\label{lem:energy}
+For nonnegative $g$ equimeasurable with $g_0^b$, invariant under
+$(x,v)\mapsto(-x,-v)$ and supported in a fixed phase box, one has
+\begin{equation}\label{est:energy}
+ \|g-f_*\|_2^2 \le C\big(\mathcal D(g)+C' b^2\big)
+\end{equation}
+if $b+\|g-f_*\|_2$ is small. Also $|\mathcal D(g_0^b)|\le C b^2$.
+\end{lemma}
+\begin{proof}
+Set $h=g-f_*$ and
+\[
+ D=\int [N(g)-N(f_*)+(E-e_0)h]\dd z,\qquad
+ \mathcal D(g)=D-\tfrac12\|U_h\|_\HH^2 .
+\]
+On $\B$, $N'(f_*)=e_0-E$ and $N''(f_*)=1/w$. Outside, $h=g\ge0$.
+Since heights are uniformly bounded and $N''$ is bounded below by a
+positive constant there, $D\ge c\|h\|_2^2$. Taylor expansion on
+$\supp p$ proves the initial estimate. In a fixed box
+$\|U_h\|_\HH\le C\|h\|_2$, and this last linear map is compact by
+local Rellich compactness of the map $V\mapsto V(x)$ from $\HH$
+into box $L^2$ and duality.
+
+It suffices to prove $\mathcal D(g)\ge c D$ when
+$\|h\|_2\ge C_1 b$, for some sufficiently large $C_1$. Otherwise
+take a sequence tending to the star in $L^2$ with $b=o(\|h\|_2)$
+and $\limsup\mathcal D(g)/D\le0$. Pass to a weak limit $q$ of
+$h/\sqrt{2D}$ in box $L^2$. Here $D\to0$ by bounded heights.
+Outside $\B$ the limit vanishes, by the nonnegative exterior cost
+$\int(E-e_0)g\dd z$ there, first away from the boundary.
+On compact interior subsets restrict to $|h|\le\eta$ with $\eta$
+small. The discarded set has vanishing measure and contributes
+zero weak limit. Taylor's formula, weak lower semicontinuity,
+$\eta\downarrow0$ and exhaustion give $\int_\B q^2/w\dd z\le1$.
+
+For each smooth $B$ with $B(0)=0$ and bounded first two derivatives
+on the height range, equimeasurability gives
+$\int B'(f_*)h\dd z=O(b+\|h\|_2^2)$. Thus $q/w$ is orthogonal to
+functions of $E$ in $L^2(w\dd z)$ by strict monotonicity of $F_*$
+on the interior and density. Duality in \eqref{antonov} now yields
+$\|U_q\|_\HH^2\le1-\gamma$. Compactness contradicts
+$\limsup\mathcal D(g)/D\le0$. When $\|h\|_2<C_1 b$, the elementary
+field bound and $D\ge0$ suffice after increasing $C'$.
+\end{proof}
+
+\subsection{The derivative of the central flow}
+
+Write $\Phi^t$ for the flow of $E$. Fix once and for all negative
+energy ceilings as needed, each strictly below zero. Their sublevels
+are compact.
+
+\begin{lemma}[Uniform variation]\label{lem:flow}
+On any such sublevel,
+\[
+ \|D\Phi^t\|_\infty\le C(1+|t|).
+\]
+Suppose on an interval of length at most $T$ the force differs from
+$-\nabla U_*$ by a field of supremum $a_0$ and spatial derivative
+supremum $a_1$, with $T^4a_0+T^2a_1=o(1)$. For the perturbed
+flow between any two times the displacement from the free flow with
+the same starting point is at most $CT^2a_0$ and the derivative is
+bounded by $CT$ on trajectories in the sublevel. This holds in both
+time directions.
+\end{lemma}
+\begin{proof}
+We use the radial cycle formulas of \cite[\S2]{ten}, recording the
+uniformity at degenerate labels and extending to the larger negative
+sublevel. Put $y=r^2$, $B(y)=2y U_*(\sqrt y)$ and let $u<b$ be the
+squared turning radii on a regular orbit. Then
+\[
+ (x\cdot v)^2=2Ey-B(y)-J^2=(y-u)(b-y)C(y),\quad C(y)=B[u,b,y],
+ \quad B''(y)=U_*'(r)/(2r)+2\pi\rho_*(r).
+\]
+Here brackets on $B$ denote a divided difference. On the fixed
+bounded radial range $B''\ge c>0$ and $B\in C^4$. At the edge use
+$\rho_*\propto(e_0-U_*)_+^{k+3/2}$ and at the center integrate
+$U_*'/r=4\pi\int_0^1 t^2\rho_*(tr)\dd t$ to bootstrap in $y$.
+The simplex formula for the divided difference gives two bounded
+derivatives in all its arguments and $C\asymp1$. With
+$d\ell=\dd y/\sqrt{(y-u)(b-y)}$, the radial period $P$ and angular
+advance $\Delta$ satisfy
+\[
+ P=\int_u^b C(y)^{-1/2}\,d\ell,\quad
+ \Delta=\pi+J\Gamma,\qquad
+ \Gamma=\int_u^b
+ \frac{C(y)^{-1/2}-C(0)^{-1/2}}{y}\,d\ell .
+\]
+Indeed $J^2=ub C(0)$ and $\int d\ell/y=\pi/\sqrt{ub}$.
+Both $P,\Gamma$ have bounded first derivatives in $(u,b)$ by the
+substitution $y=u+(b-u)\sin^2(\theta/2)$ and the integral formula
+for the first difference in $y$.
+
+The derivatives of $u,b$ in Cartesian phase variables stay bounded.
+For either root $\xi$, holding it fixed, differentiate
+$2E\xi-J^2$ as
+\[
+ 2(\xi-y)\,dE+2(x\cdot v)\,d(x\cdot v)
+                 -(2E-B'(y))\,dy .
+\]
+Each coefficient is $O(b-u)$ since $2E$ is the chord slope of
+$B$. The root denominator $|2E-B'(\xi)|\asymp b-u$ cancels
+this factor. For a chosen regular point take an integer $N$ so
+$|t-NP|\le P$ there, keeping $N$ fixed in differentiation. In a
+neighborhood, with $[L]_\times a=L\times a$, we have
+\[
+ \Phi^t=(-1)^N\exp(N\Gamma [L]_\times)\,\Phi^{t-NP},
+\]
+the rotation acting on both components. This is the cycle return
+on the orbital plane. The exponential of a skew matrix has derivative
+of norm at most one in operator norm, by differentiating the
+exponential under the integral. This proves the bound since $P\asymp1$
+and the short-time flow is regular. Extend by continuity to radial,
+central and circular points.
+
+For the perturbed displacement use variation of constants, composing
+the remaining free flow with the trajectory at each intermediate
+time. For the derivative use the variational equation along the free
+trajectory with the same initial point. The coefficient change costs
+$C(T^2a_0+a_1)$ by bounded third derivatives of $U_*$ on the box.
+The free propagator between any two times costs at most $CT$.
+Duhamel's formula absorbs $CT^2(T^2a_0+a_1)$ times the supremum
+derivative. The argument applies on every subinterval.
+\end{proof}
+
+\subsection{Cyclic symmetry and the odd population}
+
+Use $\mathcal P$ for averaging over rotations about the third axis
+and $\mathcal Q=1-\mathcal P$. For vector fields rotate both argument
+and value. For distributions and densities use simultaneous phase
+rotation and spatial rotation respectively. All reference norms are
+rotation invariant. If $a$ has fixed phase support and is invariant
+under rotation by $2\pi/d$, then
+\begin{equation}\label{high}
+ \|\mathcal Q F_a\|_{L^2_x}\le C d^{-1}\|\mathcal Q a\|_2 .
+\end{equation}
+Indeed the nonzero longitude orders have magnitude at least $d$.
+On the support ball the $L^2$ norm of $\mathcal Q V$ is controlled
+by $C d^{-1}\|\nabla V\|_2$ using the longitude derivative. Test the
+Poisson equation with $\mathcal Q U_a$. If a nonnegative population
+of mass $A$ with this symmetry lies at radii $\ge r_2>r_1$, then
+\begin{equation}\label{tidal}
+ \|\mathcal Q F_a\|_{L^\infty(r\le r_1)}\le C A e^{-c d}.
+\end{equation}
+To see this, expand the Newton kernel in solid harmonics. Degree $l$
+of the potential on an intermediate ball $r\le r'<r_2$ costs at most
+$A(r'/r_2)^l/r_2$ by $|P_l|\le1$ for Legendre polynomials. The
+projector deletes the terms below $d$ and costs at most two in
+supremum. Apply the harmonic interior gradient estimate on $r\le r_1$.
+
+Fix $H$ as in the theorem, choosing $\chi$ of both signs so
+$\int L_3^2\chi(E,J)\dd z=0$ by using two regular nonnegative
+bumps of disjoint support. The following estimate explains why
+the dipole can have fixed size relative to $\delta$ even when $T$
+is very large.
+
+\begin{lemma}[Transport of the core]\label{lem:spin}
+Let the core be the sum of two quantities $g,h_s$ transported by the
+actual field, with data $f_*-b p$ and $\delta H$, respectively.
+Suppose the force perturbation satisfies Lemma~\ref{lem:flow}, and each transported component has cyclic symmetry of order $d$. Suppose the core and
+its auxiliary transport below stay in $r\le r_1$, with every outside
+population supported in $r\ge r_2$ of combined mass at most $A$,
+apart from a bridge of field supremum at most $C B_0$. Use a
+fixed phase box for all supports. Then
+\begin{equation}\label{spin}
+ \sup_{[0,T]}\|F_{h_s}\|_{L^2_x}
+       \le C T(A e^{-c d}+B_0)e^{C T/d}.
+\end{equation}
+The same bound holds for $\|\int h_s\dd v\|_{L^2_x}$.
+\end{lemma}
+\begin{proof}
+Transport the same two initial functions under the projected
+field $\mathcal P F_f$, obtaining $\bar g,\bar h_s$. These are
+axisymmetric. The latter has zero density at every time. Indeed
+the projected potential is symmetric under reflection in every
+meridian plane. Reflection changes the sign of its transported
+odd datum, and at any $x$ one can use a plane containing $x$.
+
+Both auxiliary phase gradients are bounded by a fixed constant.
+The initial functions are $C^1$ functions of $E,L$, with uniformly
+bounded derivatives on the fixed box. Along either actual or projected
+flow the derivatives in time of $E,L$ are $v\cdot F'$ and
+$x\times F'$, where $F'$ is the force perturbation. Thus after
+composition with the inverse flow their changes have $C^1$ norm
+at most $C T^2(a_0+a_1)$ by Lemma~\ref{lem:flow}. This also
+bounds the gradients of the transported data via the chain rule.
+
+Set $D(t)=\|g-\bar g\|_2+\|h_s-\bar h_s\|_2$. The difference
+equations under the actual flow have sources $-\mathcal Q F_f$
+dotted into the auxiliary velocity gradients. Volume preservation
+gives
+\[
+ D(t)\le C\int_0^t \big(d^{-1}D(s)+A e^{-c d}+B_0\big)\dd s .
+\]
+Here \eqref{high} applies to the core differences, since both
+auxiliary fields have zero nonaxisymmetric part, and \eqref{tidal}
+applies on the auxiliary supports. Gronwall's inequality gives the
+claimed bound on $D(t)$. The auxiliary odd density vanishes, and
+the fixed velocity and spatial caps give both stated estimates.
+\end{proof}
+
+\section{Smooth annular data}
+
+Choose regular exterior ellipses in a compact neighborhood of a
+fixed Kepler ellipse of eccentricity strictly between zero and one,
+with all pericenters $>4R$. In this region $U_*=-M/r$. Let
+$\omega_0>0$ be the central mean motion, $e$ the eccentricity
+and $\ell$ the mean anomaly measured from pericenter. On these
+orbits
+\[
+ a=(M/\omega^2)^{1/3},\quad E=-M/(2a),\quad
+ J^2=Ma(1-e^2),\quad
+ r=a(1-e\cos u),\quad \ell=u-e\sin u,\quad \dot\ell=\omega .
+\]
+These formulas follow by substituting the radius parametrization
+in the radial energy identity and taking $u$ increasing. All
+variables used here, including $\exp(\ii\ell)$, are smooth on the
+compact neighborhood. For example $x\cdot v=\sqrt{Ma}\,e\sin u$.
+Use the probability Haar measure for the frame consisting of $n$
+and the direction of $x$ in its perpendicular plane. Conditional
+on $n$, the latter direction is uniform on the great circle. The
+phase volume is
+\[
+ dz=D(\omega,e)\dd\omega\dd e\,\frac{d\ell}{2\pi}\,
+                  d\sg(n)\frac{d\psi}{2\pi},\qquad
+ D=8\pi^2 J(2\pi/\omega)
+                  \left|\frac{\partial(E,J)}{\partial(\omega,e)}\right| ,
+\]
+where $\psi$ denotes the in-plane direction. Indeed polar phase
+volume has factor $8\pi^2 J\dd J\dd r\dd v_r$, and at fixed $J$
+one uses radial time and energy with unit absolute Jacobian.
+The density $D$ is bounded above and below.
+
+Choose smooth compactly supported probability densities $\beta$
+in $(-1,1)$ and $\gamma_e$ in a small fixed interval of
+eccentricities there. Set
+\[
+ h=T^{-2},\qquad \omega_\pm=\omega_0\pm\delta/2,\qquad
+ G_d(n)=(n_1+\ii n_2)^d .
+\]
+For a fixed $0<\zeta<1$ define two launch populations supported
+on these coordinates by
+\begin{equation}\label{bands}
+ a_\pm(0)=\frac{A\,\beta((\omega-\omega_\pm)/h)\gamma_e(e)}
+                  {2hD(\omega,e)}
+       \left[1+\zeta\operatorname{Re}\big(G_d(n)e^{-\ii\ell}\big)\right].
+\end{equation}
+They are nonnegative with masses $A/2$, have zero total angular
+momentum by evenness in $n$ at fixed labels and anomaly, and have
+cyclic symmetry and simultaneous inversion symmetry. The two
+frequency intervals are disjoint for sufficiently small $\delta$.
+Each population is bounded in height by $CA/h$ and in $C^1$ by
+$C A(h^{-2}+d/h)\le C T^{-2}$.
+
+Choose fixed $e_0<e_a<e_b<0$ with all occupied exterior energies
+strictly below $e_a$. For a bridge take a fixed smooth probability density
+$\xi_0(x,v)$ positive exactly on $\{E<e_a\}$ and invariant under
+independent rotations of $x,v$. Sum nonnegative smooth bumps on a
+countable cover by interior balls, choosing positive weights to make
+all derivative series converge uniformly, then average over these
+rotations and normalize. This ensures smoothness even across $r=R$.
+Set $B_0=A e^{-2T}$, $b=A+B_0$ and
+\[
+ f(0)=f_*-b p+\delta H+a_+(0)+a_-(0)+B_0 \xi_0.
+\]
+Similarly $p,H$ are smooth
+because their regular interior supports avoid the stellar edge.
+
+The launch is nonnegative since $p,H$ are supported away from
+the cutoff and the remaining increments are nonnegative. Its
+positive set $\{E<e_a\}$ is connected by contracting velocities
+then positions. The mass is $M$, the angular momentum moment is
+zero by construction and inversion symmetry kills both first
+moments. The corresponding quantities are preserved by the
+self-consistent flow, which preserves inversion and cyclic
+symmetry by uniqueness and carries the positive set homeomorphically.
+This proves \eqref{launch}. All constants in the data bounds are
+uniform as long as $T$ is sufficiently large for the fixed $C_0$.
+
+\paragraph{Gevrey regularity of the launch increment.}
+Every fixed order $\sigma>1$ is possible. Choose $1<\sigma'<\sigma$.
+The elementary function $\exp(-x^{-1/(\sigma'-1)})$ on $x>0$,
+extended by zero, has derivative bounds $C^{j+1}(j!)^{\sigma'}$
+on bounded intervals. Indeed on a complex disk of sufficiently
+small radius proportional to $x$ the modulus is bounded by
+$\exp(-c x^{-1/(\sigma'-1)})$. Apply Cauchy's estimate and maximize
+the resulting product with $x^{-j}$. This gives the required
+bumps by composition and products. The coordinates on the regular
+interior supports are analytic since the radial Poisson equation
+has analytic coefficients and nonlinearity there. The exterior
+coordinates are analytic by the Kepler formulas. Analytic changes
+of variables preserve these Gevrey bounds by the higher chain rule.
+
+In the bridge sum use translated unit ball bumps of that order
+scaled to radii $r_i\le1$, with weights
+$2^{-i}\exp(-r_i^{-1/(\sigma-\sigma')})$. Maximizing the exponential
+times $r_i^{-j}$ costs at most $C^{j+1}(j!)^{\sigma-\sigma'}$.
+Summation and rotation averaging therefore give order $\sigma$.
+This applies to $f(0)-f_*$, with no uniform Gevrey norm as $T$
+increases. The reference itself retains its original cutoff.
+
+\section{A closed estimate on the entire prescribed interval}\label{sec:close}
+
+We prove a slightly more flexible bound. Fix $m\ge0$, put
+$\lambda=T^{-6-m}$ and in either row replace $T^{-6}$ in $A$
+by $\lambda$. The force gap will still be \eqref{gap}, with the
+new $A$. Constants in estimates may depend on fixed $m$.
+The case $m=0$ gives the table.
+
+The five transported components are denoted by $g,h_s,a_+,a_-,b_0$,
+with respective data $f_*-b p$, $\delta H$, $a_+(0)$, $a_-(0)$
+and $B_0\xi_0$.
+In particular $g$ remains nonnegative and equimeasurable with
+its own initial datum even though it does not generate the full
+force. Take $\K$ to be a closed box enclosing $\{E\le e_b\}$.
+Use a still larger fixed negative-energy sublevel in the flow
+estimates. Stop before $T$ only if the occupied support reaches
+$E=e_b$, $\|g-f_*\|_2$ reaches a small fixed threshold from
+Lemma~\ref{lem:energy}, or one of the following bounds saturates,
+using suprema up to the current time.
+\begin{equation}\label{stop}
+ a_0=\|F_f+\nabla U_*\|_\infty\le T^{-17/4},\qquad
+ a_1=\|\nabla(F_f+\nabla U_*)\|_\infty\le T^{-3}.
+\end{equation}
+The estimates below apply also at launch. The strict initial
+field bounds follow directly from the zero density of $H$, core
+subtraction of size $O(A)$, and band and bridge height and derivative
+bounds, using the Newton estimates given below.
+
+By Lemma~\ref{lem:flow} every label remains within $CT^2a_0$
+of its free trajectory. The estimate holds for the auxiliary
+flow of Lemma~\ref{lem:spin} as well, since projection does not
+increase the force bounds. For auxiliary trajectories and inverse
+trajectories one can first stop at the larger sublevel, an exit
+excluded by $|\Delta E|\le CT a_0$. Thus the core and auxiliary
+core stay in $r\le r_1=2R$, and the two bands in $r\ge r_2=3R$.
+The energy bound improves the support condition for every occupied
+particle, including every bridge particle. Its field costs $CB_0$
+in supremum by bounded support and transported height.
+
+For fixed constants $c,C$ in \eqref{spin}, choose $C_0$ sufficiently
+large that $CT/d-cd\le-cd/2$ in the first row and $\kappa>C+2$
+in the second. Neither constant in \eqref{spin} depends on either
+choice. Consequently, for every fixed $N$,
+\begin{equation}\label{tiny}
+ \|F_{h_s}\|_2+\left\|\int h_s\dd v\right\|_2
+        \le C_N\lambda T^{-N}.
+\end{equation}
+The initial spin has size of order $\delta$ in phase space. Its
+density is estimated by the much smaller right side of \eqref{tiny}
+because only the nonaxisymmetric forcing creates a difference from
+the comparison transport.
+
+\paragraph{Energy of the nonnegative core.}
+Along its transport the derivative of $\mathcal D(g)$ is
+\[
+ \frac d{dt}\mathcal D(g)=
+ \int\left(\int v(g-f_*)\dd v\right)\cdot
+                  (F_{h_s}+F_{a_++a_-}+F_{b_0})\dd x .
+\]
+This follows by differentiating kinetic and self-field energy,
+using the continuity equation for $g$, and conservation of all its
+height integrals. The reference current vanishes. The band force
+on the core is $O(A)$ by separation. By \eqref{tiny}, the fixed
+caps and Lemma~\ref{lem:energy}, $X=\sup\|g-f_*\|_2$ satisfies
+\[
+ X^2\le C(\lambda^2+T\lambda X),\qquad X\le C T\lambda .
+\]
+This improves the second stopping condition. In particular the core
+density difference from $\rho_*$ has spatial $L^2$ norm at most
+$CT\lambda$.
+
+\paragraph{Pointwise field.}
+Everywhere on the union of the relevant supports,
+$E,L$ at the time-zero point of the actual backward flow differ
+from their current values by at most $CT a_0$. The initial
+functions of these invariants are Lipschitz. Therefore
+\[
+ \|g-f_*\|_\infty+\|h_s-\delta H\|_\infty\le C(T a_0+\lambda).
+\]
+Since $H$ has zero density this also bounds the core density error
+in supremum up to a fixed factor. For density $\rho$, split the
+Newton force at radius $s$ using
+$C s\|\rho\|_\infty$ near the observation point and either
+$C s^{-1/2}\|\rho\|_2$ or $C s^{-2}\|\rho\|_1$ outside. Optimize
+with the first alternative for the core difference and the second
+for the bands, whose height is $O(A/h)$. This gives
+\[
+ a_0\le C\big((T\lambda)^{2/3}(T a_0+\lambda)^{1/3}
+                         + A h^{-2/3}+ B_0\big)
+ \ \Longrightarrow\quad a_0\le C T^{3/2}\lambda .
+\]
+Here $h=T^{-2}$ and Young's inequality absorbs the cube root
+of $a_0$. This improves \eqref{stop} for the field.
+
+The total density difference has supremum $\le CT^{5/2}\lambda$
+and gradient $\le CT$ by the inverse flow derivative estimate
+and the uniformly bounded initial gradients. The spatial derivative
+of its Newton force costs
+\[
+ C\big(s\|\nabla\rho\|_\infty+(1+|\log s|)\|\rho\|_\infty\big)
+\]
+for $0<s<1$ on fixed supports. This follows by subtracting
+the value at the center on the small ball in the principal value
+kernel and retaining the bounded multiple of that value. Take
+$s=T^{-8-m}$ to obtain
+\begin{equation}\label{closing}
+ a_0\le C T^{-9/2-m},\qquad a_1\le C_m T^{-7/2-m}\log T .
+\end{equation}
+This improves the last stopping condition, closing the argument
+by continuity.
+
+\paragraph{Phase gradients.}
+The changes of $E,L$ under the inverse flow have $C^1$ bound
+$CT^2(a_0+a_1)$ as in Lemma~\ref{lem:spin}. Apply the chain rule
+to $F_*(E)$, retaining the modulus of $F_*'$ at the cutoff.
+On compact sets this derivative is H\"older of exponent
+$\nu=\min(1,k-1)$. The remaining initial core functions are
+smooth in $E,L$ there. The band gradients cost at most
+$CT^{-1-m}$ by the inverse derivative, and the bridge costs
+$CT B_0$. Altogether
+\begin{equation}\label{phase}
+ \sup_{[0,T]}\|f(t)-f_*-\delta H\|_{C^1}
+      \le C_m\big(T^{-1-m}+T^{-(7/2+m)\nu}\big).
+\end{equation}
+On $E\le e_0-\eta_0$, $J\le j_0$ for fixed $\eta_0>0$ and small
+fixed $j_0$, both $H$ and $p$ vanish also on the backward labels,
+the bands are absent, and $F_*'$ is Lipschitz. There the bound
+is $C_m T^{-3/2-m}\log T$. In particular the near-radial cost
+is $o(\delta)$. If an $O(\delta)$ estimate is wanted on the
+entire phase space throughout the train, it suffices to take
+$m\ge\max(0,\nu^{-1}-7/2)$. The guaranteed gap in the table
+then acquires the factor $T^{-m}$.
+
+\section{An observable separating the two shapes}
+
+Let $\alpha(r)$ be smooth with compact support in $r>2R$ and
+equal to $r$ on a neighborhood of all the free band radii.
+For a density $\rho$ define a vector $\mathcal M_d\rho$ in the
+real degree-$d$ harmonics with probability sphere norm by
+\[
+ (\mathcal M_d\rho,Y)_{L^2_\sg}
+   =\int \alpha(r)Y(x/r)\rho(x)\dd x .
+\]
+This map commutes with rotations. Uniformly for unit $Y$,
+\[
+ \|\nabla(\alpha Y)\|_2\le C d,\qquad
+ \|\alpha Y\|_\infty\le C d^{1/2},\qquad
+ \|\nabla(\alpha Y)\|_\infty\le C d^{3/2}.
+\]
+The first bound uses the angular eigenvalue. For the other two,
+sum squares of an orthonormal basis or its gradients. Each sum is
+constant by rotational invariance, hence equals $2d+1$ or
+$d(d+1)(2d+1)$ respectively. Poisson's equation and integration
+by parts give
+\begin{equation}\label{lip}
+ \|\mathcal M_d(\rho-\rho')\|_{L^2_\sg}
+          \le C d\,\|F-F'\|_2 .
+\end{equation}
+
+Set $p_d=P_d(0)$, so
+\[
+ |p_d|=2^{-d}\binom d{d/2}\asymp d^{-1/2},\qquad
+ \|\operatorname{Re}(e^{\ii\phi}G_d)\|_{L^2_\sg}^2
+       =\tfrac14\int_{-1}^1(1-z^2)^d\dd z\asymp d^{-1/2}.
+\]
+The final comparison follows by a Gaussian upper bound and integration
+over $|z|\le(2d)^{-1/2}$. For the free flow an initial band at
+current anomaly $\ell$ has sectoral factor
+$\operatorname{Re}(G_d(n)e^{-\ii\ell+\ii\omega t})$.
+Conditional on $n$ the position direction has the uniform great-circle
+law. The great-circle average of $Y$ is $p_dY(n)$, by the spherical
+harmonic addition formula or by rotating the normal to the pole
+and retaining just the zonal term. The radial moment is
+\[
+ C(\omega,e)=\frac1{2\pi}\int_0^{2\pi} r(\ell)\cos\ell\dd\ell
+             =-\frac1\pi\int_0^\pi r'(\ell)\sin\ell\dd\ell<0 .
+\]
+The sine moment vanishes by reflection and $r'(\ell)>0$ on
+$(0,\pi)$. Put $C_*=\int C(\omega_0,e)\gamma_e(e)\dd e<0$.
+It follows that for the actual density $\rho_f$,
+\begin{align}
+ \mathcal M_d\rho_f(t)
+ &= \frac{A\zeta p_d C_*}{2}
+       \operatorname{Re}\left[
+           G_d\left(e^{\ii\omega_+t}+e^{\ii\omega_-t}\right)\right]
+       + o_{L^2_\sg}(A d^{-3/4}) .\label{observation}
+\end{align}
+To verify the error, replacing $C$ and the temporal phases within
+each band costs $CA d^{-3/4}(\delta+h+Th)$ by smoothness and
+\eqref{bands}. The core is absent from the observation and the
+bridge costs $C B_0 d^{1/2}$. On the bands the actual positions
+differ from the free ones by at most $CT^2 a_0$ by
+Lemma~\ref{lem:flow}. Hence their test error is at most
+$CA d^{3/2}T^2a_0$, which is $o(A d^{-3/4})$ by \eqref{closing}
+and $d=O(\sqrt T)$. These errors are uniform on the full interval,
+also in the row with exponentially small $A$.
+
+At peak times the norm of the leading term is at least $c A d^{-3/4}$.
+At troughs it vanishes. The density at a peak is genuinely
+nonaxisymmetric. For a unit degree-$d$ zonal vector about any axis,
+the absolute inner product with the normalized sectoral vector
+is at most
+\[
+ \frac{1}{\sqrt{2d+1}\,\|\operatorname{Re}G_d\|_{L^2_\sg}}
+ \le \frac{\sqrt3}{2}
+\]
+by the reproducing kernel and $|G_d|\le1$. The denominator squared
+is $4/3$ at $d=2$ and increases by the factor
+$(2d+2)/(2d+1)$ from $d$ to $d+1$ by integration by parts.
+This excludes every zonal fit for small $\delta$ by
+\eqref{observation}. An axis of symmetry would contain the
+center of mass. Norms are insensitive to rotations, so
+\eqref{lip} gives \eqref{gap} for centered fits. To remove the
+restriction on translations, let the box have spatial radius $R_b$.
+For shifts of size $\le4R_b$, test the Poisson difference against
+cutoff coordinates agreeing with the actual coordinates on
+$|x|\le5R_b$. Since the two centered masses are $M$, the translation
+magnitude is bounded by $C$ times the fitted force error. Undoing
+that translation therefore costs at most the same order by the
+uniform $L^2$ bound on the field derivative from the Poisson equation
+and the density and support caps. For larger shifts a smooth mass
+test equal to one on $|x|\le R_b$ and zero outside twice this radius
+gives a fixed positive error. This proves \eqref{gap} for independent
+fits and completes the proof of Theorem~\ref{thm:main}.
+
+\section{What the smooth bands cost}
+
+The power of $T^{-1}$ in Theorem~\ref{thm:main} is sufficient for
+the nonlinear estimates. A separate elementary calculation gives a
+sharp cost for a free, coherently measured line. It helps distinguish
+the arbitrary choice of horizon from persistence at a prescribed
+strength.
+
+\begin{proposition}[A free frequency window]\label{prop:window}
+Let $a\in C_c^1(\R;\mathbb C)$, $\|a'\|_\infty\le D$, and
+$Z(t)=\int a(\omega)e^{\ii\omega t}\dd\omega$. For a fixed smooth
+test $\varphi$ supported in $(0,1)$ one has
+\[
+ \left|\int_0^1 \varphi(s)e^{-\ii\omega_*Ts}Z(Ts)\dd s\right|
+ \le C_\varphi D T^{-2}.
+\]
+For nonnegative nonzero $\varphi$ this power is attained with a
+nonnegative smooth window. If the left side detects a prescribed
+pair of lines with amplitudes of comparable size and splitting
+$\delta$, the bound applies to each amplitude when $\delta T\to\infty$
+and the uniform error is little-oh of the amplitude.
+\end{proposition}
+\begin{proof}
+Write $K(y)=\int\varphi(s)e^{\ii ys}\dd s$. Its integral is zero
+because $\varphi(0)=0$. Thus the pairing is
+\[
+ T^{-1}\int (a(\omega_*+y/T)-a(\omega_*))K(y)\dd y .
+\]
+Use $\int |yK(y)|\dd y<\infty$. Conversely take
+$a(\omega)=D T^{-1}\psi(T(\omega-\omega_*))$ for a smooth
+nonnegative bump with derivative bounded by one and support where
+$\operatorname{Re} K>0$. For two lines, center the measurement
+on either one. The other contributes a factor $K(\pm\delta T)=o(1)$,
+while $K(0)>0$ for the indicated tests.
+\end{proof}
+
+For example, on fixed regular exterior coordinates at fixed degree,
+extract the first mean-anomaly Fourier mode and a fixed smooth
+spatial moment under free flight. Integrating the remaining variables
+against the smooth orbital weight gives an $a$ as above with
+$D\le C\|f(0)-f_*\|_{C^1}$. The lower example can use the two
+windows in \eqref{bands} with width a small fixed multiple of
+$1/T$ and mass a small multiple of $D/T^2$. This calculation
+only concerns free transport and the specified coherent observation.
+It gives no upper bound for a nonlinear resonantly maintained line.
+
+\section{Smoothing an interior label patch}\label{sec:interior}
+
+We next test the full-star polarization used in \cite{sixteen}.
+The result in this section applies to interior profiles of fixed
+limiting shape. It is independent of the exterior construction.
+In particular one cannot conclude from Theorem~\ref{thm:main}
+that a smoother label window by itself extends the earlier
+two-eigenmode approximation.
+
+\subsection{Profiles and their nonzero radial trace}
+
+For regular interior $(E,J)$, let $\Pi$ average over radial time
+and the direction of $x$ in the plane normal to $n$, independently
+and uniformly. These are the two fast-angle means, defined even
+on resonant tori by this prescription. They are orthogonal
+projection in $L^2(w\dd z)$ by the polar disintegration used for
+\eqref{bands}, with general radial period in place of $2\pi/\omega$.
+For spatial $V$, $(\Pi V)(E,J,n)$ is the radial time mean of the
+great-circle average. In particular, at $J\to0$,
+\begin{equation}\label{Funk}
+ \Pi V\longrightarrow \mathcal F W(E,n),\qquad
+ W(E,e)=\int V(r e)\dd p_{E,0}(r),
+\end{equation}
+where $\mathcal F$ denotes the great-circle average on $\sph$ and
+$p_{E,0}$ is the normalized time law of radius on a radial orbit.
+Here and below $e$ denotes a unit direction in the radial test.
+The convergence is uniform on compact interior energy intervals
+for continuous $V$, by the change to squared turning radii in
+Lemma~\ref{lem:flow}.
+
+Fix a bounded open interval $I$ of slow time $\tau=\delta t$.
+Consider the target, in units of the dipole amplitude,
+\begin{equation}\label{outer}
+ g^o=w D_0+\eps w\big(B-(1-\Pi)V\big),\qquad
+ V=U_{w(B-(1-\Pi)V)} .
+\end{equation}
+Here $D_0$ is an odd function of the angular momentum direction,
+depending on labels, with zero spatial density, and $B$ is an even
+function of that direction. Both are supported on compact regular
+interior labels away from $J=0$. They may depend on $\tau$. We
+allow smooth cutoffs of any fixed width, including Gevrey cutoffs
+of order greater than one. Suppose $V$ is even in space, continuous
+in $\tau$ with values in spatial $C^1$ on the stellar ball, and
+has only finitely many angular degrees. Use zero extension for
+the phase functions off $\B$. We assume that at some interior
+energy the nonspherical part of $W$ in \eqref{Funk} varies with
+$\tau$ on $I$.
+
+These hypotheses are compatible with smooth profiles. For clarity,
+the equation for $V$ has form
+\[
+ (V,V')_\HH-\int_\B w(1-\Pi)V(1-\Pi)V'\dd z
+           =-\int_\B wB\,\Pi V'\dd z .
+\]
+It is coercive on even potentials by \eqref{antonov}, since the range
+of $P_E$ is contained in that of $\Pi$. Thus the solution exists,
+is unique there, and preserves degrees by rotation invariance.
+For bounded $B$ the density first lies in compactly supported
+$L^2$ by the energy estimate, giving a bounded potential by the
+Newton kernel. Substitution then gives bounded density and $C^1$
+potential. These bounds apply also to differences. A nonnegative
+nonzero label bump times a rotating even sectoral harmonic of
+positive degree gives a nonzero right side by testing with that
+harmonic and a radial cutoff one on the patch, since $p_d\ne0$.
+Its radial time mean cannot vanish for all interior energies.
+Indeed for a radial coefficient $v$ the unnormalized mean is a
+multiple of
+\[
+ \int_{U_*(0)}^E
+       \frac{v(U_*^{-1}(u))}{U_*'(U_*^{-1}(u))}
+                           \frac{\dd u}{\sqrt{E-u}} .
+\]
+A second Abel integral with the same kernel gives $\pi$ times
+the primitive of the numerator, by Fubini. Identical vanishing
+would force $v=0$ in the star and hence zero potential by exterior
+harmonic continuation and decay. Two such smooth bumps at distinct
+nonzero speeds of the same sign also give time variation, by
+independence of the exponentials. No approximate solution of the
+angular evolution equation is needed for the tests below.
+
+\pagebreak[4]
+\begin{proposition}[A phase cost independent of a label jump]\label{prop:cost}
+Let $\delta\downarrow0$, $0<\eps\le1$. For the profiles
+\eqref{outer} the following two bounds hold.
+\begin{enumerate}
+\item At any launch time with nonspherical $W$ at some interior
+energy, let $\theta=\|f(0)-f_*\|_{C^1}$, taking that time as zero.
+Then
+\begin{equation}\label{edge}
+ \left\|\frac{f(0)-f_*}{\delta}-g^o(0)\right\|_2
+             \ge c\eps\min(1,\delta\eps/\theta).
+\end{equation}
+In particular the error divided by $\delta\eps^2$ diverges if
+$\theta=o(1)$.
+\item For any classical solutions in a common phase box on $I$
+in slow time,
+\begin{equation}\label{dynamic}
+ \liminf_{\delta\downarrow0}
+ \frac{\|(f(\tau/\delta)-f_*)/\delta-g^o\|_{L^2(I\times\R^6)}}
+      {\sqrt\delta\,\eps^{3/2}}>0 .
+\end{equation}
+No relation between $\eps$ and $\delta$ is required.
+\end{enumerate}
+The same statements hold for varying profiles with a common
+excluded neighborhood of $J=0$ and $V$ converging uniformly in
+$C^1_x$ on compact slow intervals to such a limit, using the
+nonspherical or time variation condition on the limit respectively.
+\end{proposition}
+
+\begin{proof}[Proof of the launch bound]
+At the indicated energy $\mathcal F W$ is nonconstant because
+$p_l\ne0$ for each even $l$. Two normals with different values
+lie in a common great circle perpendicular to a direction $\xi$.
+Choose positions $x=r\xi$ with $r$ in a compact interval strictly
+between zero and the radial outer turn. Vary $E,\xi$ in small
+neighborhoods. In each perpendicular circle take two arcs of
+fixed positive lengths where the values stay separated. At small
+fixed $J$ use the same $x,E,J$ and positive radial velocity in the
+two arcs, varying the transverse velocity to realize the normals.
+The target difference is $\ge c\eps$ in magnitude by \eqref{Funk},
+since $B,D_0$ vanish and the spatial $V$ cancels. The actual
+normalized difference is $\le C\theta J/\delta$. Thus for
+$0<J<c'\min(1,\delta\eps/\theta)$ the two errors together have
+squared size at least $c\eps^2$. Integrate over both arcs and the
+fixed neighborhoods. The remaining phase volume factor is
+comparable to $J\dd J$, giving \eqref{edge}, with the evident
+interpretation when $\theta=0$.
+\end{proof}
+
+\subsection{The radial transport test on two time scales}
+
+\begin{proof}[Proof of \eqref{dynamic}]
+We adapt the radial line test of \cite{radial} to two independent
+parameters. Put
+\[
+ h'=\sqrt{\delta\eps},\quad \eta=\delta/h',\quad Y=L/h',\quad
+ V_h=(U_f-U_*)/(h')^2,\qquad q_h=(f-f_*)/((h')^2 w).
+\]
+Use $q_h$ only on compact interior energies. Suppose the numerator in
+\eqref{dynamic} is $o(h'\eps)$ along a subsequence. The potential
+equation in \eqref{outer}, zero density of the odd term and the box
+give $V_h\to V$ strongly in $L^2(I';\HH)$ on each compact
+$I'\subset I$. Indeed the scaled global phase error after division
+by $\eps$ is $o(h')$. For varying profiles the same reasoning is
+applied to their own potentials before passing to the limit, using
+exterior harmonic decay for energy convergence. Equivalently one
+can use just the local spatial norms on the star in what follows.
+
+Restrict to fixed $0<c_1<|Y|<c_2$ and a compact interior energy
+band with the stated variation. Use the radial time fraction
+$s\in[0,1)$ from apocenter and its direction $e_+$, corrected to
+\[
+ e=\exp(s\Gamma [L]_\times)e_+,\qquad
+ D_* e=(\Gamma/P)L\times e,\qquad
+ D_*=v\cdot\nabla_x-\nabla U_*\cdot\nabla_v ,
+\]
+with $P,\Gamma$ from Lemma~\ref{lem:flow}. At the seam the sign
+of $e$ reverses. The corrected direction has uniformly bounded
+velocity derivatives in local charts. The apocenter is a smooth
+section $x\cdot v=0$ with time derivative bounded away from zero
+on the band, located by the bounded-time flow. The correction uses
+$L$ itself and bounded derivatives of $\Gamma$. At the limit
+$x=\xi_E(s)e$ along a signed radial path. In these coordinates
+\[
+ (h')^{-2}\dd z=8\pi^2P\dd E\dd s\,d\sg(e)\,\frac{d^2Y}{2\pi},
+                    \qquad e\cdot Y=0 .
+\]
+Here $d^2Y$ is planar measure in $e^\perp$. This follows from
+$J\dd J=(h')^2|Y|\dd|Y|$ and exchange of two perpendicular
+directions in Haar measure. The reference cycle time tends uniformly
+to $P(E,0)$.
+
+Write $H_0=\mathcal F W$. On the scaled shell the assumed error
+and \eqref{Funk} imply strong $L^2$ convergence
+\[
+ q_h\ \longrightarrow\ H_0(\tau,E,n)-V(\tau,\xi_E(s)e),
+ \qquad n=Y/|Y|.
+\]
+For the force terms, a spatial function $a$ pulled to this shell
+has scaled squared norm bounded by
+$C\int |a|^2\min((h')^{-2},r^{-2})\dd x$ at fixed time,
+by the available transverse velocity volume. Hardy's inequality
+for potentials and the factor $r$ in torques therefore give
+strong convergence of $V_h$ and $x\times\nabla V_h$ in these
+norms to the evaluations along the radial path. Also
+$h'\nabla V_h\to0$ there by strong convergence of the gradients
+and dominated convergence for the limit. Smooth evaluations of
+the limit use continuous dependence of the free orbit on the
+apocenter data.
+
+For a smooth test $b=b(\tau,E,e,Y)$, even in $e$ and compactly
+supported inside the chosen bands, use the exact equation in weak
+form. The linear term from $f_*$ combines with the free derivative
+to give
+\[
+ \int w\left[(q_h+V_h)D_* b
+       +q_h\big(\delta\pa_\tau b-(h')^2\nabla_v b\cdot\nabla V_h\big)
+       \right](h')^{-2}\dd z\dd\tau=0.
+\]
+The test is compatible at the seam. Use smooth ambient extensions
+for derivatives on $e\cdot Y=0$. The limiting torque lies in
+$e^\perp$ and the free derivative is tangent to the same constraint.
+Divide by $h'$. The last
+term now contains $(x\times\nabla V_h)\cdot\nabla_Y b$ up to
+$O(h'|\nabla V_h|)$ from the other derivatives. Pass to a
+subsequence with $\eta$ converging in $[0,\infty]$.
+
+If $\eta$ stays bounded, take $b$ odd in $Y$. The limiting time
+term vanishes by parity. The free term integrates to zero because
+$H_0(n)$ is independent of $e$ at fixed $Y$ and $Y\times e$
+generates rotation of that circle. The part of the torque paired
+with $V(\tau,\xi_E(s)e)$ integrates to zero in the plane of $Y$
+by compact test support. The remaining torque averages in $s$ to
+$e\times\nabla_e W$. Integrating by parts in $Y$ gives
+\[
+ (n\cdot\nabla_e W(e))\,((e\times n)\cdot\nabla_n H_0(n))=0,
+                              \qquad n\perp e .
+\]
+The integrand has the test parities and the identity holds pointwise
+by continuity. For each $e$ with nonzero angular gradient of $W$,
+the first factor has at most two zeros on its perpendicular circle.
+Thus $H_0$ is constant there. Those circles intersect pairwise and
+their union contains an open set if any such $e$ exists. Since
+$H_0$ is a finite harmonic sum it is analytic, hence constant on
+the entire sphere. The nonzero even multipliers give the same
+conclusion for $W$, contradicting the hypothesis.
+
+If $\eta\to\infty$, divide the identity once more by $\eta$,
+using arbitrary $Y$ parity. Only the time derivative survives,
+giving
+\[
+ \pa_\tau (H_0(\tau,E,n)-W(\tau,E,e))=0\qquad(n\perp e)
+\]
+in distributions. The other variables can be localized by the
+tests and continuity. Any two directions $e$ have a common
+perpendicular $n$, so all angular differences of $W$ are constant
+in time. This again contradicts the hypothesis.
+\end{proof}
+
+For example let $e_{\rm ph}$ bound the normalized phase error
+uniformly in slow time through $S=\delta T$, including the fixed
+interval just tested. If the subsequent comparison requires
+$S e_{\rm ph}=o(1)$, then \eqref{dynamic} forces
+\begin{equation}\label{ceiling}
+ T=o(\delta^{-3/2}\eps^{-3/2}).
+\end{equation}
+At $\eps=\delta^b$ this rules out a power above $(3+3b)/2$
+in that comparison, and for $\log(1/\eps)=o(\log(1/\delta))$
+the upper logarithmic exponent is $3/2$. This statement needs
+the common nondegenerate limiting shape. It makes no uniform
+claim as a degree tends to infinity or a signal tends to zero
+after normalization. A corrected phase profile extending into
+the radial layer is also outside \eqref{outer}.
+
+\section{A polar obstruction with smooth label cutoffs}
+
+The sharp power test of \cite[Proposition 8]{sixteen} is angular.
+Here we extend its upper tests to a speed differentiable just at
+the pole, allowing arbitrary moving tangent spaces of bounded
+dimension. This isolates the issue that persists if the label
+envelope is made smooth.
+
+Use fixed longitude $u\ne0$, harmonics of degrees $l\ge|u|$ and
+$z=n_3$ in this section. Let $Z$ denote multiplication by $z$.
+Its row has entries $q_l$ at $l+1$ and $q_{l-1}$ at $l-1$, where
+\[
+ q_l^2=\frac{(l+1)^2-u^2}{(2l+1)(2l+3)},\qquad q_{|u|-1}=0 .
+\]
+Use positive roots. For $r>0$, $L_0\to\infty$, $W_0=L_0^p$, $p>1$,
+define
+\[
+ b_l=\left(\frac{l}{l+L_0}\right)^r
+ \left(1+\frac{\log((W_0+1)l/(W_0+l))}{\log(W_0+1)}\right),\quad
+ (\mathcal A y)_l=q_l b_l y_{l+1}-q_{l-1} b_{l-1}y_{l-1}.
+\]
+Write $\mathcal Q_b(y)=\sum b_l l^{-3}\|y_l\|^2$, allowing label
+coefficients on a regular patch with its positive smooth measure
+$d\mu$. The operator $\mathcal A$ acts only on harmonics.
+
+\begin{proposition}[Compressed polar tests]\label{prop:polar}
+Let $a(s,z)$ be a real bounded axial speed, and $\psi_0(s)$ a
+fixed smooth compactly supported unit label envelope. Suppose
+$\bar a(z)=\int|\psi_0(s)|^2a(s,z)\dd\mu(s)$ has a finite left
+derivative at one. For any orthogonal projections $P_0$ of
+uniformly bounded codimension, possibly varying with $L_0$, there
+are finite angular tests $y=P_0y$ with label envelope $\psi_0$,
+supported on degrees tending to infinity with $l=o(L_0)$, such that
+\[
+ \frac{(y,[P_0\mathcal A P_0,P_0 a P_0]y)}{\mathcal Q_b(y)}
+ \ \longrightarrow\
+ \bar a'(1)\left(u^2-\frac{(r-1)^2}{4}\right).
+\]
+In particular if $\bar a'(1)>0$ then strict positive coercivity
+in this quotient fails at $r=2|u|+1$, and larger powers give
+negative tests.
+\end{proposition}
+\begin{proof}
+Let $D_l=b_l-b_{l-1}$, and define $\mathcal T$ by setting both
+weights of $\mathcal A$ to one. Multiplying the tridiagonal
+matrices gives for scalar finite tests away from the lower endpoint
+\begin{align*}
+ (y,[\mathcal A,Z]y)&=\sum_l D_l|(\mathcal T y)_l|^2
+                  +\sum_l R_l |y_l|^2 ,\\
+ R_l&=(q_l^2-q_{l-1}^2)(2b_l-D_{l+1})
+                   -q_{l-1}^2(D_{l+1}-2D_l+D_{l-1}).
+\end{align*}
+Take $H=L_0^{1/3}$, $D>1$ fixed, $\alpha=1-r/2$ and
+\[
+ y_l=l^\alpha\psi\left(\frac{\log(l/H)}{D}\right),
+                    \qquad 0\ne\psi\in C^\infty_c(0,1).
+\]
+On intervals $l\asymp_D H$, the first three derivatives of
+$b(x)$ equal $(r(r-1)\cdots(r-j+1)+o(1))b(x)x^{-j}$ for
+$j=1,2,3$ respectively, by the product rule. Also
+$b_l=(1+1/(3p)+o(1))(l/L_0)^r$. Hence
+\[
+ R_l=(u^2-\tfrac14-r(r-1)(r-2)/4+o(1)) b_l l^{-3}.
+\]
+Using $q_l=\tfrac12+O(l^{-2})$,
+$(\mathcal T y)_l=l^{\alpha-1}(\alpha\psi+\psi'/D)+O_D(l^{\alpha-2})$.
+The quotient of the first sum by $\mathcal Q_b(y)$ thus tends to
+\[
+ r\frac{\int_0^1(\alpha\psi+\psi'/D)^2}{\int_0^1\psi^2}
+   =r\alpha^2+\frac{r\int_0^1|\psi'|^2}{D^2\int_0^1\psi^2}.
+\]
+Indeed both sums use $l^{-1}$ times a smooth cutoff in the logarithm,
+with common factor $(1+1/(3p)+o(1))L_0^{-r}$. Adding the diagonal
+term gives the claimed coefficient for $Z$ up to $O(D^{-2})$.
+
+For fixed $D$,
+\[
+ \|\mathcal A y\|\le C_D b_H H^{-1}\|y\|,\qquad
+ \|(Z-1)^j y\|\le C_D H^{-2j}\|y\|,\quad j=1,2 ,
+\]
+where $b_H$ uses the real extension. For the second estimate
+$Z-1$ is the centered second difference divided by two plus terms
+with coefficients $O_D(H^{-2})$. Their derivatives of order $i$
+are $O_D(H^{-2-i})$, and derivatives of the smooth test at real
+indices cost $O_D(H^{\alpha-i})$. Applying this twice proves
+the estimate, also across the cutoff. The first bound follows
+from one difference and $D_l=O_D(b_H/H)$.
+Write $\bar a(z)=\bar a(1)+\bar a'(1)(z-1)+R(z)$.
+Near one, $|R(z)|\le o(1)|z-1|$ as $z\uparrow1$. Outside
+any fixed neighborhood it is bounded by a constant times
+$(z-1)^2$. Thus $\|R(Z)y\|=o_D(H^{-2})\|y\|$ as $H\to\infty$
+at fixed $D$, by first shrinking the coefficient of $|z-1|$.
+Skew-adjointness of $\mathcal A$ bounds the remaining commutator
+by $2\|\mathcal A y\|\|R(Z)y\|=o(\mathcal Q_b(y))$ since
+$\mathcal Q_b(y)\asymp_D b_H H^{-3}\|y\|^2$.
+
+Finally if the codimension is at most $j_0'$, take $2j_0'+1$
+copies of this test with $H$ replaced by $H e^{2iD}$ for
+$i=0,\ldots,2j_0'$, all multiplied by $\psi_0$. At fixed $D$
+their supports are eventually disjoint even after four shifts.
+The estimates hold uniformly on this span, with constants also
+depending on $j_0'$. The linear commutator and denominator add
+over the packets. The remainder bound holds by the same norm
+argument on their span. Choose a nonzero combination with both
+$y,\mathcal A y$ in the range of $P_0$ by imposing at most
+$2j_0'$ scalar conditions. Its compressed form is exactly the
+uncompressed pairing by skew-adjointness. Integrating in labels
+reduces that pairing to $\bar a$. First let $H$ tend to infinity,
+then $D$ tend to infinity, choosing a diagonal sequence slowly
+enough that all degrees remain $o(L_0)$.
+\end{proof}
+
+The test concerns coercivity on all transverse vectors in the
+specified norm. It gives no obstruction to an iteration restricted
+to a smaller range of actual forcing terms or using another norm.
+The annular argument avoids this angular inversion. It also avoids
+the hypothesis of a changing order-one normalized potential on
+the interior radial band in the gradient test of
+\cite[Corollary 11]{sixteen} and \cite[Theorem 13]{fifteen}.
+Indeed \eqref{phase} gives the small near-radial derivative directly.
+There is no conclusion about KAM persistence for the coupled system.
+
+\clearpage
+\section{Contract and remaining question}
+
+\begin{quote}\small
+Started 15 December 2026, 04:09 UTC. Target checkpoint 06:39 UTC. See the original project instructions in handoff/CODEX.md. The forward decision concerns classical gravitational Vlasov–Poisson in three space dimensions with no external point mass. Fix a pure isotropic compact Lane–Emden reference with kinetic index \(1<k<7/2\). Match mass and remove center and momentum drift. Use phase \(C^1\) initial smallness, connected positivity, one compact phase box common to the sequence and the entire future. A negative witness needs arbitrarily small data, each with two sequences of times tending to infinity on that same orbit with an absolute positive spatial \(L^2\) force gap after optimizing translations and rotations independently. The positive route requires actual convergence to an identified equilibrium on a stated open set of initial data.
+\end{quote}
+
+\begin{center}\small
+\begin{tabular}{@{}p{.30\linewidth}p{.64\linewidth}@{}}
+\toprule
+Requirement & Result of Theorem~\ref{thm:main}\\ \midrule
+1. Isolated classical gravity & Global classical evolution with no external mass.\\[4pt]
+2. One fixed pure star & $k,c_*,e_0$ fixed before all finite times and launch parameters.\\[4pt]
+3. Mass and drift & Exact stellar mass and zero first moments, also zero total angular momentum.\\[4pt]
+4. Phase $C^1$ launch & The increment divided by $\delta$ converges in $C^1$ to a fixed nonzero interior dipole.\\[4pt]
+5. Connected positivity & An enlarged negative energy sublevel initially, then its characteristic image.\\[4pt]
+6. Common box for the future & Open past the chosen $T$. One box through that time for all choices in the theorem.\\[4pt]
+7. Late fitted separations & Open for two unbounded sequences on the same orbit. The guaranteed gap depends on the finite horizon.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+No open-set convergence theorem follows either. \textbf{Rung 7 remains
+open.} Numerical and rational diagnostics have no role in these proofs.
+The local manuscripts below are cited for comparison and the origins
+of arguments. Independent mathematical review is pending.
+
+\begin{thebibliography}{9}\small
+\bibitem{lmr} M.~Lemou, F.~M\'ehats and P.~Rapha\"el,
+\emph{Orbital stability of spherical galactic models},
+\href{https://arxiv.org/abs/1007.4095}{arXiv:1007.4095}, Proposition 3.6.
+\bibitem{pf} K.~Pfaffelmoser, \emph{Global classical solutions of the
+Vlasov--Poisson system in three dimensions for general initial data},
+J. Differential Equations \textbf{95} (1992), 281--303.
+\bibitem{radial} Frontier C, \emph{Beating quadrupoles in a compact star},
+local research draft.
+\bibitem{ten} Frontier C, 10B, \emph{Nonlinear beat clocks in a compact
+collisionless star}, local research draft.
+\bibitem{fifteen} Frontier C, 15C, \emph{Three-dimensional stellar beats
+beyond seven powers}, local research draft.
+\bibitem{sixteen} Frontier C, 16C, \emph{Arbitrary finite powers in a
+compact stellar beat train}, local research draft.
+\end{thebibliography}
+\end{document}
